@@ -1,9 +1,9 @@
 ---
 rfc: "0262-campfire-port"
 title: "Port Campfire, with the gems it needs"
-status: draft
+status: active
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 owner: "@deanmarano"
 max-est-loc: 2500 # app stories port a file group with its tests; see "The LOC ceiling is lifted for the app stories"
 packages:
