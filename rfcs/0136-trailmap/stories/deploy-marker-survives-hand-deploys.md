@@ -1,6 +1,6 @@
 ---
 title: "trailmap: deploy.sh --from-image detects a hand deploy of the same sha instead of rebuilding git source"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null

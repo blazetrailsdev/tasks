@@ -1,6 +1,6 @@
 ---
 title: "A node:cluster primary that forks, supervises and restarts Rack workers"
-status: ready
+status: in-progress
 updated: 2026-11-28
 rfc: "0251-clustered-serving"
 cluster: cluster
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10880
+claim: "2026-11-28T19:19:53Z"
+assignee: "cluster-primary-and-workers"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "A missing helper constant raises without a did-you-mean suggestion"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: "action-controller"

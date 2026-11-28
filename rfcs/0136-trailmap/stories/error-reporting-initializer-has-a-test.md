@@ -1,6 +1,6 @@
 ---
 title: "trailmap: config/initializers/error-reporting.ts gets a test for its set and unset SENTRY_DSN branches"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null

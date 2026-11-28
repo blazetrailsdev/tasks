@@ -1,6 +1,6 @@
 ---
 title: "smoke-hub-migrate seeds hub rows, so data-moving migrations run their per-row code"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null

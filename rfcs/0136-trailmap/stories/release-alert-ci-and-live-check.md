@@ -1,6 +1,6 @@
 ---
 title: "bin/release's failure mail is tested in CI and on one real failed release"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null
