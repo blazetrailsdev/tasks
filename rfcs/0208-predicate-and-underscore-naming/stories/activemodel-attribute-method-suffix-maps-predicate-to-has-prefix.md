@@ -1,6 +1,6 @@
 ---
 title: "ActiveModel attribute-method patterns map a `?` suffix to a `has` prefix"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-generated-predicates

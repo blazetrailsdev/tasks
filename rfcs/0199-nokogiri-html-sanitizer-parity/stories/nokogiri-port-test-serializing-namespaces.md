@@ -1,6 +1,6 @@
 ---
 title: "Port nokogiri v1.19.7 test_serializing_namespaces.rb"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

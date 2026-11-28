@@ -1,6 +1,6 @@
 ---
 title: "sqlite3-busy-handler-timeout-test-second-boundary-flake"
-status: draft
+status: ready
 updated: 2026-11-28
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Playground type-check worker shares the TypeScript chunk and slims declarations"
-status: ready
-updated: 2026-11-27
+status: done
+updated: 2026-11-28
 rfc: "0247-website-refresh"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10875
+claim: "2026-11-28T17:14:47Z"
+assignee: "generator-template-uses-import-meta-dirname"
 blocked-by: null
 closed-reason: null
 ---

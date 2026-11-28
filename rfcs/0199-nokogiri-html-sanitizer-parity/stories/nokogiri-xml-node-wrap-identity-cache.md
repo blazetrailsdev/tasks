@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-wrap-identity-cache"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

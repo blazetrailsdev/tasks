@@ -1,6 +1,6 @@
 ---
 title: "start-worktree --branch reuses an existing tasks-<name> checkout"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0232-trailmap-fleet-session-redesign"
 cluster: null

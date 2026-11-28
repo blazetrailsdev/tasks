@@ -1,7 +1,7 @@
 ---
 title: "Keep-alive: standing CI-failures intake — do not close"
-status: draft
-updated: 2026-11-27
+status: ready
+updated: 2026-11-28
 rfc: "0061-ci-failures"
 cluster: null
 deps: []

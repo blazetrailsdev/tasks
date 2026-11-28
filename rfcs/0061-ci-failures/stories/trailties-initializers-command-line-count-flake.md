@@ -1,6 +1,6 @@
 ---
 title: "trailties-initializers-command-line-count-flake"
-status: draft
+status: claimed
 updated: 2026-11-28
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-28T17:47:40Z"
+assignee: "trailties-initializers-command-line-count-flake"
 blocked-by: null
 closed-reason: null
 ---

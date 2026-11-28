@@ -1,6 +1,6 @@
 ---
 title: "msgpack: decide whether its entry point is worth changing at all (21 modules over 6 call sites)"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0192-package-entry-point-boot-cost"
 cluster: "measurement"

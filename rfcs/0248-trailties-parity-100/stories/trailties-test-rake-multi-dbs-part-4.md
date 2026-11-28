@@ -1,7 +1,7 @@
 ---
 title: "trailties: port the remaining 18 multi_dbs_test.rb tests and their lib gaps"
-status: ready
-updated: 2026-11-27
+status: claimed
+updated: 2026-11-28
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: [trailties]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-28T17:59:47Z"
+assignee: "trailties-test-application-singletons-rest"
 blocked-by: null
 closed-reason: null
 ---
