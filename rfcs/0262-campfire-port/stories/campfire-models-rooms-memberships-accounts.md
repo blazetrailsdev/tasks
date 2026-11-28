@@ -2,7 +2,7 @@
 title: "Campfire example: Room, Rooms::*, Membership and Account models with their tests"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, activerecord, actioncable]
 deps: [campfire-app-skeleton]

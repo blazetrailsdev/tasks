@@ -2,7 +2,7 @@
 title: "Campfire example: app skeleton, config, schema, migrations and fixtures"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, solid-cable, solid-cache, solid-queue]
 deps: [vendor-campfire-source]

@@ -2,7 +2,7 @@
 title: "ruby-compat: OpenSSL::KDF.hkdf, OpenSSL::BN and the ASN1 subset web-push uses"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [ruby-compat]
 deps: []

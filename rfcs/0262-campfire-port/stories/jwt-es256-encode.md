@@ -2,7 +2,7 @@
 title: "jwt: port JWT.encode for ES256"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [jwt]
 deps: [ruby-compat-openssl-pkey-ec]

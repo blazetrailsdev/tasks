@@ -2,7 +2,7 @@
 title: "web-push: port the gem"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [web-push]
 deps: [jwt-es256-encode, ruby-compat-openssl-kdf-bn-asn1]

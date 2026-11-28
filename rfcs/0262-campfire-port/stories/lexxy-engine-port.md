@@ -2,7 +2,7 @@
 title: "lexxy: port the engine's Ruby side"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [lexxy, actiontext]
 deps: []

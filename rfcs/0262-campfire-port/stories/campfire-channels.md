@@ -2,7 +2,7 @@
 title: "Campfire example: Action Cable channels on Solid Cable with their tests"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actioncable, solid-cable]
 deps: [campfire-models-rooms-memberships-accounts, campfire-models-users-messages-push]

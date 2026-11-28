@@ -2,7 +2,7 @@
 title: "Campfire example: accounts, autocompletable, messages, rooms, sessions and users controllers with their tests"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actionpack]
 deps: [campfire-controllers-top-level-and-concerns]

@@ -2,7 +2,7 @@
 title: "surfguard: port the SSRF address policy"
 status: draft
 updated: 2026-11-27
-rfc: "0000-campfire-port"
+rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [surfguard]
 deps: []
