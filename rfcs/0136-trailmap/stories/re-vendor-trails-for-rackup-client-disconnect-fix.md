@@ -1,7 +1,7 @@
 ---
 title: "Re-vendor trails for the rackup client-disconnect worker-leak fix (trails#10829)"
-status: ready
-updated: 2026-11-27
+status: done
+updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#213
+claim: "2026-11-28T18:28:24Z"
+assignee: "deploy-marker-survives-hand-deploys"
 blocked-by: null
 closed-reason: null
 ---

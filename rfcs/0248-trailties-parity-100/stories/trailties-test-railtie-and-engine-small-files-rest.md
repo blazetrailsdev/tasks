@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-railtie-and-engine-small-files-rest"
-status: claimed
+status: in-progress
 updated: 2026-11-28
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10876
 claim: "2026-11-28T17:59:47Z"
 assignee: "trailties-test-application-singletons-rest"
 blocked-by: null

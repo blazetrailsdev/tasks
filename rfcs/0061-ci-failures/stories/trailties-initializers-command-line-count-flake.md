@@ -1,6 +1,6 @@
 ---
 title: "trailties-initializers-command-line-count-flake"
-status: claimed
+status: blocked
 updated: 2026-11-28
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-11-28T17:47:40Z"
 assignee: "trailties-initializers-command-line-count-flake"
-blocked-by: null
+blocked-by: "Not reproducible: 20 serial local runs plus 3 rounds of 8 parallel runs never failed, and the failing CI run's output wasn't kept. Waiting on a CI recurrence that captures both outputs. Clue: AppTemplate::Application has exactly 32 initializers, printed last, so -32 points at the second run's tail (the app's own initializers) going missing, not at extra first-boot noise."
 closed-reason: null
 ---
 

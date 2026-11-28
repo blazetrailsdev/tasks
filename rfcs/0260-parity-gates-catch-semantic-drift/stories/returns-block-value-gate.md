@@ -1,6 +1,6 @@
 ---
 title: "parity:api:returns gates a block-returning method ported as void"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: parity-gates

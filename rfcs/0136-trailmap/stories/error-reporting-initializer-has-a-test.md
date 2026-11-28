@@ -1,7 +1,7 @@
 ---
 title: "trailmap: config/initializers/error-reporting.ts gets a test for its set and unset SENTRY_DSN branches"
-status: ready
-updated: 2026-11-27
+status: in-progress
+updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#216
+claim: "2026-11-28T18:28:24Z"
+assignee: "deploy-marker-survives-hand-deploys"
 blocked-by: null
 closed-reason: null
 ---

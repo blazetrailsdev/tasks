@@ -1,6 +1,6 @@
 ---
 title: "A missing helper constant raises without a did-you-mean suggestion"
-status: ready
+status: in-progress
 updated: 2026-11-28
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: "action-controller"
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10877
+claim: "2026-11-28T18:34:30Z"
+assignee: "helper-name-error-has-no-did-you-mean"
 blocked-by: null
 closed-reason: null
 ---

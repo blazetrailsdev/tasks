@@ -1,7 +1,7 @@
 ---
 title: "move-browser-sqlite-into-website-as-playground"
 status: ready
-updated: 2026-11-27
+updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null
 est-loc: 400

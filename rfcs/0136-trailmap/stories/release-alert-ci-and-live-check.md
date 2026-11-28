@@ -1,7 +1,7 @@
 ---
 title: "bin/release's failure mail is tested in CI and on one real failed release"
-status: ready
-updated: 2026-11-27
+status: in-progress
+updated: 2026-11-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#216
+claim: "2026-11-28T18:28:24Z"
+assignee: "deploy-marker-survives-hand-deploys"
 blocked-by: null
 closed-reason: null
 ---
