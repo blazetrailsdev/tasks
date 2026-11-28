@@ -1,6 +1,6 @@
 ---
 title: "activerecord: serializableHash returns Serialized and asJson returns SerializedJson"
-status: ready
+status: claimed
 updated: 2026-11-28
 rfc: "0261-typed-json-openapi"
 cluster: typed-serialization
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-28T22:58:38Z"
+assignee: "activerecord-asjson-returns-serialized"
 blocked-by: null
 ---
 

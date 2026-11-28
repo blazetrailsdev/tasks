@@ -1,6 +1,6 @@
 ---
 title: "compiled-root-entry-import-placement-ruling"
-status: ready
+status: in-progress
 updated: 2026-11-28
 rfc: "0258-ship-compiled-javascript"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10882
+claim: "2026-11-28T22:43:56Z"
+assignee: "compiled-root-entry-import-placement-ruling"
 blocked-by: null
 closed-reason: null
 ---
