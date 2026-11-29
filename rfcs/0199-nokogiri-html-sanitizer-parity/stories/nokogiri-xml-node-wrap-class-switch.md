@@ -1,14 +1,14 @@
 ---
 title: "nokogiri-xml-node-wrap-class-switch"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

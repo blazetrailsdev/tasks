@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: app skeleton, config, schema, migrations and fixtures"
-status: claimed
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, solid-cable, solid-cache, solid-queue]
@@ -9,7 +9,7 @@ deps: [vendor-campfire-source]
 deps-rfc: []
 est-loc: 1900
 priority: null
-pr: null
+pr: trails#10888
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

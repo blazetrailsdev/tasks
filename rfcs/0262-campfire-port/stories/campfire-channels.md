@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: Action Cable channels on Solid Cable with their tests"
-status: claimed
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actioncable, solid-cable]
@@ -9,7 +9,7 @@ deps: [campfire-models-rooms-memberships-accounts, campfire-models-users-message
 deps-rfc: []
 est-loc: 460
 priority: null
-pr: null
+pr: trails#10888
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

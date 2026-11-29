@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: User, Message, Push, Session, Sound, Webhook and ApplicationPlatform models with their tests"
-status: claimed
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, activerecord, actiontext]
@@ -9,7 +9,7 @@ deps: [campfire-app-skeleton, platform-agent-port, campfire-lib-rails-ext-and-re
 deps-rfc: []
 est-loc: 1950
 priority: null
-pr: null
+pr: trails#10888
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

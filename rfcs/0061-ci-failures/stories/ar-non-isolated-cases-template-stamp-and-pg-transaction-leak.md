@@ -1,7 +1,7 @@
 ---
 title: "ar-non-isolated-cases-template-stamp-and-pg-transaction-leak"
 status: ready
-updated: 2026-11-28
+updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

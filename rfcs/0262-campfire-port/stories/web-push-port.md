@@ -1,7 +1,7 @@
 ---
 title: "web-push: port the gem"
-status: claimed
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [web-push]
@@ -9,7 +9,7 @@ deps: [jwt-es256-encode, ruby-compat-openssl-kdf-bn-asn1]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#10888
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Page scripts survive Turbo Drive, so their pages drop the reload opt-out"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trailmap#218
 claim: "2026-11-29T00:22:01Z"
 assignee: "e2e-rfc-and-story-pages-under-drive"
 blocked-by: null

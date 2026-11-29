@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: helpers with their tests"
-status: claimed
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actionview]
@@ -9,7 +9,7 @@ deps: [campfire-models-users-messages-push, rails-autolink-port, lexxy-engine-po
 deps-rfc: []
 est-loc: 1260
 priority: null
-pr: null
+pr: trails#10888
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

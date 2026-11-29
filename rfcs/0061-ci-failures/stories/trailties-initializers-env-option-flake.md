@@ -1,7 +1,7 @@
 ---
 title: "Flaky: InitializersTest environment-option test boots a non-development env in CI"
 status: ready
-updated: 2026-11-28
+updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null
 packages: ["trailties"]
