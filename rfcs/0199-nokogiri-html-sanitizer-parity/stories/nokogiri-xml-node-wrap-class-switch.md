@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-wrap-class-switch"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#10892
+claim: "2026-11-29T10:13:41Z"
+assignee: "nokogiri-xml-node-wrap-class-switch"
 blocked-by: null
 closed-reason: null
 ---
