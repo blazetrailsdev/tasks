@@ -27,5 +27,6 @@ Both depend on SQLite's DQS setting (`strict: true` disables double-quoted strin
 
 ## Acceptance criteria
 
+- [ ] Remove the `it.skipIf(runtime() === "bun")` on `select.test.ts` "select with not exists field" and `sqlite3-adapter.test.ts` "strict strings by default and true in database yml" (added by trails#10897), and they pass under `bun --bun`.
 - [ ] Either the bun-sqlite engine honours `strict` (DQS off), or both tests carry the engine guard Rails-runtime-fact tests use, citing root CLAUDE.md § "Runtime facts Node does not expose" once the operator rules it permanent.
 - [ ] The `bun-tests` activerecord shards are green.

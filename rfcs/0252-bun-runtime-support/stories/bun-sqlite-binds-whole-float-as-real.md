@@ -27,5 +27,6 @@ The `bun-tests` CI job (trails#10897, run 46276588943, shard 1) fails under `bun
 
 ## Acceptance criteria
 
+- [ ] Remove the `it.skipIf(runtime() === "bun")` on the two `sqlite3-adapter.integer-bind.trails.test.ts` tests (added by trails#10897), and they pass under `bun --bun`.
 - [ ] The bun-sqlite engine binds a Float / Decimal bind as SQLITE_FLOAT even when whole-valued (and keeps `-0`'s sign), as the other engines do.
 - [ ] Both tests pass in the `bun-tests` activerecord shard.
