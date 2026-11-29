@@ -2,7 +2,7 @@
 title: "ruby-compat: fold numeric-class.ts into numeric.ts by breaking numeric.ts's load cycle"
 status: blocked
 updated: 2026-11-29
-rfc: "0192-package-entry-point-boot-cost"
+rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
 deps: []
