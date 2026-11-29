@@ -1,7 +1,7 @@
 ---
 title: "release-alert-live-preview-check"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []

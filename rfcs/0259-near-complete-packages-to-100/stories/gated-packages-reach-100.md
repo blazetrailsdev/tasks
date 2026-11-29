@@ -7,13 +7,13 @@ packages: [actionmailer, turbo]
 deps: [stub-any-instance-does-not-intercept-js-new, i18n-railtie-initializers-unported]
 deps-rfc: []
 est-loc: 100
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null
 blocked-by: null
 closed-reason: null
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 ## Context

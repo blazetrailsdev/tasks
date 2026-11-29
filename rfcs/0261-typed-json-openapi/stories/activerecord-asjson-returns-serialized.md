@@ -1,7 +1,7 @@
 ---
 title: "activerecord: serializableHash returns Serialized and asJson returns SerializedJson"
-status: in-progress
-updated: 2026-11-28
+status: done
+updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: typed-serialization
 packages: [activerecord]

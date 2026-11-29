@@ -1,7 +1,7 @@
 ---
 title: "Import ActiveStorage models from @blazetrails/activestorage's root, not app/models deep paths"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []

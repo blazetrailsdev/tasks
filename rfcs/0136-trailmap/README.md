@@ -34,7 +34,7 @@ packages:
   - "solid-cable"
 clusters:
   - "website-docs"
-priority: 5
+priority: 3
 ---
 
 # RFC 0136 — trailmap: one application owns the task domain

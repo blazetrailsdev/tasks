@@ -1,7 +1,7 @@
 ---
 title: "e2e drives the RFC and story pages under Turbo Drive: visits, form submits, refusals, Back"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T00:22:01Z"
+assignee: "e2e-rfc-and-story-pages-under-drive"
 blocked-by: null
 closed-reason: null
 ---

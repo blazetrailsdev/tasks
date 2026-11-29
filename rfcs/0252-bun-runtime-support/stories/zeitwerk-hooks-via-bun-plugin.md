@@ -1,7 +1,7 @@
 ---
 title: "Generation-keyed module loader on ProcessAdapter (query-string Bun.plugin onResolve on Bun) so zeitwerk reloads"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: runtime
 packages: [ruby-compat, zeitwerk]
@@ -9,9 +9,9 @@ deps: [runtime-detection-and-bun-process-adapter]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10886
+claim: "2026-11-29T00:28:38Z"
+assignee: "zeitwerk-hooks-via-bun-plugin"
 blocked-by: null
 closed-reason: null
 ---

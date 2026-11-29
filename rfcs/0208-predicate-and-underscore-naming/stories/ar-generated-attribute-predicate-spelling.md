@@ -1,7 +1,7 @@
 ---
 title: "ActiveRecord adopts `has*` generated attribute predicates"
-status: in-progress
-updated: 2026-11-28
+status: done
+updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-generated-predicates
 packages: ["activerecord"]

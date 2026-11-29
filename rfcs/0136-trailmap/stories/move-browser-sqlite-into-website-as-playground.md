@@ -1,7 +1,7 @@
 ---
 title: "move-browser-sqlite-into-website-as-playground"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 est-loc: 400
@@ -11,8 +11,8 @@ deps: []
 deps-rfc: []
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T00:23:27Z"
+assignee: "move-browser-sqlite-into-website-as-playground"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "trailmap imports Attachment, Blob, VariantRecord from @blazetrails/activestorage root"
-status: ready
-updated: 2026-11-28
+status: done
+updated: 2026-11-29
 rfc: "0100-package-size-and-publish-shape"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: ["activestorage-root-exports-blob-and-variant-record"]
 deps-rfc: []
 est-loc: 10
 priority: 3
-pr: null
-claim: null
-assignee: null
+pr: trailmap#217
+claim: "2026-11-29T00:35:45Z"
+assignee: "trailmap-imports-activestorage-models-from-root"
 blocked-by: null
 closed-reason: null
 ---

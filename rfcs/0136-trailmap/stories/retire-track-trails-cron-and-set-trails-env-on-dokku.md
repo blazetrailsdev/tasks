@@ -1,7 +1,7 @@
 ---
 title: "After the npm switch: set TRAILS_ENV=production on dokku and remove the track-trails cron entry"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []

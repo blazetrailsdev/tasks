@@ -1,7 +1,7 @@
 ---
 title: "A stalled web process yields a trailmap error page and a Bugsink event, not nginx's bare 504"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []

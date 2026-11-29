@@ -1,7 +1,7 @@
 ---
 title: "i18n-railtie-initializers-unported"
-status: blocked
-updated: 2026-11-19
+status: closed
+updated: 2026-11-29
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -14,8 +14,8 @@ priority: 6
 pr: null
 claim: "2026-11-19T19:16:54Z"
 assignee: "i18n-railtie-initializers-unported"
-blocked-by: "waits on finisher-awaits-async-load-hooks: initialize_i18n is async (setLoadPath, Path#existent) and runLoadHooks drops hook promises"
-closed-reason: null
+blocked-by: null
+closed-reason: "Delivered: trails#10620 ported I18n::Railtie.initialize_i18n; origin/main packages/trailties/lib/trailties/i18n.ts now has eagerLoadNamespaces.push(I18n) (:60), beforeEagerLoad/afterInitialize hooks (:62,:66), initializeI18n, setupRaiseOnMissingTranslationsConfig, includeFallbacksModule, initFallbacks, validateFallbacks, watchedDirsWithExtensions. Blockers finisher-awaits-async-load-hooks (trails#10385) and i18n-backend-fallbacks (trails#10359) both done."
 ---
 
 ## Context

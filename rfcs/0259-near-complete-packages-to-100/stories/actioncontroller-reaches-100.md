@@ -1,6 +1,6 @@
 ---
 title: "actioncontroller: reach 100% on parity"
-status: blocked
+status: ready
 rfc: "0259-near-complete-packages-to-100"
 cluster: rails-core
 packages: [actionpack]
@@ -11,13 +11,13 @@ deps:
   - action-pack-assertions-port-render-file-tests-and-park-the-builder-three
 deps-rfc: []
 est-loc: 300
-priority: null
-pr: trails#10707
-claim: "2026-11-24T17:46:52Z"
-assignee: "migrate-actionpack-off-the-ruby-compat-barrel"
-blocked-by: "remaining 5 skips depend on deps: port-did-you-mean-correctable-onto-name-error, routes-helpers-with-records-subclass-include-in-ancestry, helper-name-error-has-no-did-you-mean, action-pack-assertions-port-render-file-tests-and-park-the-builder-three; progress shipped in trails#10707"
+priority: 1
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 ## Context

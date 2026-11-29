@@ -1,9 +1,9 @@
 ---
 rfc: "0100-package-size-and-publish-shape"
 title: "Package size, publish shape and release process"
-status: active
+status: closed
 created: 2026-08-11
-updated: 2026-11-23
+updated: 2026-11-29
 owner: "@deanmarano"
 packages:
   - "activerecord"

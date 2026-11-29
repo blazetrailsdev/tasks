@@ -1,7 +1,7 @@
 ---
 title: "Importing the activestorage root before the engine memoizes Blob.tableName without the active_storage_ prefix"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []

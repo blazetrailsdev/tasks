@@ -1,7 +1,7 @@
 ---
 title: "stub-any-instance-does-not-intercept-js-new"
-status: in-progress
-updated: 2026-11-28
+status: done
+updated: 2026-11-29
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "The trailmap image runs its compiled dist/ under plain node, with no tsx or typescript at run time"
 status: ready
-updated: 2026-11-26
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []
