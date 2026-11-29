@@ -2,7 +2,7 @@
 title: "Writebook is the first adopter of @blazetrails/app-parity"
 status: draft
 updated: 2026-11-29
-rfc: "0000-app-parity-for-rails-apps"
+rfc: "0263-app-parity-for-rails-apps"
 cluster: adopters
 packages: [app-parity]
 deps: [report-and-floors]

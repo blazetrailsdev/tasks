@@ -2,7 +2,7 @@
 title: "Map a Rails app's Gemfile.lock to trails packages"
 status: draft
 updated: 2026-11-29
-rfc: "0000-app-parity-for-rails-apps"
+rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-surfaces
 packages: [app-parity]
 deps: [app-parity-package]

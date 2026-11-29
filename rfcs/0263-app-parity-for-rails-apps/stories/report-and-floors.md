@@ -2,7 +2,7 @@
 title: "Unified report, JSON output and CI floors across surfaces"
 status: draft
 updated: 2026-11-29
-rfc: "0000-app-parity-for-rails-apps"
+rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-app-core
 packages: [app-parity]
 deps: [app-parity-package, models-macro-surface, schema-compare, gem-dependency-map]

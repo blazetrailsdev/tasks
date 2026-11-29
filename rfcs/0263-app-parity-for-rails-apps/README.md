@@ -1,5 +1,5 @@
 ---
-rfc: "0000-app-parity-for-rails-apps"
+rfc: "0263-app-parity-for-rails-apps"
 title: "App parity: compare an existing Rails app with its trails port"
 status: draft
 created: 2026-11-29
@@ -18,7 +18,7 @@ clusters:
   - scaffold
 ---
 
-# RFC — App parity: compare an existing Rails app with its trails port
+# RFC 0263 — App parity: compare an existing Rails app with its trails port
 
 ## Summary
 
