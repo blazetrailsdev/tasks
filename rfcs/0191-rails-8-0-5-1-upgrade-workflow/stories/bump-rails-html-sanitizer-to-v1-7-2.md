@@ -1,6 +1,6 @@
 ---
 title: "Bump rails-html-sanitizer from v1.6.2 to v1.7.2, the floor actionview 8.0.5.2's gemspec requires"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: post-flip

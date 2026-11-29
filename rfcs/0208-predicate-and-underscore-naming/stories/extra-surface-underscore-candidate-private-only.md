@@ -1,7 +1,7 @@
 ---
 title: "Offer the `_` name candidate only for Ruby-private methods"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-underscore-burndown
 packages: ["scripts", "activerecord"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T21:57:21Z"
+assignee: "extra-surface-underscore-candidate-private-only"
 blocked-by: null
 closed-reason: null
 ---

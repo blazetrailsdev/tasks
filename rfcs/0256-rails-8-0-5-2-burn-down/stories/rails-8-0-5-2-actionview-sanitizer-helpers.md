@@ -1,6 +1,6 @@
 ---
 title: "Burn down actionview (sanitizer-helpers) from rails v8.0.2 to v8.0.5.2"
-status: ready
+status: in-progress
 rfc: "0256-rails-8-0-5-2-burn-down"
 cluster: burn-down
 packages: ["actionview"]
@@ -9,12 +9,12 @@ deps:
 deps-rfc: []
 est-loc: 85
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10917
+claim: "2026-11-29T21:33:13Z"
+assignee: "rails-8-0-5-2-actionview-sanitizer-helpers"
 blocked-by: null
 closed-reason: null
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 ## Context

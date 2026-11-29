@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: pair routes with each action's render({ json }) types and emit a document with inline schemas"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: openapi

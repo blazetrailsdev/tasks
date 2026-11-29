@@ -1,6 +1,6 @@
 ---
 title: "generated-app-scaffold-views-need-prepare-rerun"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 4
-pr: null
-claim: null
-assignee: null
+pr: trails#10916
+claim: "2026-11-29T21:28:38Z"
+assignee: "generated-app-scaffold-views-need-prepare-rerun"
 blocked-by: null
 closed-reason: null
 ---

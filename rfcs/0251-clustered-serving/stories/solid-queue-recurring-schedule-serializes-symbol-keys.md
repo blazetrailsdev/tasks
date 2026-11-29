@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-recurring-schedule-serializes-symbol-keys"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0251-clustered-serving"
 cluster: null
