@@ -86,7 +86,7 @@ for a migration tool, and it keeps the tool safe to run on untrusted checkouts
 | `api`    | `def`s and `scope`s per file (today's `parity:app`)                                                                     | TS members at `rubyFileToTs` paths              | missing methods                                       |
 | `tests`  | Minitest `test "…"` / `def test_*`                                                                                      | Vitest `it` / `test` titles                     | missing tests                                         |
 | `models` | associations, validations, callbacks, `scope`, `enum`, `delegate`, attachments, `store`, `serialize`, included concerns | the same declarations in trails models          | missing, extra and option-mismatched macros per model |
-| `schema` | `db/schema.rb` (Prism); `structure.sql` when both sides dump one                                                        | the port's `db/schema.ts` (`ar db:schema:dump`) | tables, columns, types, null/default, indexes, FKs    |
+| `schema` | `db/schema.rb` (Prism)                                                                                                  | the port's `db/schema.ts` (`ar db:schema:dump`) | tables, columns, types, null/default, indexes, FKs    |
 | `deps`   | `Gemfile.lock`                                                                                                          | a gem → `@blazetrails/*` registry (shipped)     | ported / framework / not-needed / unported, drift     |
 
 `models` compares literal option values after camelCase mapping. A non-literal
@@ -134,6 +134,9 @@ adopter once its port has models.
   belongs in its own RFC once the static surfaces exist.
 - **Views, jobs, mailers, and running the Rails test suite against the port:**
   left out of v1 by decision. The `tests` surface counts names only.
+- **`structure.sql` apps:** the trails side only dumps `db/schema.ts`, so there
+  is nothing equivalent to diff. `init` disables the `schema` surface for such an
+  app and says so.
 - **RSpec:** `spec/` is detected and the `tests` surface is turned off. Mapping
   RSpec onto Vitest titles is a follow-up (Open question 2).
 - **Call-set / argument parity for app code:** that is `parity:api`'s job, and

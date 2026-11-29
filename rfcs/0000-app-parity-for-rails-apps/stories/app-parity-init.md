@@ -22,6 +22,6 @@ A user with a Rails app and an empty or partial trails port needs a config befor
 
 ## Acceptance criteria
 
-- [ ] `trails parity init --rails <path>` detects `db/schema.rb` vs `structure.sql`, `Gemfile.lock`, `app/`, `lib/`, `test/` vs `spec/`, and writes `parity.config.ts` with the surfaces that apply.
+- [ ] `trails parity init --rails <path>` detects `db/schema.rb` vs `structure.sql`, `Gemfile.lock`, `app/`, `lib/`, `test/` vs `spec/`, and writes `parity.config.ts` with the surfaces that apply (`schema` is left off for a `structure.sql` app).
 - [ ] Re-running does not overwrite an edited config without `--force`.
 - [ ] `spec/` (RSpec) is detected and the tests surface is disabled with a note pointing to the open question in the RFC.

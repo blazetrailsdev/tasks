@@ -22,7 +22,7 @@ A port is only drop-in if it reads the same database. Nothing compares the Rails
 
 ## Acceptance criteria
 
-- [ ] A `schema` surface parses `db/schema.rb` statically with Prism (`create_table`, `t.<type>`, `add_index`, `add_foreign_key`, `create_join_table`, `enable_extension`, `version:`). `db/structure.sql` is supported by diffing the port's `structure.sql` dump if present; otherwise reported as unsupported.
+- [ ] A `schema` surface parses `db/schema.rb` statically with Prism (`create_table`, `t.<type>`, `add_index`, `add_foreign_key`, `create_join_table`, `enable_extension`, `version:`). An app using `db/structure.sql` gets a one-line "schema surface unsupported (structure.sql)" result, not an error (see RFC Non-goals).
 - [ ] The trails side is `db/schema.ts`, the `Schema.define(...)` file `ar db:schema:dump` (`packages/activerecord-cli/lib/cli.ts`) writes, read with the existing `packages/activerecord-cli/lib/tsc-wrapper/schema-ts-parser.ts` (extend it for any field it drops, e.g. FKs). Both sides are declarative dumps, not live databases; no new dump format.
 - [ ] Reports per table: missing/extra tables, columns, type, `null`, `default`, `limit`/`precision`/`scale`, indexes (columns, `unique`, `where`), foreign keys; and the schema `version`.
 - [ ] Ordering differences are not mismatches.
