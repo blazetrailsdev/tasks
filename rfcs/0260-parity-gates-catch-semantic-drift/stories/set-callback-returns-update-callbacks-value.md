@@ -1,6 +1,6 @@
 ---
 title: "set_callback returns __update_callbacks' value, so callback hooks return it"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null

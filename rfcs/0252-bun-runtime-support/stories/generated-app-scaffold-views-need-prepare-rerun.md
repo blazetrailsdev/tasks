@@ -1,6 +1,6 @@
 ---
 title: "generated-app-scaffold-views-need-prepare-rerun"
-status: in-progress
+status: ready
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 4
-pr: trails#10909
-claim: "2026-11-29T17:47:30Z"
-assignee: "bun-sqlite-binds-whole-float-as-real"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Label every TS declaration with its naming shape"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: naming-shape-gate
 packages: ["scripts"]
@@ -9,9 +9,9 @@ deps: ["rails-api-records-class-ivars"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10911
+claim: "2026-11-29T18:28:40Z"
+assignee: "naming-shape-labels-in-extract-ts-api"
 blocked-by: null
 closed-reason: null
 ---

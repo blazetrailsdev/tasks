@@ -1,6 +1,6 @@
 ---
 title: "The Ruby API manifest records each class's class-side ivars"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null

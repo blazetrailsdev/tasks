@@ -1,6 +1,6 @@
 ---
 title: "Thor register_options_relation_for and its exclusive/at_least_one callers return Rails' value"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
