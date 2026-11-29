@@ -23,6 +23,6 @@ The "port from scratch" half of this RFC: use the same extraction to generate a 
 ## Acceptance criteria
 
 - [ ] `trails parity scaffold` writes, for every Ruby file the report lists as missing, a TS file at the `rubyFileToTs` path: models with their associations/validations/scopes/enums declared and method bodies as `throw new NotImplementedError("<ruby file>:<line>")` stubs.
-- [ ] The trails schema file is generated from `db/schema.rb`, so the schema surface starts at 100%.
+- [ ] `db/schema.ts` (the same `Schema.define` format `ar db:schema:dump` writes) is generated from `db/schema.rb`, so the schema surface starts at 100%.
 - [ ] Existing files are never overwritten; the command is re-runnable and only fills gaps.
-- [ ] After scaffolding a fresh copy of writebook, `trails-parity` models and schema surfaces report 100% present (bodies are not scored), and the app typechecks.
+- [ ] After scaffolding into an empty port directory pointed at `vendor/writebook/v1.2.9`, `trails-parity` models and schema surfaces report 100% present (bodies are not scored), and the app typechecks.

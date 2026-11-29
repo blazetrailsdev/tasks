@@ -5,7 +5,7 @@ updated: 2026-11-29
 rfc: "0000-app-parity-for-rails-apps"
 cluster: adopters
 packages: [website, app-parity]
-deps: [writebook-adopts-app-parity, app-parity-init]
+deps: [writebook-adopts-app-parity, app-parity-init, port-scaffold]
 deps-rfc: []
 est-loc: 200
 priority: null

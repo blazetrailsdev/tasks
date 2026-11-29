@@ -1,13 +1,13 @@
 ---
-title: "Score the model macro surface: associations, validations, callbacks, scopes, enums"
+title: "Read model macros from trails models and diff them against the Ruby side"
 status: draft
 updated: 2026-11-29
 rfc: "0000-app-parity-for-rails-apps"
 cluster: parity-surfaces
 packages: [app-parity, activerecord]
-deps: [app-parity-package]
+deps: [app-parity-package, models-ruby-macro-extract]
 deps-rfc: []
-est-loc: 450
+est-loc: 350
 priority: null
 pr: null
 claim: null
@@ -22,8 +22,7 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- [ ] The Ruby extractor records, per model class, each `has_many` / `has_one` / `belongs_to` / `has_and_belongs_to_many` (name + option keys/values that are literals), `validates*` / `validate`, `before_*`/`after_*`/`around_*` callbacks, `scope`, `enum`, `delegate`, `has_secure_password`, `has_one_attached`/`has_many_attached`, `has_rich_text`, `store`/`store_accessor`, `serialize`, and `include`d concerns.
-- [ ] The TS side reads the same declarations from trails model classes (`this.hasMany("…", {…})`, `static { … }` blocks, `this.validates(…)`), reusing activerecord's own DSL names.
+- [ ] The TS side reads the same declarations **statically** with the TypeScript compiler API (as `tsDeclaredMembers` in `app-compare.ts` already does): `this.hasMany("…", {…})` and friends inside `static { … }` blocks and static initializers, matched by activerecord's own DSL names. Models are never imported or run, mirroring the never-booted Rails side.
 - [ ] A new `models` surface reports per model: missing, extra, and option-mismatched macros (e.g. `dependent: :destroy` vs none). Option keys are compared after camelCase mapping.
 - [ ] A non-literal option (a lambda, a constant) is compared by presence only and flagged as such.
 - [ ] Writebook's models score is recorded in the PR.

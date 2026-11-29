@@ -25,4 +25,5 @@ Writebook already has `parity:app` (trails#10907) and two pending 0142 stories: 
 - [ ] `examples/electron-writebook/parity.config.ts` points at `vendor/writebook/v1.2.9` and enables `api`, `tests`, `models`, `schema`, `deps`.
 - [ ] `pnpm parity:app writebook` becomes a thin alias for `trails-parity --config examples/electron-writebook/parity.config.ts`; the `APPS` constant is deleted.
 - [ ] The CI step from `0142-trailties-surfaced-deviations/writebook-parity-app-in-ci` uses the package's floors (land that story against the package, or update its step here if it merged first).
+- [ ] It runs in the CI job that populates `vendor/` (the Rails API/Test Comparison job), not Unit Tests; that job installs Ruby ≥ 3.3 with `prism` (add the setup step if missing), so all five surfaces run there.
 - [ ] Every new models/schema mismatch is converged or filed as a story; none is floored away.

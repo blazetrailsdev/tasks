@@ -5,7 +5,7 @@ updated: 2026-11-29
 rfc: "0000-app-parity-for-rails-apps"
 cluster: parity-app-core
 packages: [app-parity]
-deps: [report-and-floors]
+deps: [app-parity-package]
 deps-rfc: []
 est-loc: 200
 priority: null

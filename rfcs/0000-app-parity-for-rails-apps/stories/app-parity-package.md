@@ -26,4 +26,5 @@ closed-reason: null
 - [ ] The app is described by a `parity.config.ts` (`defineParityConfig({ rails: { root }, port: { root }, surfaces })`) in the trails app, not by a repo constant. `rails.root` is any path on disk (a sibling checkout), not only `vendor/`.
 - [ ] Bin `trails-parity` (and `trails parity` through the trailties command loader) runs `api` and `tests` against that config with today's output and `--json`.
 - [ ] Ruby side needs only `ruby` ≥ 3.3 with `prism`; no Bundler install of the Rails app and no boot. A missing Ruby fails with one clear line.
+- [ ] The package is public (`publishConfig.access: public`, `files` include the `.rb` extractor) and passes `scripts/package-publish-shape.test.ts`, so `release.yml`'s `pnpm -r publish` ships it with the lockstep version; the dry-run publish on the PR lists it.
 - [ ] `pnpm parity:app writebook` output is byte-identical before and after.

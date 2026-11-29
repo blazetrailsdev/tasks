@@ -81,17 +81,22 @@ for a migration tool, and it keeps the tool safe to run on untrusted checkouts
 
 ### Surfaces
 
-| Surface  | Ruby side                                                                                                               | trails side                                 | Reports                                               |
-| -------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
-| `api`    | `def`s and `scope`s per file (today's `parity:app`)                                                                     | TS members at `rubyFileToTs` paths          | missing methods                                       |
-| `tests`  | Minitest `test "…"` / `def test_*`                                                                                      | Vitest `it` / `test` titles                 | missing tests                                         |
-| `models` | associations, validations, callbacks, `scope`, `enum`, `delegate`, attachments, `store`, `serialize`, included concerns | the same declarations in trails models      | missing, extra and option-mismatched macros per model |
-| `schema` | `db/schema.rb` (Prism); `structure.sql` when both sides dump one                                                        | the port's `db:schema:dump` output          | tables, columns, types, null/default, indexes, FKs    |
-| `deps`   | `Gemfile.lock`                                                                                                          | a gem → `@blazetrails/*` registry (shipped) | ported / framework / not-needed / unported, drift     |
+| Surface  | Ruby side                                                                                                               | trails side                                     | Reports                                               |
+| -------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------- |
+| `api`    | `def`s and `scope`s per file (today's `parity:app`)                                                                     | TS members at `rubyFileToTs` paths              | missing methods                                       |
+| `tests`  | Minitest `test "…"` / `def test_*`                                                                                      | Vitest `it` / `test` titles                     | missing tests                                         |
+| `models` | associations, validations, callbacks, `scope`, `enum`, `delegate`, attachments, `store`, `serialize`, included concerns | the same declarations in trails models          | missing, extra and option-mismatched macros per model |
+| `schema` | `db/schema.rb` (Prism); `structure.sql` when both sides dump one                                                        | the port's `db/schema.ts` (`ar db:schema:dump`) | tables, columns, types, null/default, indexes, FKs    |
+| `deps`   | `Gemfile.lock`                                                                                                          | a gem → `@blazetrails/*` registry (shipped)     | ported / framework / not-needed / unported, drift     |
 
 `models` compares literal option values after camelCase mapping. A non-literal
 option, such as a lambda or a constant, is compared by presence only and flagged.
-The `deps` registry is generated from `vendor/sources.ts` and package metadata
+The trails schema side is `db/schema.ts`, the `Schema.define` file activerecord-cli's
+`ar db:schema:dump` already writes (e.g. `examples/electron-writebook/db/schema.ts`)
+and `packages/activerecord-cli/lib/tsc-wrapper/schema-ts-parser.ts` already parses;
+no new dump format is needed.
+
+The `deps` registry is generated from each package's existing `mirrors` field and `vendor/sources.ts`
 at release time and shipped as JSON, so the report works offline and matches the
 installed version.
 
@@ -153,22 +158,23 @@ adopter once its port has models.
 ## Rollout
 
 1. Core — `app-parity-package`
-2. Surfaces (parallel) — `models-macro-surface`, `schema-compare`, `gem-dependency-map`
-3. Report — `report-and-floors`, `app-parity-init`
-4. Adopters — `writebook-adopts-app-parity`, `app-parity-guide`
+2. Surfaces (parallel) — `models-ruby-macro-extract` → `models-macro-surface`, `schema-compare`, `gem-dependency-map`
+3. Report — `report-and-floors`; `app-parity-init` (parallel with phase 2)
+4. Adopters — `writebook-adopts-app-parity`
 5. Scaffold — `port-scaffold`
+6. Docs — `app-parity-guide`
 
 ## Verification
 
-- Writebook runs all five surfaces in CI with floors set, and the `APPS`
+- Writebook runs all five surfaces in CI (the vendor-populating Rails comparison job, which has Ruby + Prism) with floors set, and the `APPS`
   constant is gone.
 - A fresh `npm i -D @blazetrails/app-parity` in an app outside the monorepo,
   pointed at a Rails checkout, produces the report with only `ruby` + `prism`
   installed.
-- `trails parity scaffold` on a clean copy of Writebook gives 100% on `models`
+- `trails parity scaffold` into an empty port directory pointed at
+  `vendor/writebook/v1.2.9` gives 100% on `models`
   and `schema`, and the result typechecks.
-- `deps` on the Writebook and Campfire lockfiles lists exactly the gems RFC 0262
-  marks unported.
+- `deps` on the Campfire lockfile: every gem in RFC 0262's §Gems ported as packages table (cluster `campfire-deps`) is classified `ported` once its story is `done` and `unported` before, and no other direct dependency of Campfire is `unported`.
 
 ## Open questions
 
@@ -187,15 +193,17 @@ adopter once its port has models.
 | Story                         | Est. LOC | Deps                                                                                 |
 | ----------------------------- | -------- | ------------------------------------------------------------------------------------ |
 | `app-parity-package`          | 400      | —                                                                                    |
-| `models-macro-surface`        | 450      | `app-parity-package`                                                                 |
+| `models-ruby-macro-extract`   | 250      | `app-parity-package`                                                                 |
+| `models-macro-surface`        | 350      | `app-parity-package`, `models-ruby-macro-extract`                                    |
 | `schema-compare`              | 400      | `app-parity-package`                                                                 |
 | `gem-dependency-map`          | 350      | `app-parity-package`                                                                 |
 | `report-and-floors`           | 250      | `app-parity-package`, `models-macro-surface`, `schema-compare`, `gem-dependency-map` |
-| `app-parity-init`             | 200      | `report-and-floors`                                                                  |
+| `app-parity-init`             | 200      | `app-parity-package`                                                                 |
 | `writebook-adopts-app-parity` | 120      | `report-and-floors`; RFC 0142                                                        |
-| `app-parity-guide`            | 200      | `writebook-adopts-app-parity`, `app-parity-init`                                     |
+| `app-parity-guide`            | 200      | `writebook-adopts-app-parity`, `app-parity-init`, `port-scaffold`                    |
 | `port-scaffold`               | 500      | `models-macro-surface`, `schema-compare`, `app-parity-init`                          |
 
 ## Changelog
 
 - 2026-11-29: initial RFC
+- 2026-11-29: review — schema side is `db/schema.ts`; registry from `mirrors`; publish via `release.yml`; split models extractors; dep/phase fixes; CI job for Writebook
