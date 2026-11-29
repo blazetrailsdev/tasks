@@ -1,0 +1,33 @@
+---
+title: "solid-queue-recurring-schedule-serializes-symbol-keys"
+status: draft
+updated: 2026-11-29
+rfc: "0251-clustered-serving"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+In a forked Solid Queue supervisor booted from the test dummy app
+(`packages/solid-queue/test/support/dummy/config/recurring.yml`), every
+scheduler thread dies with
+`ActiveJob::SerializationError: Can't serialize a Hash with reserved key "_aj_symbol_keys"`
+while enqueueing a recurring task. Seen running
+`packages/solid-queue/test/integration/puma/` without `SOLID_QUEUE_SKIP_RECURRING`.
+Rails' Puma plugin tests (`vendor/solid_queue/v1.7.2/test/integration/puma/plugin_testing.rb:31`)
+wait for 5 registered processes, scheduler included.
+
+## Acceptance criteria
+
+- [ ] Recurring task arguments round-trip through the fork, and the scheduler enqueues without raising.
+- [ ] `packages/solid-queue/test/support/plugin-testing.ts` drops `SOLID_QUEUE_SKIP_RECURRING` and waits for 5 processes as Rails does.
