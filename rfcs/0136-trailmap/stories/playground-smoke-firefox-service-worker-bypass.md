@@ -2,7 +2,7 @@
 title: "playground-smoke-firefox-service-worker-bypass"
 status: blocked
 updated: 2026-11-27
-rfc: "0247-website-refresh"
+rfc: "0136-trailmap"
 cluster: null
 packages: []
 deps: []
