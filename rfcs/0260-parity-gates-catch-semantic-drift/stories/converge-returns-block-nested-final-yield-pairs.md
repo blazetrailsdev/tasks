@@ -1,6 +1,6 @@
 ---
 title: "converge-returns-block-nested-final-yield-pairs"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null

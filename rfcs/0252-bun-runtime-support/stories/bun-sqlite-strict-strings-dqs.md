@@ -1,6 +1,6 @@
 ---
 title: "bun-sqlite-strict-strings-dqs"
-status: draft
+status: in-progress
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: null
@@ -8,10 +8,10 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
-pr: null
-claim: null
-assignee: null
+priority: 2
+pr: trails#10909
+claim: "2026-11-29T17:47:30Z"
+assignee: "bun-sqlite-binds-whole-float-as-real"
 blocked-by: null
 closed-reason: null
 ---

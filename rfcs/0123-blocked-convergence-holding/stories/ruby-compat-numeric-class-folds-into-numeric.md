@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: fold numeric-class.ts into numeric.ts by breaking numeric.ts's load cycle"
-status: blocked
+status: closed
 updated: 2026-11-29
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-29T04:58:37Z"
 assignee: "ruby-compat-numeric-class-folds-into-numeric"
-blocked-by: "operator decision: numeric.ts imports object.ts (rbObjClassname/rbBuiltinClassName/rbInspect/toS), and object.ts -> enumerable.ts -> rational.ts reads rbCNumeric in an extends at load, so folding numeric-class.ts into numeric.ts TDZs with numeric.js as entry. Breaking object->rational leaves Rational unloaded for object-only consumers (numericMul's x instanceof Rational throws); a call-time seat for object.ts functions is the retired slot shape. Needs a ruling on which shape (operator chose block, 2026-11-29)."
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: numeric.ts cannot hold rbCNumeric without a regression. Every path out of its load cycle fails: cutting object.ts -> rational.ts (TopLevel seats) makes numericMul(2, 3) throw for object.js/numeric.js-only consumers; a call-time slot for object.ts readers is the retired shape and spreads to string/support, range, comparable, rb-equal. A zero-import leaf defining Numeric before Rational's extends is required, which numeric-class.ts already is (prototyped 2026-11-29)."
 ---
 
 ## Context

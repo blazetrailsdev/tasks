@@ -1,6 +1,6 @@
 ---
 title: "Burn down returns-block-mark: return the block's value where Rails does"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null

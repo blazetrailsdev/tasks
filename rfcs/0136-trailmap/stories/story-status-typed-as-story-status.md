@@ -1,6 +1,6 @@
 ---
 title: "Story.status typed as StoryStatus so verbs pass it to from: without a cast"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null

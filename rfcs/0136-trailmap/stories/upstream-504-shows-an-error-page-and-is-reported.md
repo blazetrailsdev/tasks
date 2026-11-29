@@ -1,6 +1,6 @@
 ---
 title: "A stalled web process yields a trailmap error page and a logged record, not nginx's bare 504"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Typed serialize methods: admits Base-declared readers such as signed_id"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null

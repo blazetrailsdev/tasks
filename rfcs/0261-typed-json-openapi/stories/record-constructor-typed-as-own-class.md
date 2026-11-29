@@ -1,6 +1,6 @@
 ---
 title: "record-constructor-typed-as-own-class"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null

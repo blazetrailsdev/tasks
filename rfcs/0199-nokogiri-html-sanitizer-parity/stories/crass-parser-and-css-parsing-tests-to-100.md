@@ -1,6 +1,6 @@
 ---
 title: "crass-parser-and-css-parsing-tests-to-100"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: 3
-pr: null
+pr: trails#10908
 claim: "2026-11-29T16:58:45Z"
 assignee: "html-sanitizer-rails-api-test-names"
 blocked-by: null
