@@ -5,7 +5,8 @@ updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null
 packages: []
-deps: []
+deps:
+  - record-constructor-typed-as-own-class
 deps-rfc: []
 est-loc: null
 priority: null
