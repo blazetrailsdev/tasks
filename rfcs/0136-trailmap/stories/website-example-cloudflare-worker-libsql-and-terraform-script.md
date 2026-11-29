@@ -2,7 +2,7 @@
 title: "Cloudflare Workers example: libSQL arm and a Terraform-managed Worker script"
 status: ready
 updated: 2026-11-21
-rfc: "0247-website-refresh"
+rfc: "0136-trailmap"
 cluster: null
 packages: ["activerecord"]
 deps: ["libsql-remote-adapter-native-addon-not-worker-capable"]
