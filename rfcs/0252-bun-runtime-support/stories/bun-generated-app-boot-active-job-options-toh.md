@@ -32,4 +32,4 @@ Bun resolves activejob from `lib/base.ts` (source) while trailties runs from `di
 ## Acceptance criteria
 
 - [ ] A generated app boots under Bun (`bun bin/trails runner 'console.log(1)'` exits 0).
-- [ ] Under Bun, an edited `app/models` file reloads in development through `ProcessAdapter.registerGenerationalLoader`.
+- [ ] Under Bun, the generated app autoloads `app/models`, and an edited model reloads in development through `ProcessAdapter.registerGenerationalLoader`.
