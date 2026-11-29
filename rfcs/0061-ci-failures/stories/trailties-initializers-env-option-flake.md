@@ -1,6 +1,6 @@
 ---
 title: "Flaky: InitializersTest environment-option test boots a non-development env in CI"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10901
+claim: "2026-11-29T15:11:16Z"
+assignee: "ar-non-isolated-cases-template-stamp-and-pg-transaction-leak"
 blocked-by: null
 closed-reason: null
 ---

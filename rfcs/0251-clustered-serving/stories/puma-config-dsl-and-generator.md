@@ -1,6 +1,6 @@
 ---
 title: "config/puma.ts: the puma.rb DSL on the cluster, and the generator template"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0251-clustered-serving"
 cluster: config

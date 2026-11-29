@@ -1,6 +1,6 @@
 ---
 title: "The trailmap image runs its compiled dist/ under plain node, with no tsx or typescript at run time"
-status: ready
+status: blocked
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -11,9 +11,9 @@ deps-rfc:
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-11-29T15:28:27Z"
+assignee: "image-runs-compiled-dist-without-tsx"
+blocked-by: "installed trails 0.1.0-alpha0.3 still finds config.ts (trailties dist/application.js:109, commands/server.js:154); waits on RFC 0258 (tasks#376) and a re-vendor"
 closed-reason: null
 ---
 

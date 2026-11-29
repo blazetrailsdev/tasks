@@ -1,7 +1,7 @@
 ---
 title: "playground-preview-shows-500-page"
 status: ready
-updated: 2026-11-27
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 est-loc: 150

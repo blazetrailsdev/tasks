@@ -1,6 +1,6 @@
 ---
 title: "playground-tab-shows-hosted-app-title"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -11,7 +11,7 @@ deps:
   - move-browser-sqlite-into-website-as-playground
 deps-rfc: []
 priority: null
-pr: null
+pr: trails#10900
 claim: "2026-11-29T14:53:18Z"
 assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null

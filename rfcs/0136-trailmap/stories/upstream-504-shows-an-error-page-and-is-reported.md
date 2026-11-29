@@ -1,6 +1,6 @@
 ---
 title: "A stalled web process yields a trailmap error page and a Bugsink event, not nginx's bare 504"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#221
+claim: "2026-11-29T15:28:27Z"
+assignee: "image-runs-compiled-dist-without-tsx"
 blocked-by: null
 closed-reason: null
 ---

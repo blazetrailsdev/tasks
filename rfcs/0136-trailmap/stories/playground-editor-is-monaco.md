@@ -1,6 +1,6 @@
 ---
 title: "playground-editor-is-monaco"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -11,7 +11,7 @@ deps:
   - move-browser-sqlite-into-website-as-playground
 deps-rfc: []
 priority: null
-pr: null
+pr: trails#10902
 claim: "2026-11-29T14:53:05Z"
 assignee: "app-only-browser-sqlite-example"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "typed-asjson-allows-model-overrides"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null

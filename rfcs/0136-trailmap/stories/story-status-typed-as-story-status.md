@@ -1,6 +1,6 @@
 ---
 title: "Story.status typed as StoryStatus so verbs pass it to from: without a cast"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#221
+claim: "2026-11-29T15:28:27Z"
+assignee: "image-runs-compiled-dist-without-tsx"
 blocked-by: null
 closed-reason: null
 ---

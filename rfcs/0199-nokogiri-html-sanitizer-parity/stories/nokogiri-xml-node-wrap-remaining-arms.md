@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-wrap-remaining-arms"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 3
 pr: null
 claim: null
 assignee: null
