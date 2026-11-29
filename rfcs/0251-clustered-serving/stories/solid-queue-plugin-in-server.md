@@ -1,6 +1,6 @@
 ---
 title: "Port Solid Queue's Puma plugin onto the cluster primary"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0251-clustered-serving"
 cluster: plugins

@@ -1,6 +1,6 @@
 ---
 title: "Extract the browser runtime into @blazetrails/browser-runtime; examples/browser-sqlite owns the blog and depends on no website code"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T22:58:27Z"
+assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null
 closed-reason: null
 ---

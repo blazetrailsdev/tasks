@@ -1,6 +1,6 @@
 ---
 title: "ar-non-isolated-cases-template-stamp-and-pg-transaction-leak"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10919
+claim: "2026-11-29T22:13:39Z"
+assignee: "ar-non-isolated-cases-template-stamp-and-pg-transaction-leak"
 blocked-by: null
 closed-reason: null
 ---

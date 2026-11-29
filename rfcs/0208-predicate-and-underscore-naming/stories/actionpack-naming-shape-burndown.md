@@ -1,6 +1,6 @@
 ---
 title: "Burn down actionpack naming-shape debt and enroll it in the gate"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: cross-package-burndown
@@ -9,7 +9,7 @@ deps: ["naming-shape-merge-base-gate"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#10918
 claim: "2026-11-29T21:57:21Z"
 assignee: "extra-surface-underscore-candidate-private-only"
 blocked-by: null

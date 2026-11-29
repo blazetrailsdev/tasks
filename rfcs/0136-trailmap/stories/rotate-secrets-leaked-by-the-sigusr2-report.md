@@ -1,6 +1,6 @@
 ---
 title: "Rotate the secrets the 2026-11-28 SIGUSR2 report wrote to dokku logs"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 10
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T22:58:27Z"
+assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null
 closed-reason: null
 ---

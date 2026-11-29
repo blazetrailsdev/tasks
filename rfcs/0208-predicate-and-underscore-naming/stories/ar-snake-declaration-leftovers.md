@@ -1,6 +1,6 @@
 ---
 title: "Camel-case AR's snake_case declaration names"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-underscore-burndown
@@ -9,7 +9,7 @@ deps: ["naming-shape-merge-base-gate"]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#10918
 claim: "2026-11-29T21:57:21Z"
 assignee: "extra-surface-underscore-candidate-private-only"
 blocked-by: null
