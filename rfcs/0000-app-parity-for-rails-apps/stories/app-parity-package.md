@@ -1,0 +1,29 @@
+---
+title: "Lift parity:app into a publishable @blazetrails/app-parity package"
+status: draft
+updated: 2026-11-29
+rfc: "0000-app-parity-for-rails-apps"
+cluster: parity-app-core
+packages: [app-parity]
+deps: []
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`scripts/parity/app-compare/` (trails#10907) is the only app-shaped parity tool. It is hard-wired to `APPS` (`writebook` → `vendor/writebook/v1.2.9`, `examples/electron-writebook`) and imports repo-internal helpers (`scripts/parity/conventions.ts`, `scripts/test-compare/compare.ts`, `extract-ts-core.ts`). A user cannot install it.
+
+## Acceptance criteria
+
+- [ ] New package `packages/app-parity` (`@blazetrails/app-parity`) holds the app-compare core, `extract-ruby-app.rb`, and the convention helpers it needs (`rubyFileToTs`, `rubyMethodToTs`, `snakeToCamel`, test `normalize`). The `scripts/` copies re-export from it, so there is one implementation.
+- [ ] The app is described by a `parity.config.ts` (`defineParityConfig({ rails: { root }, port: { root }, surfaces })`) in the trails app, not by a repo constant. `rails.root` is any path on disk (a sibling checkout), not only `vendor/`.
+- [ ] Bin `trails-parity` (and `trails parity` through the trailties command loader) runs `api` and `tests` against that config with today's output and `--json`.
+- [ ] Ruby side needs only `ruby` ≥ 3.3 with `prism`; no Bundler install of the Rails app and no boot. A missing Ruby fails with one clear line.
+- [ ] `pnpm parity:app writebook` output is byte-identical before and after.

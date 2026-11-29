@@ -1,0 +1,29 @@
+---
+title: "Compare db/schema.rb (or structure.sql) against the port's schema"
+status: draft
+updated: 2026-11-29
+rfc: "0000-app-parity-for-rails-apps"
+cluster: parity-surfaces
+packages: [app-parity, activerecord, activerecord-cli]
+deps: [app-parity-package]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+A port is only drop-in if it reads the same database. Nothing compares the Rails app's `db/schema.rb` with the trails app's schema.
+
+## Acceptance criteria
+
+- [ ] A `schema` surface parses `db/schema.rb` statically with Prism (`create_table`, `t.<type>`, `add_index`, `add_foreign_key`, `create_join_table`, `enable_extension`, `version:`). `db/structure.sql` is supported by diffing the port's `structure.sql` dump if present; otherwise reported as unsupported.
+- [ ] The trails side is the schema file the port's `db:schema:dump` writes (activerecord-cli), so both sides are declarative dumps, not live databases.
+- [ ] Reports per table: missing/extra tables, columns, type, `null`, `default`, `limit`/`precision`/`scale`, indexes (columns, `unique`, `where`), foreign keys; and the schema `version`.
+- [ ] Ordering differences are not mismatches.
+- [ ] Writebook's schema diff is zero or each row has a filed story.
