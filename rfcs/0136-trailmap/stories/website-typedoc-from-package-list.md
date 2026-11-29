@@ -2,7 +2,7 @@
 title: "Generate TypeDoc for every published package from the package list"
 status: ready
 updated: 2026-11-18
-rfc: "0247-website-refresh"
+rfc: "0136-trailmap"
 cluster: website-docs
 packages: [website]
 deps: [website-pages-deploy-workflow, website-typedoc-backslash-angle-double-escaped]

@@ -32,7 +32,8 @@ packages:
   - "tzinfo"
   - "solid-queue"
   - "solid-cable"
-clusters: []
+clusters:
+  - "website-docs"
 priority: 5
 ---
 
