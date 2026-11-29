@@ -1,6 +1,6 @@
 ---
 title: "typed-asjson-allows-model-overrides"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10899
 claim: "2026-11-29T13:58:42Z"
 assignee: "asjson-absent-root-honors-include-root-in-json"
 blocked-by: null

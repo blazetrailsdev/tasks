@@ -1,6 +1,6 @@
 ---
 title: "cache-file-store-class-path-missing"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10898
 claim: "2026-11-29T13:32:54Z"
 assignee: "cache-file-store-class-path-missing"
 blocked-by: null

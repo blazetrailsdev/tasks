@@ -1,6 +1,6 @@
 ---
 title: "parity:api:exports: a ported public name reaches its package entry"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: parity-gates
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#10898
 claim: "2026-11-29T13:32:54Z"
 assignee: "cache-file-store-class-path-missing"
 blocked-by: null

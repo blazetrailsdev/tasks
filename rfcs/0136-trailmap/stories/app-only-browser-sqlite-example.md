@@ -1,6 +1,6 @@
 ---
 title: "app-only-browser-sqlite-example"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -12,8 +12,8 @@ deps:
 deps-rfc: []
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T14:53:05Z"
+assignee: "app-only-browser-sqlite-example"
 blocked-by: null
 closed-reason: null
 ---

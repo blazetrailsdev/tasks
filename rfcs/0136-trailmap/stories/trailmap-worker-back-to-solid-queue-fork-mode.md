@@ -1,6 +1,6 @@
 ---
 title: "Return trailmap's worker to Solid Queue fork mode once trails#10600 is vendored"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 5
 priority: null
-pr: null
+pr: trailmap#213
 claim: "2026-11-29T13:53:25Z"
 assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: pair routes with each action's render({ json }) types and emit a document with inline schemas"
-status: claimed
+status: blocked
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: openapi
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-11-29T13:58:42Z"
 assignee: "asjson-absent-root-honors-include-root-in-json"
-blocked-by: null
+blocked-by: "operator decision: the story needs ts-json-schema-generator (and an OpenAPI validator) as new third-party deps of trails-tsc, and evaluating config/routes.ts pulls actionpack into trails-tsc; the hard rules forbid new runtime deps"
 ---
 
 ## Context

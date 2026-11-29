@@ -1,6 +1,6 @@
 ---
 title: "asjson-absent-root-honors-include-root-in-json"
-status: claimed
+status: blocked
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-11-29T13:58:42Z"
 assignee: "asjson-absent-root-honors-include-root-in-json"
-blocked-by: null
+blocked-by: "waits on record-constructor-typed-as-own-class: an instance's constructor is typed typeof Base, so includeRootInJson is never statically known"
 closed-reason: null
 ---
 

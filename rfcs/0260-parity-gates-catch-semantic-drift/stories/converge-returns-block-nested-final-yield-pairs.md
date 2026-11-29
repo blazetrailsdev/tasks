@@ -1,6 +1,6 @@
 ---
 title: "converge-returns-block-nested-final-yield-pairs"
-status: claimed
+status: ready
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-29T13:32:54Z"
-assignee: "cache-file-store-class-path-missing"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

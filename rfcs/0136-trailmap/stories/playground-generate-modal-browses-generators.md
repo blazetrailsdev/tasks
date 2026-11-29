@@ -1,7 +1,7 @@
 ---
 title: "playground-generate-modal-browses-generators"
-status: ready
-updated: 2026-11-27
+status: claimed
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 est-loc: 400
@@ -12,8 +12,8 @@ deps:
 deps-rfc: []
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T14:53:05Z"
+assignee: "app-only-browser-sqlite-example"
 blocked-by: null
 closed-reason: null
 ---
