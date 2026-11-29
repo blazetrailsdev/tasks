@@ -1,6 +1,6 @@
 ---
 title: "Burn down returns-block-mark: return the block's value where Rails does"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10904
+claim: "2026-11-29T16:13:44Z"
+assignee: "converge-returns-block-nested-final-yield-pairs"
 blocked-by: null
 closed-reason: null
 ---

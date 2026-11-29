@@ -1,6 +1,6 @@
 ---
 title: "Trailties PostgreSQL Tests failing on main @a038ff18"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T16:20:13Z"
+assignee: "red-a038ff18"
 blocked-by: null
 closed-reason: null
 ---

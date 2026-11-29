@@ -1,6 +1,6 @@
 ---
 title: "Non-blocking Bun CI job: generated-app smoke and the sqlite suite"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: ci
