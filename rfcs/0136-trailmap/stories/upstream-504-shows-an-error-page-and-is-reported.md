@@ -1,5 +1,5 @@
 ---
-title: "A stalled web process yields a trailmap error page and a Bugsink event, not nginx's bare 504"
+title: "A stalled web process yields a trailmap error page and a logged record, not nginx's bare 504"
 status: in-progress
 updated: 2026-11-29
 rfc: "0136-trailmap"
@@ -25,6 +25,6 @@ Expected shape: a stall shows a trailmap-styled error page and is reported somew
 ## Acceptance criteria
 
 - nginx serves a static trailmap error page (same look as `public/500.html`) for 502/503/504 from the app upstream, through dokku's nginx template or `nginx.conf.sigil`, and the `nginx-sigil` CI job covers it.
-- An upstream timeout or 5xx from nginx is reported to Bugsink, or the existing hang alert links the event. Either way, a 504 never goes unrecorded.
+- An upstream timeout or 5xx from nginx is written to a log of its own, so a 504 never goes unrecorded. Turning those lines into Bugsink events is `upstream-504-reported-to-bugsink`.
 - docs/deploy.md "Detecting a hang" says where a 504 shows up.
 - `rails/` gets the same page through its own nginx config, or the PR says why not.
