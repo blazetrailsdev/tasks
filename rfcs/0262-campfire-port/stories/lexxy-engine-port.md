@@ -1,7 +1,7 @@
 ---
 title: "lexxy: port the engine's Ruby side"
-status: draft
-updated: 2026-11-27
+status: claimed
+updated: 2026-11-28
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [lexxy, actiontext]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-28T23:55:07Z"
+assignee: "campfire-port-mega"
 blocked-by: null
 ---
 

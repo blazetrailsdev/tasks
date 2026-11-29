@@ -1,6 +1,6 @@
 ---
 title: "A node:cluster primary that forks, supervises and restarts Rack workers"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0251-clustered-serving"
 cluster: cluster

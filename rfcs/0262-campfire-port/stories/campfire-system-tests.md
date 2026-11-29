@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: system, integration and middleware tests, and a two-session system test"
-status: draft
-updated: 2026-11-27
+status: claimed
+updated: 2026-11-28
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actionpack]
@@ -20,8 +20,8 @@ deps-rfc: []
 est-loc: 1300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-28T23:55:07Z"
+assignee: "campfire-port-mega"
 blocked-by: null
 ---
 

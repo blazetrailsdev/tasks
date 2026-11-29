@@ -1,6 +1,6 @@
 ---
 title: "stub-any-instance-does-not-intercept-js-new"
-status: ready
+status: in-progress
 updated: 2026-11-28
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10885
+claim: "2026-11-28T23:43:37Z"
+assignee: "stub-any-instance-does-not-intercept-js-new"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Encryption::Properties delegates missing methods to data via delegateMissingTo"
-status: draft
+status: ready
 updated: 2026-11-28
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null

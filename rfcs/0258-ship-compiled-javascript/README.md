@@ -1,9 +1,9 @@
 ---
 rfc: "0258-ship-compiled-javascript"
 title: "A trails application ships and runs as compiled JavaScript, with no TypeScript at run time"
-status: active
+status: closed
 created: 2026-11-23
-updated: 2026-11-25
+updated: 2026-11-28
 owner: "@deanmarano"
 packages:
   - "trailties"

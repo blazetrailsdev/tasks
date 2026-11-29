@@ -1,7 +1,7 @@
 ---
 title: "jwt: port JWT.encode for ES256"
-status: draft
-updated: 2026-11-27
+status: claimed
+updated: 2026-11-28
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [jwt]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-28T23:55:07Z"
+assignee: "campfire-port-mega"
 blocked-by: null
 ---
 

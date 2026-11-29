@@ -1,6 +1,6 @@
 ---
 title: "ActiveRecord adopts `has*` generated attribute predicates"
-status: claimed
+status: in-progress
 updated: 2026-11-28
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-generated-predicates
@@ -9,7 +9,7 @@ deps: ["activemodel-attribute-method-suffix-maps-predicate-to-has-prefix"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#10883
 claim: "2026-11-28T22:58:38Z"
 assignee: "activerecord-asjson-returns-serialized"
 blocked-by: null

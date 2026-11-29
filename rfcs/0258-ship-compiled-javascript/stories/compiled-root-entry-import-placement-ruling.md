@@ -1,6 +1,6 @@
 ---
 title: "compiled-root-entry-import-placement-ruling"
-status: in-progress
+status: done
 updated: 2026-11-28
 rfc: "0258-ship-compiled-javascript"
 cluster: null
