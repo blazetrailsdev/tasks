@@ -2,7 +2,7 @@
 title: "Rewrite the landing page copy in trails' own words"
 status: blocked
 updated: 2026-11-23
-rfc: "0247-website-refresh"
+rfc: "0136-trailmap"
 cluster: null
 packages: []
 deps: []
