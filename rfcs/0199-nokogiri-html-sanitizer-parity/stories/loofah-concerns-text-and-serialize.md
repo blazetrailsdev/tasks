@@ -5,7 +5,8 @@ updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["html-sanitizer"]
-deps: []
+deps:
+  - loofah-text-behavior-text-accessor-and-newline-scrubber
 deps-rfc: []
 est-loc: 250
 priority: 3
