@@ -117,6 +117,26 @@ the return becomes `T & PromiseLike<T>`. `root:`
 wraps the result in `{ [root]: … }` when it's a string literal and is otherwise
 left untyped.
 
+**Overrides.** A model's own `asJson` (`def as_json` in Rails) returns a
+concrete type, and no concrete type is assignable to a generic return, so the
+signature above makes every override TS2416. `Base` therefore declares the
+receiver as a type parameter, and indexes the result through it:
+
+```ts
+asJson<const O extends object = object, S = this>(this: S, options?: O): SerializedJsonRecord<S, O>;
+type SerializedJsonRecord<S, O> = { typed: RootedJson<S, O>; override: any }[S extends never ? "override" : "typed"];
+```
+
+At a call site `S` is the receiver and the `typed` arm is taken. When TS
+checks an override, `S` is still generic, the index is deferred and is related
+through its constraint, so the override's return is checked against `any`.
+`root:` follows `as_json`'s branches
+(`activemodel/lib/active_model/serializers/json.rb:96-106`): a string literal
+wraps under that key, `true` under `Record<string, J>` (the element name is not
+statically known), and `false` / `nil` returns `J`. An absent `root` keeps `J`;
+honoring `include_root_in_json` needs the instance's `constructor` typed as its
+own class, tracked by `asjson-absent-root-honors-include-root-in-json`.
+
 ### 3. `render({ json })` carries the body type
 
 `RenderOptions` gets a `json` overload whose type parameter is the body, and
@@ -262,3 +282,4 @@ Each one has a recommendation, and names the story that absorbs the answer.
 - 2026-11-27: Review round 1. Split the plugin story into three, fixed the
   render and trailmap dep edges, gave every open question a recommendation, and
   recorded the prototype's Rails-fidelity fixes.
+- 2026-11-29: § Design 2 records how `asJson` admits model overrides.
