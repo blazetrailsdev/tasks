@@ -5,7 +5,8 @@ updated: 2026-11-28
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - trailties-boot-loads-actionview-after-activerecord
 deps-rfc: []
 est-loc: null
 priority: null
