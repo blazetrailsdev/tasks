@@ -1,0 +1,26 @@
+---
+title: "solid-queue: blocked job outlives C in limiting-concurrency test on a loaded runner"
+status: draft
+updated: 2026-11-29
+rfc: "0061-ci-failures"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/solid-queue/test/integration/concurrency-controls.test.ts:155-183` ("run several jobs over the same record limiting concurrency") failed on main run 46319714285 (MariaDB shard 3, job 141529392105) with `expected 'sCcCsHcH' to deeply equal 'sCcC'`: blocked job H was unblocked and finished after C's 4s pause ended, so its write landed last. The port mirrors `vendor/solid_queue/v1.7.2/test/integration/concurrency_controls_test.rb:72-97` (pauses 1.5s/1.5s/4s, already restored by trails#10857). That still races on a loaded runner: D–H drain through the dispatcher's unblock path slowly enough that one of them outlives C.
+
+## Acceptance criteria
+
+- Find why unblocking D–H after A/B release takes more than ~2.5s on CI (dispatcher concurrency-maintenance interval, semaphore release → `BlockedExecution.release_one`). Compare against `vendor/solid_queue/v1.7.2/app/models/solid_queue/semaphore.rb` and `blocked_execution.rb`.
+- Converge whatever trails does slower than Rails (for example releasing on job finish rather than waiting for the maintenance sweep), so the test passes as Rails writes it, with no changed pauses or timeouts.
