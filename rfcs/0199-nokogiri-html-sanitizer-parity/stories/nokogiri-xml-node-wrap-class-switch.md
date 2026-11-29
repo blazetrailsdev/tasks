@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-wrap-class-switch"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

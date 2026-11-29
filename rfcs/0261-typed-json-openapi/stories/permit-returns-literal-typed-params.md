@@ -1,6 +1,6 @@
 ---
 title: "actionpack: require(...).permit(...) returns params typed by the permitted keys"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: typed-serialization

@@ -1,6 +1,6 @@
 ---
 title: "actionpack: render({ json }) carries the body's type"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: openapi

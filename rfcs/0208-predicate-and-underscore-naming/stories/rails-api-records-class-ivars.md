@@ -1,6 +1,6 @@
 ---
 title: "The Ruby API manifest records each class's ivars"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: naming-shape-gate
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#10893
 claim: "2026-11-29T10:58:38Z"
 assignee: "claude-md-question-mark-and-underscore-rule"
 blocked-by: null
