@@ -1,7 +1,7 @@
 ---
 title: "config/puma.ts: the puma.rb DSL on the cluster, and the generator template"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0251-clustered-serving"
 cluster: config
 packages: [rackup, trailties]
@@ -9,9 +9,9 @@ deps: [cluster-primary-and-workers]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10896
+claim: "2026-11-29T13:13:42Z"
+assignee: "puma-config-dsl-and-generator"
 blocked-by: null
 closed-reason: null
 ---

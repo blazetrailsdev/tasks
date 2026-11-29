@@ -1,6 +1,6 @@
 ---
 title: "After the npm switch: set TRAILS_ENV=production on dokku and remove the track-trails cron entry"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 5
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T13:53:25Z"
+assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null
 closed-reason: null
 ---

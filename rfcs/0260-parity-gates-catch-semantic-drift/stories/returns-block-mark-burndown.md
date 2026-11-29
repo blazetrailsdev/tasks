@@ -1,7 +1,7 @@
 ---
 title: "Burn down returns-block-mark: return the block's value where Rails does"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T13:32:54Z"
+assignee: "cache-file-store-class-path-missing"
 blocked-by: null
 closed-reason: null
 ---

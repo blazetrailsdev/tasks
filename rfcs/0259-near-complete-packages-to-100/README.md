@@ -1,9 +1,9 @@
 ---
 rfc: "0259-near-complete-packages-to-100"
 title: "Every package at 97% or above reaches 100%"
-status: active
+status: closed
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 owner: "@deanmarano"
 packages:
   - activerecord

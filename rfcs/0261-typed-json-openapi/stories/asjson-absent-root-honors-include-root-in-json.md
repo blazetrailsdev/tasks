@@ -1,6 +1,6 @@
 ---
 title: "asjson-absent-root-honors-include-root-in-json"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T13:58:42Z"
+assignee: "asjson-absent-root-honors-include-root-in-json"
 blocked-by: null
 closed-reason: null
 ---

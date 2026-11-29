@@ -1,6 +1,6 @@
 ---
 title: "actionmailer, turbo-rails: reach 100% once their blockers land"
-status: ready
+status: done
 rfc: "0259-near-complete-packages-to-100"
 cluster: small-packages
 packages: [actionmailer, turbo]
@@ -8,9 +8,9 @@ deps: [stub-any-instance-does-not-intercept-js-new, i18n-railtie-initializers-un
 deps-rfc: []
 est-loc: 100
 priority: 2
-pr: null
-claim: null
-assignee: null
+pr: trails#10895
+claim: "2026-11-29T13:22:21Z"
+assignee: "gated-packages-reach-100"
 blocked-by: null
 closed-reason: null
 updated: 2026-11-29

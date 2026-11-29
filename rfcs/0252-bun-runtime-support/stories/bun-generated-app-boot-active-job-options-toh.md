@@ -1,6 +1,6 @@
 ---
 title: "bun-generated-app-boot-active-job-options-toh"
-status: draft
+status: in-progress
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10897
+claim: "2026-11-29T13:32:00Z"
+assignee: "bun-generated-app-boot-active-job-options-toh"
 blocked-by: null
 closed-reason: null
 ---
