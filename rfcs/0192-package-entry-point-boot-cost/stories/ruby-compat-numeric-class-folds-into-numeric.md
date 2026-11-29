@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: fold numeric-class.ts into numeric.ts by breaking numeric.ts's load cycle"
-status: ready
-updated: 2026-11-27
+status: claimed
+updated: 2026-11-29
 rfc: "0192-package-entry-point-boot-cost"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T04:58:37Z"
+assignee: "ruby-compat-numeric-class-folds-into-numeric"
 blocked-by: null
 closed-reason: null
 ---

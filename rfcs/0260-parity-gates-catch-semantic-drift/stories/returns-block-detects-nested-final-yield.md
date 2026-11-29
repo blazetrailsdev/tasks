@@ -1,7 +1,7 @@
 ---
 title: "returns_block? detects yield in a final if/case/begin arm"
 status: ready
-updated: 2026-11-28
+updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
 packages: []

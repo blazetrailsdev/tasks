@@ -1,7 +1,7 @@
 ---
 title: "Lint rule: a class's .name is not Module#name (use rbModName)"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: parity-gates
 packages: [scripts, activesupport]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10891
+claim: "2026-11-29T04:13:40Z"
+assignee: "encryption-properties-delegate-missing-to-data"
 blocked-by: null
 closed-reason: null
 ---
