@@ -1,0 +1,36 @@
+---
+title: "record-constructor-typed-as-own-class"
+status: draft
+updated: 2026-11-29
+rfc: "0261-typed-json-openapi"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`asjson-absent-root-honors-include-root-in-json` needs the static value of a
+model's `includeRootInJson` at an `asJson()` call with no `root`
+(`vendor/rails/v8.0.5.2/activemodel/lib/active_model/serializers/json.rb:96-106`
+reads `self.class.include_root_in_json`). An instance reaches its class only
+through `constructor`, and `packages/activerecord/lib/base.ts` declares
+`constructor: typeof Base` in the merged `interface Base`, so every model's
+`this["constructor"]` is `typeof Base` and the flag is always
+`boolean | string`. `SerializedJsonRecord<S, O>`
+(`packages/activerecord/lib/serialization.ts`) cannot read a subclass's
+`static override includeRootInJson = true as const`.
+
+## Acceptance criteria
+
+- [ ] A model instance's `constructor` is typed as its own class (for example
+      `post.constructor` is `typeof Post`), without a per-model declaration.
+- [ ] `examples/twelve-dollar-server` and the workspace typecheck.
