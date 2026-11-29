@@ -24,6 +24,13 @@ evaluates `config/routes.ts` through the route set's inspector (Open question
 `ts-json-schema-generator`'s formatter as-is; `$ref` components belong to
 `openapi-json-schema-converter`.
 
+## Operator ruling (2026-11-29)
+
+New dependencies are allowed for this story: `ts-json-schema-generator` and an
+OpenAPI 3.1 validator may be added to `trails-tsc`, and `trails-tsc` may depend
+on actionpack to evaluate `config/routes.ts`. This overrides the prompt's
+no-new-runtime-deps rule for this story only; do not block on it.
+
 ## Acceptance criteria
 
 - [ ] A fixture app (a `posts` resource with `index`, `show` and a 422 `create`)
