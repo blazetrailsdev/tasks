@@ -1,6 +1,6 @@
 ---
 title: "Phones never download Monaco: lazy-load the editor above 860px and keep assets/editor* out of the service worker's precache"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trailmap story-json test typechecks and CI typechecks tests"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null

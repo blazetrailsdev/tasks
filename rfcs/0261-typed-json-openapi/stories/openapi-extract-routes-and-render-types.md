@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: pair routes with each action's render({ json }) types and emit a document with inline schemas"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: openapi
@@ -9,9 +9,9 @@ deps: [render-json-option-carries-body-type]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10915
+claim: "2026-11-29T20:44:07Z"
+assignee: "openapi-extract-routes-and-render-types"
 blocked-by: null
 ---
 

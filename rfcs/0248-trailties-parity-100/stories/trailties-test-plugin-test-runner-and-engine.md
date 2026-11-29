@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-plugin-test-runner-and-engine"
-status: claimed
+status: blocked
 updated: 2026-11-29
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-11-29T19:13:42Z"
 assignee: "trailties-test-application-singletons-rest"
-blocked-by: null
+blocked-by: "waits on generated-plugin-bin-test-runs-in-harness: generated plugin bin/test does not run in the harness"
 closed-reason: null
 ---
 

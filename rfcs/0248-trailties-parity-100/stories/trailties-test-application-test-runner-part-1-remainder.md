@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-application-test-runner-part-1-remainder"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10913
 claim: "2026-11-29T19:13:42Z"
 assignee: "trailties-test-application-singletons-rest"
 blocked-by: null

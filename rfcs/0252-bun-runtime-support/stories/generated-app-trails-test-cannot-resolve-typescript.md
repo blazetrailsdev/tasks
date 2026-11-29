@@ -1,6 +1,6 @@
 ---
 title: "generated-app-trails-test-cannot-resolve-typescript"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: null

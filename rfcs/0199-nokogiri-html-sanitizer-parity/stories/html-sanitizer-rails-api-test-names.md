@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer-rails-api-test-names"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

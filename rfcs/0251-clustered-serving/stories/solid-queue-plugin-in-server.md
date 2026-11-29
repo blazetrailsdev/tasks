@@ -1,6 +1,6 @@
 ---
 title: "Port Solid Queue's Puma plugin onto the cluster primary"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0251-clustered-serving"
 cluster: plugins
@@ -9,7 +9,7 @@ deps: [puma-config-dsl-and-generator]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#10914
 claim: "2026-11-29T19:58:39Z"
 assignee: "solid-queue-plugin-in-server"
 blocked-by: null

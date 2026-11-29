@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-application-singletons-rest"
-status: claimed
+status: ready
 updated: 2026-11-29
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-29T19:13:42Z"
-assignee: "trailties-test-application-singletons-rest"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

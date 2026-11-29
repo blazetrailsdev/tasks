@@ -1,6 +1,6 @@
 ---
 title: "crass-parser-and-css-parsing-tests-to-100"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

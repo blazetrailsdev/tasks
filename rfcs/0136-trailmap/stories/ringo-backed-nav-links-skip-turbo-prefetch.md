@@ -1,6 +1,6 @@
 ---
 title: "Nav links to ringo-backed pages skip Turbo hover prefetch"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null

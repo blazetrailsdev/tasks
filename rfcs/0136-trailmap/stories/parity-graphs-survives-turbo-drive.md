@@ -1,6 +1,6 @@
 ---
 title: "The parity-graphs page survives Turbo Drive and drops its reload opt-out"
-status: draft
+status: ready
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
