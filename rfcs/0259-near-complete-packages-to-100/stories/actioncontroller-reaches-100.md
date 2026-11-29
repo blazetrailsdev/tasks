@@ -1,6 +1,6 @@
 ---
 title: "actioncontroller: reach 100% on parity"
-status: ready
+status: claimed
 rfc: "0259-near-complete-packages-to-100"
 cluster: rails-core
 packages: [actionpack]
@@ -13,8 +13,8 @@ deps-rfc: []
 est-loc: 300
 priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T02:43:39Z"
+assignee: "actioncontroller-reaches-100"
 blocked-by: null
 closed-reason: null
 updated: 2026-11-29

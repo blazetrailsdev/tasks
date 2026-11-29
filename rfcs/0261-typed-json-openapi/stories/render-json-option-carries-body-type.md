@@ -1,7 +1,7 @@
 ---
 title: "actionpack: render({ json }) carries the body's type"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: openapi
 packages: [actionpack]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T02:43:39Z"
+assignee: "actioncontroller-reaches-100"
 blocked-by: null
 ---
 

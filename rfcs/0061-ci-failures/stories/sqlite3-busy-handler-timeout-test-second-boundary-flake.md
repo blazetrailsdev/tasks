@@ -1,6 +1,6 @@
 ---
 title: "sqlite3-busy-handler-timeout-test-second-boundary-flake"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10889
 claim: "2026-11-29T01:58:42Z"
 assignee: "ar-non-isolated-cases-template-stamp-and-pg-transaction-leak"
 blocked-by: null
