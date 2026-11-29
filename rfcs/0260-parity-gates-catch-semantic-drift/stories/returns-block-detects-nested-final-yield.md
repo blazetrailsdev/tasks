@@ -5,7 +5,8 @@ updated: 2026-11-28
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
 packages: []
-deps: []
+deps:
+  - converge-returns-block-nested-final-yield-pairs
 deps-rfc: []
 est-loc: 120
 priority: null
