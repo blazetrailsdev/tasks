@@ -1,6 +1,6 @@
 ---
 title: "CI: AR PR-scope vitest step fails without a Test Files summary"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0061-ci-failures"
 cluster: null

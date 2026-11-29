@@ -1,6 +1,6 @@
 ---
 title: "actionpack: render({ json }) carries the body's type"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: openapi
@@ -9,7 +9,7 @@ deps: [activerecord-asjson-returns-serialized]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#10890
 claim: "2026-11-29T02:43:39Z"
 assignee: "actioncontroller-reaches-100"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Page scripts survive Turbo Drive, so their pages drop the reload opt-out"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null

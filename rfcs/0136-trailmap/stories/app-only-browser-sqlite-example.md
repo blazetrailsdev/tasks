@@ -1,7 +1,7 @@
 ---
 title: "app-only-browser-sqlite-example"
 status: ready
-updated: 2026-11-27
+updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
 est-loc: 250

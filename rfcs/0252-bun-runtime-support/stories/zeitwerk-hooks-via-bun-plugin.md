@@ -1,6 +1,6 @@
 ---
 title: "Generation-keyed module loader on ProcessAdapter (query-string Bun.plugin onResolve on Bun) so zeitwerk reloads"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0252-bun-runtime-support"
 cluster: runtime

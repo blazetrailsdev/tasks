@@ -1,6 +1,6 @@
 ---
 title: "actionpack: require(...).permit(...) returns params typed by the permitted keys"
-status: claimed
+status: in-progress
 updated: 2026-11-29
 rfc: "0261-typed-json-openapi"
 cluster: typed-serialization
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#10890
 claim: "2026-11-29T02:43:39Z"
 assignee: "actioncontroller-reaches-100"
 blocked-by: null

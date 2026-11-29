@@ -1,6 +1,6 @@
 ---
 title: "rails: RfcRefinementsTest race test errors with undefined method stub (minitest/mock not required)"
-status: ready
+status: in-progress
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 5
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#219
+claim: "2026-11-29T03:28:25Z"
+assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null
 closed-reason: null
 ---
