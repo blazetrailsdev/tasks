@@ -5,7 +5,8 @@ updated: 2026-11-29
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - generated-plugin-bin-test-runs-in-harness
 deps-rfc: []
 est-loc: null
 priority: null
