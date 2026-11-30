@@ -1,6 +1,6 @@
 ---
 title: "Guides Code Type Check failing on main @0cc0f8d6"
-status: ready
+status: in-progress
 updated: 2026-11-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#10938
+claim: "2026-11-30T12:51:29Z"
+assignee: "red-0cc0f8d6"
 blocked-by: null
 closed-reason: null
 ---

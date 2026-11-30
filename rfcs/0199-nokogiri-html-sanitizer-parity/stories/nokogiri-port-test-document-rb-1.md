@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-document-rb-1"
-status: claimed
+status: done
 updated: 2026-11-30
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: 3
-pr: null
+pr: trails#10936
 claim: "2026-11-30T11:43:40Z"
 assignee: "nokogiri-port-test-document-rb-1"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Take ActiveRecord's remaining naming-shape debt to zero"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-underscore-burndown
 packages: ["activerecord"]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10937
+claim: "2026-11-30T12:28:36Z"
+assignee: "ar-naming-shape-residue-to-zero"
 blocked-by: null
 closed-reason: null
 ---

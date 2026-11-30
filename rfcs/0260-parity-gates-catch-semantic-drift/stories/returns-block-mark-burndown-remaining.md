@@ -1,6 +1,6 @@
 ---
 title: "returns-block-mark-burndown-remaining"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null

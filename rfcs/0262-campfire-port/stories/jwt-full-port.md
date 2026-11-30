@@ -1,6 +1,6 @@
 ---
 title: "jwt: port the rest of ruby-jwt 3.3.1 (decode, JWK, HMAC/RSA/PS/none, X5C) to full parity"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0262-campfire-port"
 cluster: null
