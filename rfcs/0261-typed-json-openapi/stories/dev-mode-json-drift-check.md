@@ -1,7 +1,7 @@
 ---
 title: "actionpack: opt-in dev middleware logs JSON responses that drift from the OpenAPI schema"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: openapi
 packages: [actionpack]
@@ -9,9 +9,9 @@ deps: [openapi-json-schema-converter]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10944
+claim: "2026-11-30T16:15:07Z"
+assignee: "dev-mode-json-drift-check"
 blocked-by: null
 ---
 

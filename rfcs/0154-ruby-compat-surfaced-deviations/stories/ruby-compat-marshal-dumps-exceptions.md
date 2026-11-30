@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-marshal-dumps-exceptions"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
