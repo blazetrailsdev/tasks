@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-recurring-schedule-serializes-symbol-keys"
-status: claimed
+status: blocked
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-11-30T01:58:35Z"
 assignee: "cluster-restart-reboots-like-puma-exec"
-blocked-by: null
+blocked-by: "waits on recurring-task-arguments-load-deserializes: Serialized's Mutable cast round-trips arguments through Arguments.load, which cannot deserialize until the owner rules on a sync/async ActiveJob::Arguments.deserialize shape"
 closed-reason: null
 ---
 

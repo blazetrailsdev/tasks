@@ -1,6 +1,6 @@
 ---
 title: "trails server reads config/puma.ts and starts the cluster primary"
-status: claimed
+status: in-progress
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: cluster
@@ -9,7 +9,7 @@ deps: [puma-config-dsl-and-generator]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#10930
 claim: "2026-11-30T01:58:35Z"
 assignee: "cluster-restart-reboots-like-puma-exec"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc openapi: request bodies and path params"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: openapi
 packages: [trails-tsc]
@@ -9,9 +9,9 @@ deps: [openapi-extract-routes-and-render-types, permit-returns-literal-typed-par
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10931
+claim: "2026-11-30T02:43:38Z"
+assignee: "openapi-check-mode"
 blocked-by: null
 ---
 

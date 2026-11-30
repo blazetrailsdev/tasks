@@ -1,6 +1,6 @@
 ---
 title: "cluster-restart-reboots-like-puma-exec"
-status: claimed
+status: in-progress
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10930
 claim: "2026-11-30T01:58:35Z"
 assignee: "cluster-restart-reboots-like-puma-exec"
 blocked-by: null
