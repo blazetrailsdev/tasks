@@ -1,6 +1,6 @@
 ---
 title: "USR2 restart re-reads config/puma.ts as Puma's exec does"
-status: draft
+status: ready
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null

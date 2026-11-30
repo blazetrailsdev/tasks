@@ -1,6 +1,6 @@
 ---
 title: "Node handler loads config/puma/<env>.ts and honours -C as Puma does"
-status: draft
+status: ready
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

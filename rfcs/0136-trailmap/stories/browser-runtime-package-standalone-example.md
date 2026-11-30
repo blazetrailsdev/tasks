@@ -1,6 +1,6 @@
 ---
 title: "Extract the browser runtime into @blazetrails/browser-runtime; examples/browser-sqlite owns the blog and depends on no website code"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null

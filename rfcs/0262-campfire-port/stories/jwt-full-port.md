@@ -1,6 +1,6 @@
 ---
 title: "jwt: port the rest of ruby-jwt 3.3.1 (decode, JWK, HMAC/RSA/PS/none, X5C) to full parity"
-status: blocked
+status: in-progress
 updated: 2026-11-30
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: "2026-11-30T03:28:36Z"
+pr: trails#10933
+claim: "2026-11-30T04:00:46Z"
 assignee: "jwt-full-port"
-blocked-by: "packages/jwt and vendor/ruby-jwt are not on main: they land with trails#10888 (open, unmerged); resume once it merges"
+blocked-by: null
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Playground: name the browser's missing service worker support in the boot error"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null
