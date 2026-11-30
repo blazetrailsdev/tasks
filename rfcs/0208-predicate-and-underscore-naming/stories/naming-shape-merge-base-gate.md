@@ -1,6 +1,6 @@
 ---
 title: "Gate naming-shape debt against the merge-base, with no mark file"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: naming-shape-gate

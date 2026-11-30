@@ -1,6 +1,6 @@
 ---
 title: "returns_block? detects yield in a final if/case/begin arm"
-status: ready
+status: done
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10904
+claim: "2026-11-29T23:43:37Z"
+assignee: "returns-block-detects-nested-final-yield"
 blocked-by: null
 closed-reason: null
 ---

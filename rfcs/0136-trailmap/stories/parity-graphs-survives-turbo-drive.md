@@ -1,6 +1,6 @@
 ---
 title: "The parity-graphs page survives Turbo Drive and drops its reload opt-out"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trailmap#223
 claim: "2026-11-29T22:58:27Z"
 assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Phones never download Monaco: lazy-load the editor above 860px and keep assets/editor* out of the service worker's precache"
-status: claimed
+status: ready
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: "2026-11-29T22:58:27Z"
-assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

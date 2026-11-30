@@ -1,6 +1,6 @@
 ---
 title: "Thor register_options_relation_for and its exclusive/at_least_one callers return Rails' value"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T23:43:37Z"
+assignee: "returns-block-detects-nested-final-yield"
 blocked-by: null
 closed-reason: null
 ---

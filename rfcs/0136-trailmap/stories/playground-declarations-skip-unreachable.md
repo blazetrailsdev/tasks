@@ -1,6 +1,6 @@
 ---
 title: "Playground declarations ship only files reachable from app imports"
-status: claimed
+status: ready
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: "2026-11-29T22:58:27Z"
-assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

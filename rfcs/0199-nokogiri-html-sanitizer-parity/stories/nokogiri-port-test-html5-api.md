@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-html5-api"
-status: ready
+status: claimed
 updated: 2026-11-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 500
 priority: 3
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-29T23:43:38Z"
+assignee: "nokogiri-document-create-node-blocks"
 blocked-by: null
 closed-reason: null
 ---

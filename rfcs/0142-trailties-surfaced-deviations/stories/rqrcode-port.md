@@ -1,6 +1,6 @@
 ---
 title: "Port rqrcode for the Writebook example QR codes"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null

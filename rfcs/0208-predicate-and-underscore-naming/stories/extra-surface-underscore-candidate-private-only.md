@@ -1,6 +1,6 @@
 ---
 title: "Offer the `_` name candidate only for Ruby-private methods"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-underscore-burndown

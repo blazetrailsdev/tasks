@@ -1,6 +1,6 @@
 ---
 title: "Nav links to ringo-backed pages skip Turbo hover prefetch"
-status: claimed
+status: done
 updated: 2026-11-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trailmap#223
 claim: "2026-11-29T22:58:27Z"
 assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Burn down actionpack naming-shape debt and enroll it in the gate"
-status: in-progress
+status: done
 updated: 2026-11-29
 rfc: "0208-predicate-and-underscore-naming"
 cluster: cross-package-burndown
