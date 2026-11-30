@@ -1,0 +1,25 @@
+---
+title: "CommandRecorder#changeTable bulk arm returns the commands array"
+status: draft
+updated: 2026-11-30
+rfc: "0189-activerecord-surfaced-deviations"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 5
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`CommandRecorder#change_table` (`vendor/rails/v8.0.5.2/activerecord/lib/active_record/migration/command_recorder.rb:136-146`): the bulk arm ends with `@commands << [:change_table, [table_name], -> t { ... }]`, so it answers the `@commands` array. The port (`packages/activerecord/lib/migration/command-recorder.ts` `changeTable`) pushes onto `this._commands` and falls off the end, so it answers `undefined`. trails#10935 converged the non-bulk arm, which now returns the block's value.
+
+## Acceptance criteria
+
+- [ ] The bulk arm returns `this._commands` after the push, as Ruby's `Array#<<` answers its receiver. The return type widens to `Promise<T | MigrationCommand[] | undefined>`.
