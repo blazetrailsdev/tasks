@@ -1,7 +1,7 @@
 ---
 title: "The tmp_restart plugin: a rolling restart on touching tmp/restart.txt"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: plugins
 packages: [rackup]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T01:58:35Z"
+assignee: "cluster-restart-reboots-like-puma-exec"
 blocked-by: null
 closed-reason: null
 ---

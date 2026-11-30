@@ -1,7 +1,7 @@
 ---
 title: "Port jbuilder templates"
 status: in-progress
-updated: 2026-11-29
+updated: 2026-11-30
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: ["actionview"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#10888
+pr: trails#10929
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

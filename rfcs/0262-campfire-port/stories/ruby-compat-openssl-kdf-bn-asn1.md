@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: OpenSSL::KDF.hkdf, OpenSSL::BN and the ASN1 subset web-push uses"
 status: in-progress
-updated: 2026-11-29
+updated: 2026-11-30
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [ruby-compat]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: trails#10888
+pr: trails#10929
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null
