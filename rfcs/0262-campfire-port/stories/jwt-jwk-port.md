@@ -23,15 +23,19 @@ Split from `jwt-full-port`. `vendor/ruby-jwt/v3.3.1/lib/jwt/jwk.rb` and
 are unported (98 methods). `configuration/jwk_configuration.rb` names
 `JWK::KidAsKeyDigest` / `JWK::Thumbprint`, so `Container#reset!`'s
 `@jwk = JwkConfiguration.new` (`configuration/container.rb:25-31`) is
-receipted `@missingRailsCall … CONVERGEABLE jwt-jwk-port` in
-`packages/jwt/lib/configuration/container.ts`. `JWA.create_verifiers` and
+not yet ported in `packages/jwt/lib/configuration/container.ts`. `JWA.create_verifiers` and
 `validate_jwk_algorithms!` (`jwa.rb:49-72`) and `create_signer`'s JWK arm
-(`jwa.rb:38-46`) wait on `JWK::KeyBase`; `createSigner` carries the same
-receipt in `packages/jwt/lib/jwa.ts`.
+(`jwa.rb:38-46`) wait on `JWK::KeyBase`; `createSigner` in `packages/jwt/lib/jwa.ts`
+lacks that arm.
 
 ## Acceptance criteria
 
 - `jwk/*.rb`, `jwk_configuration.rb`, `create_verifiers`,
-  `validate_jwk_algorithms!` ported; both receipts removed.
+  `validate_jwk_algorithms!` ported.
+- `Container`'s `jwk` accessor and `reset!`'s `@jwk = JwkConfiguration.new`
+  (`configuration/container.rb:16`, `:32`) added in
+  `packages/jwt/lib/configuration/container.ts`.
+- `JWA.create_signer`'s `JWK::KeyBase` arm (`jwa.rb:38-46`) added in
+  `packages/jwt/lib/jwa.ts`.
 - `spec/jwt/jwk_spec.rb`, `spec/jwt/jwk/*_spec.rb`,
   `spec/jwt/configuration/jwk_configuration_spec.rb` ported as `<name>-spec.test.ts`.
