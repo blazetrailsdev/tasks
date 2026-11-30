@@ -1,6 +1,6 @@
 ---
 title: "remove-playground-share-and-download"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null

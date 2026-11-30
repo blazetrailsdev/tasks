@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: components keyed on the real Serialized<M, O, B> type"
-status: draft
+status: ready
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: null

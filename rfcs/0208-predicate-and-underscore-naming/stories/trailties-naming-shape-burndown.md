@@ -1,7 +1,7 @@
 ---
 title: "Burn down trailties naming-shape debt and enroll it in the gate"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: cross-package-burndown
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T13:58:35Z"
+assignee: "api-docs-in-rails-info"
 blocked-by: null
 closed-reason: null
 ---
