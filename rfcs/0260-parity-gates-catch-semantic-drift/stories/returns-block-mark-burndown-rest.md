@@ -1,6 +1,6 @@
 ---
 title: "returns-block-mark-burndown-rest"
-status: draft
+status: closed
 updated: 2026-11-30
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: every pair it listed is converged or shown a detector false positive in trails#10935, which takes the returns-block mark to zero."
 ---
 
 ## Context

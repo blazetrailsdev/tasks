@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-node-set-remaining-methods"
-status: ready
-updated: 2026-11-29
+status: claimed
+updated: 2026-11-30
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: 3
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T11:43:40Z"
+assignee: "nokogiri-port-test-document-rb-1"
 blocked-by: null
 closed-reason: null
 ---
