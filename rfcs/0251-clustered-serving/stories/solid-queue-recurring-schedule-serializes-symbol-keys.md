@@ -5,7 +5,8 @@ updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: null
 packages: []
-deps: []
+deps:
+  - recurring-task-arguments-load-deserializes
 deps-rfc: []
 est-loc: null
 priority: null
