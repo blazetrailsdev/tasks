@@ -12,6 +12,7 @@ packages:
   - "trailties"
   - "mail"
   - "solid-queue"
+  - "activestorage"
 clusters: []
 priority: 0
 ---
