@@ -1,6 +1,6 @@
 ---
 title: "Generated App Tests failing on main @ef38dd4d"
-status: claimed
+status: in-progress
 updated: 2026-11-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#10951
 claim: "2026-11-30T19:55:56Z"
 assignee: "red-ef38dd4d"
 blocked-by: null

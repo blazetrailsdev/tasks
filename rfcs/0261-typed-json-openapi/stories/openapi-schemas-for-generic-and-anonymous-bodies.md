@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: schemas for generic T and anonymous-class bodies"
-status: draft
+status: ready
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: null
