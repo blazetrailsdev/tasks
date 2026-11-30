@@ -1,6 +1,6 @@
 ---
 title: "returns-block-mark-burndown-remaining"
-status: ready
+status: claimed
 updated: 2026-11-30
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T10:58:37Z"
+assignee: "returns-block-mark-burndown-remaining"
 blocked-by: null
 closed-reason: null
 ---
