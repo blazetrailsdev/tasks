@@ -2,7 +2,7 @@
 title: "solid-queue-recurring-schedule-serializes-symbol-keys"
 status: blocked
 updated: 2026-11-30
-rfc: "0251-clustered-serving"
+rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
 deps:
