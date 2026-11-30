@@ -1,7 +1,7 @@
 ---
 title: "Burn down activemodel naming-shape debt and enroll it in the gate"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: cross-package-burndown
 packages: ["activemodel"]
@@ -9,9 +9,9 @@ deps: ["naming-shape-merge-base-gate"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10926
+claim: "2026-11-30T00:15:32Z"
+assignee: "actionpack-naming-shape-invented-residue"
 blocked-by: null
 closed-reason: null
 ---

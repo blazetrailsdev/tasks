@@ -1,7 +1,7 @@
 ---
 title: "set_callback returns __update_callbacks' value, so callback hooks return it"
-status: claimed
-updated: 2026-11-29
+status: done
+updated: 2026-11-30
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#10923
 claim: "2026-11-29T23:43:37Z"
 assignee: "returns-block-detects-nested-final-yield"
 blocked-by: null

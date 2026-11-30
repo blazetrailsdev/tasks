@@ -1,7 +1,7 @@
 ---
 title: "Importing the activestorage root before the engine memoizes Blob.tableName without the active_storage_ prefix"
-status: ready
-updated: 2026-11-29
+status: in-progress
+updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10927
+claim: "2026-11-30T00:04:32Z"
+assignee: "activestorage-root-import-before-engine-memoizes-unprefixed-blob-table"
 blocked-by: null
 closed-reason: null
 ---

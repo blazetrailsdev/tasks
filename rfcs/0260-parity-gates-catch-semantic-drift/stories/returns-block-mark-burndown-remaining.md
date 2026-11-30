@@ -1,7 +1,7 @@
 ---
 title: "returns-block-mark-burndown-remaining"
-status: claimed
-updated: 2026-11-29
+status: ready
+updated: 2026-11-30
 rfc: "0260-parity-gates-catch-semantic-drift"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-29T23:43:37Z"
-assignee: "returns-block-detects-nested-final-yield"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

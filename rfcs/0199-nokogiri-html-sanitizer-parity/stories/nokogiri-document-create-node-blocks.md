@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-document-create-node-blocks"
-status: claimed
-updated: 2026-11-29
+status: done
+updated: 2026-11-30
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 2
-pr: null
+pr: trails#10924
 claim: "2026-11-29T23:43:38Z"
 assignee: "nokogiri-document-create-node-blocks"
 blocked-by: null

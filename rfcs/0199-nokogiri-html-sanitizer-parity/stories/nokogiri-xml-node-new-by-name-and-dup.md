@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-new-by-name-and-dup"
-status: draft
+status: closed
 updated: 2026-11-30
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: parity:api:calls already credits new/dup at replace, addSibling and wrap in packages/nokogiri/lib/xml/node.ts; the receipts were stale (trails#10924)"
 ---
 
 ## Context

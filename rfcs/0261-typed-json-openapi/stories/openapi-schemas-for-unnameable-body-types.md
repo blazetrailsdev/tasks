@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc openapi: schemas for body types typeToString cannot name (non-exported interfaces)"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: null
 packages: []

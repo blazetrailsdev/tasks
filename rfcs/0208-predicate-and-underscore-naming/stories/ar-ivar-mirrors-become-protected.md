@@ -1,7 +1,7 @@
 ---
 title: "Make AR ivar mirrors `protected` where no `Host` interface reads them"
-status: ready
-updated: 2026-11-28
+status: in-progress
+updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: ar-underscore-burndown
 packages: ["activerecord"]
@@ -9,9 +9,9 @@ deps: ["rails-private-jsdoc-autofixes-public-ivar-mirrors"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10928
+claim: "2026-11-30T00:28:34Z"
+assignee: "ar-invented-underscore-relation-sync-twins"
 blocked-by: null
 closed-reason: null
 ---

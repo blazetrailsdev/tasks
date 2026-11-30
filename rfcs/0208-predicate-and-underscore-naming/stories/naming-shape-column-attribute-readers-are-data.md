@@ -1,7 +1,7 @@
 ---
 title: "naming-shape-column-attribute-readers-are-data"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
 packages: []
