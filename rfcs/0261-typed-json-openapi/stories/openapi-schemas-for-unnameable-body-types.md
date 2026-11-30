@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: schemas for body types typeToString cannot name (non-exported interfaces)"
-status: ready
+status: claimed
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T18:57:23Z"
+assignee: "openapi-components-keyed-on-real-serialized"
 blocked-by: null
 closed-reason: null
 ---

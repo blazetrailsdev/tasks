@@ -1,7 +1,7 @@
 ---
 title: "stimulus: typed fetch helpers generated from the OpenAPI document"
-status: ready
-updated: 2026-11-28
+status: claimed
+updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: follow-ons
 packages: [stimulus, trails-tsc]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T18:57:23Z"
+assignee: "openapi-components-keyed-on-real-serialized"
 blocked-by: null
 ---
 
