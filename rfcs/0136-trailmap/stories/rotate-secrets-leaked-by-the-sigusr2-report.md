@@ -1,7 +1,7 @@
 ---
 title: "Rotate the secrets the 2026-11-28 SIGUSR2 report wrote to dokku logs"
 status: ready
-updated: 2026-11-29
+updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null
 packages: []

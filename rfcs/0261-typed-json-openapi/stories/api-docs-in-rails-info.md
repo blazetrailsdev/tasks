@@ -1,6 +1,6 @@
 ---
 title: "trailties: an API tab on /rails/info rendered from the OpenAPI document"
-status: claimed
+status: done
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: follow-ons
@@ -9,7 +9,7 @@ deps: [openapi-json-schema-converter]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#10940
 claim: "2026-11-30T13:58:35Z"
 assignee: "api-docs-in-rails-info"
 blocked-by: null

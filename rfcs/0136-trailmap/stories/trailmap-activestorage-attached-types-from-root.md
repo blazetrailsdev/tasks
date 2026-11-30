@@ -1,7 +1,7 @@
 ---
 title: "trailmap imports ActiveStorage attached types from the package root"
-status: ready
-updated: 2026-11-29
+status: in-progress
+updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#224
+claim: "2026-11-30T14:43:25Z"
+assignee: "preview-reads-ringo-through-get-only-proxy"
 blocked-by: null
 closed-reason: null
 ---
