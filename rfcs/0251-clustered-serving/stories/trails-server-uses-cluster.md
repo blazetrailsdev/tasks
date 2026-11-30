@@ -1,6 +1,6 @@
 ---
 title: "trails server reads config/puma.ts and starts the cluster primary"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: cluster

@@ -1,6 +1,6 @@
 ---
 title: "Close backlog stories that propose snake_case like Rails (falsified by the casing rule)"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null

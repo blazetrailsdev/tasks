@@ -1,6 +1,6 @@
 ---
 title: "jwt: port JWT.encode for ES256"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0262-campfire-port"
 cluster: campfire-deps

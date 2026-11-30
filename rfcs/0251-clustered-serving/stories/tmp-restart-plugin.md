@@ -1,6 +1,6 @@
 ---
 title: "The tmp_restart plugin: a rolling restart on touching tmp/restart.txt"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: plugins

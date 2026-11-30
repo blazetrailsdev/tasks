@@ -1,6 +1,6 @@
 ---
 title: "cluster-restart-reboots-like-puma-exec"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0251-clustered-serving"
 cluster: null

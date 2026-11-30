@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: OpenSSL::PKey::EC, EC::Group and EC::Point over node:crypto"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0262-campfire-port"
 cluster: campfire-deps

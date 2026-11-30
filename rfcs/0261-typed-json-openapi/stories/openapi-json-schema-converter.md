@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: named components.schemas refs, enums and nullables"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: openapi

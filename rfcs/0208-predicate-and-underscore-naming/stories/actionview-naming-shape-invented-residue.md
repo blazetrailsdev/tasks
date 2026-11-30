@@ -1,6 +1,6 @@
 ---
 title: "actionview-naming-shape-invented-residue"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null

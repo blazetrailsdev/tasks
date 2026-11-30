@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: --check fails when the document differs from the committed copy"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: openapi
