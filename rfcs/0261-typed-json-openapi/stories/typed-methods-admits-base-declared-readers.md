@@ -1,6 +1,6 @@
 ---
 title: "Typed serialize methods: admits Base-declared readers such as signed_id"
-status: claimed
+status: done
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#10949
 claim: "2026-11-30T18:57:23Z"
 assignee: "openapi-components-keyed-on-real-serialized"
 blocked-by: null

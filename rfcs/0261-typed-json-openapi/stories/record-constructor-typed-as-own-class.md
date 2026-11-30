@@ -1,6 +1,6 @@
 ---
 title: "record-constructor-typed-as-own-class"
-status: claimed
+status: blocked
 updated: 2026-11-30
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-11-30T18:57:23Z"
 assignee: "openapi-components-keyed-on-real-serialized"
-blocked-by: null
+blocked-by: "upstream microsoft/TypeScript#3841: an instance type cannot reach its class's static side, so constructor cannot be typed as the subclass without a per-model declaration"
 closed-reason: null
 ---
 
