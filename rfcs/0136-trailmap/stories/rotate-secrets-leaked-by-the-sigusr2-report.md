@@ -1,6 +1,6 @@
 ---
 title: "Rotate the secrets the 2026-11-28 SIGUSR2 report wrote to dokku logs"
-status: ready
+status: closed
 updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "done manually"
 ---
 
 ## Context

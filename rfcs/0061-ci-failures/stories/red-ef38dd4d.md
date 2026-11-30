@@ -1,6 +1,6 @@
 ---
 title: "Generated App Tests failing on main @ef38dd4d"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0061-ci-failures"
 cluster: null
