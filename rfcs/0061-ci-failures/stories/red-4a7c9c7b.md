@@ -1,6 +1,6 @@
 ---
 title: "refresh failing on main @4a7c9c7b"
-status: ready
+status: closed
 updated: 2026-11-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-11-30T17:02:23Z"
+assignee: "red-4a7c9c7b"
 blocked-by: null
-closed-reason: null
+closed-reason: "Not a code failure: Shard durations workflow (#10739, first scheduled run) reads secrets.SHARD_DURATIONS_TOKEN, which was never created in repo secrets (gh secret list shows only NPM_TOKEN, RUNNER_STATUS_TOKEN), so actions/checkout fails 'Input required and not supplied: token'. Operator must add a PAT with contents+pull-requests write as SHARD_DURATIONS_TOKEN, then rerun run 46468556433."
 ---
 
 ## Context
