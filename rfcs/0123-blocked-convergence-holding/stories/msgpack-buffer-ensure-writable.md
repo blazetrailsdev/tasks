@@ -1,7 +1,7 @@
 ---
 title: "msgpack: port msgpack_buffer_ensure_writable and call it from the packer"
-status: draft
-updated: 2026-11-12
+status: ready
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []

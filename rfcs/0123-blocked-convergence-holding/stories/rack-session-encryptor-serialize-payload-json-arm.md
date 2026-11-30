@@ -1,7 +1,7 @@
 ---
 title: "rack-session-encryptor-serialize-payload-json-arm"
-status: draft
-updated: 2026-10-23
+status: ready
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []

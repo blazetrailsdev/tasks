@@ -1,7 +1,7 @@
 ---
 title: "trailmap: use csrfMetaTags, drop the csrfToken local, and type-check view shims"
-status: blocked
-updated: 2026-10-28
+status: ready
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -10,10 +10,10 @@ deps:
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: trailmap#89
-claim: "2026-10-28T13:08:18Z"
-assignee: "split-the-render-pages-the-rails-way-story"
-blocked-by: "criteria 1-3 landed in trailmap#89; criterion 4 needs trails story view-shim-unknown-name-types-as-any"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

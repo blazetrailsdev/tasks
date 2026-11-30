@@ -1,6 +1,6 @@
 ---
 title: "trailmap imports ActiveStorage attached types from the package root"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null

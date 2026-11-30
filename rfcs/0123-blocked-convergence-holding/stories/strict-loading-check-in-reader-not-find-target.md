@@ -1,7 +1,7 @@
 ---
 title: "Strict-loading violation check lives in the singular reader, not find_target"
-status: blocked
-updated: 2026-08-22
+status: closed
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 deps:
@@ -11,8 +11,8 @@ est-loc: 120
 pr: null
 claim: "2026-08-19T12:59:52Z"
 assignee: "days-into-week-duplicated-in-date-calculations"
-blocked-by: "Prerequisite inline-has-many-module-private-find-target-loader (0023, est 350 LOC, status draft, unclaimed as of 2026-08-19) is unlanded. Its triage note says land it first: the trails-only module-private findTarget(record, assocName, options, queryExecutor, violatesStrictLoading) calling convention is why the collection gate cannot see the association instance's _skipStrictLoading, so moving the gate onto Association#findTarget and deleting CollectionProxy._checkStrictLoading's ~13 call sites cannot be done until that loader is folded in. Bundled with days-into-week-duplicated-in-date-calculations; the other four stories shipped without it."
-closed-reason: null
+blocked-by: null
+closed-reason: "Delivered by trails#8731 (208d804c5f): origin/main lib/associations/association.ts:380-383 findTarget raises via isViolatesStrictLoading/strictLoadingViolationBang, and isViolatesStrictLoading (:425-435) ports skip_strict_loading + validation_context; _isStrictOnOwner and CollectionProxy _checkStrictLoading are gone (git grep empty, retired in trails#6759)."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "Land #222's review fixes: paintScreen staleness by node identity, whole-screen fallback for a tag crossing a line, terminal attributes follow the markup"
-status: in-progress
+status: done
 updated: 2026-11-30
 rfc: "0136-trailmap"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "activerecord: port marshal_serialization_test.rb and the 6 Marshal-excluded cases"
-status: blocked
-updated: 2026-10-11
+status: closed
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: unported-tests
 packages: ["activerecord"]
@@ -16,8 +16,8 @@ priority: null
 pr: trails#8802
 claim: "2026-10-11T22:39:35Z"
 assignee: "activerecord-port-marshal-excluded-tests"
-blocked-by: "waiting on activerecord-record-round-trips-marshal-6-1-format and activerecord-load-rails-written-marshal-fixtures: nine of the ten cases need a 6.1-format record dump or Time._load; trails#8802 ships the one portable case"
-closed-reason: null
+blocked-by: null
+closed-reason: "Won't do: the nine remaining cases need a Rails-6.1-format record dump / Time._load, i.e. activerecord-load-rails-written-marshal-fixtures, which the owner closed ('let's not do this, I don't care about this compat right now'). The one portable case shipped in trails#8802."
 ---
 
 ## Context

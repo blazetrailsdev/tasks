@@ -1,7 +1,7 @@
 ---
 title: "activerecord: port Association#skip_statement_cache? and cut the find_target loader convergence into stories"
-status: draft
-updated: 2026-10-08
+status: closed
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone: trails#8731 (208d804c5f) gave Association#find_target Rails' body. origin/main lib/associations/association.ts:380-405 builds scope, calls isSkipStatementCache (:482), associationScopeCache + getBindValues + sc.execute; singular/has-many-through findTarget call super. Covered by test/cases/associations/association-skip-statement-cache.trails.test.ts."
 ---
 
 ## Context

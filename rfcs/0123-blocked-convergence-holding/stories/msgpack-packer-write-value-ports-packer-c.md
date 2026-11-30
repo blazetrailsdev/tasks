@@ -1,7 +1,7 @@
 ---
 title: "msgpack: Packer encodes through a port of packer.c/packer.h, not @msgpack/msgpack's Encoder"
-status: draft
-updated: 2026-11-17
+status: blocked
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Owner decision needed: RFC 0184 non-goal 'no porting ext/msgpack/*.c' was lifted for the unpacker only (packages/msgpack/CLAUDE.md:22-32); packer.ts still encodes via @msgpack/msgpack Encoder (packer.ts:1,130,150,187) pending a lift for packer.c/packer.h."
 closed-reason: null
 ---
 

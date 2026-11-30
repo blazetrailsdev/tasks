@@ -1,7 +1,7 @@
 ---
 title: "activerecord: constructing a model over a cold schema raises; decide the error and its scope"
-status: draft
-updated: 2026-10-08
+status: ready
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["activerecord"]

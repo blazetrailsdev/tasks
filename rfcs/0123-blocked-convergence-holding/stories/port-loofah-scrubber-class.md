@@ -1,7 +1,7 @@
 ---
 title: "port-loofah-scrubber-class"
-status: draft
-updated: 2026-10-28
+status: closed
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Delivered by trails#10264 (a2d6ee9776): origin/main packages/html-sanitizer/lib/loofah/scrubber.ts has ScrubberNotFound (:9), appendAttribute (:53), html5libSanitize (:61), traverseConditionallyTopDown/BottomUp (:81,:91); tests at test/loofah/scrubber.trails.test.ts."
 ---
 
 ## Context

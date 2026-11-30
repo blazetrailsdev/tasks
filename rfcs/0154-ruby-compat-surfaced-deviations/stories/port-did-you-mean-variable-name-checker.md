@@ -1,7 +1,7 @@
 ---
 title: "port-did-you-mean-variable-name-checker"
-status: draft
-updated: 2026-11-27
+status: in-progress
+updated: 2026-11-30
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10942
+claim: "2026-11-30T15:15:47Z"
+assignee: "port-did-you-mean-variable-name-checker"
 blocked-by: null
 closed-reason: null
 ---

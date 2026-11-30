@@ -1,7 +1,7 @@
 ---
 title: "solid-cache-install-generator-writes-cache-yml"
-status: draft
-updated: 2026-11-25
+status: ready
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []

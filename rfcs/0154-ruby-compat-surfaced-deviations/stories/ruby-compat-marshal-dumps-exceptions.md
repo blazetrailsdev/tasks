@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-marshal-dumps-exceptions"
-status: draft
+status: in-progress
 updated: 2026-11-30
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10942
+claim: "2026-11-30T15:46:23Z"
+assignee: "ruby-compat-marshal-dumps-exceptions"
 blocked-by: null
 closed-reason: null
 ---

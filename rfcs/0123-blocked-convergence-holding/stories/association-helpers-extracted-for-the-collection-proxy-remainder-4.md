@@ -1,7 +1,7 @@
 ---
 title: "association-helpers-extracted-for-the-collection-proxy-remainder-4"
-status: draft
-updated: 2026-09-30
+status: closed
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Delivered: aliasedArelTableFor/aliasedArelTableForReflection removed (trails#8479, e7d06dcd75); git grep on origin/main finds neither in lib/associations, nor any noRailsEquivalent receipt in alias-tracker.ts/has-many-association.ts. join-dependency.ts:97,217 keys _joinedTables by the reflection chain (Hash) as Rails does; has-many scope helper and local CompositePrimaryKeyMismatchError throw are gone (only errors.ts defines it)."
 ---
 
 ## Context

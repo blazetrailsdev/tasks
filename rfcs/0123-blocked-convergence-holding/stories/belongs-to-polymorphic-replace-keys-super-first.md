@@ -1,7 +1,7 @@
 ---
 title: "Port BelongsToPolymorphicAssociation#replace_keys line-for-line (super first, polymorphic_name, owner[]=)"
-status: draft
-updated: 2026-09-29
+status: closed
+updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Delivered by trails#8449 (daba32dff7, removed polymorphicTypeName(record) arm). origin/main lib/associations/belongs-to-polymorphic-association.ts:41-52 calls super.replaceKeys first, record.constructor.polymorphicName(), owner._readAttribute + owner.set; no typeof duck-typing remains."
 ---
 
 ## Context
