@@ -8,6 +8,7 @@ owner: "@deanmarano"
 packages:
   - scripts
   - "trails-tsc"
+  - "tsc-core"
   - "activerecord-cli"
   - "trailties"
   - "activerecord"
