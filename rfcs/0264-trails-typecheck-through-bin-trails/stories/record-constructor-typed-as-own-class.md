@@ -2,7 +2,7 @@
 title: "record-constructor-typed-as-own-class"
 status: blocked
 updated: 2026-11-30
-rfc: "0261-typed-json-openapi"
+rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
 deps: []
