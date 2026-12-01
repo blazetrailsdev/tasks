@@ -1,0 +1,26 @@
+---
+title: "openapi-drift-check-can-raise"
+status: draft
+updated: 2026-12-01
+rfc: "0264-trails-typecheck-through-bin-trails"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`OpenapiDriftCheck` (`packages/trailties/src/rack/openapi-drift-check.ts`, mounted by the `action_controller.openapi_drift_check` initializer in `packages/trailties/src/trailties/action-controller.ts`) only logs `OpenAPI drift: <route> <status> at <pointer>` through `logger.warn`. A test suite cannot fail on drift without wrapping `Trails.logger.warn`, which trailmap does in `test/test-helper.ts` (trailmap#228). Rails' own opt-in checks offer a raise mode in the same environment files, e.g. `config.action_controller.raise_on_missing_callback_actions`.
+
+## Acceptance criteria
+
+- [ ] A config option (for example `openapiDriftCheck = "raise"`) makes the middleware raise on drift, not just log it.
+- [ ] trailmap's `test/test-helper.ts` logger wrapper is deleted in favour of the option.
