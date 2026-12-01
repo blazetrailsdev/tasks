@@ -1,6 +1,6 @@
 ---
 title: "trails build builds views once, writes autoload manifests and type-checks; --watch re-runs"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: one-cli
@@ -9,7 +9,7 @@ deps: [activerecord-cli-drops-trails-tsc-runtime-dep]
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
+pr: trails#10976
 claim: "2026-12-01T18:26:41Z"
 assignee: "record-constructor-typed-as-own-class"
 blocked-by: null

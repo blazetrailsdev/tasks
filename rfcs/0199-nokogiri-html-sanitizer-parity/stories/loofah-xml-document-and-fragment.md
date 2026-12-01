@@ -1,6 +1,6 @@
 ---
 title: "loofah-xml-document-and-fragment"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: 4
-pr: null
+pr: trails#10978
 claim: "2026-12-01T18:56:39Z"
 assignee: "html-sanitizer-port-sanitizer-test-safe-list"
 blocked-by: null

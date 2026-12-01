@@ -1,6 +1,6 @@
 ---
 title: "no-node-builtins autofixes to a ruby-compat subpath, not the barrel"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards

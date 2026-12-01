@@ -1,7 +1,7 @@
 ---
 title: "Delete ruby-compat's Module class and carrier machinery"
 status: blocked
-updated: 2026-10-21
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["ruby-compat"]
@@ -24,7 +24,7 @@ priority: 17
 pr: null
 claim: null
 assignee: null
-blocked-by: "Capstone: 123 non-test new Module( and 146 .superMethod( lines remain outside ruby-compat on origin/main 2026-10-21, plus 81 test-file sites and Module imports; gated by deps on every open RFC 0197 conversion/live-include/retire story"
+blocked-by: "Capstone: on trails b93373ccb0 (2026-12-01), 23 non-test new Module( and 23 superMethod( lines and 7 class X extends Module remain in packages/*/lib outside ruby-compat (actionpack 13/15, actionview 4/5, activerecord 4/3, activemodel 1/0, activesupport 1/0), plus 92 test-file sites, 91 of them in ruby-compat's own tests. Gated by the live-include stories blocked on the owner's ruling: live-include-module-sites-after-module-super-conversion, generated-attribute-methods-without-live-include, actionpack-renderers-and-rendering-chain-without-live-include, routing-url-for-and-collector-plain-modules."
 closed-reason: null
 ---
 

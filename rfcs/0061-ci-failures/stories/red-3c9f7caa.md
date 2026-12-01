@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks failing on main @3c9f7caa"
-status: ready
+status: closed
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T19:33:46Z"
+assignee: "red-3c9f7caa"
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed: stale-story-references red on packages/jwt/lib/token.ts:30 (landed story base64-decoders-answer-uint8array) was repointed by trails#10979, now on main"
 ---
 
 ## Context

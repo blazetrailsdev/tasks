@@ -1,6 +1,6 @@
 ---
 title: "Declare @types/node in every package whose lib uses import.meta.dirname/filename"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra

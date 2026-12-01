@@ -1,6 +1,6 @@
 ---
 title: "Declare ./plugins/tse in trails-tsc's exports so bundlers need no alias"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#10976
 claim: "2026-12-01T18:26:41Z"
 assignee: "record-constructor-typed-as-own-class"
 blocked-by: null

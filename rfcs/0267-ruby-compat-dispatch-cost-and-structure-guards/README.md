@@ -59,6 +59,7 @@ clusters:
   - dispatch
   - guards
   - backlog
+priority: 2
 ---
 
 # RFC 0267 — ruby-compat dispatch cost and structure guards

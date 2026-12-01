@@ -1,6 +1,6 @@
 ---
 title: "Triage open 0154 ruby-compat deviation stories against the source: batch ru-z (61 stories)"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: backlog

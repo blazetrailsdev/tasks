@@ -1,6 +1,6 @@
 ---
 title: "extend() on an instance does not empty every dispatch cache"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch

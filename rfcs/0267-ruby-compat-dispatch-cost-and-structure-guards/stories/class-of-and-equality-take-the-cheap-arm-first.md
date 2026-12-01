@@ -1,6 +1,6 @@
 ---
 title: "rbObjClass, rbObjIsKindOf, rbEqual and isNil test the cheap arm first"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch

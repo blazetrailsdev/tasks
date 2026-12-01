@@ -1,6 +1,6 @@
 ---
 title: "activestorage-azure-sas-without-expiry"
-status: draft
+status: in-progress
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10980
+claim: "2026-12-01T19:28:01Z"
+assignee: "activestorage-azure-missing-sdk-boot-load-bearing"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Measure what GeneratedRelationMethods saves, so the live-include ruling has a number"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: no-ruling

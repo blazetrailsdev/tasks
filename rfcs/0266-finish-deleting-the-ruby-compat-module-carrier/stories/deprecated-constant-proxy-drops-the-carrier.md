@@ -1,6 +1,6 @@
 ---
 title: "DeprecatedConstantProxy is a plain class, and include() finds a feature hook on the module's class"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: no-ruling

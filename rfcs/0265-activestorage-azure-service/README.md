@@ -9,6 +9,7 @@ packages:
   - activestorage
 clusters:
   - as-cloud-azure
+priority: 4
 ---
 
 # RFC 0265 — Port ActiveStorage's Azure service over the JavaScript SDK

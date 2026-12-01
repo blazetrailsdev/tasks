@@ -1,6 +1,6 @@
 ---
 title: "Move 105 files off the bare ruby-compat specifier: activestorage group"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards

@@ -1,6 +1,6 @@
 ---
 title: "TS7 nightly drops vitest TestContext augmentation depending on file order"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0125-typescript-7-ground-floor"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Port azure_storage_public_service_test.rb"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure

@@ -1,6 +1,6 @@
 ---
 title: "ActionView's Rendering, Layouts and LookupContext::Accessors drop the carrier"
-status: draft
+status: blocked
 updated: 2026-12-01
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "owner ruling pending on RFC 0266 open question 2 (many includers, defined later: LookupContext.registerDetail after the include); also converts with or after actionpack-renderers-and-rendering-chain-without-live-include (RFC 0123, still blocked on the same ruling). Verified 2026-12-01 on trails 6f08e971ab: CLAUDE.md records no answer; 4 new Module( + 5 superMethod( sites still in packages/actionview/lib"
 closed-reason: null
 ---
 

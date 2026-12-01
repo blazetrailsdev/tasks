@@ -1,6 +1,6 @@
 ---
 title: "virtualized-program-maps-plugin-deltas"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10976
 claim: "2026-12-01T18:26:41Z"
 assignee: "record-constructor-typed-as-own-class"
 blocked-by: null

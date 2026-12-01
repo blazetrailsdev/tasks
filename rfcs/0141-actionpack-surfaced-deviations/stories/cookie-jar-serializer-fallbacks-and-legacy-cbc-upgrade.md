@@ -1,7 +1,7 @@
 ---
 title: "cookie-jar-serializer-fallbacks-and-legacy-cbc-upgrade"
-status: ready
-updated: 2026-10-15
+status: in-progress
+updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10981
+claim: "2026-12-01T19:26:38Z"
+assignee: "cookie-jar-serializer-fallbacks-and-legacy-cbc-upgrade"
 blocked-by: null
 closed-reason: null
 ---
