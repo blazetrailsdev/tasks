@@ -36,9 +36,12 @@ RFC § Design, "Packages and dependency graph".
 
 - [ ] `@blazetrails/trails-tsc` is removed from `dependencies` and declared
       as an optional peer (`peerDependenciesMeta`).
-- [ ] The views build and TSE source-map decoding load by dynamic `import()`
-      only when the tsconfig names the views plugin. When that plugin is
-      missing, the CLI prints one hint line and continues. This is
+- [ ] The views build loads by dynamic `import()` only when the tsconfig
+      names the views plugin; when that plugin's package is missing, the CLI
+      prints one hint line and continues. TSE source-map decoding loads by
+      dynamic `import()` only when the program holds a `.tse.ts` shim, since
+      views can be built by `trails-tsc-views` under a tsconfig that names no
+      plugin (`examples/homepage/scripts/check-hero.mjs`). This is
       transitional: `trails-build-typechecks-and-builds-views-once` removes
       the bin's views build, and only the source-map decode stays.
 - [ ] The `-b` path loads the solution builder dynamically, or from tsc-core
