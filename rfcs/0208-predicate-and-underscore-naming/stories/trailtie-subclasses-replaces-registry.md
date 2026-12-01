@@ -5,7 +5,8 @@ updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
 packages: []
-deps: []
+deps:
+  - ruby-compat-naming-shape-pairs-with-vendored-ruby
 deps-rfc: []
 est-loc: null
 priority: null
