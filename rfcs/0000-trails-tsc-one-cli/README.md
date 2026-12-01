@@ -77,7 +77,9 @@ back with `fromTs5Diagnostic` and a copied `ExitStatus` enum.
 
 - **0003 `activerecord-cli`**: set the intended edge `activerecord-cli →
 trails-tsc`, with trails-tsc kept generic (README lines 67-69). This RFC
-  reverses the edge's direction for everything except the neutral core.
+  drops that edge: activerecord-cli depends only on the neutral core. RFC
+  0003's README gets a "superseded in part" note in this PR, so the two
+  plans do not contradict each other.
 - **0035 `tsserver-editor-plugin`** (draft): `lsp-plugin-ar-dispatch` is
   absorbed by `composed-ts-plugin-models-and-views` and closed against it.
 - **0100 `package-size-and-publish-shape`**: `tsc-core` is a new publish
