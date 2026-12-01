@@ -1,0 +1,30 @@
+---
+title: "A lint rule holds packages off the bare ruby-compat specifier, enrolled per package"
+status: draft
+updated: 2026-12-01
+rfc: "0000-ruby-compat-dispatch-cost-and-structure-guards"
+cluster: guards
+packages: [scripts]
+deps: [no-node-builtins-autofix-imports-by-subpath]
+deps-rfc: []
+est-loc: 120
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+627 files in 42 packages import `from "@blazetrails/ruby-compat"` at run time (solid-queue 80, mail 74, activestorage 54, actioncable 39, activejob 37, actionmailbox 29, thor 27, chronic 26). The eight core packages have none. No rule stops a new one.
+
+`migrate-the-remaining-packages-off-the-ruby-compat-barrel` (RFC 0192, done, trails#10844) lists as its first criterion that `git grep 'from "@blazetrails/ruby-compat"' -- 'packages/*/lib'` returns 0. It does not.
+
+## Acceptance criteria
+
+- [ ] A `no-restricted-imports` row (or a rule beside `ruby-compat-native-required`) reports a runtime import of the bare specifier in `packages/<pkg>/lib`, for an only-grow list of enrolled packages.
+- [ ] The eight packages already at zero are enrolled: activerecord, activesupport, activemodel, actionpack, actionview, arel, rack, trailties.
+- [ ] `import type` and a `declare module` augmentation are not reported.
+- [ ] One story per remaining package group is filed in this RFC with its file count, each enrolling its packages when it lands.

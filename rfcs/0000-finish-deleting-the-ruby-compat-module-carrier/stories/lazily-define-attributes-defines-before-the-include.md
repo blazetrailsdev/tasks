@@ -1,0 +1,34 @@
+---
+title: "LazilyDefineAttributes defines its accessors before it is included"
+status: draft
+updated: 2026-12-01
+rfc: "0000-finish-deleting-the-ruby-compat-module-carrier"
+cluster: no-ruling
+packages: [activemodel]
+deps: [module-subclasses-with-no-late-definitions-drop-the-carrier]
+deps-rfc: []
+est-loc: 150
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`ActiveModel::Validations::AcceptanceValidator::LazilyDefineAttributes` (`vendor/rails/v8.0.5.2/activemodel/lib/active_model/validations/acceptance.rb:27-77`) is a `Module` subclass. In Rails its `included` hook defines `respond_to_missing?` and `method_missing`, and the first miss calls `define_on(klass)`, which adds `attr_reader` / `attr_writer` to the module and removes the two hooks.
+
+The port (`packages/activemodel/lib/validations/acceptance.ts:38`) `extends Module` and already defines eagerly: its `[included]` hook calls `defineOn(klass)`. With a carrier-free module that is too late, because `include()` copies members before it runs the hook, and a member added afterwards does not reach the includer.
+
+`setupBang` (`acceptance.ts:30`) has `klass` in hand before it calls `include`.
+
+## Acceptance criteria
+
+- [ ] `LazilyDefineAttributes` does not extend `Module`. Its instance is a module by the shape `module-subclasses-with-no-late-definitions-drop-the-carrier` uses.
+- [ ] The accessors exist on the module before `include(klass, mod)` runs.
+- [ ] `matches`, `defineOn` and `equals` stay methods of the class, so they are the module's singleton methods and are not copied onto the model.
+- [ ] `includedModules(klass)` still finds an equal module through `equals`, so a second `validates_acceptance_of` with the same attributes does not include twice.
+- [ ] The eager definition keeps its existing receipt, or the story records why Rails' lazy arm cannot be ported.
+- [ ] The acceptance validation tests pass unchanged.
