@@ -36,9 +36,13 @@ therefore never raised by the call it guards. The same spelling is used in
 against its Rails line before changing it, since some of those are
 `URI.parse` in Rails too.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- ruby-compat exports `Kernel#URI` as `kernelURI` (`packages/ruby-compat/lib/uri/common.ts:402`); `rack-proxy/lib/proxy.ts` calls it.
+
 ## Acceptance criteria
 
-- ruby-compat exports the `Kernel#URI` function with MRI's three arms, cited to
-  `vendor/ruby/v3.3.11/lib/uri/common.rb`.
-- `_urlHostAllowed` calls it where `redirecting.rb:232` calls `URI(...)`.
+- `_urlHostAllowed` (`packages/actionpack/lib/action-controller/metal/redirecting.ts`) calls `kernelURI` where `redirecting.rb:232` calls `URI(...)`. It still calls `URI.parse(String(url))`.
 - Any other actionpack site whose Rails line is `URI(...)` calls it too.

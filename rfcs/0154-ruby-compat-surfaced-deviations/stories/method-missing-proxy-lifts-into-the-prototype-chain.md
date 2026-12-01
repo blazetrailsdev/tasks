@@ -22,10 +22,17 @@ Measured on `examples/twelve-dollar-server` profiles of 2026-10-30, after trails
 
 Writes are the trap in this pattern: a Proxy in the chain makes `[[Set]]` of a new property slow, which #9482 fixed with a private placeholder layer between the prototype and the Proxy (`_placeholderFields`), seated by the `set` trap.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- ruby-compat has the helper: `methodMissingPrototype` (`packages/ruby-compat/lib/method-missing-proxy.ts:129`).
+- Six sites outside ruby-compat call it (`activesupport/lib/current-attributes.ts`, `mail/lib/multibyte/chars.ts`, `nokogiri/lib/xml/builder.ts` twice, `rack/lib/multipart/uploaded-file.ts`, `rack-test/lib/uploaded-file.ts`).
+- No `methodMissingProxy(` call is left outside ruby-compat.
+
 ## Acceptance criteria
 
-- ruby-compat has one helper that splices a miss-only Proxy into a class's prototype chain, with the placeholder layer built in, and `Relation` uses it.
-- `methodMissingProxy` callers convert to it, except a class whose trap must see hits.
+- `Relation` uses the helper (`packages/activerecord/lib/relation.ts` does not call it). `BodyProxy` and `OrderedOptions` are `body-proxy-lifts-into-the-prototype-chain` and `ordered-options-proxy-lifts-into-the-prototype-chain`.
 - CLAUDE.md makes the prototype-chain shape the default for a Proxy row, stating the limits: `has` has no receiver, a trap cannot intercept a hit, and a chain Proxy needs the placeholder layer where instances write fields.
 - Instances are not Proxies (`util.types.isProxy` is false, covered by a test), and only a missed name reaches the trap.
 - Behaviour the Rails `method_missing` / `respond_to_missing?` gives is unchanged, including `rbObjRespondTo`. An `in` check cannot see a missed name; audit callers.

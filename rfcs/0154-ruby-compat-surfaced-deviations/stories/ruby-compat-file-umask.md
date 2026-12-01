@@ -22,7 +22,12 @@ closed-reason: null
 for `bin`'s mode. ruby-compat's `File` has no `umask`, so `PluginBuilder#bin` in
 `packages/trailties/src/generators/rails/plugin/plugin-generator.ts` passes `0o755` unmasked.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- `File.umask` is ported, reading only (`packages/ruby-compat/lib/file.ts:832`), and `packages/trailties/lib/generators/trails/app/app-generator.ts:239,286` call `0o755 & ~File.umask()`.
+
 ## Acceptance criteria
 
-- `File.umask` is ported in ruby-compat through the process adapter (MRI `rb_file_s_umask`).
-- `PluginBuilder#bin` calls `0o755 & ~File.umask()` and its `@missingRailsCall umask` receipt is removed.
+- `PluginBuilder#bin` calls `0o755 & ~File.umask()` (`plugin_generator.rb:186`) and its `@missingRailsCall umask` receipt is removed.

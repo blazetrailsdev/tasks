@@ -25,8 +25,13 @@ straight through: `generate_command.rb:26` / `destroy_command.rb:25` hand `Rails
 is typed `fileName: string`, so `packages/trailties/src/commands/generate.ts` and `destroy.ts`
 write `root()?.toString()`.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- `File.expandPath` takes `string | { toPath(): string }` for both arguments and reads them through `rbGetPath` (`packages/ruby-compat/lib/file.ts:1125-1129`).
+
 ## Acceptance criteria
 
-- [ ] `File.expandPath` accepts a `Pathname` (or any `toPath` answerer) as MRI's `rb_get_path` does.
-- [ ] Thor's `destinationRoot` setter and `Generators.invoke`'s `destinationRoot` option accept a `Pathname`.
-- [ ] `generate.ts` / `destroy.ts` pass `root()` unconverted.
+- [ ] Thor's `destinationRoot` setter (`packages/thor/lib/actions.ts:174`) and `Generators.invoke`'s `destinationRoot` option accept a `Pathname`.
+- [ ] `packages/trailties/lib/commands/generate.ts:34` and `destroy.ts:31` pass `root()` unconverted; both still write `root()?.toString()`.

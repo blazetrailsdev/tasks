@@ -28,11 +28,13 @@ with it `ActiveSupport::Dependencies::Interlock`, cannot be ported. That blocks
 `debug-locks-reads-dependencies-interlock` (which reads
 `Dependencies.interlock.raw_state`, `action_dispatch/middleware/debug_locks.rb:50`).
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- `newCond` (`packages/ruby-compat/lib/monitor.ts:323`) returns a `MonitorConditionVariable` with `wait`, `waitWhile` and `broadcast`; `activesupport/lib/concurrency/share-lock.ts` uses it.
+
 ## Acceptance criteria
 
-- `MonitorMixin#new_cond` (`vendor/ruby/v3.3.11/ext/monitor/lib/monitor.rb`)
-  returns a `MonitorMixin::ConditionVariable` with `wait`, `wait_while`,
-  `wait_until`, `signal` and `broadcast`. `wait` releases the monitor held by
-  the current async owner and reacquires it before returning, as Ruby's does.
-- It is ported against the async-owner model `synchronize` already uses, and
-  has tests mirroring Ruby's monitor condition-variable semantics.
+- `MonitorConditionVariable` ports `wait_until` (`vendor/ruby/v3.3.11/ext/monitor/lib/monitor.rb:122`) and `signal` (`:131`).
+- Tests mirror Ruby's monitor condition-variable semantics for all five members.

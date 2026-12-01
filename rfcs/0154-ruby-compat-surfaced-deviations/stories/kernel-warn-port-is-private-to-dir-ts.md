@@ -1,5 +1,5 @@
 ---
-title: "Kernel#warn port is private to dir.ts; assertions.ts re-inlines it without uplevel"
+title: "assertEqual's deprecation warning calls ruby-compat's Kernel#warn"
 status: draft
 updated: 2026-09-23
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -32,7 +32,13 @@ its body (`if (verbose() != null) stderr.write(…)`) for Minitest's
 One exported `Kernel#warn` port in ruby-compat (receipted like the other Ruby
 core ports), taking `uplevel`, used by both `dir.ts` and `assertions.ts`.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- ruby-compat exports `Kernel#warn` as `warn` (`packages/ruby-compat/lib/kernel-warn.ts:27`), taking `uplevel`; `dir.ts` imports it and no longer holds a private copy.
+
 ## Acceptance criteria
 
-- [ ] `dir.ts` and `assertions.ts` call the same `warn`.
+- [ ] `assertEqual` (`packages/activesupport/lib/testing/assertions.ts:1025`) calls ruby-compat's `warn` in place of `stderr.write("DEPRECATED: …")`.
 - [ ] `uplevel:` is honoured or its omission is receipted at the call site.

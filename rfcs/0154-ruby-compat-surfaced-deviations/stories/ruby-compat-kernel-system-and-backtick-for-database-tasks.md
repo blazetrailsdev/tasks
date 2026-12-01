@@ -42,12 +42,13 @@ with no shell.
 same port (with the caller's stdin inherited, as Ruby's backtick does) and
 depends on this story.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- ruby-compat ports ``Kernel#` `` as `rbFBackquote` (`packages/ruby-compat/lib/kernel-system.ts:99`), with `packages/ruby-compat/test/kernel-backquote.trails.test.ts`.
+
 ## Acceptance criteria
 
-- [ ] ruby-compat ports ``Kernel#` `` (`rb_f_backquote`, `io.c:10585`), async,
-      running the command through `/bin/sh` with stdin inherited and stdout
-      captured, setting `$?`, with its `@noRailsEquivalent PERMANENT` receipt
-      and a `.trails.test.ts`.
-- [ ] `SQLiteDatabaseTasks#structureLoad` builds Rails' command string and
-      runs it through the port, with no flag splitting or `spawnSync` of its own.
+- [ ] `SQLiteDatabaseTasks#structureLoad` builds Rails' command string and runs it through `rbFBackquote`, with no flag splitting or `spawnSync` of its own (`packages/activerecord/lib/tasks/sqlite-database-tasks.ts:96` still calls `childProcess.spawnSync`).
 - [ ] The SQLite structure-load tests stay green.

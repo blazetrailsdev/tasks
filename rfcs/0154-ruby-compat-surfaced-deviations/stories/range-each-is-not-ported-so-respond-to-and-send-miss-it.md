@@ -27,9 +27,13 @@ ruby-compat's `Range` (`packages/ruby-compat/src/range.ts`) has no `each` member
 `NoMethodError`. `Thor.map` (`vendor/thor/v1.3.2/lib/thor.rb:110-116`) takes its non-`each` arm for a Range
 key.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- `Range#each` is ported (`packages/ruby-compat/lib/range.ts:288`), with the `TypeError` "can't iterate from …" arm (`:68`).
+
 ## Acceptance criteria
 
-- `Range` ports `range_each` (`range.c:1004`) at its Ruby name, including the `TypeError` "can't iterate
-  from …" arm for a non-iterable begin.
 - `rbObjRespondTo(range, "each")` is true and `rbFSend(range, "each", block)` yields each element.
 - A trails test covers both, and a Range `Thor.map` key.

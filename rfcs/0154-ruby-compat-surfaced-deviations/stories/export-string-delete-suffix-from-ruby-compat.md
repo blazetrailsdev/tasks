@@ -35,11 +35,14 @@ exported ruby-compat function, so each Rails body that calls it open-codes it:
 That is three call sites, which satisfies ruby-compat's "only what trails actually calls"
 rule.
 
+## Converged so far
+
+Checked against trails `b93373ccb0` on 2026-12-01.
+
+- ruby-compat exports `deleteSuffix` (`packages/ruby-compat/lib/string/method-table.ts:626`).
+
 ## Acceptance criteria
 
-- ruby-compat exports `deleteSuffix` (and `deletePrefix`, if a second caller exists) as the
-  port of `rb_str_delete_suffix`, with its `@noRailsEquivalent PERMANENT` receipt, and the
-  method table calls the exported function.
-- `load-error.ts` drops its local copy and `FormBuilder#fieldsFor` calls
-  `deleteSuffix(String(objectName), "[]")`, so both read as the Rails line.
+- `packages/activesupport/lib/core-ext/load-error.ts:14` drops its local `deleteSuffix` and imports ruby-compat's.
+- `FormBuilder#fieldsFor` calls `deleteSuffix(String(objectName), "[]")` (`form_helper.rb:2311`) in place of the `endsWith` / `slice(0, -2)` pairs at `packages/actionview/lib/helpers/form-helper.ts:675-678` and `:805`.
 - `pnpm parity:api:extra:gate` stays green for ruby-compat.
