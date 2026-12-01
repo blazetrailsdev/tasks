@@ -2,7 +2,7 @@
 title: "trailmap: frontend consumes the generated OpenAPI through openapi-fetch"
 status: ready
 updated: 2026-12-01
-rfc: "0261-typed-json-openapi"
+rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: [actionpack, trails-tsc]
 deps: [openapi-request-bodies-from-permit, dev-mode-json-drift-check, openapi-check-mode]

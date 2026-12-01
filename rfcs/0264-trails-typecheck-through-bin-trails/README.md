@@ -11,11 +11,13 @@ packages:
   - trailties
   - browser-runtime
   - website
+  - "actionpack"
 clusters:
   - boundary
   - one-cli
   - editor
   - follow-ups
+  - "openapi"
 priority: 3
 ---
 
