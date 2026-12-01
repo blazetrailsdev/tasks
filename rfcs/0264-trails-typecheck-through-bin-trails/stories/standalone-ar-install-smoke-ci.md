@@ -1,6 +1,6 @@
 ---
 title: "CI packs activerecord and activerecord-cli and runs trails-tsc with no views packages installed"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: boundary

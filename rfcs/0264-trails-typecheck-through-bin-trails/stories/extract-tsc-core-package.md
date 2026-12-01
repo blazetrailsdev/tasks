@@ -1,6 +1,6 @@
 ---
 title: "Split plugin, remap, host and build out of trails-tsc into @blazetrails/tsc-core with neutral exported types"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: boundary
