@@ -28,3 +28,7 @@ Decisions 3 and 4. The 0215 emulator lane starts SeaweedFS and fake-gcs with
 - [ ] Test configurations `azure` and `azure_public` point at it with the
       development account key, and no secret is in scope
 - [ ] The `storage.yml` template's Azure block names the peer
+- [ ] Azurite accepts a 5 MB `appendBlock`, or the gap is recorded in the RFC
+- [ ] With `@azure/storage-blob` absent, `import "@blazetrails/activestorage"`
+      works and `service: AzureStorage` raises
+      `Missing service adapter for "AzureStorage"`, in the missing-SDK boot test

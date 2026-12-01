@@ -18,9 +18,12 @@ blocked-by: null
 ## Context
 
 `vendor/rails/v8.0.2/activestorage/test/service/azure_storage_service_test.rb`,
-7 tests plus the shared service tests. Runs against Azurite.
+7 own tests plus 14 from `SharedServiceTests`: 21. Runs against Azurite.
 
 ## Acceptance criteria
 
-- [ ] Every test matches by name; each Azurite gap is a `PERMANENT-SKIP`
-      recorded in the RFC
+- [ ] All 21 tests match by name
+- [ ] Each Azurite gap is a `PERMANENT-SKIP` naming Azurite, with a bullet in
+      the RFC's § "Emulator gaps" in the same PR
+- [ ] "signed URL generation" uses a second service without `storage_blob_host`
+- [ ] The `azure_storage_service_test.rb` row is removed

@@ -24,5 +24,8 @@ controller stories set the pattern.
 
 ## Acceptance criteria
 
-- [ ] The Azure arms run against Azurite and replace the `PERMANENT` records
-      0215's `activestorage-azure-permanent-registers` added
+- [ ] The three Azure tests run against Azurite: "creating new direct upload"
+      (Azure class), "showing existing blob stored in azure", "showing existing
+      variant stored in azure"
+- [ ] Their three rows are removed, and with them the `AZURE_SERVICE` reason
+- [ ] Each Azurite gap is a `PERMANENT-SKIP` with a bullet in the RFC

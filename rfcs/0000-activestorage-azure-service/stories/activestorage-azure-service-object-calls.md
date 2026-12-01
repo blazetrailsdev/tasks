@@ -26,6 +26,12 @@ blocked-by: null
 
 - [ ] The constructor emits Rails' deprecation text (decision 2)
 - [ ] `BlobNotFound` and `Md5Mismatch` map to `FileNotFoundError` and `IntegrityError`
-- [ ] `compose` streams into an append blob within the append-block cap
-- [ ] The Azure rows leave `unported-files/activestorage.ts` and the
-      `azure service is deprecated` skip in `configurator.test.ts` is ported
+- [ ] `storage_blob_host` becomes the client URL; absent, the URL is
+      `https://${account}.blob.core.windows.net`
+- [ ] An unknown constructor option raises a named error
+- [ ] `compose` reads 5 MB and appends each read as one block, as Rails does;
+      a >4 MiB compose is byte-identical to its sources
+- [ ] "azure service is deprecated" (`configurator_test.rb:24`) is ported and
+      its row removed
+- [ ] The `azure_storage_service.rb` `pattern` is removed; its `testFile` stays
+      as its own row for `activestorage-azure-service-test`

@@ -33,7 +33,7 @@ does not carry over to trails. Microsoft's JavaScript client,
 `@azure/storage-blob` (12.34 on 2026-12-01), is current and supported. A trails
 application on Azure today has no storage option but Disk.
 
-The port is small: 201 lines of service, 169 lines of tests (9 tests), and the
+The port is small: 201 lines of service, 169 lines of tests (9 own tests; both files also `include SharedServiceTests`, 14 more each, so `parity:test` counts 37), and the
 Azure arms of three controller test files, all against the 0215 infrastructure
 (awaited `Configurator.load`, async `url`, emulator CI lane) that is already done.
 
@@ -82,20 +82,43 @@ Notes a porter would otherwise rediscover:
   `url_for_direct_upload` stay async per 0215 decision 5.
 - **`format_expiry`** produces an ISO string; the SAS API takes a `Date`, so the
   port passes `expiresOn` and Rails' `nil` (no expiry) arm passes none.
-- **`compose`** streams each source in 5 MB chunks into an append blob, as
-  Rails does, awaiting each `appendBlock`. An append block is capped at 4 MiB
-  in the current service version, so chunks are split to that cap; this is a
-  documented deviation in a comment, not a behavioural one.
+- **`compose`** keeps Rails' two sizes apart. Reads are 5 MB: `stream`
+  (`:169-181`) downloads each source in 5 MB ranges, and Rails sends each read
+  chunk to `append_blob_block` (`:131`) as one call. The port does the same,
+  one `AppendBlobClient#appendBlock` per read. The old 4 MiB append-block limit
+  applied before service version 2022-11-02. `@azure/storage-blob` 12.34 sends
+  `x-ms-version: 2026-10-06` (its `SERVICE_VERSION`), where the limit is
+  100 MiB, and the SDK has no append-size constant. The peer range is `^12.34`.
+  So there is no splitting and no deviation. If Azurite rejects a 5 MB append,
+  that is an emulator gap: `activestorage-azure-peer-and-emulator` checks it,
+  and a >4 MiB compose test proves the blob is byte-identical.
 - **`custom_metadata_headers`** prefixes `x-ms-meta-`, unchanged.
 - **Downloads** follow CLAUDE.md § "A String has no encoding tag either":
   `force_encoding(BINARY)` becomes a `Uint8Array`.
 
 ### Registers
 
-`activestorage-azure-permanent-registers` (0215, done) recorded the two Azure
-rows in `scripts/parity/unported-files/activestorage.ts` as `PERMANENT`, and
-parked `azure service is deprecated` in `configurator.test.ts`. This RFC removes
-those rows and that skip as the files land.
+`activestorage-azure-permanent-registers` (0215, done) wrote six `AZURE_SERVICE`
+rows in `scripts/parity/unported-files/activestorage.ts`. Each is removed by
+the story that makes it false, so parity never counts a file as missing:
+
+| Row                                                                             | Removed by                                 |
+| ------------------------------------------------------------------------------- | ------------------------------------------ |
+| `configurator_test.rb` "azure service is deprecated"                            | `activestorage-azure-service-object-calls` |
+| `pattern: azure_storage_service.rb` (the `testFile` half stays, as its own row) | `activestorage-azure-service-object-calls` |
+| `azure_storage_service_test.rb`                                                 | `activestorage-azure-service-test`         |
+| `azure_storage_public_service_test.rb`                                          | `activestorage-azure-public-service-test`  |
+| the three controller arms                                                       | `activestorage-azure-controller-tests`     |
+
+"azure service is deprecated" builds the service offline with a dummy key
+and asserts the deprecation (`configurator_test.rb:24-40`). It needs the
+service class and no emulator, so it lands with the constructor.
+
+### 0215
+
+0215 is closed and still calls Azure `PERMANENT`. This PR adds a Changelog line
+to 0215 pointing here; its decision 1 and Non-goal text stay as the historical
+record. The `AZURE_SERVICE` reason string is retired with its last row.
 
 ### Emulator gaps
 
@@ -112,7 +135,7 @@ development key and no `storage_blob_host`.
   ports Rails' service, whose configuration (`storage_account_name`,
   `storage_access_key`, `container`, `public`) is what `storage.yml` files use.
 - **Entra ID / managed-identity auth.** Rails supports only a shared key.
-  A follow-up RFC may add a `DefaultAzureCredential` arm as a trails extension.
+  `activestorage-azure-token-credential` tracks a `DefaultAzureCredential` arm as a trails extension.
 - **Real-Azure CI lanes:** 0215 decision 3.
 
 ## Alternatives considered
@@ -130,13 +153,16 @@ development key and no `storage_blob_host`.
 3. Tests — `activestorage-azure-service-test`,
    `activestorage-azure-public-service-test`,
    `activestorage-azure-controller-tests`
+4. Deferred — `activestorage-azure-rails-8-1-extension-marker` (at the 8.1
+   bump), `activestorage-azure-token-credential` (owner ruling first)
 
 ## Verification
 
 - `scripts/parity/unported-files/activestorage.ts` holds no Azure row, and no
   cloud-service row at all.
 - `parity:api` reports `azure_storage_service.rb` at 100%.
-- `parity:test` matches all 9 tests in the two Azure service test files and the
+- `parity:test` matches all 37 tests in the two Azure service test files (9
+  own, 2 × 14 shared) and the
   Azure arms of the three controller test files, each gap a `PERMANENT-SKIP`
   recorded here.
 - With `@azure/storage-blob` absent, `import "@blazetrails/activestorage"` works
@@ -144,8 +170,20 @@ development key and no `storage_blob_host`.
 
 ## Open questions
 
-None. Decisions 1 to 4 are proposed by the owner's request of 2026-12-01.
+None open. Deferrals, each tracked:
+
+- **Rails 8.1 bump.** `activestorage-azure-rails-8-1-extension-marker`, a
+  draft story here, marks the service `@noRailsEquivalent PERMANENT` and moves
+  its tests out of the parity count when the vendored Rails reaches 8.1.
+  It is a `deps` target that RFC 0191's 8.1 bump ledger must name.
+- **Entra ID / managed identity.** `activestorage-azure-token-credential`,
+  a draft story here, outside this RFC's Verification.
+
+Recording an Azurite gap after this RFC is `active`: the story that finds it
+adds a bullet to § "Emulator gaps" in the same PR, as 0215 stories did.
 
 ## Changelog
 
 - 2026-12-01: initial RFC
+- 2026-12-01: review: test counts, register sequencing, compose chunk sizes (no 4 MiB split),
+  0215 reconciliation, tracked deferrals
