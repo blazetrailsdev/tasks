@@ -24,6 +24,10 @@ The port (`packages/activesupport/lib/deprecation/proxy-wrappers.ts:134`) `exten
 
 `include()` reads a module's hook through `featureHook(mod, "appendFeatures")` (`packages/ruby-compat/lib/include.ts:1543`, `:2136` for `prependFeatures`). Checked against `dist` on trails `b93373ccb0`: it does not find `appendFeatures` when that is a method of the module's class rather than an own member.
 
+## Prior art
+
+`module-feature-hooks-only-dispatch-for-module-instances` (trails#9050) removed `featureHook`'s `instanceof Module` guard, so a plain-object module's own `appendFeatures` is honoured. The remaining gap is narrower: a hook that is a method of the module's class, which is where a Ruby `Module` subclass defines it.
+
 ## Acceptance criteria
 
 - [ ] `featureHook` finds `appendFeatures`, `prependFeatures` and `extended` on the class of a class-instance module, the place Ruby finds a `Module` subclass's override.

@@ -27,4 +27,4 @@ closed-reason: null
 - [ ] A `no-restricted-imports` row (or a rule beside `ruby-compat-native-required`) reports a runtime import of the bare specifier in `packages/<pkg>/lib`, for an only-grow list of enrolled packages.
 - [ ] The eight packages already at zero are enrolled: activerecord, activesupport, activemodel, actionpack, actionview, arel, rack, trailties.
 - [ ] `import type` and a `declare module` augmentation are not reported.
-- [ ] One story per remaining package group is filed in this RFC with its file count, each enrolling its packages when it lands.
+- [ ] The rule's enrolled list is the single place a migration story adds its packages; the five `barrel-migration-*` stories in this RFC each enroll theirs.

@@ -24,6 +24,10 @@ The port (`packages/activemodel/lib/validations/acceptance.ts:38`) `extends Modu
 
 `setupBang` (`acceptance.ts:30`) has `klass` in hand before it calls `include`.
 
+## Prior art
+
+`converge-lazily-define-attributes-to-rails-module-shape` (trails#7187) gave the port its Rails-shaped class. The eager `defineOn` it left in the `included` hook is why this is not a live include today.
+
 ## Acceptance criteria
 
 - [ ] `LazilyDefineAttributes` does not extend `Module`. Its instance is a module by the shape `module-subclasses-with-no-late-definitions-drop-the-carrier` uses.

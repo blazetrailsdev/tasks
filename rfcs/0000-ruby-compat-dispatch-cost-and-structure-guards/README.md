@@ -13,6 +13,48 @@ packages:
   - "arel"
   - "rack"
   - "scripts"
+  - "solid-queue"
+  - "solid-cache"
+  - "solid-cable"
+  - "mail"
+  - "actionmailbox"
+  - "actionmailer"
+  - "net-smtp"
+  - "marcel"
+  - "mini-mime"
+  - "activestorage"
+  - "actiontext"
+  - "image-processing"
+  - "mini-magick"
+  - "chunky-png"
+  - "rqrcode-core"
+  - "rqrcode"
+  - "actioncable"
+  - "activejob"
+  - "vite-assets"
+  - "turbo"
+  - "stimulus"
+  - "vite-trails"
+  - "thor"
+  - "chronic"
+  - "jwt"
+  - "rackup"
+  - "trails-tsc"
+  - "rack-cache"
+  - "jbuilder"
+  - "fugit"
+  - "et-orbi"
+  - "mysql2"
+  - "browser-runtime"
+  - "libxml-ruby"
+  - "rack-cors"
+  - "builder"
+  - "tse-compiler"
+  - "rack-proxy"
+  - "listen"
+  - "vitest-matchers"
+  - "raabro"
+  - "html-sanitizer"
 clusters:
   - dispatch
   - guards
@@ -31,83 +73,89 @@ clusters:
 ruby-compat's `send` and `respond_to?` are two hand-synced if-chains with a few
 measured slow arms, one `extend()` call empties every dispatch cache in the
 process, and nothing holds the size of the package's import cycle or keeps new
-code off its barrel. This RFC collects one story per measured cost and one per
-missing guard. It runs beside the ruby-compat deviations bucket, which stays
-the filing destination for a surfaced deviation.
+code off its barrel. This RFC has one story per measured cost and one per
+missing guard, plus a pass over the package's deviation backlog. It runs beside
+`0154-ruby-compat-surfaced-deviations`, which stays the filing destination for
+a surfaced deviation.
 
 ## Motivation
 
 From the 2026-12-01 audit (trailmap
 `ruby-compat-structure-cycles-perf-20261201T183959Z`), on trails `b93373ccb0`,
 Node 26.13, against the built `dist`, outside vitest. Best of 5 runs; the loop
-floor is about 4 ns.
+floor is about 4 ns. The target column is what the owning story commits to.
 
-| Call                                          | ns      | Comparison                               | ns    |
-| --------------------------------------------- | ------- | ---------------------------------------- | ----- |
-| `extend(obj, M)` on a fresh object            | 12,970  |                                          |       |
-| `rbObjDup(instance, 3 ivars)`                 | 3,297   | `Object.assign(Object.create(proto), o)` | 83    |
-| `rbFSend(arr, "first")`                       | 1,771   | `first(arr)`                             | 10    |
-| `upcase(str, [])`                             | 1,189   | `str.toUpperCase()`                      | 52    |
-| `rbObjRespondTo(inst, m)` after a cache flush | 674     | warm                                     | 92    |
-| `rbFSend(arr, "size")`                        | 623     | `rbFSend(str, "size")`                   | 162   |
-| `rbFSend(inst, "title")`, a getter            | 397     | `rbFSend(inst, "foo", i)`, a method      | 52–68 |
-| `rbObjIsKindOf(inst, A)`                      | 269     | `inst instanceof A`                      | 7     |
-| `rbObjClass(inst)`                            | 129     |                                          |       |
-| `rbEqual(obj, obj)` miss / `(str, str)` miss  | 96 / 35 | `===`                                    | 11    |
+| Call                                          | ns      | Comparison                               | ns    | Target                                      | Story                                                         |
+| --------------------------------------------- | ------- | ---------------------------------------- | ----- | ------------------------------------------- | ------------------------------------------------------------- |
+| `extend(obj, M)` on a fresh object            | 12,970  |                                          |       | no global flush                             | `instance-extend-does-not-clear-the-global-method-cache`      |
+| `rbObjDup(instance, 3 ivars)`                 | 3,297   | `Object.assign(Object.create(proto), o)` | 83    | per its story                               | `rb-obj-dup-copies-ivars-through-property-descriptors` (0154) |
+| `rbFSend(arr, "first")`                       | 1,771   | `first(arr)`                             | 10    | under 100                                   | `array-sends-read-the-array-method-table-first`               |
+| `upcase(str, [])`                             | 1,189   | `str.toUpperCase()`                      | 52    | under 100                                   | `string-case-mapping-ascii-fast-path`                         |
+| `rbObjRespondTo(inst, m)` after a cache flush | 674     | warm                                     | 92    | flush not triggered by an instance `extend` | `instance-extend-does-not-clear-the-global-method-cache`      |
+| `rbFSend(arr, "size")`                        | 623     | `rbFSend(str, "size")`                   | 162   | under 200                                   | `array-sends-read-the-array-method-table-first`               |
+| `rbFSend(inst, "title")`, a getter            | 397     | `rbFSend(inst, "foo", i)`, a method      | 52–68 | under 80                                    | `rb-f-send-caches-accessor-readers`                           |
+| `rbObjIsKindOf(inst, A)`                      | 269     | `inst instanceof A`                      | 7     | under 60                                    | `class-of-and-equality-take-the-cheap-arm-first`              |
+| `rbObjClass(inst)`                            | 129     |                                          |       | under 40                                    | `class-of-and-equality-take-the-cheap-arm-first`              |
+| `rbEqual(obj, obj)` miss / `(str, str)` miss  | 96 / 35 | `===`                                    | 11    | under 50 / under 20                         | `class-of-and-equality-take-the-cheap-arm-first`              |
 
 RFC 0241 found ruby-compat at 13% of self time on the request path and landed
 the first fixes (`respond-to-lookup-cache`, `ruby-compat-dispatch-overhead`).
-These rows are what is left after them.
+These rows are what is left after them. They are microbenchmarks: this RFC does
+not claim a request-path share for them, and re-measures one only where the
+RFC 0241 rig is available.
 
 Structure:
 
 - `methodBoundp` and `sendInternal` (`packages/ruby-compat/lib/object.ts`) each
   walk the same receiver-type by method-name questions separately. Six open
-  deviation stories are instances of the two disagreeing.
+  0154 stories are instances of the two disagreeing.
 - The package's largest import cycle was 29 modules on 2026-10-13 (RFC 0192)
   and is 34 now; `@blazetrails/ruby-compat/range` went from 54 loaded modules
   to 75. `scripts/boot-graph` gates only the app-boot count, which is 211 of
   212 modules and cannot move.
 - 627 files in 42 packages import the bare specifier at run time. A lint
   autofix (`eslint/no-node-builtins.mjs`) writes new ones.
-- The deviations bucket holds about 325 open stories, over 300 of them `draft` and
-  one in `tasks ready`; about 250 have not been checked against the source.
+- 0154 held 313 open stories on 2026-12-01, 294 of them `draft` and one in
+  `tasks ready`. About 230 have not been checked against the source.
 
 ## Design
 
-One story per row or guard, each with its own before and after figure.
-
 ### Dispatch
 
-Fast paths first, then the unification, so the unified lookup is written
-against settled behaviour:
+- `ruby-compat-dispatch-bench-is-checked-in` first: every figure in this RFC is
+  reproduced by one script, and each story below pastes its before and after.
+- Fast paths: `rb-f-send-caches-accessor-readers`,
+  `array-sends-read-the-array-method-table-first`,
+  `instance-extend-does-not-clear-the-global-method-cache`,
+  `class-of-and-equality-take-the-cheap-arm-first`,
+  `string-case-mapping-ascii-fast-path`.
+- Unification, after the fast paths so it is written against settled
+  behaviour: `respond-to-resolves-through-one-method-entry-lookup`, then
+  `send-resolves-through-the-same-method-entry-lookup`.
 
-- `rb-f-send-caches-accessor-readers`
-- `array-sends-read-the-array-method-table-first`
-- `instance-extend-does-not-clear-the-global-method-cache`
-- `class-of-and-equality-take-the-cheap-arm-first`
-- `string-case-mapping-ascii-fast-path`
-- `one-method-table-lookup-for-respond-to-and-send`
-
-Every one keeps MRI's observable behaviour and its `vendor/ruby` citation; it
-changes order of tests or representation only. A measured hot-path arm carries
-`@perf <measurement> — PERMANENT`.
+Every story keeps MRI's observable behaviour and its `vendor/ruby` citation; it
+changes the order of tests or the representation only. None adds a name
+`rbFSend` answers (CLAUDE.md § "A dispatch by name is spelled directly"). A
+measured hot-path arm carries `@perf <measurement> — PERMANENT`.
 
 ### Guards
 
 - `boot-graph-ratchets-largest-cycle-and-subpath-closures`
 - `no-node-builtins-autofix-imports-by-subpath`
-- `restrict-bare-ruby-compat-import-in-package-lib`
+- `restrict-bare-ruby-compat-import-in-package-lib`, then the five
+  `barrel-migration-*` stories (`solid`, `mail`, `storage-and-text`,
+  `cable-job-and-frontend`, `tail`), 627 files between them.
 
 ### Backlog
 
-- `triage-remaining-ruby-compat-deviation-drafts-against-source`
+Five `triage-deviation-drafts-*` stories (`a-ex`, `ex-mo`, `mo-rb-mod`,
+`rb-obj-ru`, `ru-z`), each a slug range of 0154's open stories. No trails code.
 
 ### Stories to rehome in after merge
 
-These open stories in the ruby-compat deviations RFC belong to this campaign.
-`tasks rehome` keeps their ids, so `CONVERGEABLE <story-id>` receipts in code
-still resolve.
+These open 0154 stories belong to this campaign. `tasks rehome` keeps their
+ids, so `CONVERGEABLE <story-id>` receipts in code still resolve. All declare
+packages this README lists.
 
 - Cost: `rb-obj-dup-copies-ivars-through-property-descriptors`,
   `rbobjclone-builtin-internal-slot-allocation`,
@@ -131,61 +179,67 @@ still resolve.
 - **Breaking the 34-module cycle.** A function-level walk of `object.ts` shows
   it is mostly inherent: `rbObjClass` returns the `Hash` class, class naming
   reaches `rbInspect` through `rbModToS`'s singleton arm, and `rbInspect` is a
-  send. Moving files does not shrink it. This RFC holds its size; it does not
-  cut it.
+  send. Moving files does not shrink it, and RFC 0192 listed breaking it as a
+  non-goal for the same reason. This RFC holds its size; it does not cut it.
 - **Scoring ruby-compat with `parity:api`.** 71 files (16,434 LOC) port Ruby
   source that is already vendored, but the package README rules enrollment out.
   That is an operator ruling, and a separate RFC if the answer is yes.
 - **A layout rule tying a TS file to the MRI file it cites.** Same: a ruling
   first.
-- **Deleting the `Module` carrier.** The `finish-deleting-the-ruby-compat-module-carrier`
-  RFC.
+- **Deleting the `Module` carrier.** The
+  `finish-deleting-the-ruby-compat-module-carrier` RFC.
 - **Module-body load time.** A cold import of `object.js` spends 1.6 ms in
   `object.js` and the rest in Node's per-file loader. There is nothing to tune
   inside module bodies.
+- **Deciding what moves a 0154 story from `draft` to `ready`.** The triage
+  stories report it; the operator decides.
 
 ## Alternatives considered
 
-- **File these into the deviations bucket.** One of its roughly 325 open stories is in
-  `tasks ready`. A measured campaign filed there would not be scheduled.
-- **Reopen RFC 0241.** Its harness is reused here, but it is closed and its
-  subject is the whole request path, not this package's dispatch.
+- **File these into 0154.** One of its 313 open stories is in `tasks ready`. A
+  measured campaign filed there would not be scheduled.
+- **Reopen RFC 0241.** It is closed and its subject is the whole request path.
+- **Reopen RFC 0192 for the barrel.** It is closed; its tooling is reused, and
+  its one unmet criterion is carried by the `barrel-migration-*` stories.
 - **Split `object.ts` first.** It does not change what loads or what a call
   costs, and the unified lookup decides where dispatch lives.
 
 ## Rollout
 
-1. `rb-f-send-caches-accessor-readers`,
+1. `ruby-compat-dispatch-bench-is-checked-in`,
+   `no-node-builtins-autofix-imports-by-subpath`,
+   `boot-graph-ratchets-largest-cycle-and-subpath-closures`, and the five
+   `triage-deviation-drafts-*` stories: independent of everything else.
+2. `rb-f-send-caches-accessor-readers`,
    `array-sends-read-the-array-method-table-first`,
    `class-of-and-equality-take-the-cheap-arm-first`,
    `string-case-mapping-ascii-fast-path`,
-   `no-node-builtins-autofix-imports-by-subpath`,
-   `boot-graph-ratchets-largest-cycle-and-subpath-closures`: independent.
-2. `instance-extend-does-not-clear-the-global-method-cache`: measure in the
-   RFC 0241 harness first.
-3. Rehome the stories listed above; `rb-obj-dup-copies-ivars-through-property-descriptors`
-   is the largest single ratio and needs no other story.
-4. `one-method-table-lookup-for-respond-to-and-send`, then close the ladder
-   stories it converges.
-5. `restrict-bare-ruby-compat-import-in-package-lib` and the per-package
-   migrations it files.
-6. `triage-remaining-ruby-compat-deviation-drafts-against-source`, any time.
+   `instance-extend-does-not-clear-the-global-method-cache`: after the bench.
+3. Rehome the 0154 stories listed above.
+4. `respond-to-resolves-through-one-method-entry-lookup`, then
+   `send-resolves-through-the-same-method-entry-lookup`.
+5. `restrict-bare-ruby-compat-import-in-package-lib`, then
+   `barrel-migration-solid`, `barrel-migration-mail`,
+   `barrel-migration-storage-and-text`,
+   `barrel-migration-cable-job-and-frontend`, `barrel-migration-tail`.
 
 ## Verification
 
-- Each dispatch story's row in the table above reaches the figure its
-  acceptance criteria name, re-measured with the same bench.
-- ruby-compat's share of busy CPU in the RFC 0241 slim harness is re-measured
-  after phase 4 and recorded here.
-- `scripts/boot-graph` fails on a rise of the largest cycle or of the three
-  subpath closures.
+- Each row of the Motivation table reaches its Target column, measured by
+  `scripts/bench/ruby-compat-dispatch.mts`.
+- `methodBoundp` and `sendInternal` hold no receiver-type ladder: both call one
+  lookup function.
+- `scripts/boot-graph` fails on a rise of the largest cycle (34) or of the
+  module count loaded by `/range`, `/rb-equal` or `/hash` (75 each).
 - `git grep -l 'from "@blazetrails/ruby-compat"' -- 'packages/*/lib'` reaches 0
   files, from 627.
-- Every open story in the deviations bucket has a recorded verdict.
+- Every one of the 313 stories open in 0154 on 2026-12-01 has a recorded
+  verdict.
 
 ## Open questions
 
-None. The two rulings named under Non-goals are out of scope by design.
+None. The rulings named under Non-goals are out of scope by design, and no
+story here waits on them.
 
 ## Changelog
 
