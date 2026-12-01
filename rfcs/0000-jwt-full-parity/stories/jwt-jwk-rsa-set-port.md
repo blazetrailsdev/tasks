@@ -1,0 +1,33 @@
+---
+title: "jwt: port JWK::RSA, JWK::Set and JWK::KeyFinder"
+status: draft
+updated: 2026-12-01
+rfc: "0000-jwt-full-parity"
+cluster: jwt-jwk
+packages: ["jwt", "ruby-compat"]
+deps: ["jwt-jwk-port"]
+deps-rfc: []
+est-loc: 650
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC § Design, "JWK in two parts" (part two). `jwk/rsa.rb` (23 methods),
+`jwk/set.rb` (17) and `jwk/key_finder.rb` (4) are not ported.
+`JWK::RSA#create_rsa_key_using_der` builds an RSA key from n/e/d/p/q through
+`OpenSSL::ASN1::Sequence` and `OpenSSL::PKey::RSA.new(der)`. If a ruby-compat
+gap shows up (for example, BN from binary or private-key DER import), file it
+as its own story and add it as a dep.
+
+## Acceptance criteria
+
+- `JWK::RSA`, `JWK::Set`, `JWK::KeyFinder` are ported and registered in
+  `JWK`'s class list.
+- `spec/jwt/jwk/rsa_spec.rb` (38), `jwk/set_spec.rb` (29) and
+  `spec/jwt/jwk_spec.rb` (13) are ported and pass.
