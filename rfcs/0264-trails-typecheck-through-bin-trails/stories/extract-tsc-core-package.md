@@ -33,7 +33,8 @@ and a copied `ExitStatus` enum in `tsc-wrapper/ar-program.ts`.
 - [ ] `fromTs5Diagnostic` lives in core, and the activerecord-cli copy is
       deleted.
 - [ ] RFC 0125's `port-trails-tsc-to-ts7-api` is retargeted to tsc-core
-      in a markdown edit in the same PR.
+      in a markdown edit on tasks main, landed alongside the trails PR (the
+      tasks repo is trunk-only, so the edit cannot ride in the trails diff).
 - [ ] trails-tsc re-exports from core for compatibility.
 - [ ] Registrations are added: the root tsconfig reference, the ci.yml path
       regexes, and vitest aliases.
