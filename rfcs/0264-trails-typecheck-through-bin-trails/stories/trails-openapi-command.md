@@ -2,7 +2,7 @@
 title: "bin/trails openapi, and trails build --openapi"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-typecheck-through-bin-trails"
+rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
 packages: [trailties, trails-tsc]
 deps: [trails-build-typechecks-and-builds-views-once, views-build-binds-against-virtualized-models]

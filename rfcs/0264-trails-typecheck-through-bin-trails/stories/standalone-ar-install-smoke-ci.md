@@ -2,7 +2,7 @@
 title: "CI packs activerecord and activerecord-cli and runs trails-tsc with no views packages installed"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-typecheck-through-bin-trails"
+rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: boundary
 packages: [activerecord-cli]
 deps: [activerecord-cli-drops-trails-tsc-runtime-dep]

@@ -2,7 +2,7 @@
 title: "Declare ./plugins/tse in trails-tsc's exports so bundlers need no alias"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-typecheck-through-bin-trails"
+rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
 packages: [trails-tsc, browser-runtime, website]
 deps: []

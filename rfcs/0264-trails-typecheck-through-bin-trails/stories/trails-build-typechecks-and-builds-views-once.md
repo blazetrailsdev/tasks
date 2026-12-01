@@ -2,7 +2,7 @@
 title: "trails build builds views once, writes autoload manifests and type-checks; --watch re-runs"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-typecheck-through-bin-trails"
+rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: one-cli
 packages: [trailties, activerecord-cli]
 deps: [activerecord-cli-drops-trails-tsc-runtime-dep]

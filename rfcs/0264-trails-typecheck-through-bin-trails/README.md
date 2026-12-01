@@ -1,5 +1,5 @@
 ---
-rfc: "0000-trails-typecheck-through-bin-trails"
+rfc: "0264-trails-typecheck-through-bin-trails"
 title: "Type checking through bin/trails, over a core, a models package and a views package"
 status: draft
 created: 2026-11-30
@@ -18,9 +18,7 @@ clusters:
   - follow-ups
 ---
 
-<!-- Unnumbered until merge. -->
-
-# RFC — Type checking through bin/trails, over a core, a models package and a views package
+# RFC 0264 — Type checking through bin/trails, over a core, a models package and a views package
 
 ## Summary
 
