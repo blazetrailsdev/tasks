@@ -2,12 +2,12 @@
 title: "jwt: port X5cKeyFinder (x5c_key_finder.rb) with ruby-compat X509 chain verification"
 status: draft
 updated: 2026-11-30
-rfc: "0262-campfire-port"
-cluster: null
-packages: ["jwt", "ruby-compat"]
-deps: ["jwt-rsa-ps-port", "jwt-decode-claims-port"]
+rfc: "0000-jwt-full-parity"
+cluster: jwt-claims-decode
+packages: ["jwt"]
+deps: ["jwt-decode-claims-port", "ruby-compat-x509-store-verify"]
 deps-rfc: []
-est-loc: 400
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -26,4 +26,6 @@ signs certificates.
 
 ## Acceptance criteria
 
-- `JWT::X5cKeyFinder` ported; `spec/jwt/x5c_key_finder_spec.rb` ported.
+- `JWT::X5cKeyFinder` is ported; `spec/jwt/x5c_key_finder_spec.rb` (14) is ported and passes.
+- The X509 primitives come from `ruby-compat-x509-store-verify`; this story
+  only ports jwt code.
