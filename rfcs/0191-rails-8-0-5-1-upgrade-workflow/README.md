@@ -1033,3 +1033,30 @@ Resolved or deferred:
     `drift` and `removed` (trails#10554).
   - **The dry run restores every tracked file from `HEAD`.** Uncommitted work
     in the tree is lost, so commit it before starting the run.
+- 2026-12-01: close-out (`retire-the-rails-ledger-and-prune-v8-0-2`,
+  trails#10987). Dates: the flip merged 2026-11-22 (trails#10554); the
+  annotated tag `rails-8.0.2` was placed on its parent `d434cb6d63` the same
+  day (trails#10593); the pair ledger `rails.json` was deleted 2026-11-30
+  (trails#10917) and the test ledger `rails.tests.json` with the close-out PR,
+  opened 2026-12-01. `pnpm parity:api:pins` reports 15549 pinned, 0 DRIFT and
+  0 STALE, with 0 unpinned in every Rails package. Final rows at `v8.0.5.2`,
+  `parity:api` methods then `parity:test` tests:
+  - arel 1058/1058, 739/739
+  - activemodel 821/821, 1039/1039
+  - activesupport 2357/2357, 3940/3982
+  - activerecord 6979/6979, 9024/9029
+  - actiondispatch 1816/1816, 1668/1671
+  - actioncontroller 859/859, 1961/1961
+  - actionview 3077/3077, 2579/2579
+  - actioncable 497/497, 215/215
+  - activejob 370/370, 400/400
+  - actionmailer 229/229, 255/255
+  - activestorage 721/721, 511/562
+  - actionmailbox 177/177, 107/107
+  - actiontext 253/253, 115/115
+  - trailties 1780/1783, 2000/2301
+
+  Two things the close-out found: `vendor:recite` does not scan `vendor/`, so
+  the citations in `vendor/sources.ts` and `vendor/README.md` were re-read by
+  hand; and Rails `v8.0.5.2`'s `Gemfile.lock` resolves rake 13.3.0 while the
+  source is pinned at 13.2.1, filed as `bump-rake-to-13-3-0`.
