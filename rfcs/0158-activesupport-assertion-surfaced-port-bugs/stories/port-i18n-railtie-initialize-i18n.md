@@ -1,7 +1,7 @@
 ---
 title: "port-i18n-railtie-initialize-i18n"
-status: draft
-updated: 2026-11-20
+status: done
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

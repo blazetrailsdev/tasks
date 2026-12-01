@@ -1,7 +1,7 @@
 ---
 title: "Port railties commands/rake_test.rb (runs multiple tasks, runs task with arguments)"
-status: draft
-updated: 2026-11-19
+status: done
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Port 'db:seed uses primary database connection' and 'db:setup loads schema and seeds database'"
-status: draft
-updated: 2026-11-19
+status: done
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []

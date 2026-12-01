@@ -1,7 +1,7 @@
 ---
 title: "mem-cache-store-async-over-npm-client"
-status: blocked
-updated: 2026-10-16
+status: ready
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: ["activesupport"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner decision 2026-10-15: avoid memcached for now"
+blocked-by: null
 closed-reason: null
 ---
 

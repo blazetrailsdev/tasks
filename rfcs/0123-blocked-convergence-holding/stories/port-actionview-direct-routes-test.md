@@ -1,7 +1,7 @@
 ---
 title: "port-actionview-direct-routes-test"
-status: blocked
-updated: 2026-10-15
+status: done
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner decision: where ActionView::TestCase (actionview/lib/action_view/test_case.rb) lives — actionview cannot import ActionController::Base (actionpack depends on actionview)"
+blocked-by: null
 closed-reason: null
 ---
 

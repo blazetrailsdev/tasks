@@ -1,7 +1,7 @@
 ---
 title: "PG::Connection.new is a static async new; PG.connect calls it"
-status: draft
-updated: 2026-11-17
+status: done
+updated: 2026-12-01
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
 packages: []

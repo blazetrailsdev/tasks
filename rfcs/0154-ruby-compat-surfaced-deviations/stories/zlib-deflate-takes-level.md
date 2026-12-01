@@ -1,7 +1,7 @@
 ---
 title: "Zlib::Deflate.deflate takes MRI's level argument"
-status: draft
-updated: 2026-10-19
+status: done
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

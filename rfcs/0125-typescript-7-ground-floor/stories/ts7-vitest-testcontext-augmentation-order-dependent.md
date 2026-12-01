@@ -1,7 +1,7 @@
 ---
 title: "TS7 nightly drops vitest TestContext augmentation depending on file order"
-status: ready
-updated: 2026-11-25
+status: in-progress
+updated: 2026-12-01
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10974
+claim: "2026-12-01T18:43:31Z"
+assignee: "declare-node-types-where-import-meta-dirname-is-used"
 blocked-by: null
 closed-reason: null
 ---

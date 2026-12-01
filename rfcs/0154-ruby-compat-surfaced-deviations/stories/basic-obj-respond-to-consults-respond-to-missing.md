@@ -1,7 +1,7 @@
 ---
 title: "basicObjRespondTo skips basic_obj_respond_to_missing (vm_method.c:2873)"
-status: draft
-updated: 2026-09-24
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "shipped in trails#8069 and trails#10283: basicObjRespondTo's no-entry arm calls the receiver's respondToMissing and answers rtest(ret) (packages/ruby-compat/lib/object.ts). The BroadcastLogger test the story names was not added."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc-typechecks-without-a-database"
-status: draft
-updated: 2026-11-19
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same work as trails-tsc-and-views-build-require-a-database (RFC 0142)"
 ---
 
 ## Context

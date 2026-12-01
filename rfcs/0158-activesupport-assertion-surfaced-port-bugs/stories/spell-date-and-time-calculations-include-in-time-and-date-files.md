@@ -1,7 +1,7 @@
 ---
 title: "spell-date-and-time-calculations-include-in-time-and-date-files"
-status: blocked
-updated: 2026-09-25
+status: ready
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: "2026-09-25T13:53:42Z"
-assignee: "chars-length-counts-utf16-units"
-blocked-by: "Blocked on date-and-time-calculations-drops-eager-date-time-imports: an eval-time include() in time/date calculations throws DAYS_INTO_WEEK is not defined when dist/core-ext/date-and-time/calculations.js or dist/index.js is the entry module, because DAT's eager imports (date/calculations, date-time/calculations, time-ext, time-with-zone) all lead back to them (reproduced in trails#8083)."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

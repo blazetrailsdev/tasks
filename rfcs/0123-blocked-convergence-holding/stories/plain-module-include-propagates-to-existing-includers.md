@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: an include into a plain module reaches classes that already include it"
-status: blocked
-updated: 2026-10-21
+status: closed
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["ruby-compat"]
@@ -12,8 +12,8 @@ priority: 16
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner rejected a record of a plain module's includers (trails#9064); needs an owner decision on a carrier-free propagation shape"
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: root CLAUDE.md § 'A Ruby module is a JavaScript object or a JavaScript class' (operator rulings 2026-10-22 and after) rules out both a carrier and a list of a module's includers, so an include into a module after a class has included it has no carrier-free propagation; each such site is ported so its definitions exist before the include. The acceptance criterion (write to recorded includers) is the shape that section forbids outside its ratified route-set and ActionText exceptions."
 ---
 
 ## Context

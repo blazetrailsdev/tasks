@@ -1,7 +1,7 @@
 ---
 title: "Port the remaining isolated-engine cases of railties engine_test.rb"
-status: draft
-updated: 2026-11-19
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: three of its five tests are ported in trailties/engine.test.ts; the other two are owned by trailties-test-railties-engine-rest (RFC 0248)"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: the psych adapter raises Psych::SyntaxError, and ConfigurationFile / EncryptedConfiguration rescue it by class"
-status: draft
-updated: 2026-10-09
+status: done
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

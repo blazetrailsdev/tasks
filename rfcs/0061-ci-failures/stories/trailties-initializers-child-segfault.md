@@ -1,6 +1,6 @@
 ---
 title: "trailties initializers.test child process segfaults (exit -11) intermittently"
-status: claimed
+status: blocked
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-01T17:52:41Z"
 assignee: "ar-shared-fork-leaked-transaction-writers"
-blocked-by: null
+blocked-by: "Premise wrong: 'expected -11 to be 1' is the line-count diff (finalOutputLength - initialOutputLength), not exit status SIGSEGV. Output was deterministic across 20 local runs; trails#10878 added the outputs to the assertion message and there has been no recurrence in ~400 runs since. Waiting on a recurrence to read the diagnostic."
 closed-reason: null
 ---
 

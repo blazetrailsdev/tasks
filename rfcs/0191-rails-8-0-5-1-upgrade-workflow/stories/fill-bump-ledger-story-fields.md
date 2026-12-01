@@ -1,7 +1,7 @@
 ---
 title: "fill-bump-ledger-story-fields"
-status: blocked
-updated: 2026-11-23
+status: closed
+updated: 2026-12-01
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-23T01:14:06Z"
 assignee: "bump-zeitwerk-to-2-7-3"
-blocked-by: "waits on trails#10577 (generate-stories.ts not on main)"
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: premise expired. The story fields were for tracking the v8.0.5.2 burn-down; that burn-down (RFC 0256) is closed with all 28 stories done and bump-ledger/rails.json is deleted, so there are no rows left to carry a story id. A next bump re-scopes this from the retrospective story."
 ---
 
 ## Context

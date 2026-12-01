@@ -1,7 +1,7 @@
 ---
 title: "RoutingAssertions method_missing trap recurses on _controller"
-status: draft
-updated: 2026-11-30
+status: done
+updated: 2026-12-01
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

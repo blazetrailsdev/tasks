@@ -1,7 +1,7 @@
 ---
 title: "vite-exe-install-unsettled-top-level-await"
-status: draft
-updated: 2026-11-22
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same top-level-await cycle as vite-assets-cli-import-cycle-deadlocks-bin-vite (RFC 0142)"
 ---
 
 ## Context

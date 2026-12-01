@@ -1,7 +1,7 @@
 ---
 title: "Port safe_constantize's LoadError rescue arm"
-status: draft
-updated: 2026-11-23
+status: done
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Unpark callbacks_test around_deliver-before-rescue_from now that stubAnyInstance intercepts new"
-status: draft
-updated: 2026-11-29
+status: done
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "activerecord: Core#initialize is Base's constructor, with API#initialize inlined at its super"
-status: ready
-updated: 2026-10-11
+status: done
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: conversion
 packages: ["activerecord"]

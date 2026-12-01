@@ -1,6 +1,6 @@
 ---
 title: "Views and openapi builds discover models from the program's roots, not only app/"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T18:26:41Z"
+assignee: "record-constructor-typed-as-own-class"
 blocked-by: null
 closed-reason: null
 ---

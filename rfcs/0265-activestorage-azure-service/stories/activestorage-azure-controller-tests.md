@@ -1,6 +1,6 @@
 ---
 title: "Port the Azure arms of the controller tests"
-status: ready
+status: in-progress
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure
@@ -9,9 +9,9 @@ deps: [activestorage-azure-service-urls]
 deps-rfc: [0215-activestorage-cloud-services]
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10972
+claim: "2026-12-01T18:09:03Z"
+assignee: "activestorage-azure-service-object-calls"
 blocked-by: null
 ---
 

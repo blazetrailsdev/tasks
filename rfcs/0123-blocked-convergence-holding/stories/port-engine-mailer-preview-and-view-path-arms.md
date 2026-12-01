@@ -1,7 +1,7 @@
 ---
 title: "Port Engine's add_mailer_preview_paths and restore add_view_paths' action_mailer arm"
-status: blocked
-updated: 2026-09-29
+status: done
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-09-05T00:22:11Z"
 assignee: "async-overrides-of-synchronous-rails-adapter-methods"
-blocked-by: "No @blazetrails/actionmailer package and no :action_mailer load hook exist yet; both the add_mailer_preview_paths initializer (engine.rb:622-627) and the dropped add_view_paths on_load(:action_mailer) arm (engine.rb:614-620) are unwritable until ActionMailer lands."
+blocked-by: null
 closed-reason: null
 ---
 

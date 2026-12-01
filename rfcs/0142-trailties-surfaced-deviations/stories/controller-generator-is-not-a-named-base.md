@@ -1,7 +1,7 @@
 ---
 title: "ControllerGenerator extends GeneratorBase where Rails' is a NamedBase; add_routes takes parameters"
-status: blocked
-updated: 2026-09-30
+status: done
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -16,7 +16,7 @@ priority: 6
 pr: null
 claim: "2026-09-30T13:06:35Z"
 assignee: "anonymous-migration-class-name-is-empty-string-not-nil"
-blocked-by: "needs Thor::Actions#template (thor-actions-template-is-unported) and the hook targets Tse/TestUnit ControllerGenerator + hookable HelperGenerator (controller-generator-hook-targets-are-unported); #8226 review rejected a NamedBase conversion without them"
+blocked-by: null
 closed-reason: null
 ---
 

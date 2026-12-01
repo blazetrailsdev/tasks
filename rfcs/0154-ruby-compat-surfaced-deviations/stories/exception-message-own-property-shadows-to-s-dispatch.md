@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Exception's own message property shadows the to_s-dispatching message getter"
-status: draft
-updated: 2026-11-26
+status: done
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Generated sqlite3 database config omits Rails' timeout: 5000"
-status: draft
-updated: 2026-11-30
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same template gap as generated-database-config-default-timeout (RFC 0142), which also covers the mysql and postgresql default: keys"
 ---
 
 ## Context

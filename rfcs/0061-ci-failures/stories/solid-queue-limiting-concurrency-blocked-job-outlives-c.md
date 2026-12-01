@@ -1,6 +1,6 @@
 ---
 title: "solid-queue: blocked job outlives C in limiting-concurrency test on a loaded runner"
-status: claimed
+status: blocked
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-01T17:52:41Z"
 assignee: "ar-shared-fork-leaked-transaction-writers"
-blocked-by: null
+blocked-by: "Not reproducible: 0/15 MySQL runs under CPU contention; instrumented D-H unblock chain drains in ~300ms via ClaimedExecution#finalize -> unblock_next_blocked_job, which mirrors claimed_execution.rb/blocked_execution.rb. Failure implies a lost release; waiting on a recurrence with logs (CI logs for run 46319714285 expired)."
 closed-reason: null
 ---
 

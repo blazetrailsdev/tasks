@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-reds-receipt-on-paired-name"
-status: draft
+status: claimed
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T18:40:05Z"
+assignee: "naming-shape-burn-down-remaining-ar-actionpack-port-rows"
 blocked-by: null
 closed-reason: null
 ---

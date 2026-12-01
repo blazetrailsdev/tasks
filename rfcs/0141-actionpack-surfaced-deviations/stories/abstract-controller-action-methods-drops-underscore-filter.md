@@ -1,7 +1,7 @@
 ---
 title: "actionpack: AbstractController.actionMethods skips _-prefixed names, an arm Rails' public_instance_methods lacks (abstract_controller/base.rb:77-107)"
-status: blocked
-updated: 2026-11-16
+status: closed
+updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-16T19:37:15Z"
 assignee: "abstract-controller-action-methods-drops-underscore-filter"
-blocked-by: "operator decision: packages/actionpack/CLAUDE.md § 'An action's name is its method's name' ratifies the _-prefix non-action helper rule; dropping the filter needs that ruling reversed"
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: packages/actionpack/CLAUDE.md § 'An action's name is its method's name' ratifies that a non-action helper is _-prefixed or #private, since Ruby's private has no runtime form (root CLAUDE.md § 'Method visibility is compile-time only'); the _ filter in action_methods is that rule's port."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Port v8.0.5.2 session StoreSharedTests and the new CacheStore tests"
-status: draft
-updated: 2026-11-23
+status: done
+updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
 packages: []

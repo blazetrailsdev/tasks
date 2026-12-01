@@ -1,7 +1,7 @@
 ---
 title: "Port IntegrationRequestEncodersTest#test_encoding_as_html"
-status: draft
-updated: 2026-11-23
+status: done
+updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
 packages: []

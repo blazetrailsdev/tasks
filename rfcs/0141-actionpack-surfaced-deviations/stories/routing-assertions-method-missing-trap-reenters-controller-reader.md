@@ -1,7 +1,7 @@
 ---
 title: "RoutingAssertions method_missing trap recurses through the controller reader on an unset @_controller"
-status: draft
-updated: 2026-11-20
+status: done
+updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
 packages: []

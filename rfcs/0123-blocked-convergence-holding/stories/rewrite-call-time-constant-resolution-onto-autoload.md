@@ -1,7 +1,7 @@
 ---
 title: "Rewrite CLAUDE.md § Call-time constant resolution for the ActiveSupport::Autoload shape"
-status: blocked
-updated: 2026-09-29
+status: done
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: autoload
 packages: [activerecord]
@@ -20,7 +20,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "AC requires zero *slot*.ts modules; two activerecord slots on origin/main (2026-09-24) still have no converging story in any RFC: reflection-slot.ts (_setReflection, trails#7813) and tasks/database-tasks-slot.ts (_setDatabaseTasks, trails#7990). connection-adapters-slot.ts and type-metadata-slots.ts now have stories (wired as deps). Unblock once stories for the remaining two exist and are wired as deps."
+blocked-by: null
 closed-reason: null
 ---
 

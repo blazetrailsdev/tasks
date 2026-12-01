@@ -1,7 +1,7 @@
 ---
 title: "trailties vitest project exits silently during globalSetup module load locally"
-status: draft
-updated: 2026-11-27
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same symptom and cause as trailties-vitest-global-setups-stall-and-exit-zero (RFC 0142)"
 ---
 
 ## Context

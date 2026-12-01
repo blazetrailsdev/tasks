@@ -1,7 +1,7 @@
 ---
 title: "activerecord: Fixture#initialize runs EncryptedFixtures' prepended initialize (blocked on a constructor hook)"
-status: blocked
-updated: 2026-09-30
+status: done
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: excluded-files
 packages: ["activerecord"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "TS language: a JS class constructor cannot be wrapped after definition; ruby-compat prepend() wraps prototype methods only, and CLAUDE.md ratifies no constructor-splicing mechanism. Blocked with activemodel-api-initialize-concern-constructor on a ruby-compat construction hook."
+blocked-by: null
 closed-reason: null
 ---
 

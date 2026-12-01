@@ -1,7 +1,7 @@
 ---
 title: "dir-glob-sync-doublestar-skips-symlinks"
-status: draft
-updated: 2026-11-20
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of dir-glob-sync-diverges-from-mri-flags-dot-and-symlinks: its third criterion is that ** does not descend a symlinked directory in the sync walker (dir.c:2759)."
 ---
 
 # Sync Dir.glob's \*\* follows symlinks under FNM_DOTMATCH

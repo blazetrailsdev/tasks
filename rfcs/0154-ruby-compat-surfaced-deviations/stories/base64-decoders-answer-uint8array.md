@@ -1,7 +1,7 @@
 ---
 title: "Base64 decoders answer a Uint8Array"
-status: draft
-updated: 2026-11-07
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of binary-string-remaining-byte-form-producers: its first criterion is that Base64.decode64, strict_decode64 and urlsafe_decode64 answer a Uint8Array with every caller converged."
 ---
 
 ## Context

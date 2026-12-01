@@ -1,6 +1,6 @@
 ---
 title: "upstream-504-reported-to-bugsink"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null

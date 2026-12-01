@@ -1,7 +1,7 @@
 ---
 title: "minitest-reportable-location-and-sanitize-exception"
-status: draft
-updated: 2026-11-18
+status: closed
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: operator ruling reaffirmed 2026-11-24 — Minitest is not ported; test code calls Vitest expect and a missing capability becomes a @blazetrails/vitest-matchers matcher. Reportable#location / result_code, Result#to_s, Test#sanitize_exception and PASSTHROUGH_EXCEPTIONS are Minitest runner internals with no trails counterpart."
 ---
 
 ## Context

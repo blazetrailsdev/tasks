@@ -1,7 +1,7 @@
 ---
 title: "Thread#kill runs the killed body's pending ensure"
-status: draft
-updated: 2026-10-15
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same work as thread-kill-unwinds-awaiting-body (RFC 0154), which share-lock.test.ts cites"
 ---
 
 ## Context

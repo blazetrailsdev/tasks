@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: string/each, uri/rfc2396-parser and uri/rfc3986-parser throw TDZ as plain-node entry modules"
-status: draft
-updated: 2026-10-05
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "shipped: string/each, uri/rfc2396-parser, uri/rfc3986-parser, uri/common and uri/generic each import as a plain-node entry module on trails b93373ccb0, and scripts/ruby-compat-entry-modules.test.ts (trails#8995) sweeps every dist module in CI. uri/common and uri/generic still import each other; the read is deferred and parity:import-cycles reports no hazard."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Time.new(..., zone) does not accept a TimeZone object (advance, change preserves fractional seconds)"
-status: blocked
-updated: 2026-10-22
+status: ready
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-09-24T17:14:05Z"
-assignee: "website-sandbox-drops-base-adapter-assignment"
-blocked-by: "Blocked on date-time-seats-a-timezone-object-zone: @blazetrails/date Time seats a zone only as an IANA id or offset (packages/date/src/time.ts), so Time.new cannot keep an ActiveSupport::TimeZone object and re-resolve through local_to_utc / utc_to_local as time.c find_timezone does."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

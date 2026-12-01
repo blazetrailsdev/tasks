@@ -1,7 +1,7 @@
 ---
 title: "location-to-s-is-mri-location-format"
-status: draft
-updated: 2026-10-18
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same work as location-to-s-renders-ruby-frame-format (RFC 0154), which the code receipts cite"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "inspector 'routes when expanded' runs the Rails body with Source Location rows"
-status: blocked
-updated: 2026-11-07
+status: closed
+updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-11-07T14:47:10Z"
 assignee: "inspector-routes-when-expanded-runs-rails-body"
-blocked-by: "waits on lib-test-layout-actionpack: test frames must leave src/action-dispatch, which test-compare's actiondispatch root (scripts/test-compare/compare.ts:1753) requires until actionpack moves to lib/test"
-closed-reason: null
+blocked-by: null
+closed-reason: "DUPLICATE: same test and remedy as inspector-routes-when-expanded-colocated-source-location (RFC 0123), which the it.skip in inspector.test.ts cites"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Rack::Session::Encryptor#serialize_payload drops the invented JSON b() arm"
-status: draft
-updated: 2026-10-21
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same work as rack-session-encryptor-serialize-payload-json-arm (RFC 0123, ready)"
 ---
 
 ## Context

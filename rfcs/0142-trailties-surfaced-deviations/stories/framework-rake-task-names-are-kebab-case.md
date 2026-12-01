@@ -1,7 +1,7 @@
 ---
 title: "Framework rake task names are kebab-case (action-mailbox:install, action-text:install)"
-status: draft
-updated: 2026-11-20
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: covered by cli-task-names-are-snake-case (RFC 0142), whose criterion is every rake/CLI task name a trails app sees; the sites are packages/actionmailbox/lib/tasks/install.rake.ts and packages/actiontext/lib/tasks/actiontext.rake.ts"
 ---
 
 ## Context

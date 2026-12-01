@@ -1,7 +1,7 @@
 ---
 title: "turbo-entry-does-not-load-engine"
-status: draft
-updated: 2026-11-22
+status: closed
+updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same work as turbo-package-entry-requires-engine (RFC 0142)"
 ---
 
 ## Context

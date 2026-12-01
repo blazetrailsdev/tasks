@@ -1,7 +1,7 @@
 ---
 title: "LoadInterlockAwareMonitor does not include LoadInterlockAwareMonitorMixin"
-status: draft
-updated: 2026-10-01
+status: done
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

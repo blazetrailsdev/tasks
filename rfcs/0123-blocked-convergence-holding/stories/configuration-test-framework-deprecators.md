@@ -1,7 +1,7 @@
 ---
 title: "configuration-test-framework-deprecators"
-status: blocked
-updated: 2026-11-14
+status: done
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-10-26T01:18:25Z"
 assignee: "configuration-test-framework-deprecators"
-blocked-by: "waiting on ActionMailbox, ActionMailer and ActiveStorage ports seating their deprecators (ActionText's landed in trails#10090)"
+blocked-by: null
 closed-reason: null
 ---
 

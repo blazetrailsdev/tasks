@@ -1,7 +1,7 @@
 ---
 title: "activerecord: port HashConfig#schema_format and default database_tasks to it"
-status: draft
-updated: 2026-11-24
+status: done
+updated: 2026-12-01
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
 packages: []

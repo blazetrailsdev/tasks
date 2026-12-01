@@ -1,7 +1,7 @@
 ---
 title: "Port PP#pp_object for Kernel#pretty_print's fallback arm"
-status: draft
-updated: 2026-11-16
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: same work as pp-object-mixin-pretty-print-ports-pp-object (RFC 0154), which the code receipts cite"
 ---
 
 ## Context

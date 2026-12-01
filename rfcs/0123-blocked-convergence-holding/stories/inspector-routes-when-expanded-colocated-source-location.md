@@ -1,7 +1,7 @@
 ---
 title: "inspector-routes-when-expanded-colocated-source-location"
-status: blocked
-updated: 2026-10-15
+status: ready
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner decision: where test/dispatch ports sit relative to src/action-dispatch, which Mapper#routeSourceLocation skips (mapper.rb:378-391)"
+blocked-by: null
 closed-reason: null
 ---
 

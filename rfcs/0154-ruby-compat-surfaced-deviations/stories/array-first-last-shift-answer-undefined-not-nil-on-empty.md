@@ -1,7 +1,7 @@
 ---
 title: "Array#first / #last / #shift answer undefined where MRI answers nil on an empty array"
-status: draft
-updated: 2026-10-04
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "shipped in trails#9026: first([]) and last([]) answer null (packages/ruby-compat/lib/array.ts). The Thor call-site criterion is superseded by RFC 0194: a[0] ?? null is the native-first form for Array#first with no argument."
 ---
 
 ## Context

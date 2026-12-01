@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-plugin-fork-restart-flake"
-status: claimed
+status: blocked
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-01T17:52:41Z"
 assignee: "ar-shared-fork-leaked-transaction-writers"
-blocked-by: null
+blocked-by: "Not investigated to root cause in trails#10973; no recurrence found in ~400 recent CI runs; waiting on a recurrence with logs."
 closed-reason: null
 ---
 

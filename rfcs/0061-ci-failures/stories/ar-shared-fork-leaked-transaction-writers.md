@@ -1,6 +1,6 @@
 ---
 title: "ar-shared-fork-leaked-transaction-writers"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10973
 claim: "2026-12-01T17:52:41Z"
 assignee: "ar-shared-fork-leaked-transaction-writers"
 blocked-by: null

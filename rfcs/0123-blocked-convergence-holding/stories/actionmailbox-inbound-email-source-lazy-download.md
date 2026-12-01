@@ -1,7 +1,7 @@
 ---
 title: "InboundEmail#source reads raw_email.download without explicit attachment/blob loads"
-status: blocked
-updated: 2026-11-12
+status: closed
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-11T22:11:37Z"
 assignee: "actionmailbox-inbound-email-source-lazy-download"
-blocked-by: "operator ruling 2026-10-31 (packages/activestorage/CLAUDE.md, method_missing definers): One/Attachment delegation stays sync and raises on an unloaded association; source() keeps its explicit loads until that ruling changes"
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: operator ruling 2026-10-31 (packages/activestorage/CLAUDE.md, method_missing definers): One / Attachment delegation stays synchronous and raises on an unloaded association, so InboundEmail#source keeps its explicit loads."
 ---
 
 ## Context

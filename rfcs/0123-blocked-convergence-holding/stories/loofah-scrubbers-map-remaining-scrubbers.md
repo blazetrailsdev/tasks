@@ -1,6 +1,6 @@
 ---
 title: "loofah-scrubbers-map-remaining-scrubbers"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null

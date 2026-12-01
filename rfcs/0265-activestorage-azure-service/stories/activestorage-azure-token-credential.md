@@ -1,6 +1,6 @@
 ---
 title: "Accept a TokenCredential (Entra ID) in the Azure service"
-status: ready
+status: blocked
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "operator ruling: whether trails accepts a TokenCredential (Entra ID) arm Rails does not have (RFC 0265 § Non-goals)"
 ---
 
 ## Context

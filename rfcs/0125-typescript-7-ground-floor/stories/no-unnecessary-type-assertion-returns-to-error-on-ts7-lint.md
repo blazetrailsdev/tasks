@@ -1,7 +1,7 @@
 ---
 title: "no-unnecessary-type-assertion-returns-to-error-on-ts7-lint"
-status: ready
-updated: 2026-11-25
+status: blocked
+updated: 2026-12-01
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-01T18:43:31Z"
+assignee: "declare-node-types-where-import-meta-dirname-is-used"
+blocked-by: "needs bump-ts7-nightly-for-typescript-eslint-tsgo-backend: typescript-eslint tsgo backend requires TS >=7.1.0-dev.20261009.1"
 closed-reason: null
 ---
 
