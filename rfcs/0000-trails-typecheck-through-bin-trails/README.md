@@ -1,6 +1,6 @@
 ---
-rfc: "0000-trails-tsc-one-cli"
-title: "One trails-tsc CLI over a core, a models package and a views package"
+rfc: "0000-trails-typecheck-through-bin-trails"
+title: "Type checking through bin/trails, over a core, a models package and a views package"
 status: draft
 created: 2026-11-30
 updated: 2026-11-30
@@ -20,15 +20,17 @@ clusters:
 
 <!-- Unnumbered until merge. -->
 
-# RFC — One trails-tsc CLI over a core, a models package and a views package
+# RFC — Type checking through bin/trails, over a core, a models package and a views package
 
 ## Summary
 
 A trails app type-checks through two bins in two packages: `trails-tsc` (AR
 model virtualization, shipped by `@blazetrails/activerecord-cli`) and
 `trails-tsc-views` (TSE views, shipped by `@blazetrails/trails-tsc`). This RFC
-gives users one `trails-tsc` CLI with `build` / `dev` subcommands, and keeps
-three packages: a new `@blazetrails/tsc-core`, the models package
+makes `bin/trails` the only command a trails app user runs: `trails build`
+(views once, autoload manifests, model-aware type check), `trails build
+--watch` and `trails openapi`. trails-tsc becomes a library behind it. Three
+packages remain: a new `@blazetrails/tsc-core`, the models package
 (activerecord-cli) and the views package (trails-tsc). Models never depend on
 views, so standalone ActiveRecord holds by construction. Audit:
 `trails-tsc-merge-20261201T010246Z` (trailmap), verified on trails main
@@ -118,16 +120,31 @@ The boundary is enforced three ways:
 
 ### CLI
 
-The `trails-tsc` bin stays in activerecord-cli. Subcommands:
+**Users run `bin/trails` and nothing else.** trailties already owns
+`trails build` (`trailties/lib/commands/build.ts`, which today only calls
+`buildAutoload({ views: true })`). It becomes the one types step:
 
-- default: check, as today;
-- `build`: views once (when the views plugin is configured and installed),
-  then the TS7 check, in one process;
-- `dev`: views watcher plus re-check;
-- `build-templates`, `build-autoload`, `openapi`: forwarded to the views
-  package.
+- `trails build`: build the views once, write the autoload manifests, then
+  run the model-aware TS7 check. All three steps run in one process, through
+  library calls.
+- `trails build --watch`: the views watcher plus a re-check on change. It
+  replaces the `views:` Procfile line.
+- `trails openapi [--check] [--client]`: RFC 0261's generator.
+  `trails build --openapi` runs it last.
 
-`trails-tsc-views` becomes a deprecated alias for one alpha cycle.
+trailties is the one package allowed to depend on both sides. It already
+depends on trails-tsc, and gains activerecord-cli as a dependency. It calls a
+programmatic `typecheck()` that activerecord-cli exports from `./tsc`, so it
+never shells out to a bin. Every `trails` command is `@noRailsEquivalent`,
+as `build` already is.
+
+The remaining bins are not user surface:
+
+- `trails-tsc` (activerecord-cli) stays, models only, for a **standalone
+  ActiveRecord** project, which has no `bin/trails`. It gains no views
+  subcommands and does not build views.
+- `trails-tsc-views` stays as an internal bin for the framework packages'
+  `build:templates` scripts. No generated file, README or guide names it.
 
 ### Editor plugin
 
@@ -138,10 +155,14 @@ since trails#10952) or on the parsed-`extends` registry.
 
 ### Generated app
 
-- `build: trails-tsc build --schema db/schema.ts …`
-- `prepare` no longer builds views.
-- `Procfile.dev` `views:` becomes `types: trails-tsc dev …`
-- `tsconfig.json.tt` is unchanged.
+- `package.json.tt`: `build: "trails build && cp -R bin dist/"`; `prepare`
+  is removed.
+- `Procfile.dev.tt`: `views:` becomes `types: bin/trails build --watch`.
+- `README.md.tt`: the deploy note names `bin/trails build`.
+- `test/global-setup.ts.tt`: keeps its `buildViews` library import. It is
+  test code, not something a user runs.
+- `tsconfig.json.tt` is unchanged; the editor plugin is configuration, not a
+  command.
 
 ### OpenAPI
 
@@ -164,12 +185,14 @@ controllers and models:
 
 tsc-core gains one "virtualized program" step that the views build and
 openapi share, applying the AR `TscPlugin` only when activerecord-cli is
-installed. `trails-tsc build --openapi` runs openapi last, after the check.
+installed. `bin/trails openapi` is the user command.
 
 ## Non-goals
 
 - **One compiler API.** The 5.9/7 split stays internal (operator ruling).
   This RFC only keeps it out of exported types. RFC 0125 owns the port.
+- **A `trails-tsc` / `ar` typecheck subcommand tree.** Standalone AR keeps
+  the existing models-only `trails-tsc` bin as it is.
 - **Unifying `-b` onto TS7.** `trails-tsc -b` still checks on 5.9; that is
   documented in `--help`.
 - **Bundle-size work.** browser-runtime and the playground touch only the
@@ -183,6 +206,8 @@ installed. `trails-tsc build --openapi` runs openapi last, after the check.
 - **(c) One CLI over the current packages.** This fixes the user-facing step
   but keeps activerecord-cli depending on trails-tsc, so constraint 1 stays
   broken.
+- **One `trails-tsc` CLI with `build` / `dev` subcommands** (this RFC's
+  first draft). Rejected by the operator: users should only run `bin/trails`.
 - **(d) Status quo plus cleanup.** This leaves two bins, the duplicate views
   pass and the inverted naming.
 
@@ -190,11 +215,11 @@ installed. `trails-tsc build --openapi` runs openapi last, after the check.
 
 1. Boundary: `activerecord-cli-drops-trails-tsc-runtime-dep`,
    `standalone-ar-install-smoke-ci`, `extract-tsc-core-package`.
-2. One CLI: `trails-tsc-build-and-dev-subcommands`,
-   `trails-tsc-views-bin-deprecated-alias`, `generated-app-single-types-step`.
+2. bin/trails: `trails-build-typechecks-and-builds-views-once`,
+   `generated-app-single-types-step`, `examples-and-docs-use-bin-trails`.
 3. Editor: `composed-ts-plugin-models-and-views`.
 4. Follow-ups: `trails-tsc-exports-plugins-tse-subpath`,
-   `trails-tsc-build-runs-openapi`,
+   `trails-openapi-command`,
    `views-build-binds-against-virtualized-models`,
    `twitter-clone-views-build-pathname-error`.
 
@@ -208,8 +233,9 @@ Total estimate: 11 stories, about 2,130 LOC.
   with `buildViews` invoked exactly once.
 - The declare-free fixture in `views-build-binds-against-virtualized-models`
   produces OpenAPI components and view ivar types that carry schema columns.
-- `grep -r trails-tsc-views packages/*/package.json examples/*/package.json`
-  returns 0 matches.
+- `grep -rn "trails-tsc" packages/trailties/lib/generators/trails/app/templates examples/*/package.json examples/*/Procfile*`
+  finds only the tsconfig `ts-plugin` entry and dependency names. No script
+  or Procfile line runs a trails-tsc bin.
 
 ## Open questions
 
@@ -218,10 +244,16 @@ Total estimate: 11 stories, about 2,130 LOC.
   affects what `--help` promises.
 - Should tsc-core be its own published package, or a non-published internal
   workspace package that is bundled into both? This RFC assumes published.
-- Should the deprecated alias live for one alpha or until beta?
+- Should `trails build` type-check by default, or only behind `--check`,
+  for a fast deploy build? This RFC assumes it checks by default, as the
+  generated `build` script does today.
 
 ## Changelog
 
 - 2026-11-30: initial RFC (from audit `trails-tsc-merge-20261201T010246Z`)
-- 2026-11-30: added OpenAPI design and `trails-tsc-build-runs-openapi`
+- 2026-11-30: added OpenAPI design and `trails-openapi-command`
 - 2026-11-30: added Related RFCs; marked RFC 0003's dependency edge superseded
+- 2026-11-30: operator direction: users run only `bin/trails`. The CLI moves
+  from `trails-tsc build` / `dev` to `trails build [--watch]` and
+  `trails openapi`, and the RFC slug is renamed to
+  `trails-typecheck-through-bin-trails`.

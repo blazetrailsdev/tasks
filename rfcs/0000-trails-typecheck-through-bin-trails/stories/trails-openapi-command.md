@@ -1,0 +1,32 @@
+---
+title: "bin/trails openapi, and trails build --openapi"
+status: draft
+updated: 2026-11-30
+rfc: "0000-trails-typecheck-through-bin-trails"
+cluster: follow-ups
+packages: [trailties, trails-tsc]
+deps: [trails-build-typechecks-and-builds-views-once, views-build-binds-against-virtualized-models]
+deps-rfc: []
+est-loc: 120
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+OpenAPI is reachable only as `trails-tsc-views openapi [--check] [--client]`
+(`packages/trails-tsc/lib/cli.ts`, `plugins/openapi.ts`). RFC § Design,
+"CLI" and "OpenAPI". This story coordinates with RFC 0261
+`openapi-check-mode` and `openapi-check-covers-generated-client`.
+
+## Acceptance criteria
+
+- [ ] `bin/trails openapi [--output] [--check] [--client]` is a trailties
+      command calling `buildOpenapi`.
+- [ ] `trails build --openapi[=check]` runs it after a successful check, in
+      the same process.
+- [ ] `--check` differences exit non-zero.
+- [ ] RFC 0261's stories and guide name `bin/trails openapi`.

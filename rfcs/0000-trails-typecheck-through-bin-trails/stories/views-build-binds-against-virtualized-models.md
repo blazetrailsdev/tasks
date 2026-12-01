@@ -2,7 +2,7 @@
 title: "The views build and openapi type-check against un-virtualized models; share one virtualized program"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-tsc-one-cli"
+rfc: "0000-trails-typecheck-through-bin-trails"
 cluster: follow-ups
 packages: [trails-tsc]
 deps: [extract-tsc-core-package]

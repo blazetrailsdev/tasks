@@ -2,7 +2,7 @@
 title: "activerecord-cli installs and type-checks without the views stack"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-tsc-one-cli"
+rfc: "0000-trails-typecheck-through-bin-trails"
 cluster: boundary
 packages: [activerecord-cli]
 deps: []

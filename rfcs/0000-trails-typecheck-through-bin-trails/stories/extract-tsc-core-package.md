@@ -2,7 +2,7 @@
 title: "Split plugin, remap, host and build out of trails-tsc into @blazetrails/tsc-core with neutral exported types"
 status: draft
 updated: 2026-11-30
-rfc: "0000-trails-tsc-one-cli"
+rfc: "0000-trails-typecheck-through-bin-trails"
 cluster: boundary
 packages: [trails-tsc, activerecord-cli]
 deps: [activerecord-cli-drops-trails-tsc-runtime-dep]
