@@ -1,13 +1,13 @@
 ---
-title: "openapi-drift-check-can-raise"
+title: "trailties: openapiDriftCheck can raise on drift, not only log"
 status: draft
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
-cluster: null
-packages: []
+cluster: openapi
+packages: [trailties]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

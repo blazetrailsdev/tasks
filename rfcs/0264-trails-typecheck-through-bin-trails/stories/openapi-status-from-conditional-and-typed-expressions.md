@@ -1,13 +1,13 @@
 ---
-title: "openapi-status-from-conditional-and-typed-expressions"
+title: "trails-tsc openapi: statuses from conditional and typed expressions, and a typed json body"
 status: draft
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
-cluster: null
-packages: []
+cluster: openapi
+packages: [trails-tsc]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 150
 priority: null
 pr: null
 claim: null

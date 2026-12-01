@@ -1,5 +1,5 @@
 ---
-title: "trailmap: frontend consumes the generated OpenAPI through openapi-fetch"
+title: "trailmap: generated OpenAPI is checked in CI and drift-checked in dev and test"
 status: ready
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
@@ -25,7 +25,7 @@ and replace its hand-written response types with an `openapi-fetch` client.
 
 ## Acceptance criteria
 
-- [ ] The frontend compiles against the generated client, with hand-written API types removed.
+- Moved to `trailmap-frontend-uses-generated-client`: the frontend is plain JS with no hand-written API types, and it uses trails-tsc's `--client` output, which replaces `openapi-fetch`.
 - [ ] The drift check is enabled in trailmap's test and dev runs, with zero mismatches.
-- [ ] CI runs `trails-tsc --openapi --check`.
+- [ ] CI runs `trails-tsc-views openapi --check`.
 - [ ] Every gap found is filed as a trails story against this RFC.
