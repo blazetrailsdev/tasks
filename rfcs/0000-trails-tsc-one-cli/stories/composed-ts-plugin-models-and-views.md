@@ -1,0 +1,35 @@
+---
+title: "The ts-plugin virtualizes AR models as well as .tse views"
+status: draft
+updated: 2026-11-30
+rfc: "0000-trails-tsc-one-cli"
+cluster: editor
+packages: [activerecord-cli, trails-tsc]
+deps: [activerecord-cli-drops-trails-tsc-runtime-dep, extract-tsc-core-package]
+deps-rfc: []
+est-loc: 350
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+`packages/trails-tsc/lib/lsp-plugin.ts` dispatches only on `.tse`, so the
+editor shows no schema attributes on models. This supersedes or absorbs RFC
+0035 `lsp-plugin-ar-dispatch`. TS7 cannot host LS plugins, so the models
+half runs the walker on TS5. One option is the playground's shims
+(`packages/website/playground/src/host/model-types/{ast,sync}.ts`, from
+trails#10952); the other is the parsed-`extends` registry.
+
+## Acceptance criteria
+
+- [ ] `@blazetrails/activerecord-cli/ts-plugin` exists and virtualizes model
+      files.
+- [ ] `@blazetrails/trails-tsc/ts-plugin` composes it when it is installed.
+      A standalone-AR project uses it directly.
+- [ ] In a TS5 tsserver, a test shows a schema attribute's type on a
+      generated app's model.
+- [ ] RFC 0035 `lsp-plugin-ar-dispatch` is closed against this story.
