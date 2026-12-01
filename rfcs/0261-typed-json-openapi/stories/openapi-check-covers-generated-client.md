@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: --check also compares the generated fetch client"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0261-typed-json-openapi"
 cluster: null
