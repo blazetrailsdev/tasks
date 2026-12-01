@@ -17,7 +17,7 @@ blocked-by: null
 
 ## Context
 
-`vendor/rails/v8.0.2/activestorage/test/service/azure_storage_public_service_test.rb`,
+`vendor/rails/v8.0.5.2/activestorage/test/service/azure_storage_public_service_test.rb`,
 2 own tests plus 14 from `SharedServiceTests`: 16, against Azurite's public
 container.
 

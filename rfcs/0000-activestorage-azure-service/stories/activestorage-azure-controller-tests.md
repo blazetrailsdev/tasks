@@ -17,7 +17,7 @@ blocked-by: null
 
 ## Context
 
-`vendor/rails/v8.0.2/activestorage/test/controllers/direct_uploads_controller_test.rb:95-134`,
+`vendor/rails/v8.0.5.2/activestorage/test/controllers/direct_uploads_controller_test.rb:95-135`,
 `blobs/redirect_controller_test.rb:83`,
 `representations/redirect_controller_test.rb:152`. The 0215 S3 and GCS
 controller stories set the pattern.

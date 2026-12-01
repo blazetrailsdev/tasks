@@ -26,7 +26,7 @@ other 0215 decision applies unchanged.
 
 0215 left Azure out because Rails deprecates
 `AzureStorageService`
-(`vendor/rails/v8.0.2/activestorage/lib/active_storage/service/azure_storage_service.rb:18-23`)
+(`vendor/rails/v8.0.5.2/activestorage/lib/active_storage/service/azure_storage_service.rb:18-23`)
 and removes it in Rails 8.1. That deprecation is about the **Ruby** client: the
 `azure-storage-blob` gem is retired by Microsoft and unmaintained. The reason
 does not carry over to trails. Microsoft's JavaScript client,
@@ -40,7 +40,7 @@ Azure arms of three controller test files, all against the 0215 infrastructure
 ## Decisions
 
 1. **Port Azure, superseding 0215 decision 1.** The parity target is Rails
-   8.0.2, which still ships the service. When the vendored Rails moves to 8.1,
+   8.0.5.2, which still ships the service. When the vendored Rails moves to 8.1,
    the service stays as a trails-only extension, marked
    `@noRailsEquivalent PERMANENT` at that bump, not deleted.
 2. **Keep Rails' deprecation warning verbatim.** The constructor calls
@@ -142,7 +142,7 @@ development key and no `storage_blob_host`.
 
 - **Leave Azure unported (0215 status quo).** Rejected: the deprecation reason is
   Ruby-specific, and Azure users would have no cloud option.
-- **Port only after Rails 8.1, as a pure trails extension.** Rejected: 8.0.2 still
+- **Port only after Rails 8.1, as a pure trails extension.** Rejected: 8.0.5.2 still
   has the service and its tests, so parity tooling can check the port now.
 
 ## Rollout

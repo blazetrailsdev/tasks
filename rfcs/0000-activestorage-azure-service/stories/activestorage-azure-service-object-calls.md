@@ -17,7 +17,7 @@ blocked-by: null
 
 ## Context
 
-`vendor/rails/v8.0.2/activestorage/lib/active_storage/service/azure_storage_service.rb`:
+`vendor/rails/v8.0.5.2/activestorage/lib/active_storage/service/azure_storage_service.rb`:
 `initialize` :17, `upload` :31, `download` :41, `download_chunk` :56,
 `delete` :65, `delete_prefixed` :74, `exist?` :90, `compose` :119,
 `blob_for` :158, `stream` :169, `handle_errors` :184. RFC § "SDK mapping".
