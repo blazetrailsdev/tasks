@@ -1,6 +1,6 @@
 ---
 title: "rqrcode-export-png"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null

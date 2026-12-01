@@ -1,7 +1,7 @@
 ---
 title: "Redirecting, CSP, Layouts, Flash and Logging module bodies dispatch through self as Rails does"
 status: ready
-updated: 2026-11-30
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []

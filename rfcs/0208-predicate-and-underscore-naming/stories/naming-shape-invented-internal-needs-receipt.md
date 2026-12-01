@@ -1,7 +1,7 @@
 ---
 title: "naming-shape: count an invented _ name with @internal but no @noRailsEquivalent receipt"
-status: ready
-updated: 2026-11-30
+status: done
+updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10958
+claim: "2026-12-01T13:07:22Z"
+assignee: "converge-callback-chain-backref-and-primary-abstract-reset"
 blocked-by: null
 closed-reason: null
 ---

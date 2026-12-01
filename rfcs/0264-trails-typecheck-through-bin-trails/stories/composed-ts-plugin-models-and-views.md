@@ -1,6 +1,6 @@
 ---
 title: "The ts-plugin virtualizes AR models as well as .tse views"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: editor
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T13:39:05Z"
+assignee: "composed-ts-plugin-models-and-views"
 blocked-by: null
 ---
 

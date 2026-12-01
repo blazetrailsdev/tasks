@@ -1,7 +1,7 @@
 ---
 title: "trailmap: frontend consumes the generated OpenAPI through openapi-fetch"
-status: blocked
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0261-typed-json-openapi"
 cluster: openapi
 packages: [actionpack, trails-tsc]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: "2026-11-30T16:15:07Z"
-assignee: "dev-mode-json-drift-check"
-blocked-by: "waits on dev-mode-json-drift-check merging and a trailmap vendor bump of trails tarballs; lands in the trailmap repo"
+claim: null
+assignee: null
+blocked-by: null
 ---
 
 **Lands in:** trailmap.

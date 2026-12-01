@@ -1,6 +1,6 @@
 ---
 title: "The views build and openapi type-check against un-virtualized models; share one virtualized program"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T13:39:05Z"
+assignee: "composed-ts-plugin-models-and-views"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Burn down ruby-compat naming-shape debt and enroll it in the gate"
-status: ready
-updated: 2026-11-28
+status: done
+updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: cross-package-burndown
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: ["naming-shape-merge-base-gate"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10958
+claim: "2026-12-01T13:07:22Z"
+assignee: "converge-callback-chain-backref-and-primary-abstract-reset"
 blocked-by: null
 closed-reason: null
 ---

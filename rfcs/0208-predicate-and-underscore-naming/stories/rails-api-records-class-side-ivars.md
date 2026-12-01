@@ -1,7 +1,7 @@
 ---
 title: "The Ruby API manifest records each class's class-side ivars"
-status: ready
-updated: 2026-11-29
+status: done
+updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10958
+claim: "2026-12-01T13:07:22Z"
+assignee: "converge-callback-chain-backref-and-primary-abstract-reset"
 blocked-by: null
 closed-reason: null
 ---

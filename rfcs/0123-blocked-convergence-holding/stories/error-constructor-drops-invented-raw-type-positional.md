@@ -1,7 +1,7 @@
 ---
 title: "activemodel: Error's constructor drops the invented rawType positional; NestedError assigns its own ivars"
-status: ready
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10959
+claim: "2026-12-01T13:33:35Z"
+assignee: "activerecord-port-fixtures-test-remaining-excluded-cases"
 blocked-by: null
 closed-reason: null
 ---

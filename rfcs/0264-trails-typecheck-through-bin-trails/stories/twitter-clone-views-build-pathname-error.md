@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc and trails-tsc-views fail on examples/twitter-clone with a Pathname-vs-string error"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T13:39:05Z"
+assignee: "composed-ts-plugin-models-and-views"
 blocked-by: null
 ---
 

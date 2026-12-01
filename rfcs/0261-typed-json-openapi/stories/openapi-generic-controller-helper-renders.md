@@ -1,6 +1,6 @@
 ---
 title: "openapi-generic-controller-helper-renders"
-status: ready
+status: done
 updated: 2026-12-01
 rfc: "0261-typed-json-openapi"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10957
+claim: "2026-12-01T13:13:27Z"
+assignee: "openapi-generic-controller-helper-renders"
 blocked-by: null
 closed-reason: null
 ---

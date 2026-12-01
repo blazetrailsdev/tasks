@@ -1,7 +1,7 @@
 ---
 title: "activerecord: constructing a model over a cold schema raises; decide the error and its scope"
-status: ready
-updated: 2026-11-30
+status: blocked
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["activerecord"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-01T13:33:35Z"
+assignee: "activerecord-port-fixtures-test-remaining-excluded-cases"
+blocked-by: "operator decision: error class/message for a cold new, abstract/no-connection exemption, and other sync readers' cold answer"
 closed-reason: null
 ---
 
