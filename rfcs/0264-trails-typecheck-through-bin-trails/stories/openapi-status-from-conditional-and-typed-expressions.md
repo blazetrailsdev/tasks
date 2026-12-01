@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: statuses from conditional and typed expressions, and a typed json body"
-status: ready
+status: in-progress
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10971
+claim: "2026-12-01T17:55:55Z"
+assignee: "openapi-status-from-conditional-and-typed-expressions"
 blocked-by: null
 closed-reason: null
 ---

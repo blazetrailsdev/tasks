@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-burn-down-ar-actionview-actionpack-invented"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null

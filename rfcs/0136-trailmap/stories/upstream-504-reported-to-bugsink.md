@@ -1,7 +1,7 @@
 ---
 title: "upstream-504-reported-to-bugsink"
-status: ready
-updated: 2026-11-29
+status: in-progress
+updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#229
+claim: "2026-12-01T17:56:29Z"
+assignee: "release-alert-live-preview-check"
 blocked-by: null
 closed-reason: null
 ---

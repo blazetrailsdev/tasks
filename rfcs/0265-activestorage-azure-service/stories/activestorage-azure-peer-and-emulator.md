@@ -1,6 +1,6 @@
 ---
 title: "Add @azure/storage-blob as an optional peer and Azurite to the CI lane"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure

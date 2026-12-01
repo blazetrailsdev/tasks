@@ -1,6 +1,6 @@
 ---
 title: "trailtie-subclasses-replaces-registry"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null

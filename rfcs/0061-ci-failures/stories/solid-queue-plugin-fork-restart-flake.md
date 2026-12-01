@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-plugin-fork-restart-flake"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T17:52:41Z"
+assignee: "ar-shared-fork-leaked-transaction-writers"
 blocked-by: null
 closed-reason: null
 ---

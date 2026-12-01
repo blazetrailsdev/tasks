@@ -1,6 +1,6 @@
 ---
 title: "jwt: port JWA RSA and PS (jwa/rsa.rb, jwa/ps.rb) with ruby-compat RSA sign/verify/PSS"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0262-campfire-port"
 cluster: null
