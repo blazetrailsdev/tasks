@@ -30,4 +30,4 @@ Neither Campfire nor Writebook calls `as_png`; both render QR codes with `as_svg
 
 - chunky_png is vendored and ported (or a ratified npm-backed equivalent exists).
 - `packages/rqrcode/lib/export/png.ts` ports `as_png` line for line and is included into `RQRCode::QRCode`.
-- `export_png_spec.rb` is ported to `packages/rqrcode/test/export-png.test.ts` with its spec names verbatim.
+- `export_png_spec.rb` is ported to `packages/rqrcode/test/export-png-spec.test.ts` (the `parity:test` convention name, as its sibling `export-svg-spec.test.ts`) with its spec names verbatim.
