@@ -33,3 +33,15 @@ trails#10952); the other is the parsed-`extends` registry.
 - [ ] In a TS5 tsserver, a test shows a schema attribute's type on a
       generated app's model.
 - [ ] RFC 0035 `lsp-plugin-ar-dispatch` is closed against this story.
+
+## Definition of done
+
+A plugin that virtualizes models only when a TS7 binary is available does
+not close this story. The editor host is TS5 tsserver.
+
+## Notes
+
+The CLI walker (`transitive-extends-walker.ts`) asks the TS7 checker which
+classes descend from `Base`. In tsserver, use the language service's own
+program, or the playground's parsed-`extends` registry. Measure keystroke
+latency on electron-writebook (26 models) before choosing between them.

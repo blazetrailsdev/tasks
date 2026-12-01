@@ -7,7 +7,7 @@ cluster: follow-ups
 packages: [trails-tsc, activerecord-cli]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

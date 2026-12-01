@@ -73,6 +73,23 @@ that is not named trails-tsc.
 `ts.Program` and `ts.Diagnostic` from 5.9. activerecord-cli converts them
 back with `fromTs5Diagnostic` and a copied `ExitStatus` enum.
 
+## Related RFCs
+
+- **0003 `activerecord-cli`**: set the intended edge `activerecord-cli →
+trails-tsc`, with trails-tsc kept generic (README lines 67-69). This RFC
+  reverses the edge's direction for everything except the neutral core.
+- **0035 `tsserver-editor-plugin`** (draft): `lsp-plugin-ar-dispatch` is
+  absorbed by `composed-ts-plugin-models-and-views` and closed against it.
+- **0100 `package-size-and-publish-shape`**: `tsc-core` is a new publish
+  unit. Like activerecord-cli and trails-tsc, it stays outside the
+  `@blazetrails/trails` meta-package (`app-generator-depends-on-trails-meta-package`).
+- **0125 `typescript-7-ground-floor`**: `port-trails-tsc-to-ts7-api` (blocked:
+  TS7 has no solution builder and no LS plugin hosting) retargets from
+  trails-tsc to tsc-core once `extract-tsc-core-package` lands. This RFC does
+  not unblock it.
+- **0261 `typed-json-openapi`**: owns the OpenAPI generator. This RFC only
+  changes which program it type-checks against and how it is invoked.
+
 ## Design
 
 ### Packages and dependency graph
@@ -181,15 +198,22 @@ installed. `trails-tsc build --openapi` runs openapi last, after the check.
 
 ## Verification
 
+Total estimate: 11 stories, about 2,130 LOC.
+
 - The standalone smoke job is green, and installing activerecord-cli resolves
   0 of actionpack, actionview, zeitwerk and tse-compiler.
 - electron-writebook's full types step takes ≤ 40 s, down from about 63 s,
   with `buildViews` invoked exactly once.
+- The declare-free fixture in `views-build-binds-against-virtualized-models`
+  produces OpenAPI components and view ivar types that carry schema columns.
 - `grep -r trails-tsc-views packages/*/package.json examples/*/package.json`
   returns 0 matches.
 
 ## Open questions
 
+- Should `trails-tsc -b` keep checking on TS 5.9 after this RFC, or route
+  each project through the TS7 path? This is out of scope here, but it
+  affects what `--help` promises.
 - Should tsc-core be its own published package, or a non-published internal
   workspace package that is bundled into both? This RFC assumes published.
 - Should the deprecated alias live for one alpha or until beta?
