@@ -1,7 +1,7 @@
 ---
 title: "Dispatch AR models through the ts-plugin LSP shell"
-status: draft
-updated: 2026-08-09
+status: closed
+updated: 2026-12-01
 rfc: "0035-tsserver-editor-plugin"
 cluster: null
 deps: []
@@ -12,6 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
+closed-reason: "FALSIFIED: superseded by composed-ts-plugin-models-and-views (trails#10960)"
 ---
 
 ## Context

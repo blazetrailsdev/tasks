@@ -1,6 +1,6 @@
 ---
 title: "S3Service failed part upload test hangs to the 60s timeout in Active Storage Cloud Tests"
-status: ready
+status: done
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10961
+claim: "2026-12-01T14:33:30Z"
+assignee: "activestorage-s3-failed-part-upload-test-hangs"
 blocked-by: null
 closed-reason: null
 ---

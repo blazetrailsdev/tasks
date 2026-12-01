@@ -1,6 +1,6 @@
 ---
 title: "activemodel: Error's constructor drops the invented rawType positional; NestedError assigns its own ivars"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
