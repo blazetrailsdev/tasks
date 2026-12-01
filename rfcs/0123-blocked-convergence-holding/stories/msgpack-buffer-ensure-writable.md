@@ -1,7 +1,7 @@
 ---
 title: "msgpack: port msgpack_buffer_ensure_writable and call it from the packer"
-status: ready
-updated: 2026-11-30
+status: claimed
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T22:05:39Z"
+assignee: "activerecord-port-fixtures-test-remaining-excluded-cases"
 blocked-by: null
 closed-reason: null
 ---

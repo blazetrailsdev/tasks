@@ -1,6 +1,6 @@
 ---
 title: "The ruby-compat dispatch bench is a checked-in script"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T22:48:51Z"
+assignee: "boot-graph-ratchets-largest-cycle-and-subpath-closures"
 blocked-by: null
 closed-reason: null
 ---

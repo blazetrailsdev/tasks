@@ -1,6 +1,6 @@
 ---
 title: "Views and openapi builds discover models from the program's roots, not only app/"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

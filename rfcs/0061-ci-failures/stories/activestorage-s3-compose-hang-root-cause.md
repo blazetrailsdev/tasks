@@ -1,6 +1,6 @@
 ---
 title: "Find the root cause of the S3 compose hang after a failed part upload"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null

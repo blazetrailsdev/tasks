@@ -1,6 +1,6 @@
 ---
 title: "loofah: port TextBehavior (text / to_text) so Helpers.strip_tags works"
-status: draft
+status: closed
 updated: 2026-12-01
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -8,12 +8,12 @@ packages: [html-sanitizer]
 deps: []
 deps-rfc: []
 est-loc: 150
-priority: null
+priority: 3
 pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: duplicate of loofah-concerns-text-and-serialize (TextBehavior#text) — strip_tags returning "" is covered there'
 ---
 
 ## Context

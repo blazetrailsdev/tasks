@@ -1,6 +1,6 @@
 ---
 title: "activestorage-azure-sas-without-expiry"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: null

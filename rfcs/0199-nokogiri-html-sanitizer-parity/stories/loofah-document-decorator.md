@@ -1,6 +1,6 @@
 ---
 title: "loofah: DocumentDecorator decorates nodes with ScrubBehavior modules"
-status: draft
+status: closed
 updated: 2026-12-01
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: shipped in trails#10978 (DocumentDecorator#initialize inlined into Loofah::XML::Document; ScrubBehavior modules this-typed)"
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "trails build builds views once, writes autoload manifests and type-checks; --watch re-runs"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: one-cli

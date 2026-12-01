@@ -1,6 +1,6 @@
 ---
 title: "boot-graph holds ruby-compat's largest import cycle and three subpath closures"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T22:48:51Z"
+assignee: "boot-graph-ratchets-largest-cycle-and-subpath-closures"
 blocked-by: null
 closed-reason: null
 ---

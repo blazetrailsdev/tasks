@@ -1,6 +1,6 @@
 ---
 title: "Triage open 0154 ruby-compat deviation stories against the source: batch ru-z (61 stories)"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: backlog
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 0
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T22:48:51Z"
+assignee: "boot-graph-ratchets-largest-cycle-and-subpath-closures"
 blocked-by: null
 closed-reason: null
 ---

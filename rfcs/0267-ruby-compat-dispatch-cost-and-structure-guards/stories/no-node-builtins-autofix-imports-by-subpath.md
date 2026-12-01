@@ -1,6 +1,6 @@
 ---
 title: "no-node-builtins autofixes to a ruby-compat subpath, not the barrel"
-status: ready
+status: in-progress
 updated: 2026-12-01
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10987
+claim: "2026-12-01T22:26:38Z"
+assignee: "retire-the-rails-ledger-and-prune-v8-0-2"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "virtualized-program-maps-plugin-deltas"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
