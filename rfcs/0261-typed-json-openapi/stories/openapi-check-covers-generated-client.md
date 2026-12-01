@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc openapi: --check also compares the generated fetch client"
-status: ready
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-01
 rfc: "0261-typed-json-openapi"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10953
+claim: "2026-12-01T00:24:56Z"
+assignee: "openapi-check-covers-generated-client"
 blocked-by: null
 closed-reason: null
 ---
