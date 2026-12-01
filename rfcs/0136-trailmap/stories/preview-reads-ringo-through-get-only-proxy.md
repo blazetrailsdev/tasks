@@ -1,6 +1,6 @@
 ---
 title: "Previews read ringo through a GET-only proxy"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null

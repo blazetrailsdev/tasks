@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-extracts-railties-lib-rails-rb"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10970
 claim: "2026-12-01T15:59:28Z"
 assignee: "naming-shape-burn-down-ar-actionview-actionpack-invented"
 blocked-by: null

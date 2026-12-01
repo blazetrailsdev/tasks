@@ -1,6 +1,6 @@
 ---
 title: "trailmap: generated OpenAPI is checked in CI and drift-checked in dev and test"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

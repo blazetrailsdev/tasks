@@ -1,6 +1,6 @@
 ---
 title: "Vendor @blazetrails/turbo and call turboPageRequiresReload"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
