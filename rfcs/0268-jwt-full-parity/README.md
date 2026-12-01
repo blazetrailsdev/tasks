@@ -1,5 +1,5 @@
 ---
-rfc: "0000-jwt-full-parity"
+rfc: "0268-jwt-full-parity"
 title: "jwt: full API and test parity with ruby-jwt 3.3.1"
 status: draft
 created: 2026-12-01
@@ -13,7 +13,7 @@ clusters:
   - jwt-jwk
 ---
 
-# RFC — jwt: full API and test parity with ruby-jwt 3.3.1
+# RFC 0268 — jwt: full API and test parity with ruby-jwt 3.3.1
 
 ## Summary
 

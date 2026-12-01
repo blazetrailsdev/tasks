@@ -2,7 +2,7 @@
 title: "jwt: port JWK::RSA, JWK::Set and JWK::KeyFinder"
 status: draft
 updated: 2026-12-01
-rfc: "0000-jwt-full-parity"
+rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk
 packages: ["jwt", "ruby-compat"]
 deps: ["jwt-jwk-port"]

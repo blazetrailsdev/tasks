@@ -2,7 +2,7 @@
 title: "jwt: port EncodedToken, ClaimsContext and Token claim checks"
 status: draft
 updated: 2026-12-01
-rfc: "0000-jwt-full-parity"
+rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode
 packages: ["jwt"]
 deps: ["jwt-claims-verifiers-port"]

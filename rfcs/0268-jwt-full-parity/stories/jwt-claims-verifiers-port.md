@@ -2,7 +2,7 @@
 title: "jwt: port Claims and the claims/*.rb verifiers"
 status: draft
 updated: 2026-12-01
-rfc: "0000-jwt-full-parity"
+rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode
 packages: ["jwt"]
 deps: []
