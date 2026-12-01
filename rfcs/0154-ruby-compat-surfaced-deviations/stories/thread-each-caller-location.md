@@ -6,7 +6,7 @@ rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
 deps:
-  - location-to-s-is-mri-location-format
+  - location-to-s-renders-ruby-frame-format
 deps-rfc: []
 est-loc: 80
 priority: 1
