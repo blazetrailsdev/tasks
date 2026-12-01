@@ -2,7 +2,7 @@
 title: "Port AzureStorageService URLs and direct-upload headers"
 status: draft
 updated: 2026-12-01
-rfc: "0000-activestorage-azure-service"
+rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure
 packages: [activestorage]
 deps: [activestorage-azure-service-object-calls]

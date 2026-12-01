@@ -1,5 +1,5 @@
 ---
-rfc: "0000-activestorage-azure-service"
+rfc: "0265-activestorage-azure-service"
 title: "Port ActiveStorage's Azure service over the JavaScript SDK"
 status: draft
 created: 2026-12-01
@@ -11,7 +11,7 @@ clusters:
   - as-cloud-azure
 ---
 
-# RFC — Port ActiveStorage's Azure service over the JavaScript SDK
+# RFC 0265 — Port ActiveStorage's Azure service over the JavaScript SDK
 
 ## Summary
 
