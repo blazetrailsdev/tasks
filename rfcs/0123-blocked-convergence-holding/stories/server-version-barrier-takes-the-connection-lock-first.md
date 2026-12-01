@@ -70,3 +70,26 @@ lock work.
       stays green (it times out at 8s against a naive barrier restore).
 - [ ] The one-fetch arms in `pool-server-version.trails.test.ts` and
       `pool-config.trails.test.ts` stay green.
+
+## Re-cut 2026-12-01 against the per-flow lease design
+
+Supersedes "Converged shape" and the acceptance criteria above.
+`design-a-per-flow-connection-lease` wrote the design
+(trails `docs/infrastructure/per-flow-connection-lease.md`). Its finding: a
+lease keyed on an async-context scope separates flows that enter
+`with_connection` separately, but not sibling promises started under one open
+lease, and the barrier's lock inversion needs only two siblings on one
+adapter. So deleting the outer adapter lock is unreachable for the language
+reason packages/activerecord/CLAUDE.md § "The adapter lock defaults to a
+monitor, not `NullLock`" is ratified for. Current code also differs from the
+text above: `PoolConfig#serverVersion` takes only the adapter lock
+(`packages/activerecord/lib/connection-adapters/pool-config.ts:40-47`), and
+`NullPool#serverVersion` takes its mutex behind an `isMonOwned` bypass
+(`abstract/connection-pool.ts:78-92`).
+
+This story now waits on an operator ruling on that document, not on a lease.
+
+- [ ] If the operator rules the lock order permanent: the ruling is recorded in
+      packages/activerecord/CLAUDE.md § "The adapter lock defaults to a monitor,
+      not `NullLock`", and this story closes with a reason starting `PERMANENT:`.
+- [ ] If the operator rules otherwise: this story is re-cut against that ruling.
