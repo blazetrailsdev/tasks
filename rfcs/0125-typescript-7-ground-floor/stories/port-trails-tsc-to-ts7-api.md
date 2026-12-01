@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-09-24
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
-packages: ["trails-tsc"]
+packages: ["trails-tsc", "tsc-core"]
 deps: ["recheck-ts7-api-surface"]
 deps-rfc: []
 est-loc: 600
@@ -16,6 +16,15 @@ blocked-by: "No TS 7 equivalent for programmatic --build (createSolutionBuilder)
 ---
 
 ## Context
+
+**Retargeted to `@blazetrails/tsc-core` (2026-11-30).** RFC 0264's
+`extract-tsc-core-package` moved `plugin.ts`, `remap.ts`, `host.ts` and
+`build.ts` into `packages/tsc-core/lib/`, the one package whose runtime
+dependency is `typescript-5`; `program.ts` was deleted (it had no caller).
+`build.ts`'s exported surface is now neutral (`TscDiagnostic`, a core-owned
+`ExitStatus`), so the port replaces tsc-core's internals without touching
+activerecord-cli. The `src/build.ts` and `src/host.ts` rows below now mean
+`packages/tsc-core/lib/build.ts` and `lib/host.ts`.
 
 **Not on the ground-floor path (2026-08-25).** `@blazetrails/trails-tsc`
 publishes only the `trails-tsc-views` bin, serving the TSE views pipeline, which
@@ -85,7 +94,7 @@ measured and ruled out (2026-08-25):
 
 ## Acceptance criteria
 
-- [ ] `packages/trails-tsc` imports no `typescript` 5.x API.
+- [ ] `packages/tsc-core` and `packages/trails-tsc` import no `typescript` 5.x API.
 - [ ] `trails-tsc build` drives a project-references build with per-project
       incremental behaviour equivalent to today's solution-builder path.
 - [ ] The `./ts-plugin` LSP export still decorates the editor language service
