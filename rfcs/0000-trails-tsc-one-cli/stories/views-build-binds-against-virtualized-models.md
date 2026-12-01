@@ -1,5 +1,5 @@
 ---
-title: "Spike: buildViews' TS 5.9 program binds view types against un-virtualized models"
+title: "The views build and openapi type-check against un-virtualized models; share one virtualized program"
 status: draft
 updated: 2026-11-30
 rfc: "0000-trails-tsc-one-cli"
@@ -7,7 +7,7 @@ cluster: follow-ups
 packages: [trails-tsc]
 deps: [extract-tsc-core-package]
 deps-rfc: []
-est-loc: 100
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -22,10 +22,22 @@ mailers and helpers, and reads checker types in `bindCheckedTypes`. Models are
 loaded transitively without the AR virtualizer, so a view ivar's bound type
 may be missing its schema attributes.
 
+`plugins/openapi.ts:625` (and `:539`) builds another plain TS 5.9 program
+with the same gap. RFC 0261 types render bodies from model types
+(`Serialized` / `SerializedJson`), so a model with no `declare` lines (the
+generated-app default) probably yields a document without its schema
+columns. This has not been confirmed on a real app yet.
+
+RFC § Design, "OpenAPI".
+
 ## Acceptance criteria
 
-- [ ] On electron-writebook, diff the shim output with and without AR
-      virtualization in that program, and record the result.
-- [ ] If they differ, run the AR `TscPlugin` in the views program through
-      tsc-core, only when activerecord-cli is installed, and file the
-      implementation as a follow-up.
+- [ ] A fixture app with declare-free models and one `render({ json })`
+      action shows the gap: the OpenAPI component and the view ivar type are
+      missing schema columns on main. The test must fail on main.
+- [ ] tsc-core exposes one virtualized-program step (it takes `TscPlugin`s and
+      returns a program). Both `buildViews` and `buildOpenapi` use it.
+- [ ] The AR plugin is supplied only when activerecord-cli resolves, through
+      a dynamic import, so the views package gains no hard models dependency.
+- [ ] After the change, the fixture's component and ivar type carry the
+      schema columns.

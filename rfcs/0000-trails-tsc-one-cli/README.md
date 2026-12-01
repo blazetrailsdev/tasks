@@ -124,6 +124,29 @@ since trails#10952) or on the parsed-`extends` registry.
 - `Procfile.dev` `views:` becomes `types: trails-tsc dev …`
 - `tsconfig.json.tt` is unchanged.
 
+### OpenAPI
+
+`trails-tsc openapi` (`packages/trails-tsc/lib/plugins/openapi.ts`, RFC 0261
+`typed-json-openapi`) stays in the views package. It imports actionpack's
+`RoutesInspector`, boots `config/application.ts` and needs
+`ts-json-schema-generator` and rack, so it can never be a models-side
+dependency.
+
+It builds its own plain TS 5.9 program from the tsconfig
+(`openapi.ts:625`, and again at `:539` for schema generation), with no AR
+virtualization. An app can therefore run three type passes over the same
+controllers and models:
+
+| pass               | compiler | models virtualized |
+| ------------------ | -------- | ------------------ |
+| views build        | TS 5.9   | no                 |
+| `openapi`          | TS 5.9   | no                 |
+| `trails-tsc` check | TS 7     | yes                |
+
+tsc-core gains one "virtualized program" step that the views build and
+openapi share, applying the AR `TscPlugin` only when activerecord-cli is
+installed. `trails-tsc build --openapi` runs openapi last, after the check.
+
 ## Non-goals
 
 - **One compiler API.** The 5.9/7 split stays internal (operator ruling).
@@ -152,6 +175,7 @@ since trails#10952) or on the parsed-`extends` registry.
    `trails-tsc-views-bin-deprecated-alias`, `generated-app-single-types-step`.
 3. Editor: `composed-ts-plugin-models-and-views`.
 4. Follow-ups: `trails-tsc-exports-plugins-tse-subpath`,
+   `trails-tsc-build-runs-openapi`,
    `views-build-binds-against-virtualized-models`,
    `twitter-clone-views-build-pathname-error`.
 
