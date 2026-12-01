@@ -4,10 +4,10 @@ status: draft
 updated: 2026-11-30
 rfc: "0000-jwt-full-parity"
 cluster: jwt-claims-decode
-packages: ["jwt", "ruby-compat"]
-deps: ["jwt-decode-claims-port"]
+packages: ["jwt"]
+deps: ["jwt-decode-claims-port", "ruby-compat-x509-store-verify"]
 deps-rfc: []
-est-loc: 400
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -27,5 +27,5 @@ signs certificates.
 ## Acceptance criteria
 
 - `JWT::X5cKeyFinder` is ported; `spec/jwt/x5c_key_finder_spec.rb` (14) is ported and passes.
-- If the ruby-compat X509 work alone goes past 400 LOC, file
-  `ruby-compat-x509-store-verify` and depend on it (RFC open question 1).
+- The X509 primitives come from `ruby-compat-x509-store-verify`; this story
+  only ports jwt code.

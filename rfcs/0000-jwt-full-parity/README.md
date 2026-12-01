@@ -36,22 +36,24 @@ Measured 2026-12-01 on a clean `pnpm build` of trails `origin/main`
 Each remaining gap is a whole unported file, apart from a few methods left in
 files that are already partly ported:
 
-| Area                                                                                                              | Methods missing | Spec examples missing |
-| ----------------------------------------------------------------------------------------------------------------- | --------------: | --------------------: |
-| `claims.rb`, `claims/*.rb`                                                                                        |              35 |                    81 |
-| `encoded_token.rb`, `claims_context.rb`, `token.rb`                                                               |              33 |                    95 |
-| JWK core (`jwk.rb`, key*base, hmac, ec, thumbprint, kid digest, `JwkConfiguration`, `Container`, `JWA.create*\*`) |              62 |                    51 |
-| JWK RSA, `Set`, `KeyFinder`                                                                                       |              44 |                    80 |
-| `decode.rb`, `JWT.decode`, `SigningAlgorithm`                                                                     |              15 |                   142 |
-| `x5c_key_finder.rb`                                                                                               |               4 |                    14 |
-| **Total**                                                                                                         |         **193** |               **463** |
+| Area                                                                                                                                                     | Methods missing | Spec examples missing |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------: | --------------------: |
+| `claims.rb`, `claims/*.rb`                                                                                                                               |              35 |                    81 |
+| `encoded_token.rb`, `claims_context.rb`, `token.rb`                                                                                                      |              33 |                    95 |
+| JWK core (`jwk.rb`, `key_base.rb`, `jwk/hmac.rb`, `jwk/ec.rb`, `thumbprint.rb`, `kid_as_key_digest.rb`, `JwkConfiguration`, `Container`, `JWA.create_*`) |              62 |                    51 |
+| JWK RSA, `Set`, `KeyFinder`                                                                                                                              |              44 |                    80 |
+| `decode.rb`, `JWT.decode`, `SigningAlgorithm`                                                                                                            |              15 |                   142 |
+| `x5c_key_finder.rb`                                                                                                                                      |               4 |                    14 |
+| **Total**                                                                                                                                                |         **193** |               **463** |
 
 The 142 decode examples come from `jwt_spec.rb` (82), `error_spec.rb` (29),
 `jwk/decode_with_jwk_spec.rb` (18), `jwa/signing_algorithm_spec.rb` (11),
 `concurrent_encode_decode_spec.rb` (1) and the one missing
 `jwa/ecdsa_spec.rb` example ("raises a JWT::EncodeError"). `error_spec.rb`
-finds every error class that `JWT` defines, so it can only pass after the
-whole package is ported.
+finds every error class that `JWT` defines. All 48 of them live in
+`lib/jwt/error.rb`, and `x5c_key_finder.rb` adds none. Its examples cover the
+error hierarchy and `rescue JWT::DecodeError` behavior, which decode exercises.
+They therefore pass once decode lands, and do not wait for X5C.
 
 Without `JWT.decode` the package cannot verify a token. Any app that
 authenticates with JWTs (bearer APIs, OIDC id-tokens through JWKS) has no path.
@@ -81,8 +83,9 @@ needed. Specific points:
   story finds a missing `OpenSSL::BN` or ASN1 feature, it files that as its own
   ruby-compat story and adds it as a `deps` entry. It does not stub the gap.
   `X5cKeyFinder` needs `X509::Store#verify`, `StoreContext`, CRLs and
-  `Certificate.new(der)`, which ruby-compat does not have yet (see
-  `jwt-x5c-port`).
+  `Certificate.new(der)`, which ruby-compat does not have yet. That work is
+  its own story, `ruby-compat-x509-store-verify`, so `jwt-x5c-port` stays
+  small.
 - **Decode last, apart from X5C.** `Decode` uses `EncodedToken`,
   `JWA.create_verifiers` and `JWK::KeyFinder`, so it waits for both
   branches.
@@ -107,21 +110,22 @@ needed. Specific points:
 
 ## Rollout
 
-1. `jwt-claims-verifiers-port` and `jwt-jwk-port` (in parallel; no deps)
+1. `jwt-claims-verifiers-port`, `jwt-jwk-port` and `ruby-compat-x509-store-verify` (in parallel; no deps)
 2. `jwt-encoded-token-port` (after claims) and `jwt-jwk-rsa-set-port` (after jwk)
 3. `jwt-decode-claims-port` (after encoded-token and jwk-rsa-set)
-4. `jwt-x5c-port` (after decode)
+4. `jwt-x5c-port` (after decode and x509)
 
 ## Stories
 
-| Story                       | Deps                                             | est-loc |
-| --------------------------- | ------------------------------------------------ | ------: |
-| `jwt-claims-verifiers-port` | —                                                |     550 |
-| `jwt-encoded-token-port`    | `jwt-claims-verifiers-port`                      |     650 |
-| `jwt-jwk-port`              | —                                                |     650 |
-| `jwt-jwk-rsa-set-port`      | `jwt-jwk-port`                                   |     650 |
-| `jwt-decode-claims-port`    | `jwt-encoded-token-port`, `jwt-jwk-rsa-set-port` |     700 |
-| `jwt-x5c-port`              | `jwt-decode-claims-port`                         |     400 |
+| Story                           | Deps                                                      | est-loc |
+| ------------------------------- | --------------------------------------------------------- | ------: |
+| `jwt-claims-verifiers-port`     | —                                                         |     550 |
+| `jwt-encoded-token-port`        | `jwt-claims-verifiers-port`                               |     650 |
+| `jwt-jwk-port`                  | —                                                         |     650 |
+| `jwt-jwk-rsa-set-port`          | `jwt-jwk-port`                                            |     650 |
+| `jwt-decode-claims-port`        | `jwt-encoded-token-port`, `jwt-jwk-rsa-set-port`          |     700 |
+| `ruby-compat-x509-store-verify` | —                                                         |     400 |
+| `jwt-x5c-port`                  | `jwt-decode-claims-port`, `ruby-compat-x509-store-verify` |     250 |
 
 ## Verification
 
@@ -133,9 +137,9 @@ needed. Specific points:
 
 ## Open questions
 
-1. **Will `X5cKeyFinder` need a separate ruby-compat X509 verification
-   story?** Deferred to `jwt-x5c-port`. If the X509 work alone goes past 400
-   LOC, that story files `ruby-compat-x509-store-verify` and depends on it.
+None. The X509 question (whether `X5cKeyFinder` needs a separate ruby-compat
+story) is settled: the gaps are already known, so
+`ruby-compat-x509-store-verify` is declared up front.
 
 ## Changelog
 
@@ -143,3 +147,6 @@ needed. Specific points:
   and `jwt-x5c-port` from RFC 0262 and rescoped them. Added
   `jwt-claims-verifiers-port`, `jwt-encoded-token-port` and
   `jwt-jwk-rsa-set-port`.
+- 2026-12-01: review fixes. Fixed the Motivation table. Explained why
+  `error_spec` does not need X5C. Added a split fallback for decode. Split
+  X509 out up front as `ruby-compat-x509-store-verify`.

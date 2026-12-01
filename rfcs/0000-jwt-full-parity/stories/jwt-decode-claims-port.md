@@ -36,6 +36,16 @@ RFC § Design, "Decode last, apart from X5C". This story was split out of
   `jwa/signing_algorithm_spec.rb` (11), `concurrent_encode_decode_spec.rb` (1),
   and the missing `jwa/ecdsa_spec.rb` example "raises a JWT::EncodeError".
   The total is 142.
+- `error_spec.rb` does not need X5C: all error classes are in `error.rb`.
 - Clear any `it.skip` left by `jwt-encoded-token-port` for JWK.
 - Optional: `spec/integration/readme_examples_spec.rb` (RFC non-goal; it does
   not count toward parity).
+
+## If it overruns
+
+Most of the 700 LOC is translated spec code. `decode.rb` itself is 14
+methods. If the PR goes past 700, keep `decode.rb`, `JWT.decode` and
+`jwt_spec.rb` (82) here. Move `error_spec.rb`, `decode_with_jwk_spec.rb`,
+`signing_algorithm_spec.rb`, `concurrent_encode_decode_spec.rb` and the
+ecdsa example to a new story, `jwt-decode-remaining-specs` (`tasks new`).
+That story depends on this one, and `jwt-x5c-port` should depend on it too.

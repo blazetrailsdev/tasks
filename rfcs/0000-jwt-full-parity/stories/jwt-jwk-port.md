@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-30
 rfc: "0000-jwt-full-parity"
 cluster: jwt-jwk
-packages: ["jwt"]
+packages: ["jwt", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 650
@@ -30,7 +30,8 @@ RFC § Design, "JWK in two parts" (part one). This story was split out of
 (`jwa.rb:38-72`) are missing from `packages/jwt/lib/jwa.ts`. The dep on
 `jwt-rsa-ps-port` was dropped because that story is done (trails#10965).
 `JWK::EC#create_ec_key` builds DER with `OpenSSL::ASN1`
-(`packages/ruby-compat/lib/openssl-asn1.ts`).
+(`packages/ruby-compat/lib/openssl-asn1.ts`). If BN or ASN1 is missing
+something, file it as a ruby-compat story and add it as a dep.
 
 ## Acceptance criteria
 
