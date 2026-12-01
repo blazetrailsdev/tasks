@@ -38,6 +38,10 @@ RFC § Design, "CLI".
       (with views already built), then `typecheck`. A test asserts the call
       counts.
 - [ ] `trails build --watch` runs `watchViews` and re-checks on change.
+- [ ] `buildConfiguredViews` is deleted from activerecord-cli's
+      `tsc-wrapper/cli.ts`, so the `trails-tsc` bin no longer builds views.
+      The examples that relied on it (electron-writebook's `typecheck`)
+      move to `trails build` in the same PR.
 - [ ] trailties lists activerecord-cli under `dependencies`. trailties is
       the only package depending on both sides.
 - [ ] The PR body records electron-writebook timings: the types step drops

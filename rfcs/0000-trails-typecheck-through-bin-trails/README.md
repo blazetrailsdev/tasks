@@ -67,7 +67,8 @@ So prepare plus build takes about 63 s, where one pass would take about 36 s.
 **The editor does not see model types.** `lsp-plugin.ts` dispatches only on
 `.tse` files (RFC 0035 `lsp-plugin-ar-dispatch`, still draft).
 
-**The naming is inverted.** The bin named `trails-tsc` ships from the package
+**The naming is inverted.** This RFC makes it moot for users, since they run
+only `bin/trails`. The bin named `trails-tsc` ships from the package
 that is not named trails-tsc.
 
 **The TS 5/7 split leaks into public types.** `TrailsSolutionBuilder`,

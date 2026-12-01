@@ -38,7 +38,9 @@ RFC § Design, "Packages and dependency graph".
       as an optional peer (`peerDependenciesMeta`).
 - [ ] The views build and TSE source-map decoding load by dynamic `import()`
       only when the tsconfig names the views plugin. When that plugin is
-      missing, the CLI prints one hint line and continues.
+      missing, the CLI prints one hint line and continues. This is
+      transitional: `trails-build-typechecks-and-builds-views-once` removes
+      the bin's views build, and only the source-map decode stays.
 - [ ] The `-b` path loads the solution builder dynamically, or from tsc-core
       once `extract-tsc-core-package` lands.
 - [ ] The neutral types (`TscPlugin`, `LineDelta`, `VirtualizeOutput`) no
