@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`ChildProcessAdapter#capture2e` (`packages/ruby-compat/src/child-process-adapter.ts:57-60`, node backend at `:182`) takes one `command: string` and an `env`, and always runs it through `/bin/sh -c`.
+`ChildProcessAdapter#capture2e` (`packages/ruby-compat/lib/child-process-adapter.ts:57-60`, node backend at `:182`) takes one `command: string` and an `env`, and always runs it through `/bin/sh -c`.
 
 Ruby's `Open3.capture2e(*cmd)` (`vendor/ruby/v3.3.11/lib/open3.rb:902-908`) takes what `Process.spawn` takes: `capture2e([env,] cmd, arg1, ..., opts)`. With more than one word it execs the argv with no shell, and a trailing Hash carries spawn options such as `chdir:`. `popen_run` passes them straight to `spawn(*cmd, opts)` (`open3.rb:533-534`).
 
@@ -26,9 +26,15 @@ The port therefore has no way to pass an argument that is not shell-safe, and no
 
 `system` on the same adapter already has the argv arm (`args?: string[] | null`, `:44-50`); `capture2e` does not.
 
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- capture2e takes an argv (`args`, ruby-compat/lib/child-process-adapter.ts:82-86, node backend :355).
+- it takes no spawn options (chdir).
+
 ## Acceptance criteria
 
-- [ ] `capture2e` accepts an argv form that execs with no shell, as `Open3.capture2e("git", "-C", dir, "var", name)` does
 - [ ] `capture2e` accepts spawn options, at least `chdir:`, as the trailing-Hash arm of `open3.rb:903-907` does
 - [ ] The single-string form keeps going through `/bin/sh -c`
 - [ ] Tests cover an argument containing spaces, `$VAR` and quotes arriving verbatim, and `chdir`

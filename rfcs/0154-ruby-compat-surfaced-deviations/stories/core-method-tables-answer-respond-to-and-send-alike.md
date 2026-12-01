@@ -19,13 +19,13 @@ closed-reason: null
 
 ## Context
 
-`packages/ruby-compat/src/object.ts` has three tables for methods a package
+`packages/ruby-compat/lib/object.ts` has three tables for methods a package
 defines by reopening a core class: `OBJECT_METHOD_TABLE`,
 `ENUMERABLE_METHOD_TABLE` and, since trails#8574, `CLASS_METHOD_TABLE`. They are
 not consulted symmetrically.
 
 - `CLASS_METHOD_TABLE` is read by `basicObjRespondTo` only. `rbFSend` /
-  `rbFPublicSend` (`sendInternal`) do not dispatch from it, so
+  `rbFSend` (`sendInternal`) do not dispatch from it, so
   `rbObjRespondTo(klass, "classAttribute")` is true while
   `rbFSend(klass, "classAttribute", "x")` raises `NoMethodError`. In Ruby a
   method `respond_to?` answers for is one `send` reaches
@@ -37,6 +37,13 @@ not consulted symmetrically.
   (`vendor/rails/v8.0.2/activesupport/lib/active_support/core_ext/object/inclusion.rb:15`).
 
 `ENUMERABLE_METHOD_TABLE` is read by both and is the shape to match.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- sendInternal dispatches CLASS_METHOD_TABLE (ruby-compat/lib/object.ts, the class-receiver arm).
+- probe: rbObjRespondTo({}, "instanceExec") is still false while the send dispatches OBJECT_METHOD_TABLE.
 
 ## Acceptance criteria
 

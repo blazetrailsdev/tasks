@@ -20,7 +20,7 @@ closed-reason: null
 
 Surfaced by trails#8520, which ported `w_extended`
 (`vendor/ruby/v3.3.11/marshal.c:550-569`) into
-`packages/ruby-compat/src/marshal.ts`. `Marshal.dump` of an object `extend`ed
+`packages/ruby-compat/lib/marshal.ts`. `Marshal.dump` of an object `extend`ed
 with a named module now writes `TYPE_EXTENDED` (`e`) plus the module path
 before the object, as MRI does. `Marshal.load` has no `TYPE_EXTENDED` arm
 (`r_object_for`, `marshal.c:1899-1933`), so trails cannot load bytes it writes:
@@ -37,15 +37,20 @@ Fixture bytes Ruby dumped for `Geo::Shape.new(:circle).extend(Geo::Kind)`:
 `0408653a0e47656f3a3a4b696e646f3a0f47656f3a3a5368617065063a0a406b696e643a0b636972636c65`
 (already asserted on the dump side in `marshal.trails.test.ts`).
 
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- ruby-compat/lib/marshal.ts:1251 is the TYPE_EXTENDED arm with extmod threaded and appendExtmod is ported (:1183).
+- the fixture is not in marshal.fixtures.\*.
+- ruby-compat/test marshal test "loads TYPE_EXTENDED as the object extended with the module" (:511) covers it.
+
 ## Acceptance criteria
 
-- [ ] `rObjectFor` has the `TYPE_EXTENDED` arm with `extmod` threaded through
-      `rObject0` / `rObjectFor` as MRI threads it, and `appendExtmod` ported at
-      its MRI name.
 - [ ] The fixture above moves into `marshal.fixtures.rb` / `.json`, loads to an
       object `extend`ed with `Kind`, and round-trips.
 - [ ] `Marshal.load`'s JSDoc drops `TYPE_EXTENDED` from its "not ported" list.
 
 ## Verification
 
-`pnpm vitest run packages/ruby-compat/src/marshal.trails.test.ts`.
+`pnpm vitest run packages/ruby-compat/lib/marshal.trails.test.ts`.

@@ -32,9 +32,9 @@ ruby-compat has no port of it. trails#8533 hit this in `Thor::Actions#thor`
 (`vendor/thor/v1.3.2/lib/thor/actions.rb:316`, `command = args.join(" ").strip`) and shipped
 the workaround already used twice in the Thor port:
 
-- `packages/trailties/src/thor/actions.ts`, `thor`: `strip(args.flat(Infinity).join(" "))`;
-- `packages/trailties/src/thor/parser/argument.ts:98`: `[...this.enum].flat(Infinity).join(", ")`;
-- `packages/trailties/src/thor/shell/basic.ts:259`: `answerSet.flat(Infinity).join(", ")`.
+- `packages/trailties/lib/thor/actions.ts`, `thor`: `strip(args.flat(Infinity).join(" "))`;
+- `packages/trailties/lib/thor/parser/argument.ts:98`: `[...this.enum].flat(Infinity).join(", ")`;
+- `packages/trailties/lib/thor/shell/basic.ts:259`: `answerSet.flat(Infinity).join(", ")`.
 
 `flat(Infinity)` covers the recursion only. It loops forever on a self-containing array and
 does not apply Ruby's element conversion, so `thor :list, :all` would join `":all"` where
@@ -47,13 +47,20 @@ names, carrying the `@noRailsEquivalent PERMANENT` receipt and MRI citation the 
 requires, and registered in `scripts/parity/ruby-compat.ts` so the call gates credit it as
 the port of `Array#join`. The three Thor sites call it in place of `flat(Infinity).join`.
 
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- Array#join is ported as aryJoin (ruby-compat/lib/array.ts, `recursive array join` arm included).
+- 3 flat(Infinity).join sites remain in thor/lib.
+
 ## Acceptance criteria
 
 - [ ] `rbAryJoin` is ported from `vendor/ruby/v3.3.11/array.c:2715-2873`: nested arrays
       recurse with the same separator, a recursive array raises `ArgumentError`
       "recursive array join", and elements convert as `ary_join_1` does.
 - [ ] The three Thor sites above call `rbAryJoin`; no `flat(Infinity).join` remains in
-      `packages/trailties/src/thor`.
+      `packages/trailties/lib/thor`.
 - [ ] `Thor::Actions#thor` joins a Symbol argument by its name (`thor :list, :all` builds
       `thor list all`), covered in a `.trails.test.ts`.
 - [ ] `parity:api:calls`, `parity:api:calls:args` and `parity:api:extra:gate` stay green.

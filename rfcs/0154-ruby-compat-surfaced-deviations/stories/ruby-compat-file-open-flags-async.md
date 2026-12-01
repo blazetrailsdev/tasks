@@ -18,7 +18,14 @@ closed-reason: null
 
 ## Context
 
-`Pidfile#write_file` (`vendor/solid_queue/v1.1.3/lib/solid_queue/supervisor/pidfile.rb:38-43`) is `::File.open(path, ::File::CREAT | ::File::EXCL | ::File::WRONLY) { |file| file.write(pid.to_s) }`. ruby-compat has no async `File.open` and no `File::CREAT` / `EXCL` / `WRONLY` constants, so `packages/solid-queue/src/supervisor/pidfile.ts` writes `File.writeAsync(path, pid, { mode: "wx" })`, and reads with `File.readAsync` where Rails has `::File.open(path).read`.
+`Pidfile#write_file` (`vendor/solid_queue/v1.1.3/lib/solid_queue/supervisor/pidfile.rb:38-43`) is `::File.open(path, ::File::CREAT | ::File::EXCL | ::File::WRONLY) { |file| file.write(pid.to_s) }`. ruby-compat has no async `File.open` and no `File::CREAT` / `EXCL` / `WRONLY` constants, so `packages/solid-queue/lib/supervisor/pidfile.ts` writes `File.writeAsync(path, pid, { mode: "wx" })`, and reads with `File.readAsync` where Rails has `::File.open(path).read`.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: File.openAsync exists.
+- File.CREAT / EXCL / WRONLY are undefined.
 
 ## Acceptance criteria
 

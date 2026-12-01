@@ -22,7 +22,7 @@ closed-reason: null
 `ActiveRecord::Coders::ColumnSerializer#assert_valid_value`
 (`vendor/rails/v8.0.2/activerecord/lib/active_record/coders/column_serializer.rb:45-50`,
 `unless object.nil? || object_class === object`) is ported in
-`packages/activerecord/src/coders/column-serializer.ts:62-70` as
+`packages/activerecord/lib/coders/column-serializer.ts:62-70` as
 
 ```ts
 object == null || this._objectClass === Object || Object(object) instanceof this._objectClass;
@@ -30,12 +30,19 @@ object == null || this._objectClass === Object || Object(object) instanceof this
 
 One Ruby clause is two JS clauses. Each alternative fails a real case (found on trails PR 8542):
 
-- `rbObjIsKindOf(object, klass)` (`packages/ruby-compat/src/include.ts:926`) walks the prototype chain and does not consult
+- `rbObjIsKindOf(object, klass)` (`packages/ruby-compat/lib/include.ts:926`) walks the prototype chain and does not consult
   `Symbol.hasInstance`, which CLAUDE.md § "Ruby protocol methods with a different JS mechanism" names as the port of an
   overridden `is_a?`. It reds 24 tests in `serialized-attribute.test.ts`, whose `HashObject` double defines `Symbol.hasInstance`.
 - bare `object instanceof klass` is false for a primitive: `String === "x"` holds in Ruby.
 - `Object(object) instanceof klass` is false for a null-prototype object against `Object` (a YAML-loaded mapping); it reds
   `yaml-serialization.test.ts` "roundtrip serialized column" on all three adapters.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- ColumnSerializer#assertValidValue is one rbObjIsKindOf clause (activerecord/lib/coders/column-serializer.ts:61).
+- probe: rbObjIsKindOf ignores Symbol.hasInstance and answers false for ("s", String).
 
 ## Acceptance criteria
 

@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 Surfaced by trails#8318, which added `Dir.globAsync(pattern, flags)` beside the sync `Dir.glob`
-(`packages/ruby-compat/src/dir.ts`). The async walker follows MRI's `glob_helper`
+(`packages/ruby-compat/lib/dir.ts`). The async walker follows MRI's `glob_helper`
 (`vendor/ruby/v3.3.11/dir.c:2528`); the sync `globHelper` does not, in three ways:
 
 1. **No `flags`.** `Dir.glob(pattern)` takes one argument. MRI's `dir_s_glob`
@@ -32,6 +32,13 @@ Surfaced by trails#8318, which added `Dir.globAsync(pattern, flags)` beside the 
 3. **`**`follows symlinks.** The sync walker recurses when`File.isDirectory(join(name))`,
 which stats through a symlink. MRI recurses only into "not symlink but real directory"
 (`dir.c:2759`): with `g/lnk -> g/a`, `Dir.glob("g/\*_/_.rb")`does not answer`g/lnk/x.rb`.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- sync Dir.glob now takes flags (ruby-compat/lib/dir.ts:584-587).
+- the "." entry and the symlink arm were not re-run.
 
 ## Acceptance criteria
 

@@ -20,7 +20,7 @@ closed-reason: null
 ## Context
 
 Surfaced in review of trails PR 8411, which added an `include?` arm to `sendInternal`
-(`packages/ruby-compat/src/object.ts`), the body of `rbFSend` / `rbFPublicSend`
+(`packages/ruby-compat/lib/object.ts`), the body of `rbFSend`
 (`rb_f_send`, `vendor/ruby/v3.3.11/vm_eval.c:1330`).
 
 When no entry answers, `sendInternal` raises
@@ -31,7 +31,7 @@ new NoMethodError(`undefined method '${mid}' for an instance of ${rbObjClass(rec
 
 Two things in that message are not Ruby's:
 
-- `mid` is the TS spelling. `rbFPublicSend(1, "isInclude", 1)` reads
+- `mid` is the TS spelling. `rbFSend(1, "isInclude", 1)` reads
   `undefined method 'isInclude' for an instance of Integer`, where Ruby reads
   `undefined method 'include?' for an instance of Integer`. A Rails test that asserts on a
   `NoMethodError` message through a send cannot be ported verbatim.
@@ -49,6 +49,13 @@ the same reason.
 translation in `scripts/parity/conventions.ts`: `isFoo` is `foo?`, `fooBang` is `foo!`) and names
 the receiver as `NoMethodError`'s formatter does. The `include?`-for-nil special case and
 `toSym`'s hand-written messages then fall away.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: the message names nil ("undefined method 'fooBar' for nil").
+- it still names the TS spelling ("isFoo").
 
 ## Acceptance criteria
 

@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`packages/activerecord/src/cases/test-case.ts` ports `ActiveRecord::TestCase`
+`packages/activerecord/lib/cases/test-case.ts` ports `ActiveRecord::TestCase`
 (`vendor/rails/v8.0.2/activerecord/test/cases/test_case.rb:21-295`), with two
 cast or inlined gaps left over from `activerecord-describes-are-named-test-case-constants`:
 
@@ -31,6 +31,14 @@ cast or inlined gaps left over from `activerecord-describes-are-named-test-case-
   calls `assert_operator matched_queries.size, :>=, 1, …` (`test_case.rb:123`).
   Minitest's `assert_operator`
   (`vendor/minitest/v5.27.0/lib/minitest/assertions.rb`) is not ported.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- Thread#backtrace (ruby-compat/lib/thread.ts:441) and Thread#kill (:416) exist.
+- Fiber#kill absent, casts remain at activerecord/test/cases/test-case.ts:129-130.
+- assert_operator criterion conflicts with the 2026-11-24 "Minitest is not ported" ruling.
 
 ## Acceptance criteria
 

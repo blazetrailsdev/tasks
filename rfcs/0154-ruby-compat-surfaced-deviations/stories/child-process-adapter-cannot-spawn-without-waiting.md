@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 Found by trailmap#64. `ChildProcessAdapter`
-(`packages/ruby-compat/src/child-process-adapter.ts:37-57`) offers `spawnSync`,
+(`packages/ruby-compat/lib/child-process-adapter.ts:37-57`) offers `spawnSync`,
 `system` and `capture2e`. All three run a child to completion. There is no way
 to START a long-lived child and keep a handle to it — Ruby's
 `Process.spawn` → pid, then `Process.kill` / `Process.wait`
@@ -35,6 +35,13 @@ group) around the TypeScript that does the actual work.
 
 Something like `spawn(cmd, args, { env, out, err, pgroup })` returning a pid,
 with `kill(signal, pid)` and `wait(pid)` beside it, on the adapter.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- the adapter starts a child without waiting and answers `{ error, wait }` (ruby-compat/lib/child-process-adapter.ts:113-124).
+- it has no kill by pid or process group.
 
 ## Acceptance criteria
 

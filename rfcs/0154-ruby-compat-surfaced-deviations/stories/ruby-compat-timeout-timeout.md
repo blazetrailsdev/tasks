@@ -29,7 +29,7 @@ catastrophic-backtracking guard, e.g.
     end
 
 trails#8537 ported that call with a test-local object in
-`packages/actionpack/src/action-controller/controller/http-token-authentication.test.ts`:
+`packages/actionpack/lib/action-controller/controller/http-token-authentication.test.ts`:
 
     const Timeout = {
       async timeout(sec, block) {
@@ -44,6 +44,12 @@ is the nearest shape; a vitest per-test timeout does not fire while the event
 loop is blocked. The local copy raises a bare `Error` where Ruby raises
 `Timeout::Error` ("execution expired"), and every other Rails test that calls
 `Timeout.timeout` will need the same thing.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: Timeout.timeout and Timeout.Error are exported and actionpack/test/action-controller/controller/http-token-authentication.test.ts:65 still declares a local Timeout.
 
 ## Acceptance criteria
 

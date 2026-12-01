@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-Surfaced by trails#8520. `class2path` (`packages/ruby-compat/src/marshal.ts`,
+Surfaced by trails#8520. `class2path` (`packages/ruby-compat/lib/marshal.ts`,
 port of `vendor/ruby/v3.3.11/marshal.c:273-287`) builds its path as
 `rbModName(klass) ?? rbModToS(klass)`. For an anonymous `Module` instance
 `rbModToS` renders `#<Class:0x…>`, so `Marshal.dump(new Module())` raises
@@ -27,6 +27,13 @@ port of `vendor/ruby/v3.3.11/marshal.c:273-287`) builds its path as
 `vendor/ruby/v3.3.11/variable.c:483-486`, under `must_not_be_anonymous`,
 `marshal.c:256-271`). `wExtended` in the same file already renders a `Module`
 through `m.inspect()` for this reason (#8520).
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: Marshal.dump(new Module()) raises "can't dump anonymous module #<Module:0x…>" (ruby-compat/lib/marshal.ts:173-176).
+- no test pins it.
 
 ## Acceptance criteria
 
@@ -37,4 +44,4 @@ through `m.inspect()` for this reason (#8520).
 
 ## Verification
 
-`pnpm vitest run packages/ruby-compat/src/marshal.trails.test.ts`.
+`pnpm vitest run packages/ruby-compat/lib/marshal.trails.test.ts`.

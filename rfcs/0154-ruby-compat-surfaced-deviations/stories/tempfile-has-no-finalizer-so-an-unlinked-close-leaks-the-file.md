@@ -24,9 +24,16 @@ MRI's `Tempfile.new` registers a finalizer that unlinks the file when the object
 (`vendor/rack/v3.1.14/lib/rack/rewindable_input.rb:89-92`), and `#close` then calls plain
 `close` (`:66-67`), leaving removal to the finalizer.
 
-ruby-compat's `Tempfile` (`packages/ruby-compat/src/tempfile.ts`) has no finalizer, so every
+ruby-compat's `Tempfile` (`packages/ruby-compat/lib/tempfile.ts`) has no finalizer, so every
 `RewindableInput` that buffered data leaves a `RackRewindableInput*` file in the tmpdir
 (surfaced by trails#9066).
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- Tempfile registers Tempfile::Remover as a finalizer (ruby-compat/lib/tempfile.ts:64, :362).
+- the unregister-on-close! test was not found.
 
 ## Acceptance criteria
 

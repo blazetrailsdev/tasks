@@ -21,8 +21,15 @@ closed-reason: null
 Thor's `directory_spec.rb` helper `exists_and_identical?` (`vendor/thor/v1.3.2/spec/actions/directory_spec.rb:28-36`)
 calls `FileUtils.identical?(source, destination)`, an alias of `FileUtils.compare_file`
 (`vendor/ruby/v3.3.11/lib/fileutils.rb`, `compare_file` / `identical?` / `cmp`). ruby-compat's
-`FileUtils` (`packages/ruby-compat/src/file-utils.ts`) has no `compare_file`, so
-`packages/thor/src/actions/directory.test.ts` (trails#9464) compares `File.read` contents instead.
+`FileUtils` (`packages/ruby-compat/lib/file-utils.ts`) has no `compare_file`, so
+`packages/thor/lib/actions/directory.test.ts` (trails#9464) compares `File.read` contents instead.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: FileUtils.compareFileAsync exists.
+- isIdentical does not, and thor/test/actions/directory.test.ts:70 still compares File.read.
 
 ## Acceptance criteria
 

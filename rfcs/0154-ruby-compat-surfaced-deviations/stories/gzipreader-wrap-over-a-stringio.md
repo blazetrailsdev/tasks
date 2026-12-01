@@ -20,13 +20,19 @@ closed-reason: null
 
 `vendor/rack/v3.1.14/test/spec_static.rb:132` reads a gzipped response body with
 `Zlib::GzipReader.wrap(StringIO.new(res.body), &:read)`. ruby-compat's `GzipReader`
-(`packages/ruby-compat/src/zlib.ts:40-71`) only has `open(filename)` over a `File`, so
-`packages/rack/src/static.test.ts` ("serves gzipped files if client accepts gzip encoding and
+(`packages/ruby-compat/lib/zlib.ts:40-71`) only has `open(filename)` over a `File`, so
+`packages/rack/lib/static.test.ts` ("serves gzipped files if client accepts gzip encoding and
 gzip files are present") calls the adapter directly: `getZlib().gunzip(Uint8Array.from(res.body, …))`.
 `deflater.trails.test.ts` does the same. MRI: `rb_gzfile_s_wrap` / `gzfile_wrap`
 (`vendor/ruby/v3.3.11/ext/zlib/zlib.c:3178`), `rb_gzreader_initialize` takes any IO answering `read`.
 
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- GzipReader.wrap exists (ruby-compat/lib/zlib.ts:181, :452) and rack/test/deflater.test.ts:77 builds a GzipReader over an IO.
+- rack/test/static.test.ts:141 still calls getZlib().gunzip.
+
 ## Acceptance criteria
 
-- [ ] `GzipReader` accepts any IO answering `read` (a `StringIO` included), and `GzipFile.wrap(io, &block)` is ported at its MRI name.
 - [ ] `static.test.ts` reads the body with `Zlib.GzipReader.wrap(new StringIO(res.body), (gz) => gz.read())`, as spec_static.rb:132 does; no direct `getZlib().gunzip` in that test.

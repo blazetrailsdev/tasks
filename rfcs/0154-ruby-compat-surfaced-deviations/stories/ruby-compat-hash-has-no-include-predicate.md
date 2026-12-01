@@ -25,9 +25,16 @@ closed-reason: null
 `Hash#include?` is its own C binding to `rb_hash_has_key` (`vendor/ruby/v3.3.11/hash.c`) and does
 not dispatch to the override, so it looks the key up unconverted.
 
-trails' `Hash` (`packages/ruby-compat/src/hash.ts:929`) has no `isInclude`, and the fixture
-(`packages/trailties/src/thor/test-helpers/fixtures/script.ts`, `MyScript#baz`) spells the call
+trails' `Hash` (`packages/ruby-compat/lib/hash.ts:929`) has no `isInclude`, and the fixture
+(`packages/trailties/lib/thor/test-helpers/fixtures/script.ts`, `MyScript#baz`) spells the call
 `this.options.has("all")`, a `Map` method with no Ruby name.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: Hash#isInclude is defined (ruby-compat/lib/hash.ts).
+- the Thor script fixture is not ported, so its call site remains.
 
 ## Acceptance criteria
 

@@ -23,11 +23,11 @@ Three ports stand in for Ruby's `Class === x` (`Module#===`, `rb_mod_eqq`,
 Two of them stand in for a Ruby type test on `Class` with the source regex
 `/^class[\s{]/.test(Function.prototype.toString.call(x))`:
 
-- `packages/activemodel/src/validations/with.ts:66` (`validatesWith`), which
+- `packages/activemodel/lib/validations/with.ts:66` (`validatesWith`), which
   decides whether the trailing function is the `&block` or a validator class.
   In Ruby the block is syntactically separate
   (`activemodel/lib/active_model/validations/with.rb:88`, `:144`).
-- `packages/activerecord/src/reflection.ts:434`
+- `packages/activerecord/lib/reflection.ts:434`
   (`ensureOptionNotGivenAsClassBang`), where Rails checks
   `options[option_name].class == Class`
   (`activerecord/lib/active_record/reflection.rb:360-364`).
@@ -43,7 +43,7 @@ So `validatesWith(Klass)` with such a class pops it as the block, and
 `ArgumentError`.
 
 trails#7982 converged `CallTemplate.build` in
-`packages/activesupport/src/callbacks.ts` onto a two-arm test, and the reviewer
+`packages/activesupport/lib/callbacks.ts` onto a two-arm test, and the reviewer
 accepted it:
 
 - (a) `/^class(?=[\s{/])(?:\s|\/\*[\s\S]*?\*\/|\/\/[^\n]*\n)*[^(\s/]/` on the
@@ -55,6 +55,13 @@ accepted it:
 The one residual is a frozen Proxy of a class, which JS cannot tell apart from a
 function without `[[Call]]`. That makes three hand-rolled copies of one Ruby type
 test, and two of them are the weak version.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- validatesWith no longer tests the source regex (activemodel/lib/validations/with.ts:42-48).
+- activerecord/lib/reflection.ts:372 still does.
 
 ## Acceptance criteria
 

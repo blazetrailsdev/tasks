@@ -19,15 +19,15 @@ closed-reason: null
 ## Context
 
 Surfaced by trails#7984, which added `KERNEL_METHODS`
-(`packages/ruby-compat/src/method-missing-proxy.ts`): the public methods `Kernel` defines
+(`packages/ruby-compat/lib/method-missing-proxy.ts`): the public methods `Kernel` defines
 (`vendor/ruby/object.c:4360`, `Init_Object` at `:4527`). Ruby resolves those on the receiver
 before `method_missing` runs, so a proxy must not forward them. Only `Chars`
-(`packages/activesupport/src/multibyte/chars.ts`) consults it. The other `method_missing` mirrors
+(`packages/activesupport/lib/multibyte/chars.ts`) consults it. The other `method_missing` mirrors
 still forward a Kernel name to their delegate when the delegate answers it:
 `methodMissingProxy` (`method-missing-proxy.ts:155`), `Delegation.generate_method_missing`'s trap
-(`packages/activesupport/src/delegation.ts:180`, Rails
+(`packages/activesupport/lib/delegation.ts:180`, Rails
 `activesupport/lib/active_support/delegation.rb`) and `Deprecation::Proxy`
-(`packages/activesupport/src/deprecation/proxy-wrappers.ts`). E.g. a `DelegateClass` wrapper's
+(`packages/activesupport/lib/deprecation/proxy-wrappers.ts`). E.g. a `DelegateClass` wrapper's
 `eql` / `hash` / `inspect` read the delegate's where Ruby's `Kernel#eql?` / `#hash` / `#inspect`
 answer for the wrapper (`vendor/ruby/lib/delegate.rb` explicitly re-defines only `==`, `!=`,
 `eql?`, `hash`, …; check each class's own list first).
@@ -36,6 +36,13 @@ answer for the wrapper (`vendor/ruby/lib/delegate.rb` explicitly re-defines only
 
 Every `method_missing` trap in the repo skips `KERNEL_METHODS` names the wrapper's Ruby class
 does not re-define, exactly as `Chars`'s trap does, so those sends answer Kernel's behaviour.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- KERNEL_METHODS is now read by 8 lib files (collector.ts, mime-type.ts, connection-pool.ts, command-recorder.ts, string-inquirer.ts, delegation.ts, chars.ts, rake task-arguments.ts).
+- the story's other mirrors were not each re-checked.
 
 ## Acceptance criteria
 

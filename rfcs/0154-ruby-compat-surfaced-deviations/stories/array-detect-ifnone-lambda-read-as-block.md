@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-`packages/ruby-compat/src/array.ts` `ARRAY_METHOD_TABLE.detect` (trails#8854)
+`packages/ruby-compat/lib/array.ts` `ARRAY_METHOD_TABLE.detect` (trails#8854)
 decides whether a block was given with `rbObjIsProc(argv.at(-1))`, then hands
-`argv` to `Enumerable.find` (`packages/ruby-compat/src/enumerable.ts`), which
+`argv` to `Enumerable.find` (`packages/ruby-compat/lib/enumerable.ts`), which
 pops its last argument as the block.
 
 `enum_find` (`vendor/ruby/v3.3.11/enum.c:361`) takes an optional `ifnone`
@@ -29,11 +29,18 @@ callable and a block, and `RETURN_ENUMERATOR`s when no block is given. So
 lambda is the last argument, is read as the block, and is called with each
 element. JS cannot tell a trailing lambda from a block by position; the
 convention that a trailing function is the block is `blockArg`
-(`packages/ruby-compat/src/string/support.ts:19-33`).
+(`packages/ruby-compat/lib/string/support.ts:19-33`).
 
 The only trails caller is `Relation#detect`
-(`packages/activerecord/src/relation.ts`, `ENUMERABLE_DELEGATES.detect`), which
+(`packages/activerecord/lib/relation.ts`, `ENUMERABLE_DELEGATES.detect`), which
 always passes the block alone.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- ARRAY_METHOD_TABLE.detect takes (self, ifNone, block) in separate slots (ruby-compat/lib/array.ts).
+- Enumerable find (enumerable.ts:361) is still variadic.
 
 ## Acceptance criteria
 

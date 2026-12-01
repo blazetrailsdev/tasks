@@ -18,7 +18,14 @@ closed-reason: null
 
 ## Context
 
-`packages/ruby-compat/src/net/protocol.ts:54-60` declares `Net.HTTPSuccess`, `Net.HTTPUnauthorized` and `Net.HTTPUnknownResponse` as `typeof HTTPResponse`. Because the types are identical, a Ruby `case response when Net::HTTPSuccess ... when Net::HTTPUnauthorized ... else` (`vendor/rails/v8.0.2/actionmailbox/lib/action_mailbox/relayer.rb:37-44`) narrows to `never` after the first `instanceof`. `packages/actionmailbox/src/relayer.ts` `relay` works around this with `const response: { code: string } = await this.post(source)`, a structural annotation Rails has no counterpart for.
+`packages/ruby-compat/lib/net/protocol.ts:54-60` declares `Net.HTTPSuccess`, `Net.HTTPUnauthorized` and `Net.HTTPUnknownResponse` as `typeof HTTPResponse`. Because the types are identical, a Ruby `case response when Net::HTTPSuccess ... when Net::HTTPUnauthorized ... else` (`vendor/rails/v8.0.2/actionmailbox/lib/action_mailbox/relayer.rb:37-44`) narrows to `never` after the first `instanceof`. `packages/actionmailbox/lib/relayer.ts` `relay` works around this with `const response: { code: string } = await this.post(source)`, a structural annotation Rails has no counterpart for.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- the status classes are real classes (ruby-compat/lib/net/http/responses.ts:27, :83) and actionmailbox/lib/relayer.ts:61-63 narrows with instanceof.
+- the nominal brand was not checked.
 
 ## Acceptance criteria
 

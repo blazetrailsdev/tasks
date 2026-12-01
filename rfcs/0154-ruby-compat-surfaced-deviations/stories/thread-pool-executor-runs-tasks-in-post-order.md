@@ -30,10 +30,15 @@ delivers every subscriber callback through this pool. solid_cable v3.0.12's
 broadcasts `channel3` then `channel4` and pops them in order. The ported test received `channel4` first,
 so it was left out of the solid_cable bump PR. `Listener#broadcast_messages` itself is converged.
 
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- "does not send old messages" is ported and live (solid-cable/test/action-cable/subscription-adapter/solid-cable.test.ts:169).
+- the post-order criterion and its ruby-compat test were not re-checked (thread-pool-executor.ts:106 hands an idle worker \_shiftTask).
+
 ## Acceptance criteria
 
 - [ ] Tasks posted to a `ThreadPoolExecutor` start in post order, as concurrent-ruby's
       `RubyThreadPoolExecutor#ns_execute` / `ns_assign_worker` gives them under MRI. A
       `ruby-compat` test fails on the current pool and passes after the fix.
-- [ ] solid_cable's "does not send old messages" is ported into
-      `packages/solid-cable/test/action-cable/subscription-adapter/solid-cable.test.ts` and passes.

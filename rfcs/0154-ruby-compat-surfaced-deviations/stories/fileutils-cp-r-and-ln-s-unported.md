@@ -21,10 +21,17 @@ closed-reason: null
 `vendor/thor/v1.3.2/spec/actions/file_manipulation_spec.rb:255-257` and `:471-473` run
 `::FileUtils.cp_r(source_root, destination_root)`, and `:271` runs
 `::FileUtils.ln_s("invalid_reference", link_path)`. ruby-compat's `FileUtils`
-(`packages/ruby-compat/src/file-utils.ts`) ports neither `cp_r`
+(`packages/ruby-compat/lib/file-utils.ts`) ports neither `cp_r`
 (`vendor/ruby/v3.3.11/lib/fileutils.rb`, `def cp_r`) nor `ln_s` (`def ln_s`). So
 trails#9470 wrote them as `FileUtils.copyEntry(...)` and `File.symlinkAsync(...)` in
-`packages/thor/src/actions/file-manipulation.test.ts`.
+`packages/thor/lib/actions/file-manipulation.test.ts`.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- probe: FileUtils.cpRAsync and lnSAsync exist.
+- thor/test/actions/file-manipulation.test.ts:358,371,780 still call copyEntry and File.symlinkAsync.
 
 ## Acceptance criteria
 

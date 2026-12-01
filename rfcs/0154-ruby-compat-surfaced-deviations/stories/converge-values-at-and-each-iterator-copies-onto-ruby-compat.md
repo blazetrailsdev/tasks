@@ -21,14 +21,14 @@ closed-reason: null
 `pnpm parity:structural-duplicates:report` lists five candidates once an element access keeps its
 literal index. Four are real copies of a ruby-compat primitive:
 
-- `valuesAt` (`packages/ruby-compat/src/hash.ts`):
+- `valuesAt` (`packages/ruby-compat/lib/hash.ts`):
   - `actionpack/src/action-controller/metal/strong-parameters.ts:492` is
     `keys.map((k) => this.get(k))`. Rails is
     `convert_value_to_parameters(@parameters.values_at(*keys))`
     (`vendor/rails/v8.0.2/actionpack/lib/action_controller/metal/strong_parameters.rb:1005-1007`).
   - `rack/src/headers.ts:87` is `keys.map((k) => this.get(k))`. Rack is
     `keys.map { |k| self[k.downcase] }` (`vendor/rack/v3.1.14/lib/rack/headers.rb:198-200`).
-- `Enumerator`'s `[Symbol.iterator]` (`packages/ruby-compat/src/enumerator.ts:33`), the
+- `Enumerator`'s `[Symbol.iterator]` (`packages/ruby-compat/lib/enumerator.ts:33`), the
   `each`-to-iterator bridge:
   - `actionpack/src/action-dispatch/journey/nodes/node.ts:16`, where Rails has `include Enumerable`
     (`vendor/rails/v8.0.2/actionpack/lib/action_dispatch/journey/nodes/node.rb:70`).
@@ -37,6 +37,13 @@ literal index. Four are real copies of a ruby-compat primitive:
 
 The fifth, `actionview/src/template/resolver.ts:245 escapeEntry` against `regexpEscape`, is not this
 story's: it escapes glob metacharacters, a different character class.
+
+## Converged so far
+
+Checked against trails `68bf2aeacf` on 2026-12-01.
+
+- strong-parameters.ts:488-489 now calls parameters.valuesAt.
+- rack/lib/headers.ts:224-225 still maps this.get.
 
 ## Acceptance criteria
 
