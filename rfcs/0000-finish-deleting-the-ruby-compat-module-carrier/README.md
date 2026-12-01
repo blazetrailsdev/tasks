@@ -79,7 +79,7 @@ The seven `extends Module` classes are exactly Rails' seven `class X < Module`:
 | `GeneratedAttributeMethods`   | `active_record/attribute_methods.rb:25`                      | Yes, when the schema loads                      |
 | `GeneratedRelationMethods`    | `active_record/relation/delegation.rb:71`                    | Yes, one method at a time from `method_missing` |
 
-The first four need no ruling and no story covers them.
+The first four need no ruling and no story covers them. `LazilyDefineAttributes` is the one to watch: it has one owner, which is the shape of open question 1. It stays out of that question only because its accessors can all be defined before `include()` runs: the attribute names are fixed at construction and `setupBang` holds `klass` before it includes. That is the reordering CLAUDE.md already allows, not a write to the owner after the include. If the conversion finds a definition that has to happen after the include, the story stops and becomes a question 1 site.
 
 ## Design
 
@@ -154,10 +154,7 @@ exist; this RFC does not restate them.
 
 ## Rollout
 
-1. No ruling needed:
-   `module-subclasses-with-no-late-definitions-drop-the-carrier`,
-   `lazily-define-attributes-defines-before-the-include`,
-   `deprecated-constant-proxy-drops-the-carrier`.
+1. No ruling needed: `module-subclasses-with-no-late-definitions-drop-the-carrier` first, since it pins the class-instance-module contract as a test; then `lazily-define-attributes-defines-before-the-include`, which depends on it. `deprecated-constant-proxy-drops-the-carrier` is independent of both.
 2. `generated-relation-methods-proxy-miss-cost-is-measured`, so question 2 has
    its number.
 3. The operator answers the three open questions; CLAUDE.md records the answer.
@@ -184,9 +181,7 @@ exist; this RFC does not restate them.
 
 ## Open questions
 
-Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three,
-and the stories they unblock are already `blocked` with this reason, so each
-question is deferred to the story named with it.
+Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. The four RFC 0123 stories are `blocked` on this ruling today and stay blocked, in RFC 0123, until it exists; phase 4 rehomes them here and unblocks them in one step. The one new story that waits on it, `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier`, lands `draft` and is to be `tasks block`ed on question 2 once this RFC is ingested. Each question is deferred to the stories named with it.
 
 1. **One owner, defined later.** May a module that one class creates and
    includes in the same expression define straight onto that class's prototype,
@@ -194,18 +189,13 @@ question is deferred to the story named with it.
    § "Generated attribute readers are properties" already requires), with
    `super` seated by `rbSeatSuper`? It is not an includer list, since the
    module has one owner; it is write-through. Options: (A) yes, as one rule for
-   the seven sites; (B) each site ruled separately. Recommendation: A. Deferred
-   to `live-include-module-sites-after-module-super-conversion` and
-   `generated-attribute-methods-without-live-include`.
+   the seven sites; (B) each site ruled separately. Recommendation: A. Deferred to `live-include-module-sites-after-module-super-conversion` and `generated-attribute-methods-without-live-include`. The first of those also holds two question 2 sites, `GeneratedRelationMethods` and `Marshalling::Methods`; an answer to question 1 converts its five one-owner sites, and the story stays open, blocked on question 2, for those two unless they are split into their own story when it is rehomed.
 2. **Many includers, defined later.** Options: (A) widen the ratified includer
    list to these modules; (B) fix the set before the include and record a later
    `Renderers.add` / `register_detail` / Mime registration as a permanent
    limit; (C) for `GeneratedRelationMethods` only, stop generating and answer
    through the Proxy miss, at a cost
-   `generated-relation-methods-proxy-miss-cost-is-measured` measures. No
-   recommendation until that number exists. Deferred to
-   `actionpack-renderers-and-rendering-chain-without-live-include` and
-   `routing-url-for-and-collector-plain-modules`.
+   `generated-relation-methods-proxy-miss-cost-is-measured` measures. No recommendation until that number exists. Deferred to `actionpack-renderers-and-rendering-chain-without-live-include` (`Renderers.add`), `routing-url-for-and-collector-plain-modules` (`Collector`'s Mime callback), `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
 3. **A module included later into something already included.** Options: (A)
    order the include first where the port controls it (the `RoutingUrlFor`
    railtie hook); (B) `rbCallSuper` resolves at call time instead of from a

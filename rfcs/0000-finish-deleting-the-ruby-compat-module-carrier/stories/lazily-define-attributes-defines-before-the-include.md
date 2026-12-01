@@ -31,7 +31,8 @@ The port (`packages/activemodel/lib/validations/acceptance.ts:38`) `extends Modu
 ## Acceptance criteria
 
 - [ ] `LazilyDefineAttributes` does not extend `Module`. Its instance is a module by the shape `module-subclasses-with-no-late-definitions-drop-the-carrier` uses.
-- [ ] The accessors exist on the module before `include(klass, mod)` runs.
+- [ ] The accessors exist on the module before `include(klass, mod)` runs, and nothing is defined on the module or on `klass` by this code after `include()` returns. This is reordering, which CLAUDE.md § "A Ruby module is a JS object or a JS class" allows; it is not the write-through this RFC's open question 1 asks about.
+- [ ] If a definition turns out to be needed after the include, the story is `tasks block`ed on open question 1 and the PR does not work around it.
 - [ ] `matches`, `defineOn` and `equals` stay methods of the class, so they are the module's singleton methods and are not copied onto the model.
 - [ ] `includedModules(klass)` still finds an equal module through `equals`, so a second `validates_acceptance_of` with the same attributes does not include twice.
 - [ ] The eager definition keeps its existing receipt, or the story records why Rails' lazy arm cannot be ported.

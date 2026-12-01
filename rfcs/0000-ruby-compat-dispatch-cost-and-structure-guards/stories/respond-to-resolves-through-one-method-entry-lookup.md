@@ -5,7 +5,12 @@ updated: 2026-12-01
 rfc: "0000-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
 packages: [ruby-compat]
-deps: [rb-f-send-caches-accessor-readers, array-sends-read-the-array-method-table-first]
+deps:
+  [
+    rb-f-send-caches-accessor-readers,
+    array-sends-read-the-array-method-table-first,
+    instance-extend-does-not-clear-the-global-method-cache,
+  ]
 deps-rfc: []
 est-loc: 350
 priority: null
