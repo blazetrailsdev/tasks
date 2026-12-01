@@ -29,8 +29,24 @@ through `constructor`, and `packages/activerecord/lib/base.ts` declares
 (`packages/activerecord/lib/serialization.ts`) cannot read a subclass's
 `static override includeRootInJson = true as const`.
 
+TypeScript cannot type `constructor` as the subclass by itself
+(microsoft/TypeScript#3841), but a generated declaration does it: checked on
+TS 5.9, `declare ["constructor"]: typeof Post` in the class body (or a merged
+`interface Post { constructor: typeof Post }`) types `p.constructor.includeRootInJson`
+as `true`, and `T["constructor"]` for `T extends Base` resolves to `typeof Post`.
+Re-check on the TS 7 API the virtualizer uses. A program that is not
+virtualized (plain `tsc`, the editor's ts-plugin, which handles views only)
+still sees `typeof Base`; that is out of scope here.
+
 ## Acceptance criteria
 
 - [ ] A model instance's `constructor` is typed as its own class (for example
-      `post.constructor` is `typeof Post`), without a per-model declaration.
+      `post.constructor` is `typeof Post`), without a declaration the user
+      writes: the model virtualizer
+      (`packages/activerecord-cli/lib/type-virtualization/synthesize.ts`)
+      emits `declare ["constructor"]: typeof <Model>;` into each model, beside
+      the `declare` members it already synthesizes.
+- [ ] `SerializedJsonRecord<S, O>` reads a subclass's
+      `static override includeRootInJson = true as const` through
+      `this["constructor"]` in a virtualized program.
 - [ ] `examples/twelve-dollar-server` and the workspace typecheck.
