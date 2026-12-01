@@ -356,3 +356,5 @@ None open. All four were resolved by the owner on 2026-11-02, as decisions 5 to 
 - 2026-11-02: self-review: register row count, 0209 cross-reference, test-row
   retirement, trailties in scope
 - 2026-11-23: GCS IAM signing seam recorded (spike); fake-gcs metadata limits
+- 2026-12-01: decision 1 (Azure unported) superseded by
+  `0000-activestorage-azure-service`, which ports Azure over `@azure/storage-blob`
