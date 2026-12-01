@@ -128,6 +128,8 @@ The boundary is enforced three ways:
 - `trails build`: build the views once, write the autoload manifests, then
   run the model-aware TS7 check. All three steps run in one process, through
   library calls.
+- `trails build --no-check`: skip the type check, for a fast deploy build.
+  The check runs by default.
 - `trails build --watch`: the views watcher plus a re-check on change. It
   replaces the `views:` Procfile line.
 - `trails openapi [--check] [--client]`: RFC 0261's generator.
@@ -245,9 +247,6 @@ Total estimate: 11 stories, about 2,130 LOC.
   affects what `--help` promises.
 - Should tsc-core be its own published package, or a non-published internal
   workspace package that is bundled into both? This RFC assumes published.
-- Should `trails build` type-check by default, or only behind `--check`,
-  for a fast deploy build? This RFC assumes it checks by default, as the
-  generated `build` script does today.
 
 ## Changelog
 
@@ -258,3 +257,5 @@ Total estimate: 11 stories, about 2,130 LOC.
   from `trails-tsc build` / `dev` to `trails build [--watch]` and
   `trails openapi`, and the RFC slug is renamed to
   `trails-typecheck-through-bin-trails`.
+- 2026-11-30: operator decision: `trails build` type-checks by default, and
+  `--no-check` skips the check.

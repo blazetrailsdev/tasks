@@ -37,6 +37,8 @@ RFC § Design, "CLI".
 - [ ] `trails build` calls `buildViews` exactly once, then `buildAutoload`
       (with views already built), then `typecheck`. A test asserts the call
       counts.
+- [ ] The check runs by default. `trails build --no-check` skips it and
+      still builds views and manifests; a test covers both arms.
 - [ ] `trails build --watch` runs `watchViews` and re-checks on change.
 - [ ] `buildConfiguredViews` is deleted from activerecord-cli's
       `tsc-wrapper/cli.ts`, so the `trails-tsc` bin no longer builds views.
