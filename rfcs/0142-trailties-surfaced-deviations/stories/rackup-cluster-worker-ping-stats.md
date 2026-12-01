@@ -1,0 +1,37 @@
+---
+title: "rackup cluster: carry Puma's stats in the worker ping and port Cluster#stats"
+status: draft
+updated: 2026-12-01
+rfc: "0142-trailties-surfaced-deviations"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 150
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+trails#10986 ported Puma's worker check-in, but the ping carries only `p<pid>`.
+Puma's stat thread appends the server's stats hash
+(`puma-8.0.2/lib/puma/cluster/worker.rb:125-145`: `hsh = @server.stats`, written
+as `p<pid>{ "k":v, ... }`), the primary stores it with
+`WorkerHandle#ping!(status)` (`cluster/worker_handle.rb:57-86`, `@last_status`),
+and `Cluster#stats` (`cluster.rb:274-295`) reports each worker's `started_at`,
+`pid`, `index`, `phase`, `booted`, `last_checkin` and `last_status`.
+In trails, the primary's monitor loop in `packages/rackup/lib/cluster.ts` parses only the pid,
+and the worker loop in `packages/rackup/lib/handler/node.ts` (inside `Node.run`) writes no stats.
+
+## Converged shape
+
+- The worker writes `p<pid>{ ...stats }` from the Node handler's thread pool
+  (`spawned`, `waiting`, `max` → Puma's `running`, `pool_capacity`, `max_threads`, `backlog`).
+- The primary parses the hash into `lastStatus` (Puma's `ping!`).
+- `Cluster#stats` returns Puma's shape.
+- A port of `test_worker_status` / `test_stats` from `test/test_integration_cluster.rb` at v8.0.2.
