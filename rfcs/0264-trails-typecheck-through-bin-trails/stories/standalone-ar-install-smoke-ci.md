@@ -25,7 +25,11 @@ proves the requirement.
 
 - [ ] A CI job packs activerecord, activerecord-cli and their runtime closure,
       and installs them into an empty directory.
-- [ ] The job fails if actionpack, actionview, zeitwerk or tse-compiler
-      resolve.
+- [ ] The job fails if actionpack, actionview, zeitwerk or trails-tsc
+      resolve. tse-compiler is not on the list: it is trails' ERB, and
+      `ActiveSupport::ConfigurationFile#render`
+      (`vendor/rails/v8.0.5.2/activesupport/lib/active_support/configuration_file.rb:55-56`)
+      renders `database.yml` and fixture YAML through stdlib `erb`, which every
+      Rails install carries. activesupport depends on it for that reason.
 - [ ] `trails-tsc --schema db/schema.ts` on a two-model fixture exits 0, and
       it reports a planted type error with the right file and line.
