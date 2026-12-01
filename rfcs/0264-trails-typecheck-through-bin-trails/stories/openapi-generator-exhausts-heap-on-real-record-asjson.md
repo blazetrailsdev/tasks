@@ -59,7 +59,6 @@ this. Which step grows without bound (printing the `SerializedJson` type,
       `examples/homepage` feed action generates a document and a client.
 - [ ] A test under `packages/trails-tsc/test/plugins/` generates from a model
       that extends `ActiveRecord::Base` and fails on the unfixed generator.
-- [ ] `examples/homepage` commits the generated `app/javascript/api.generated.ts`
-      and a `feed.ts` that calls it, and the home page reads its client pane
-      from that file in place of the inline `OPENAPI_CLIENT` string in
-      `packages/website/src/routes/+page.server.ts`.
+- [ ] `examples/homepage` commits the generated `app/javascript/api.generated.ts`,
+      and a check in the Website CI job fails when it differs from what the
+      generator writes for the example.
