@@ -1,6 +1,6 @@
 ---
 title: "mem-cache-store-async-over-npm-client"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["cache-store-async-store-and-local-stores"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#10984
 claim: "2026-12-01T20:26:38Z"
 assignee: "activesupport-time-new-timezone-object-argument"
 blocked-by: null

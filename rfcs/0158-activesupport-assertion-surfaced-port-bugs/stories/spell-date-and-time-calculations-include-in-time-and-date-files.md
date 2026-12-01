@@ -1,6 +1,6 @@
 ---
 title: "spell-date-and-time-calculations-include-in-time-and-date-files"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#10984
 claim: "2026-12-01T20:26:38Z"
 assignee: "activesupport-time-new-timezone-object-argument"
 blocked-by: null

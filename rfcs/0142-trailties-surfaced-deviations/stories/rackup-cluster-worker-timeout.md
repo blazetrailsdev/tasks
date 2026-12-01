@@ -1,6 +1,6 @@
 ---
 title: "rackup-cluster-worker-timeout"
-status: draft
+status: in-progress
 updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10986
+claim: "2026-12-01T21:55:41Z"
+assignee: "rackup-cluster-worker-timeout"
 blocked-by: null
 closed-reason: null
 ---
