@@ -1,6 +1,6 @@
 ---
 title: "activesupport-tse-compiler-off-ar-install-closure"
-status: draft
+status: closed
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: tse-compiler is trails' ERB; Rails' ConfigurationFile#render (activesupport/lib/active_support/configuration_file.rb:55-56) renders config and fixture YAML through stdlib erb, which every Rails install carries, so activerecord's closure legitimately includes it."
 ---
 
 ## Context

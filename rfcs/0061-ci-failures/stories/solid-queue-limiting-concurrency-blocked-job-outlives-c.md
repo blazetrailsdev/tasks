@@ -1,7 +1,7 @@
 ---
 title: "solid-queue: blocked job outlives C in limiting-concurrency test on a loaded runner"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

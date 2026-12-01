@@ -1,7 +1,7 @@
 ---
 title: "S3Service failed part upload test hangs to the 60s timeout in Active Storage Cloud Tests"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: ["activestorage"]

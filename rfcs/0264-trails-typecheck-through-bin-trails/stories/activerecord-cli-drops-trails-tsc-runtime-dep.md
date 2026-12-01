@@ -1,7 +1,7 @@
 ---
 title: "activerecord-cli installs and type-checks without the views stack"
-status: draft
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: boundary
 packages: [activerecord-cli]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10955
+claim: "2026-12-01T03:11:41Z"
+assignee: "activerecord-cli-drops-trails-tsc-runtime-dep"
 blocked-by: null
 ---
 

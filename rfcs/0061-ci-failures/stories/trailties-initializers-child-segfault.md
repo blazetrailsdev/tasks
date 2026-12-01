@@ -1,7 +1,7 @@
 ---
 title: "trailties initializers.test child process segfaults (exit -11) intermittently"
-status: draft
-updated: 2026-11-28
+status: ready
+updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

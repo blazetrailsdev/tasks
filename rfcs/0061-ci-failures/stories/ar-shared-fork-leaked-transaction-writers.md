@@ -1,7 +1,7 @@
 ---
 title: "ar-shared-fork-leaked-transaction-writers"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

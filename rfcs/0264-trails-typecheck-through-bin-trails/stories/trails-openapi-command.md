@@ -1,7 +1,7 @@
 ---
 title: "bin/trails openapi, and trails build --openapi"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
 packages: [trailties, trails-tsc]

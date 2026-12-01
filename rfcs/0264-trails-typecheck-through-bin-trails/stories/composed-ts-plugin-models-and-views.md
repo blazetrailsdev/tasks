@@ -1,7 +1,7 @@
 ---
 title: "The ts-plugin virtualizes AR models as well as .tse views"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: editor
 packages: [activerecord-cli, trails-tsc]

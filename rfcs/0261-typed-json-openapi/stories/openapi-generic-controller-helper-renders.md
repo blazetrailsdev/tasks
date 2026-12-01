@@ -1,6 +1,6 @@
 ---
 title: "openapi-generic-controller-helper-renders"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0261-typed-json-openapi"
 cluster: null

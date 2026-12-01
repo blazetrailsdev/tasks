@@ -16,6 +16,7 @@ clusters:
   - one-cli
   - editor
   - follow-ups
+priority: 3
 ---
 
 # RFC 0264 — Type checking through bin/trails, over a core, a models package and a views package

@@ -1,7 +1,7 @@
 ---
 title: "Rewrite the landing page copy in trails' own words"
-status: blocked
-updated: 2026-11-23
+status: closed
+updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-19T21:21:35Z"
 assignee: "website-example-cloudflare-worker"
-blocked-by: "trails#10367 merged 2026-11-20, so the rubyonrails.org-derived copy is on main; still blocked on the operator: the rewrite is iterated with the operator (or the operator rules to keep the copy and the RFC records it)"
-closed-reason: null
+blocked-by: null
+closed-reason: "already done"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Examples, guides and READMEs run bin/trails, never a trails-tsc bin"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: one-cli
 packages: [trails-tsc, activerecord-cli, website]

@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-plugin-fork-restart-flake"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null

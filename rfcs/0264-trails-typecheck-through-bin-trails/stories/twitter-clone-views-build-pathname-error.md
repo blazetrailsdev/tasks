@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc and trails-tsc-views fail on examples/twitter-clone with a Pathname-vs-string error"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
 packages: [trails-tsc, activerecord-cli]
