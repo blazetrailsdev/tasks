@@ -1,7 +1,7 @@
 ---
 title: "Mass-assigned collection replace refuses three Rails call sites instead of performing them"
-status: blocked
-updated: 2026-11-27
+status: closed
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: [activerecord]
@@ -13,8 +13,8 @@ priority: null
 pr: trails#10807
 claim: "2026-11-26T15:25:22Z"
 assignee: "sync-collection-mass-assignment-refuses-rails-replace"
-blocked-by: "operator ruling on making the bare-new refusal PERMANENT (trails#10807)"
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: packages/activerecord/CLAUDE.md § 'A record is built with new Klass only' (operator ruling 2026-12-01, RFC 0087 amendment of 2026-11-25; trails#10975): a bare new or assignAttributes whose association writer owes I/O raises before any work starts; awaited entry points run Rails' replace. Receipts are PERMANENT."
 ---
 
 ## Context

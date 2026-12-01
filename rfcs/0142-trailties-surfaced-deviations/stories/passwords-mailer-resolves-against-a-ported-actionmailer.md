@@ -1,6 +1,6 @@
 ---
 title: "passwords-mailer-resolves-against-a-ported-actionmailer"
-status: ready
+status: claimed
 updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 80
 priority: 6
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T20:56:37Z"
+assignee: "passwords-mailer-resolves-against-a-ported-actionmailer"
 blocked-by: null
 closed-reason: null
 ---

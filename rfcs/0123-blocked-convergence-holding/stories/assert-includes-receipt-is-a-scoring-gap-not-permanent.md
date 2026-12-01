@@ -1,7 +1,7 @@
 ---
 title: "assert-includes-receipt-is-a-scoring-gap-not-permanent"
-status: blocked
-updated: 2026-10-20
+status: closed
+updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: 5
 pr: null
 claim: "2026-10-20T14:19:23Z"
 assignee: "assert-includes-receipt-is-a-scoring-gap-not-permanent"
-blocked-by: "Owner decision: both acceptance paths conflict with the 2026-08-14 won't-do on map-vendored-minitest-and-drop-norailsequivalent (trails does not port minitest; vendored gem stays out of parity:api), and removing the helper means rewriting 26 call-site files (assertEmpty alone: 91). A minitest pseudo-package rooted at activesupport/src/testing would also pull testing/*.ts away from activesupport via overlappingSubDirs. Needs the owner to reverse that ruling or rule the tag PERMANENT."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: packages/activesupport/CLAUDE.md § 'Minitest members kept in testing/assertions.ts carry PERMANENT receipts' (operator ruling 2026-08-14, reaffirmed 2026-12-01; trails#10975): the minitest gem is not ported and stays out of parity:api."
 ---
 
 ## Context

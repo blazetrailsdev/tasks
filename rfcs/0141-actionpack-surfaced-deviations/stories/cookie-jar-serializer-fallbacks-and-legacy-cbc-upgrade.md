@@ -1,6 +1,6 @@
 ---
 title: "cookie-jar-serializer-fallbacks-and-legacy-cbc-upgrade"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "ar-shared-fork-leaked-transaction-writers"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null

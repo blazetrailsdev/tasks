@@ -1,7 +1,7 @@
 ---
 title: "activesupport: Notifications::Event#now_gc returns 0 where Node can observe GC time"
-status: blocked
-updated: 2026-11-18
+status: closed
+updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: ["activesupport"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-18T20:06:38Z"
 assignee: "date-and-time-calculations-drops-eager-date-time-imports"
-blocked-by: "operator decision: no synchronous cumulative GC-time source on Node. Tried perf_hooks' global PerformanceObserver({entryTypes:['gc']}) with takeRecords() at each read: after 3e6 allocations in one sync turn takeRecords() returns 0 entries; the 253 gc entries (28.9ms) are delivered only after the event loop turns. So a nowGc read at start!/finish! of a synchronous block always differs by 0, and an async block sees a lagged total. Proposed: add nowGc beside nowAllocations in CLAUDE.md 'Runtime facts Node does not expose' (answers 0, the arm Rails takes without GC.total_time, instrumenter.rb:219-227)."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: root CLAUDE.md § 'Runtime facts Node does not expose', Cumulative GC time (operator ruling 2026-12-01; trails#10975): Node delivers gc performance entries only after the event loop turns, so nowGc answers 0, the arm Rails takes without GC.total_time."
 ---
 
 ## Context
