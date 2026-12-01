@@ -129,6 +129,12 @@ Azurite, as 0215 does. `signed URL generation` asserts on the account host;
 like 0215's "Real hostnames", that test builds a second service with the
 development key and no `storage_blob_host`.
 
+- **Content-MD5 mismatch code.** Azurite 3.35 refuses a Put Blob whose
+  Content-MD5 does not match with `400 InvalidOperation`, where Azure answers
+  `Md5Mismatch` (`azure_storage_service.rb:184-193`), so `handle_errors` cannot
+  map it to `IntegrityError`. The shared test "uploading without integrity" is a
+  `PERMANENT-SKIP` in both Azure service test files.
+
 ## Non-goals
 
 - **The third-party `azure-blob` gem's API.** Rails points users to it; trails
@@ -187,3 +193,5 @@ adds a bullet to § "Emulator gaps" in the same PR, as 0215 stories did.
 - 2026-12-01: initial RFC
 - 2026-12-01: review: test counts, register sequencing, compose chunk sizes (no 4 MiB split),
   0215 reconciliation, tracked deferrals
+- 2026-12-01: Emulator gaps: Azurite's Content-MD5 mismatch code; nil-expiry SAS
+  filed as `activestorage-azure-sas-without-expiry`
