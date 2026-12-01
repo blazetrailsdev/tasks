@@ -1,7 +1,7 @@
 ---
 title: "Previews read ringo through a GET-only proxy"
-status: ready
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#227
+claim: "2026-12-01T14:53:22Z"
+assignee: "preview-reads-ringo-through-get-only-proxy"
 blocked-by: null
 closed-reason: null
 ---

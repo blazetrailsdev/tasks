@@ -1,6 +1,6 @@
 ---
 title: "Keep the Azure service as a trails extension at the Rails 8.1 bump"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure

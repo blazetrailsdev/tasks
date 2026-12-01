@@ -1,7 +1,7 @@
 ---
 title: "jwt: port JWA RSA and PS (jwa/rsa.rb, jwa/ps.rb) with ruby-compat RSA sign/verify/PSS"
-status: draft
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-01
 rfc: "0262-campfire-port"
 cluster: null
 packages: ["jwt", "ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10965
+claim: "2026-12-01T15:53:59Z"
+assignee: "jwt-rsa-ps-port"
 blocked-by: null
 closed-reason: null
 ---

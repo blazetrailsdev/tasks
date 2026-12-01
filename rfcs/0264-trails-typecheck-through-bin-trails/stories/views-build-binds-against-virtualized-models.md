@@ -1,6 +1,6 @@
 ---
 title: "The views build and openapi type-check against un-virtualized models; share one virtualized program"
-status: claimed
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
@@ -9,7 +9,7 @@ deps: [extract-tsc-core-package]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#10960
 claim: "2026-12-01T13:39:05Z"
 assignee: "composed-ts-plugin-models-and-views"
 blocked-by: null

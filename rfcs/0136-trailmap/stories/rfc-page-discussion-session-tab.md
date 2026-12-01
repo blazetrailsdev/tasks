@@ -1,7 +1,7 @@
 ---
 title: "RFC page: a long-running discussion session tab, parked when idle and resumed on demand"
 status: ready
-updated: 2026-11-30
+updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []

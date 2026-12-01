@@ -1,7 +1,7 @@
 ---
 title: "Run tandem against development trails and Rails servers and clear the remaining DIFFs"
 status: ready
-updated: 2026-11-30
+updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []

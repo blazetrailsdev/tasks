@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-sax-parser-and-context"
-status: ready
-updated: 2026-11-29
+status: blocked
+updated: 2026-12-01
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 250
 priority: 3
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-01T15:16:44Z"
+assignee: "nokogiri-xml-node-wrap-remaining-arms"
+blocked-by: "needs nokogiri-libxml2-wasm-sax-handler: libxml2-wasm 0.7.1 exposes no xmlSAXHandler/parser contexts"
 closed-reason: null
 ---
 

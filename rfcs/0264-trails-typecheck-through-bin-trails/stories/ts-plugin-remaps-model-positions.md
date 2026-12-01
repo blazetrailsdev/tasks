@@ -1,6 +1,6 @@
 ---
 title: "The models ts-plugin maps editor positions through the virtualizer's deltas"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

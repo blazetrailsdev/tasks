@@ -1,6 +1,6 @@
 ---
 title: "trailmap: generated OpenAPI is checked in CI and drift-checked in dev and test"
-status: ready
+status: in-progress
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
@@ -9,9 +9,9 @@ deps: [openapi-request-bodies-from-permit, dev-mode-json-drift-check, openapi-ch
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#228
+claim: "2026-12-01T14:56:39Z"
+assignee: "trailmap-frontend-typed-client"
 blocked-by: null
 ---
 

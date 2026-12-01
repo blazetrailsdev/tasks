@@ -1,7 +1,7 @@
 ---
 title: "Bundler.require requires every default dependency, with a require:false opt-out"
-status: draft
-updated: 2026-11-19
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails has no gems. Importing every package.json dependency at boot would load toolchain packages (vite, typescript); Bundler.require importing only @blazetrails/* ports is the npm shape, so there is no require: false opt-out to add. Ruled by the operator on 2026-12-01."
 ---
 
 ## Context

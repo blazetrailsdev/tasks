@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-naming-shape-pairs-with-vendored-ruby"
-status: draft
+status: done
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
@@ -8,10 +8,10 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
-pr: null
-claim: null
-assignee: null
+priority: 1
+pr: trails#10962
+claim: "2026-12-01T14:27:10Z"
+assignee: "ruby-compat-naming-shape-pairs-with-vendored-ruby"
 blocked-by: null
 closed-reason: null
 ---

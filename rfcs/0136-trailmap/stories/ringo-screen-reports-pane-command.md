@@ -1,6 +1,6 @@
 ---
 title: "ringo's pane screen reports the pane's command, so End pane stops scraping"
-status: claimed
+status: ready
 updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: "2026-12-01T14:53:22Z"
-assignee: "preview-reads-ringo-through-get-only-proxy"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

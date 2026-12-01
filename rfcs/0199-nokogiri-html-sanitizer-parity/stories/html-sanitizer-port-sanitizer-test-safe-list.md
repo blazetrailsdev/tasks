@@ -1,7 +1,7 @@
 ---
 title: "html-sanitizer-port-sanitizer-test-safe-list"
 status: ready
-updated: 2026-11-29
+updated: 2026-12-01
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["html-sanitizer"]

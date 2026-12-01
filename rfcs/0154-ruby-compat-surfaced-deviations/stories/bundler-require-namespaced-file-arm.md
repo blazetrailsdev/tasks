@@ -1,7 +1,7 @@
 ---
 title: "bundler-require-namespaced-file-arm"
-status: draft
-updated: 2026-11-23
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails has no gems. An npm package has no dash-to-slash namespaced file, so Bundler's tr('-', '/') fallback (runtime.rb:69-76) has nothing to resolve; Bundler.require imports @blazetrails/* package entries. Ruled by the operator on 2026-12-01."
 ---
 
 ## Context

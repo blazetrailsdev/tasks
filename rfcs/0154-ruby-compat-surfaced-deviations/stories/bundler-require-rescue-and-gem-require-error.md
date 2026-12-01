@@ -1,7 +1,7 @@
 ---
 title: "bundler-require-rescue-and-gem-require-error"
-status: draft
-updated: 2026-11-23
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails has no gems. Bundler.require imports npm packages, so a missing package is a real install error, not a skippable gem miss, and Bundler::GemRequireError's gem-loading message does not apply. Ruled by the operator on 2026-12-01."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "generators-gem-group-github-indentation"
-status: draft
+status: closed
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails has no Gemfile. gem / gemGroup / github write package.json dependencies (packages/trailties/lib/generators/actions.ts), so Rails' Gemfile block writing with @indentation has nothing to write into; the group and repo stacks are how a package.json port carries the block's scope. Ruled by the operator on 2026-12-01."
 ---
 
 ## Context

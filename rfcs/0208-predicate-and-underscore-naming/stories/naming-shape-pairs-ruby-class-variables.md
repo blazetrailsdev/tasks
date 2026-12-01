@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-pairs-ruby-class-variables"
-status: draft
+status: closed
 updated: 2026-12-01
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Landed in trails#10962: extract-ruby-api.rb records @@cvars as classIvars, and naming-shape pairs @_ivars and cross-gem ancestry."
 ---
 
 ## Context

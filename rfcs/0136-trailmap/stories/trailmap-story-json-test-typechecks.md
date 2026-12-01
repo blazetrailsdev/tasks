@@ -1,7 +1,7 @@
 ---
 title: "trailmap story-json test typechecks and CI typechecks tests"
-status: ready
-updated: 2026-11-29
+status: done
+updated: 2026-12-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-01T14:53:22Z"
+assignee: "preview-reads-ringo-through-get-only-proxy"
 blocked-by: null
 closed-reason: null
 ---

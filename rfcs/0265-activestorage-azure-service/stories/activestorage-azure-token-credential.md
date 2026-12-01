@@ -1,6 +1,6 @@
 ---
 title: "Accept a TokenCredential (Entra ID) in the Azure service"
-status: draft
+status: ready
 updated: 2026-12-01
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure

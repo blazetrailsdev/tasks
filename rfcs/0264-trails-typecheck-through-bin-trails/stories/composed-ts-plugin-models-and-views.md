@@ -1,6 +1,6 @@
 ---
 title: "The ts-plugin virtualizes AR models as well as .tse views"
-status: claimed
+status: done
 updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: editor
@@ -9,7 +9,7 @@ deps: [activerecord-cli-drops-trails-tsc-runtime-dep, extract-tsc-core-package]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#10960
 claim: "2026-12-01T13:39:05Z"
 assignee: "composed-ts-plugin-models-and-views"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "record-constructor-typed-as-own-class"
-status: blocked
-updated: 2026-11-30
+status: ready
+updated: 2026-12-01
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-30T18:57:23Z"
-assignee: "openapi-components-keyed-on-real-serialized"
-blocked-by: "upstream microsoft/TypeScript#3841: an instance type cannot reach its class's static side, so constructor cannot be typed as the subclass without a per-model declaration"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 
