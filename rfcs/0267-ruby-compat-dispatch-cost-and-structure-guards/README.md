@@ -1,7 +1,7 @@
 ---
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 title: "ruby-compat dispatch cost and structure guards"
-status: draft
+status: active
 created: 2026-12-01
 updated: 2026-12-01
 owner: "@deanmarano"
