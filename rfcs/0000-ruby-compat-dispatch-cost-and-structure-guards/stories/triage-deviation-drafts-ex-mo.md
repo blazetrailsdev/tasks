@@ -1,5 +1,5 @@
 ---
-title: "Give each open ruby-compat deviation story a verdict against the source: exception-bt… to mock-respons…"
+title: "Triage open 0154 ruby-compat deviation stories against the source: batch ex-mo (63 stories)"
 status: draft
 updated: 2026-12-01
 rfc: "0000-ruby-compat-dispatch-cost-and-structure-guards"

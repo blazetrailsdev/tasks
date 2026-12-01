@@ -3,7 +3,7 @@ title: "Measure what GeneratedRelationMethods saves, so the live-include ruling 
 status: draft
 updated: 2026-12-01
 rfc: "0000-finish-deleting-the-ruby-compat-module-carrier"
-cluster: needs-ruling
+cluster: no-ruling
 packages: [activerecord, scripts]
 deps: []
 deps-rfc: []
