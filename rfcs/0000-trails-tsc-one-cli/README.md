@@ -217,3 +217,9 @@ Total estimate: 11 stories, about 2,130 LOC.
 - Should tsc-core be its own published package, or a non-published internal
   workspace package that is bundled into both? This RFC assumes published.
 - Should the deprecated alias live for one alpha or until beta?
+
+## Changelog
+
+- 2026-11-30: initial RFC (from audit `trails-tsc-merge-20261201T010246Z`)
+- 2026-11-30: added OpenAPI design and `trails-tsc-build-runs-openapi`
+- 2026-11-30: added Related RFCs; marked RFC 0003's dependency edge superseded

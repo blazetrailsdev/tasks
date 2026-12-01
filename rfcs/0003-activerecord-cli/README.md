@@ -64,6 +64,11 @@ lacks. The design embraces that:
 Owns generators, the migrator, `init`, the `db:*` CLI, and the pending-migration
 check. Acyclic dependency graph with a runtime/tooling split:
 
+> **Superseded in part (2026-11-30):** the `trails-tsc-one-cli` RFC drops the
+> `activerecord-cli → trails-tsc` edge. activerecord-cli depends only on a
+> neutral `@blazetrails/tsc-core` and reaches the views package through an
+> optional peer, so a standalone ActiveRecord install pulls in no views stack.
+
 - `activerecord-cli → activerecord`, `activerecord-cli → trails-tsc`,
   `trailties → activerecord-cli`. No cycles.
 - `trails-tsc` is generic and does not import `activerecord`.
@@ -150,3 +155,4 @@ Standardize the bare-AR path on `config/database.ts` keyed by `TRAILS_ENV`
   P3-5) migrated from `activerecord-gaps.md` during the RFC 0011 cutover.
 - 2026-05-29: initial RFC, migrated from
   `trails/docs/activerecord/standalone-activerecord-cli-proposal.md`.
+- 2026-11-30: dependency edge `activerecord-cli → trails-tsc` superseded by the `trails-tsc-one-cli` RFC
