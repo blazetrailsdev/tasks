@@ -5,7 +5,8 @@ updated: 2026-11-25
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
-deps: []
+deps:
+  - bump-ts7-nightly-for-typescript-eslint-tsgo-backend
 deps-rfc: []
 est-loc: null
 priority: null
