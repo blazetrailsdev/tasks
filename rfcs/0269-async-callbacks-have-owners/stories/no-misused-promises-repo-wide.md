@@ -2,7 +2,7 @@
 title: "Run no-misused-promises over every package and burn it down"
 status: ready
 updated: 2026-12-01
-rfc: "0000-async-callbacks-have-owners"
+rfc: "0269-async-callbacks-have-owners"
 cluster: null
 packages: []
 deps: []

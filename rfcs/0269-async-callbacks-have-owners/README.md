@@ -1,5 +1,5 @@
 ---
-rfc: "0000-async-callbacks-have-owners"
+rfc: "0269-async-callbacks-have-owners"
 title: "An async callback handed to a void slot has an owner"
 status: active
 created: 2026-12-01
@@ -20,9 +20,7 @@ packages:
 clusters: []
 ---
 
-<!-- Unnumbered until merge -->
-
-# RFC — An async callback handed to a void slot has an owner
+# RFC 0269 — An async callback handed to a void slot has an owner
 
 ## Summary
 
