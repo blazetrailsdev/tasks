@@ -3,7 +3,7 @@ title: "Land the second-profile fixes from the bench branch"
 status: draft
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
-cluster: "landing"
+cluster: framework
 packages: ["sqlite3", "ruby-compat", "activerecord", "activesupport", "activemodel"]
 deps: []
 deps-rfc: []
