@@ -14,6 +14,7 @@ const APP_TABLES = [
   "active_storage_variant_records",
   "audits",
   "refinements",
+  "rfc_sessions",
 ];
 
 const rows = async () =>
@@ -35,6 +36,9 @@ async function seed() {
   );
   await Base.connection.execute(
     `INSERT INTO refinements (rfc_id, outcome, stories, created_at, updated_at) VALUES ('0001-a', 'changed', 3, '${now}', '${now}')`,
+  );
+  await Base.connection.execute(
+    `INSERT INTO rfc_sessions (rfc_id, session_id, created_at, updated_at) VALUES ('0001-a', '2e1d0a1d-1b36-4dbe-8095-3b31d51526f0', '${now}', '${now}')`,
   );
 }
 
