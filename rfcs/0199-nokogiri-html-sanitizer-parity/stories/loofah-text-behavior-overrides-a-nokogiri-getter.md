@@ -1,6 +1,6 @@
 ---
 title: "Loofah::TextBehavior#text(options) overrides Nokogiri's text, a getter in trails (TS2423)"
-status: draft
+status: closed
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicate of loofah-text-behavior-text-accessor-and-newline-scrubber, which already owns the text(options)-vs-getter conflict and is already a dep of loofah-concerns-text-and-serialize"
 ---
 
 ## Context

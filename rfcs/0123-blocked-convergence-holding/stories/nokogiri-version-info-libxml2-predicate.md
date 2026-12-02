@@ -1,6 +1,6 @@
 ---
 title: "Port Nokogiri::VersionInfo#libxml2? and use it in Scrub.force_correct_attribute_escaping!"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null

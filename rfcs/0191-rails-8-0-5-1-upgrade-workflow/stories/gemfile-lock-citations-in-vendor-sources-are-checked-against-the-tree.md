@@ -1,6 +1,6 @@
 ---
 title: "Gemfile.lock:<line> citations in vendor/sources.ts are checked against the vendored tree"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

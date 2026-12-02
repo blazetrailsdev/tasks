@@ -1,6 +1,6 @@
 ---
 title: "The models ts-plugin maps formatting, classification, navigation and code-fix positions"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

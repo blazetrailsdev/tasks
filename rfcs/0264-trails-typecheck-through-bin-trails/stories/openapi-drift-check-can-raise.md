@@ -1,6 +1,6 @@
 ---
 title: "trailties: openapiDriftCheck can raise on drift, not only log"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

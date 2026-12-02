@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-top-level-parse-and-small-gaps"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

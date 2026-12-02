@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: body aliases are lost in files the models plugin virtualizes"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

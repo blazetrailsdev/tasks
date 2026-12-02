@@ -1,6 +1,6 @@
 ---
 title: "solid-cache-install-generator-writes-cache-yml"
-status: claimed
+status: closed
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-02T10:56:44Z"
 assignee: "loofah-html5-document-fragment-scrub-behavior"
 blocked-by: null
-closed-reason: null
+closed-reason: 'PERMANENT: packages/trailties/CLAUDE.md § "Config files are TypeScript modules" ratifies config as TypeScript modules, so the install generator writes no cache.yml; the receipt in install-generator.ts is @missingRailsArgs template — PERMANENT (trails#11006).'
 ---
 
 ## Context

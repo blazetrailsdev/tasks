@@ -1,6 +1,6 @@
 ---
 title: "models plugin: only a descendant of ActiveRecord Base is a model, not any class named Base"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

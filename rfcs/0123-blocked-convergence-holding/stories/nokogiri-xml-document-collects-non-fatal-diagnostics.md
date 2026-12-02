@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-document-collects-non-fatal-diagnostics"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null

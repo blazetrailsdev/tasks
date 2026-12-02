@@ -1,6 +1,6 @@
 ---
 title: "update/update! must call assignAttributes, not setAttributes (carried from RFC 0087)"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null

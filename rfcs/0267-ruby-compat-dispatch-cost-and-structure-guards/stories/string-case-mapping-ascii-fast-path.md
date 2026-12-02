@@ -1,6 +1,6 @@
 ---
 title: "String#upcase and #downcase take a fast path for ASCII with no options"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch

@@ -1,9 +1,9 @@
 ---
 rfc: "0269-async-callbacks-have-owners"
 title: "An async callback handed to a void slot has an owner"
-status: active
+status: closed
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 owner: "@deanmarano"
 packages:
   - "actioncable"
