@@ -1,7 +1,7 @@
 ---
 title: "trailmap: use csrfMetaTags, drop the csrfToken local, and type-check view shims"
-status: ready
-updated: 2026-11-30
+status: done
+updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#43
+claim: "2026-12-02T10:56:44Z"
+assignee: "loofah-html5-document-fragment-scrub-behavior"
 blocked-by: null
 closed-reason: null
 ---

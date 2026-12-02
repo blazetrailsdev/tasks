@@ -1,7 +1,7 @@
 ---
 title: "naming-shape-burn-down-remaining-ar-actionpack-port-rows"
-status: in-progress
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
 packages: []
