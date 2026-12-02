@@ -20,6 +20,10 @@ blocked-by: null
 RFC § Design 4, step 4. CI needs to see API changes, so `--check` regenerates
 the document and diffs it against a committed copy.
 
+The user command for this is `bin/trails openapi --check` (RFC 0264
+`trails-openapi-command`); `trails build --openapi=check` runs it after the
+type check.
+
 ## Acceptance criteria
 
 - [ ] `trails-tsc --openapi --check` exits 0 when they match, and non-zero with a

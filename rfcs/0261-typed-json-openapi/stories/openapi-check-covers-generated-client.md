@@ -20,6 +20,10 @@ closed-reason: null
 
 trails#10949 added `--client`, which writes `app/javascript/api.generated.ts` (`buildOpenapi` in `packages/trails-tsc/lib/plugins/openapi.ts`). `--check` compares only the JSON document, so a stale committed client passes CI.
 
+The user command for this is `bin/trails openapi --check` (RFC 0264
+`trails-openapi-command`); `trails build --openapi=check` runs it after the
+type check.
+
 ## Acceptance criteria
 
 - [ ] `openapi --check --client` fails, naming the file, when the committed `api.generated.ts` differs from the generated one, and writes nothing.

@@ -170,6 +170,10 @@ schemas), the converter (step 3), and `--check`. It runs over the program `trail
 The converter is `ts-json-schema-generator`'s type formatter, wrapped in our
 own `$ref` naming (Open question 3).
 
+The user command is `bin/trails openapi [--output <file>] [--check] [--client]`,
+and `bin/trails build --openapi[=check]` runs it after the type check (RFC 0264
+`trails-openapi-command`). `trails-tsc-views openapi` stays as the internal bin.
+
 ### 5. Request bodies from strong params
 
 `params.require("post").permit("title", "body")` gets a literal-typed return
