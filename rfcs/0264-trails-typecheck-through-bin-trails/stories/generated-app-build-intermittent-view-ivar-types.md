@@ -32,3 +32,45 @@ The cause was not found. Candidates:
 - [ ] Reproduce the failure, for example by running the smoke script's steps up to `pnpm build` in a loop, and name the step that leaves the stale state.
 - [ ] Fix it so `trails build` is deterministic after any earlier generator or test step.
 - [ ] Add a regression test that fails before the fix.
+
+## Reproduction attempts (2026-12-02)
+
+Not reproduced on trails `main` at 64b4ef3801 (Node 26.13.0, load average 3 to
+30). Every run below passed `trails build` with no `TS2339`:
+
+- 14 serial builds, each from a restored snapshot of the app as the smoke
+  script leaves it right before `pnpm build`.
+- 30 builds from the same snapshot, six at a time, with 20 busy loops running.
+- 6 builds from the snapshot copied into `mktemp -d` directories, since the
+  script's default work directory has a random name.
+- 10 full runs of the script's steps from `trails new` through `pnpm build`
+  (a tenth iteration of the loop stopped earlier, at `pnpm install`, on a
+  registry release-age policy).
+
+What the attempts rule out:
+
+- **Stale shims from an earlier step.** `trails generate scaffold` already
+  writes `.trails/views/posts/*.tse.ts` and `.d.ts` (`compileViews` in
+  `packages/trailties/lib/generators/tse.ts`), and those shims do declare
+  `"post"`. The typed in-place build then removes the whole output directory
+  before it writes anything (`clearOutViews`,
+  `packages/trails-tsc/lib/build-views.ts`), so it cannot read them.
+- **Varying state before the build.** Two full runs left byte-identical trees
+  before `pnpm build`, apart from `config/master.key`,
+  `config/credentials.yml.enc`, migration timestamps and the sqlite files.
+- **Timing and the work directory's name.** See the parallel and `mktemp` runs.
+- **A second writer.** `typecheck` (`packages/activerecord-cli/lib/tsc-wrapper/cli.ts`)
+  reads the shims from disk and regenerates nothing.
+
+Not ruled out: the failure was seen while trails#10976 was still being
+changed, so the packed tarballs may have mixed an old `trails-tsc` with a new
+`activerecord-cli`; or TypeScript 7's checker answered differently on that run.
+Neither leaves anything to fix without a failing log.
+
+One thing found on the way, not shown to be the cause: `appModelsPlugin`
+(`packages/activerecord-cli/lib/ts-plugin.ts`) follows `extends` by bare class
+name from `Base`, so `ApplicationController extends ActionController.Base`,
+`ApplicationJob` and `ApplicationMailer` are registered as models and every
+controller is virtualized (it gains
+`export interface PostsController { constructor: typeof PostsController }`).
+`openapi-aliases-lost-in-virtualized-files` describes the same thing in trailmap.
