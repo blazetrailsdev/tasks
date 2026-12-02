@@ -20,6 +20,7 @@ packages:
   - "activestorage"
   - "trails-tsc"
   - "html-sanitizer"
+  - "zeitwerk"
 clusters:
   - "schema"
   - "api-compare"
