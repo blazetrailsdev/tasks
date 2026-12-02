@@ -190,7 +190,26 @@ Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. 
    `Renderers.add` / `register_detail` / Mime registration as a permanent
    limit; (C) for `GeneratedRelationMethods` only, stop generating and answer
    through the Proxy miss, at a cost
-   `generated-relation-methods-proxy-miss-cost-is-measured` measures. No recommendation until that number exists. Deferred to `actionpack-renderers-and-rendering-chain-without-live-include` (`Renderers.add`), `routing-url-for-and-collector-plain-modules` (`Collector`'s Mime callback), `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
+   `generated-relation-methods-proxy-miss-cost-is-measured` measured (below). No recommendation is made here. Deferred to `actionpack-renderers-and-rendering-chain-without-live-include` (`Renderers.add`), `routing-url-for-and-collector-plain-modules` (`Collector`'s Mime callback), `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
+
+   Measured by `scripts/bench/activerecord-relation-delegation.mts`
+   (trails#11000), against built `dist` outside vitest, Node 26.13.0, best of 5
+   runs, ns per call:
+
+   | Call on a relation                                         | Generated method | Proxy miss |
+   | ---------------------------------------------------------- | ---------------: | ---------: |
+   | `rel.answer()`, a class method returning a constant        |              550 |      2,200 |
+   | `rel.newestFirst()`, a scope                               |           56,000 |     55,000 |
+   | `withDetails().newestFirst().limit(20)`, the `/feed` chain |           94,000 |     99,000 |
+
+   Option C costs about 1.7 µs per delegated call. The generated method is
+   about 50 ns over `rel.scoping(() => Post.answer())` called directly
+   (500 ns). For a scope the difference is inside run-to-run noise, because
+   building the relation costs about 25 times the miss path. One `/feed` request of
+   `examples/twelve-dollar-server` makes 1 delegated call (`newestFirst`;
+   counted over 101 requests on a locally instrumented build, none through the
+   miss path), so option C adds about 0.12% to a 1,400 µs request.
+
 3. **A module included later into something already included.** Options: (A)
    order the include first where the port controls it (the `RoutingUrlFor`
    railtie hook); (B) `rbCallSuper` resolves at call time instead of from a
@@ -200,3 +219,4 @@ Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. 
 ## Changelog
 
 - 2026-12-01: initial RFC
+- 2026-12-01: open question 2 carries the `GeneratedRelationMethods` measurement (trails#11000)
