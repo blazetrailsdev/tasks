@@ -13,10 +13,13 @@ packages:
   - "actionpack"
   - "activemodel"
   - "examples"
+  - "rackup"
+  - "trailties"
 clusters:
   - sqlite-driver
   - framework
   - harness
+  - cluster-mode
 priority: 3
 ---
 
