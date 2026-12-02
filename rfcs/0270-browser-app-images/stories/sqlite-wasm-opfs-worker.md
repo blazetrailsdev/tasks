@@ -1,6 +1,6 @@
 ---
 title: "Run the runtime's SQLite in a worker on OPFS, with an in-memory fallback"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0270-browser-app-images"
 cluster: null

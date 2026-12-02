@@ -1,6 +1,6 @@
 ---
 title: "displaced-seat-shadows-the-same-module-copied-into-an-ancestor"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11024
+claim: "2026-12-02T19:25:53Z"
+assignee: "date-and-date-time-types-reach-the-multiparameter-module-with-rb-call-super"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Four request-path sites at about half a percent of CPU each are fixed or filed"
-status: ready
+status: claimed
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T19:07:02Z"
+assignee: "triage-half-percent-request-path-costs"
 blocked-by: null
 closed-reason: null
 ---

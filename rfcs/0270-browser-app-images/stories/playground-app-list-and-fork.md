@@ -1,6 +1,6 @@
 ---
 title: "The playground lists apps and forks them"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0270-browser-app-images"
 cluster: null

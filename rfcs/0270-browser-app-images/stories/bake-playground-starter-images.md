@@ -1,6 +1,6 @@
 ---
 title: "Bake the playground's examples into starter app images"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0270-browser-app-images"
 cluster: null

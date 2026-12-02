@@ -1,7 +1,7 @@
 ---
 title: "Move 105 files off the bare ruby-compat specifier: activestorage group"
-status: ready
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
 packages:
@@ -10,9 +10,9 @@ deps: [restrict-bare-ruby-compat-import-in-package-lib]
 deps-rfc: []
 est-loc: 420
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11025
+claim: "2026-12-02T19:27:11Z"
+assignee: "barrel-migration-storage-and-text"
 blocked-by: null
 closed-reason: null
 ---
