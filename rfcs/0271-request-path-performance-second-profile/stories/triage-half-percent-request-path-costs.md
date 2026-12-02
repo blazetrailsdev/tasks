@@ -2,7 +2,7 @@
 title: "Four request-path sites at about half a percent of CPU each are fixed or filed"
 status: ready
 updated: 2026-12-02
-rfc: "0000-request-path-performance-second-profile"
+rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [actionpack, activerecord, activemodel, ruby-compat]
 deps: []

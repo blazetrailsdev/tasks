@@ -2,7 +2,7 @@
 title: "Re-bench trails against Rails after the second-profile fixes land"
 status: ready
 updated: 2026-12-02
-rfc: "0000-request-path-performance-second-profile"
+rfc: "0271-request-path-performance-second-profile"
 cluster: harness
 packages: [examples]
 deps:

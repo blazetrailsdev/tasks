@@ -2,7 +2,7 @@
 title: "The callbacks terminator's catch(:abort) stops copying the async context per callback"
 status: ready
 updated: 2026-12-02
-rfc: "0000-request-path-performance-second-profile"
+rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [ruby-compat, activesupport]
 deps: []

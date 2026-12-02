@@ -2,7 +2,7 @@
 title: "rbObjClone's plain-data path stops allocating a descriptor and a closure per key"
 status: ready
 updated: 2026-12-02
-rfc: "0000-request-path-performance-second-profile"
+rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [ruby-compat]
 deps: []

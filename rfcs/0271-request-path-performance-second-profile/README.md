@@ -1,5 +1,5 @@
 ---
-rfc: "0000-request-path-performance-second-profile"
+rfc: "0271-request-path-performance-second-profile"
 title: "Request-path performance: hot spots from the 2026-12-02 profile"
 status: active
 created: 2026-12-02
@@ -20,12 +20,7 @@ clusters:
 priority: 3
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Request-path performance: hot spots from the 2026-12-02 profile
+# RFC 0271 — Request-path performance: hot spots from the 2026-12-02 profile
 
 ## Summary
 
