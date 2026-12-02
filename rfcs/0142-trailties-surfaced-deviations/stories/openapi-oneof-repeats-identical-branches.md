@@ -1,0 +1,26 @@
+---
+title: "Generated OpenAPI oneOf repeats identical branches, so every body of that shape drifts"
+status: draft
+updated: 2026-12-02
+rfc: "0142-trailties-surfaced-deviations"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Found by trailmap's drift test (story trailmap-drift-test-covers-parity-data). `ParityGraphsController#data` renders `{ error }` from three different `return`s and the full payload from a fourth. trails' generated OpenAPI (`tmp/openapi.json`, `/graphs/parity/data`) emits a `oneOf` with three byte-identical `{ error: string }` branches plus the payload. Any error body matches three branches, so `oneOf` rejects it and the test environment's drift check logs drift for a response the controller is right to send.
+
+## Acceptance criteria
+
+- The schema generator dedupes identical branches before emitting `oneOf` (or emits `anyOf` when branches can overlap).
+- A test in the generator's package: an action rendering the same JSON shape from two returns produces one branch, and a body of that shape validates.
