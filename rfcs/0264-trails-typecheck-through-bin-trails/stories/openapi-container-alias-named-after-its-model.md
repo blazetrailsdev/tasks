@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: Record<string, Model> becomes a component named Model_<hash>"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: path parameters take the column type of the lookup they feed"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

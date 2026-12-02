@@ -1,6 +1,6 @@
 ---
 title: "materialize-model-declares: the script exits on a hard-coded test/models/namespaces.ts that does not exist"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

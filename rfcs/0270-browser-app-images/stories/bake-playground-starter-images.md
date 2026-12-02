@@ -1,6 +1,6 @@
 ---
 title: "Bake the playground's examples into starter app images"
-status: ready
+status: done
 updated: 2026-12-02
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11026
+claim: "2026-12-02T20:12:53Z"
+assignee: "bake-playground-starter-images"
 blocked-by: null
 closed-reason: null
 ---

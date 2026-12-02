@@ -1,6 +1,6 @@
 ---
 title: "LazilyDefineAttributes defines its accessors before it is included"
-status: in-progress
+status: blocked
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: no-ruling
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11015
 claim: "2026-12-02T15:57:09Z"
 assignee: "lazily-define-attributes-defines-before-the-include"
-blocked-by: null
+blocked-by: "RFC 0266 open question 1 (operator ruling on one-owner write-through): the accessors cannot all be defined before include(). For an ActiveRecord model whose accepted attribute is a column, define_on must ask klass.attribute_method?(name) after the schema loads (acceptance.rb:57-63); defined eagerly, the copied accessor shadows the generated reader (trails#11015, loading.test.ts 'constants in app are autoloaded')."
 closed-reason: null
 ---
 

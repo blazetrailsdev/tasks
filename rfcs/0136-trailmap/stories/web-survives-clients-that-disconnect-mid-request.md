@@ -1,6 +1,6 @@
 ---
 title: "trailmap web keeps serving after clients disconnect mid-request"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11027
+claim: "2026-12-02T20:37:28Z"
+assignee: "web-survives-clients-that-disconnect-mid-request"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: the request body covers every permit an action reaches"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

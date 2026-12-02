@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: a number-typed status warns as unknown and a conditional loses its literal branch"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
