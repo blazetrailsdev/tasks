@@ -1,6 +1,6 @@
 ---
 title: "ringo: audit the callers of the bare /spawn, then retire it or route it through the start script"
-status: blocked
+status: closed
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-01T23:56:27Z"
 assignee: "release-alert-live-preview-check"
-blocked-by: "audited, written and tested on btwebooks branch ringo-screen-command-and-spawn-retire (7230c97); needs deploy-ringo-screen-command-and-spawn-retire"
-closed-reason: null
+blocked-by: null
+closed-reason: 'Delivered. btwebooks 7230c97 (retire the public /spawn, refuse a bare one on the internal mux) is on btwebooks main via merge 937484d and deployed (btwhooks GIT_REV cf75bd2 = main): git grep ''"/spawn"'' main -- main.go shows only internalMux.HandleFunc at main.go:624, the public mux mount at 76509fd main.go:354 is gone. trailmap#233 records POST /spawn 404 public / 400 internal without a start script, and that /prompt-agent sends startScript. The live dialog spawn with Model and Worktree is recorded in trailmap#232 (spawn-dialog-check-b5d5, pane %924, claude --model sonnet).'
 ---
 
 ## Context

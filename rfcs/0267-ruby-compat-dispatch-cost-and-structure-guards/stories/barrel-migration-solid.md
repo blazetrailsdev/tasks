@@ -1,6 +1,6 @@
 ---
 title: "Move 112 files off the bare ruby-compat specifier: solid-queue group"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards

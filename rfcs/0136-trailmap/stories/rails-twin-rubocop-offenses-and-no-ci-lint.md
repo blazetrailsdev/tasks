@@ -1,6 +1,6 @@
 ---
 title: "rails/: 17 rubocop offenses on main, and CI never runs rubocop"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

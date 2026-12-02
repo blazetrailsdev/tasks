@@ -1,7 +1,7 @@
 ---
 title: "geared-pagination: port the gem"
 status: in-progress
-updated: 2026-11-29
+updated: 2026-12-02
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [geared-pagination]
@@ -9,7 +9,7 @@ deps: [addressable-uri-query-values]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: trails#10888
+pr: trails#11023
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null

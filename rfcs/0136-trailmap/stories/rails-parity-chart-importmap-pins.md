@@ -1,7 +1,7 @@
 ---
 title: "Rails parity page: pin parity-graphs and parity-draw in the import map so its module imports resolve"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []

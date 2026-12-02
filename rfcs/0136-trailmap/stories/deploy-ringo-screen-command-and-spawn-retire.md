@@ -1,6 +1,6 @@
 ---
 title: "Merge and deploy ringo's screen command and /spawn retirement"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

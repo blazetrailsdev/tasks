@@ -1,6 +1,6 @@
 ---
 title: "Let the cloud suites take real-backend configurations from the environment"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real

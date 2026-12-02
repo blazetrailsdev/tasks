@@ -1,7 +1,7 @@
 ---
 title: "POST /audits with no writtenAt drops a second pass posted in the same second"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []

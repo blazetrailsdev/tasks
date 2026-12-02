@@ -1,6 +1,6 @@
 ---
 title: "trailmap: screenshots of the External inbox's Trust and Forward states (follow-up to #190)"
-status: blocked
+status: ready
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: "2026-12-01T23:56:27Z"
-assignee: "release-alert-live-preview-check"
-blocked-by: "ringo's /api/pr-trust and /api/external-on-trusted are 404 on the deployed ringo; needs deploy-ringo-pr-trust-grant"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

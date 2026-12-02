@@ -1,6 +1,6 @@
 ---
 title: "zeitwerk-kernel-require-loader-arm-calls-original-require"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null

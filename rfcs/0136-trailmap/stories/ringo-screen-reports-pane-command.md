@@ -1,6 +1,6 @@
 ---
 title: "ringo's pane screen reports the pane's command, so End pane stops scraping"
-status: blocked
+status: closed
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-01T23:56:27Z"
 assignee: "release-alert-live-preview-check"
-blocked-by: "written and tested on btwebooks branch ringo-screen-command-and-spawn-retire (300b121); live criteria need deploy-ringo-screen-command-and-spawn-retire"
-closed-reason: null
+blocked-by: null
+closed-reason: "Delivered. The btwebooks half (300b121, screen body carries command) is on btwebooks main via merge 937484d and deployed: dokku config GIT_REV for btwhooks is cf75bd2 = main. trailmap#233 exercised End pane on it live 2026-12-02 (pane %997: command read claude, then fish after /exit, claudeHasExited turned true). The trailmap half landed in trailmap#207. The stale blocker deploy-ringo-screen-command-and-spawn-retire is done (trailmap#233)."
 ---
 
 ## Context

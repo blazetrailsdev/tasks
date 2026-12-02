@@ -1,7 +1,7 @@
 ---
 title: 'pnpm gate fails locally with SELECT FROM "stories" (empty projection)'
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []

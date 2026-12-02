@@ -1,6 +1,6 @@
 ---
 title: "ringo: a resumed RFC session waits its whole 90s ready timeout before typing"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

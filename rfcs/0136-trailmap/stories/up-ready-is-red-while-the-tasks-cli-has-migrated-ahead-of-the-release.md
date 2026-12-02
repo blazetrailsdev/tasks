@@ -1,6 +1,6 @@
 ---
 title: "/up/ready is red for as long as the tasks CLI has migrated tasks.db ahead of the deployed trailmap"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

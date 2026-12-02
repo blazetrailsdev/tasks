@@ -1,6 +1,6 @@
 ---
 title: "type-virtualization: the playground and materialize-model-declares read models by declaration (~120 LOC)"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

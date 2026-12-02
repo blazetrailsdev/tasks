@@ -1,6 +1,6 @@
 ---
 title: "rails/: RfcSession and RfcSessionsController, the Session tab's endpoints"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

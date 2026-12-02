@@ -1,6 +1,6 @@
 ---
 title: "An unreachable ringo is worded differently by the trails app and the Rails twin"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

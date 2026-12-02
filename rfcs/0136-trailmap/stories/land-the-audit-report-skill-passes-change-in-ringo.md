@@ -1,7 +1,7 @@
 ---
 title: "Land the audit-report skill's passes change on btwebooks main"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []

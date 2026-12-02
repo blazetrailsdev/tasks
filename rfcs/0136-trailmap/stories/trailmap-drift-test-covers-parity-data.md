@@ -1,7 +1,7 @@
 ---
 title: "trailmap: drift request test covers /graphs/parity/data.json"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []

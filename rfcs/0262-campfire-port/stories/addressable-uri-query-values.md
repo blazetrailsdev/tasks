@@ -1,7 +1,7 @@
 ---
 title: "addressable: port URI parse, query_values and to_s"
 status: in-progress
-updated: 2026-11-29
+updated: 2026-12-02
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [addressable]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: trails#10888
+pr: trails#11023
 claim: "2026-11-28T23:55:07Z"
 assignee: "campfire-port-mega"
 blocked-by: null
