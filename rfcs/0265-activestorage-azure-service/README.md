@@ -139,7 +139,8 @@ An emulator proves the port against the emulator. Each one has gaps (0215
 no emulator at all. The `activestorage-real-*` stories run the same test files
 once against AWS, Google Cloud and Azure, to prove the port works there.
 
-- **Run by hand, not in CI.** No workflow is added or changed. The operator
+- **Run by hand, not in CI.** No workflow job is added;
+  `activestorage-azure-token-credential` extends the existing missing-SDK step. The operator
   supplies credentials for a bucket or container in the environment of the
   run, and nothing is stored in the repository or its settings.
 - **Configurations come from the environment**, as Rails'
