@@ -78,7 +78,7 @@ jobs:
         id: changed
         run: |
           base="$(git merge-base "origin/${{ github.base_ref }}" HEAD)"
-          if git diff --quiet "$base" HEAD -- src bin db/migrate package.json pnpm-lock.yaml vendor; then
+          if git diff --quiet "$base" HEAD -- src bin db/migrate package.json pnpm-lock.yaml vendor .github/workflows/ci.yml; then
             echo "ranking=false" >> "$GITHUB_OUTPUT"
             echo "No CLI change in this PR; trailmap's gate is not run."
           else
@@ -106,11 +106,17 @@ jobs:
           (cd trailmap-gate && pnpm install --frozen-lockfile)
           # ingest writes rows; it does not create the schema.
           pnpm db:migrate
-          ./bin/tasks ingest
+          # ingest reads the main worktree and refuses any branch but main, so
+          # the shared database never mirrors unmerged stories. This database
+          # is a throwaway under runner.temp, so the PR's tree is named main
+          # here, and --to keeps ingest from pulling origin/main into it.
+          git switch -C main
+          ./bin/tasks ingest --to "$(git rev-parse HEAD)"
       - name: trailmap's ready queue == this CLI's, byte for byte
         if: steps.changed.outputs.ranking == 'true'
         working-directory: trailmap-gate
         env:
+          # trailmap's scripts/equivalence.ts reads TASKS_DATABASE and hands it to the CLI as TASKS_DB.
           TASKS_DATABASE: ${{ runner.temp }}/gate-tasks.db
           TASKS_CLI: ${{ github.workspace }}
         run: |

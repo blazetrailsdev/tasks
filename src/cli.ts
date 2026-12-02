@@ -83,7 +83,7 @@ Mutate:
                                    (checks references + cycles; csv "" clears)
 
 Sync:
-  ingest                           git -> DB (markdown-owned fields)
+  ingest [--to SHA]                git -> DB (markdown-owned fields); --to skips the pull of origin/main
   export [--no-commit]             DB -> git (DB-owned fields)
   reindex                          republish index.json / events.json
   where                            print resolved paths
@@ -475,7 +475,9 @@ async function main(): Promise<number> {
 
     // ── sync ──
     case "ingest": {
-      const r = await ingest();
+      // `--to <sha>` ingests the tree as it stands, without first pulling
+      // origin/main into it (CI's trailmap-gate job, on a throwaway database).
+      const r = await ingest(typeof flags.to === "string" ? { to: flags.to } : {});
       console.log(
         `ingest ${r.from ? r.from.slice(0, 9) : "(initial)"}..${r.to.slice(0, 9)}: ` +
           `${r.created} created, ${r.updated} updated, ${r.closed} closed, ` +
