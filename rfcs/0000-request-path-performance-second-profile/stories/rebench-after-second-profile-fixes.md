@@ -1,0 +1,40 @@
+---
+title: "Re-bench trails against Rails after the second-profile fixes land"
+status: ready
+updated: 2026-12-02
+rfc: "0000-request-path-performance-second-profile"
+cluster: harness
+packages: [examples]
+deps:
+  [
+    sqlite3-statement-metadata-reads-columns-once,
+    sqlite3-prepare-and-bind-scan-sql-once,
+    plain-data-clone-without-per-key-descriptors,
+    callbacks-terminator-catch-without-context-copy,
+    serialized-attribute-load-skips-models-without-async-coders,
+    twelve-dollar-profile-passes-and-analysis-are-checked-in,
+  ]
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+The RFC's Verification section sets two targets on one rig: 1,270 µs of CPU per
+request or less, and 250 KB allocated per request or less. This story runs the
+harness once its dependencies have landed and records the result.
+
+## Acceptance criteria
+
+- [ ] Plain passes for the Rails submission, trails main and trails
+      `f8fb864232`, two each, on one rig, with the checked-in scripts.
+- [ ] One CPU pass and one allocation pass of trails main.
+- [ ] The results table and each landed story's site share, before and after,
+      are added to the RFC's Changelog and the example's README.
+- [ ] A hot spot over 1% of busy CPU with no story is filed in this RFC.
