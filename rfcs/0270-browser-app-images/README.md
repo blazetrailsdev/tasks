@@ -1,7 +1,7 @@
 ---
 rfc: "0270-browser-app-images"
 title: "A playground app is one SQLite file, run and forked in the browser"
-status: draft
+status: active
 created: 2026-12-02
 updated: 2026-12-02
 owner: "@deanmarano"
