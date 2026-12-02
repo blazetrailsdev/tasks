@@ -1,6 +1,6 @@
 ---
 title: "Move 129 files off the bare ruby-compat specifier: actioncable group"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
@@ -9,7 +9,7 @@ deps: [restrict-bare-ruby-compat-import-in-package-lib]
 deps-rfc: []
 est-loc: 516
 priority: null
-pr: null
+pr: trails#11009
 claim: "2026-12-02T13:26:41Z"
 assignee: "barrel-migration-cable-job-and-frontend"
 blocked-by: null

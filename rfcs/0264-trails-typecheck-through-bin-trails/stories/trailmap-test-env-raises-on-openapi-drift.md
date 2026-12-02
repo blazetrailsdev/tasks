@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the test environment raises on OpenAPI drift through openapiDriftCheck"
-status: ready
+status: claimed
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T13:56:39Z"
+assignee: "bun-trails-build-typecheck-sync-rpc-handle-fd"
 blocked-by: null
 closed-reason: null
 ---
