@@ -29,7 +29,10 @@ proof runs. It adds no CI.
       with nothing set, the suites use the emulators as today
 - [ ] A helper tells a test whether it is on a real backend, so a
       `PERMANENT-SKIP` naming an emulator skips only on that emulator
-- [ ] Every object a real run writes is under a per-run key prefix and is
-      deleted at the end
+- [ ] Every object a real run writes is under a per-run key prefix
+      (`ACTIVE_STORAGE_KEY_PREFIX`), followed by a random part per test file,
+      and each file deletes what is under its own part when it finishes
 - [ ] The package README documents the variables and the command for a real run
-- [ ] No workflow file changes, and the emulator lane's results are unchanged
+- [ ] No workflow job is added, and the emulator lane's results are unchanged.
+      (`activestorage-azure-token-credential`, bundled in the same PR, adds its
+      `@azure/identity` check to the existing missing-SDK step.)
