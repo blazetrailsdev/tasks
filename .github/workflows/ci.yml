@@ -54,3 +54,67 @@ jobs:
             echo "::error::committed index.md is stale — run 'pnpm build-index' locally and recommit" >&2
             exit 1
           }
+
+  # trailmap's ready queue is a rewrite of this repo's ranking functions, and
+  # trailmap's CI proves the two agree by running both over one database
+  # (`pnpm gate` there, against this repo's main). So a ranking change merged
+  # here turned EVERY open trailmap PR red at once, and nothing told its author
+  # (tasks@6f2ff42f5, ported in trailmap#197). This runs that same gate here,
+  # against the PR's CLI, whenever the PR touches what the gate compares.
+  #
+  # Red means trailmap's port has to follow, not that this change is wrong:
+  # port it to trailmap's app/models/concerns/ranking.ts (and rails/), and
+  # merge the two together. To check a port before either merges, run in the
+  # trailmap checkout: TASKS_CLI=<this branch's checkout> pnpm gate
+  trailmap-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Does this PR touch what trailmap's gate compares?
+        id: changed
+        run: |
+          base="$(git merge-base "origin/${{ github.base_ref }}" HEAD)"
+          if git diff --quiet "$base" HEAD -- src bin db/migrate package.json pnpm-lock.yaml vendor; then
+            echo "ranking=false" >> "$GITHUB_OUTPUT"
+            echo "No CLI change in this PR; trailmap's gate is not run."
+          else
+            echo "ranking=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.changed.outputs.ranking == 'true'
+        with:
+          repository: blazetrailsdev/trailmap
+          path: trailmap-gate
+      - uses: pnpm/action-setup@v4
+        if: steps.changed.outputs.ranking == 'true'
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        if: steps.changed.outputs.ranking == 'true'
+        with:
+          node-version-file: trailmap-gate/.node-version
+      - name: Install both, and ingest this tree into a database both can read
+        if: steps.changed.outputs.ranking == 'true'
+        env:
+          TASKS_DB: ${{ runner.temp }}/gate-tasks.db
+        run: |
+          pnpm install --frozen-lockfile
+          (cd trailmap-gate && pnpm install --frozen-lockfile)
+          # ingest writes rows; it does not create the schema.
+          pnpm db:migrate
+          ./bin/tasks ingest
+      - name: trailmap's ready queue == this CLI's, byte for byte
+        if: steps.changed.outputs.ranking == 'true'
+        working-directory: trailmap-gate
+        env:
+          TASKS_DATABASE: ${{ runner.temp }}/gate-tasks.db
+          TASKS_CLI: ${{ github.workspace }}
+        run: |
+          pnpm gate || {
+            echo "::error::trailmap's ready queue no longer matches this CLI's. Port the change to trailmap (app/models/concerns/ranking.ts, and rails/) and merge the two together; until then every trailmap PR's gate is red." >&2
+            exit 1
+          }
