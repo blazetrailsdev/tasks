@@ -1,0 +1,152 @@
+---
+rfc: "0000-browser-app-images"
+title: "A playground app is one SQLite file, run and forked in the browser"
+status: draft
+created: 2026-12-02
+updated: 2026-12-02
+owner: "@deanmarano"
+packages:
+  - "browser-runtime"
+  - "website"
+clusters: []
+---
+
+<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
+     assigned number at merge. -->
+
+# RFC — A playground app is one SQLite file, run and forked in the browser
+
+## Summary
+
+A trails app in the playground becomes a single SQLite file, an **app image**:
+its source files in a `trails_files` table, its metadata in `trails_meta`, and
+its own tables beside them. The browser runtime is the primary runtime: it
+opens the image from OPFS, serves the app's modules out of it, and writes every
+edit back into it. Apps are created from starter images and forked by copying
+the file, with or without their data.
+
+## Motivation
+
+Today the playground keeps one app in three places
+(`packages/website/playground/src/host/main.ts`,
+`packages/browser-runtime/lib/main.ts`):
+
+- source files are a JSON value in `localStorage` (`trails-browser:<example>:files`,
+  `host/main.ts:318`), capped at a few megabytes;
+- the database is a sql.js file held in memory and exported whole after every
+  request (`browser-runtime/lib/main.ts:255`), stored in IndexedDB
+  (`host/storage.ts`);
+- the two examples are bundled into the page with `import.meta.glob`
+  (`host/templates.ts`).
+
+The runtime already has the seams to unify them: `VirtualFs`
+(`browser-runtime/lib/vfs.ts`) is an in-memory map with one `onWrite` hook,
+trails reads files only through ruby-compat's `FsAdapter`
+(`browser-runtime/lib/host.ts`), and the service worker serves each app module
+by transpiling it out of the VFS (`browser-runtime/lib/main.ts:194`). Backing
+the VFS with a table makes the database file the whole app, which makes an app
+something you can copy, fork and export.
+
+## Design
+
+### The image format
+
+```sql
+CREATE TABLE trails_files (path TEXT PRIMARY KEY, data BLOB NOT NULL, mtime INTEGER NOT NULL);
+CREATE TABLE trails_meta  (key  TEXT PRIMARY KEY, value TEXT NOT NULL);
+```
+
+`trails_meta` keys: `format` (`1`), `trails` (the framework version the image
+was written by), `name`, `open` (the file the editor opens first),
+`forked_from` and `forked_hash` (see Forking).
+
+The runtime adds both tables to `ActiveRecord::SchemaDumper.ignore_tables`
+(`packages/activerecord/lib/schema-dumper.ts:35`, already ported), so neither
+reaches `db/schema.ts` or the type checker. No activerecord change is needed.
+`db:drop`, `db:reset` and `db:purge` must not destroy the image: the runtime's
+SQLite tasks keep `trails_*` tables, or refuse on an image (decided in
+`runtime-boots-from-an-app-image`).
+
+### Storage: OPFS through a SQLite worker
+
+sql.js is replaced, where the browser allows it, by SQLite's official wasm
+build (`@sqlite.org/sqlite-wasm`) on its `opfs-sahpool` VFS, which gives
+file-backed writes and transactions with no whole-file export. That VFS runs
+only in a dedicated Worker, so the database lives in a worker and the runtime's
+expo-sqlite shim (`browser-runtime/lib/expo-sqlite-sqljs.ts`, already an async
+API) becomes a message client to it. Each app is `apps/<id>.sqlite` in OPFS.
+
+Where OPFS is unavailable (iOS Safari before 16.4, Firefox and Safari private
+windows), the same shim falls back to in-memory sql.js and the page shows a
+banner: this browser cannot save apps; export to keep your work.
+
+### The runtime boots from the image
+
+The host sends `host:image` naming the app; the runtime opens it, fills its
+`VirtualFs` from `trails_files`, and `onWrite` upserts or deletes the row.
+Framework files the runtime seeds (written with `notify = false`) and `/tmp`
+stay out of the table. The runtime is the image's only writer: the editor's
+edits arrive as `host:write` messages, and the editor keeps a read-only mirror
+of the file list for the tree, Monaco and the type checker. The runtime's
+message listener is installed before the app boots, so a file can be fixed
+after a failed boot.
+
+### Apps and forking
+
+The example picker becomes an app list. The two examples become starter images
+baked at build time (migrated and seeded under Node, which the blog already
+runs on) and fetched as `.sqlite` files; creating an app copies a starter into
+OPFS. **Fork** copies an app's file to a new id, by default with its data;
+**Fork code only** keeps `trails_files`, the schema and `schema_migrations`,
+empties the app's tables, and reruns `db:seed`. Both write `forked_from` and
+the parent's content hash into `trails_meta`, so a later RFC can show what
+changed since a fork. **Export** downloads the image.
+
+## Non-goals
+
+- **Importing an image, or `?image=<url>`:** running an image you did not make
+  needs a per-app origin (below); until then app code can read every other app
+  in the same origin's OPFS.
+- **Per-app origins:** need wildcard-subdomain hosting; deferred to a follow-up
+  RFC, which also unlocks import.
+- **A Node runner (`trails serve app.sqlite`) and deploys:** the browser is the
+  primary runtime; a server runner and transactional deploys are a later RFC.
+- **A transpile cache table:** measure cold boot from an image first.
+
+## Alternatives considered
+
+- **Keep sql.js and IndexedDB:** whole-file export per request does not scale
+  with an app's data and keeps the code/data split in storage.
+- **Files in IndexedDB beside the database:** two stores, so a fork or export
+  is not one file.
+- **An opaque-origin sandboxed runtime iframe:** loses the service worker and
+  OPFS the runtime depends on.
+
+## Rollout
+
+1. Format and storage — `bake-playground-starter-images`, `sqlite-wasm-opfs-worker`
+2. Runtime on the image — `runtime-boots-from-an-app-image`
+3. Editor on the image — `editor-writes-through-the-runtime`
+4. Apps — `playground-app-list-and-fork`, `export-an-app-image`
+
+## Verification
+
+- An app exported from one browser profile and placed in another's OPFS boots
+  with its edits and rows intact.
+- `sqlite3 blog.sqlite "select path from trails_files"` lists the app's files,
+  and `db/schema.ts` names neither `trails_*` table.
+- `pnpm playground:smoke` passes on Chromium, Firefox and WebKit, and a
+  WebKit run with OPFS disabled boots on the fallback with the banner.
+- No playground key in `localStorage` holds source files.
+
+## Open questions
+
+1. **Table names.** `trails_files` / `trails_meta` follow `ar_internal_metadata`;
+   an app model `TrailsFile` would collide. Recommendation: keep them, and
+   reject an app table of either name at migrate time.
+2. **`db:reset` on an image.** Keep `trails_*` tables, or refuse.
+   Recommendation: keep them, so reset still means "fresh data, same app".
+
+## Changelog
+
+- 2026-12-02: initial RFC

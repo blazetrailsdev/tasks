@@ -1,0 +1,29 @@
+---
+title: "Export a playground app as its SQLite file"
+status: draft
+updated: 2026-12-02
+rfc: "0000-browser-app-images"
+cluster: null
+packages: ["website"]
+deps: [playground-app-list-and-fork]
+deps-rfc: []
+est-loc: 100
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Under the RFC an app is one file in OPFS. Import is a non-goal until per-app
+origins exist.
+
+## Acceptance criteria
+
+- [ ] **Export** downloads `<name>.sqlite`, a consistent snapshot taken in the
+      SQLite worker
+- [ ] The exported file, opened with the `sqlite3` CLI, lists the app's files
+      in `trails_files`
