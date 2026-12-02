@@ -7,7 +7,7 @@ cluster: null
 packages: ["browser-runtime"]
 deps: [bake-playground-starter-images, sqlite-wasm-opfs-worker]
 deps-rfc: []
-est-loc: 250
+est-loc: 350
 priority: null
 pr: null
 claim: null
@@ -31,11 +31,21 @@ write hook; framework seeds are written with `notify = false`.
       stay out
 - [ ] The runtime sets `SchemaDumper.ignoreTables` to keep `sqlar` and
       `trails_meta` out of `db/schema.ts`
-- [ ] `db:drop` / `db:reset` / `db:purge` keep `sqlar` and `trails_meta`
+- [ ] The runtime registers `ImageDatabaseTasks` with
+      `DatabaseTasks.registerTask(/sqlite/, …)`: it extends
+      `SQLiteDatabaseTasks` and overrides `drop` to drop every table except
+      `sqlar`, `trails_meta` and `sqlite_*`, keeping the file, so `db:drop`,
+      `db:reset` and `db:purge` keep the app's code
+- [ ] `host:image` carries an app id; an empty pool whose id is `blog` or
+      `library` is filled from `images/<id>.sqlite` with `importDb`
+- [ ] At boot, a `trails_meta` `seed_pending` key is acted on before the app
+      loads, as the RFC's "Apps and forking" describes (foreign keys off,
+      rows deleted, `sqlite_sequence` cleared, `db:seed`, key removed)
 - [ ] The runtime refuses an image whose `application_id` is not trails' or
       whose `user_version` it does not know
 
 ## Verification
 
 `pnpm playground:smoke` boots both starters from their images; an edit made in
-the smoke run is a changed `sqlar` row after reload.
+the smoke run is a changed `sqlar` row after reload; `db:reset` from the
+console leaves the app's files in place.

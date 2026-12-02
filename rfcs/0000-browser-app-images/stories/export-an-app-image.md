@@ -23,8 +23,8 @@ origins exist.
 
 ## Acceptance criteria
 
-- [ ] **Export** downloads `<name>.sqlite`, written by `VACUUM INTO` in the
-      SQLite worker
+- [ ] **Export** downloads `<name>.sqlite`, the worker's `exportFile` bytes,
+      taken between statements
 - [ ] The exported file, opened with the `sqlite3` CLI, lists the app's files
       with `sqlite3 app.sqlite -A --list`
 

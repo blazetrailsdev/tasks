@@ -79,64 +79,120 @@ The file header identifies the image:
 The runtime adds `sqlar` and `trails_meta` to
 `ActiveRecord::SchemaDumper.ignore_tables`
 (`packages/activerecord/lib/schema-dumper.ts:35`, already ported), so neither
-reaches `db/schema.ts` or the type checker. No activerecord change is needed.
-`db:drop`, `db:reset` and `db:purge` keep both tables, so a reset means fresh
-data in the same app.
+reaches `db/schema.ts` or the type checker.
+
+`db:drop`, `db:reset` and `db:purge` need one runtime override, because
+`SQLiteDatabaseTasks#drop`
+(`packages/activerecord/lib/tasks/sqlite-database-tasks.ts:38-43`) deletes the
+database file, and `purge` calls `drop`. Deleting the image would delete the
+app's code. The runtime registers its own task class for SQLite through Rails'
+extension point, `DatabaseTasks.registerTask(/sqlite/, ImageDatabaseTasks)`
+(`packages/activerecord/lib/tasks/database-tasks.ts:114`).
+`ImageDatabaseTasks` extends `SQLiteDatabaseTasks` and overrides `drop` to
+drop every table except `sqlar`, `trails_meta` and SQLite's own `sqlite_*`
+tables, leaving the file in place. `create` then finds the file existing and
+connects. Nothing in activerecord changes, and a reset means fresh data in the
+same app.
 
 ### Storage: OPFS through a SQLite worker
 
 sql.js is replaced, where the browser allows it, by SQLite's official wasm
 build (`@sqlite.org/sqlite-wasm`) on its `opfs-sahpool` VFS, which gives
-file-backed writes and transactions with no whole-file export. That VFS runs
-only in a dedicated Worker, so the database lives in a worker and the runtime's
-expo-sqlite shim (`browser-runtime/lib/expo-sqlite-sqljs.ts`, already an async
-API) becomes a message client to it.
+file-backed writes and transactions with no whole-file export, and needs no
+COOP/COEP headers. That VFS runs only in a dedicated Worker, so the database
+lives in a worker and the runtime's expo-sqlite shim
+(`browser-runtime/lib/expo-sqlite-sqljs.ts`, already an async API) becomes a
+message client to it. The worker handles one statement at a time, so a
+database is never read mid-transaction by the worker's own calls.
 
-`opfs-sahpool` holds its pool's access handles exclusively, so a second tab
-cannot open a pool another tab holds. Each app is therefore its own pool,
-installed under a VFS name and OPFS directory derived from the app's id
-(`installOpfsSAHPoolVfs({ name, directory })`), and two tabs on different apps
-never contend. A second tab on the same app cannot take its pool: it runs on an
-in-memory copy and says nothing it changes is saved, which is the playground's
-existing owner rule (`owner` in `host/main.ts`). The app list lives in its own
-small pool, `apps`.
+A pool's OPFS files have opaque names and a pool header, so they are not
+database files a page can read directly. Bytes enter a pool through the VFS's
+`importDb` and leave it through `exportFile`.
 
-Where OPFS is unavailable (iOS Safari before 16.4, Firefox and Safari private
-windows), the same shim falls back to in-memory sql.js and the page shows a
-banner: this browser cannot save apps; export to keep your work.
+`opfs-sahpool` holds its pool's access handles exclusively: a second tab cannot
+open a pool another tab holds. Each app is therefore its own pool, installed
+under a VFS name and OPFS directory derived from the app's id
+(`installOpfsSAHPoolVfs({ name, directory })`), so tabs on different apps never
+contend. A second tab on the same app asks the holder for a copy over a
+`BroadcastChannel` named for the app; the holder answers with `exportFile`
+bytes, and the second tab runs on them in memory and says nothing it changes is
+saved, which is the playground's existing owner rule (`owner` in
+`host/main.ts`). If no holder answers within two seconds (its tab is frozen or
+closing), the second tab runs on the app's starter image in memory with the
+same notice.
+
+The app list is its own small pool, `apps`, holding one table:
+`apps(id TEXT PRIMARY KEY, name TEXT NOT NULL, starter TEXT NOT NULL, forked_from TEXT, created_at INTEGER NOT NULL)`.
+
+Per SQLite's persistence docs (`sqlite.org/wasm/doc/trunk/persistence.md`),
+`opfs-sahpool` works in browsers released since March 2023: Chromium-based
+browsers, Firefox 111 and Safari 16.4, which includes every browser on iOS.
+Where it is unavailable (an older browser, or a private window without OPFS),
+the shim falls back to in-memory sql.js and the page shows a banner: this
+browser cannot save apps; export to keep your work.
 
 ### The runtime boots from the image
 
-The host sends `host:image` naming the app; the runtime opens it, fills its
-`VirtualFs` from `sqlar`, and `onWrite` upserts or deletes the row.
-Framework files the runtime seeds (written with `notify = false`) and `/tmp`
-stay out of the table. The runtime is the image's only writer: the editor's
-edits arrive as `host:write` messages, and the editor keeps a read-only mirror
-of the file list for the tree, Monaco and the type checker. The runtime's
-message listener is installed before the app boots, so a file can be fixed
-after a failed boot.
+The host sends `host:image` with the app's id; the runtime opens that app's
+pool, fills its `VirtualFs` from `sqlar`, and `onWrite` upserts or deletes the
+row. Framework files the runtime seeds (written with `notify = false`) and
+`/tmp` stay out of the table. The runtime is the image's only writer: the
+editor's edits arrive as `host:write` messages, and the editor keeps a
+read-only mirror of the file list for the tree, Monaco and the type checker.
+The runtime's message listener is installed before the app boots, so a file
+can be fixed after a failed boot.
+
+Until the app list exists, each example is an app whose id is its example name,
+`blog` or `library`. When the runtime is asked for an app whose pool is empty
+and whose id names a starter, it fetches `images/<id>.sqlite` and installs it
+with `importDb`. The app list adopts these ids, so apps installed or moved
+before it ships appear in it.
 
 ### Moving existing playground data
 
-On first load, each example's `localStorage` files (`trails-browser:<example>:files`)
-and IndexedDB database (`host/storage.ts`) are combined into one image: the
-database bytes become the image, its files are written into `sqlar`, and both
-old stores are removed, as `migrateLegacyStorage` already does for older keys.
+On first load, each example's saved state is turned into an image under its
+example id, once. The legacy stores are `localStorage`'s
+`trails-browser:<example>:files` and the IndexedDB database in
+`host/storage.ts`.
+
+- **Database and files:** the database bytes are imported, then the move
+  creates `sqlar` and `trails_meta`, writes every file into `sqlar`, writes the
+  `trails_meta` keys `trails`, `name` and `open`, and sets `application_id` and
+  `user_version`.
+- **Files only:** the starter image is installed and the saved files replace
+  its `sqlar` rows, so the app keeps its code and gets the starter's schema and
+  seed data. A migration the saved files add runs at the next boot, as now.
+- **Database only:** the database is imported as above and its files come from
+  the starter.
+
+After the image is written, both legacy entries are removed, as
+`migrateLegacyStorage` already does for older keys.
 
 ### Apps and forking
 
-The example picker becomes an app list. The two examples become starter images
-baked at build time (migrated and seeded under Node, which the blog already
-runs on) and fetched as `.sqlite` files; creating an app copies a starter into
-OPFS. **Fork** copies an app's file to a new id, by default with its data;
-**Fork code only** keeps `sqlar`, `trails_meta`, the schema,
-`schema_migrations` and `ar_internal_metadata`, deletes every row of every
-other table, and reruns `db:seed`. Both write `forked_from` (the parent's id)
-and `forked_hash` into `trails_meta`. The hash is SHA-256 over the parent's
-`sqlar` rows ordered by `name` (each `name`, `NUL`, uncompressed `data`), so it
-fingerprints the code alone and a later RFC can show what changed since a fork.
-**Export** downloads the image, written by `VACUUM INTO` in the worker so the
-file is a consistent snapshot even while the app is running.
+The example picker becomes an app list, read from the `apps` pool. The two
+examples become starter images baked at build time (migrated and seeded under
+Node, which the blog already runs on) and fetched as `.sqlite` files; creating
+an app adds an `apps` row and installs a starter into a new pool. Deleting an
+app removes its row and its pool (`removeVfs`).
+
+**Fork** copies an app to a new id, by default with its data: the parent's
+bytes come from `exportFile` and go into the new pool with `importDb`.
+**Fork code only** makes the same copy and sets the `trails_meta` key
+`seed_pending`. The runtime acts on that key at the fork's first boot, before
+the app loads: with `PRAGMA foreign_keys = OFF` it deletes every row of every
+table except `sqlar`, `trails_meta`, `schema_migrations`,
+`ar_internal_metadata` and `sqlite_*`, clears `sqlite_sequence` so new ids start
+where a fresh app's do, turns foreign keys back on, runs `db:seed`, and removes
+the key.
+
+Both write `forked_from` (the parent's id) and `forked_hash` into
+`trails_meta`, and `forked_from` into the `apps` row. The hash is SHA-256 over
+the parent's `sqlar` rows ordered by `name` (each `name`, `NUL`, uncompressed
+`data`), so it fingerprints the code alone and a later RFC can show what
+changed since a fork. **Export** downloads the image's `exportFile` bytes,
+taken in the worker between statements, so the file is a consistent snapshot
+even while the app is running.
 
 ## Non-goals
 
@@ -201,5 +257,9 @@ None open. Resolved:
 - 2026-12-02: initial RFC
 - 2026-12-02: files in a standard `sqlar` table; image identified by
   `application_id` and `user_version`
+- 2026-12-02: review: `ImageDatabaseTasks` keeps the image on `db:drop`; a
+  second tab copies through the holder; legacy moves write a valid image;
+  starters install by example id; the `apps` pool's table; code-only forks
+  seed at first boot; browser floors recorded from SQLite's docs
 - 2026-12-02: one `opfs-sahpool` pool per app; moving existing data; the fork
   hash and export snapshot defined; Verification uses only in-scope features

@@ -24,18 +24,21 @@ file.
 
 ## Acceptance criteria
 
-- [ ] An app list replaces the picker; "New app" copies a starter image
+- [ ] The app list lives in the `apps` pool's
+      `apps(id, name, starter, forked_from, created_at)` table and replaces the
+      picker; the `blog` and `library` apps installed before it ships are
+      listed under those ids
+- [ ] "New app" adds a row and installs a starter into a new pool
 - [ ] **Fork** copies the file to a new id with its data (the default)
-- [ ] **Fork code only** keeps `sqlar`, `trails_meta`, the schema,
-      `schema_migrations` and `ar_internal_metadata`, deletes every other
-      table's rows and reruns `db:seed`
+- [ ] **Fork code only** makes the same copy and sets `trails_meta`'s
+      `seed_pending`, which the runtime acts on at the fork's first boot
 - [ ] Both write `forked_from` and `forked_hash` (the RFC's SHA-256 over
       `sqlar`) into `trails_meta`
-- [ ] Rename and delete an app; the two-tab owner rule holds per app
+- [ ] Rename an app; delete removes its `apps` row and its pool (`removeVfs`)
 - [ ] Fork is reachable on a phone, which shows no editor
 
 ## Verification
 
 A smoke step creates an app, edits a file, forks it both ways and reloads: the
-full fork has the edit and the rows, the code-only fork has the edit and only
-seed rows.
+full fork has the edit and the rows, and the code-only fork has the edit and
+the same rows, ids included, as a freshly created app.
