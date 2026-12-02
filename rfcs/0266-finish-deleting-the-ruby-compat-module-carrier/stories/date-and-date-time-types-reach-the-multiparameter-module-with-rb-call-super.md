@@ -1,6 +1,6 @@
 ---
 title: "date-and-date-time-types-reach-the-multiparameter-module-with-rb-call-super"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

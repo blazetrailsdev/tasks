@@ -1,6 +1,6 @@
 ---
 title: "displaced-seat-shadows-the-same-module-copied-into-an-ancestor"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
