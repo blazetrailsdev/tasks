@@ -2,7 +2,7 @@
 title: "Body pins are one file per trails package, in packages/<pkg>/parity/"
 status: draft
 updated: 2026-12-02
-rfc: "0000-parity-package-engine-and-per-package-registers"
+rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: registers
 packages: [parity]
 deps: []

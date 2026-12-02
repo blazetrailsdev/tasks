@@ -2,7 +2,7 @@
 title: "Every gate mark is a key in packages/<pkg>/parity/marks.json"
 status: draft
 updated: 2026-12-02
-rfc: "0000-parity-package-engine-and-per-package-registers"
+rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: registers
 packages: [parity]
 deps: []

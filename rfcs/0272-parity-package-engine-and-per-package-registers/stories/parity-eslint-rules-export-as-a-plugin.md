@@ -2,7 +2,7 @@
 title: "The parity ESLint rules are one plugin export of @blazetrails/parity"
 status: draft
 updated: 2026-12-02
-rfc: "0000-parity-package-engine-and-per-package-registers"
+rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: package
 packages: [parity]
 deps: [parity-config-file-holds-packages-and-sources]

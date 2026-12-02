@@ -1,5 +1,5 @@
 ---
-rfc: "0000-parity-package-engine-and-per-package-registers"
+rfc: "0272-parity-package-engine-and-per-package-registers"
 title: "@blazetrails/parity: engine, config and per-package registers"
 status: draft
 created: 2026-12-02
@@ -14,12 +14,7 @@ clusters:
   - package
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — @blazetrails/parity: engine, config and per-package registers
+# RFC 0272 — @blazetrails/parity: engine, config and per-package registers
 
 ## Summary
 
