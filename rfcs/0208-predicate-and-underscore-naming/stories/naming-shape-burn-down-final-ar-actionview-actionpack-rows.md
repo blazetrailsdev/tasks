@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-burn-down-final-ar-actionview-actionpack-rows"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0208-predicate-and-underscore-naming"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10998
 claim: "2026-12-02T01:26:51Z"
 assignee: "naming-shape-burn-down-final-ar-actionview-actionpack-rows"
 blocked-by: null

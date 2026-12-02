@@ -1,6 +1,6 @@
 ---
 title: "The citation gate covers vendor/sources.ts and vendor/README.md, which vendor:recite skips"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10999
+claim: "2026-12-02T02:26:36Z"
+assignee: "vendor-citation-gate-covers-vendor-sources-and-readme"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "A lint rule holds packages off the bare ruby-compat specifier, enrolled per package"
-status: ready
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
 packages: [scripts]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T02:56:39Z"
+assignee: "generated-relation-methods-proxy-miss-cost-is-measured"
 blocked-by: null
 closed-reason: null
 ---
