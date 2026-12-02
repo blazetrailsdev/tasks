@@ -1,5 +1,5 @@
 ---
-rfc: "0000-browser-app-images"
+rfc: "0270-browser-app-images"
 title: "A playground app is one SQLite file, run and forked in the browser"
 status: draft
 created: 2026-12-02
@@ -11,10 +11,7 @@ packages:
 clusters: []
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number at merge. -->
-
-# RFC — A playground app is one SQLite file, run and forked in the browser
+# RFC 0270 — A playground app is one SQLite file, run and forked in the browser
 
 ## Summary
 

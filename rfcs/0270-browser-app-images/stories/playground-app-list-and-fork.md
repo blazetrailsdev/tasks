@@ -2,7 +2,7 @@
 title: "The playground lists apps and forks them"
 status: draft
 updated: 2026-12-02
-rfc: "0000-browser-app-images"
+rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website"]
 deps: [editor-writes-through-the-runtime]

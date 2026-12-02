@@ -2,7 +2,7 @@
 title: "The playground editor edits an app through the runtime"
 status: draft
 updated: 2026-12-02
-rfc: "0000-browser-app-images"
+rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website", "browser-runtime"]
 deps: [runtime-boots-from-an-app-image]
