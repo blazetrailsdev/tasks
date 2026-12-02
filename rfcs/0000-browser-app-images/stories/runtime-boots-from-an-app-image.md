@@ -34,3 +34,8 @@ write hook; framework seeds are written with `notify = false`.
 - [ ] `db:drop` / `db:reset` / `db:purge` keep `sqlar` and `trails_meta`
 - [ ] The runtime refuses an image whose `application_id` is not trails' or
       whose `user_version` it does not know
+
+## Verification
+
+`pnpm playground:smoke` boots both starters from their images; an edit made in
+the smoke run is a changed `sqlar` row after reload.

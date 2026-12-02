@@ -28,7 +28,14 @@ runtime is the image's only writer.
       replies with the file list, which the editor mirrors read-only
 - [ ] The runtime's message listener is installed before the app boots, so a
       syntax error can be fixed after a failed boot
-- [ ] The `:files` localStorage keys are migrated into the image once and
-      removed, as `migrateLegacyStorage` does for older keys
+- [ ] Each example's `:files` localStorage key and IndexedDB database
+      (`host/storage.ts`) are combined into one image once and both removed,
+      as `migrateLegacyStorage` does for older keys
 - [ ] The type checker and generators read the mirror; generator writes land in
       the image through the VFS
+
+## Verification
+
+`pnpm playground:smoke`'s edit-a-view and restart steps pass, and a page
+seeded with the old `localStorage` and IndexedDB data boots with those files
+and rows.

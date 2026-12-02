@@ -23,7 +23,12 @@ origins exist.
 
 ## Acceptance criteria
 
-- [ ] **Export** downloads `<name>.sqlite`, a consistent snapshot taken in the
+- [ ] **Export** downloads `<name>.sqlite`, written by `VACUUM INTO` in the
       SQLite worker
 - [ ] The exported file, opened with the `sqlite3` CLI, lists the app's files
       with `sqlite3 app.sqlite -A --list`
+
+## Verification
+
+A smoke step downloads the export; `sqlite3` on it passes
+`PRAGMA integrity_check` and lists the app's files with `-A --list`.

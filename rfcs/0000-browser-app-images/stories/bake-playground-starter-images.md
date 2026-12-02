@@ -32,3 +32,8 @@ tables, with `application_id` and `user_version` set in the header.
 - [ ] `playground:build` emits `images/blog.sqlite` and `images/library.sqlite`
 - [ ] `db/schema.ts` in the image names neither `sqlar` nor `trails_meta`
       (`SchemaDumper.ignoreTables`, `packages/activerecord/lib/schema-dumper.ts:35`)
+
+## Verification
+
+`sqlite3 images/blog.sqlite -A --list` lists the app's files, and
+`PRAGMA application_id` answers `1414679635`.
