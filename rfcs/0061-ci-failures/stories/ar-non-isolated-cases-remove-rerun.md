@@ -5,7 +5,9 @@ updated: 2026-12-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
-deps: ["ar-shared-fork-leaked-transaction-writers"]
+deps:
+  - ar-shared-fork-leaked-transaction-writers
+  - ar-shared-fork-remaining-rerun-families
 deps-rfc: []
 est-loc: null
 priority: null
