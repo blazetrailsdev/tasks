@@ -32,6 +32,7 @@ packages:
   - "tzinfo"
   - "solid-queue"
   - "solid-cable"
+  - "web-push"
 clusters:
   - "website-docs"
 priority: 3
