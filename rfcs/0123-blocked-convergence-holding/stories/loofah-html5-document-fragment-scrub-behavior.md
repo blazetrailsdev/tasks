@@ -41,3 +41,22 @@ call `ScrubBehavior.Node.scrubBang(fragment, …)`, not `fragment.scrubBang(…)
   `node.scrubBang(scrubber)` directly, matching `sanitizer.rb:58-167` and `concerns.rb:43,53`.
 - The fragment/text cases from `vendor/loofah/v2.24.0/test/` (html5 fragment and text tests) are
   ported with verbatim names.
+
+## Re-cut 2026-12-02 (trails#11006)
+
+Supersedes the `TextBehavior` and text-test criteria above. They move to
+`loofah-concerns-text-and-serialize` (RFC 0199), which already owns
+`TextBehavior` (`vendor/loofah/v2.25.3/lib/loofah/concerns.rb:73-123`).
+
+`TextBehavior#text(options = {})` overrides `Nokogiri::XML::Node#text`, which
+trails ports as a getter (`packages/nokogiri/lib/xml/node.ts`, `get text`).
+TypeScript rejects a method overriding an accessor (TS2423), and no ratified
+section covers that case, so it needs an operator ruling before it can land.
+The `#text`, `#to_text` and `html5 document` cases of
+`vendor/loofah/v2.25.3/test/integration/test_html.rb` (`:23-87`, `:102-150`)
+all go through `TextBehavior` and move with it.
+
+- [ ] `Loofah::HTML5::Document` / `DocumentFragment` are subclasses of the Nokogiri HTML5 classes carrying `ScrubBehavior::Node#scrub!` through the document's decorators, with `HtmlDocumentBehavior` and `HtmlFragmentBehavior` ported.
+- [ ] `Loofah.html5Fragment` / `scrubHtml5Fragment` return the Loofah subclass.
+- [ ] `sanitizer.ts`'s `scrub` bodies and `ScrubBehavior.NodeSet` call `scrubBang` on the receiver.
+- [ ] The `html5 fragment` `#to_s` and `encoding` cases of `test_html.rb` (`:8-21`, `:89-99`) are ported.
