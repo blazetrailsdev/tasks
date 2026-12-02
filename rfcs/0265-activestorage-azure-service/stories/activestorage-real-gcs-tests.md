@@ -1,13 +1,13 @@
 ---
-title: "Run the GCS suites against real GCS"
+title: "Prove the GCS suites against real GCS"
 status: ready
 updated: 2026-12-02
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real
 packages: [activestorage]
-deps: [activestorage-real-backend-lane]
+deps: [activestorage-real-backend-configurations]
 deps-rfc: [0215-activestorage-cloud-services]
-est-loc: 140
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -21,20 +21,22 @@ RFC 0265 § "Real backends". The GCS suites run only on fake-gcs-server, which
 serves no stored metadata on a GET, accepts no v2 signed PUT and has no IAM API
 (0215 § "Emulator gaps"), so those paths have never run end to end.
 
-Needs infrastructure in `blazetrailsdev/platform` first: a private and a public
-bucket, and a service account the trails repository reaches through Workload
-Identity Federation, with `iam.serviceAccounts.signBlob` on itself for IAM
-signing. Identifiers go in repository variables.
+Needs the operator's credentials for a private and a public real GCS bucket in
+the environment of the run, and a service account allowed
+`iam.serviceAccounts.signBlob` on itself for the IAM signing tests.
 
 ## Acceptance criteria
 
 - [ ] `gcs-service.test.ts`, `gcs-service.trails.test.ts`,
       `gcs-public-service.test.ts` and the GCS arms of the three controller
-      test files run against real GCS in the lane
+      test files pass against real GCS
 - [ ] The five direct-upload tests parked with a `PERMANENT-SKIP` naming
       fake-gcs PUT their v2 URLs
 - [ ] The header assertions rewritten to read stored metadata through the JSON
       API assert on the GET response, as Rails does
 - [ ] The two IAM signing tests run with `gsa_email` set
-- [ ] Any test that fails on real GCS and passes on fake-gcs is a bug in the
-      port: fixed here or filed as a story, never skipped
+- [ ] The run is recorded in the RFC's § "Real backends" table: date, SDK
+      version, tests passed, findings
+- [ ] Any test that fails on the real backend and passes on the emulator is a
+      bug in the port: fixed here or filed as a story, never skipped
+- [ ] No workflow file changes, and no credential is committed

@@ -61,10 +61,10 @@ Azure arms of three controller test files, all against the 0215 infrastructure
    shared-key access, so a shared-key-only service cannot be used on many
    accounts. A configuration without `storage_access_key` authenticates with
    `DefaultAzureCredential`. See § "Entra ID".
-6. **Every cloud service is also tested against its real backend** (owner
-   ruling, 2026-12-02), S3 and GCS included. This widens 0215's one exception
-   to its decision 3 (the real S3 public bucket) into a lane. The emulator lane
-   stays the required check. See § "Real backends".
+6. **Every cloud service is proved once against its real backend** (owner
+   ruling, 2026-12-02), S3 and GCS included. The runs are by hand and their
+   results are recorded here. There is no real-backend CI lane: 0215 decision 3
+   stands, and the emulator lane stays the only CI proof. See § "Real backends".
 
 ## Design
 
@@ -137,20 +137,27 @@ is `@noRailsEquivalent PERMANENT`, and shared-key behaviour does not change.
 An emulator proves the port against the emulator. Each one has gaps (0215
 § "Emulator gaps" and the section below), and the token-credential arm may have
 no emulator at all. The `activestorage-real-*` stories run the same test files
-against AWS, Google Cloud and Azure.
+once against AWS, Google Cloud and Azure, to prove the port works there.
 
-- **One opt-in workflow, `activestorage-real-backends`**, a job per backend, on
-  push to `main`, nightly and on demand. It is not in the `ci` aggregator, since
-  forks cannot run it. `activestorage-s3-public-tests` moves into it.
-- **No stored secret.** Each job authenticates by GitHub OIDC and is gated on a
-  repository variable, as the S3 public job is. The Azure job reads the account
-  key at run time after its OIDC login.
-- **Infrastructure** lives in `blazetrailsdev/platform` (`ci-storage`). Each
-  backend story names what it needs, and the operator provisions it.
+- **Run by hand, not in CI.** No workflow is added or changed. The operator
+  supplies credentials for a bucket or container in the environment of the
+  run, and nothing is stored in the repository or its settings.
+- **Configurations come from the environment**, as Rails'
+  `SERVICE_CONFIGURATIONS` do. With none set, the suites use the emulators as
+  they do today.
 - **Emulator skips do not apply.** A `PERMANENT-SKIP` naming an emulator skips
-  only on that emulator, so the real lane runs the test as Rails wrote it.
+  only on that emulator, so a real run executes the test as Rails wrote it.
 - **A test that passes on the emulator and fails on the real backend is a bug in
   the port.** It is fixed or filed, never skipped.
+- **Each run is recorded below**: date, SDK version, tests passed, and what it
+  found.
+
+| Backend                  | Date | SDK | Result |
+| ------------------------ | ---- | --- | ------ |
+| S3                       |      |     |        |
+| GCS                      |      |     |        |
+| Azure (shared key)       |      |     |        |
+| Azure (token credential) |      |     |        |
 
 ### Registers
 
@@ -197,6 +204,8 @@ development key and no `storage_blob_host`.
   ports Rails' service, whose configuration (`storage_account_name`,
   `storage_access_key`, `container`, `public`) is what `storage.yml` files use.
 
+- **Real-backend CI lanes:** 0215 decision 3. Decision 6 is a one-time proof.
+
 ## Alternatives considered
 
 - **Leave Azure unported (0215 status quo).** Rejected: the deprecation reason is
@@ -213,7 +222,7 @@ development key and no `storage_blob_host`.
    `activestorage-azure-public-service-test`,
    `activestorage-azure-controller-tests`
 4. Entra ID — `activestorage-azure-token-credential`
-5. Real backends — `activestorage-real-backend-lane`, then
+5. Real backends — `activestorage-real-backend-configurations`, then
    `activestorage-real-s3-tests`, `activestorage-real-gcs-tests`,
    `activestorage-real-azure-tests`, then
    `activestorage-real-azure-token-credential-tests`
@@ -231,8 +240,8 @@ development key and no `storage_blob_host`.
   recorded here.
 - With `@azure/storage-blob` absent, `import "@blazetrails/activestorage"` works
   and `service: AzureStorage` raises `Missing service adapter for "AzureStorage"`.
-- The `activestorage-real-backends` workflow is green on `main` for S3, GCS and
-  Azure, with no test skipped for an emulator gap.
+- § "Real backends" records a passing run for S3, GCS and Azure, with no test
+  skipped for an emulator gap.
 
 ## Open questions
 
@@ -258,5 +267,6 @@ adds a bullet to § "Emulator gaps" in the same PR, as 0215 stories did.
   filed as `activestorage-azure-sas-without-expiry`
 - 2026-12-02: owner ruling: Entra ID accepted as a trails extension (decision 5,
   § "Entra ID"); `@azure/identity` is a second optional peer
-- 2026-12-02: owner ruling: real-backend lane for S3, GCS and Azure (decision 6,
-  § "Real backends"), five `activestorage-real-*` stories
+- 2026-12-02: owner ruling: a one-time proof against real S3, GCS and Azure, run
+  by hand with no CI lane (decision 6, § "Real backends"), five
+  `activestorage-real-*` stories

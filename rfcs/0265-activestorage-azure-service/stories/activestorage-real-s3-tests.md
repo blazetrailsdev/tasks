@@ -1,13 +1,13 @@
 ---
-title: "Run the S3 suites against real S3"
+title: "Prove the S3 suites against real S3"
 status: ready
 updated: 2026-12-02
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real
 packages: [activestorage]
-deps: [activestorage-real-backend-lane]
+deps: [activestorage-real-backend-configurations]
 deps-rfc: [0215-activestorage-cloud-services]
-est-loc: 100
+est-loc: 40
 priority: null
 pr: null
 claim: null
@@ -17,22 +17,22 @@ blocked-by: null
 
 ## Context
 
-RFC 0265 § "Real backends". Today only `s3-public-service.test.ts` runs against
-real S3. `s3-service.test.ts`, `s3-service.trails.test.ts` and the S3 controller
-arms run only on SeaweedFS.
+RFC 0265 § "Real backends". `s3-service.test.ts`, `s3-service.trails.test.ts`
+and the S3 controller arms have only ever run on SeaweedFS.
 
-Needs infrastructure in `blazetrailsdev/platform` (`ci-storage`) first: a
-private bucket and an OIDC role for `repo:blazetrailsdev/trails` that can list
-it and get, put and delete objects, with its ARN, bucket and region as
-repository variables.
+Needs the operator's credentials for a private and a public real S3 bucket in
+the environment of the run.
 
 ## Acceptance criteria
 
 - [ ] `s3-service.test.ts`, `s3-service.trails.test.ts`,
       `s3-public-service.test.ts` and the S3 arms of the three controller test
-      files run against real S3 in the lane
+      files pass against real S3
 - [ ] Every test skipped or changed for a SeaweedFS gap (0215 § "Emulator
-      gaps": SSE, stored disposition, real hostnames) runs unchanged here
+      gaps": SSE, stored disposition, real hostnames) runs unchanged
 - [ ] Multipart upload and `compose` run with sources over 5 MB
-- [ ] Any test that fails on real S3 and passes on SeaweedFS is a bug in the
-      port: fixed here or filed as a story, never skipped
+- [ ] The run is recorded in the RFC's § "Real backends" table: date, SDK
+      version, tests passed, findings
+- [ ] Any test that fails on the real backend and passes on the emulator is a
+      bug in the port: fixed here or filed as a story, never skipped
+- [ ] No workflow file changes, and no credential is committed

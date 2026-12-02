@@ -1,0 +1,35 @@
+---
+title: "Let the cloud suites take real-backend configurations from the environment"
+status: ready
+updated: 2026-12-02
+rfc: "0265-activestorage-azure-service"
+cluster: as-cloud-real
+packages: [activestorage]
+deps: []
+deps-rfc: [0215-activestorage-cloud-services]
+est-loc: 100
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC 0265 decision 6 and § "Real backends". The cloud suites run only against
+emulators, with configurations fixed in the test support. This story lets a
+person point them at a real backend from the environment, for the one-time
+proof runs. It adds no CI.
+
+## Acceptance criteria
+
+- [ ] `SERVICE_CONFIGURATIONS` for `s3`, `s3_public`, `gcs`, `gcs_public`,
+      `azure` and `azure_public` can each be overridden from the environment;
+      with nothing set, the suites use the emulators as today
+- [ ] A helper tells a test whether it is on a real backend, so a
+      `PERMANENT-SKIP` naming an emulator skips only on that emulator
+- [ ] Every object a real run writes is under a per-run key prefix and is
+      deleted at the end
+- [ ] The package README documents the variables and the command for a real run
+- [ ] No workflow file changes, and the emulator lane's results are unchanged
