@@ -2,7 +2,7 @@
 title: "relation-load-result-and-deferred-distinct-pk-names-converge"
 status: draft
 updated: 2026-12-02
-rfc: "0208-predicate-and-underscore-naming"
+rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
 packages: []
 deps: []
