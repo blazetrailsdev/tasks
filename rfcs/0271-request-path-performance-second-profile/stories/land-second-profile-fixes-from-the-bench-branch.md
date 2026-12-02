@@ -1,6 +1,6 @@
 ---
 title: "Land the second-profile fixes from the bench branch"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
