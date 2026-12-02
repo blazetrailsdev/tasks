@@ -1,7 +1,7 @@
 ---
 title: "openapi generator exhausts the heap on a real record's asJson"
-status: ready
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: ["trails-tsc", "website"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10993
+claim: "2026-12-02T00:26:38Z"
+assignee: "examples-and-docs-use-bin-trails"
 blocked-by: null
 closed-reason: null
 ---

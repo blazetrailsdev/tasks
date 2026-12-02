@@ -1,7 +1,7 @@
 ---
 title: "ringo's pane screen reports the pane's command, so End pane stops scraping"
-status: claimed
-updated: 2026-12-01
+status: blocked
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-01T23:56:27Z"
 assignee: "release-alert-live-preview-check"
-blocked-by: null
+blocked-by: "written and tested on btwebooks branch ringo-screen-command-and-spawn-retire (300b121); live criteria need deploy-ringo-screen-command-and-spawn-retire"
 closed-reason: null
 ---
 

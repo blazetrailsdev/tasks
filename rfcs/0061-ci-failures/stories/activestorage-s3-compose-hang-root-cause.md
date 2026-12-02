@@ -1,7 +1,7 @@
 ---
 title: "Find the root cause of the S3 compose hang after a failed part upload"
-status: claimed
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#10992
 claim: "2026-12-01T23:26:57Z"
 assignee: "activestorage-s3-compose-hang-root-cause"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Close out: the Rails ledger is empty and deleted, v8.0.2 is pruned, the floor is retaken at v8.0.5.2"
-status: in-progress
-updated: 2026-12-01
+status: blocked
+updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: close
 packages: [scripts]
@@ -16,7 +16,7 @@ priority: null
 pr: trails#10987
 claim: "2026-12-01T22:26:38Z"
 assignee: "retire-the-rails-ledger-and-prune-v8-0-2"
-blocked-by: null
+blocked-by: "Waiting on two operator actions: (1) run pnpm vendor:fetch --prune --source rails in the main checkout, after the 184 pre-flip worktrees that symlink vendor/rails/v8.0.2 are rebased or removed; (2) rule on the 'no baseline wider than at the rails-8.0.2 tag' criterion for module-count-mark (75 to 84, approved 2026-11-24) and the 16 added assertion receipts, 5 of which are tracked by trailties-five-assertion-receipts-cite-no-ratified-section. Everything else landed in trails#10987."
 closed-reason: null
 ---
 

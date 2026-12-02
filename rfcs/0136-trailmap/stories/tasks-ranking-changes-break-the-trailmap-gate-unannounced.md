@@ -1,7 +1,7 @@
 ---
 title: "A tasks ranking change turns every trailmap PR's gate red without warning"
-status: claimed
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: tasks#390
 claim: "2026-12-01T23:56:27Z"
 assignee: "release-alert-live-preview-check"
 blocked-by: null

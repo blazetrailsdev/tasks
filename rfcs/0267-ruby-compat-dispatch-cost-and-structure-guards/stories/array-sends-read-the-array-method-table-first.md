@@ -1,7 +1,7 @@
 ---
 title: "Array sends read ARRAY_METHOD_TABLE before the prototype walk, and the table holds first"
-status: in-progress
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
 packages: [ruby-compat]

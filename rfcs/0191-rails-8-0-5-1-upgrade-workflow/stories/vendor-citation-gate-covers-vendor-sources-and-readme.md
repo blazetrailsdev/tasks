@@ -1,6 +1,6 @@
 ---
 title: "The citation gate covers vendor/sources.ts and vendor/README.md, which vendor:recite skips"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

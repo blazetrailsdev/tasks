@@ -1,7 +1,7 @@
 ---
 title: "Run tandem against development trails and Rails servers and clear the remaining DIFFs"
-status: claimed
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trailmap#232
 claim: "2026-12-01T23:56:27Z"
 assignee: "release-alert-live-preview-check"
 blocked-by: null

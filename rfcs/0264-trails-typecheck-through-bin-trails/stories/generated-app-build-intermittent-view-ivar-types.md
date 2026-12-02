@@ -1,7 +1,7 @@
 ---
 title: "trails build in a generated app intermittently loses view ivar types"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []

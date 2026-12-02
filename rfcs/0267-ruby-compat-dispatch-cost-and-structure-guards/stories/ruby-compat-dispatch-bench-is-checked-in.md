@@ -1,7 +1,7 @@
 ---
 title: "The ruby-compat dispatch bench is a checked-in script"
-status: in-progress
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
 packages: [scripts, ruby-compat]

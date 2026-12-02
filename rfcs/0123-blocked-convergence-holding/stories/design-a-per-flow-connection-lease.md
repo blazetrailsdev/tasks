@@ -1,7 +1,7 @@
 ---
 title: "activerecord: design a per-flow connection lease so the adapter lock and the server-version barrier can take Rails' shape"
-status: in-progress
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["activerecord"]

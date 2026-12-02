@@ -1,7 +1,7 @@
 ---
 title: "Triage open 0154 ruby-compat deviation stories against the source: batch a-ex (63 stories)"
-status: in-progress
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: backlog
 packages: [ruby-compat]

@@ -1,7 +1,7 @@
 ---
 title: "ringo: audit the callers of the bare /spawn, then retire it or route it through the start script"
-status: claimed
-updated: 2026-12-01
+status: blocked
+updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-01T23:56:27Z"
 assignee: "release-alert-live-preview-check"
-blocked-by: null
+blocked-by: "audited, written and tested on btwebooks branch ringo-screen-command-and-spawn-retire (7230c97); needs deploy-ringo-screen-command-and-spawn-retire"
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "The models ts-plugin maps formatting, classification, navigation and code-fix positions"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
