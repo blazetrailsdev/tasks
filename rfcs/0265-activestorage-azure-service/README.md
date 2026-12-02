@@ -197,6 +197,15 @@ development key and no `storage_blob_host`.
   `Md5Mismatch` (`azure_storage_service.rb:184-193`), so `handle_errors` cannot
   map it to `IntegrityError`. The shared test "uploading without integrity" is a
   `PERMANENT-SKIP` in both Azure service test files.
+- **User delegation SAS.** Azurite 3.35 serves `getUserDelegationKey`, but only
+  in OAuth mode (`--oauth basic`), which needs HTTPS with a certificate the
+  emulator lane does not have. There it accepts a user delegation SAS signed at
+  service version 2025-11-05 or earlier and refuses one signed at 2026-10-06,
+  the version `@azure/storage-blob` 12.34 signs with, with
+  `403 AuthorizationFailure`. So the token-credential signing path is
+  unit-tested against a stubbed key
+  (`azure-storage-service.trails.test.ts`), and its proof against Azure is
+  `activestorage-real-azure-token-credential-tests`.
 
 ## Non-goals
 
@@ -270,3 +279,5 @@ adds a bullet to § "Emulator gaps" in the same PR, as 0215 stories did.
 - 2026-12-02: owner ruling: a one-time proof against real S3, GCS and Azure, run
   by hand with no CI lane (decision 6, § "Real backends"), five
   `activestorage-real-*` stories
+- 2026-12-02: Emulator gaps: Azurite's user delegation SAS (checked by
+  `activestorage-azure-token-credential`)
