@@ -1,0 +1,32 @@
+---
+title: "trails-tsc openapi: literal header reads and writes become header parameters"
+status: draft
+updated: 2026-12-02
+rfc: "0264-trails-typecheck-through-bin-trails"
+cluster: openapi
+packages: ["trails-tsc"]
+deps: []
+deps-rfc: []
+est-loc: 100
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/trails-tsc/lib/plugins/openapi.ts` emits no header parameters. Request headers an action reads
+(`this.request.headers.get("Authorization")`, `X-Signature` on webhooks) and
+response headers it sets (`this.response.headers.set("Link", …)` for
+pagination, `Location`) are undocumented.
+
+## Acceptance criteria
+
+- A literal-named request header read becomes an `in: header` parameter
+  (not required unless the action rejects its absence).
+- A literal-named response header set alongside a render is listed under that
+  response's `headers`.
+- A fixture is covered.
