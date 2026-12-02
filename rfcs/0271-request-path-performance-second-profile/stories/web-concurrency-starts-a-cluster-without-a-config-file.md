@@ -1,13 +1,13 @@
 ---
-title: "web-concurrency-starts-a-cluster-without-a-config-file"
+title: "rackup: WEB_CONCURRENCY starts a cluster without a config file"
 status: draft
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
-cluster: null
-packages: []
+cluster: cluster-mode
+packages: ["rackup", "examples"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

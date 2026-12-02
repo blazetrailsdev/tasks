@@ -1,13 +1,13 @@
 ---
-title: "one-cluster-worker-costs-10-percent-over-single-mode"
+title: "rackup cluster: one worker costs 10% more CPU per request than single mode"
 status: draft
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
-cluster: null
-packages: []
+cluster: cluster-mode
+packages: ["rackup"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 150
 priority: null
 pr: null
 claim: null

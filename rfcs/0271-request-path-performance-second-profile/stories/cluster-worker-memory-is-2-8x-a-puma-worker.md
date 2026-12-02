@@ -1,13 +1,13 @@
 ---
-title: "cluster-worker-memory-is-2-8x-a-puma-worker"
+title: "A trails worker holds 2.8x the memory of a Puma worker"
 status: draft
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
-cluster: null
-packages: []
+cluster: cluster-mode
+packages: ["rackup", "examples"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 150
 priority: null
 pr: null
 claim: null
