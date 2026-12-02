@@ -26,7 +26,7 @@ file.
 
 - [ ] An app list replaces the picker; "New app" copies a starter image
 - [ ] **Fork** copies the file to a new id with its data (the default)
-- [ ] **Fork code only** keeps `trails_files`, the schema and
+- [ ] **Fork code only** keeps `sqlar`, the schema and
       `schema_migrations`, empties the app's tables and reruns `db:seed`
 - [ ] Both write `forked_from` and the parent's content hash into `trails_meta`
 - [ ] Rename and delete an app; the two-tab owner rule holds per app

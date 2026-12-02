@@ -26,4 +26,4 @@ origins exist.
 - [ ] **Export** downloads `<name>.sqlite`, a consistent snapshot taken in the
       SQLite worker
 - [ ] The exported file, opened with the `sqlite3` CLI, lists the app's files
-      in `trails_files`
+      with `sqlite3 app.sqlite -A --list`

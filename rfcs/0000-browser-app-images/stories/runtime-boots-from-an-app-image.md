@@ -25,11 +25,12 @@ write hook; framework seeds are written with `notify = false`.
 ## Acceptance criteria
 
 - [ ] `host:image` replaces `host:files`: the runtime opens the image and fills
-      `VirtualFs` from `trails_files`
+      `VirtualFs` from `sqlar`, inflating any
+      compressed row with `DecompressionStream`
 - [ ] `onWrite` upserts or deletes the row; `/tmp` and `notify = false` writes
       stay out
-- [ ] The runtime sets `SchemaDumper.ignoreTables` to keep `trails_*` out of
-      `db/schema.ts`
-- [ ] `db:drop` / `db:reset` / `db:purge` keep the `trails_*` tables (RFC open
-      question 2)
-- [ ] The runtime refuses an image whose `trails_meta.format` it does not know
+- [ ] The runtime sets `SchemaDumper.ignoreTables` to keep `sqlar` and
+      `trails_meta` out of `db/schema.ts`
+- [ ] `db:drop` / `db:reset` / `db:purge` keep `sqlar` and `trails_meta`
+- [ ] The runtime refuses an image whose `application_id` is not trails' or
+      whose `user_version` it does not know

@@ -20,14 +20,15 @@ closed-reason: null
 
 The examples are bundled with `import.meta.glob` in
 `packages/website/playground/src/host/templates.ts` (`examples/browser-sqlite`,
-`templates/library`). The RFC's format is `trails_files` plus `trails_meta`
-beside the app's tables.
+`templates/library`). The RFC's format is a `sqlar` table plus `trails_meta` beside the app's
+tables, with `application_id` and `user_version` set in the header.
 
 ## Acceptance criteria
 
 - [ ] A build script runs each example's `db:migrate` and `db:seed` under Node
-      into a new SQLite file, then writes every app file into `trails_files`
-      and the RFC's `trails_meta` keys
+      into a new SQLite file, then writes every app file into `sqlar`
+      (uncompressed), the RFC's `trails_meta` keys, `PRAGMA application_id` and
+      `PRAGMA user_version`
 - [ ] `playground:build` emits `images/blog.sqlite` and `images/library.sqlite`
-- [ ] `db/schema.ts` in the image names neither `trails_*` table
+- [ ] `db/schema.ts` in the image names neither `sqlar` nor `trails_meta`
       (`SchemaDumper.ignoreTables`, `packages/activerecord/lib/schema-dumper.ts:35`)

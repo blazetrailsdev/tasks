@@ -19,7 +19,8 @@ clusters: []
 ## Summary
 
 A trails app in the playground becomes a single SQLite file, an **app image**:
-its source files in a `trails_files` table, its metadata in `trails_meta`, and
+its source files in a standard SQLite Archive (`sqlar`) table, its metadata in
+`trails_meta` and the file header, and
 its own tables beside them. The browser runtime is the primary runtime: it
 opens the image from OPFS, serves the app's modules out of it, and writes every
 edit back into it. Apps are created from starter images and forked by copying
@@ -51,21 +52,37 @@ something you can copy, fork and export.
 
 ### The image format
 
+An image follows SQLite's own guidance for application file formats
+(`sqlite.org/appfileformat.html`). Its files are a standard
+[SQLite Archive](https://sqlite.org/sqlar.html) table, so
+`sqlite3 app.sqlite -A --list` lists them and `-A --extract` unpacks them:
+
 ```sql
-CREATE TABLE trails_files (path TEXT PRIMARY KEY, data BLOB NOT NULL, mtime INTEGER NOT NULL);
-CREATE TABLE trails_meta  (key  TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE sqlar(name TEXT PRIMARY KEY, mode INT, mtime INT, sz INT, data BLOB);
+CREATE TABLE trails_meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 ```
 
-`trails_meta` keys: `format` (`1`), `trails` (the framework version the image
-was written by), `name`, `open` (the file the editor opens first),
-`forked_from` and `forked_hash` (see Forking).
+The runtime writes `data` uncompressed (`sz = length(data)`), which the sqlar
+format allows: the wasm build has no `sqlar_compress`, and source files are
+small. It reads a compressed row by inflating it with `DecompressionStream`,
+so an archive written by `sqlite3 -A` still opens.
 
-The runtime adds both tables to `ActiveRecord::SchemaDumper.ignore_tables`
+The file header identifies the image:
+
+- `PRAGMA application_id = 0x54524C53` (`TRLS`), so a file is recognised as a
+  trails app image without opening its tables;
+- `PRAGMA user_version = 1`, the image format version.
+
+`trails_meta` keys: `trails` (the framework version the image was written by),
+`name`, `open` (the file the editor opens first), `forked_from` and
+`forked_hash` (see Forking).
+
+The runtime adds `sqlar` and `trails_meta` to
+`ActiveRecord::SchemaDumper.ignore_tables`
 (`packages/activerecord/lib/schema-dumper.ts:35`, already ported), so neither
 reaches `db/schema.ts` or the type checker. No activerecord change is needed.
-`db:drop`, `db:reset` and `db:purge` must not destroy the image: the runtime's
-SQLite tasks keep `trails_*` tables, or refuse on an image (decided in
-`runtime-boots-from-an-app-image`).
+`db:drop`, `db:reset` and `db:purge` keep both tables, so a reset means fresh
+data in the same app.
 
 ### Storage: OPFS through a SQLite worker
 
@@ -83,7 +100,7 @@ banner: this browser cannot save apps; export to keep your work.
 ### The runtime boots from the image
 
 The host sends `host:image` naming the app; the runtime opens it, fills its
-`VirtualFs` from `trails_files`, and `onWrite` upserts or deletes the row.
+`VirtualFs` from `sqlar`, and `onWrite` upserts or deletes the row.
 Framework files the runtime seeds (written with `notify = false`) and `/tmp`
 stay out of the table. The runtime is the image's only writer: the editor's
 edits arrive as `host:write` messages, and the editor keeps a read-only mirror
@@ -97,7 +114,7 @@ The example picker becomes an app list. The two examples become starter images
 baked at build time (migrated and seeded under Node, which the blog already
 runs on) and fetched as `.sqlite` files; creating an app copies a starter into
 OPFS. **Fork** copies an app's file to a new id, by default with its data;
-**Fork code only** keeps `trails_files`, the schema and `schema_migrations`,
+**Fork code only** keeps `sqlar`, the schema and `schema_migrations`,
 empties the app's tables, and reruns `db:seed`. Both write `forked_from` and
 the parent's content hash into `trails_meta`, so a later RFC can show what
 changed since a fork. **Export** downloads the image.
@@ -133,20 +150,25 @@ changed since a fork. **Export** downloads the image.
 
 - An app exported from one browser profile and placed in another's OPFS boots
   with its edits and rows intact.
-- `sqlite3 blog.sqlite "select path from trails_files"` lists the app's files,
-  and `db/schema.ts` names neither `trails_*` table.
+- `sqlite3 blog.sqlite -A --list` lists the app's files, `PRAGMA application_id`
+  answers `1414679635` (`0x54524C53`), and `db/schema.ts` names neither `sqlar`
+  nor `trails_meta`.
 - `pnpm playground:smoke` passes on Chromium, Firefox and WebKit, and a
   WebKit run with OPFS disabled boots on the fallback with the banner.
 - No playground key in `localStorage` holds source files.
 
 ## Open questions
 
-1. **Table names.** `trails_files` / `trails_meta` follow `ar_internal_metadata`;
-   an app model `TrailsFile` would collide. Recommendation: keep them, and
-   reject an app table of either name at migrate time.
-2. **`db:reset` on an image.** Keep `trails_*` tables, or refuse.
-   Recommendation: keep them, so reset still means "fresh data, same app".
+None open. Resolved:
+
+1. **Table names.** The files table is SQLite's standard `sqlar`, and the
+   format version is `PRAGMA user_version`, so only `trails_meta` is a trails
+   name.
+2. **`db:reset` on an image.** It keeps `sqlar` and `trails_meta`: fresh data,
+   same app.
 
 ## Changelog
 
 - 2026-12-02: initial RFC
+- 2026-12-02: files in a standard `sqlar` table; image identified by
+  `application_id` and `user_version`
