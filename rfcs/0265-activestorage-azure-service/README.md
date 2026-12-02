@@ -9,6 +9,7 @@ packages:
   - activestorage
 clusters:
   - as-cloud-azure
+  - as-cloud-real
 priority: 4
 ---
 
@@ -55,6 +56,15 @@ Azure arms of three controller test files, all against the 0215 infrastructure
    started with `docker run` in the existing cloud-emulator lane, using its
    well-known development account key. No Azure credentials in CI (0215
    decision 3).
+5. **Accept Entra ID as a trails extension** (owner ruling, 2026-12-02). Rails
+   authenticates by shared key only, and Microsoft recommends disabling
+   shared-key access, so a shared-key-only service cannot be used on many
+   accounts. A configuration without `storage_access_key` authenticates with
+   `DefaultAzureCredential`. See § "Entra ID".
+6. **Every cloud service is also tested against its real backend** (owner
+   ruling, 2026-12-02), S3 and GCS included. This widens 0215's one exception
+   to its decision 3 (the real S3 public bucket) into a lane. The emulator lane
+   stays the required check. See § "Real backends".
 
 ## Design
 
@@ -96,6 +106,51 @@ Notes a porter would otherwise rediscover:
 - **`custom_metadata_headers`** prefixes `x-ms-meta-`, unchanged.
 - **Downloads** follow CLAUDE.md § "A String has no encoding tag either":
   `force_encoding(BINARY)` becomes a `Uint8Array`.
+
+### Entra ID
+
+`activestorage-azure-token-credential` implements decision 5. Everything in it
+is `@noRailsEquivalent PERMANENT`, and shared-key behaviour does not change.
+
+- **A second optional peer, `@azure/identity`**, amending decision 3. It is
+  loaded only when the configuration has no `storage_access_key`, so a
+  shared-key application does not need it. Absent, the service raises an error
+  naming the package.
+- **Object calls** are unchanged: the `BlobServiceClient` takes the token
+  credential in place of `StorageSharedKeyCredential`.
+- **SAS URLs** are signed with a user delegation key
+  (`BlobServiceClient#getUserDelegationKey`, then
+  `generateBlobSASQueryParameters(values, key, accountName)`). The identity
+  needs the Storage Blob Delegator role as well as a data role.
+- **The key is cached** and refreshed before it expires, so `url` does not make
+  a round trip per call.
+- **A `nil` expiry raises a named error** in token mode. A user delegation key
+  lives at most 7 days, so a SAS with no `se` cannot be signed. The shared-key
+  no-`se` arm (`activestorage-azure-sas-without-expiry`) is unchanged.
+- **Testing.** No real-Azure CI lane (0215 decision 3). The story checks
+  whether Azurite's OAuth mode serves `getUserDelegationKey`. If it does not,
+  the signing path is unit-tested against a stubbed key and the gap is recorded
+  in § "Emulator gaps".
+
+### Real backends
+
+An emulator proves the port against the emulator. Each one has gaps (0215
+§ "Emulator gaps" and the section below), and the token-credential arm may have
+no emulator at all. The `activestorage-real-*` stories run the same test files
+against AWS, Google Cloud and Azure.
+
+- **One opt-in workflow, `activestorage-real-backends`**, a job per backend, on
+  push to `main`, nightly and on demand. It is not in the `ci` aggregator, since
+  forks cannot run it. `activestorage-s3-public-tests` moves into it.
+- **No stored secret.** Each job authenticates by GitHub OIDC and is gated on a
+  repository variable, as the S3 public job is. The Azure job reads the account
+  key at run time after its OIDC login.
+- **Infrastructure** lives in `blazetrailsdev/platform` (`ci-storage`). Each
+  backend story names what it needs, and the operator provisions it.
+- **Emulator skips do not apply.** A `PERMANENT-SKIP` naming an emulator skips
+  only on that emulator, so the real lane runs the test as Rails wrote it.
+- **A test that passes on the emulator and fails on the real backend is a bug in
+  the port.** It is fixed or filed, never skipped.
 
 ### Registers
 
@@ -141,9 +196,6 @@ development key and no `storage_blob_host`.
 - **The third-party `azure-blob` gem's API.** Rails points users to it; trails
   ports Rails' service, whose configuration (`storage_account_name`,
   `storage_access_key`, `container`, `public`) is what `storage.yml` files use.
-- **Entra ID / managed-identity auth.** Rails supports only a shared key.
-  `activestorage-azure-token-credential` tracks a `DefaultAzureCredential` arm as a trails extension.
-- **Real-Azure CI lanes:** 0215 decision 3.
 
 ## Alternatives considered
 
@@ -160,8 +212,13 @@ development key and no `storage_blob_host`.
 3. Tests — `activestorage-azure-service-test`,
    `activestorage-azure-public-service-test`,
    `activestorage-azure-controller-tests`
-4. Deferred — `activestorage-azure-rails-8-1-extension-marker` (at the 8.1
-   bump), `activestorage-azure-token-credential` (owner ruling first)
+4. Entra ID — `activestorage-azure-token-credential`
+5. Real backends — `activestorage-real-backend-lane`, then
+   `activestorage-real-s3-tests`, `activestorage-real-gcs-tests`,
+   `activestorage-real-azure-tests`, then
+   `activestorage-real-azure-token-credential-tests`
+6. Deferred — `activestorage-azure-rails-8-1-extension-marker` (at the 8.1
+   bump)
 
 ## Verification
 
@@ -174,6 +231,8 @@ development key and no `storage_blob_host`.
   recorded here.
 - With `@azure/storage-blob` absent, `import "@blazetrails/activestorage"` works
   and `service: AzureStorage` raises `Missing service adapter for "AzureStorage"`.
+- The `activestorage-real-backends` workflow is green on `main` for S3, GCS and
+  Azure, with no test skipped for an emulator gap.
 
 ## Open questions
 
@@ -183,8 +242,9 @@ None open. Deferrals, each tracked:
   draft story here, marks the service `@noRailsEquivalent PERMANENT` and moves
   its tests out of the parity count when the vendored Rails reaches 8.1.
   It is a `deps` target that RFC 0191's 8.1 bump ledger must name.
-- **Entra ID / managed identity.** `activestorage-azure-token-credential`,
-  a draft story here, outside this RFC's Verification.
+- **Entra ID / managed identity.** Accepted (decision 5).
+  `activestorage-azure-token-credential` implements it. It has no Rails
+  equivalent, so it is outside this RFC's parity Verification.
 
 Recording an Azurite gap after this RFC is `active`: the story that finds it
 adds a bullet to § "Emulator gaps" in the same PR, as 0215 stories did.
@@ -196,3 +256,7 @@ adds a bullet to § "Emulator gaps" in the same PR, as 0215 stories did.
   0215 reconciliation, tracked deferrals
 - 2026-12-01: Emulator gaps: Azurite's Content-MD5 mismatch code; nil-expiry SAS
   filed as `activestorage-azure-sas-without-expiry`
+- 2026-12-02: owner ruling: Entra ID accepted as a trails extension (decision 5,
+  § "Entra ID"); `@azure/identity` is a second optional peer
+- 2026-12-02: owner ruling: real-backend lane for S3, GCS and Azure (decision 6,
+  § "Real backends"), five `activestorage-real-*` stories
