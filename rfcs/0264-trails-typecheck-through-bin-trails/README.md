@@ -12,6 +12,7 @@ packages:
   - browser-runtime
   - website
   - "actionpack"
+  - "tsc-core"
 clusters:
   - boundary
   - one-cli
