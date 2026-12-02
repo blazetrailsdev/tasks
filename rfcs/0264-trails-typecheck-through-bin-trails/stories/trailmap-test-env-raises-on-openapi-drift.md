@@ -5,7 +5,8 @@ updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
-deps: []
+deps:
+  - trailmap-bumps-to-alpha-carrying-openapi-drift-raise
 deps-rfc: []
 est-loc: 40
 priority: null
