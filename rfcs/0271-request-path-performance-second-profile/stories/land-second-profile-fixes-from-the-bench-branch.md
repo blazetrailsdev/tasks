@@ -1,13 +1,13 @@
 ---
-title: "land-second-profile-fixes-from-the-bench-branch"
+title: "Land the second-profile fixes from the bench branch"
 status: draft
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
-cluster: null
-packages: []
+cluster: "landing"
+packages: ["sqlite3", "ruby-compat", "activerecord", "activesupport", "activemodel"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 600
 priority: null
 pr: null
 claim: null
