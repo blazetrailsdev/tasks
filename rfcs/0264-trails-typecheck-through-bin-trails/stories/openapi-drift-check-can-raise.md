@@ -1,7 +1,7 @@
 ---
 title: "trailties: openapiDriftCheck can raise on drift, not only log"
-status: ready
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: [trailties]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T04:56:39Z"
+assignee: "generated-app-build-intermittent-view-ivar-types"
 blocked-by: null
 closed-reason: null
 ---

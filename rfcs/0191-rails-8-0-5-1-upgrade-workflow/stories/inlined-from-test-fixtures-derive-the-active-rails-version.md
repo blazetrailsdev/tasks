@@ -1,6 +1,6 @@
 ---
 title: "Tooling-test @inlinedFrom fixtures derive the active Rails version instead of hard-coding it"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

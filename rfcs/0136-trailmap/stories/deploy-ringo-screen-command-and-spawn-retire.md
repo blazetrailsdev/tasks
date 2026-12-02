@@ -1,6 +1,6 @@
 ---
 title: "Merge and deploy ringo's screen command and /spawn retirement"
-status: ready
+status: done
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 10
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T04:26:27Z"
+assignee: "deploy-ringo-pr-trust-grant"
 blocked-by: null
 closed-reason: null
 ---

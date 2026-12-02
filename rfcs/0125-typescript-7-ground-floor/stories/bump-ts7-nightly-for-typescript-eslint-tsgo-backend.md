@@ -1,7 +1,7 @@
 ---
 title: "bump-ts7-nightly-for-typescript-eslint-tsgo-backend"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-02
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []

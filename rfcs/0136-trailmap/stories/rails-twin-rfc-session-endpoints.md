@@ -1,6 +1,6 @@
 ---
 title: "rails/: RfcSession and RfcSessionsController, the Session tab's endpoints"
-status: ready
+status: blocked
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-02T04:26:27Z"
+assignee: "deploy-ringo-pr-trust-grant"
+blocked-by: "Waits on trailmap#232 (rfc-page-discussion-session-tab): rails/ has no rfc_sessions table, routes or tab markup on main until it merges. Port is written against #232's head on branch rails-twin-rfc-session-endpoints-on-232 (full rails suite green, tandem SAME); rebase onto main and open the PR once #232 lands."
 closed-reason: null
 ---
 
