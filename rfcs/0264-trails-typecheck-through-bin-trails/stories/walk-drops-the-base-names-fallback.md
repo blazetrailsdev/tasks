@@ -1,5 +1,5 @@
 ---
-title: "walk-drops-the-base-names-fallback"
+title: "type-virtualization: the playground and materialize-model-declares read models by declaration (~120 LOC)"
 status: draft
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
@@ -18,38 +18,31 @@ closed-reason: null
 
 ## Context
 
-Left open by `walk-reads-models-by-declaration-inside-a-file`.
+Left open by `walk-reads-models-by-declaration-inside-a-file` (trails#11017).
 
 Only a descendant of `ActiveRecord::Base` is a model
-(`vendor/rails/v8.0.5.2/activerecord/lib/active_record/base.rb:282`). Both
-compiler plugins now hand `walk()`
-(`packages/activerecord-cli/lib/type-virtualization/walker.ts`) an
-`isModelClass` built from class keys (`createArModelsPlugin`'s `modelKeys`,
-`packages/activerecord-cli/lib/tsc-wrapper/ar-models-plugin.ts`). Three callers
-still decide by name:
+(`vendor/rails/v8.0.5.2/activerecord/lib/active_record/base.rb:282`).
+trails#11017 made `walk()`
+(`packages/activerecord-cli/lib/type-virtualization/walker.ts`) require an
+`isModelClass` from its caller and deleted its `baseNames` name test. Two
+callers still build that predicate from names rather than declarations:
 
-- `walk()`'s fallback when no `isModelClass` is passed: `extendsOneOf` over
-  `WalkOptions.baseNames`, default `["Base"]`. The 80-odd option-less
-  `virtualize(src, file)` calls in
-  `packages/activerecord-cli/test/type-virtualization/virtualize.trails.test.ts`
-  ride it.
 - The playground: `modelClasses`
   (`packages/website/playground/src/host/type-check.ts`) reads `extends`
-  clauses with a regex and passes `baseNames` to `virtualize` and
-  `resolveAutoImports`.
+  clauses with a regex, takes the last dotted segment as the parent's name and
+  grows the set from the name `Base`. A model rooted through a re-export, or a
+  non-model class extending some other `Base`, is misread.
 - `collectModelClassNodes`
   (`packages/activerecord/scripts/materialize-model-declares.ts:308`) roots at
   the identifier `Base`.
 
 `appModelsPlugin` (`packages/activerecord-cli/lib/ts-plugin.ts`) already
-resolves parents through a `files` map with no checker, which is what the
-playground has.
+resolves parents through a `files` map with no checker (`readModule`,
+`parentsOf`), which is what the playground has.
 
 ## Acceptance criteria
 
-- The playground takes its model classes from `appModelsPlugin` (or its
-  resolver), not from a regex over `extends`.
-- `WalkOptions.baseNames` and `extendsOneOf` are deleted; `walk()` requires the
-  caller's by-declaration result, and the virtualize tests pass one.
+- The playground takes its model classes from `appModelsPlugin`'s resolver,
+  not from a regex over `extends`.
 - `collectModelClassNodes` resolves the root to activerecord's `Base` by its
   import, not by the name.
