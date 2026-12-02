@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: VersionInfo#to_hash / VERSION_INFO, libxslt warnings arm, XPath error str1"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

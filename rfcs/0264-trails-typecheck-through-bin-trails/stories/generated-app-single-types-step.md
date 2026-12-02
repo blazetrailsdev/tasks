@@ -1,7 +1,7 @@
 ---
 title: "App templates use one types build step and one Procfile watcher"
-status: ready
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: one-cli
 packages: [trailties]
@@ -9,9 +9,9 @@ deps: [trails-build-typechecks-and-builds-views-once]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10993
+claim: "2026-12-02T01:04:31Z"
+assignee: "examples-and-docs-use-bin-trails"
 blocked-by: null
 ---
 

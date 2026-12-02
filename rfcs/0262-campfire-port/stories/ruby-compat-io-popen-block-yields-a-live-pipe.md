@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: IO.popen's block form yields a live pipe, so a Timeout around copy_stream can kill the child"
-status: draft
+status: done
 updated: 2026-12-02
 rfc: "0262-campfire-port"
 cluster: campfire-deps
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#10888
 claim: null
 assignee: null
 blocked-by: null

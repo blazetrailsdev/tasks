@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-document-rb-2"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["nokogiri-document-create-node-blocks"]
 deps-rfc: []
 est-loc: 600
 priority: 4
-pr: null
+pr: trails#10996
 claim: "2026-12-02T00:56:41Z"
 assignee: "html-sanitizer-foreign-content-style-scrubbing"
 blocked-by: null

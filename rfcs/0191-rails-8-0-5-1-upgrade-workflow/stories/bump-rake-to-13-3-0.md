@@ -1,6 +1,6 @@
 ---
 title: "Bump the rake source to 13.3.0, the version Rails v8.0.5.2's Gemfile.lock resolves"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10995
 claim: "2026-12-02T00:56:00Z"
 assignee: "bump-rake-to-13-3-0"
 blocked-by: null

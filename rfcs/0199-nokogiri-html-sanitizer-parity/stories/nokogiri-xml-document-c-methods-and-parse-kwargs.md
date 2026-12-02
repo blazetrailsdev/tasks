@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: XML::Document C-side methods and parse kwargs (unblocks test_document.rb skips)"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

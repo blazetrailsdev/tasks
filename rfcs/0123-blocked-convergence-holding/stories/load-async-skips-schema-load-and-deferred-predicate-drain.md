@@ -1,7 +1,7 @@
 ---
 title: "activerecord: loadAsync schedules without the schema load and the deferred distinct-PK drain"
-status: ready
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["activerecord"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T01:56:38Z"
+assignee: "load-async-skips-schema-load-and-deferred-predicate-drain"
 blocked-by: null
 closed-reason: null
 ---
