@@ -1,7 +1,7 @@
 ---
 title: "zeitwerk-kernel-require-loader-arm-calls-original-require"
-status: ready
-updated: 2026-11-30
+status: claimed
+updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T14:56:42Z"
+assignee: "zeitwerk-kernel-require-loader-arm-calls-original-require"
 blocked-by: null
 closed-reason: null
 ---

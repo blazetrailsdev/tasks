@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the test environment raises on OpenAPI drift through openapiDriftCheck"
-status: claimed
+status: blocked
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-02T13:56:39Z"
 assignee: "bun-trails-build-typecheck-sync-rpc-handle-fd"
-blocked-by: null
+blocked-by: "waiting on trailmap-bumps-to-alpha-carrying-openapi-drift-raise: trailmap installs published @blazetrails alphas, and 0.1.0-alpha0.5 (the newest) predates the openapiDriftCheck raise option from trails#11004"
 closed-reason: null
 ---
 

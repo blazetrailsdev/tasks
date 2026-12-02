@@ -1,6 +1,6 @@
 ---
 title: "bun-trails-build-typecheck-sync-rpc-handle-fd"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11010
 claim: "2026-12-02T13:56:39Z"
 assignee: "bun-trails-build-typecheck-sync-rpc-handle-fd"
 blocked-by: null
