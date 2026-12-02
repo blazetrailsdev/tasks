@@ -1,0 +1,38 @@
+---
+title: "Campfire's involvements broadcast test expects turbo-rails' pre-2.0.17 cumulative capture"
+status: draft
+updated: 2026-12-02
+rfc: "0262-campfire-port"
+cluster: campfire-app
+packages: ["turbo"]
+deps: []
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`Rooms::InvolvementsControllerTest` "update involvement sends turbo update when becoming
+visible and when going invisible"
+(`vendor/campfire/v1.5.13/test/controllers/rooms/involvements_controller_test.rb:12-28`)
+asserts `count: 2` on the second `assert_turbo_stream_broadcasts` block. Campfire's
+Gemfile.lock pins turbo-rails from git at 2.0.16 (revision 30cd8fcc), whose
+`capture_turbo_stream_broadcasts` runs `block&.call` and then reads every broadcast on the
+stream, so the first block's `remove` is counted again. trails ports the vendored
+`vendor/turbo-rails/v2.0.23/lib/turbo/broadcastable/test_helper.rb:157-171`, which captures
+only the block's new broadcasts (`new_broadcasts_from`), so the same controller produces 1.
+
+The test is parked as `it.skip` in
+`examples/campfire/test/controllers/rooms/involvements-controller.test.ts`.
+
+## Acceptance criteria
+
+- Decide which turbo-rails the Campfire port mirrors: vendor Campfire's pinned revision, or
+  take Campfire's later upstream test once it targets 2.0.17+.
+- Un-skip the test, with the Rails body unchanged, and it passes.
