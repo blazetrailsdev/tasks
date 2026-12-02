@@ -1,6 +1,6 @@
 ---
 title: "trails build in a generated app intermittently loses view ivar types"
-status: claimed
+status: blocked
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-02T04:56:39Z"
 assignee: "generated-app-build-intermittent-view-ivar-types"
-blocked-by: null
+blocked-by: "not reproducible: 60 builds passed across serial, loaded-parallel, mktemp-dir and full-script runs (findings in the story body); needs a failing log or an operator ruling to close FALSIFIED"
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "bin/trails openapi, and trails build --openapi"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: follow-ups
@@ -9,7 +9,7 @@ deps: [trails-build-typechecks-and-builds-views-once, views-build-binds-against-
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11004
 claim: "2026-12-02T04:56:39Z"
 assignee: "generated-app-build-intermittent-view-ivar-types"
 blocked-by: null

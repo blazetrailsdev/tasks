@@ -1,6 +1,6 @@
 ---
 title: "The models ts-plugin maps formatting, classification, navigation and code-fix positions"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11004
 claim: "2026-12-02T04:56:39Z"
 assignee: "generated-app-build-intermittent-view-ivar-types"
 blocked-by: null
