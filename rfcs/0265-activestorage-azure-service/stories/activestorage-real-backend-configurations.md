@@ -1,6 +1,6 @@
 ---
 title: "Let the cloud suites take real-backend configurations from the environment"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: [0215-activestorage-cloud-services]
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11020
+claim: "2026-12-02T17:26:38Z"
+assignee: "activestorage-azure-token-credential"
 blocked-by: null
 ---
 
