@@ -35,6 +35,11 @@ once per `NodeSet`.
 What the direct definition does not give: the module is not recorded on the node, so
 `isModuleIncluded` / `singleton_class.include?` on a decorated node answers false.
 
+Two more things `extend()` does that the direct definition does not, to restore with the
+convergence: it skips a member whose name starts with a capital (a constant), and it runs the
+module's `extended` hook. `decorate` copies every `Object.entries(mod)` member and fires no hook.
+`ScrubBehavior::Node` and `ScrubBehavior::NodeSet`, the only decorators today, have neither.
+
 ## Acceptance criteria
 
 - `decorate` calls `extend(node, mod)` as `document.rb:416` does, and the `@perf` tag is deleted.
