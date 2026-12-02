@@ -1,7 +1,7 @@
 ---
 title: "rbFSend reaches a getter through its method cache"
-status: ready
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
 packages: [ruby-compat]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T03:56:40Z"
+assignee: "class-of-and-equality-take-the-cheap-arm-first"
 blocked-by: null
 closed-reason: null
 ---

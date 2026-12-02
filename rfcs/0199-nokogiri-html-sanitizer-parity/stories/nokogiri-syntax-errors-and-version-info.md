@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-syntax-errors-and-version-info"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Examples, guides and READMEs run bin/trails, never a trails-tsc bin"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: one-cli

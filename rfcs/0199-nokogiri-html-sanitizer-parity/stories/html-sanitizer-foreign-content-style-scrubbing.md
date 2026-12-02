@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: foreign-content <style> scrubbing matches libgumbo (incl. hackerone 2519941 XSS)"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

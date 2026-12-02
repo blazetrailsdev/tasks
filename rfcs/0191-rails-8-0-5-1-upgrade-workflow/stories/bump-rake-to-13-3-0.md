@@ -1,6 +1,6 @@
 ---
 title: "Bump the rake source to 13.3.0, the version Rails v8.0.5.2's Gemfile.lock resolves"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

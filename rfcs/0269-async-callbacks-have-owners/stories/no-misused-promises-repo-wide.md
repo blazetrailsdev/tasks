@@ -1,6 +1,6 @@
 ---
 title: "Run no-misused-promises over every package and burn it down"
-status: ready
+status: claimed
 updated: 2026-12-02
 rfc: "0269-async-callbacks-have-owners"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T03:26:39Z"
+assignee: "no-misused-promises-repo-wide"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Measure what GeneratedRelationMethods saves, so the live-include ruling has a number"
-status: claimed
+status: done
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: no-ruling
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11000
 claim: "2026-12-02T02:56:39Z"
 assignee: "generated-relation-methods-proxy-miss-cost-is-measured"
 blocked-by: null

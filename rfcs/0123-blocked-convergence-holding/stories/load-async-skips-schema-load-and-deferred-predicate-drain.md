@@ -1,6 +1,6 @@
 ---
 title: "activerecord: loadAsync schedules without the schema load and the deferred distinct-PK drain"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
