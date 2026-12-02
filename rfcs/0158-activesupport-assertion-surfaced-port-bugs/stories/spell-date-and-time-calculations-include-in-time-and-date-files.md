@@ -1,6 +1,6 @@
 ---
 title: "spell-date-and-time-calculations-include-in-time-and-date-files"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null

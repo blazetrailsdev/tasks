@@ -1,7 +1,7 @@
 ---
 title: "Enumerable#any? has no pattern-argument (===) arm"
-status: draft
-updated: 2026-09-23
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Converged on main (checked at trails 68bf2aeacf, 2026-12-01): isAny([1, "a"], String) is true; the pattern arm tests rbEqq(pattern, elem) (packages/ruby-compat/lib/enumerable.ts, rb-equal.ts), and packages/ruby-compat/test/enumerable.trails.test.ts:227-228 pins a class-pattern hit and miss.'
 ---
 
 ## Context

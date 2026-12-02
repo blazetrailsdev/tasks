@@ -1,6 +1,6 @@
 ---
 title: "converge-has-one-builder-define-writers"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10990
 claim: "2026-12-01T22:05:39Z"
 assignee: "activerecord-port-fixtures-test-remaining-excluded-cases"
 blocked-by: null

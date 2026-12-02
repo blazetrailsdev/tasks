@@ -1,7 +1,7 @@
 ---
 title: "strSlice accepts a number | Range | RegExp index; String#at drops its cast"
-status: draft
-updated: 2026-11-16
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Converged on main (checked at trails 68bf2aeacf, 2026-12-01): strSlice takes a single number | Range | RegExp index (packages/ruby-compat/lib/string/slice.ts:96; strSlice("hello", new Range(1, 2)) is "el"), and String#at calls strSlice(str, position) with no cast (packages/activesupport/lib/string-utils.ts:114).'
 ---
 
 ## Context

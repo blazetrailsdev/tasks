@@ -1,7 +1,7 @@
 ---
 title: "aryFetch's block-supersedes-default warning arm has no test"
-status: draft
-updated: 2026-10-05
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: the premise is gone at trails 68bf2aeacf (2026-12-01). aryFetch and its "block supersedes default value argument" warning arm no longer exist: packages/ruby-compat/lib/array.ts:394 rbAryFetch(ary, pos) takes no default and no block, and no "block supersedes" text is in packages/ruby-compat/lib, so there is no arm left to test.'
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "msgpack: port msgpack_buffer_ensure_writable and call it from the packer"
-status: claimed
+status: in-progress
 updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#10990
 claim: "2026-12-01T22:05:39Z"
 assignee: "activerecord-port-fixtures-test-remaining-excluded-cases"
 blocked-by: null

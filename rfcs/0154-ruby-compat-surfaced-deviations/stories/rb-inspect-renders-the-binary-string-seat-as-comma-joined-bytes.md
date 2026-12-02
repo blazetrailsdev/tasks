@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbInspect renders a Uint8Array binary String as comma-joined bytes, not rb_str_inspect"
-status: draft
-updated: 2026-10-02
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Converged on main (checked at trails 68bf2aeacf, 2026-12-01): rbInspect(new Uint8Array([0x80, 0x81])) answers \"\\x80\\x81\" through the Uint8Array arm of inspectValue (packages/ruby-compat/lib/object.ts:1844), pinned at packages/ruby-compat/test/object.trails.test.ts:247."
 ---
 
 ## Context

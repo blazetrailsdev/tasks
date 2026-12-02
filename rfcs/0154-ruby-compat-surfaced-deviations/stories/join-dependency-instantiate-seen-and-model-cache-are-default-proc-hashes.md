@@ -1,7 +1,7 @@
 ---
 title: "join-dependency-instantiate-seen-and-model-cache-are-default-proc-hashes"
-status: draft
-updated: 2026-10-01
+status: closed
+updated: 2026-12-01
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Converged on main (checked at trails 68bf2aeacf, 2026-12-01): packages/activerecord/lib/associations/join-dependency.ts:256-271 builds seen as a default-proc Hash with compareByIdentity and model_cache as a default-proc Hash, and :394-397 / :453-459 read seen.get(arParent).get(node) and modelCache.get(node) with no miss branch."
 ---
 
 ## Context

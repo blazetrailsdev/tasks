@@ -1,6 +1,6 @@
 ---
 title: "mem-cache-store-async-over-npm-client"
-status: in-progress
+status: done
 updated: 2026-12-01
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
