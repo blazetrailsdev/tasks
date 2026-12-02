@@ -7,6 +7,7 @@ cluster: null
 packages: ["html-sanitizer"]
 deps:
   - loofah-text-behavior-text-accessor-and-newline-scrubber
+  - loofah-text-behavior-overrides-a-nokogiri-getter
 deps-rfc: []
 est-loc: 250
 priority: 3
