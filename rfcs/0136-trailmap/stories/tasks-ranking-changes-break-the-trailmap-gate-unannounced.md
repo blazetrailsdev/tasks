@@ -1,6 +1,6 @@
 ---
 title: "A tasks ranking change turns every trailmap PR's gate red without warning"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null

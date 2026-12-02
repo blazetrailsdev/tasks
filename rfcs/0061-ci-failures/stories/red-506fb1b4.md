@@ -1,6 +1,6 @@
 ---
 title: "Unit Tests (1) failing on main @506fb1b4"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11014
+claim: "2026-12-02T15:25:48Z"
+assignee: "red-506fb1b4"
 blocked-by: null
 closed-reason: null
 ---

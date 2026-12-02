@@ -1,7 +1,7 @@
 ---
 title: "Move 130 files off the bare ruby-compat specifier: mail group"
-status: ready
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
 packages: [mail, actionmailbox, actionmailer, net-smtp, marcel, mini-mime]
@@ -9,9 +9,9 @@ deps: [restrict-bare-ruby-compat-import-in-package-lib]
 deps-rfc: []
 est-loc: 520
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11013
+claim: "2026-12-02T15:16:26Z"
+assignee: "barrel-migration-mail"
 blocked-by: null
 closed-reason: null
 ---

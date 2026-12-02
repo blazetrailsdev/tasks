@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: XML::Document C-side methods and parse kwargs (unblocks test_document.rb skips)"
-status: claimed
+status: blocked
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -11,10 +11,10 @@ deps:
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11011
 claim: "2026-12-02T14:26:39Z"
 assignee: "nokogiri-version-info-to-hash-and-xpath-error-str1"
-blocked-by: null
+blocked-by: "trails#11011 ports every member libxml2-wasm 0.7.2 can back; remove_namespaces!, create_internal_subset and cross-document root= wait on nokogiri-libxml2-wasm-nsdef-write-and-create-int-subset and nokogiri-libxml2-wasm-export-missing-c-functions"
 closed-reason: null
 ---
 

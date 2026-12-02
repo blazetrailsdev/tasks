@@ -1,7 +1,7 @@
 ---
 title: "asjson-absent-root-honors-include-root-in-json"
-status: blocked
-updated: 2026-11-29
+status: ready
+updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-29T13:58:42Z"
-assignee: "asjson-absent-root-honors-include-root-in-json"
-blocked-by: "waits on record-constructor-typed-as-own-class: an instance's constructor is typed typeof Base, so includeRootInJson is never statically known"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

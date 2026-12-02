@@ -1,6 +1,6 @@
 ---
 title: "trails build in a generated app intermittently loses view ivar types"
-status: blocked
+status: closed
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-02T04:56:39Z"
 assignee: "generated-app-build-intermittent-view-ivar-types"
-blocked-by: "not reproducible: 60 builds passed across serial, loaded-parallel, mktemp-dir and full-script runs (findings in the story body); needs a failing log or an operator ruling to close FALSIFIED"
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED / not reproducible: 60 trails build runs passed (serial, loaded-parallel, mktemp-dir, full-script; findings in the story body) and no later failing log exists (no other story or CI-failure record cites the TS2339 'post' on View error). The one sighting was on an in-flux trails#10976 worktree. The side finding (appModelsPlugin rooting models by the bare name Base) was fixed by trails#11010, and trails#10993 removed the generated app's prepare views build named as a stale-shim candidate. Reopen with a failing log if it recurs"
 ---
 
 ## Context

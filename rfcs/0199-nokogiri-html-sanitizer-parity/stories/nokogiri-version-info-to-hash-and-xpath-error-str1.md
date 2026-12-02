@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: VersionInfo#to_hash / VERSION_INFO, libxslt warnings arm, XPath error str1"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11011
 claim: "2026-12-02T14:26:39Z"
 assignee: "nokogiri-version-info-to-hash-and-xpath-error-str1"
 blocked-by: null

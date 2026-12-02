@@ -1,6 +1,6 @@
 ---
 title: "ts-plugin: the TypeScript 5 models plugin follows a re-export to ActiveRecord Base"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "bun-trails-build-typecheck-sync-rpc-handle-fd"
-status: in-progress
+status: blocked
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11010
 claim: "2026-12-02T13:56:39Z"
 assignee: "bun-trails-build-typecheck-sync-rpc-handle-fd"
-blocked-by: null
+blocked-by: "waiting on an operator decision: rule the trails build type check Node-only under Bun (trails#11010 ships the one-line refusal; the ruling then goes in CLAUDE.md, Runtime facts Node does not expose), or require it to run under Bun"
 closed-reason: null
 ---
 

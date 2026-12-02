@@ -1,7 +1,7 @@
 ---
 title: "LazilyDefineAttributes defines its accessors before it is included"
-status: ready
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: no-ruling
 packages: [activemodel]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T15:57:09Z"
+assignee: "lazily-define-attributes-defines-before-the-include"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: re-measure rbFSend's method-send row after the reader cache (54 ns before, 63-66 ns after, noisy host)"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

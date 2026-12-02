@@ -1,6 +1,6 @@
 ---
 title: "trailmap-bumps-to-alpha-carrying-openapi-drift-raise"
-status: draft
+status: blocked
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "waiting on an operator release: no @blazetrails alpha newer than 0.1.0-alpha0.5 is published (npm, 2026-12-02), and release.yml publishes only on a v* tag push; trails#10994 and trails#11004 merged to main on 2026-12-02 after alpha0.5 was cut. Unblock once alpha0.6 (or later) is on npm"
 closed-reason: null
 ---
 
