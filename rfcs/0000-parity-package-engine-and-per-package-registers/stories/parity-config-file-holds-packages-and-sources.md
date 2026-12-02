@@ -1,0 +1,38 @@
+---
+title: "parity.config.ts names the compared packages and the vendored sources"
+status: draft
+updated: 2026-12-02
+rfc: "0000-parity-package-engine-and-per-package-registers"
+cluster: config
+packages: [parity]
+deps: []
+deps-rfc: []
+est-loc: 600
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+The engine hard-codes what it compares. `MANIFEST_PACKAGES`
+(`packages/parity/lib/api-compare/config.ts:209`) lists the trails packages
+and the code beside it maps each to a Ruby root; `test-compare` has its own
+package table; and the vendored source versions come from an import of
+`vendor/sources.ts`. The RFC § "The config file" settles the shape: one
+root `parity.config.ts` default-exporting `defineParityConfig({ … })`.
+
+## Acceptance criteria
+
+- [ ] `@blazetrails/parity` exports `defineParityConfig` and a loader that
+      finds `parity.config.ts` by walking up from the working directory.
+- [ ] `parity.config.ts` at the repository root holds `sources` and
+      `packages` (Ruby root, TS root, Ruby namespaces, register directory);
+      `api-compare/config.ts` and `test-compare` read them and declare no
+      package list of their own.
+- [ ] A fixture repository under `packages/parity/test/` with a two-file
+      Ruby source and its own config runs the API comparer green.
+- [ ] `pnpm parity:api` and `pnpm parity:test` numbers are unchanged.
