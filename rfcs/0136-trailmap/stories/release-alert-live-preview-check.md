@@ -1,6 +1,6 @@
 ---
 title: "release-alert-live-preview-check"
-status: ready
+status: claimed
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T16:56:25Z"
+assignee: "release-alert-live-preview-check"
 blocked-by: null
 closed-reason: null
 ---

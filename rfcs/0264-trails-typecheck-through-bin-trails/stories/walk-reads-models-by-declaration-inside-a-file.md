@@ -1,6 +1,6 @@
 ---
 title: "type-virtualization: walk() takes its model classes by declaration, not by the name Base"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11017
+claim: "2026-12-02T16:21:24Z"
+assignee: "asjson-absent-root-honors-include-root-in-json"
 blocked-by: null
 closed-reason: null
 ---

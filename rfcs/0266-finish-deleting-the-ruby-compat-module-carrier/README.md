@@ -19,6 +19,7 @@ packages:
 clusters:
   - no-ruling
   - needs-ruling
+priority: 2
 ---
 
 # RFC 0266 — Finish deleting the ruby-compat Module carrier

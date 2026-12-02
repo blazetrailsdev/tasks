@@ -1,7 +1,7 @@
 ---
 title: "Move 112 files off the bare ruby-compat specifier: solid-queue group"
-status: ready
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-02
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
 packages: [solid-queue, solid-cache, solid-cable]
@@ -9,9 +9,9 @@ deps: [restrict-bare-ruby-compat-import-in-package-lib]
 deps-rfc: []
 est-loc: 448
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11018
+claim: "2026-12-02T16:26:38Z"
+assignee: "barrel-migration-solid"
 blocked-by: null
 closed-reason: null
 ---

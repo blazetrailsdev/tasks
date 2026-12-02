@@ -1,7 +1,7 @@
 ---
 title: "Port AzureStorageService URLs and direct-upload headers"
-status: blocked
-updated: 2026-12-01
+status: done
+updated: 2026-12-02
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure
 packages: [activestorage]
@@ -12,7 +12,7 @@ priority: null
 pr: trails#10972
 claim: "2026-12-01T18:09:03Z"
 assignee: "activestorage-azure-service-object-calls"
-blocked-by: "nil-expiry SAS arm waits on activestorage-azure-sas-without-expiry; the rest shipped in trails#10972"
+blocked-by: null
 ---
 
 ## Context

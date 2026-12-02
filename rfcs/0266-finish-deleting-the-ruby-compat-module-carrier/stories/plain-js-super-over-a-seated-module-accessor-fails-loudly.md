@@ -1,6 +1,6 @@
 ---
 title: "plain-js-super-over-a-seated-module-accessor-fails-loudly"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
