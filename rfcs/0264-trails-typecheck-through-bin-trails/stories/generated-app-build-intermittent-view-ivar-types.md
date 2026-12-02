@@ -43,8 +43,8 @@ Not reproduced on trails `main` at 64b4ef3801 (Node 26.13.0, load average 3 to
 - 30 builds from the same snapshot, six at a time, with 20 busy loops running.
 - 6 builds from the snapshot copied into `mktemp -d` directories, since the
   script's default work directory has a random name.
-- 10 full runs of the script's steps from `trails new` through `pnpm build`
-  (a tenth iteration of the loop stopped earlier, at `pnpm install`, on a
+- 9 full runs of the script's steps from `trails new` through `pnpm build`
+  (a tenth iteration stopped earlier, at `pnpm install`, on a
   registry release-age policy).
 
 What the attempts rule out:
