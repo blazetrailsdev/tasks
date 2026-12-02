@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-top-level-parse-and-small-gaps"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: 4
-pr: null
+pr: trails#11005
 claim: "2026-12-02T10:26:42Z"
 assignee: "nokogiri-top-level-parse-and-small-gaps"
 blocked-by: null

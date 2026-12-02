@@ -1,7 +1,7 @@
 ---
 title: "AcceptsMultiparameterTime and InstanceMethodsOnActivation are plain classes whose instances are modules"
-status: ready
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: no-ruling
 packages: [activemodel]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T11:56:40Z"
+assignee: "module-subclasses-with-no-late-definitions-drop-the-carrier"
 blocked-by: null
 closed-reason: null
 ---

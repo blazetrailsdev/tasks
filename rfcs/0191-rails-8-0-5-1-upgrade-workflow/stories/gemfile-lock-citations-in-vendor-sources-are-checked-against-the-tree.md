@@ -1,6 +1,6 @@
 ---
 title: "Gemfile.lock:<line> citations in vendor/sources.ts are checked against the vendored tree"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11007
+claim: "2026-12-02T11:26:40Z"
+assignee: "gemfile-lock-citations-in-vendor-sources-are-checked-against-the-tree"
 blocked-by: null
 closed-reason: null
 ---

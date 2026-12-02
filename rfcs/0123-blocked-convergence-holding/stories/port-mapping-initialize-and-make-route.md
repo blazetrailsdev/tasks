@@ -1,6 +1,6 @@
 ---
 title: "port-mapping-initialize-and-make-route"
-status: claimed
+status: done
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#8900
 claim: "2026-12-02T10:56:44Z"
 assignee: "loofah-html5-document-fragment-scrub-behavior"
 blocked-by: null

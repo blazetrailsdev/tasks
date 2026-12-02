@@ -1,6 +1,6 @@
 ---
 title: "Loofah::HTML5::DocumentFragment carries scrub!/to_text; sanitizers call fragment.scrub!"
-status: claimed
+status: in-progress
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11006
 claim: "2026-12-02T10:56:44Z"
 assignee: "loofah-html5-document-fragment-scrub-behavior"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html5-document-read-io-read-memory"
-status: draft
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-02
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11005
+claim: "2026-12-02T11:04:56Z"
+assignee: "nokogiri-html5-document-read-io-read-memory"
 blocked-by: null
 closed-reason: null
 ---
