@@ -29,6 +29,7 @@ packages:
   - "rack-session"
   - "solid-cable"
   - "thor"
+  - "parity"
 clusters:
   - "mri-relocation"
   - "measurement"
