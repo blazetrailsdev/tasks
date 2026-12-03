@@ -59,7 +59,6 @@ cloned through `rbObjClone` (`packages/activerecord/lib/core.ts:798`). A memo
 would go stale and invoke a setter added after the first clone.
 
 `Object.keys(obj).length === Reflect.ownKeys(obj).length` rules out symbol and
-non-enumerable keys without a descriptor. The setter lookup depends only on the
-prototype and the key, so it can be remembered per prototype.
+non-enumerable keys without a descriptor.
 `rb-obj-dup-copies-ivars-through-property-descriptors` covers `rbObjDup` and is
 not part of this story.
