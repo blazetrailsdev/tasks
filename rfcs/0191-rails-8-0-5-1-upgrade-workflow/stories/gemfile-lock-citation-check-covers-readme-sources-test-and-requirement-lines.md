@@ -1,7 +1,7 @@
 ---
 title: "The Gemfile.lock citation check covers vendor/README.md, vendor/sources.test.ts and requirement lines"
-status: draft
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 110
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11057
+claim: "2026-12-03T17:18:02Z"
+assignee: "gemfile-lock-citation-check-covers-readme-sources-test-and-requirement-lines"
 blocked-by: null
 closed-reason: null
 ---

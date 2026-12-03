@@ -1,6 +1,6 @@
 ---
 title: "Loofah TextBehavior#text(options) vs nokogiri text getter; port NewlineBlockElements"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: 2
-pr: null
-claim: null
-assignee: null
+pr: trails#11058
+claim: "2026-12-03T17:11:43Z"
+assignee: "loofah-text-behavior-text-accessor-and-newline-scrubber"
 blocked-by: null
 closed-reason: null
 ---

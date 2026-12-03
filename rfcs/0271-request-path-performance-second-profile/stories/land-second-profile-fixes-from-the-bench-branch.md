@@ -1,6 +1,6 @@
 ---
 title: "Land the second-profile fixes from the bench branch"
-status: claimed
+status: in-progress
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11056
 claim: "2026-12-03T16:52:21Z"
 assignee: "land-second-profile-fixes-from-the-bench-branch"
 blocked-by: null
