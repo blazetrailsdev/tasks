@@ -55,6 +55,7 @@ packages:
   - vitest-matchers
   - web-push
   - zeitwerk
+  - image-processing
 clusters:
   - parity
   - surfaces
@@ -246,24 +247,36 @@ Every published package must have:
 
    The existing READMEs are replaced, not edited.
 
-2. **`LICENSE` with every copyright notice it owes.** A port is a translation
-   of the upstream source, so the upstream notice travels with it: the trails
-   notice plus the vendored gem's own (Rails' for the framework packages).
-   Eight upstreams are not plain MIT (from each gemspec under `vendor/`):
+2. **Upstream licences respected, term by term.** The goal (owner,
+   2026-12-03) is to honour each upstream licence, not only to add a notice. A
+   port is a translation of its upstream source, so each package carries its
+   upstream's terms, whatever repo it lives in. What each licence asks of a
+   port:
 
-   | Package            | Upstream licence                         |
-   | ------------------ | ---------------------------------------- |
-   | `addressable`      | Apache-2.0                               |
-   | `msgpack`          | Apache-2.0                               |
-   | `marcel`           | MIT and Apache-2.0 (its Tika magic data) |
-   | `pg`               | BSD-2-Clause                             |
-   | `sqlite3`          | BSD-3-Clause                             |
-   | `date`, `net-smtp` | Ruby or BSD-2-Clause                     |
-   | `ruby-compat`      | Ruby or BSD-2-Clause (MRI, racc)         |
+   | Licence              | Packages                                                        | What it requires of trails                                                                                                                                                                 |
+   | -------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | MIT                  | Rails and most gems, Campfire, Writebook                        | The upstream copyright and permission notice in every copy of a substantial portion: the package `LICENSE`, and the repo for ported tests                                                  |
+   | Apache-2.0           | `addressable`, `msgpack`, marcel's Tika data (`APACHE-LICENSE`) | A copy of the licence; the upstream `NOTICE` file if it has one; and a prominent statement in each modified file that it was changed, which the port's header line ("Ported from …") gives |
+   | BSD-2-Clause         | `pg`                                                            | The notice in source and in the distributed package                                                                                                                                        |
+   | BSD-3-Clause         | `sqlite3`                                                       | As BSD-2, and no use of the upstream authors' names to endorse trails                                                                                                                      |
+   | Ruby or BSD-2-Clause | `date`, `net-smtp`, `ruby-compat` (MRI, racc)                   | Taken under BSD-2-Clause; the notice as for `pg`                                                                                                                                           |
 
-   Each one's `package.json` `license` becomes the matching SPDX expression,
-   and `LICENSES.md` gains the per-package table. `nokogiri`'s
-   `LICENSE-DEPENDENCIES.md` is carried for the libxml2 it binds.
+   Each package's `LICENSE` carries the trails notice plus its upstream
+   notice and licence text (Rails' for the framework packages), and its
+   `package.json` `license` is the matching SPDX expression.
+
+   The same applies beyond the ported code:
+   - data files trails copies: mail's `unicode_tables.dat` (Unicode
+     licence), the tz data, mime-types-data
+   - third-party files inside the example apps: Campfire's
+     `vendor/javascript` (highlight.js is BSD-3-Clause) and Writebook's
+   - npm dependencies the packages bundle or require, such as wasm-vips,
+     which carries libvips under LGPL-2.1, and libxml2-wasm
+
+   `nokogiri` carries `LICENSE-DEPENDENCIES.md` for the libxml2 it binds.
+   Trademarks are separate from copyright: no package or page implies
+   endorsement by Rails, 37signals or any gem author, and "Rails" and the
+   Rails logo are used only as Rails' trademark policy allows.
 
 3. **`AGENTS.md`, for developing trails.** The 21 `CLAUDE.md` files become
    `AGENTS.md`, the cross-tool name (Codex, Copilot and Cursor read it). Each
@@ -464,11 +477,14 @@ recorded in that story's PR.
    licence, and adds no 37signals branding beyond what the MIT source
    contains. No hosted instance carries the name.
 
-5. **Licensing a port of a non-MIT gem.** Recommendation: carry the
+5. **How the non-MIT terms are expressed.** Recommendation: carry each
    upstream licence and notice unchanged beside the trails MIT notice, and
    publish under the SPDX `AND` expression (for example `MIT AND
-Apache-2.0`). Get a lawyer to review this once before publishing, since
-   it decides what eight packages say they are.
+Apache-2.0`). Moving the non-MIT ports to another repo was considered and
+   rejected: obligations attach to the package, not the repo, and
+   `ruby-compat`, `pg`, `sqlite3`, `date` and `msgpack` sit under the
+   framework. Get a lawyer to review the expression and the audit once before
+   publishing.
 
 ## Changelog
 
@@ -491,3 +507,5 @@ Apache-2.0`). Get a lawyer to review this once before publishing, since
   with upstream notices, AGENTS.md, SECURITY.md, package metadata).
 - 2026-12-03: `AGENTS.md` is for developing trails (owner): the `CLAUDE.md`
   files are renamed to it and the root file's package rulings distributed.
+- 2026-12-03: licence work reframed as respecting upstream licences term by
+  term (owner); `launch-third-party-licence-audit` added.
