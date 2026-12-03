@@ -19,7 +19,7 @@ deps:
     launch-readme-tooling-packages,
     launch-license-notices,
     launch-security-policy,
-    launch-agents-md,
+    launch-agents-md-distribute,
   ]
 deps-rfc: []
 est-loc: 100

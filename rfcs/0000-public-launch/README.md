@@ -265,16 +265,14 @@ Every published package must have:
    and `LICENSES.md` gains the per-package table. `nokogiri`'s
    `LICENSE-DEPENDENCIES.md` is carried for the libxml2 it binds.
 
-3. **`AGENTS.md`**, shipped in the npm tarball, written for an agent working
-   in an _application_ that depends on the package. It covers:
-   - the Rails-name → trails-name rules (camelCase, `isFoo` for `foo?`,
-     `setX` for an async writer)
-   - which calls are async
-   - the package's deviations, and where its API reference lives
-
-   The repo-root `AGENTS.md` is for contributors and points at `CLAUDE.md`
-   and `CONTRIBUTING.md` rather than restating them.
-
+3. **`AGENTS.md`, for developing trails.** The 21 `CLAUDE.md` files become
+   `AGENTS.md`, the cross-tool name (Codex, Copilot and Cursor read it). Each
+   directory keeps a one-line `CLAUDE.md` holding `@AGENTS.md`, because Claude
+   Code loads `CLAUDE.md` and follows that import. The root file keeps only
+   repo-wide rules, and each package-specific ruling moves to its package's
+   `AGENTS.md`. Every published package gets one: at least where its Rails
+   source is vendored, how to run its tests, and its own rulings. These files
+   are for contributors and are not shipped to npm.
 4. **`SECURITY.md`.** The root file is the policy:
    - GitHub private vulnerability reporting
    - the supported versions
@@ -430,8 +428,8 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 Package readiness is its own line, independent of the others:
 `launch-package-readiness-gate` lands first, red only in report mode, and
 `launch-readme-template-and-root` fixes the README shape; the four README
-batches, `launch-license-notices`, `launch-security-policy` and
-`launch-agents-md` then run in parallel, and the gate turns blocking.
+batches, `launch-license-notices`, `launch-security-policy`,
+`launch-agents-md-rename` then `launch-agents-md-distribute` run in parallel, and the gate turns blocking.
 
 `launch-capture-8-0-5-2-parity-baseline` first, before the 8.1 flip. Then two
 three lines in parallel: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC),
@@ -471,10 +469,6 @@ recorded in that story's PR.
    publish under the SPDX `AND` expression (for example `MIT AND
 Apache-2.0`). Get a lawyer to review this once before publishing, since
    it decides what eight packages say they are.
-6. **Who `AGENTS.md` is for.** Recommendation: package files for agents
-   working in an application, the root file for agents contributing to
-   trails. Package `CLAUDE.md` files stay as they are: contributor rules,
-   not shipped to npm.
 
 ## Changelog
 
@@ -495,3 +489,5 @@ Apache-2.0`). Get a lawyer to review this once before publishing, since
   already written.
 - 2026-12-03: bar item 9, package readiness (README rewrite, licences
   with upstream notices, AGENTS.md, SECURITY.md, package metadata).
+- 2026-12-03: `AGENTS.md` is for developing trails (owner): the `CLAUDE.md`
+  files are renamed to it and the root file's package rulings distributed.
