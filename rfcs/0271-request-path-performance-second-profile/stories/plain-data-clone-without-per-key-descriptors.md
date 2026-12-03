@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [ruby-compat]
-deps: []
+deps:
+  - plain-data-clone-writability-ruling
 deps-rfc: []
 est-loc: 120
 priority: null
