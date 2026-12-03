@@ -1,14 +1,14 @@
 ---
 title: "nokogiri: declare gumbo's svg/math namespace on the root (lookup_or_add_ns)"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 150
-priority: null
+priority: 8
 pr: null
 claim: null
 assignee: null

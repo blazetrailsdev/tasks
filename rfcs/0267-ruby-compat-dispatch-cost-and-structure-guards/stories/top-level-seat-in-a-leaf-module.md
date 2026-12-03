@@ -1,6 +1,6 @@
 ---
 title: "top-level-seat-in-a-leaf-module"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

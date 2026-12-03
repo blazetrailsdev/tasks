@@ -1,6 +1,6 @@
 ---
 title: "Create the ringo-readonly app on the box, deploy btwhooks 303467e, and run one labelled preview through it"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null

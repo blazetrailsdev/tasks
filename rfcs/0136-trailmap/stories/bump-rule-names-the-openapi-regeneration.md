@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the bump rule says when tmp/openapi.json is regenerated and what blocks it"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

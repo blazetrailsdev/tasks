@@ -1,7 +1,7 @@
 ---
 title: "release-alert-live-preview-check: neither criterion can hold on a preview as written"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

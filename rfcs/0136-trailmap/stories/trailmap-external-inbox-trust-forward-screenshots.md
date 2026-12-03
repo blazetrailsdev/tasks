@@ -1,6 +1,6 @@
 ---
 title: "trailmap: screenshots of the External inbox's Trust and Forward states (follow-up to #190)"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null

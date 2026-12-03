@@ -1,6 +1,6 @@
 ---
 title: "rbObjClone's plain-data path wins back the CPU it lost when the descriptors went"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

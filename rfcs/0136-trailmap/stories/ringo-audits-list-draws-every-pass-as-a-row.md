@@ -1,7 +1,7 @@
 ---
 title: "ringo's Audits list draws every pass as a row; group on pass/passes from /audit-reports"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

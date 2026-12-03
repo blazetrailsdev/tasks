@@ -1,7 +1,7 @@
 ---
 title: "trailmap vendors trails#11027 and survives abandoned requests in production"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

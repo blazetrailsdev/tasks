@@ -1,7 +1,7 @@
 ---
 title: "An app's tsc passes over trails' published declarations without skipLibCheck"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

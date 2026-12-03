@@ -1,14 +1,14 @@
 ---
 title: "nokogiri-port-test-document-rb-1-remainder"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 9
 pr: null
 claim: null
 assignee: null

@@ -1,7 +1,7 @@
 ---
 title: "loofah-html4-document-and-fragment"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["html-sanitizer"]

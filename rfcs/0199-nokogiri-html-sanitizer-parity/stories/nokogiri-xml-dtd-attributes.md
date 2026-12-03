@@ -1,14 +1,14 @@
 ---
 title: "nokogiri-xml-dtd-attributes"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 8
 pr: null
 claim: null
 assignee: null

@@ -1,6 +1,6 @@
 ---
 title: "callbacks-catch-frame-per-run-callbacks-measurement"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

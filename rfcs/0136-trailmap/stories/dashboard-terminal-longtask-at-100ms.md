@@ -1,7 +1,7 @@
 ---
 title: "Dashboard with 3 open terminals hits a 101 ms long task against live ringo"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

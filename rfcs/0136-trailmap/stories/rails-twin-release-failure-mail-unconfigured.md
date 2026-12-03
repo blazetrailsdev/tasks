@@ -1,7 +1,7 @@
 ---
 title: "trailmap-rails: a failed release task mails nobody (no EMAIL/SMTP_ADDRESS, relay network not on the release container)"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: port the remaining test_c14n.rb tests"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps:
   - nokogiri-node-canonicalize-and-description
 deps-rfc: []
 est-loc: 220
-priority: null
+priority: 9
 pr: null
 claim: null
 assignee: null

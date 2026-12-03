@@ -1,14 +1,14 @@
 ---
 title: "Loofah.html5_document / scrub_html5_document shortcuts and their parse-and-scrub test"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 40
-priority: null
+priority: 6
 pr: null
 claim: null
 assignee: null

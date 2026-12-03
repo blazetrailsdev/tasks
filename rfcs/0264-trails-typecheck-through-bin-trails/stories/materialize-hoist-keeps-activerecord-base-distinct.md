@@ -1,6 +1,6 @@
 ---
 title: "materialize-model-declares: hoisting import() types must not collapse activerecord's Base onto an in-scope Base"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

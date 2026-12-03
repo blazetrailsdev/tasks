@@ -1,6 +1,6 @@
 ---
 title: "openapi-jbuilder-response-shape-from-builder-calls"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
