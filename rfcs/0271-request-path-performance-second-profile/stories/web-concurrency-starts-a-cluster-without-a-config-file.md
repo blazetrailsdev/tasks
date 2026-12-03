@@ -1,7 +1,7 @@
 ---
 title: "rackup: WEB_CONCURRENCY starts a cluster without a config file"
-status: ready
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode
 packages: ["rackup", "examples"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11044
+claim: "2026-12-03T13:00:15Z"
+assignee: "cluster-worker-memory-is-2-8x-a-puma-worker"
 blocked-by: null
 closed-reason: null
 ---

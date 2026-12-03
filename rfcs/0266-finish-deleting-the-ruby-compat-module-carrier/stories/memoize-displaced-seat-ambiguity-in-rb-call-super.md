@@ -1,6 +1,6 @@
 ---
 title: "memoize-displaced-seat-ambiguity-in-rb-call-super"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11046
+claim: "2026-12-03T13:26:45Z"
+assignee: "memoize-displaced-seat-ambiguity-in-rb-call-super"
 blocked-by: null
 closed-reason: null
 ---

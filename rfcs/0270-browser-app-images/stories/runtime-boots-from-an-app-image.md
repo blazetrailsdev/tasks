@@ -1,7 +1,7 @@
 ---
 title: "The browser runtime boots from an app image and writes files back to it"
-status: ready
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["browser-runtime"]
@@ -9,9 +9,9 @@ deps: [bake-playground-starter-images, sqlite-wasm-opfs-worker]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11047
+claim: "2026-12-03T13:26:38Z"
+assignee: "runtime-boots-from-an-app-image"
 blocked-by: null
 closed-reason: null
 ---

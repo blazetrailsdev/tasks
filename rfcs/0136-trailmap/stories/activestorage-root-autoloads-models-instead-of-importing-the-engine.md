@@ -1,6 +1,6 @@
 ---
 title: "activestorage root resolves its models on first access instead of importing the engine"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11045
+claim: "2026-12-03T13:16:52Z"
+assignee: "activestorage-root-autoloads-models-instead-of-importing-the-engine"
 blocked-by: null
 closed-reason: null
 ---
