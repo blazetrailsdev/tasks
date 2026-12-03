@@ -22,10 +22,10 @@ trails#10927 fixed `Blob.tableName` memoizing as `blobs` by making `packages/act
 
 ## Converged shape
 
-The root does not load the engine. Instead, the root no longer evaluates the engine's models when it is imported: `Blob`, `Attachment` and `VariantRecord` (and the other `app/models/active-storage/*` exports) are resolved on first access, the way Rails' autoload resolves them, so their class bodies run after `isolateNamespace` whatever the import order.
+The root does not load the engine. Importing the root memoizes no table name: `tableName` is computed on its first read (`activerecord/lib/active_record/model_schema.rb:260-262`), so the engine may load before or after the root, as long as it loads before the first read. In practice that read is `has_one_attached`'s `validate_global_service_configuration` (`activestorage/lib/active_storage/attached/model.rb:275`), the same moment Rails needs the engine.
 
 ## Acceptance criteria
 
 - `lib/index.ts` no longer imports `./engine.js`.
-- `test/root-import-before-engine.trails.test.ts` still passes under plain node, so `Blob.tableName` answers `active_storage_blobs`.
+- `test/root-import-before-engine.trails.test.ts` imports the root, then the engine, then reads `Blob.tableName`, and still passes under plain node, so `Blob.tableName` answers `active_storage_blobs`.
 - Importing the root without trailties loaded does not load `@blazetrails/trailties`.
