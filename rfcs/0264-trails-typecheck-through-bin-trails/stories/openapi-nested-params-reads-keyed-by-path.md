@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: nested params reads keyed by their full path"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

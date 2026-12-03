@@ -1,6 +1,6 @@
 ---
 title: "type-virtualization: a polymorphic belongs_to names activerecord's Base without the bare identifier"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

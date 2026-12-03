@@ -1,6 +1,6 @@
 ---
 title: "openapi: warn on a read of an unpermitted key off a permit result"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

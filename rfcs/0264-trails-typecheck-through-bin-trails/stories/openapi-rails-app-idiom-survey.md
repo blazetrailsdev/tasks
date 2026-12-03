@@ -1,6 +1,6 @@
 ---
 title: "Survey public Rails apps to rank the OpenAPI params and response stories"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

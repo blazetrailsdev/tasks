@@ -1,6 +1,6 @@
 ---
 title: "Let a Kernel#throw from a controller action pass actionpack's rescue layers"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-wiring
@@ -9,9 +9,9 @@ deps: ["port-kernel-catch-throw"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11043
+claim: "2026-12-03T12:41:43Z"
+assignee: "actionpack-rescue-paths-rethrow-kernel-throw"
 blocked-by: null
 closed-reason: null
 ---
