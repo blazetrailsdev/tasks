@@ -55,6 +55,7 @@ packages:
   - "vitest-matchers"
   - "raabro"
   - "html-sanitizer"
+  - "parity"
 clusters:
   - dispatch
   - guards
