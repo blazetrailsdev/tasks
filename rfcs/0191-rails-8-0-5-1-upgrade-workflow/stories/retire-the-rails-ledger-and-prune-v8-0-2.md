@@ -10,6 +10,7 @@ deps:
   - reread-the-recited-rails-citations-against-v8-0-5-1
   - document-the-minor-bump-runbook
   - mirror-the-v8-0-5-2-activerecord-test-schema-models-and-fixtures
+  - trailties-five-assertion-receipts-cite-no-ratified-section
 deps-rfc: []
 est-loc: 50
 priority: null
