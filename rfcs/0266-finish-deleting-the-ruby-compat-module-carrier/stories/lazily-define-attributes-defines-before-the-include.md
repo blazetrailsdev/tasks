@@ -3,9 +3,13 @@ title: "LazilyDefineAttributes defines its accessors before it is included"
 status: blocked
 updated: 2026-12-02
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
-cluster: no-ruling
+cluster: needs-ruling
 packages: [activemodel]
-deps: [module-subclasses-with-no-late-definitions-drop-the-carrier]
+deps:
+  [
+    module-subclasses-with-no-late-definitions-drop-the-carrier,
+    claude-md-records-live-include-rulings,
+  ]
 deps-rfc: []
 est-loc: 150
 priority: null
@@ -31,8 +35,8 @@ The port (`packages/activemodel/lib/validations/acceptance.ts:38`) `extends Modu
 ## Acceptance criteria
 
 - [ ] `LazilyDefineAttributes` does not extend `Module`. Its instance is a module by the shape `module-subclasses-with-no-late-definitions-drop-the-carrier` uses.
-- [ ] The accessors exist on the module before `include(klass, mod)` runs, and nothing is defined on the module or on `klass` by this code after `include()` returns. This is reordering, which CLAUDE.md § "A Ruby module is a JS object or a JS class" allows; it is not the write-through this RFC's open question 1 asks about.
-- [ ] If a definition turns out to be needed after the include, the story is `tasks block`ed on open question 1 and the PR does not work around it.
+- [ ] Accessors that can be defined before `include(klass, mod)` runs are on the module before it runs (reordering, which CLAUDE.md § "A Ruby module is a JS object or a JS class" allows).
+- [ ] The column-backed arm, where `define_on` must ask `klass.attribute_method?(name)` after the schema loads (`acceptance.rb:57-63`; trails#11015, `loading.test.ts` 'constants in app are autoloaded'), writes through to `klass`'s prototype under RFC 0266's question 1 ruling: it skips a name the class already answers, and seats `super` with `rbSeatSuper`. The copied accessor never shadows the generated reader.
 - [ ] `matches`, `defineOn` and `equals` stay methods of the class, so they are the module's singleton methods and are not copied onto the model.
 - [ ] `includedModules(klass)` still finds an equal module through `equals`, so a second `validates_acceptance_of` with the same attributes does not include twice.
 - [ ] The eager definition keeps its existing receipt, or the story records why Rails' lazy arm cannot be ported.

@@ -8,6 +8,7 @@ packages: [ruby-compat]
 deps:
   - activemodel-activesupport-module-super-inlined-into-includers
   - activerecord-module-super-and-live-include-sites
+  - claude-md-records-live-include-rulings
 deps-rfc: []
 est-loc: null
 priority: 9
@@ -49,6 +50,16 @@ The `instanceof Module` checks in activesupport (`class-attribute.ts`, `delegati
 
 ## Acceptance criteria
 
-- Each site above is converted under a repo-owner ruling for live includes (no carrier, no
-  includer list), or closed by the story already named for it.
+- Each site is converted under RFC 0266's rulings (no carrier, no includer list), or closed by
+  the story already named for it:
+  - `GeneratedAttributeMethods`, `generatedAssociationMethods`, `EnumMethods`, the store
+    accessors and the encrypted-attribute accessors (one owner): write through to the single
+    includer's prototype, skipping a name the class already answers, `super` seated by
+    `rbSeatSuper` (question 1).
+  - `GeneratedRelationMethods`: stops generating; a delegated call answers through the
+    Relation Proxy's miss path (question 2, option C).
+  - `Marshalling::Methods`: either the alias is fixed before `Base` includes it, with a later
+    `format_version=` a permanent limit, or `marshal_dump` reads the format version at call
+    time. The implementer picks whichever passes `marshalling_test.rb`'s ports, and the PR
+    body records which (question 2, option B).
 - No `new Module` / `superMethod` remains in activemodel, activesupport or activerecord.

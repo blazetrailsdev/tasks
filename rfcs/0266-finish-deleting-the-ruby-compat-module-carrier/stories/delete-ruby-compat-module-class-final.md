@@ -16,7 +16,15 @@ deps:
     "did-you-mean-drop-ruby-compat-module-class",
     "i18n-drop-ruby-compat-module-class",
     "msgpack-drop-ruby-compat-module-class",
-    "ruby-compat-module-super-and-live-include-owner-decision",
+    "live-include-module-sites-after-module-super-conversion",
+    "generated-attribute-methods-without-live-include",
+    "actionpack-renderers-and-rendering-chain-without-live-include",
+    "collector-mime-methods-fixed-before-the-include",
+    "routing-url-for-and-collector-plain-modules",
+    "actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier",
+    "lazily-define-attributes-defines-before-the-include",
+    "module-subclasses-with-no-late-definitions-drop-the-carrier",
+    "deprecated-constant-proxy-drops-the-carrier",
   ]
 deps-rfc: []
 est-loc: 600
