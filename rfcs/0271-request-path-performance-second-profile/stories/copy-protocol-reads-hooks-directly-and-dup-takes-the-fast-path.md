@@ -1,6 +1,6 @@
 ---
 title: "rbObjClone/rbObjDup read the copy hooks directly, and rbObjDup takes the plainIvars fast path"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework

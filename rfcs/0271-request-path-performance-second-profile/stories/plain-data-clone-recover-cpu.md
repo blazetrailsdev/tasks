@@ -1,6 +1,6 @@
 ---
 title: "rbObjClone's plain-data path wins back the CPU it lost when the descriptors went"
-status: ready
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11060
+claim: "2026-12-03T18:16:54Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
 blocked-by: null
 closed-reason: null
 ---

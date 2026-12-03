@@ -1,6 +1,6 @@
 ---
 title: "The playground editor edits an app through the runtime"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null

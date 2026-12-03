@@ -1,6 +1,6 @@
 ---
 title: "Loading records skips the serialized-attribute walk for a model with no async coder"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework

@@ -1,6 +1,6 @@
 ---
 title: "Vendor warden 1.2.9 and create @blazetrails/warden, registered and parity-enrolled"
-status: claimed
+status: in-progress
 updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-setup
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
+pr: trails#11059
 claim: "2026-12-03T17:56:38Z"
 assignee: "warden-package-setup"
 blocked-by: null

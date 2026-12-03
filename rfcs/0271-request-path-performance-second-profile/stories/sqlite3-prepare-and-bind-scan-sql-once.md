@@ -1,6 +1,6 @@
 ---
 title: "sqlite3: prepare and bind scan a statement's SQL once"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: sqlite-driver

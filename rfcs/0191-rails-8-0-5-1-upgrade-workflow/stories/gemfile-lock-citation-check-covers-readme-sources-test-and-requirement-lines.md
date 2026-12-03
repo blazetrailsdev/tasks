@@ -1,6 +1,6 @@
 ---
 title: "The Gemfile.lock citation check covers vendor/README.md, vendor/sources.test.ts and requirement lines"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

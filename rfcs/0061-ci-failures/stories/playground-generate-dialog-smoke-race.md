@@ -1,6 +1,6 @@
 ---
 title: "playground-generate-dialog-smoke-race"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "sqlite3: a statement reads its column metadata from the driver once"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: sqlite-driver

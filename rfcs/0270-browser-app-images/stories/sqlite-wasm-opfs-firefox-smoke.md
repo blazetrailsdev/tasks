@@ -1,6 +1,6 @@
 ---
 title: "sqlite-wasm-opfs-firefox-smoke"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
