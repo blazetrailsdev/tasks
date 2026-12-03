@@ -1,7 +1,7 @@
 ---
 title: "Loading records skips the serialized-attribute walk for a model with no async coder"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [activerecord]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 90
 priority: null
 pr: null
-claim: "2026-12-02T19:06:59Z"
-assignee: "serialized-attribute-load-skips-models-without-async-coders"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

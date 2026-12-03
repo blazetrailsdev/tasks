@@ -1,7 +1,7 @@
 ---
 title: "sqlite3: a statement reads its column metadata from the driver once"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: sqlite-driver
 packages: [sqlite3]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: "2026-12-02T18:44:04Z"
-assignee: "sqlite3-statement-metadata-reads-columns-once"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

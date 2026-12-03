@@ -1,6 +1,6 @@
 ---
 title: "materialize-model-declares-drift-over-test-models"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11042
+claim: "2026-12-03T11:11:45Z"
+assignee: "materialize-model-declares-drift-over-test-models"
 blocked-by: null
 closed-reason: null
 ---

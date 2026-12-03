@@ -1,7 +1,7 @@
 ---
 title: "sqlite3: prepare and bind scan a statement's SQL once"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: sqlite-driver
 packages: [sqlite3]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-12-02T19:06:50Z"
-assignee: "sqlite3-prepare-and-bind-scan-sql-once"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Four request-path sites at about half a percent of CPU each are fixed or filed"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [actionpack, activerecord, activemodel, ruby-compat]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: "2026-12-02T19:07:02Z"
-assignee: "triage-half-percent-request-path-costs"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

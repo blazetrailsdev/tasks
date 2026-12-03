@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc openapi: rescueFrom handlers and rescue_responses contribute error responses"
-status: ready
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: ["trails-tsc"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11042
+claim: "2026-12-03T11:11:45Z"
+assignee: "materialize-model-declares-drift-over-test-models"
 blocked-by: null
 closed-reason: null
 ---
