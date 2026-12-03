@@ -207,18 +207,17 @@ trails and vice versa; the encryptor story adds a fixed-hash cross-check.
 
 ## Open questions
 
-1. **Reactivate RFC 0220.** Its stories are `draft` under a `postponed` RFC and
-   never reach the queue. Recommendation: `pnpm tasks rfc-status
-0220-warden-gem-port active` when this RFC goes active.
-2. **Mongoid / MongoMapper / DataMapper rows permanent?** Recommendation: yes,
-   as Trilogy's are; the close-out story records them.
-3. **OmniAuth.** `lib/devise/omniauth.rb` raises unless `OmniAuth` is loaded;
-   `omniauth/url_helpers.rb`, `models/omniauthable.rb` and
-   `OmniauthCallbacksController` do not need it. Options: (a) port the
-   gem-independent files and make `omniauth.rb` / `omniauth/config.rb`
-   permanent rows; (b) file an omniauth gem port as its own RFC. Recommendation:
-   (a) now, (b) only on demand. `devise-omniauth` assumes (a).
+All resolved by the operator on 2026-12-03:
+
+1. **Reactivate RFC 0220.** Yes: 0220 is active alongside this RFC.
+2. **Mongoid / MongoMapper / DataMapper rows.** Permanent, as Trilogy's are:
+   orm_adapter's three non-AR adapters and their specs, devise's
+   `orm/mongoid.rb`, `generators/mongoid/` and `test/rails_app/app/mongoid/**`.
+   `devise-parity-closeout` records them as permanent unported-files rows.
+3. **OmniAuth.** Deferred: OmniAuth support comes later. `devise-omniauth`
+   stays blocked until then, and the close-out does not wait on it.
 
 ## Changelog
 
 - 2026-12-02: initial RFC
+- 2026-12-03: open questions resolved by the operator

@@ -34,6 +34,6 @@ RFC § Verification. Last story of the RFC.
 ## Acceptance criteria
 
 - `pnpm parity:api` and `parity:test` at 100% for all three packages, less
-  only rows the operator ruled permanent (Open questions 2 and 3), recorded as
+  the Mongoid / MongoMapper / DataMapper rows ruled permanent (Open question 2) and the OmniAuth files deferred with `devise-omniauth` (Open question 3), recorded as
   permanent unported-files rows.
 - Any residual gap filed as a story against this RFC before closing.
