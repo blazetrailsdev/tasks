@@ -4,11 +4,11 @@ status: blocked
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
-packages: []
+packages: ["website", "browser-runtime"]
 deps:
   - share-signaling-endpoint-and-turn
 deps-rfc: []
-est-loc: null
+est-loc: 600
 priority: null
 pr: null
 claim: "2026-12-04T11:16:26Z"
