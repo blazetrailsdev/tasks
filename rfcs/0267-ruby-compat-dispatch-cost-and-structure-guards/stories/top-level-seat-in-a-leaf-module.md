@@ -1,6 +1,6 @@
 ---
 title: "top-level-seat-in-a-leaf-module"
-status: ready
+status: claimed
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-03T20:56:39Z"
+assignee: "method-send-row-after-reader-cache-is-remeasured"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trails CLAUDE.md records RFC 0266's live-include rulings"
-status: ready
+status: done
 updated: 2026-12-03
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11065
+claim: "2026-12-03T20:11:37Z"
+assignee: "claude-md-records-live-include-rulings"
 blocked-by: null
 closed-reason: null
 ---
