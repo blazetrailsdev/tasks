@@ -1,0 +1,30 @@
+---
+title: "devise: port lib/devise/rails/routes.rb (devise_for, devise_scope, authenticate)"
+status: draft
+updated: 2026-12-02
+rfc: "0000-devise-gem-port"
+cluster: devise-core
+packages: ["devise", "actionpack"]
+deps: [devise-mapping-and-models-dsl]
+deps-rfc: []
+est-loc: 650
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC § Design 2. `vendor/devise/v5.0.4/lib/devise/rails/routes.rb` (514): reopens
+`ActionDispatch::Routing::RouteSet#finalize!` and `Mapper` with
+`devise_for`, `devise_scope`, `authenticate`, `authenticated`,
+`unauthenticated`, and the `devise_session` / `devise_password` /
+… route builders.
+
+## Acceptance criteria
+
+- File ported; methods installed on actionpack's `Mapper` by `include()`.
+- `parity:api` row at 100%; tests land in `devise-routes-test`.

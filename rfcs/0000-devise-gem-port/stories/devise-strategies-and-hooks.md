@@ -1,0 +1,29 @@
+---
+title: "devise: port Devise::Strategies and the Warden hooks"
+status: draft
+updated: 2026-12-02
+rfc: "0000-devise-gem-port"
+cluster: devise-core
+packages: ["devise", "warden"]
+deps: [devise-mapping-and-models-dsl, port-warden-strategies, port-warden-hooks]
+deps-rfc: []
+est-loc: 500
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`vendor/devise/v5.0.4/lib/devise/strategies/{base,authenticatable,database_authenticatable,rememberable}.rb`
+(22 + 178 + 31 + 67) subclass `Warden::Strategies::Base`.
+`lib/devise/hooks/*.rb` (activatable, csrf*cleaner, forgetable, lockable,
+proxy, rememberable, timeoutable, trackable) register `Warden::Manager.after*\*`callbacks;`lib/devise/rails/warden_compat.rb`reopens`Warden::SessionSerializer`.
+
+## Acceptance criteria
+
+- All files ported; strategies registered with `Warden::Strategies.add`.
+- Covered by the integration stories; `parity:api` rows at 100%.

@@ -1,0 +1,29 @@
+---
+title: "responders: port the responders:install and responders_controller generators"
+status: draft
+updated: 2026-12-02
+rfc: "0000-devise-gem-port"
+cluster: responders
+packages: ["responders", "trailties"]
+deps: [responders-package-setup]
+deps-rfc: []
+est-loc: 220
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`vendor/responders/v3.2.1/lib/generators/responders/install_generator.rb` (49) and
+`lib/generators/rails/responders_controller_generator.rb` (25) plus
+templates. Generator namespaces are kebab-case
+(`responders:install`, `responders-controller`) per CLAUDE.md casing.
+
+## Acceptance criteria
+
+- Both generators ported onto trailties' generator base; templates ship as TS.
+- A trails test runs each generator into a tmp app and asserts the files.
