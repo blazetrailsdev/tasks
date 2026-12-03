@@ -1,0 +1,273 @@
+---
+rfc: "0000-public-launch"
+title: "Public launch: Rails 8.1 parity, a launch-ready website, playground and OpenAPI, and the announcement"
+status: draft
+created: 2026-12-03
+updated: 2026-12-03
+owner: "@deanmarano"
+packages:
+  - website
+  - trails-tsc
+  - trailties
+  - activerecord
+  - activesupport
+  - actionpack
+  - parity
+clusters:
+  - parity
+  - surfaces
+  - release
+  - announce
+related-rfcs:
+  - "0191-rails-8-0-5-1-upgrade-workflow"
+  - "0261-typed-json-openapi"
+  - "0270-browser-app-images"
+  - "0248-trailties-parity-100"
+  - "0264-trails-typecheck-through-bin-trails"
+---
+
+<!-- Unnumbered until merge -->
+
+# RFC — Public launch
+
+## Summary
+
+Launch trails publicly: a faithful TypeScript port of Rails, at the **latest
+Rails release**, with a website, a browser playground and a generated OpenAPI
+document good enough that a stranger arriving from Hacker News can try it in
+one click and read the honest state of every package. This RFC defines the
+launch bar, sorts every open RFC into "before launch" and "after launch", owns
+the handful of launch-only stories, and carries draft copy for Hacker News,
+Reddit and a message to DHH.
+
+## Motivation
+
+The port is already further along than anything comparable (README parity
+snapshot, 2026-12-03):
+
+| Measure                                    | Value                 |
+| ------------------------------------------ | --------------------- |
+| Data layer (AR + ActiveModel + Arel) tests | 10716 / 10741 (99.8%) |
+| Data layer methods                         | 8859 / 8864 (99.9%)   |
+| All Rails methods, every package           | 26987 / 28857 (93.5%) |
+| All Rails tests, every package             | 29100 / 33891 (85.9%) |
+
+But the source of truth is `v8.0.5.2`, and the 8.0 line is at the end of its
+maintenance window. The highest Rails tag on 2026-12-03 is **`v8.1.4.1`**
+(`git ls-remote --tags https://github.com/rails/rails.git 'v8.*'`; no `v8.2*`
+tag exists). Launching on 8.0 invites the first comment being "it's a version
+behind". RFC 0191 § 8 measured the 8.1 bump from 8.0.2: 728 drifted and 125
+stale pins in 288 files, 1,239 tests added, 13 gates red at the flip. That is
+the largest single piece of pre-launch work and it is not yet an RFC.
+
+## Design
+
+### 1. The launch bar
+
+Launch happens when all of these hold on `main`:
+
+1. **Rails parity at the latest release.** `vendor/rails` is at the highest
+   8.1 tag (re-resolved on the day; `v8.1.4.1` today), the bump ledger
+   (`packages/parity/lib/bump-ledger/rails.json`) is empty, and the data layer
+   is back at ≥ 99.5% methods and tests. Every other package is at or above
+   its 8.0.5.2 figure.
+2. **Website.** blazetrails.dev has a getting-started path that ends in a
+   running app in under five minutes (`npx trails new`, `bin/dev`), the parity
+   snapshot table rendered live from the parity outputs, a "what does not
+   work" page listing every `PERMANENT` deviation class in CLAUDE.md in plain
+   words, and package pages for every published package.
+3. **Playground.** `/playground/` boots Bookshelf in Chromium, Firefox and
+   WebKit, `playground:smoke` runs in CI on all three, an app can be shared by
+   URL (RFC 0270's fork/export), and the cold boot on a mid-range laptop is
+   measured and stated on the page.
+4. **OpenAPI.** RFC 0261 is closed; its two follow-ons
+   (`api-docs-in-rails-info`, `typed-fetch-helpers-for-stimulus`) ship, and
+   one example app (Bookshelf) serves its generated document at a stable path,
+   linked from the website.
+5. **Packages.** Every package the website lists is published to npm at one
+   coordinated version, installs cleanly into an empty directory, and
+   `trails new` → `scaffold` → `db:migrate` → request works on SQLite,
+   PostgreSQL and MariaDB from the published tarballs, not the workspace.
+6. **No red.** RFC 0061 (CI failures) has no open story at p1.
+
+### 2. Triage of every open RFC (2026-12-03)
+
+Open-story counts are approximate (`tasks list --rfc <id>`).
+
+**Must finish before launch (blocking):**
+
+| RFC                                       | Why                                                                                                                                  |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 0191 Rails 8.0.5.2 upgrade workflow (~43) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it. |
+| _Rails 8.1 upgrade_ (not yet written)     | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                  |
+| 0270 Browser app images (~7)              | Playground sharing and the Firefox OPFS smoke (bar item 3).                                                                          |
+| 0061 CI failures (~93)                    | Bar item 6: p1 stories only.                                                                                                         |
+| 0271 Request-path performance (~18)       | A launch draws benchmarks; the measured hot spots should be gone before someone else measures them.                                  |
+
+**Should finish before launch (the gaps a reader will see first in the table):**
+
+| RFC                                         | Why                                                                                                          |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 0248 trailties 100% (~79)                   | trailties tests are 28.1%: the lowest-looking row of a framework package, and `trails new` lives there.      |
+| 0264 Type checking through bin/trails (~49) | The typed-models story is the headline differentiator over every other Node framework.                       |
+| 0231 tzinfo to parity (~25)                 | tzinfo at 5.2% tests drags the overall figure and every time-zone bug report lands on it.                    |
+| 0199 Nokogiri / html-sanitizer (~45)        | actiontext (19.8% tests) is blocked behind it; either finish both or label actiontext "preview" on the site. |
+
+**After launch (does not affect the bar):** the standing convergence buckets
+(0123, 0141, 0142, 0154, 0158, 0189) and the tooling RFCs (0025, 0082, 0097,
+0125, 0127, 0156, 0185, 0206, 0272) keep running; trailmap and fleet tooling
+(0136, 0143, 0200, 0210, 0232, 0233) and repo process (0091, 0253) are
+internal; new gem ports (0220 warden, 0273 devise, 0250 web-console, 0262
+Campfire, 0265 Azure, 0268 jwt, 0195 msgpack rig) and the editor plugin
+(0035) and app-parity tool (0263) are good second-week announcements, not
+launch requirements. 0266 / 0267 (ruby-compat carrier and dispatch cost) are
+after launch unless 0271's profile names them.
+
+Devise (0273, with warden 0220) is the one judgement call: "how do I log
+users in" is the second question on any Rails-alternative thread. See Open
+question 2.
+
+### 3. Launch sequence
+
+1. Merge this RFC; activate it with 0191's last story.
+2. Land the 8.1 RFC and its burn-down (the long pole; RFC 0191 sized the 8.0
+   bump at roughly a third of 8.1's work).
+3. In parallel: website, playground, OpenAPI and packaging stories here.
+4. Dry run: a fresh machine, the website's getting-started page only,
+   timed. Fix what breaks.
+5. Publish npm packages; tag the release.
+6. Post (§ 4), Tuesday–Thursday, 08:00–10:00 US Eastern, HN first, Reddit two
+   hours later, the DHH message after the HN post has comments to point at.
+   The owner stays on the threads for the first six hours.
+
+### 4. Announcement drafts
+
+Final copy is story `launch-announcement-copy`: numbers below are refreshed
+on the day from the parity outputs, never typed by hand. Posts are sent by
+the owner from their own accounts.
+
+#### Hacker News (Show HN)
+
+> **Show HN: Trails – a line-by-line TypeScript port of Rails 8.1**
+>
+> Trails is Rails, ported to TypeScript method by method: ActiveRecord, Arel,
+> ActionPack, ActionView, ActiveJob, ActionCable, ActionMailer,
+> ActiveStorage, railties and the gems they depend on (rack, thor, mail,
+> i18n, zeitwerk…). The goal is not "inspired by Rails". It is that a Rails
+> developer reading the source recognises the same method, with the same
+> name, the same branches and the same error messages.
+>
+> We measure that instead of claiming it. Every Ruby method in the vendored
+> Rails 8.1.x tree is matched to its TypeScript counterpart, and every Rails
+> test case to a ported test of the same name. Today the data layer is at
+> 99.x% of Rails' methods and 99.x% of its tests; across every package it is
+> XX% of methods and XX% of tests. The table, and a page listing what can't
+> be ported and why (Ruby's mutable strings, runtime method visibility,
+> `fork`), are on the site.
+>
+> Things that fell out of doing it this way:
+>
+> - Models need no attribute declarations: the type checker reads
+>   `db/schema.ts`, the way `db:migrate` dumps it.
+> - `render json:` is typed, and an OpenAPI document is generated from those
+>   types.
+> - The whole framework runs in a browser tab on SQLite/WASM. The playground
+>   boots a full app, with migrations, a console and the Rails log, with no
+>   server: (playground link)
+> - It runs on SQLite, PostgreSQL and MariaDB, on Node, in a Cloudflare
+>   Worker, on Lambda and in Electron.
+>
+> It is MIT licensed. I would love to hear from Rails people about where it
+> doesn't feel like Rails, and from TypeScript people about where it doesn't
+> feel like TypeScript.
+>
+> Site: <https://blazetrails.dev> · Code: <https://github.com/blazetrailsdev/trails>
+
+#### Reddit
+
+Post to r/rails first (the audience that can judge fidelity), then
+r/typescript and r/node with the second variant two hours later. Not
+r/programming on day one.
+
+> **r/rails — I ported Rails 8.1 to TypeScript, method by method, and
+> measured how close it is**
+>
+> For the last N months I've been porting Rails to TypeScript with one rule:
+> if a Rails dev can't recognise it as the same method, it's a bug. Same
+> names, same branches, same error messages, same tests: we port Rails' own
+> test suite and count how many of its test cases pass.
+>
+> Current numbers against Rails 8.1.x: ActiveRecord XX% of tests, the data
+> layer as a whole 99.x%, everything XX%. What's not there yet, and what
+> can't be (mutable strings, runtime `private`), is listed on the site,
+> because you'll find it anyway.
+>
+> You can try a full app in your browser, no install: (playground link).
+>
+> What I'd most like from this sub: open something you know well
+> (`has_many :through`, `ActionController::Parameters`, Zeitwerk) and tell me
+> where it reads wrong.
+
+Second variant:
+
+> **r/typescript / r/node variant — Rails' full stack in TypeScript, with
+> models typed from your schema and OpenAPI from your `render json:`**
+>
+> (Lead with schema-typed models, the typed JSON → OpenAPI path and the
+> in-browser playground; mention the Rails-test parity numbers second.)
+
+#### x.com message to DHH
+
+Kept short, no ask beyond a look, sent after the HN post is live:
+
+> Hi David. I've spent the last year porting Rails to TypeScript as
+> faithfully as I could: same methods, same names, same tests. It's at
+> Rails 8.1, ~99.x% of ActiveRecord's own test suite, and it runs a full app
+> in a browser tab: (playground link). It exists because I think Rails'
+> design is the best one going and JS developers deserve to work in it. No
+> ask, just wanted you to see it. Thanks for Rails.
+
+## Non-goals
+
+- Porting anything in this RFC. Parity work stays in the 8.1 RFC and the
+  package buckets; this RFC only owns launch-only stories.
+- Paid promotion, a launch video, or Product Hunt.
+- 100% everywhere. The bar is "latest Rails, honest table", not zero gaps.
+
+## Alternatives considered
+
+- **Launch on 8.0.5.2 now, upgrade after.** Faster by the length of the 8.1
+  burn-down, but "a version behind" becomes the top comment and 8.0 leaves
+  security support soon. Rejected.
+- **Wait for 100% on every package.** trailties tests, tzinfo and actiontext
+  alone are months; the parity table already tells the truth about them.
+  Rejected.
+
+## Rollout
+
+Stories in order: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC) →
+`launch-website-getting-started-and-limits`, `launch-playground-three-browser-ci`,
+`launch-openapi-on-bookshelf`, `launch-npm-publish-dry-run` in parallel →
+`launch-fresh-machine-dry-run` → `launch-announcement-copy`.
+
+## Verification
+
+The bar in § 1, each item checked in `launch-fresh-machine-dry-run` and
+recorded in that story's PR.
+
+## Open questions
+
+1. **8.1.4.1 or whatever is newest on the day?** Recommendation: freeze the
+   target when the 8.1 RFC is written, and take a later 8.1 patch only if it
+   is a security release.
+2. **Is devise (0273 + warden 0220) a launch requirement?** Recommendation:
+   no, but have it in progress and say so in the post; authentication is the
+   first question asked.
+3. **Version number.** Recommendation: `1.0.0-rc.1` for the launch, matching
+   that the API is Rails' and therefore stable, while signalling gaps remain.
+4. **Is actiontext labelled "preview" or held back?** Recommendation: label
+   it, with its row in the table.
+
+## Changelog
+
+- 2026-12-03: drafted.
