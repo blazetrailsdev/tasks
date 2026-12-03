@@ -1,13 +1,13 @@
 ---
-title: "trails-server-keeps-idle-connections-as-long-as-puma"
+title: "rackup: trails server keeps an idle connection open as long as Puma does"
 status: draft
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
-cluster: null
-packages: []
+cluster: cluster-mode
+packages: ["rackup", "trailties"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null

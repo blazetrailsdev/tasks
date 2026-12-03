@@ -1,13 +1,13 @@
 ---
-title: "garbage-promoted-every-scavenge-stalls-the-event-loop-every-five-seconds"
+title: "Garbage promoted at every scavenge stalls the event loop every five seconds"
 status: draft
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
-cluster: null
-packages: []
+cluster: framework
+packages: ["sqlite3", "rackup", "examples"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 250
 priority: null
 pr: null
 claim: null
