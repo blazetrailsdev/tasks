@@ -58,7 +58,8 @@ Each story picks a ruby-compat area and repeats the trails#11066 loop:
 A divergence whose fix exceeds about 150 LOC, or that needs new generated
 tables, is not fixed inside the area story. It gets its own story in this RFC's
 `divergences` cluster (as `grapheme-clusters-port-mri-grapheme-rules` does), and
-the area story's spec records the case as a known gap until that story lands.
+the area story's spec records the case with a `CONVERGEABLE <story-id>`
+receipt (see "Permanent gaps") until that story lands.
 This bounds each area story to its specs and small fixes.
 
 ### Statuses that are not divergences
@@ -84,13 +85,17 @@ converge. For example, `Regexp.escape` deliberately leaves `-`, `#` and space
 unescaped, because those escapes are invalid under a `u`-flagged JS pattern.
 A spec records each such case in a `permanent` field: a list of
 `{ match, receipt }` entries. `match` is a predicate over the input, and
-`receipt` is `PERMANENT <citation>`, where the citation is a trails CLAUDE.md
-section or a dated operator ruling. The receipt is ratified by that section or
-ruling, never by the spec author alone. The fuzzer reports a matched case as
-`permanent`, counts it apart from mismatches, and `run` does not fail on it. A
-receipt that no case matches any longer is reported as stale. This is the one
-place a spec may accept a divergence. A spec story adds no entry that the
-operator has not ruled on.
+`receipt` takes one of trails' two receipt shapes:
+
+- `PERMANENT <citation>`: the citation is a trails CLAUDE.md section or a
+  dated operator ruling, which ratifies the receipt. The spec author alone
+  never does.
+- `CONVERGEABLE <story-id>`: the story is a split-off story in this RFC's
+  `divergences` cluster, and the entry is deleted in the PR that lands it. The fuzzer reports a matched case as
+  `permanent`, counts it apart from mismatches, and `run` does not fail on it. A
+  receipt that no case matches any longer is reported as stale. This is the one
+  place a spec may accept a divergence. A spec story adds no `PERMANENT` entry that the
+  operator has not ruled on.
 
 ### Unicode version
 
@@ -148,4 +153,4 @@ shows the match rate per spec over time.
 
 - 2026-12-03: initial RFC.
 - 2026-12-03: operator ruling: Float results are not boxed; `int_float` is a permanent JS-representation status, and the boxed-Float story is dropped.
-- 2026-12-03: review: added permanent gaps, the coverage report, the split rule for large fixes, and Set and Struct specs.
+- 2026-12-03: review: added permanent gaps (`PERMANENT` / `CONVERGEABLE` receipts), the coverage report, the split rule for large fixes, and Set and Struct specs.

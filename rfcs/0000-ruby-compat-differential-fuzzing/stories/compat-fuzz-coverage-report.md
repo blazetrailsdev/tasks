@@ -29,7 +29,7 @@ are the inventory. A spec names its function in its `ts` call
 
 - [ ] `pnpm compat:fuzz coverage` lists each cited ruby-compat export, whether a spec calls it, and per-file totals.
 - [ ] A committed exclusion list (`fuzz/coverage-exclude.json`) holds exports that cannot be fuzzed (I/O, threads, process, sockets), each with a one-line reason. It is only-shrink.
-- [ ] A spec accepts a `permanent: [{ match, receipt }]` field (RFC "Permanent gaps"). A matched case reports as `permanent` and does not fail `run`, and an unmatched receipt reports as stale. `regexp-escape`'s `- # space` strip moves into this field.
+- [ ] A spec accepts a `permanent: [{ match, receipt }]` field (RFC "Permanent gaps"). Each receipt is `PERMANENT <citation>` or `CONVERGEABLE <story-id>`, and any other shape is refused. A matched case reports as `permanent` and does not fail `run`. An unmatched receipt, or a `CONVERGEABLE` one naming a closed story, reports as stale. `regexp-escape`'s `- # space` strip moves into this field.
 - [ ] The README of this RFC states the uncovered count once this story lands.
 
 ## Verification
