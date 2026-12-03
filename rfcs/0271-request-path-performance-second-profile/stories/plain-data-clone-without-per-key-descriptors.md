@@ -1,7 +1,7 @@
 ---
 title: "rbObjClone's plain-data path stops allocating a descriptor and a closure per key"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [ruby-compat]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: "2026-12-02T19:06:53Z"
-assignee: "plain-data-clone-without-per-key-descriptors"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: warn on params reads that land in no parameter or body"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

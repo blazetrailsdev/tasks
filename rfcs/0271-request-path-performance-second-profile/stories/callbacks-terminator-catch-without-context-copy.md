@@ -1,7 +1,7 @@
 ---
 title: "The callbacks terminator's catch(:abort) stops copying the async context per callback"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [ruby-compat, activesupport]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-12-02T19:06:56Z"
-assignee: "callbacks-terminator-catch-without-context-copy"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
