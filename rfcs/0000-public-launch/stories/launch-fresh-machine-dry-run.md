@@ -13,6 +13,13 @@ deps:
     launch-openapi-on-bookshelf,
     launch-npm-publish-dry-run,
     launch-campfire-in-the-playground,
+    launch-readme-framework-packages,
+    launch-readme-web-and-runtime-packages,
+    launch-readme-format-and-system-packages,
+    launch-readme-tooling-packages,
+    launch-license-notices,
+    launch-security-policy,
+    launch-agents-md,
   ]
 deps-rfc: []
 est-loc: 100
@@ -26,10 +33,10 @@ closed-reason: null
 
 ## Context
 
-RFC § 1 lists eight bar items. This is the one story that checks all of them together, after the 8.1, surfaces and Campfire lines have all landed, from a machine that has never seen the repo.
+RFC § 1 lists nine bar items. This is the one story that checks all of them together, after the 8.1, surfaces and Campfire lines have all landed, from a machine that has never seen the repo.
 
 ## Acceptance criteria
 
-- [ ] A fresh container with only Node and pnpm follows the website from the landing page. Each of the eight bar items is checked, with timings and the commands run, in the PR body.
+- [ ] A fresh container with only Node and pnpm follows the website from the landing page. Each of the nine bar items is checked, with timings and the commands run, in the PR body.
 - [ ] A failure whose fix is under 50 lines is fixed in this PR. A larger one becomes a new story in this RFC, and this story is blocked on it.
 - [ ] Re-run once those stories land; the story closes on a run where every bar item passes.

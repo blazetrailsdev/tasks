@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC § 4, "dean.is blog post", gives the title and the seven-part outline. The HN and Reddit posts link to it.
+RFC § 5, "dean.is blog post", gives the title and the seven-part outline. The HN and Reddit posts link to it.
 
 ## Acceptance criteria
 

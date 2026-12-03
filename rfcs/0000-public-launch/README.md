@@ -14,11 +14,53 @@ packages:
   - activesupport
   - actionpack
   - parity
+  - actioncable
+  - actionmailbox
+  - actionmailer
+  - actiontext
+  - actionview
+  - activejob
+  - activemodel
+  - activestorage
+  - addressable
+  - arel
+  - date
+  - geared-pagination
+  - globalid
+  - i18n
+  - jbuilder
+  - listen
+  - mail
+  - msgpack
+  - mysql2
+  - nokogiri
+  - pg
+  - rack
+  - rackup
+  - rake
+  - ruby-compat
+  - scripts
+  - solid-cable
+  - solid-cache
+  - solid-queue
+  - sqlite3
+  - stimulus
+  - thor
+  - tsc-core
+  - tse-compiler
+  - turbo
+  - tzinfo
+  - vite-assets
+  - vite-trails
+  - vitest-matchers
+  - web-push
+  - zeitwerk
 clusters:
   - parity
   - surfaces
   - release
   - announce
+  - packaging
 related-rfcs:
   - "0191-rails-8-0-5-1-upgrade-workflow"
   - "0261-typed-json-openapi"
@@ -119,7 +161,10 @@ Launch happens when all of these hold on `main`:
    `share-a-running-app-view-peer-to-peer`). There is no hosted public
    instance, so there is nothing to moderate.
 
-Only these eight items gate launch. The "should finish" tier in § 2 does not.
+9. **Package readiness.** Every published package passes the checklist in
+   § 4, enforced by a CI gate in trails (`launch-package-readiness-gate`).
+
+Only these nine items gate launch. The "should finish" tier in § 2 does not.
 
 ### 2. Triage of every open RFC (2026-12-03)
 
@@ -172,11 +217,78 @@ question 2.
 4. Dry run: a fresh machine, the website's getting-started page only,
    timed. Fix what breaks.
 5. Publish npm packages; tag the release.
-6. Publish the dean.is post, then post (§ 4), Tuesday–Thursday, 08:00–10:00 US Eastern, HN first, Reddit two
+6. Publish the dean.is post, then post (§ 5), Tuesday–Thursday, 08:00–10:00 US Eastern, HN first, Reddit two
    hours later, the DHH message after the HN post has comments to point at.
    The owner stays on the threads for the first six hours.
 
-### 4. Announcement drafts
+### 4. Package readiness checklist
+
+Measured on 2026-12-03 over the 71 packages without `"private": true`
+(`browser-runtime`, `parity` and `website` are private):
+
+| Item                                  | Today                                                                 |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| `README.md`                           | 16 / 71                                                               |
+| `LICENSE`                             | 12 / 71                                                               |
+| `LICENSE` carries the upstream notice | 1 / 71 (rack-cors); `actionpack/LICENSE` names only trails, not Rails |
+| `AGENTS.md`                           | 0 / 71                                                                |
+| `SECURITY.md`                         | 0 / 71 (none at the root either)                                      |
+
+Every published package must have:
+
+1. **`README.md`, rewritten from scratch to one template.** The sections are:
+   - what it is, and the Rails file or gem it ports, with the vendored version
+   - install
+   - a minimal example
+   - its parity row, generated from the parity outputs
+   - what does not port, linking the website page
+   - the licence
+
+   The existing READMEs are replaced, not edited.
+
+2. **`LICENSE` with every copyright notice it owes.** A port is a translation
+   of the upstream source, so the upstream notice travels with it: the trails
+   notice plus the vendored gem's own (Rails' for the framework packages).
+   Eight upstreams are not plain MIT (from each gemspec under `vendor/`):
+
+   | Package            | Upstream licence                         |
+   | ------------------ | ---------------------------------------- |
+   | `addressable`      | Apache-2.0                               |
+   | `msgpack`          | Apache-2.0                               |
+   | `marcel`           | MIT and Apache-2.0 (its Tika magic data) |
+   | `pg`               | BSD-2-Clause                             |
+   | `sqlite3`          | BSD-3-Clause                             |
+   | `date`, `net-smtp` | Ruby or BSD-2-Clause                     |
+   | `ruby-compat`      | Ruby or BSD-2-Clause (MRI, racc)         |
+
+   Each one's `package.json` `license` becomes the matching SPDX expression,
+   and `LICENSES.md` gains the per-package table. `nokogiri`'s
+   `LICENSE-DEPENDENCIES.md` is carried for the libxml2 it binds.
+
+3. **`AGENTS.md`**, shipped in the npm tarball, written for an agent working
+   in an _application_ that depends on the package. It covers:
+   - the Rails-name → trails-name rules (camelCase, `isFoo` for `foo?`,
+     `setX` for an async writer)
+   - which calls are async
+   - the package's deviations, and where its API reference lives
+
+   The repo-root `AGENTS.md` is for contributors and points at `CLAUDE.md`
+   and `CONTRIBUTING.md` rather than restating them.
+
+4. **`SECURITY.md`.** The root file is the policy:
+   - GitHub private vulnerability reporting
+   - the supported versions
+   - the response time
+   - how an upstream advisory (a Rails or gem GHSA) is checked against its
+     ported counterpart
+
+   Each package's file is short, links the root policy, and names the
+   upstream advisory feed it follows.
+
+5. **`package.json` metadata:** `license`, `repository` (with `directory`),
+   `homepage` (its blazetrails.dev package page), `bugs`, and `description`.
+
+### 5. Announcement drafts
 
 Final copy is stories `launch-announcement-copy` and `launch-dean-is-post`: numbers below are refreshed
 on the day from the parity outputs, never typed by hand. Posts are sent by
@@ -315,6 +427,12 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 
 ## Rollout
 
+Package readiness is its own line, independent of the others:
+`launch-package-readiness-gate` lands first, red only in report mode, and
+`launch-readme-template-and-root` fixes the README shape; the four README
+batches, `launch-license-notices`, `launch-security-policy` and
+`launch-agents-md` then run in parallel, and the gate turns blocking.
+
 `launch-capture-8-0-5-2-parity-baseline` first, before the 8.1 flip. Then two
 three lines in parallel: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC),
 and `launch-website-getting-started-and-limits`,
@@ -348,6 +466,16 @@ recorded in that story's PR.
    licence, and adds no 37signals branding beyond what the MIT source
    contains. No hosted instance carries the name.
 
+5. **Licensing a port of a non-MIT gem.** Recommendation: carry the
+   upstream licence and notice unchanged beside the trails MIT notice, and
+   publish under the SPDX `AND` expression (for example `MIT AND
+Apache-2.0`). Get a lawyer to review this once before publishing, since
+   it decides what eight packages say they are.
+6. **Who `AGENTS.md` is for.** Recommendation: package files for agents
+   working in an application, the root file for agents contributing to
+   trails. Package `CLAUDE.md` files stay as they are: contributor rules,
+   not shipped to npm.
+
 ## Changelog
 
 - 2026-12-03: drafted.
@@ -365,3 +493,5 @@ recorded in that story's PR.
   through RFC 0270's `tab-action-cable-transport`.
 - 2026-12-03: 0262's row reflects trails#10888, where most of the port is
   already written.
+- 2026-12-03: bar item 9, package readiness (README rewrite, licences
+  with upstream notices, AGENTS.md, SECURITY.md, package metadata).

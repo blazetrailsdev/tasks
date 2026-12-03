@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The drafts are in RFC § 4. Their numbers are placeholders (`XX%`, `99.x%`).
+The drafts are in RFC § 5. Their numbers are placeholders (`XX%`, `99.x%`).
 
 ## Acceptance criteria
 

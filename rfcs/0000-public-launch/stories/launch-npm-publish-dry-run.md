@@ -5,7 +5,7 @@ updated: 2026-12-03
 rfc: "0000-public-launch"
 cluster: release
 packages: ["trailties"]
-deps: []
+deps: [launch-license-notices]
 deps-rfc: []
 est-loc: 300
 priority: null
