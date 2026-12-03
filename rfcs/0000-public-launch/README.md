@@ -109,11 +109,15 @@ Launch happens when all of these hold on `main`:
    request-path benchmark it profiles is re-run with no hot spot from its
    2026-12-02 profile above 5% of a request.
 
-8. **A live Campfire, as Firepit.** The trails port of Campfire (RFC 0262)
-   runs on AWS at `firepit.blazetrails.dev` (Open question 4). Signed-in visitors chat in it in real time (Action
-   Cable, Turbo Streams, web push), and it has run for seven days before
-   launch day with no unplanned restart. It answers "has anyone run this in
-   production": a real 37signals app, ported, live.
+8. **Campfire in the playground, shared peer to peer.** The faithful port
+   of Campfire (RFC 0262, with Action Cable and Turbo) is a playground
+   template. A visitor boots it in their own tab, clicks Share, and a friend
+   on another network chats with them in real time: Turbo Streams, typing
+   indicators and presence over Action Cable, carried tab to tab over WebRTC.
+   No server of ours holds a message. Signaling is a Cloudflare Worker and
+   the relay fallback is Cloudflare's managed TURN (RFC 0270,
+   `share-a-running-app-view-peer-to-peer`). There is no hosted public
+   instance, so there is nothing to moderate.
 
 Only these eight items gate launch. The "should finish" tier in § 2 does not.
 
@@ -124,14 +128,14 @@ Counts are open stories (`draft`, `ready`, `claimed`, `in-progress`,
 
 **Must finish before launch (blocking):**
 
-| RFC                                     | Why                                                                                                                                        |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0191 Rails 8.0.5.2 upgrade workflow (3) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it.       |
-| _Rails 8.1 upgrade_ (not yet written)   | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                        |
-| 0270 Browser app images (5)             | Playground sharing and the Firefox OPFS smoke (bar item 3).                                                                                |
-| 0061 CI failures (22)                   | Bar item 6: p1 stories only.                                                                                                               |
-| 0271 Request-path performance (14)      | Bar item 7: a launch draws benchmarks, so the measured hot spots go before someone else measures them.                                     |
-| 0262 Campfire port (25)                 | Bar item 8. The app is ported before it is hosted; `launch-campfire-live-on-aws` deploys it. With the 8.1 burn-down, the second long pole. |
+| RFC                                     | Why                                                                                                                                                               |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0191 Rails 8.0.5.2 upgrade workflow (3) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it.                              |
+| _Rails 8.1 upgrade_ (not yet written)   | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                                               |
+| 0270 Browser app images (7)             | Bar items 3 and 8: sharing, the Firefox OPFS smoke, `tab-action-cable-transport` and `share-a-running-app-view-peer-to-peer`.                                     |
+| 0061 CI failures (22)                   | Bar item 6: p1 stories only.                                                                                                                                      |
+| 0271 Request-path performance (14)      | Bar item 7: a launch draws benchmarks, so the measured hot spots go before someone else measures them.                                                            |
+| 0262 Campfire port (25)                 | Bar item 8. The faithful port is what the playground runs; `launch-campfire-in-the-playground` makes it a template. With the 8.1 burn-down, the second long pole. |
 
 **Should finish before launch (the gaps a reader will see first in the table; these do not gate launch):**
 
@@ -206,9 +210,10 @@ the owner from their own accounts.
 > - The whole framework runs in a browser tab on SQLite/WASM. The playground
 >   boots a full app, with migrations, a console and the Rails log, with no
 >   server: (playground link)
-> - Firepit, 37signals' Campfire ported to trails, is running live:
->   (firepit link). Sign in and chat: Action Cable, Turbo Streams and web push, end
->   to end.
+> - 37signals' Campfire, ported line by line, runs in that tab too. Click
+>   Share and a friend can chat with you in it in real time: Action Cable
+>   and Turbo Streams carried browser to browser over WebRTC, with no server
+>   in between.
 > - It runs on SQLite, PostgreSQL and MariaDB, on Node, in a Cloudflare
 >   Worker, on Lambda and in Electron.
 >
@@ -238,8 +243,8 @@ r/programming on day one.
 > because you'll find it anyway.
 >
 > You can try a full app in your browser, no install: (playground link).
-> And Firepit, 37signals' Campfire chat app ported line by line, is running
-> on trails: (firepit link).
+> Pick the Campfire template there (37signals' chat app, ported line by
+> line), click Share, and chat with a friend in it, browser to browser.
 >
 > What I'd most like from this sub: open something you know well
 > (`has_many :through`, `ActionController::Parameters`, Zeitwerk) and tell me
@@ -287,8 +292,8 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 > Hi David. I've spent the last year porting Rails to TypeScript as
 > faithfully as I could: same methods, same names, same tests. It's at
 > Rails 8.1 and ~99.x% of ActiveRecord's own test suite; it runs a full app
-> in a browser tab (playground link), and your Campfire, ported and
-> renamed Firepit, is live on it (firepit link). It exists because I think Rails'
+> in a browser tab (playground link), and your Campfire, ported, runs in
+> that tab, shareable peer to peer with a friend. It exists because I think Rails'
 > design is the best one going and JS developers deserve to work in it. No
 > ask, just wanted you to see it. Thanks for Rails.
 
@@ -314,8 +319,10 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 three lines in parallel: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC),
 and `launch-website-getting-started-and-limits`,
 `launch-playground-three-browser-ci`, `launch-openapi-on-bookshelf`,
-`launch-npm-publish-dry-run`; and the Campfire line, RFC 0262 then
-`launch-campfire-live-on-aws`. All three lines join at
+`launch-npm-publish-dry-run`; and the Campfire line, RFC 0262 and RFC
+0270's `tab-action-cable-transport` and
+`share-a-running-app-view-peer-to-peer`, then
+`launch-campfire-in-the-playground`. All three lines join at
 `launch-fresh-machine-dry-run`, then `launch-dean-is-post`, then
 `launch-announcement-copy`. The story `deps` encode exactly this.
 
@@ -334,17 +341,12 @@ recorded in that story's PR.
    first question asked.
 3. **Version number.** Recommendation: `1.0.0-rc.1` for the launch, matching
    that the API is Rails' and therefore stable, while signalling gaps remain.
-4. **The demo's name and hosting.** _Resolved by the owner, 2026-12-03:_
-   Campfire's code is MIT, but the name and artwork are 37signals', so the
-   hosted demo is **Firepit**, at `firepit.blazetrails.dev`. Only the
-   hostname, page title, app name shown to visitors, and the posts change.
-   The code, RFC 0262 and the footer still credit `basecamp/once-campfire`
-   and its licence, and no 37signals logo or artwork is shown. A trademark
-   search for "Firepit" in software is an acceptance criterion of
-   `launch-campfire-live-on-aws`.
-5. **Open sign-up or invite links on the demo.** Recommendation: open
-   sign-up behind rate limits, one public room, a nightly database reset,
-   and an owner-only admin account for moderation.
+4. **Campfire's name in the playground.** Campfire is MIT licensed; its name
+   and artwork are 37signals'. Recommendation: the template is listed as
+   "Campfire (37signals, ported to trails)", as Writebook already is in
+   `examples/electron-writebook`, credits `basecamp/once-campfire` and its
+   licence, and adds no 37signals branding beyond what the MIT source
+   contains. No hosted instance carries the name.
 
 ## Changelog
 
@@ -357,3 +359,7 @@ recorded in that story's PR.
 - 2026-12-03: a live Campfire on AWS is bar item 8; 0262 moves to
   must-finish.
 - 2026-12-03: the hosted demo is named Firepit (Open question 4).
+- 2026-12-03: the hosted Campfire (and the Firepit name) is scrapped. Bar
+  item 8 is Campfire in the playground, shared peer to peer over WebRTC
+  with Cloudflare signaling and managed TURN; Action Cable runs in the tab
+  through RFC 0270's `tab-action-cable-transport`.

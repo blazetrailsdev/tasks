@@ -12,7 +12,7 @@ deps:
     launch-playground-three-browser-ci,
     launch-openapi-on-bookshelf,
     launch-npm-publish-dry-run,
-    launch-campfire-live-on-aws,
+    launch-campfire-in-the-playground,
   ]
 deps-rfc: []
 est-loc: 100
