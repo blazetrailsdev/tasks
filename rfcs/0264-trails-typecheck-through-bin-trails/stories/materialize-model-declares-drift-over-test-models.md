@@ -1,6 +1,6 @@
 ---
 title: "materialize-model-declares-drift-over-test-models"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

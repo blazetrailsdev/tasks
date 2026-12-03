@@ -1,6 +1,6 @@
 ---
 title: "rackup: trails server keeps an idle connection open as long as Puma does"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11036
+claim: "2026-12-03T07:05:52Z"
+assignee: "trails-server-keeps-idle-connections-as-long-as-puma"
 blocked-by: null
 closed-reason: null
 ---

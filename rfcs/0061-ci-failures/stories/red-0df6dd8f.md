@@ -1,6 +1,6 @@
 ---
 title: "Build site failing on main @0df6dd8f"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11038
+claim: "2026-12-03T07:35:14Z"
+assignee: "red-0df6dd8f"
 blocked-by: null
 closed-reason: null
 ---

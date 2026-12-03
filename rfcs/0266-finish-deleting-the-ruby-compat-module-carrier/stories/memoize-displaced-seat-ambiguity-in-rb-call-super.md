@@ -1,7 +1,7 @@
 ---
 title: "memoize-displaced-seat-ambiguity-in-rb-call-super"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []

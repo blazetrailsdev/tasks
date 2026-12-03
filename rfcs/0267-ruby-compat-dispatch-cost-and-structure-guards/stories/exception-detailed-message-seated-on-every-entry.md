@@ -1,6 +1,6 @@
 ---
 title: "Install Exception#detailed_message on every ruby-compat entry point"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

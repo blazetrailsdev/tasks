@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: the launcher and master hold 450 MB while serving nothing"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode

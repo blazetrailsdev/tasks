@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: multipart for uploads, and required only through require"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

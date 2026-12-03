@@ -1,7 +1,7 @@
 ---
 title: "trailmap: frontend calls the trails-tsc --client output instead of fetch()"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: [trails-tsc]

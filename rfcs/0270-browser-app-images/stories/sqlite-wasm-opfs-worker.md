@@ -1,6 +1,6 @@
 ---
 title: "Run the runtime's SQLite in a worker on OPFS, with an in-memory fallback"
-status: claimed
+status: in-progress
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11035
 claim: "2026-12-03T02:11:41Z"
 assignee: "sqlite-wasm-opfs-worker"
 blocked-by: null

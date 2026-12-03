@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: scalar params reads on POST/PUT/PATCH join the request body"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

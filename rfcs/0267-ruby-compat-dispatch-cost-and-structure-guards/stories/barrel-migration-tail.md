@@ -1,6 +1,6 @@
 ---
 title: "Move 151 files off the bare ruby-compat specifier: thor group"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards

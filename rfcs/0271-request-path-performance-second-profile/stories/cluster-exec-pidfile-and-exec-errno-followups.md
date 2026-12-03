@@ -1,6 +1,6 @@
 ---
 title: "Cluster exec follow-ups: master removes rackup's pidfile, exec pins ENOENT, rbExecArgv drops script flags, test diagnostics"
-status: draft
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11037
+claim: "2026-12-03T07:17:11Z"
+assignee: "cluster-exec-pidfile-and-exec-errno-followups"
 blocked-by: null
 closed-reason: null
 ---
