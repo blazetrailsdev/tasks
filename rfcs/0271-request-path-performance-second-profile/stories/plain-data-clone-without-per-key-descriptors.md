@@ -39,14 +39,24 @@ of all bytes, of which 13.6 KB is descriptor objects.
 - [ ] The plain-data path allocates no descriptor object and no closure per
       key for an object whose own properties are all writable, enumerable,
       configurable data fields.
-- [ ] An object with an accessor, a symbol key, a non-writable or
-      non-enumerable property, or an `extend()` registry still takes the
-      descriptor path, and `packages/ruby-compat/test` covers each.
+- [ ] An object with an accessor, a symbol key, a non-enumerable property,
+      or an `extend()` registry still takes the descriptor path, and
+      `packages/ruby-compat/test` covers each.
+- [ ] A non-writable or non-configurable own data field is copied as a plain
+      writable one. The operator ruled this on 2026-12-03
+      (`plain-data-clone-writability-ruling`), which supersedes the earlier
+      criterion that sent such a field down the descriptor path.
 - [ ] A prototype setter for a copied key is still not invoked by the copy.
 - [ ] The PR pastes a microbenchmark of `rbObjClone` on a forty-field instance,
       before and after, with bytes allocated per call.
 
 ## Notes
+
+The prototype setter lookup is not remembered per prototype. ActiveModel
+defines and undefines attribute methods on a prototype at run time
+(`packages/activemodel/lib/attribute-methods.ts:264`, `:329`), and records are
+cloned through `rbObjClone` (`packages/activerecord/lib/core.ts:798`). A memo
+would go stale and invoke a setter added after the first clone.
 
 `Object.keys(obj).length === Reflect.ownKeys(obj).length` rules out symbol and
 non-enumerable keys without a descriptor. The setter lookup depends only on the
