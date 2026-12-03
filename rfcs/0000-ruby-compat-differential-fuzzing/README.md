@@ -53,7 +53,13 @@ Each story picks a ruby-compat area and repeats the trails#11066 loop:
    and pin the case in a `*.trails.test.ts` regression test. The fuzzer is not
    a CI test, so the pin is what holds the fix.
 4. Ship when every spec in the area matches, apart from the JS-representation
-   statuses below.
+   statuses and the permanent gaps below.
+
+A divergence whose fix exceeds about 150 LOC, or that needs new generated
+tables, is not fixed inside the area story. It gets its own story in this RFC's
+`divergences` cluster (as `grapheme-clusters-port-mri-grapheme-rules` does), and
+the area story's spec records the case as a known gap until that story lands.
+This bounds each area story to its specs and small fixes.
 
 ### Statuses that are not divergences
 
@@ -70,6 +76,21 @@ CLAUDE.md "Ruby Strings are JS string primitives" and "A Ruby Symbol is a JS
 string"). A Ruby Float is a JS `number`: the operator ruled on 2026-12-03 that
 a ported method such as `kernelFloat` does not box its result to keep `1.0`
 apart from `1`, so `int_float` is permanent.
+
+### Permanent gaps
+
+Some divergences are not JS-representation statuses but still cannot
+converge. For example, `Regexp.escape` deliberately leaves `-`, `#` and space
+unescaped, because those escapes are invalid under a `u`-flagged JS pattern.
+A spec records each such case in a `permanent` field: a list of
+`{ match, receipt }` entries. `match` is a predicate over the input, and
+`receipt` is `PERMANENT <citation>`, where the citation is a trails CLAUDE.md
+section or a dated operator ruling. The receipt is ratified by that section or
+ruling, never by the spec author alone. The fuzzer reports a matched case as
+`permanent`, counts it apart from mismatches, and `run` does not fail on it. A
+receipt that no case matches any longer is reported as stale. This is the one
+place a spec may accept a divergence. A spec story adds no entry that the
+operator has not ruled on.
 
 ### Unicode version
 
@@ -105,17 +126,26 @@ mismatch. It is not a PR gate, since a run needs `ruby` and takes minutes.
 ## Rollout
 
 1. Known divergence: `grapheme-clusters-port-mri-grapheme-rules`.
-2. Wire support for structured values: `compat-fuzz-wire-carries-structured-values`.
-3. Specs by area: `compat-fuzz-specs-string-remaining`, `compat-fuzz-specs-array-and-enumerable`, `compat-fuzz-specs-hash`, `compat-fuzz-specs-numeric-tower`, `compat-fuzz-specs-format-and-inspect`, `compat-fuzz-specs-stdlib-helpers`.
+2. Tooling: `compat-fuzz-coverage-report` (also builds the `permanent` field), `compat-fuzz-wire-carries-structured-values`.
+3. Specs by area: `compat-fuzz-specs-string-remaining`, `compat-fuzz-specs-array-and-enumerable`, `compat-fuzz-specs-hash`, `compat-fuzz-specs-numeric-tower`, `compat-fuzz-specs-set-and-struct`, `compat-fuzz-specs-format-and-inspect`, `compat-fuzz-specs-stdlib-helpers`.
 4. Schedule: `compat-fuzz-scheduled-run`.
 
 ## Verification
 
-Every ruby-compat export with an MRI counterpart either has a spec matching
-on 100% of 2,000 cases at the scheduled seed, apart from the JS-representation
-statuses, or carries a ratified `PERMANENT` receipt. `pnpm compat:fuzz history`
+`pnpm compat:fuzz coverage` (from `compat-fuzz-coverage-report`) lists every
+ruby-compat export with a `vendor/ruby/<version>/` citation, which the
+`ruby-compat-needs-mri-citation` lint requires of each one. The RFC is done when
+that report shows no uncovered export outside its committed exclusion list,
+and every spec matches on 2,000/2,000 cases at the scheduled seed, apart from
+the JS-representation statuses and its `permanent` entries. `pnpm compat:fuzz history`
 shows the match rate per spec over time.
 
 ## Open questions
 
-- Should the scheduled run also rotate its seed, trading reproducibility for discovery?
+1. **Does the scheduled run rotate its seed?** Options: a fixed seed only (reproducible, finds nothing new); a rotating seed only (finds new cases, but a red cannot be replayed without the logged seed); or both. Recommendation: both. A fixed-seed run reds the job. A rotating-seed run (seed from the date, printed and logged in SQLite) runs in the same workflow and only reports, filing new mismatches for triage. `compat-fuzz-scheduled-run` is written to this recommendation unless the operator rules otherwise.
+
+## Changelog
+
+- 2026-12-03: initial RFC.
+- 2026-12-03: operator ruling: Float results are not boxed; `int_float` is a permanent JS-representation status, and the boxed-Float story is dropped.
+- 2026-12-03: review: added permanent gaps, the coverage report, the split rule for large fixes, and Set and Struct specs.

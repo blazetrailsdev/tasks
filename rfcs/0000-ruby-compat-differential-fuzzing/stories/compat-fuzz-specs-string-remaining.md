@@ -27,7 +27,7 @@ patterns, `upto`, `ord`, `chars`, and `start_with?` with a Regexp.
 
 - [ ] One spec per ported String method with an MRI counterpart and no spec yet.
 - [ ] Each divergence is converged onto MRI (`vendor/ruby/v3.3.11/string.c`) and pinned in a `*.trails.test.ts` regression test.
-- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses and ratified `permanent` entries.
 
 ## Verification
 

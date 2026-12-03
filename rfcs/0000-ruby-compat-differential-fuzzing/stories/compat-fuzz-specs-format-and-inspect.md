@@ -27,7 +27,9 @@ divergence sites. `rbInspect` over nested values is another.
 
 - [ ] A spec for `format`, with a generator over directive strings and matching arguments, at fixed seeds.
 - [ ] Specs for `pp` / `PP.pp` output of nested Arrays and Hashes.
-- [ ] Each divergence is converged onto MRI (`sprintf.c`, `lib/pp.rb`, `lib/prettyprint.rb`) and pinned in a regression test.
+- [ ] A spec for `rbInspect` over nested Arrays and Hashes of scalars, compared with `inspect`.
+- [ ] Each divergence is converged onto MRI (`sprintf.c`, `lib/pp.rb`, `lib/prettyprint.rb`, `array.c`/`hash.c` `inspect`) and pinned in a regression test.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses and ratified `permanent` entries.
 
 ## Verification
 

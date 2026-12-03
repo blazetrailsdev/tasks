@@ -22,7 +22,8 @@ The compat-fuzz wire format (`packages/ruby-compat/fuzz/wire.ts`,
 `fuzz/runner.rb`) carries nil, booleans, numbers, strings, symbols, bytes,
 arrays and hashes, and anything else as an opaque `obj` compared only by
 `inspect`. Specs for Range, Set, Rational, Complex, BigDecimal and Struct
-methods need those values as inputs and as structurally compared outputs.
+methods (`compat-fuzz-specs-numeric-tower`, `compat-fuzz-specs-set-and-struct`,
+`compat-fuzz-specs-array-and-enumerable`, `compat-fuzz-specs-hash`) need those values as inputs and as structurally compared outputs.
 
 ## Acceptance criteria
 

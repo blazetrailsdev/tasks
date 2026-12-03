@@ -22,11 +22,17 @@ closed-reason: null
 `Object#hash`. Ordering, `compare_by_identity`, default procs, and the
 `inspect` of nested and recursive hashes are likely divergence sites.
 
+Scope: the wire format carries acyclic hashes only, so fuzzing covers
+ordering, key types, nesting and `compare_by_identity` on generated inputs.
+Recursive `inspect` and default procs cannot cross the wire. This story pins
+them with hand-written regression tests against values taken from `ruby`, not
+with specs.
+
 ## Acceptance criteria
 
 - [ ] One spec per ported Hash method with an MRI counterpart (`hash.c`).
 - [ ] Each divergence is converged onto MRI and pinned in a regression test.
-- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses and ratified `permanent` entries.
 
 ## Verification
 

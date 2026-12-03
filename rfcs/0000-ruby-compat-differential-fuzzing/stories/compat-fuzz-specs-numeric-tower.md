@@ -20,14 +20,15 @@ closed-reason: null
 
 trails#11066 covered Integer and Float operators. `rational.ts`, `complex.ts`,
 `big-decimal.ts` and `range.ts` port arithmetic, rounding, `to_s`, `coerce`,
-`step` and `each` with no spec. The first pass already found `Complex#inspect`
-and `BigDecimal#inspect` divergences.
+`step` and `each` with no spec. The first pass found `Complex#inspect` and
+`BigDecimal#inspect` divergences, and trails#11066 fixed and pinned both. This
+story owns the rest of each class's surface.
 
 ## Acceptance criteria
 
 - [ ] Specs for the arithmetic, comparison, rounding and conversion methods of each class (`rational.c`, `complex.c`, `ext/bigdecimal/bigdecimal.c`, `range.c`).
 - [ ] Each divergence is converged onto MRI and pinned in a regression test.
-- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses and ratified `permanent` entries.
 
 ## Verification
 

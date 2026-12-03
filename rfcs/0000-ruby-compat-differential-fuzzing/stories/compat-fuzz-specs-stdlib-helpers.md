@@ -28,6 +28,7 @@ ship with 3.3.11.
 
 - [ ] Specs for `Shellwords.split`/`escape`, `StringScanner` scanning, `Base64` encode/decode variants, `CGI.escape`/`unescape`/`escapeHTML`, URI parsing and `JSON.generate`.
 - [ ] Each divergence is converged onto the default gem's source and pinned in a regression test.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses and ratified `permanent` entries.
 
 ## Verification
 

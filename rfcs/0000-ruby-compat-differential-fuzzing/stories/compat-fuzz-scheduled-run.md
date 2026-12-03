@@ -25,8 +25,9 @@ statuses are reported separately.
 
 ## Acceptance criteria
 
-- [ ] A scheduled GitHub Actions workflow installs Ruby 3.3.11 and runs `pnpm compat:fuzz run --seed <fixed> --iterations 0` over every spec.
-- [ ] It fails only on statuses other than `match`, `lossy_input`, `int_float` and `encoding`, or on an explicit per-spec allowlist of documented PERMANENT gaps.
+- [ ] A scheduled GitHub Actions workflow installs Ruby 3.3.11 and runs `pnpm compat:fuzz run --seed <fixed> --count 2000 --iterations 0` over every spec, and reds on a mismatch.
+- [ ] Per the RFC's open question 1 recommendation, the same workflow also runs every spec at a date-derived seed. That run only reports: it prints and logs its seed, and does not red the job.
+- [ ] It fails only on statuses other than `match`, `lossy_input`, `int_float`, `encoding` and `permanent` (the RFC's "Permanent gaps").
 - [ ] A failure reaches the same channel other scheduled-job failures use.
 
 ## Verification
