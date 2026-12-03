@@ -18,10 +18,10 @@ closed-reason: null
 
 ## Context
 
-Bar item 5 of the RFC: the launch install path must work from published tarballs, not the workspace.
+Bar item 5: the launch install path must work from published tarballs, not from the workspace.
 
 ## Acceptance criteria
 
-- `pnpm pack` for every website-listed package; an empty directory installs the tarballs and runs `trails new` → `generate scaffold` → `db:migrate` → a request on SQLite, PostgreSQL and MariaDB.
-- One coordinated version (Open question 3) and a changelog entry.
-- Missing `files`, `exports` or peer entries found by the run are fixed in this story.
+- [ ] `pnpm pack` for every package the website lists. An empty directory installs the tarballs and runs `trails new` → `generate scaffold` → `db:migrate` → a request, on SQLite, PostgreSQL and MariaDB.
+- [ ] One coordinated version (RFC Open question 3) and a changelog entry.
+- [ ] Missing `files`, `exports` or peer entries found by the run are fixed here.

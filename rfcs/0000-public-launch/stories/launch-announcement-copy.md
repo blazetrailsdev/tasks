@@ -18,10 +18,12 @@ closed-reason: null
 
 ## Context
 
-Drafts are in the RFC § 4. Numbers there are placeholders (XX%).
+The drafts are in RFC § 4. Their numbers are placeholders (`XX%`, `99.x%`).
 
 ## Acceptance criteria
 
-- Every number in the copy comes from that day parity output and matches the website table.
-- Links resolve (site, playground, repo, OpenAPI page).
-- The owner approves and posts; nothing is posted by an agent.
+- [ ] The final copy lives in a PR to the tasks repo at `rfcs/0000-public-launch/drafts/announcements.md`.
+- [ ] Every number comes from one parity run, recorded by commit SHA, and matches the website table on that day.
+- [ ] The duration claim ("the last year") is checked against the repo's first commit, and is stated the same way in every post.
+- [ ] Every link resolves: the site, the playground, the repo, the OpenAPI page and the dean.is post.
+- [ ] Closes when the owner approves the draft PR. Posting is the owner's, from their own accounts, and is not part of this story.

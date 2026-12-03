@@ -1,11 +1,11 @@
 ---
-title: "Website: five-minute getting started, live parity table, and a 'what does not port' page"
+title: "Website: timed getting started, generated parity table, and a 'what does not port' page"
 status: draft
 updated: 2026-12-03
 rfc: "0000-public-launch"
 cluster: surfaces
 packages: ["website"]
-deps: [launch-rails-8-1-upgrade-landed]
+deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-`packages/website` (SvelteKit, RFC 0247). README "Status and parity snapshot" is hand-maintained; CLAUDE.md lists the PERMANENT limits (mutable Strings, runtime visibility, fork, pattern matching, Trilogy, importmap/propshaft).
+RFC 0247 (closed) shipped the getting-started guide (`website-getting-started-guide`), the landing walkthrough (`website-landing-walkthrough-from-quickstart`) and docs pages for 54 packages in `packages/website`. The README "Status and parity snapshot" is hand-maintained and stale (actiontext, trailties, tzinfo, nokogiri and msgpack were all understated on 2026-12-03). CLAUDE.md lists the PERMANENT limits: mutable Strings, runtime visibility, `fork`, pattern matching, Trilogy, importmap and propshaft.
 
 ## Acceptance criteria
 
-- A getting-started page whose commands, from an empty directory with only Node and pnpm, end in a scaffolded app answering a request; timed under five minutes in `launch-fresh-machine-dry-run`.
-- The parity table on the site and the README snapshot are both generated from the parity outputs, not copied; a CI check fails when the README table differs from a fresh run.
-- A "what does not port" page: one plain-language paragraph per ratified PERMANENT class, linking the CLAUDE.md section.
-- Every published package has a package page.
+- [ ] The existing getting-started guide works from the published tarballs (`launch-npm-publish-dry-run`) and is edited where it does not; `launch-fresh-machine-dry-run` times it at under five minutes.
+- [ ] The parity table on the site and the README snapshot are both generated from the parity outputs; a CI check fails when the README table differs from a fresh run.
+- [ ] A "what does not port" page: one plain-language paragraph per ratified PERMANENT class, linking its CLAUDE.md section.
+- [ ] The package pages are checked against the publish list; a missing or extra page is fixed.

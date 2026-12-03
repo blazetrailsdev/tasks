@@ -18,15 +18,12 @@ closed-reason: null
 
 ## Context
 
-The RFC's § 4 "dean.is blog post" gives the title and seven-part outline. The
-post is the long form the HN and Reddit posts link to.
+RFC § 4, "dean.is blog post", gives the title and the seven-part outline. The HN and Reddit posts link to it.
 
 ## Acceptance criteria
 
-- A draft of all seven sections, with the worked example quoting a real
-  trails method beside its `vendor/rails/<version>/` Ruby source.
-- Every figure comes from the same parity run as `launch-announcement-copy`.
-- The section on AI agents states what agents did and what the gates caught,
-  with links to the gate docs (`docs/parity-gates.md`); no claims the repo
-  cannot back.
-- The owner edits and publishes it on dean.is; nothing is published by an agent.
+- [ ] The draft lives in a PR to the tasks repo at `rfcs/0000-public-launch/drafts/dean-is-post.md`, so the owner can review it line by line. It is not added to the trails repo or the website.
+- [ ] All seven sections are written. The worked example quotes a real trails method beside its `vendor/rails/<version>/` Ruby source.
+- [ ] Every figure comes from the same parity run as `launch-announcement-copy`.
+- [ ] The AI-agents section says what agents did and what the gates caught, linking `docs/parity-gates.md`. It makes no claim the repo cannot back.
+- [ ] Closes when the owner approves the draft PR. Publishing it on dean.is is the owner's and is not part of this story.

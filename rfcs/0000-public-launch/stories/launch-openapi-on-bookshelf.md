@@ -5,7 +5,7 @@ updated: 2026-12-03
 rfc: "0000-public-launch"
 cluster: surfaces
 packages: ["trails-tsc", "website"]
-deps: [api-docs-in-rails-info]
+deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-RFC 0261 built the `trails-tsc` `openapi` plugin; follow-ons `api-docs-in-rails-info` and `typed-fetch-helpers-for-stimulus` are open. Bookshelf lives at `packages/website/playground/templates/bookshelf/`.
+RFC 0261 (closed) built the `trails-tsc` `openapi` plugin, and its follow-ons `api-docs-in-rails-info` and `typed-fetch-helpers-for-stimulus` are done. No example app serves the document yet. Bookshelf lives at `packages/website/playground/templates/bookshelf/`.
 
 ## Acceptance criteria
 
-- Bookshelf has JSON endpoints with typed `render({ json })` and the generated document is served at a stable path, including in the playground.
-- The website has an OpenAPI page linking it and showing a two-line example of the typed `asJson` to schema path.
+- [ ] Bookshelf has JSON endpoints with a typed `render({ json })`, and serves its generated document at a stable path, in the playground too.
+- [ ] The website has an OpenAPI page that links that document and shows the typed `asJson` → schema path in a short example.

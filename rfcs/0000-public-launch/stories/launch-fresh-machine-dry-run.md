@@ -7,6 +7,7 @@ cluster: release
 packages: ["website"]
 deps:
   [
+    launch-rails-8-1-upgrade-landed,
     launch-website-getting-started-and-limits,
     launch-playground-three-browser-ci,
     launch-openapi-on-bookshelf,
@@ -24,9 +25,10 @@ closed-reason: null
 
 ## Context
 
-RFC § 1 lists six bar items.
+RFC § 1 lists seven bar items. This is the one story that checks all of them together, after the 8.1 line and the surfaces line have both landed, from a machine that has never seen the repo.
 
 ## Acceptance criteria
 
-- A fresh container with Node and pnpm only follows the website; each bar item is checked and recorded in the PR body with timings.
-- Each failure is fixed here if small or filed as a story in this RFC.
+- [ ] A fresh container with only Node and pnpm follows the website from the landing page. Each of the seven bar items is checked, with timings and the commands run, in the PR body.
+- [ ] A failure whose fix is under 50 lines is fixed in this PR. A larger one becomes a new story in this RFC, and this story is blocked on it.
+- [ ] Re-run once those stories land; the story closes on a run where every bar item passes.

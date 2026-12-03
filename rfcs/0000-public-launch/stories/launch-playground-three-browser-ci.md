@@ -18,10 +18,10 @@ closed-reason: null
 
 ## Context
 
-`packages/website/playground/README.md`: `pnpm playground:smoke` supports `BROWSER=firefox|webkit`; RFC 0270 owns fork/export and the Firefox OPFS smoke (`sqlite-wasm-opfs-firefox-smoke`).
+`packages/website/playground/README.md`: `pnpm playground:smoke` already takes `BROWSER=firefox|webkit`. RFC 0270 owns fork and export (`playground-app-list-and-fork`) and the Firefox OPFS smoke (`sqlite-wasm-opfs-firefox-smoke`).
 
 ## Acceptance criteria
 
-- CI runs the built-bundle smoke (`DIST=... BASE=/playground/`) on all three engines.
-- Cold boot to first rendered Bookshelf page is measured on a throttled profile and stated on the playground page.
-- A shared playground URL opens the shared app (depends on RFC 0270 landing).
+- [ ] CI runs the built-bundle smoke (`DIST=... BASE=/playground/`) on all three engines.
+- [ ] Cold boot to the first rendered Bookshelf page is measured on a throttled profile, and the figure is stated on the playground page.
+- [ ] A shared playground URL opens the shared app.

@@ -82,47 +82,55 @@ Launch happens when all of these hold on `main`:
    8.1 tag (re-resolved on the day; `v8.1.4.1` today), the bump ledger
    (`packages/parity/lib/bump-ledger/rails.json`) is empty, and the data layer
    is back at ≥ 99.5% methods and tests. Every other package is at or above
-   its 8.0.5.2 figure.
-2. **Website.** blazetrails.dev has a getting-started path that ends in a
-   running app in under five minutes (`npx trails new`, `bin/dev`), the parity
-   snapshot table rendered live from the parity outputs, a "what does not
-   work" page listing every `PERMANENT` deviation class in CLAUDE.md in plain
-   words, and package pages for every published package.
+   its `v8.0.5.2` figure as captured by `launch-capture-8-0-5-2-parity-baseline`
+   (not the hand-maintained README).
+2. **Website.** RFC 0247 (closed) already shipped the getting-started guide
+   (`website-getting-started-guide`), the landing walkthrough and docs pages
+   for 54 packages. What is left: that guide timed at under five minutes from
+   the published tarballs, the parity table generated from the parity outputs
+   (site and README), a "what does not port" page in plain words, and the
+   package pages checked against the publish list.
 3. **Playground.** `/playground/` boots Bookshelf in Chromium, Firefox and
    WebKit, `playground:smoke` runs in CI on all three, an app can be shared by
    URL (RFC 0270's fork/export), and the cold boot on a mid-range laptop is
    measured and stated on the page.
-4. **OpenAPI.** RFC 0261 is closed; its two follow-ons
-   (`api-docs-in-rails-info`, `typed-fetch-helpers-for-stimulus`) ship, and
-   one example app (Bookshelf) serves its generated document at a stable path,
-   linked from the website.
+4. **OpenAPI.** RFC 0261 and both its follow-ons
+   (`api-docs-in-rails-info`, `typed-fetch-helpers-for-stimulus`) are done.
+   What is left: Bookshelf serves its generated document at a stable path, and
+   the website links it.
 5. **Packages.** Every package the website lists is published to npm at one
    coordinated version, installs cleanly into an empty directory, and
    `trails new` → `scaffold` → `db:migrate` → request works on SQLite,
    PostgreSQL and MariaDB from the published tarballs, not the workspace.
 6. **No red.** RFC 0061 (CI failures) has no open story at p1.
+7. **Request path.** Every RFC 0271 story is done or closed, and the
+   request-path benchmark it profiles is re-run with no hot spot from its
+   2026-12-02 profile above 5% of a request.
+
+Only these seven items gate launch. The "should finish" tier in § 2 does not.
 
 ### 2. Triage of every open RFC (2026-12-03)
 
-Open-story counts are approximate (`tasks list --rfc <id>`).
+Counts are open stories (`draft`, `ready`, `claimed`, `in-progress`,
+`blocked`), counted from the story files on `main` on 2026-12-03.
 
 **Must finish before launch (blocking):**
 
-| RFC                                       | Why                                                                                                                                  |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 0191 Rails 8.0.5.2 upgrade workflow (~43) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it. |
-| _Rails 8.1 upgrade_ (not yet written)     | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                  |
-| 0270 Browser app images (~7)              | Playground sharing and the Firefox OPFS smoke (bar item 3).                                                                          |
-| 0061 CI failures (~93)                    | Bar item 6: p1 stories only.                                                                                                         |
-| 0271 Request-path performance (~18)       | A launch draws benchmarks; the measured hot spots should be gone before someone else measures them.                                  |
+| RFC                                     | Why                                                                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 0191 Rails 8.0.5.2 upgrade workflow (3) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it. |
+| _Rails 8.1 upgrade_ (not yet written)   | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                  |
+| 0270 Browser app images (5)             | Playground sharing and the Firefox OPFS smoke (bar item 3).                                                                          |
+| 0061 CI failures (22)                   | Bar item 6: p1 stories only.                                                                                                         |
+| 0271 Request-path performance (14)      | Bar item 7: a launch draws benchmarks, so the measured hot spots go before someone else measures them.                               |
 
-**Should finish before launch (the gaps a reader will see first in the table):**
+**Should finish before launch (the gaps a reader will see first in the table; these do not gate launch):**
 
-| RFC                                         | Why                                                                                                      |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 0248 trailties 100% (~79)                   | trailties tests are 86.9% (2026-12-03), and `trails new`, the first thing a visitor runs, lives there.   |
-| 0264 Type checking through bin/trails (~49) | The typed-models story is the headline differentiator over every other Node framework.                   |
-| 0231 tzinfo to parity (~25)                 | tzinfo at 40.6% tests is the lowest runtime dependency row; time-zone bugs are what a launch shakes out. |
+| RFC                                       | Why                                                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 0248 trailties 100% (36)                  | trailties tests are 86.9% (2026-12-03), and `trails new`, the first thing a visitor runs, lives there.   |
+| 0264 Type checking through bin/trails (8) | The typed-models story is the headline differentiator over every other Node framework.                   |
+| 0231 tzinfo to parity (11)                | tzinfo at 40.6% tests is the lowest runtime dependency row; time-zone bugs are what a launch shakes out. |
 
 **After launch (does not affect the bar):** the standing convergence buckets
 (0123, 0141, 0142, 0154, 0158, 0189) and the tooling RFCs (0025, 0082, 0097,
@@ -142,9 +150,11 @@ question 2.
 ### 3. Launch sequence
 
 1. Merge this RFC; activate it with 0191's last story.
-2. Land the 8.1 RFC and its burn-down (the long pole; RFC 0191 sized the 8.0
-   bump at roughly a third of 8.1's work).
-3. In parallel: website, playground, OpenAPI and packaging stories here.
+2. Land the 8.1 RFC and its burn-down (the long pole: by RFC 0191 § 8, the 8.0.5.1 bump
+   was a fifth of 8.1's drifted pins, 141 vs 728, and a tenth of its added
+   tests, 112 vs 1,239).
+3. In parallel with step 2: the website, playground, OpenAPI and packaging
+   stories here, none of which waits on 8.1.
 4. Dry run: a fresh machine, the website's getting-started page only,
    timed. Fix what breaks.
 5. Publish npm packages; tag the release.
@@ -204,7 +214,7 @@ r/programming on day one.
 > **r/rails — I ported Rails 8.1 to TypeScript, method by method, and
 > measured how close it is**
 >
-> For the last N months I've been porting Rails to TypeScript with one rule:
+> For the last year I've been porting Rails to TypeScript with one rule:
 > if a Rails dev can't recognise it as the same method, it's a bug. Same
 > names, same branches, same error messages, same tests: we port Rails' own
 > test suite and count how many of its test cases pass.
@@ -284,10 +294,13 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 
 ## Rollout
 
-Stories in order: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC) →
-`launch-website-getting-started-and-limits`, `launch-playground-three-browser-ci`,
-`launch-openapi-on-bookshelf`, `launch-npm-publish-dry-run` in parallel →
-`launch-fresh-machine-dry-run` → `launch-dean-is-post`, `launch-announcement-copy`.
+`launch-capture-8-0-5-2-parity-baseline` first, before the 8.1 flip. Then two
+lines in parallel: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC),
+and `launch-website-getting-started-and-limits`,
+`launch-playground-three-browser-ci`, `launch-openapi-on-bookshelf`,
+`launch-npm-publish-dry-run`. Both lines join at
+`launch-fresh-machine-dry-run`, then `launch-dean-is-post`, then
+`launch-announcement-copy`. The story `deps` encode exactly this.
 
 ## Verification
 
@@ -308,5 +321,8 @@ recorded in that story's PR.
 ## Changelog
 
 - 2026-12-03: drafted.
+- 2026-12-03: review fixes: open-story counts recounted; 0247 and 0261
+  work referenced; bar item 7 for 0271; long-pole ratio from 0191 § 8;
+  8.0.5.2 baseline capture story; deps match the rollout.
 - 2026-12-03: re-measured stale README rows (actiontext is 100%, not a
   preview); 0199 moved after launch; dean.is post added.

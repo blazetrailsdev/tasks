@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0000-public-launch"
 cluster: parity
 packages: ["parity"]
-deps: [write-the-retrospective-and-scope-the-rails-8-1-upgrade]
+deps:
+  [write-the-retrospective-and-scope-the-rails-8-1-upgrade, launch-capture-8-0-5-2-parity-baseline]
 deps-rfc: []
 est-loc: 0
 priority: null
@@ -22,7 +23,7 @@ RFC 0191 § 8 measured `v8.0.2` → `v8.1.4`: 728 DRIFT / 125 STALE pins in 288 
 
 ## Acceptance criteria
 
-- `vendor/sources.ts` pins rails at the 8.1 target the 8.1 RFC chose.
-- `packages/parity/lib/bump-ledger/rails.json` and `rails.tests.json` are empty.
-- Data layer >= 99.5% methods and tests in the README snapshot; no package below its 8.0.5.2 figure.
-- Closed by the owner once the 8.1 RFC closes; no code in this story.
+- [ ] `vendor/sources.ts` pins rails at the 8.1 target the 8.1 RFC chose.
+- [ ] `packages/parity/lib/bump-ledger/rails.json` and `rails.tests.json` are empty.
+- [ ] A fresh parity run shows the data layer at ≥ 99.5% methods and tests, and no package below its figure in `baseline-8.0.5.2.json`.
+- [ ] A tracking story: no code. Closed by the owner, citing that parity run, once the 8.1 RFC closes.
