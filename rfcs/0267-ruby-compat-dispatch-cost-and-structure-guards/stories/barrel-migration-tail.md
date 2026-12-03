@@ -1,7 +1,7 @@
 ---
 title: "Move 151 files off the bare ruby-compat specifier: thor group"
-status: ready
-updated: 2026-12-01
+status: in-progress
+updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: guards
 packages:
@@ -31,9 +31,9 @@ deps: [restrict-bare-ruby-compat-import-in-package-lib]
 deps-rfc: []
 est-loc: 604
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11032
+claim: "2026-12-03T04:26:44Z"
+assignee: "barrel-migration-tail"
 blocked-by: null
 closed-reason: null
 ---
