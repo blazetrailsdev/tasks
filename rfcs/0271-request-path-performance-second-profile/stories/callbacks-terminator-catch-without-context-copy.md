@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: [ruby-compat, activesupport]
-deps: []
+deps:
+  - callbacks-catch-frame-per-run-callbacks-measurement
 deps-rfc: []
 est-loc: 150
 priority: null
