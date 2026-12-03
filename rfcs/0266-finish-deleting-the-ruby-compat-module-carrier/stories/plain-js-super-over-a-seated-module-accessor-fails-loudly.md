@@ -1,7 +1,7 @@
 ---
 title: "plain-js-super-over-a-seated-module-accessor-fails-loudly"
-status: ready
-updated: 2026-12-02
+status: claimed
+updated: 2026-12-03
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-03T03:41:41Z"
+assignee: "plain-js-super-over-a-seated-module-accessor-fails-loudly"
 blocked-by: null
 closed-reason: null
 ---
