@@ -1,7 +1,7 @@
 ---
 title: "Port spec/warden/proxy_spec.rb lines 352-644 (users)"
-status: draft
-updated: 2026-11-03
+status: ready
+updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-specs
 packages: ["warden"]

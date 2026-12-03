@@ -1,6 +1,6 @@
 ---
 title: "devise: port DeviseController and Devise::SessionsController"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers

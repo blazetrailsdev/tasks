@@ -1,6 +1,6 @@
 ---
 title: "Vendor devise 5.0.4 and create @blazetrails/devise, registered and parity-enrolled"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-setup

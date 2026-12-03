@@ -1,6 +1,6 @@
 ---
 title: "devise: port the confirmable, recoverable and registerable integration tests"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-tests

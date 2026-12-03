@@ -1,7 +1,7 @@
 ---
 title: "Port Warden::Proxy::Errors and errors_spec"
-status: draft
-updated: 2026-11-03
+status: ready
+updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-core
 packages: ["warden"]

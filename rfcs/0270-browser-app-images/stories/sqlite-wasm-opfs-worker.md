@@ -1,6 +1,6 @@
 ---
 title: "Run the runtime's SQLite in a worker on OPFS, with an in-memory fallback"
-status: blocked
+status: claimed
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-03T02:11:41Z"
 assignee: "sqlite-wasm-opfs-worker"
-blocked-by: "operator decision: story requires adding @sqlite.org/sqlite-wasm (opfs-sahpool VFS) to @blazetrails/browser-runtime, which is not in the workspace; the spawn prompt's hard rule forbids new third-party runtime deps. Needs a ruling allowing the dependency before this can be built."
+blocked-by: null
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "devise, responders, orm-adapter: close out at 100% parity"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-setup

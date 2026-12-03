@@ -1,7 +1,7 @@
 ---
 title: "Worked example: password strategy, protected controller, failure app, login_as"
-status: draft
-updated: 2026-11-03
+status: ready
+updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-wiring
 packages: ["trailties", "warden"]

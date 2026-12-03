@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: params reads in GET actions become query parameters"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

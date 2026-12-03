@@ -1,6 +1,6 @@
 ---
 title: "devise: mirror test/rails_app, test_helper and test/support"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-tests

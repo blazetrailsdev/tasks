@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: literal header reads and writes become header parameters"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi

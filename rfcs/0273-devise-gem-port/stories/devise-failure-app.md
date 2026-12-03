@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::FailureApp and failure_app_test"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers

@@ -1,6 +1,6 @@
 ---
 title: "type-virtualization: auto-import writes a default import for a default-exported model"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

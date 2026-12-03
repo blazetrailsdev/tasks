@@ -1,6 +1,6 @@
 ---
 title: "Vendor orm_adapter 0.5.0, create @blazetrails/orm-adapter and port OrmAdapter::Base"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: orm-adapter
