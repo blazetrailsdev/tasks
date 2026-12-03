@@ -1,0 +1,55 @@
+---
+title: "callbacks-catch-frame-per-run-callbacks-measurement"
+status: draft
+updated: 2026-12-03
+rfc: "0271-request-path-performance-second-profile"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`callbacks-terminator-catch-without-context-copy` asks that a synchronous
+`before` callback's `catch(:abort)` (`defaultTerminator`,
+`packages/activesupport/lib/callbacks.ts:925-943`; Rails
+`activesupport/lib/active_support/callbacks.rb:664-676`) skip `AsyncLocalStorage#run`.
+`rbCatchObj` (`packages/ruby-compat/lib/kernel-catch.ts`) must enter the frame
+before the block runs, because an async block's continuations capture the
+context at its first `await`. The terminator only learns that the block is
+async after it has returned.
+
+Two designs were considered:
+
+- **Run synchronously, then catch the uncaught throw.** On the async arm,
+  rescue `UncaughtThrowError` with a matching tag. Rejected: a `rescue
+StandardError` inside the callback would swallow the throw, and an outer
+  `:abort` catch would be hit instead. Neither matches Ruby.
+- **One frame per `runCallbacks`, holding a mutable top-of-stack.** The
+  terminator pushes and pops on it, and `rbThrowObj` starts its search from
+  the frame's top. Sibling chains stay isolated because each has its own
+  frame, and a chain's `before` callbacks run one after another. It saves
+  `n - 1` runs for a chain with `n` `before` callbacks. It adds a run to a
+  chain that has none, unless the frame is opened only when the chain has a
+  `before` callback. It needs a new exported catch variant in `kernel-catch.ts`
+  (`@noRailsEquivalent` + `@perf`).
+
+## Acceptance criteria
+
+- [ ] Measure bytes and time per request for the frame-per-`runCallbacks`
+      design on the request profile used by RFC 0271, with the executor's
+      `run`/`complete` chains and `process_action`.
+- [ ] Ship it if it saves at least the 12.5 KB/request the parent story cites.
+      If it doesn't, close `callbacks-terminator-catch-without-context-copy`
+      `FALSIFIED:` with the measurement.
+- [ ] Concurrent sibling chains do not see each other's tags, and an
+      await-then-`throw :abort` callback still halts. Tests in
+      `packages/activesupport/test` cover both.
