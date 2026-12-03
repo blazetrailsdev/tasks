@@ -1,6 +1,6 @@
 ---
 title: "Garbage promoted at every scavenge stalls the event loop every five seconds"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework

@@ -1,7 +1,7 @@
 ---
 title: "Survey public Rails apps to rank the OpenAPI params and response stories"
-status: claimed
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 0
 priority: null
 pr: null
-claim: "2026-12-02T23:56:47Z"
-assignee: "auto-import-writes-a-default-import-for-a-default-exported-model"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "RFC Refinements tab answers 500 when a stored report's blob file is missing"
-status: in-progress
-updated: 2026-12-02
+status: done
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: 'pnpm gate fails locally with SELECT FROM "stories" (empty projection)'
-status: in-progress
-updated: 2026-12-02
+status: ready
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: trailmap#236
-claim: "2026-12-02T23:16:58Z"
-assignee: "a-same-second-audit-post-is-answered-as-a-replay-and-dropped"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

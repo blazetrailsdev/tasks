@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc openapi: the request body covers every permit an action reaches"
-status: claimed
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
 packages: ["trails-tsc"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#11030
 claim: "2026-12-02T23:56:47Z"
 assignee: "auto-import-writes-a-default-import-for-a-default-exported-model"
 blocked-by: null
