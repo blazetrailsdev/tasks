@@ -1,7 +1,7 @@
 ---
 title: "extend() on an instance does not empty every dispatch cache"
-status: ready
-updated: 2026-12-01
+status: closed
+updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
 packages: [ruby-compat, activerecord]
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-03T14:11:45Z"
+assignee: "barrel-stops-loading-net-http"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: a counter patched into rbClearMethodCache counted 0 calls over 1,000 requests (500 GET /posts/:id + 500 GET /feed, all 200) to examples/twelve-dollar-server after boot (4,305 during boot), trails#<this PR> branch on e52dfbc22c; extend() runs per request on no path of that app."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "activestorage root resolves its models on first access instead of importing the engine"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null

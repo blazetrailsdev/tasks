@@ -1,6 +1,6 @@
 ---
 title: "The browser runtime boots from an app image and writes files back to it"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null

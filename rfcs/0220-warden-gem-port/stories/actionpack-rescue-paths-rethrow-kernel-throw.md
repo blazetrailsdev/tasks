@@ -1,6 +1,6 @@
 ---
 title: "Let a Kernel#throw from a controller action pass actionpack's rescue layers"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-wiring

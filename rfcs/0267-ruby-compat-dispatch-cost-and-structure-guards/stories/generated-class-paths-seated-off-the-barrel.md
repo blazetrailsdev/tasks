@@ -1,6 +1,6 @@
 ---
 title: "Seat generated class-path tables without the package barrel"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11048
+claim: "2026-12-03T14:11:45Z"
+assignee: "barrel-stops-loading-net-http"
 blocked-by: null
 closed-reason: null
 ---

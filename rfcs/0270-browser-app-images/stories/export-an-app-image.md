@@ -1,7 +1,7 @@
 ---
 title: "Export a playground app as its SQLite file"
-status: ready
-updated: 2026-12-02
+status: claimed
+updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-03T14:56:54Z"
+assignee: "editor-writes-through-the-runtime"
 blocked-by: null
 closed-reason: null
 ---

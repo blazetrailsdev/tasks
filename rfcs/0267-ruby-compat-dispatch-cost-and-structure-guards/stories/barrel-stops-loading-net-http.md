@@ -1,7 +1,7 @@
 ---
 title: "The ruby-compat barrel stops loading Net::HTTP; callers require net/http"
-status: ready
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11048
+claim: "2026-12-03T14:11:45Z"
+assignee: "barrel-stops-loading-net-http"
 blocked-by: null
 closed-reason: null
 ---
