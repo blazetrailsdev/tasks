@@ -24,6 +24,10 @@ related-rfcs:
   - "0270-browser-app-images"
   - "0248-trailties-parity-100"
   - "0264-trails-typecheck-through-bin-trails"
+  - "0061-ci-failures"
+  - "0231-tzinfo-to-parity"
+  - "0271-request-path-performance-second-profile"
+  - "0273-devise-gem-port"
 ---
 
 <!-- Unnumbered until merge -->
@@ -38,12 +42,12 @@ document good enough that a stranger arriving from Hacker News can try it in
 one click and read the honest state of every package. This RFC defines the
 launch bar, sorts every open RFC into "before launch" and "after launch", owns
 the handful of launch-only stories, and carries draft copy for Hacker News,
-Reddit and a message to DHH.
+Reddit, a dean.is blog post and a message to DHH.
 
 ## Motivation
 
-The port is already further along than anything comparable (README parity
-snapshot, 2026-12-03):
+The port is already far along. Figures from the README parity snapshot
+(last edited 2026-12-01):
 
 | Measure                                    | Value                 |
 | ------------------------------------------ | --------------------- |
@@ -51,6 +55,13 @@ snapshot, 2026-12-03):
 | Data layer methods                         | 8859 / 8864 (99.9%)   |
 | All Rails methods, every package           | 26987 / 28857 (93.5%) |
 | All Rails tests, every package             | 29100 / 33891 (85.9%) |
+
+That snapshot is hand-maintained and **already stale**. Re-measured with
+`pnpm parity:test --package <pkg>` on 2026-12-03: actiontext is 115 / 115
+(100%; README says 23 / 116), trailties 2000 / 2301 (86.9%; README says
+28.1%), tzinfo 478 / 1176 (40.6%; README says 5.2%). A launch post quoting
+the README would understate the port, and a reader checking the numbers
+would find them wrong. Bar item 2 makes the table generated.
 
 But the source of truth is `v8.0.5.2`, and the 8.0 line is at the end of its
 maintenance window. The highest Rails tag on 2026-12-03 is **`v8.1.4.1`**
@@ -106,18 +117,18 @@ Open-story counts are approximate (`tasks list --rfc <id>`).
 
 **Should finish before launch (the gaps a reader will see first in the table):**
 
-| RFC                                         | Why                                                                                                          |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| 0248 trailties 100% (~79)                   | trailties tests are 28.1%: the lowest-looking row of a framework package, and `trails new` lives there.      |
-| 0264 Type checking through bin/trails (~49) | The typed-models story is the headline differentiator over every other Node framework.                       |
-| 0231 tzinfo to parity (~25)                 | tzinfo at 5.2% tests drags the overall figure and every time-zone bug report lands on it.                    |
-| 0199 Nokogiri / html-sanitizer (~45)        | actiontext (19.8% tests) is blocked behind it; either finish both or label actiontext "preview" on the site. |
+| RFC                                         | Why                                                                                                      |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 0248 trailties 100% (~79)                   | trailties tests are 86.9% (2026-12-03), and `trails new`, the first thing a visitor runs, lives there.   |
+| 0264 Type checking through bin/trails (~49) | The typed-models story is the headline differentiator over every other Node framework.                   |
+| 0231 tzinfo to parity (~25)                 | tzinfo at 40.6% tests is the lowest runtime dependency row; time-zone bugs are what a launch shakes out. |
 
 **After launch (does not affect the bar):** the standing convergence buckets
 (0123, 0141, 0142, 0154, 0158, 0189) and the tooling RFCs (0025, 0082, 0097,
 0125, 0127, 0156, 0185, 0206, 0272) keep running; trailmap and fleet tooling
 (0136, 0143, 0200, 0210, 0232, 0233) and repo process (0091, 0253) are
-internal; new gem ports (0220 warden, 0273 devise, 0250 web-console, 0262
+internal; 0199 (Nokogiri / html-sanitizer) is a dependency gem whose ported
+surface already carries actiontext to 100% of its tests; new gem ports (0220 warden, 0273 devise, 0250 web-console, 0262
 Campfire, 0265 Azure, 0268 jwt, 0195 msgpack rig) and the editor plugin
 (0035) and app-parity tool (0263) are good second-week announcements, not
 launch requirements. 0266 / 0267 (ruby-compat carrier and dispatch cost) are
@@ -136,13 +147,13 @@ question 2.
 4. Dry run: a fresh machine, the website's getting-started page only,
    timed. Fix what breaks.
 5. Publish npm packages; tag the release.
-6. Post (§ 4), Tuesday–Thursday, 08:00–10:00 US Eastern, HN first, Reddit two
+6. Publish the dean.is post, then post (§ 4), Tuesday–Thursday, 08:00–10:00 US Eastern, HN first, Reddit two
    hours later, the DHH message after the HN post has comments to point at.
    The owner stays on the threads for the first six hours.
 
 ### 4. Announcement drafts
 
-Final copy is story `launch-announcement-copy`: numbers below are refreshed
+Final copy is stories `launch-announcement-copy` and `launch-dean-is-post`: numbers below are refreshed
 on the day from the parity outputs, never typed by hand. Posts are sent by
 the owner from their own accounts.
 
@@ -216,6 +227,33 @@ Second variant:
 > (Lead with schema-typed models, the typed JSON → OpenAPI path and the
 > in-browser playground; mention the Rails-test parity numbers second.)
 
+#### dean.is blog post
+
+The long form, published the same morning, linked from the HN post's first
+comment. Working title and outline; final prose is `launch-dean-is-post`.
+
+> **Porting Rails to TypeScript, one method at a time**
+>
+> 1. _Why a port, not a framework inspired by Rails._ Every "Rails for JS"
+>    copied the surface and reinvented the inside, so the inside behaved
+>    differently. The only way to get Rails' behaviour is Rails' code.
+> 2. _The rule._ Same names, same branches, same errors, same tests. A
+>    worked example: one ActiveRecord method next to its Ruby source.
+> 3. _Measuring fidelity._ How `parity:api` and `parity:test` match every
+>    Ruby method and every Rails test, the ratchets that only shrink, and
+>    why "documented deviation is debt". The table, as of launch day.
+> 4. _What TypeScript can't do._ Mutable strings, runtime `private`,
+>    `inherited`, `fork`: the ratified limits, and the workarounds for
+>    everything that turned out not to be a limit (async `initialize` as
+>    `static new`, module `super` inlined into constructors).
+> 5. _How it was built._ A large share of the porting was done by AI coding
+>    agents working from a task database against those gates. What worked,
+>    what the gates had to catch, and why fidelity rules made agent work
+>    reviewable.
+> 6. _What you get that Rails doesn't have._ Schema-typed models, typed
+>    `render json:` to OpenAPI, the whole stack in a browser tab.
+> 7. _What's next._ Devise, the gaps in the table, and how to help.
+
 #### x.com message to DHH
 
 Kept short, no ask beyond a look, sent after the HN post is live:
@@ -239,8 +277,8 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 - **Launch on 8.0.5.2 now, upgrade after.** Faster by the length of the 8.1
   burn-down, but "a version behind" becomes the top comment and 8.0 leaves
   security support soon. Rejected.
-- **Wait for 100% on every package.** trailties tests, tzinfo and actiontext
-  alone are months; the parity table already tells the truth about them.
+- **Wait for 100% on every package.** trailties, tzinfo and nokogiri alone
+  are months; the parity table already tells the truth about them.
   Rejected.
 
 ## Rollout
@@ -248,7 +286,7 @@ Kept short, no ask beyond a look, sent after the HN post is live:
 Stories in order: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC) →
 `launch-website-getting-started-and-limits`, `launch-playground-three-browser-ci`,
 `launch-openapi-on-bookshelf`, `launch-npm-publish-dry-run` in parallel →
-`launch-fresh-machine-dry-run` → `launch-announcement-copy`.
+`launch-fresh-machine-dry-run` → `launch-dean-is-post`, `launch-announcement-copy`.
 
 ## Verification
 
@@ -265,9 +303,9 @@ recorded in that story's PR.
    first question asked.
 3. **Version number.** Recommendation: `1.0.0-rc.1` for the launch, matching
    that the API is Rails' and therefore stable, while signalling gaps remain.
-4. **Is actiontext labelled "preview" or held back?** Recommendation: label
-   it, with its row in the table.
 
 ## Changelog
 
 - 2026-12-03: drafted.
+- 2026-12-03: re-measured stale README rows (actiontext is 100%, not a
+  preview); 0199 moved after launch; dean.is post added.

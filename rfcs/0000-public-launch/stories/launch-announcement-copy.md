@@ -5,7 +5,7 @@ updated: 2026-12-03
 rfc: "0000-public-launch"
 cluster: announce
 packages: ["website"]
-deps: [launch-fresh-machine-dry-run]
+deps: [launch-fresh-machine-dry-run, launch-dean-is-post]
 deps-rfc: []
 est-loc: 0
 priority: null

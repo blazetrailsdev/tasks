@@ -5,7 +5,7 @@ updated: 2026-12-03
 rfc: "0000-public-launch"
 cluster: surfaces
 packages: ["website"]
-deps: []
+deps: [playground-app-list-and-fork, sqlite-wasm-opfs-firefox-smoke]
 deps-rfc: []
 est-loc: 300
 priority: null

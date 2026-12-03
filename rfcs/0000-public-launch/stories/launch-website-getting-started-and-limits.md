@@ -23,6 +23,6 @@ closed-reason: null
 ## Acceptance criteria
 
 - A getting-started page whose commands, from an empty directory with only Node and pnpm, end in a scaffolded app answering a request; timed under five minutes in `launch-fresh-machine-dry-run`.
-- The parity table is rendered at build time from the parity outputs, not copied.
+- The parity table on the site and the README snapshot are both generated from the parity outputs, not copied; a CI check fails when the README table differs from a fresh run.
 - A "what does not port" page: one plain-language paragraph per ratified PERMANENT class, linking the CLAUDE.md section.
 - Every published package has a package page.
