@@ -32,6 +32,7 @@ packages:
   - vite-trails
   - examples
   - scripts
+  - "parity"
 clusters:
   - campfire-deps
   - campfire-app
