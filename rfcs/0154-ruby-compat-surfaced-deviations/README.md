@@ -28,6 +28,7 @@ packages:
   - "nokogiri"
   - "rack-session"
   - "solid-cable"
+  - "thor"
 clusters:
   - "mri-relocation"
   - "measurement"
