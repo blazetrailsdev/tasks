@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the bump rule says when tmp/openapi.json is regenerated and what blocks it"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#239
+claim: "2026-12-03T21:41:35Z"
+assignee: "audit-raw-500s-on-a-missing-file"
 blocked-by: null
 closed-reason: null
 ---

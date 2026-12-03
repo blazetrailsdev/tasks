@@ -1,14 +1,14 @@
 ---
 title: "Five trailties assertion receipts cite no ratified section (authentication generator, dbs_test schema comment)"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-03
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: [trailties]
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

@@ -1,6 +1,6 @@
 ---
 title: "respond_to? resolves a receiver's method entry through one lookup function"
-status: claimed
+status: ready
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
@@ -15,8 +15,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: "2026-12-03T20:56:39Z"
-assignee: "method-send-row-after-reader-cache-is-remeasured"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

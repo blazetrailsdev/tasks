@@ -1,6 +1,6 @@
 ---
 title: "The twelve-dollar CPU and allocation passes and their analysis scripts are checked in"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
