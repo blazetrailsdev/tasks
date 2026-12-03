@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
-packages: ["examples"]
+packages: ["examples", "scripts"]
 deps:
   - rename-twelve-dollar-server-example-to-conduit
 deps-rfc: []
@@ -29,8 +29,8 @@ Findings that shape the design:
 
 ## Acceptance criteria
 
-- [ ] **Paired mode** in `examples/conduit/bench/run.sh` (story `rename-twelve-dollar-server-example-to-conduit` lands first): run two builds (old and new) on one host at the same time, each server pinned to its own physical core (never hyperthread siblings), each with its own k6 on separate cores. Swap the core assignment each round. Write a paired difference per metric.
-- [ ] **Allocation check on a CI runner, with no rig:** a release-time job runs `PASS=alloc` on the last release and the candidate at a modest load. It fails when bytes per request grows by more than the calibrated threshold.
+- [ ] **Paired mode** in `scripts/bench/conduit/run.sh` (story `rename-twelve-dollar-server-example-to-conduit` lands first): run two builds (old and new) on one host at the same time, each server pinned to its own physical core (never hyperthread siblings), each with its own k6 on separate cores. Swap the core assignment each round. Write a paired difference per metric.
+- [ ] **Allocation check on a CI runner, with no rig:** a release-time job runs `scripts/bench/conduit/run.sh` with `PASS=alloc` on the last release and the candidate at a modest load. It fails when bytes per request grows by more than the calibrated threshold.
 - [ ] **Rig check for CPU and latency:** one spot instance, three paired rounds, about 20 minutes. It flags CPU per request above the calibrated threshold, with p95/p99 as warnings only. The instance is stopped when the run ends, including on failure.
 - [ ] **A/A calibration, done once:** about 10 paired rounds of the same build, on the rig and on CI. Record the noise floor of each metric and set the thresholds from it, in the PR body and as perf-db comparisons.
 - [ ] Release runs go into the perf db, tagged with the release version.
