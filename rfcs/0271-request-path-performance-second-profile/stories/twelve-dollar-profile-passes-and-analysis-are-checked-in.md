@@ -1,7 +1,7 @@
 ---
 title: "The twelve-dollar CPU and allocation passes and their analysis scripts are checked in"
-status: ready
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
 packages: [examples]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11041
+claim: "2026-12-03T08:13:30Z"
+assignee: "twelve-dollar-profile-passes-and-analysis-are-checked-in"
 blocked-by: null
 closed-reason: null
 ---

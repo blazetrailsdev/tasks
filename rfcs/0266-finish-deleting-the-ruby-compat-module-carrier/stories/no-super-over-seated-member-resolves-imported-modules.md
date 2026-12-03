@@ -1,6 +1,6 @@
 ---
 title: "no-super-over-seated-member resolves imported, class and instance modules through type info"
-status: draft
+status: ready
 updated: 2026-12-03
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

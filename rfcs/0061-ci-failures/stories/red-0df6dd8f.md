@@ -1,6 +1,6 @@
 ---
 title: "Build site failing on main @0df6dd8f"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0061-ci-failures"
 cluster: null
