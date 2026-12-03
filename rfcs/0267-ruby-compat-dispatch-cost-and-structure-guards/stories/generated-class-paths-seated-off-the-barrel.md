@@ -24,6 +24,6 @@ A plain-node check of `dist/errno.js` + `dist/object.js` gives `rbModName(Errno.
 
 ## Acceptance criteria
 
-- Every package's generated class-path rows are seated on any entry point that loads one of the classes they name, not only through the barrel. For example, `classpath.ts` loads the generated module itself, or each class module seats its own row.
+- ruby-compat's core class-path rows are seated on any entry point that loads one of the classes they name, not only through the barrel. For example, `classpath.ts` loads the generated module itself, or each class module seats its own row. The other packages' tables are `package-class-paths-seated-off-the-barrel`.
 - A plain-node import of a single subpath (`dist/errno.js`) gives `rbModName(Errno.ENOENT) === "Errno::ENOENT"`.
 - `pnpm tsx scripts/boot-graph/measure.mts` does not raise ruby-compat's count.
