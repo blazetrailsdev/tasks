@@ -128,14 +128,14 @@ Counts are open stories (`draft`, `ready`, `claimed`, `in-progress`,
 
 **Must finish before launch (blocking):**
 
-| RFC                                     | Why                                                                                                                                                               |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0191 Rails 8.0.5.2 upgrade workflow (3) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it.                              |
-| _Rails 8.1 upgrade_ (not yet written)   | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                                               |
-| 0270 Browser app images (7)             | Bar items 3 and 8: sharing, the Firefox OPFS smoke, `tab-action-cable-transport` and `share-a-running-app-view-peer-to-peer`.                                     |
-| 0061 CI failures (22)                   | Bar item 6: p1 stories only.                                                                                                                                      |
-| 0271 Request-path performance (14)      | Bar item 7: a launch draws benchmarks, so the measured hot spots go before someone else measures them.                                                            |
-| 0262 Campfire port (25)                 | Bar item 8. The faithful port is what the playground runs; `launch-campfire-in-the-playground` makes it a template. With the 8.1 burn-down, the second long pole. |
+| RFC                                     | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0191 Rails 8.0.5.2 upgrade workflow (3) | Its last story, `write-the-retrospective-and-scope-the-rails-8-1-upgrade`, writes the 8.1 RFC. Everything in bar item 1 waits on it.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| _Rails 8.1 upgrade_ (not yet written)   | Bar item 1. Story `launch-rails-8-1-upgrade-landed` here tracks it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 0270 Browser app images (7)             | Bar items 3 and 8: sharing, the Firefox OPFS smoke, `tab-action-cable-transport` and `share-a-running-app-view-peer-to-peer`.                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| 0061 CI failures (22)                   | Bar item 6: p1 stories only.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 0271 Request-path performance (14)      | Bar item 7: a launch draws benchmarks, so the measured hot spots go before someone else measures them.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 0262 Campfire port (trails#10888)       | Bar item 8. Most of it is written in draft trails#10888, landing piece by piece: the gems and framework fixes are on `main` (trails#10921, #10929, #11021, #11023, #11039), and the app (models, controllers, channels, 89 views, JavaScript, stylesheets) is written and type-checks. Left on 2026-12-03: 23 of 34 controller test files, the channel, helper, lib, integration and system tests, Lexxy's gem tests, the WAL checkpoint job, and a first boot under `bin/trails server`. The 25 open story rows track that PR, not 25 unstarted pieces. |
 
 **Should finish before launch (the gaps a reader will see first in the table; these do not gate launch):**
 
@@ -163,8 +163,8 @@ question 2.
 ### 3. Launch sequence
 
 1. Merge this RFC; activate it with 0191's last story.
-2. Land the 8.1 RFC and its burn-down, and in parallel finish the Campfire
-   port (RFC 0262) (the long pole: by RFC 0191 § 8, the 8.0.5.1 bump
+2. Land the 8.1 RFC and its burn-down, and in parallel finish landing the
+   Campfire port (RFC 0262, trails#10888) (the long pole: by RFC 0191 § 8, the 8.0.5.1 bump
    was a fifth of 8.1's drifted pins, 141 vs 728, and a tenth of its added
    tests, 112 vs 1,239).
 3. In parallel with step 2: the website, playground, OpenAPI and packaging
@@ -363,3 +363,5 @@ recorded in that story's PR.
   item 8 is Campfire in the playground, shared peer to peer over WebRTC
   with Cloudflare signaling and managed TURN; Action Cable runs in the tab
   through RFC 0270's `tab-action-cable-transport`.
+- 2026-12-03: 0262's row reflects trails#10888, where most of the port is
+  already written.
