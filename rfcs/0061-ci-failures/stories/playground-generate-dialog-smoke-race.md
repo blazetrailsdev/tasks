@@ -1,6 +1,6 @@
 ---
 title: "playground-generate-dialog-smoke-race"
-status: ready
+status: done
 updated: 2026-12-03
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11063
+claim: "2026-12-03T19:26:39Z"
+assignee: "playground-generate-dialog-smoke-race"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Nokogiri XPath results wrap through noko_xml_node_wrap"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

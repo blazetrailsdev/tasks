@@ -1,6 +1,6 @@
 ---
 title: "Vendor warden 1.2.9 and create @blazetrails/warden, registered and parity-enrolled"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0220-warden-gem-port"
 cluster: warden-setup

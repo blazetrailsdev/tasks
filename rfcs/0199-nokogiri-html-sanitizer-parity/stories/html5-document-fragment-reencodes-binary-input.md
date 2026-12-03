@@ -1,6 +1,6 @@
 ---
 title: "html5-document-fragment-reencodes-binary-input"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

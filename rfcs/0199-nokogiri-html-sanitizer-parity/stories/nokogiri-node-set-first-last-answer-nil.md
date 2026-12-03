@@ -1,6 +1,6 @@
 ---
 title: "NodeSet#first/#last answer nil on a miss"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
