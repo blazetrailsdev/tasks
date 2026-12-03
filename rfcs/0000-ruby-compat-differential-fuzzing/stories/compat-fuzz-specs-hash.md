@@ -1,0 +1,29 @@
+---
+title: "compat-fuzz specs for lib/hash and rb-hash, converged"
+status: draft
+updated: 2026-12-03
+rfc: "0000-ruby-compat-differential-fuzzing"
+cluster: specs
+packages: [ruby-compat]
+deps: [compat-fuzz-wire-carries-structured-values]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/ruby-compat/lib/hash.ts` and `rb-hash.ts` port Hash methods and
+`Object#hash`. Ordering, `compare_by_identity`, default procs, and the
+`inspect` of nested and recursive hashes are likely divergence sites.
+
+## Acceptance criteria
+
+- [ ] One spec per ported Hash method with an MRI counterpart (`hash.c`).
+- [ ] Each divergence is converged onto MRI and pinned in a regression test.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.

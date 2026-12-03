@@ -1,0 +1,30 @@
+---
+title: "compat-fuzz specs for Rational, Complex, BigDecimal and Range arithmetic, converged"
+status: draft
+updated: 2026-12-03
+rfc: "0000-ruby-compat-differential-fuzzing"
+cluster: specs
+packages: [ruby-compat]
+deps: [compat-fuzz-wire-carries-structured-values]
+deps-rfc: []
+est-loc: 500
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+trails#11066 covered Integer and Float operators. `rational.ts`, `complex.ts`,
+`big-decimal.ts` and `range.ts` port arithmetic, rounding, `to_s`, `coerce`,
+`step` and `each` with no spec. The first pass already found `Complex#inspect`
+and `BigDecimal#inspect` divergences.
+
+## Acceptance criteria
+
+- [ ] Specs for the arithmetic, comparison, rounding and conversion methods of each class (`rational.c`, `complex.c`, `ext/bigdecimal/bigdecimal.c`, `range.c`).
+- [ ] Each divergence is converged onto MRI and pinned in a regression test.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.

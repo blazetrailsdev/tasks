@@ -1,0 +1,30 @@
+---
+title: "compat-fuzz specs for the remaining lib/string methods, converged"
+status: draft
+updated: 2026-12-03
+rfc: "0000-ruby-compat-differential-fuzzing"
+cluster: specs
+packages: [ruby-compat]
+deps: []
+deps-rfc: []
+est-loc: 600
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+trails#11066 covered about 25 String methods. `packages/ruby-compat/lib/string/`
+ports more that have no spec, for example `center`/`ljust`/`rjust`, `squeeze`,
+`count`, `delete`, `each_line`/`lines`, `scan`, `sub`/`gsub` with string
+patterns, `unpack1`, `upto`, `ord`, `chars`, and `start_with?` with a Regexp.
+
+## Acceptance criteria
+
+- [ ] One spec per ported String method with an MRI counterpart and no spec yet.
+- [ ] Each divergence is converged onto MRI (`vendor/ruby/v3.3.11/string.c`) and pinned in a `*.trails.test.ts` regression test.
+- [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.
