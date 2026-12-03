@@ -64,9 +64,12 @@ status, not as mismatches:
 - `int_float`: an unboxed number returned where Ruby returns a Float.
 - `encoding`: an ASCII-8BIT String, which ruby-compat represents as a `Uint8Array`.
 
-These follow existing rulings: CLAUDE.md "Ruby Strings are JS string
-primitives" and "A Ruby Symbol is a JS string". A spec does not have to
-converge them.
+These are language shortcomings, not debt, and no story converges them. A
+Ruby Symbol is a JS string and a binary String is a `Uint8Array` (trails
+CLAUDE.md "Ruby Strings are JS string primitives" and "A Ruby Symbol is a JS
+string"). A Ruby Float is a JS `number`: the operator ruled on 2026-12-03 that
+a ported method such as `kernelFloat` does not box its result to keep `1.0`
+apart from `1`, so `int_float` is permanent.
 
 ### Unicode version
 
@@ -86,7 +89,13 @@ mismatch. It is not a PR gate, since a run needs `ruby` and takes minutes.
 
 - **A PR-time gate:** CI runners have no matching `ruby`, and a full run is too slow for every push.
 - **Performance parity:** the tool records ns/op, but this RFC does not set speed targets.
+- **Boxing Float results:** ruled out by the operator (2026-12-03); see "Statuses that are not divergences".
 - **Gems outside ruby-compat:** `date`, `psych`, `nokogiri` and others carry their own Ruby tests.
+
+## Related RFCs
+
+- `0129-ruby-compat` and `0138-ruby-compat-residual-convergence` ported and converged ruby-compat by reading MRI. This RFC checks those ports' behaviour against MRI.
+- `0154-ruby-compat-surfaced-deviations` stays the bucket for a one-off divergence found outside this loop. A divergence a spec finds belongs to the story for that spec's area.
 
 ## Alternatives considered
 
@@ -95,7 +104,7 @@ mismatch. It is not a PR gate, since a run needs `ruby` and takes minutes.
 
 ## Rollout
 
-1. Divergences already known: `kernel-float-returns-a-boxed-float`, `grapheme-clusters-port-mri-grapheme-rules`.
+1. Known divergence: `grapheme-clusters-port-mri-grapheme-rules`.
 2. Wire support for structured values: `compat-fuzz-wire-carries-structured-values`.
 3. Specs by area: `compat-fuzz-specs-string-remaining`, `compat-fuzz-specs-array-and-enumerable`, `compat-fuzz-specs-hash`, `compat-fuzz-specs-numeric-tower`, `compat-fuzz-specs-format-and-inspect`, `compat-fuzz-specs-stdlib-helpers`.
 4. Schedule: `compat-fuzz-scheduled-run`.
@@ -109,5 +118,4 @@ shows the match rate per spec over time.
 
 ## Open questions
 
-- Should `kernelFloat` box its result (see `kernel-float-returns-a-boxed-float`)? This needs an operator ruling.
 - Should the scheduled run also rotate its seed, trading reproducibility for discovery?

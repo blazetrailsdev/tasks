@@ -28,3 +28,10 @@ ship with 3.3.11.
 
 - [ ] Specs for `Shellwords.split`/`escape`, `StringScanner` scanning, `Base64` encode/decode variants, `CGI.escape`/`unescape`/`escapeHTML`, URI parsing and `JSON.generate`.
 - [ ] Each divergence is converged onto the default gem's source and pinned in a regression test.
+
+## Verification
+
+```sh
+pnpm compat:fuzz run <each new spec> --seed 5 --count 2000 --iterations 0
+pnpm vitest run packages/ruby-compat/test/compat-fuzz-regressions.trails.test.ts
+```

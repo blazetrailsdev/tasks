@@ -21,10 +21,17 @@ closed-reason: null
 trails#11066 covered about 25 String methods. `packages/ruby-compat/lib/string/`
 ports more that have no spec, for example `center`/`ljust`/`rjust`, `squeeze`,
 `count`, `delete`, `each_line`/`lines`, `scan`, `sub`/`gsub` with string
-patterns, `unpack1`, `upto`, `ord`, `chars`, and `start_with?` with a Regexp.
+patterns, `upto`, `ord`, `chars`, and `start_with?` with a Regexp.
 
 ## Acceptance criteria
 
 - [ ] One spec per ported String method with an MRI counterpart and no spec yet.
 - [ ] Each divergence is converged onto MRI (`vendor/ruby/v3.3.11/string.c`) and pinned in a `*.trails.test.ts` regression test.
 - [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.
+
+## Verification
+
+```sh
+pnpm compat:fuzz run <each new spec> --seed 5 --count 2000 --iterations 0
+pnpm vitest run packages/ruby-compat/test/compat-fuzz-regressions.trails.test.ts
+```

@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`grapheme_clusters` uses `Intl.Segmenter`, which applies the engine's newer
+`graphemeClusters` (`packages/ruby-compat/lib/string/each.ts:134`) uses `Intl.Segmenter`, which applies the engine's newer
 Unicode segmentation rules. MRI 3.3 applies Unicode 15.0's extended grapheme
 cluster rules through Onigmo's `\X`
 (`vendor/ruby/v3.3.11/enc/unicode/15.0.0/name2ctype.h`, the
@@ -32,3 +32,9 @@ and V8 keeps together.
 - [ ] `grapheme_clusters` and `each_grapheme_cluster` apply the Unicode 15.0 rules from those tables.
 - [ ] The `string-grapheme-clusters` spec matches 2,000/2,000 at seed 5 with the `any` charset.
 - [ ] A regression test pins at least one case where `Intl.Segmenter` and MRI differ.
+
+## Verification
+
+```sh
+pnpm compat:fuzz run string-grapheme-clusters --seed 5 --count 2000 --iterations 0
+```

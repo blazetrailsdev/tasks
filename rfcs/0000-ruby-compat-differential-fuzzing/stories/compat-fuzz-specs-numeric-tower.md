@@ -28,3 +28,10 @@ and `BigDecimal#inspect` divergences.
 - [ ] Specs for the arithmetic, comparison, rounding and conversion methods of each class (`rational.c`, `complex.c`, `ext/bigdecimal/bigdecimal.c`, `range.c`).
 - [ ] Each divergence is converged onto MRI and pinned in a regression test.
 - [ ] Every new spec matches on 2,000 cases at a fixed seed, apart from the RFC's JS-representation statuses.
+
+## Verification
+
+```sh
+pnpm compat:fuzz run <each new spec> --seed 5 --count 2000 --iterations 0
+pnpm vitest run packages/ruby-compat/test/compat-fuzz-regressions.trails.test.ts
+```

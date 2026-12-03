@@ -28,3 +28,10 @@ divergence sites. `rbInspect` over nested values is another.
 - [ ] A spec for `format`, with a generator over directive strings and matching arguments, at fixed seeds.
 - [ ] Specs for `pp` / `PP.pp` output of nested Arrays and Hashes.
 - [ ] Each divergence is converged onto MRI (`sprintf.c`, `lib/pp.rb`, `lib/prettyprint.rb`) and pinned in a regression test.
+
+## Verification
+
+```sh
+pnpm compat:fuzz run <each new spec> --seed 5 --count 2000 --iterations 0
+pnpm vitest run packages/ruby-compat/test/compat-fuzz-regressions.trails.test.ts
+```

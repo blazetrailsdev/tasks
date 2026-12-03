@@ -29,3 +29,9 @@ methods need those values as inputs and as structurally compared outputs.
 - [ ] `wire.ts` and `runner.rb` encode and decode Range (with `exclude_end`), Set, Rational, Complex, BigDecimal and Struct instances.
 - [ ] `gen.ts` has a generator for each.
 - [ ] Existing specs still report the same counts at seed 5.
+
+## Verification
+
+```sh
+pnpm compat:fuzz run --seed 5 --count 2000 --iterations 0   # same counts as before the change
+```
