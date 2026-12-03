@@ -1,9 +1,9 @@
 ---
 rfc: "0220-warden-gem-port"
 title: "@blazetrails/warden: port the warden gem and mount Warden::Manager in a trails app"
-status: postponed
+status: active
 created: 2026-11-03
-updated: 2026-11-20
+updated: 2026-12-03
 owner: "@deanmarano"
 packages:
   - warden
