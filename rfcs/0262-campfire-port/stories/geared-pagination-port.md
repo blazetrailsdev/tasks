@@ -1,6 +1,6 @@
 ---
 title: "geared-pagination: port the gem"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0262-campfire-port"
 cluster: campfire-deps

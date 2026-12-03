@@ -1,6 +1,6 @@
 ---
 title: "Rails parity page: pin parity-graphs and parity-draw in the import map so its module imports resolve"
-status: ready
+status: in-progress
 updated: 2026-12-02
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#236
+claim: "2026-12-02T23:16:58Z"
+assignee: "a-same-second-audit-post-is-answered-as-a-replay-and-dropped"
 blocked-by: null
 closed-reason: null
 ---

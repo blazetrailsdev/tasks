@@ -1,6 +1,6 @@
 ---
 title: "trailties: the OpenAPI drift check reports request params the document does not declare"
-status: ready
+status: claimed
 updated: 2026-12-02
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-02T23:56:47Z"
+assignee: "auto-import-writes-a-default-import-for-a-default-exported-model"
 blocked-by: null
 closed-reason: null
 ---

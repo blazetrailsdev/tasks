@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: one worker costs 10% more CPU per request than single mode"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode

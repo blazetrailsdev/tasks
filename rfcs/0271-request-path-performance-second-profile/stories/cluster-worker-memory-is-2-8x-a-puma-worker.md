@@ -1,6 +1,6 @@
 ---
 title: "A trails worker holds 2.8x the memory of a Puma worker"
-status: draft
+status: ready
 updated: 2026-12-02
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode

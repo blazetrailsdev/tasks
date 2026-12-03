@@ -1,6 +1,6 @@
 ---
 title: "addressable: port URI parse, query_values and to_s"
-status: in-progress
+status: done
 updated: 2026-12-02
 rfc: "0262-campfire-port"
 cluster: campfire-deps
