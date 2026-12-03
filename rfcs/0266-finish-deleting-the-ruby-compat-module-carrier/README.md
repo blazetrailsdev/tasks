@@ -19,6 +19,7 @@ packages:
 clusters:
   - no-ruling
   - needs-ruling
+  - "conversion"
 priority: 2
 ---
 
@@ -28,11 +29,12 @@ priority: 2
 
 CLAUDE.md rules that a Ruby module is a plain object or a class and that
 ruby-compat's `Module` carrier is being deleted. RFC 0197 did most of it and is
-closed. What remains is held by four stories parked in
+closed. What remained was held by four stories parked in
 `0123-blocked-convergence-holding`, all waiting on one owner ruling about
 methods defined on a module after it is included. This RFC states that ruling
-as three separate questions with options, files the sites no story covers, and
-is where the parked stories come back to once it is answered.
+as three separate questions with options and files the sites no story covered.
+The operator answered questions 1 and 2 on 2026-12-03 (§ Rulings), and the
+parked stories and the capstone now live here. Question 3 is still open.
 
 ## Motivation
 
@@ -47,17 +49,17 @@ Counted in `packages/*/lib` outside ruby-compat on trails `b93373ccb0`:
 On 2026-10-21 the first two were 123 and 146. The carrier itself is a 598-line
 class (`packages/ruby-compat/lib/include.ts:217-814`).
 
-Who holds what today:
+Who held what when this RFC was written (all five 0123 stories now live here; see § Rollout for their state):
 
-| Story                                                           | RFC  | State                                                              | Sites                                                                                                                                                                                            |
-| --------------------------------------------------------------- | ---- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `live-include-module-sites-after-module-super-conversion`       | 0123 | blocked on the ruling                                              | activerecord's `GeneratedAttributeMethods`, `GeneratedAssociationMethods`, `GeneratedRelationMethods`, `EnumMethods`, store accessors, `Marshalling::Methods`, the encrypted-attribute accessors |
-| `generated-attribute-methods-without-live-include`              | 0123 | blocked on the ruling (trails#9056: an includer list is ruled out) | ActiveModel's and `CurrentAttributes`' `generated_attribute_methods`                                                                                                                             |
-| `actionpack-renderers-and-rendering-chain-without-live-include` | 0123 | blocked on the ruling                                              | `Renderers`, `All`, both `Rendering` modules, `ApiRendering`                                                                                                                                     |
-| `routing-url-for-and-collector-plain-modules`                   | 0123 | blocked on the ruling                                              | `Routing::UrlFor`, `Collector`, `Integration::Runner`, `RoutingAssertions`                                                                                                                       |
-| `delete-ruby-compat-module-class-final`                         | 0123 | blocked on the four above                                          | the class, Marshal, `rbModConstSet`, ruby-compat's own tests                                                                                                                                     |
-| none                                                            |      |                                                                    | actionview's `Layouts`, `LayoutConditions`, `Rendering`, `LookupContext::Accessors`                                                                                                              |
-| none                                                            |      |                                                                    | four `Module` subclasses with no live include                                                                                                                                                    |
+| Story                                                           | RFC         | State                                                              | Sites                                                                                                                                                                                            |
+| --------------------------------------------------------------- | ----------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `live-include-module-sites-after-module-super-conversion`       | 0123 → 0266 | blocked on the ruling                                              | activerecord's `GeneratedAttributeMethods`, `GeneratedAssociationMethods`, `GeneratedRelationMethods`, `EnumMethods`, store accessors, `Marshalling::Methods`, the encrypted-attribute accessors |
+| `generated-attribute-methods-without-live-include`              | 0123 → 0266 | blocked on the ruling (trails#9056: an includer list is ruled out) | ActiveModel's and `CurrentAttributes`' `generated_attribute_methods`                                                                                                                             |
+| `actionpack-renderers-and-rendering-chain-without-live-include` | 0123 → 0266 | blocked on the ruling                                              | `Renderers`, `All`, both `Rendering` modules, `ApiRendering`                                                                                                                                     |
+| `routing-url-for-and-collector-plain-modules`                   | 0123 → 0266 | blocked on the ruling                                              | `Routing::UrlFor`, `Collector`, `Integration::Runner`, `RoutingAssertions`                                                                                                                       |
+| `delete-ruby-compat-module-class-final`                         | 0123 → 0266 | blocked on the four above                                          | the class, Marshal, `rbModConstSet`, ruby-compat's own tests                                                                                                                                     |
+| none                                                            |             |                                                                    | actionview's `Layouts`, `LayoutConditions`, `Rendering`, `LookupContext::Accessors`                                                                                                              |
+| none                                                            |             |                                                                    | four `Module` subclasses with no live include                                                                                                                                                    |
 
 So the tail is owned, but every owner is waiting on the same decision, and that
 decision has been written only as "the live-include ruling". The blocked
@@ -75,7 +77,7 @@ The seven `extends Module` classes are exactly Rails' seven `class X < Module`:
 | `GeneratedAttributeMethods`   | `active_record/attribute_methods.rb:25`                      | Yes, when the schema loads                      |
 | `GeneratedRelationMethods`    | `active_record/relation/delegation.rb:71`                    | Yes, one method at a time from `method_missing` |
 
-The first four need no ruling and no story covers them. `LazilyDefineAttributes` is the one to watch: it has one owner, which is the shape of open question 1. It stays out of that question only because its accessors can all be defined before `include()` runs: the attribute names are fixed at construction and `setupBang` holds `klass` before it includes. That is the reordering CLAUDE.md already allows, not a write to the owner after the include. If the conversion finds a definition that has to happen after the include, the story stops and becomes a question 1 site.
+The first three need no ruling. `LazilyDefineAttributes` was expected to need none either, because `setupBang` holds `klass` before it includes. trails#11015 found otherwise: for an ActiveRecord model whose accepted attribute is a column, `define_on` must ask `klass.attribute_method?(name)` after the schema loads (`acceptance.rb:57-63`), and an accessor defined early shadows the generated reader. It has one owner, so it is a question 1 site: the accessors that can be defined before the include are, and the column-backed arm writes through under the question 1 ruling.
 
 ## Design
 
@@ -130,8 +132,8 @@ exist; this RFC does not restate them.
   for `Module`.
 - **Deciding the three questions.** They are the operator's; this RFC lays out
   options and one measurement.
-- **Re-filing the sites the RFC 0123 stories hold.** They are rehomed here when
-  the ruling exists, with their ids.
+- **Re-filing the sites the RFC 0123 stories hold.** They were rehomed here
+  with their ids once questions 1 and 2 were answered.
 - **ruby-compat's own 91 `new Module(` test sites.** They are part of
   `delete-ruby-compat-module-class-final`.
 - **The `Proxy` rows** (`methodMissingPrototype`). A Proxy spliced for
@@ -150,25 +152,34 @@ exist; this RFC does not restate them.
 
 ## Rollout
 
-1. No ruling needed: `module-subclasses-with-no-late-definitions-drop-the-carrier` first, since it pins the class-instance-module contract as a test; then `lazily-define-attributes-defines-before-the-include`, which depends on it. `deprecated-constant-proxy-drops-the-carrier` is independent of both.
+1. No ruling needed (done): `module-subclasses-with-no-late-definitions-drop-the-carrier`, which pins the class-instance-module contract as a test, and `deprecated-constant-proxy-drops-the-carrier`.
 2. `generated-relation-methods-proxy-miss-cost-is-measured`, so question 2 has
-   its number.
-3. The operator answers the three open questions; CLAUDE.md records the answer.
-4. Rehome in from RFC 0123 and unblock:
-   `live-include-module-sites-after-module-super-conversion`,
-   `generated-attribute-methods-without-live-include`,
-   `actionpack-renderers-and-rendering-chain-without-live-include`,
-   `routing-url-for-and-collector-plain-modules`. Then
-   `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier`.
-5. Rehome in and land `delete-ruby-compat-module-class-final` (RFC 0123), and
-   from `0154-ruby-compat-surfaced-deviations`:
+   its number (done).
+3. The operator answers questions 1 and 2 (done, 2026-12-03, § Rulings), and
+   the five RFC 0123 stories are rehomed here.
+   `claude-md-records-live-include-rulings` writes the rulings into trails
+   CLAUDE.md; every story in phase 4 depends on it.
+4. Unblocked by questions 1 and 2, once phase 3's CLAUDE.md story lands:
+   `lazily-define-attributes-defines-before-the-include` (question 1),
+   `generated-attribute-methods-without-live-include` (question 1),
+   `live-include-module-sites-after-module-super-conversion` (questions 1
+   and 2), `actionpack-renderers-and-rendering-chain-without-live-include`
+   (question 2), `collector-mime-methods-fixed-before-the-include`
+   (question 2), then
+   `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier`
+   (question 2, after the actionpack chain).
+5. Still blocked on question 3: `routing-url-for-and-collector-plain-modules`
+   (`Routing::UrlFor`, `Integration::Runner`, `RoutingAssertions`), then
+   `delete-ruby-compat-module-class-final`, whose `deps` name every story
+   above. With the capstone, rehome in from
+   `0154-ruby-compat-surfaced-deviations`:
    `module-type-imports-and-instanceof-outside-ruby-compat`,
    `burn-down-subpath-module-imports`,
    `triage-carrier-only-ruby-compat-deviation-stories`.
 
 ## Verification
 
-- After phase 1: 4 `class X extends Module` are gone (7 to 3), and
+- After phase 1: 3 `class X extends Module` are gone (7 to 4), and
   `pnpm parity:modules` marks for activemodel and activesupport are lower.
 - After phase 5: `scripts/parity/module-count-mark.json` is 0 for every package
   and is deleted; `grep -rnE "extends Module\b|new Module\(|superMethod\(" packages/*/lib packages/*/test`
@@ -177,7 +188,7 @@ exist; this RFC does not restate them.
 
 ## Open questions
 
-Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. The four RFC 0123 stories are `blocked` on this ruling today and stay blocked, in RFC 0123, until it exists; phase 4 rehomes them here and unblocks them in one step. The one new story that waits on it, `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier`, lands `draft` and is to be `tasks block`ed on question 2 once this RFC is ingested. Each question is deferred to the stories named with it.
+Phases 1 and 2 did not depend on any of these. Questions 1 and 2 are answered (§ Rulings) and gate phase 4; question 3 is open and gates phase 5. Each question is deferred to the stories named with it.
 
 1. **One owner, defined later.** May a module that one class creates and
    includes in the same expression define straight onto that class's prototype,
@@ -185,13 +196,13 @@ Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. 
    § "Generated attribute readers are properties" already requires), with
    `super` seated by `rbSeatSuper`? It is not an includer list, since the
    module has one owner; it is write-through. Options: (A) yes, as one rule for
-   the seven sites; (B) each site ruled separately. Recommendation: A. Deferred to `live-include-module-sites-after-module-super-conversion` and `generated-attribute-methods-without-live-include`. The first of those also holds two question 2 sites, `GeneratedRelationMethods` and `Marshalling::Methods`; an answer to question 1 converts its five one-owner sites, and the story stays open, blocked on question 2, for those two unless they are split into their own story when it is rehomed.
+   the seven sites; (B) each site ruled separately. Recommendation: A. Deferred to `live-include-module-sites-after-module-super-conversion` and `generated-attribute-methods-without-live-include`. The first of those also holds the two question 2 sites `GeneratedRelationMethods` and `Marshalling::Methods`; both questions are answered, so it is not split.
 2. **Many includers, defined later.** Options: (A) widen the ratified includer
    list to these modules; (B) fix the set before the include and record a later
    `Renderers.add` / `register_detail` / Mime registration as a permanent
    limit; (C) for `GeneratedRelationMethods` only, stop generating and answer
    through the Proxy miss, at a cost
-   `generated-relation-methods-proxy-miss-cost-is-measured` measured (below). No recommendation is made here. Deferred to `actionpack-renderers-and-rendering-chain-without-live-include` (`Renderers.add`), `routing-url-for-and-collector-plain-modules` (`Collector`'s Mime callback), `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
+   `generated-relation-methods-proxy-miss-cost-is-measured` measured (below). No recommendation is made here. Deferred to `actionpack-renderers-and-rendering-chain-without-live-include` (`Renderers.add`), `collector-mime-methods-fixed-before-the-include` (`Collector`'s Mime callback, split out of `routing-url-for-and-collector-plain-modules`), `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
 
    Measured by `scripts/bench/activerecord-relation-delegation.mts`
    (trails#11000), against built `dist` outside vitest, Node 26.13.0, best of 5
@@ -217,7 +228,34 @@ Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. 
    seat for these two sites; (C) a permanent limit. Deferred to
    `routing-url-for-and-collector-plain-modules`.
 
+## Rulings
+
+Operator, 2026-12-03:
+
+- **Question 1: A.** One rule for every one-owner site. A module that one class
+  creates and includes in the same expression defines later members straight
+  onto that class's prototype, skipping a name the class body already answers,
+  with `super` seated by `rbSeatSuper`. This is write-through to the single
+  owner, not an includer list. It covers the seven sites listed under
+  question 1, and `LazilyDefineAttributes`' column-backed accessors
+  (trails#11015).
+- **Question 2: B, with C for `GeneratedRelationMethods`.** The includer list is
+  not widened.
+  - `Renderers.add`, `LookupContext.register_detail` and `Collector`'s Mime
+    callback: fix the set before the include. A call after the include does not
+    reach existing includers. That is a permanent limit, recorded in CLAUDE.md.
+  - `Marshalling::Methods`: the same rule. A `format_version=` after the include
+    does not re-alias existing includers, unless the port reads the format
+    version at call time, which needs no definition after the include.
+  - `GeneratedRelationMethods`: stop generating, and answer through the Relation
+    Proxy's miss path (about 0.12% of a `/feed` request, measured above).
+- **Question 3: open.** `routing-url-for-and-collector-plain-modules` and
+  `delete-ruby-compat-module-class-final` stay blocked on it.
+
 ## Changelog
 
 - 2026-12-01: initial RFC
 - 2026-12-01: open question 2 carries the `GeneratedRelationMethods` measurement (trails#11000)
+- 2026-12-03: operator rulings on questions 1 and 2; question 3 still open
+- 2026-12-03: rehomed the five live-include stories in from RFC 0123
+- 2026-12-03: Rollout rewritten for the partial ruling; `LazilyDefineAttributes` is a question 1 site; `Collector` split out; CLAUDE.md story filed

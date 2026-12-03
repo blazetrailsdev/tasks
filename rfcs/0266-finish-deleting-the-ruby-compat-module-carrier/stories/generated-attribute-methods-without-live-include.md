@@ -2,10 +2,10 @@
 title: "activemodel/activesupport: generated_attribute_methods without live include"
 status: blocked
 updated: 2026-10-21
-rfc: "0123-blocked-convergence-holding"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: conversion
 packages: ["activemodel", "activesupport"]
-deps: []
+deps: [claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 250
 priority: 15
@@ -28,6 +28,7 @@ define attribute methods into it later. Rails:
 ## Acceptance criteria
 
 - Each generated module is a plain-object module. Its methods are written to the
-  including class at definition time with no carrier, and the Rails precedence
-  is kept (a class body method outranks a generated one).
+  including class at definition time with no carrier, under RFC 0266's question 1
+  ruling (write-through to the single owner, `super` seated by `rbSeatSuper`), and
+  the Rails precedence is kept (a class body method outranks a generated one).
 - activemodel attribute-method tests and current-attributes tests pass.

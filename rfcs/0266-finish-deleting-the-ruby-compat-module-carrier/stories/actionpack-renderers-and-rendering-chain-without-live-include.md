@@ -2,10 +2,10 @@
 title: "actionpack Renderers and the render_to_body chain become plain modules (Renderers.add live include)"
 status: blocked
 updated: 2026-10-27
-rfc: "0123-blocked-convergence-holding"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
-deps: []
+deps: [claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 300
 priority: null
@@ -26,10 +26,10 @@ Follow-up to `actionpack-module-super-inlined-into-includers` (trails#9359). Tha
 
 ## Converged shape
 
-The renderer table is fixed before the include, per CLAUDE.md § "A method defined on a module after it is included": each `Renderers.add` call site defines `_render_with_renderer_*` before `Base` / `API` include the module, and a renderer added later reaches each includer the way Rails' shared method table does. That mechanism needs an owner decision, because a carrier and an includer list are both ruled out. After that, `Renderers`, `All`, `ActionController::Rendering`, `ApiRendering` and `AbstractController::Rendering` become plain-object modules, each `super` is `rbCallSuper`, and the test that redefines a method after the include defines it before.
+The renderer table is fixed before the include, per CLAUDE.md § "A method defined on a module after it is included": each `Renderers.add` call site defines `_render_with_renderer_*` before `Base` / `API` include the module. A renderer added after the include does not reach existing includers: RFC 0266 question 2 ruled that a permanent limit (option B, 2026-12-03). After that, `Renderers`, `All`, `ActionController::Rendering`, `ApiRendering` and `AbstractController::Rendering` become plain-object modules, each `super` is `rbCallSuper`, and the test that redefines a method after the include defines it before.
 
 ## Acceptance criteria
 
 - No `new Module` / `superMethod(` remains in `renderers.ts`, `metal/rendering.ts`, `api/api-rendering.ts` or `abstract-controller/rendering.ts`.
 - `pnpm parity:modules:tighten` lowers actionpack's marks.
-- An `add_renderer` called after `Base` is loaded still renders, or the owner records it as a permanent limit.
+- An `add_renderer` called after `Base` is loaded does not reach `Base` / `API`; that is the permanent limit RFC 0266 question 2 ruled, and the CLAUDE.md entry `claude-md-records-live-include-rulings` adds is cited at the definition. A test pins that a renderer added before the include renders.
