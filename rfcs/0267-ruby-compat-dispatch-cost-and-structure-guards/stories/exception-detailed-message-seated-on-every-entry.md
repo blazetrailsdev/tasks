@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
-packages: []
+packages: [ruby-compat]
 deps: []
 deps-rfc: []
 est-loc: 40
@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`Exception#detailed_message` is defined at VM boot in MRI (`vendor/ruby/v3.3.11/error.c`, `Init_Exception`). In trails it is installed by `packages/ruby-compat/lib/exc-detailed-message.ts` (`Exception.prototype.detailedMessage = excDetailedMessage`). Since trails#11032 the only importer is `packages/ruby-compat/lib/object.ts`, where it used to be the barrel. A plain-node entry at `exception`, `standard-error`, `name-error`, `argument-error`, `runtime-error` or `classpath` leaves `Exception.prototype.detailedMessage` undefined, while `exception.ts:39` declares it unconditionally.
+`Exception#detailed_message` is defined at VM boot in MRI (`vendor/ruby/v3.3.11/error.c`, `Init_Exception`). In trails it is installed by `packages/ruby-compat/lib/exc-detailed-message.ts` (`Exception.prototype.detailedMessage = excDetailedMessage`). Since trails#11032 the only importer is `packages/ruby-compat/lib/include.ts` (beside the `Kernel.rand` seat; it was the barrel before). Importing it from `object.ts` puts it into the 34-module import cycle and raises the boot-graph marks. A plain-node entry at `exception`, `standard-error`, `name-error`, `argument-error`, `runtime-error`, `classpath`, `object`, `array`, `hash` or `thread` leaves `Exception.prototype.detailedMessage` undefined, while `exception.ts:39` declares it unconditionally.
 
 It cannot be imported from `exception.ts`: `exc-detailed-message.ts` imports `argument-error.ts` and `runtime-error.ts`, which `extend Exception`, so entering at `exception.ts` would evaluate them in TDZ.
 
