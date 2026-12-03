@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
-deps: []
+deps:
+  - materialize-model-declares-commit-drift-lint-clean
 deps-rfc: []
 est-loc: null
 priority: null
