@@ -1,7 +1,7 @@
 ---
 title: "devise: port Devise::Mapping and the Devise::Models DSL"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-core
 packages: ["devise"]

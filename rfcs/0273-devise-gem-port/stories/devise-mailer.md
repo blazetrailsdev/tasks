@@ -1,7 +1,7 @@
 ---
 title: "devise: port Devise::Mailer, Mailers::Helpers and the mailer tests"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-views-mailers
 packages: ["devise", "actionmailer"]

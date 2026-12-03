@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: the launcher and master hold 450 MB while serving nothing"
-status: claimed
+status: in-progress
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11031
 claim: "2026-12-03T00:41:41Z"
 assignee: "cluster-launcher-and-master-hold-450-mb-serving-nothing"
 blocked-by: null

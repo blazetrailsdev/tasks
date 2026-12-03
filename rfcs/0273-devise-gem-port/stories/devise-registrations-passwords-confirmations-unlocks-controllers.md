@@ -1,7 +1,7 @@
 ---
 title: "devise: port the Registrations, Passwords, Confirmations and Unlocks controllers"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
 packages: ["devise"]

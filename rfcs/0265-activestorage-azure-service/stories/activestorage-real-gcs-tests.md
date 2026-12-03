@@ -1,7 +1,7 @@
 ---
 title: "Prove the GCS suites against real GCS"
-status: ready
-updated: 2026-12-02
+status: blocked
+updated: 2026-12-03
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real
 packages: [activestorage]
@@ -10,9 +10,9 @@ deps-rfc: [0215-activestorage-cloud-services]
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-03T01:26:45Z"
+assignee: "activestorage-real-azure-tests"
+blocked-by: "operator decision: needs real cloud credentials (Azure account+key / GCS service account with signBlob / S3 keys, private+public buckets) in the run environment; none present 2026-12-02"
 ---
 
 ## Context

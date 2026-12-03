@@ -1,7 +1,7 @@
 ---
 title: "devise: port routes_test.rb and the fixture app's routes"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
 packages: ["devise"]

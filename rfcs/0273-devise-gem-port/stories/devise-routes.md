@@ -1,7 +1,7 @@
 ---
 title: "devise: port lib/devise/rails/routes.rb (devise_for, devise_scope, authenticate)"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-core
 packages: ["devise", "actionpack"]

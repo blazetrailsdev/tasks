@@ -1,6 +1,6 @@
 ---
 title: "A carrier-free module's ivar declarations reach its includer"
-status: draft
+status: in-progress
 updated: 2026-12-03
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11015
+claim: "2026-12-03T01:07:36Z"
+assignee: "carrier-free-module-ivar-declarations-reach-the-includer"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "orm_adapter: port OrmAdapter::ActiveRecord and its shared example app spec"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: orm-adapter
 packages: ["orm-adapter"]
