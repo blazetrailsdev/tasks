@@ -59,7 +59,8 @@ The port is already far along. Figures from the README parity snapshot
 That snapshot is hand-maintained and **already stale**. Re-measured with
 `pnpm parity:test --package <pkg>` on 2026-12-03: actiontext is 115 / 115
 (100%; README says 23 / 116), trailties 2000 / 2301 (86.9%; README says
-28.1%), tzinfo 478 / 1176 (40.6%; README says 5.2%). A launch post quoting
+28.1%), tzinfo 478 / 1176 (40.6%; README says 5.2%), nokogiri 234 / 373 (62.7%; README
+says 27.4%), msgpack 348 / 348 (100%; README says 44.1%). A launch post quoting
 the README would understate the port, and a reader checking the numbers
 would find them wrong. Bar item 2 makes the table generated.
 
