@@ -1,7 +1,7 @@
 ---
 title: "Repo Checks failing on main @c766e1fd"
-status: ready
-updated: 2026-12-02
+status: done
+updated: 2026-12-03
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11029
+claim: "2026-12-03T02:56:40Z"
+assignee: "red-c766e1fd"
 blocked-by: null
 closed-reason: null
 ---
