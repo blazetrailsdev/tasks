@@ -2,7 +2,7 @@
 title: "actionpack Renderers and the render_to_body chain become plain modules (Renderers.add live include)"
 status: blocked
 updated: 2026-10-27
-rfc: "0123-blocked-convergence-holding"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
 deps: []

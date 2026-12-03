@@ -2,7 +2,7 @@
 title: "routing-url-for-and-collector-plain-modules"
 status: blocked
 updated: 2026-10-28
-rfc: "0123-blocked-convergence-holding"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
 deps: []

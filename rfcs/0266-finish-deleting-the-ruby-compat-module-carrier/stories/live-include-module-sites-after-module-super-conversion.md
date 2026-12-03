@@ -2,7 +2,7 @@
 title: "live-include-module-sites-after-module-super-conversion"
 status: blocked
 updated: 2026-10-21
-rfc: "0123-blocked-convergence-holding"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: [ruby-compat]
 deps:

@@ -19,6 +19,7 @@ packages:
 clusters:
   - no-ruling
   - needs-ruling
+  - "conversion"
 priority: 2
 ---
 
@@ -217,7 +218,33 @@ Phases 1 and 2 do not depend on any of these. Phases 4 and 5 wait on all three. 
    seat for these two sites; (C) a permanent limit. Deferred to
    `routing-url-for-and-collector-plain-modules`.
 
+## Rulings
+
+Operator, 2026-12-03:
+
+- **Question 1: A.** One rule for every one-owner site. A module that one class
+  creates and includes in the same expression defines later members straight
+  onto that class's prototype, skipping a name the class body already answers,
+  with `super` seated by `rbSeatSuper`. This is write-through to the single
+  owner, not an includer list. It covers the seven sites listed under
+  question 1, and `LazilyDefineAttributes`' column-backed accessors
+  (trails#11015).
+- **Question 2: B, with C for `GeneratedRelationMethods`.** The includer list is
+  not widened.
+  - `Renderers.add`, `LookupContext.register_detail` and `Collector`'s Mime
+    callback: fix the set before the include. A call after the include does not
+    reach existing includers. That is a permanent limit, recorded in CLAUDE.md.
+  - `Marshalling::Methods`: the same rule. A `format_version=` after the include
+    does not re-alias existing includers, unless the port reads the format
+    version at call time, which needs no definition after the include.
+  - `GeneratedRelationMethods`: stop generating, and answer through the Relation
+    Proxy's miss path (about 0.12% of a `/feed` request, measured above).
+- **Question 3: open.** `routing-url-for-and-collector-plain-modules` and
+  `delete-ruby-compat-module-class-final` stay blocked on it.
+
 ## Changelog
 
 - 2026-12-01: initial RFC
 - 2026-12-01: open question 2 carries the `GeneratedRelationMethods` measurement (trails#11000)
+- 2026-12-03: operator rulings on questions 1 and 2; question 3 still open
+- 2026-12-03: rehomed the five live-include stories in from RFC 0123
