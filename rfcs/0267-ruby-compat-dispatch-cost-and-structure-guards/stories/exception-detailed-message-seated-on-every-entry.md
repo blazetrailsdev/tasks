@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: [ruby-compat]
-deps: []
+deps:
+  - top-level-seat-in-a-leaf-module
 deps-rfc: []
 est-loc: 40
 priority: null
