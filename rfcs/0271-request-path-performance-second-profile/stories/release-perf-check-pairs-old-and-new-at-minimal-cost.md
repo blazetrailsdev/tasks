@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
 packages: ["examples"]
-deps: []
+deps:
+  - rename-twelve-dollar-server-example-to-conduit
 deps-rfc: []
 est-loc: 250
 priority: null
