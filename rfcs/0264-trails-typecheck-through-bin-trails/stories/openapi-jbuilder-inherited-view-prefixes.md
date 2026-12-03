@@ -1,6 +1,6 @@
 ---
 title: "openapi-jbuilder-inherited-view-prefixes"
-status: ready
+status: in-progress
 updated: 2026-12-03
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11068
+claim: "2026-12-03T22:26:37Z"
+assignee: "jbuilder-templates-virtualized-for-typecheck"
 blocked-by: null
 closed-reason: null
 ---
