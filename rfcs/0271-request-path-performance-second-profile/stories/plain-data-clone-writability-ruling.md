@@ -1,6 +1,6 @@
 ---
 title: "plain-data-clone-writability-ruling"
-status: draft
+status: closed
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Operator ruled 2026-12-03: allow — a non-writable/non-configurable own data field on an unfrozen object may clone as writable, configurable data."
 ---
 
 ## Context

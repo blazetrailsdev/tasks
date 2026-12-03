@@ -1,6 +1,6 @@
 ---
 title: 'pnpm gate fails locally with SELECT FROM "stories" (empty projection)'
-status: ready
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#236
+claim: "2026-12-03T15:41:33Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---

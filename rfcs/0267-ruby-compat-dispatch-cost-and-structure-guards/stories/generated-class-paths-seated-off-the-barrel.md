@@ -1,6 +1,6 @@
 ---
 title: "Seat generated class-path tables without the package barrel"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

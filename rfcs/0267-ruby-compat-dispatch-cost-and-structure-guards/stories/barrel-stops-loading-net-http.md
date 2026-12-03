@@ -1,6 +1,6 @@
 ---
 title: "The ruby-compat barrel stops loading Net::HTTP; callers require net/http"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

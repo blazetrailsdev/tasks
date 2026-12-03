@@ -1,7 +1,7 @@
 ---
 title: "Land the audit-report skill's passes change on btwebooks main"
-status: ready
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#237
+claim: "2026-12-03T15:43:16Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---

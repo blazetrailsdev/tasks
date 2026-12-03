@@ -1,6 +1,6 @@
 ---
 title: "rbObjClone's plain-data path stops allocating a descriptor and a closure per key"
-status: ready
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11051
+claim: "2026-12-03T15:12:49Z"
+assignee: "callbacks-terminator-catch-without-context-copy"
 blocked-by: null
 closed-reason: null
 ---

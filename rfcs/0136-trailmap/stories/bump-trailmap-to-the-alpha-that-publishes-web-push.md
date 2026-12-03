@@ -1,7 +1,7 @@
 ---
 title: "Bump trailmap to the first alpha that publishes @blazetrails/web-push"
-status: ready
-updated: 2026-12-02
+status: blocked
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: ["web-push"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-03T15:41:33Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
+blocked-by: "no alpha after 0.1.0-alpha0.6 is on npm; web-push is only published at the unusable 0.0.0-stage/alpha0.6. Needs a new trails tag cut by an npm org owner"
 closed-reason: null
 ---
 

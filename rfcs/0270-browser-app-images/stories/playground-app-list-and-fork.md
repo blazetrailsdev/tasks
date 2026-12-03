@@ -1,6 +1,6 @@
 ---
 title: "The playground lists apps and forks them"
-status: claimed
+status: in-progress
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: [editor-writes-through-the-runtime]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11052
 claim: "2026-12-03T14:56:54Z"
 assignee: "editor-writes-through-the-runtime"
 blocked-by: null

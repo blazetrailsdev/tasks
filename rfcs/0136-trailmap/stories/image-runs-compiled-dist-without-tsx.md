@@ -1,7 +1,7 @@
 ---
 title: "The trailmap image runs its compiled dist/ under plain node, with no tsx or typescript at run time"
-status: ready
-updated: 2026-12-02
+status: blocked
+updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc:
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-03T15:41:33Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
+blocked-by: "RFC 0258 (ship-compiled-javascript) has not landed: its stories are all still open, and alpha0.6 still roots on config.ts"
 closed-reason: null
 ---
 
