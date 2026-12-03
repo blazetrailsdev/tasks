@@ -2,7 +2,7 @@
 title: "compat-fuzz specs for Rational, Complex, BigDecimal and Range arithmetic, converged"
 status: draft
 updated: 2026-12-03
-rfc: "0000-ruby-compat-differential-fuzzing"
+rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs
 packages: [ruby-compat]
 deps: [compat-fuzz-wire-carries-structured-values]

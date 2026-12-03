@@ -1,5 +1,5 @@
 ---
-rfc: "0000-ruby-compat-differential-fuzzing"
+rfc: "0274-ruby-compat-differential-fuzzing"
 title: "ruby-compat differential fuzzing against MRI"
 status: draft
 created: 2026-12-03
@@ -13,9 +13,7 @@ clusters:
   - tooling
 ---
 
-<!-- Unnumbered until merge -->
-
-# RFC — ruby-compat differential fuzzing against MRI
+# RFC 0274 — ruby-compat differential fuzzing against MRI
 
 ## Summary
 
