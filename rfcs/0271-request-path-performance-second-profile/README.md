@@ -15,6 +15,7 @@ packages:
   - "examples"
   - "rackup"
   - "trailties"
+  - "website"
 clusters:
   - sqlite-driver
   - framework
