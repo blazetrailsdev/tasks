@@ -1,0 +1,36 @@
+---
+title: "nokogiri-port-test-document-rb-1-remainder-2"
+status: draft
+updated: 2026-12-04
+rfc: "0199-nokogiri-html-sanitizer-parity"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`nokogiri-port-test-document-rb-1-remainder` ported `collect_namespaces`, `million_laugh_attach_2`, `ignore_unknown_namespace`, the six `NoMethodError` tests (`vendor/nokogiri/v1.19.7/test/xml/test_document.rb:332-367`), `dup`/`clone` singleton-class tests (`:494-518`), `inspect_object_with_no_data_ptr`, `document_should_not_have_default_ns`, `XML_takes_block`, `namespace_should_not_exist` and `non_existent_function` into `packages/nokogiri/test/xml/test-document.test.ts`. Still unported, each needing library surface trails lacks:
+
+- `subclass_initialize_modify` (`:142-152`): `XML::Node.new(name, doc)`, `content=`.
+- `create_element_with_a_prefix_declared_on_the_root_uses_that_namespace` (`:199-207`): uses `assert_pattern`, permanently unportable (CLAUDE.md, "Ruby pattern matching has no port") unless rewritten to plain assertions.
+- `create_element_with_invalid_namespace` (`:219-228`).
+- internal/external subset tests (`:267-326`): `Document#create_internal_subset`, `#create_external_subset`, `#external_subset`, `dtdload`.
+- `version` (`:328-330`): `Document#version`.
+- `validate`, `validate_no_internal_subset` (`:452-464`): `Document#validate`.
+- the `dup`/`clone` loop (`:466-492`): `Document#dup(level)` / `#clone`.
+- `manually_adding_reference_entities` (`:61-70`): `EntityReference.new`, `Document#to_html`.
+- `pp` (`:261-265`).
+- `Document`'s `undef_method :swap, :default_namespace=, :line, :add_namespace, :line=` (`lib/nokogiri/xml/document.rb:434-437`) are not in its `rbModUndefMethod` list (no `XML::Node` member carries those names yet).
+
+## Acceptance criteria
+
+- [ ] Every test listed above is ported with nokogiri's name under `TestDocument > Nokogiri::XML::Document`, or skipped naming the story for the missing surface.
