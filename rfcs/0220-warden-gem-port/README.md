@@ -136,6 +136,12 @@ Out of scope in the gem tree: `Rakefile`, `Gemfile`, `warden.gemspec`,
   (`session_serializer.rb:26-35`) keep `rbObjRespondTo` / `rbFSend`: the
   name is computed from an application-supplied scope, an open set, which is
   CLAUDE.md § "A dispatch by name is spelled directly"'s `rbFSend` case.
+- **Event and scope Symbols are camelCase strings** (CLAUDE.md § "Casing is
+  translated"): `:set_user` / `:authentication` / `:fetch` (`hooks.rb:59`,
+  `proxy.rb`) are `"setUser"` / `"authentication"` / `"fetch"`, so the
+  `event:` a `Proxy` passes to `_runCallbacks` and the `only:` / `except:`
+  values an application passes compare equal. `Hooks`' registry kinds
+  (`_run_callbacks(:after_set_user, …)`) are `"afterSetUser"` and so on.
 - **`def_delegators`** (`proxy.rb:23,26`) generate real methods in Ruby, so
   each delegated name is a method on `Proxy` at its Rails name; no Forwardable
   helper is invented.
