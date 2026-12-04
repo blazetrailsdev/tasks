@@ -33,3 +33,12 @@ question 2).
 ## Definition of done
 
 If a recorded path cannot be expressed by the generic record, close `FALSIFIED:` naming that path; do not widen the mechanism for it.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/actionpack/test/action-dispatch packages/actionpack/test/abstract-controller
+grep -rnE "_includers|_appendIncluder|isIncludedMember" packages/actionpack/lib  # 0 hits
+```

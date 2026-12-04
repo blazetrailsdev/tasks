@@ -27,3 +27,11 @@ receiver only and writes one prototype.
 - [ ] For a reopenable module, defines `mid` on every live recorded prototype unless it has its own `mid` other than the module's previous copy.
 - [ ] `super` seated with `rbSeatSuper`; dead refs pruned; `rbClearMethodCache()` once per call.
 - [ ] Tests: own method kept, previous module copy replaced, GC'd includer pruned, later include copies the new member.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/ruby-compat/test/include.test.ts packages/ruby-compat/test/method-cache.test.ts
+```

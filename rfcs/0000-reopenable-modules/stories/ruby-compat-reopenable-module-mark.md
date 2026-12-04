@@ -31,3 +31,11 @@ a re-including subclass.
 - [ ] No record when `isModuleMethodTablePresent(klass, mod)` (`include_modules_at`, `vendor/ruby/v3.3.11/class.c:1253`).
 - [ ] A module including a reopenable module records nothing itself; the class that later includes it is recorded.
 - [ ] Tests for each arm in `packages/ruby-compat/test/include.test.ts`.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/ruby-compat/test/include.test.ts
+```

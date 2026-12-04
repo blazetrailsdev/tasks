@@ -27,3 +27,12 @@ re-including subclass, so the write-through can shadow a superclass override.
 - [ ] `FormHelper` and `FormBuilder` carry the reopenable mark; `_includers` and the hook are deleted.
 - [ ] ActionText defines `richTextarea` / `richTextArea` with `rbModDefineMethod`; the loop is deleted.
 - [ ] actiontext's tag-helper tests pass unchanged.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/actiontext/test/tag-helper.trails.test.ts packages/actiontext/test/engine.trails.test.ts
+grep -nE "_includers" packages/actionview/lib/helpers/form-helper.ts packages/actiontext/lib/app/helpers/action-text/tag-helper.ts  # 0 hits
+```

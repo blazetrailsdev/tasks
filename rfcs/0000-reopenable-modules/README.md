@@ -167,7 +167,8 @@ site where the set can be fixed before the include.
 
 ## Verification
 
-- `grep -rn "_includers" packages/*/lib` returns 0 hits.
+- `grep -rnE "_includers|_appendIncluder|isIncludedMember" packages/*/lib`
+  returns 0 hits (today: 23, across the five files in § Motivation).
 - CLAUDE.md's three dated includer-list widenings (2026-10-29, 2026-11-10,
   2026-11-17) are gone, replaced by one rule.
 - ruby-compat tests cover: an own method is not overwritten; a subclass
@@ -189,9 +190,11 @@ site where the set can be fixed before the include.
    path does not fit, the story closes `FALSIFIED:` with the reason and the
    site stays as ratified.
 3. **trails#11077 in the meantime.** Ratify the TextHelper site as a one-off
-   now (and converge it under story 3), or block that PR on this RFC.
+   now (and converge it under
+   `text-helper-autolink-reopen-uses-reopenable`), or block that PR on this RFC.
    Recommendation: ratify now; the code already follows the guards above.
 
 ## Changelog
 
 - 2026-12-04: initial RFC
+- 2026-12-04: per-story Verification commands; exact grep target in § Verification

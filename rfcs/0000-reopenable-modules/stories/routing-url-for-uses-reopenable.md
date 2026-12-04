@@ -25,3 +25,12 @@ hook and a `static include` override that writes later includes through
 
 - [ ] `RoutingUrlFor` carries the reopenable mark; `_includers`, the hook and the write-through in `static include` are deleted or reduced to Ruby's body.
 - [ ] Routing URL-for tests pass unchanged.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/actionview/test/routing-url-for.trails.test.ts packages/actionview/test/activerecord/polymorphic-routes.test.ts
+grep -nE "_includers" packages/actionview/lib/routing-url-for.ts  # 0 hits
+```

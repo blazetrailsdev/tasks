@@ -26,3 +26,12 @@ from trails#11077; `vendor/rails_autolink/v1.1.8/lib/rails_autolink/helpers.rb:9
 - [ ] `TextHelper` carries the reopenable mark; `_includers` and the hook are deleted.
 - [ ] autolink defines each method with `rbModDefineMethod(TextHelper, …)`; the loop and its `methods` object are deleted.
 - [ ] The 27 autolink tests pass unchanged.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/autolink packages/actionview/test/template/text-helper.test.ts
+grep -nE "_includers" packages/actionview/lib/helpers/text-helper.ts packages/autolink/lib/helpers.ts  # 0 hits
+```
