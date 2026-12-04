@@ -26,7 +26,7 @@ trails#11049 documents an implicit or explicit jbuilder render (`implicit_render
 - The openapi plugin derives a response schema from the template's builder calls:
   - `json.key(value)` → property `key` typed as `value`;
   - `json.key(() => …)` → nested object;
-  - `json.extractBang(model, "a", "b")` → `Pick<Model, "a" | "b">`;
+  - `json.extractBang(model, "a", "b")` → an object schema of `Pick<Model, "a" | "b">`'s properties, inlined (a `Pick` is never a model component, so it is not a `$ref`);
   - `json.arrayBang(coll, …)` → array of the element shape;
   - `json.partialBang("x", { … })` → recurse into `_x.json.jbuilder`.
 - The derived type goes through the existing `body()` / component path, so models become `$ref`s.
