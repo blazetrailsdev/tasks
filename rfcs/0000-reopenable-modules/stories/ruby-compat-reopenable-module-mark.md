@@ -1,0 +1,41 @@
+---
+title: "ruby-compat: the reopenable mark, and include() records a reopenable module's includers"
+status: draft
+updated: 2026-12-04
+rfc: "0000-reopenable-modules"
+cluster: mechanism
+packages: ["ruby-compat"]
+deps: []
+deps-rfc: []
+est-loc: 150
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC § Design 1–2. Today each site keeps its own `_includers` set filled by an
+`included` hook (`packages/actionview/lib/helpers/form-helper.ts:1122-1140`,
+`text-helper.ts:406-431`, `routing-url-for.ts:34-62`). `include()` fires
+`included` even when the module's table is already in the ancestry
+(`packages/ruby-compat/lib/include.ts:1596-1600`), so FormHelper's hook records
+a re-including subclass.
+
+## Acceptance criteria
+
+- [ ] `reopenable` symbol exported from `@blazetrails/ruby-compat/include`.
+- [ ] `include()` / `prepend()` record `WeakRef(klass.prototype)` for a reopenable `mod`, privately to ruby-compat.
+- [ ] No record when `isModuleMethodTablePresent(klass, mod)` (`include_modules_at`, `vendor/ruby/v3.3.11/class.c:1253`).
+- [ ] A module including a reopenable module records nothing itself; the class that later includes it is recorded.
+- [ ] Tests for each arm in `packages/ruby-compat/test/include.test.ts`.
+
+## Verification
+
+From the trails repo:
+
+```sh
+pnpm vitest run packages/ruby-compat/test/include.test.ts
+```

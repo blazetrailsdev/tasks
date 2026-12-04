@@ -16,6 +16,7 @@ packages:
   - "rackup"
   - "trailties"
   - "website"
+  - "scripts"
 clusters:
   - sqlite-driver
   - framework
