@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - ruby-compat-core-cycle-deadlocks-concurrent-vite-node-entry
 deps-rfc: []
 est-loc: null
 priority: null
