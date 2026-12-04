@@ -47,4 +47,6 @@ page too, which fits the unresponsive `#console`.
 - [ ] Name the cause (what the runtime is doing when the page stops
       answering after a restart with Action Cable + Turbo loaded) and fix it
       in the runtime, not by lengthening the smoke's timeouts
+- [ ] The `engine === "webkit"` skip around the step in `smoke.mjs` (added by
+      trails#11103) is removed
 - [ ] The webkit smoke lane passes the step on 10 consecutive CI runs
