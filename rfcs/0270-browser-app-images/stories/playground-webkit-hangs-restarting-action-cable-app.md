@@ -2,7 +2,7 @@
 title: "WebKit playground hangs restarting an app with Action Cable and Turbo loaded"
 status: ready
 updated: 2026-12-04
-rfc: "0061-ci-failures"
+rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website", "browser-runtime"]
 deps: []
