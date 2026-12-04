@@ -1,6 +1,6 @@
 ---
 title: "trailties: port or rule the test_runner tests that run Ruby directly"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11119
 claim: "2026-12-04T21:56:47Z"
 assignee: "mount-warden-manager-in-trails-middleware"
 blocked-by: null

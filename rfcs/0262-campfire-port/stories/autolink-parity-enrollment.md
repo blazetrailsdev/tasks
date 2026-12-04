@@ -1,6 +1,6 @@
 ---
 title: "autolink: enroll in the parity gates and reach 100% api/test"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0262-campfire-port"
 cluster: campfire-deps
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T22:41:28Z"
+assignee: "autolink-parity-enrollment"
 blocked-by: null
 closed-reason: null
 ---

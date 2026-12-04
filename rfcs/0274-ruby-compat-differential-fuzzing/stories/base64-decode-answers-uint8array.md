@@ -1,6 +1,6 @@
 ---
 title: "base64-decode-answers-uint8array"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

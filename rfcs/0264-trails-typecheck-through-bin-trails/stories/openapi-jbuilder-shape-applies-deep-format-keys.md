@@ -1,6 +1,6 @@
 ---
 title: "openapi: apply jbuilder deep_format_keys! to typed response shapes"
-status: claimed
+status: done
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#11118
 claim: "2026-12-04T21:54:47Z"
 assignee: "openapi-imports-jbuilder-key-formatter"
 blocked-by: null

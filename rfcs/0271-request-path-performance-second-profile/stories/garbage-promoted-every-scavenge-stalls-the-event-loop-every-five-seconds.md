@@ -1,6 +1,6 @@
 ---
 title: "Garbage promoted at every scavenge stalls the event loop every five seconds"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11121
 claim: "2026-12-04T21:44:03Z"
 assignee: "conduit-sqlite-page-cache-size-measured"
 blocked-by: null

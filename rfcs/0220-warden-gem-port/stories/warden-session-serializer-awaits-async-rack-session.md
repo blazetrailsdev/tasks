@@ -1,6 +1,6 @@
 ---
 title: "warden-session-serializer-awaits-async-rack-session"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: null

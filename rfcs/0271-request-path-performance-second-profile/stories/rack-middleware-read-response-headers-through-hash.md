@@ -1,6 +1,6 @@
 ---
 title: "rack-middleware-read-response-headers-through-hash"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11120
 claim: "2026-12-04T19:17:28Z"
 assignee: "callbacks-catch-frame-request-profile-measurement"
 blocked-by: null

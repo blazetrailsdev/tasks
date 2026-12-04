@@ -1,6 +1,6 @@
 ---
 title: 'Mount Warden::Manager through config.middleware.use and reach request.env["warden"] from a controller'
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-wiring
@@ -9,7 +9,7 @@ deps: ["port-warden-manager", "actionpack-rescue-paths-rethrow-kernel-throw"]
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
+pr: trails#11119
 claim: "2026-12-04T21:56:47Z"
 assignee: "mount-warden-manager-in-trails-middleware"
 blocked-by: null

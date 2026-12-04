@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz specs for lib/array and lib/enumerable, converged"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs
