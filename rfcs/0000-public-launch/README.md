@@ -87,7 +87,7 @@ document good enough that a stranger arriving from Hacker News can try it in
 one click and read the honest state of every package. This RFC defines the
 launch bar, sorts every open RFC into "before launch" and "after launch", owns
 the handful of launch-only stories, and carries draft copy for Hacker News,
-Reddit, a dean.is blog post and a message to DHH.
+Reddit and a dean.is blog post.
 
 ## Motivation
 
@@ -221,7 +221,7 @@ question 2.
    timed. Fix what breaks.
 5. Publish npm packages; tag the release.
 6. Publish the dean.is post, then post (§ 5), Tuesday–Thursday, 08:00–10:00 US Eastern, HN first, Reddit two
-   hours later, the DHH message after the HN post has comments to point at.
+   hours later.
    The owner stays on the threads for the first six hours.
 
 ### 4. Package readiness checklist
@@ -410,18 +410,6 @@ comment. Working title and outline; final prose is `launch-dean-is-post`.
 >    `render json:` to OpenAPI, the whole stack in a browser tab.
 > 7. _What's next._ Devise, the gaps in the table, and how to help.
 
-#### x.com message to DHH
-
-Kept short, no ask beyond a look, sent after the HN post is live:
-
-> Hi David. I've spent the last year porting Rails to TypeScript as
-> faithfully as I could: same methods, same names, same tests. It's at
-> Rails 8.1 and ~99.x% of ActiveRecord's own test suite; it runs a full app
-> in a browser tab (playground link), and your Campfire, ported, runs in
-> that tab, shareable peer to peer with a friend. It exists because I think Rails'
-> design is the best one going and JS developers deserve to work in it. No
-> ask, just wanted you to see it. Thanks for Rails.
-
 ## Non-goals
 
 - Porting anything in this RFC. Parity work stays in the 8.1 RFC and the
@@ -522,3 +510,4 @@ recorded in that story's PR.
 - 2026-12-04: `launch-docs-accuracy-pass` added: the guides state as "not ported"
   things main has since shipped (Jbuilder, cloud storage services,
   `atomFeed`), and the docs home page dates from April.
+- 2026-12-04: the DHH message is dropped (owner); no direct outreach.

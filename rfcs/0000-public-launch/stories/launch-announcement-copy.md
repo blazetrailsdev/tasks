@@ -1,5 +1,5 @@
 ---
-title: "Announcement: final HN, Reddit and DHH copy with numbers from the parity outputs"
+title: "Announcement: final HN and Reddit copy with numbers from the parity outputs"
 status: draft
 updated: 2026-12-03
 rfc: "0000-public-launch"
