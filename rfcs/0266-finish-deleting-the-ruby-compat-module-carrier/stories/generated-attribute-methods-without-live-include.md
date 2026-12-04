@@ -1,7 +1,7 @@
 ---
 title: "activemodel/activesupport: generated_attribute_methods without live include"
-status: blocked
-updated: 2026-10-21
+status: ready
+updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: conversion
 packages: ["activemodel", "activesupport"]
@@ -9,10 +9,10 @@ deps: [claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 250
 priority: 15
-pr: trails#9056
-claim: "2026-10-19T12:08:29Z"
-assignee: "activesupport-code-generator-method-sets-without-live-include"
-blocked-by: "Repo owner ruled out a list of a module's includers (trails#9056); methods defined on generated_attribute_methods after the include need a carrier-free port the owner has yet to choose"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

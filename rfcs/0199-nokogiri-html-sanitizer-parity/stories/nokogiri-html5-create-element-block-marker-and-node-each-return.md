@@ -1,6 +1,6 @@
 ---
 title: "HTML5 createElement reads its block via rbBlockGivenP; XmlNode#each returns attribute_nodes"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

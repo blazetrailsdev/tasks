@@ -1,6 +1,6 @@
 ---
 title: "converge-assertion-receipts-added-since-rails-8-0-2"
-status: ready
+status: closed
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T15:56:23Z"
+assignee: "converge-assertion-receipts-added-since-rails-8-0-2"
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: each of the 18 receipts cites a ratified section (packages/actionpack/CLAUDE.md 'DOM testing is HTML5 only'; CLAUDE.md 'A String has no encoding tag either' and 'Runtime facts Node does not expose'; packages/activerecord/CLAUDE.md 'Schema reflection peeks at a warm cache'; packages/trailties/CLAUDE.md 'A Gemfile is a package.json' and 'A generated file is TypeScript'); operator ruled them permanent 2026-12-04."
 ---
 
 ## Context

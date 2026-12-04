@@ -1,6 +1,6 @@
 ---
 title: "counter-cache-column-predicate-order-flake"
-status: draft
+status: in-progress
 updated: 2026-12-04
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11098
+claim: "2026-12-04T16:46:28Z"
+assignee: "counter-cache-column-predicate-order-flake"
 blocked-by: null
 closed-reason: null
 ---

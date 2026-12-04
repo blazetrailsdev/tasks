@@ -1,6 +1,6 @@
 ---
 title: "A saturated rackup cluster worker misses its check-in and is killed"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

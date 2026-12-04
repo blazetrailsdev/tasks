@@ -1,6 +1,6 @@
 ---
 title: "respond_to? resolves a receiver's method entry through one lookup function"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch
@@ -14,7 +14,7 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11096
 claim: "2026-12-04T11:46:28Z"
 assignee: "package-class-paths-seated-off-the-barrel"
 blocked-by: null

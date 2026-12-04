@@ -1,7 +1,7 @@
 ---
 title: "Port spec/warden/strategies/base_spec.rb"
-status: ready
-updated: 2026-12-03
+status: done
+updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-specs
 packages: ["warden"]
@@ -9,9 +9,9 @@ deps: ["port-warden-strategies"]
 deps-rfc: []
 est-loc: 340
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11094
+claim: "2026-12-04T15:17:10Z"
+assignee: "port-warden-strategies-base-spec"
 blocked-by: null
 closed-reason: null
 ---

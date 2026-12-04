@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-local-to-utc-follows-timestamp-for"
-status: draft
+status: done
 updated: 2026-12-04
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11095
+claim: "2026-12-04T15:46:26Z"
+assignee: "tzinfo-local-to-utc-follows-timestamp-for"
 blocked-by: null
 closed-reason: null
 ---

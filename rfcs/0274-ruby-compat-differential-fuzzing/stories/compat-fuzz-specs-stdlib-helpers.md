@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz specs for Shellwords, StringScanner, Base64, CGI, URI and JSON helpers, converged"
-status: claimed
+status: done
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11092
 claim: "2026-12-04T14:46:28Z"
 assignee: "compat-fuzz-specs-stdlib-helpers"
 blocked-by: null

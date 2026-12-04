@@ -1,6 +1,6 @@
 ---
 title: "Nokogiri XML::Attr reads return the cached wrapper"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

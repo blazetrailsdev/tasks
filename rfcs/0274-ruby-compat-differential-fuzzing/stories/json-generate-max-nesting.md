@@ -1,6 +1,6 @@
 ---
 title: "json-generate-max-nesting"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

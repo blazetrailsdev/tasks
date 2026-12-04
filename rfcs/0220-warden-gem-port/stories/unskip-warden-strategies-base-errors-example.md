@@ -1,6 +1,6 @@
 ---
 title: "Un-skip the errors example in strategies/base.test.ts"
-status: draft
+status: blocked
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-specs

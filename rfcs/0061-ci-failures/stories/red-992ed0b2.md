@@ -1,6 +1,6 @@
 ---
 title: "Bun Tests (non-blocking) (1) failing on main @992ed0b2"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11099
+claim: "2026-12-04T15:58:44Z"
+assignee: "red-992ed0b2"
 blocked-by: null
 closed-reason: null
 ---

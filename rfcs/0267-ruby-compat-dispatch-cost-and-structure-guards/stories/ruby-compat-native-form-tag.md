@@ -1,6 +1,6 @@
 ---
 title: "Tag every ruby-compat export with @nativeForm and generate the native-required data from the tags"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11096
 claim: "2026-12-04T11:46:28Z"
 assignee: "package-class-paths-seated-off-the-barrel"
 blocked-by: null

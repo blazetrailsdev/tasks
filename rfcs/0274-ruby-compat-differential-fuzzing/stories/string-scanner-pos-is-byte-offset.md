@@ -1,6 +1,6 @@
 ---
 title: "string-scanner-pos-is-byte-offset"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

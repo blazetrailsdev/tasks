@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke: an extensionless app import reloads after a watched-file edit"
-status: draft
+status: in-progress
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11097
+claim: "2026-12-04T16:17:15Z"
+assignee: "playground-loads-action-cable-and-turbo"
 blocked-by: null
 closed-reason: null
 ---

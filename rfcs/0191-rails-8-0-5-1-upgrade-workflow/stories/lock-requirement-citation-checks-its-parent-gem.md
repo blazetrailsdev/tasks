@@ -1,7 +1,7 @@
 ---
 title: "A Gemfile.lock requirement citation checks the gem it sits under"
-status: draft
-updated: 2026-12-03
+status: done
+updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11093
+claim: "2026-12-04T15:06:02Z"
+assignee: "converge-assertion-receipts-added-since-rails-8-0-2"
 blocked-by: null
 closed-reason: null
 ---

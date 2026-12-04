@@ -1,7 +1,7 @@
 ---
 title: "actionpack Renderers and the render_to_body chain become plain modules (Renderers.add live include)"
-status: blocked
-updated: 2026-10-27
+status: ready
+updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: "2026-10-27T20:07:12Z"
-assignee: "actionpack-proxy-and-url-for-module-super-sites"
-blocked-by: "owner decision pending: how a Renderers.add / Mime register after the include reaches existing includers (carrier and includer list both ruled out)"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

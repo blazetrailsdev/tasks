@@ -1,6 +1,6 @@
 ---
 title: "A conduit worker carries 200-300 MB of old-space garbage between major GCs"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
