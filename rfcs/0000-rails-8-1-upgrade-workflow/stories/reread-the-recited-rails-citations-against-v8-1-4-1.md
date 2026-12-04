@@ -1,0 +1,32 @@
+---
+title: "Re-read every recited Rails citation against the v8.1.4.1 tree"
+status: draft
+updated: 2026-12-04
+rfc: "0000-rails-8-1-upgrade-workflow"
+cluster: post-flip
+packages: [parity]
+deps: [flip-the-rails-ref-to-v8-1-4-1]
+deps-rfc: []
+est-loc: 150
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC 0191's `reread-the-recited-rails-citations-against-v8-0-5-1`.
+`vendor:recite` rewrites a citation's version mechanically; the saved
+`--check` list is the worklist of citations whose text must be re-read.
+`vendor:recite` does not scan `vendor/` (RFC 0191 Changelog, 2026-12-01).
+
+## Acceptance criteria
+
+- [ ] Each citation in `rails-v8.0.5.2-v8.1.4.1.recite-check.txt` is re-read
+      against `vendor/rails/v8.1.4.1/`; a moved line range is corrected and a
+      changed body is a ledger row or a fix.
+- [ ] The citations in `vendor/sources.ts` and `vendor/README.md` are re-read
+      by hand.
