@@ -1,6 +1,6 @@
 ---
 title: "Preflight watch: red when the JS lib gains a native API a ruby-compat helper stands in for"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

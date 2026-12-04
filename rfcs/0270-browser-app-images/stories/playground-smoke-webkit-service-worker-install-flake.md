@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke (webkit) intermittently fails: service worker did not install"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null

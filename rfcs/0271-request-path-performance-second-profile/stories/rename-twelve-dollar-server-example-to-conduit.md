@@ -1,6 +1,6 @@
 ---
 title: "Rename the example app to examples/conduit and move its bench harness to scripts/bench/conduit"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html5-document-errors"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 7
-pr: null
-claim: null
-assignee: null
+pr: trails#11082
+claim: "2026-12-04T03:46:26Z"
+assignee: "nokogiri-html4-document"
 blocked-by: null
 closed-reason: null
 ---

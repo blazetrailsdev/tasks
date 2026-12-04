@@ -1,6 +1,6 @@
 ---
 title: "openapi-jbuilder-response-shape-from-builder-calls"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11081
 claim: "2026-12-04T02:46:27Z"
 assignee: "jbuilder-partial-bang-render-sites"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html4-document"
-status: ready
-updated: 2026-12-03
+status: blocked
+updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: 4
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T03:46:26Z"
+assignee: "nokogiri-html4-document"
+blocked-by: "needs html5-document-extends-xml-document-chain (HTML5::Document < HTML4::Document < XML::Document) and nokogiri-libxml2-wasm-export-missing-c-functions (libxml2-wasm 0.7.2 exports no html* parser for test_document_encoding)"
 closed-reason: null
 ---
 

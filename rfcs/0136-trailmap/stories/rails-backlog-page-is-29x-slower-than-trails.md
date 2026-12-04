@@ -1,6 +1,6 @@
 ---
 title: "trailmap-rails /backlog takes 5 s where trails takes 180 ms"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null

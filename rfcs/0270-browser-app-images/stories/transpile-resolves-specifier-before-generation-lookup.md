@@ -1,6 +1,6 @@
 ---
 title: "Browser transpile resolves a relative import to its file before the Zeitwerk generation lookup"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null

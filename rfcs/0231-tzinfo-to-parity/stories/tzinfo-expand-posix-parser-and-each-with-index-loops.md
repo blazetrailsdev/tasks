@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-expand-posix-parser-and-each-with-index-loops"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0231-tzinfo-to-parity"
 cluster: null
