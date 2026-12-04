@@ -1,7 +1,7 @@
 ---
 title: "Install the upstream-error Bugsink cron on the box and see one real event"
 status: ready
-updated: 2026-12-03
+updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
 packages: []

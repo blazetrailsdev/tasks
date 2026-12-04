@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: a status passed to a private render helper, and params read over a literal list, are not documented"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T02:46:27Z"
+assignee: "jbuilder-partial-bang-render-sites"
 blocked-by: null
 closed-reason: null
 ---

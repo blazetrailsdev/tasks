@@ -1,6 +1,6 @@
 ---
 title: "core-classes-seat-themselves-on-top-level"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11080
 claim: "2026-12-04T01:46:35Z"
 assignee: "core-classes-seat-themselves-on-top-level"
 blocked-by: null
