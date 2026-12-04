@@ -1,6 +1,6 @@
 ---
 title: "share-a-running-app-view-peer-to-peer"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T11:16:26Z"
+assignee: "share-a-running-app-view-peer-to-peer"
+blocked-by: "needs share-signaling-endpoint-and-turn: GitHub Pages has no server for signaling; signaling host and TURN provider are an operator decision"
 closed-reason: null
 ---
 

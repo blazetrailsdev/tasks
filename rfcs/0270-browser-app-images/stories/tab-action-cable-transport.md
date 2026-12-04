@@ -1,6 +1,6 @@
 ---
 title: "Action Cable in a playground tab: a MessagePort transport behind ClientSocket and ActionCable.adapters.WebSocket"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11087
+claim: "2026-12-04T11:16:26Z"
+assignee: "share-a-running-app-view-peer-to-peer"
 blocked-by: null
 closed-reason: null
 ---

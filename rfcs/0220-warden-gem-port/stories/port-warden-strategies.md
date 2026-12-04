@@ -1,6 +1,6 @@
 ---
 title: "Port Warden::Strategies registry, Strategies::Base and Mixins::Common"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
@@ -9,7 +9,7 @@ deps: ["warden-package-setup"]
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
+pr: trails#11086
 claim: "2026-12-04T10:46:27Z"
 assignee: "port-warden-strategies"
 blocked-by: null
