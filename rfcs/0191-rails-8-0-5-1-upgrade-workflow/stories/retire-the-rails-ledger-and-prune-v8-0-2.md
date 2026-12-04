@@ -1,7 +1,7 @@
 ---
 title: "Close out: the Rails ledger is empty and deleted, v8.0.2 is pruned, the floor is retaken at v8.0.5.2"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: close
 packages: [scripts]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11085
+claim: "2026-12-04T10:16:29Z"
+assignee: "retire-the-rails-ledger-and-prune-v8-0-2"
 blocked-by: null
 closed-reason: null
 ---
