@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
-deps: []
+deps:
+  - actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier
 deps-rfc: []
 est-loc: null
 priority: null
