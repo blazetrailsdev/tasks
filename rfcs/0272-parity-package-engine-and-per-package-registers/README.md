@@ -1,9 +1,9 @@
 ---
 rfc: "0272-parity-package-engine-and-per-package-registers"
 title: "@blazetrails/parity: engine, config and per-package registers"
-status: draft
+status: active
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-04
 owner: "@deanmarano"
 packages:
   - "parity"
