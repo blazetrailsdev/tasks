@@ -24,3 +24,4 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] `Nokogiri::HTML4::Document`, `DocumentFragment`, `EncodingReader`, `SAX::PushParser` and `ElementDescription` are ported at their nokogiri paths over libxml2's HTML parser.
+- [ ] Un-skip `html_dtd` in `packages/nokogiri/test/xml/test-dtd.test.ts` (`vendor/nokogiri/v1.19.7/test/xml/test_dtd.rb:24-106`), replacing its `XmlDocument.parse(dtdStr)` with the ported `Nokogiri.parse` entry point, as `test_dtd.rb:92` calls `Nokogiri(dtd_str)`.
