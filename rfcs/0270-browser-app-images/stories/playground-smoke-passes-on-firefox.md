@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
-deps: []
+deps:
+  - playground-smoke-firefox-service-worker-bypass
 deps-rfc: []
 est-loc: null
 priority: null
