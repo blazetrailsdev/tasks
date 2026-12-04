@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-04
 rfc: "0000-reopenable-modules"
 cluster: ruling
-packages: []
+packages: ["scripts"]
 deps:
   [
     form-helper-actiontext-reopen-uses-reopenable,

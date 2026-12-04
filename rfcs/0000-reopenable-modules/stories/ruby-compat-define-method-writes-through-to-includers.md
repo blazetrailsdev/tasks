@@ -33,5 +33,5 @@ receiver only and writes one prototype.
 From the trails repo:
 
 ```sh
-pnpm vitest run packages/ruby-compat/test/include.test.ts packages/ruby-compat/test/method-cache.test.ts
+pnpm vitest run packages/ruby-compat/test/include.test.ts packages/ruby-compat/test/method.trails.test.ts
 ```

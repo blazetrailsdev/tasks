@@ -11,6 +11,7 @@ packages:
   - "actionpack"
   - "actiontext"
   - "autolink"
+  - "scripts"
 clusters:
   - mechanism
   - convergence
