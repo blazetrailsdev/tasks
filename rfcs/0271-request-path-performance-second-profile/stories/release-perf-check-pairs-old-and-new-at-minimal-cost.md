@@ -1,6 +1,6 @@
 ---
 title: "Release perf check: paired old-vs-new bench, allocation in CI, CPU on one spot instance"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T19:17:28Z"
+assignee: "callbacks-catch-frame-request-profile-measurement"
 blocked-by: null
 closed-reason: null
 ---

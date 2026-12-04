@@ -1,6 +1,6 @@
 ---
 title: "Port the 48 activestorage tests added by the 8.0.5.2 security releases"
-status: in-progress
+status: blocked
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: post-flip
@@ -13,7 +13,7 @@ priority: null
 pr: trails#11108
 claim: "2026-12-04T17:45:11Z"
 assignee: "bump-ledger-misses-tests-added-outside-ledgered-files"
-blocked-by: null
+blocked-by: "47 of 48 ported by trails#11108; the rotated-session-cookie test waits on activestorage-proxy-rotated-session-cookie-test (the dummy app is not booted for integration tests)"
 closed-reason: null
 ---
 

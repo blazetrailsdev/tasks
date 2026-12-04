@@ -1,6 +1,6 @@
 ---
 title: "trails-plugin.test.ts withPlugin takes initial_reporters"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null

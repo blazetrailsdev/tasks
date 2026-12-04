@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-variable-reads-toplevel-at-module-eval"
-status: blocked
+status: ready
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,10 +10,10 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#11106
-claim: "2026-12-04T18:46:39Z"
-assignee: "framework-class-load-hooks-fire-after-app-initializers"
-blocked-by: "deadlock is the wider ruby-compat cycle; waits on ruby-compat-core-cycle-deadlocks-concurrent-vite-node-entry"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 
