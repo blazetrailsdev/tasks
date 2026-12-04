@@ -30,6 +30,6 @@ It cannot be imported from `exception.ts`: `exc-detailed-message.ts` imports `ar
 
 ## Decisions from `top-level-seat-in-a-leaf-module` (trails#11071)
 
-- `TopLevel` lives in `packages/ruby-compat/lib/top-level.ts`, which has no runtime imports, and `argument-error.ts` / `runtime-error.ts` seat `TopLevel.ArgumentError` / `TopLevel.RuntimeError`. `exception.ts` reads `ArgumentError` (`check_highlight_keyword`, `vendor/ruby/v3.3.11/error.c:1511`) and `RuntimeError` (`rb_decorate_message`, `vendor/ruby/v3.3.11/eval_error.c:128`) through that seat at call time.
+- `TopLevel` lives in `packages/ruby-compat/lib/classpath.ts`, which has no runtime imports, and `argument-error.ts` / `runtime-error.ts` seat `TopLevel.ArgumentError` / `TopLevel.RuntimeError`. `exception.ts` reads `ArgumentError` (`check_highlight_keyword`, `vendor/ruby/v3.3.11/error.c:1511`) and `RuntimeError` (`rb_decorate_message`, `vendor/ruby/v3.3.11/eval_error.c:128`) through that seat at call time.
 - `rbModToS` is replaced by `rbClassPath` from `classpath.ts` (no imports): `rb_decorate_message` reads `rb_class_name` (`vendor/ruby/v3.3.11/variable.c:483`), which is the class path.
 - `rbInspect` has no import-free path, and this is still OPEN: it needs an operator ruling before this story starts. The candidates are (a) a `TopLevel` seat for the inspect entry, set by `object.ts`, which CLAUDE.md § "Call-time constant resolution" does not cover for a function, or (b) moving `detailed_message`'s highlight-option `inspect` call behind the same seat as `ArgumentError`.
