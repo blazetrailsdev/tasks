@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: null
 packages: []
-deps: []
+deps:
+  - ruby-compat-define-method-writes-through-to-includers
 deps-rfc: []
 est-loc: null
 priority: null
