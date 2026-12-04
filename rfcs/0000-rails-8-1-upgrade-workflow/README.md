@@ -55,8 +55,9 @@ timing.
 8.0.x security support ended on 2026-11-07, so `v8.0.5.2` is that line's last
 release. Every later Rails security fix lands on 8.1 or above. RFC 0191 § 8
 measured `v8.0.2` → `v8.1.4` at 728 DRIFT and 125 STALE pins in 288 files with
-thirteen gates red; this RFC re-measures from the `v8.0.5.2` base, whose
-132-odd re-verified bodies no longer count.
+thirteen gates red. This RFC re-measures from the `v8.0.5.2` base. The base
+does not shrink it: 8.1.4.1 adds its own 21 GHSAs, and the pins grew
+since, so § 2 measures 825 / 156 in 347 files.
 
 ## Design
 
@@ -129,33 +130,46 @@ own 21 GHSAs and pins grew since (activerecord alone has 358 / 70).
 | actiontext         | 117            | 126            | 9     | 0       | 22               | 0     |
 | trailties          | 2438           | 2546           | 118   | 10      | 65               | 0     |
 
-Totals: 25,831 → 26,861 tests, 1,285 added, 125 removed, 364 changed in place
-and 192 moved (187 of them arel's describe rename).
+Totals: 25,667 → 26,830 tests, 1,285 added, 122 removed, 242 changed in place
+and 187 moved, all of them arel's describe rename. activerecord-test-support
+and actionpackversion have no test tree, so they have no row.
 
 **Ledger seed:** 992 pair rows (825 drift, 156 removed, 11 signature or
 constant) and 198 test rows, four times RFC 0191's 257 + 30.
 
-**Gates.** Without a ledger, 16 of 27 steps go red on the candidate; with the
-seed ledgered, these stay red: call-mismatches, call-argument, ruby-compat
-call, missing-throw arm, extra-surface (127 new rows, 122 on seeded files, 5
-unattributed), parameter-name (28), block-parameter (9), test comparison and
-assertion-mismatch. Three rows sit on a pair the ledger does not hold
-(`read_attribute_for_validation`; `with` in `base.ts` and `querying.ts`), and
-the class-path gate loses two generated tables (AzureStorageService, the
-test-unit plugin generator).
+**Gates.** Without a ledger, 16 of 27 steps go red on the candidate. Each red
+gets one disposition and an owner:
+
+| Gate                                                                                                                          | Candidate, seed ledgered | Why                                                                                                                                                                               | Owner                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Body-pins                                                                                                                     | green                    | 825 DRIFT / 156 STALE all ledgered                                                                                                                                                | flip                                                           |
+| API comparison (calls), call-mismatches, call-argument, ruby-compat call, arm-parity report, missing-throw arm, returns-block | unmeasured               | input missing: `parity:api --calls` aborts (below)                                                                                                                                | `bump-ledger-covers-the-8-1-row-shapes`, then the entry re-run |
+| Extra-surface ratchet                                                                                                         | red, 127 new rows        | 122 sit on a seeded file the ledger's skip does not cover; 5 unattributed (`vitest-reporter.ts` `results`, `AzureStorageService`, `Timezones`, `performAllLater`, `Translation`)  | tooling story for the 122; the flip fixes the 5                |
+| Parameter-name (28), block-parameter (9)                                                                                      | red                      | the ledgered pass skipped 0 rows where 24 and 7 are on drift pairs; 3 are on pairs the ledger does not hold (`read_attribute_for_validation`; `with` in `base.ts`, `querying.ts`) | tooling story for the skip; the flip fixes the 3               |
+| Test comparison, assertion-mismatch                                                                                           | red                      | 1 mismatch skipped against 198 test rows: new rows on tests the ledger names are not yet scoped, plus a stale `action_text_install_generator` receipt                             | tooling story; the flip retires the receipt                    |
+| Exports ratchet                                                                                                               | red (no ledger arm)      | one mark above the measurement                                                                                                                                                    | flip                                                           |
+| Inlined-from staleness                                                                                                        | red (no ledger arm)      | the one unfounded tag below; `inlined:fix` re-cites 49 files                                                                                                                      | flip                                                           |
+| Class-path table                                                                                                              | red (no ledger arm)      | two generated tables lose their classes (AzureStorageService, the test-unit plugin generator)                                                                                     | flip                                                           |
+| Every other step                                                                                                              | green                    |                                                                                                                                                                                   |                                                                |
+
+So the flip is not asked to absorb gates the ledger should scope: a tooling
+story makes the ledgered pass green except for the off-ledger rows named above,
+and the entry re-run proves it before the flip starts.
 
 **Not measured.** The candidate's `parity:api --calls` aborts: 8.1 deletes
 `ActiveModel::Type::SerializeCastValue#initialize`
 (`activemodel/lib/active_model/type/serialize_cast_value.rb:41-44` at
 `v8.0.5.2`), which `NormalizedValueType`'s constructor in
-`packages/activerecord/lib/normalization.ts` is tagged `@inlinedFrom`. So
-the five gates that read its output (call, call-argument, ruby-compat call,
-arm reports, returns-block) report a missing file, not a count. The flip
-removes that segment first; `rails-8-1-entry-checks` re-runs the dry run with
-it removed to measure them.
+`packages/activerecord/lib/normalization.ts` is tagged `@inlinedFrom`. The
+body is live at `v8.0.5.2`, so the tag stays and the inlined-from gate stays
+green at the base. `bump-ledger-covers-the-8-1-row-shapes` makes
+`compare.ts --calls` report an unfounded tag as an inlined-from finding
+instead of throwing, so the candidate pass measures the seven call-derived
+gates; the flip then removes the segment, as RFC 0191's flip re-seated
+`LoggerThreadSafeLevel#initialize`.
 
-**What this means.** About 4× RFC 0191's burn-down: one PR per package with
-the LOC ceiling waived gives on the order of 40–60 PRs, activerecord split by
+**What this means.** About 4× RFC 0191's burn-down (992 + 198 rows against 257 + 30): one PR per
+package with the LOC ceiling waived gives on the order of 40–60 PRs, activerecord split by
 subsystem and activesupport, actiondispatch and trailties likely split too.
 
 ### 3. Dependent sources the 8.1 lock moves
@@ -176,7 +190,17 @@ libxml-ruby 6.0.0 (5.0.5), listen 3.10.0 (v3.9.0), mail 2.9.0 (2.8.1),
 marcel 1.1.1 (v1.0.4), minitest 6.0.6 (v6.0.0), pg 1.6.3 (v1.6.2),
 rack-session 2.1.2 (v2.1.1), rackup 2.3.1 (v2.2.1), rake 13.4.2 (v13.3.0),
 sqlite3 2.9.4 (v2.7.3), thor 1.5.0 (v1.4.0), zeitwerk 2.8.1 (v2.7.3).
-Each is its own story after the flip, gemspec-forced first, smallest first.
+RFC 0191 moved each compared source to its Rails lock's version
+(`size-and-sequence-the-dependent-source-bumps`, which bumped thor, sqlite3,
+pg, zeitwerk and others to the 8.0.5.2 lock). This RFC follows that
+precedent: `size-and-sequence-the-8-1-dependent-source-bumps` dry-runs each
+source above, asks the owner whether any stops short of the 8.1 lock, and
+files one story per source that moves, smallest first. The gemspec-forced
+three are decided there too: `json` needs no source (ruby-compat's JSON);
+`benchmark`'s removal is a ledger row the burn-down retires; and whether
+`action_text-trix` is a vendored source or the npm `trix` package is its
+question for the owner. The RFC closes only when those stories are done or
+closed with a reason.
 
 ### 4. Version numbers and the first release
 
@@ -194,28 +218,39 @@ first published line is 8.1 and no 8.0 line needs a stable branch.
 ## Alternatives considered
 
 - **Skip 8.1 and wait for 8.2:** leaves trails on an unsupported line.
+- **Target `v8.1.4` instead of `v8.1.4.1`:** `v8.1.4.1` (2026-11-04) is
+  `v8.1.4` plus fixes for 21 GHSAs; mirroring `v8.1.4` would ship ports of
+  code with known advisories, the reason RFC 0191 moved from `v8.0.5.1` to
+  `v8.0.5.2`.
 
 ## Rollout
 
-1. Entry: `rails-8-1-entry-checks` (pins 0 DRIFT / 0 STALE at `v8.0.5.2`,
+1. Tooling: `bump-ledger-covers-the-8-1-row-shapes`.
+2. Entry: `rails-8-1-entry-checks` (pins 0 DRIFT / 0 STALE at `v8.0.5.2`,
    no open ledger, dry run re-run on the day).
-2. Flip: `flip-the-rails-ref-to-v8-1-4-1`.
-3. Tag: `tag-rails-8-0-5-2-on-the-flip-parent`.
-4. Generate: `generate-the-rails-8-1-burn-down-stories`.
-5. Re-read: `reread-the-recited-rails-citations-against-v8-1-4-1`.
-6. Dependent sources (§ 3), each its own story, filed by the flip PR.
-7. Close: `close-out-the-rails-v8-1-4-1-bump`.
+3. Flip: `flip-the-rails-ref-to-v8-1-4-1`.
+4. Tag: `tag-rails-8-0-5-2-on-the-flip-parent`.
+5. Generate: `generate-the-rails-8-1-burn-down-stories`.
+6. Re-read: `reread-the-recited-rails-citations-against-v8-1-4-1`.
+7. Dependent sources: `size-and-sequence-the-8-1-dependent-source-bumps`,
+   then the stories it files.
+8. Close: `close-out-the-rails-v8-1-4-1-bump`.
 
 ## Verification
 
 The ledger is empty and deleted, `pnpm parity:api:pins` reports 0 DRIFT and 0
 STALE, no `vendor/rails/v8.0.5.2` citation remains, and `parity:test --missing`
-names no test upstream added between `v8.0.5.2` and `v8.1.4.1`.
+names no test upstream added between `v8.0.5.2` and `v8.1.4.1`, and every
+story `size-and-sequence-the-8-1-dependent-source-bumps` files is done or
+closed with a reason.
 
 ## Open questions
 
-1. **Version scheme.** (b), per § 4. Owner to rule.
-2. **Release timing.** First public release after this bump closes. Owner to
+1. **Dependent sources.** Whether each lock-moved gem moves to the 8.1 lock's
+   version, and trix's form, are asked by
+   `size-and-sequence-the-8-1-dependent-source-bumps`.
+2. **Version scheme.** (b), per § 4. Owner to rule.
+3. **Release timing.** First public release after this bump closes. Owner to
    rule.
 
 ## Changelog

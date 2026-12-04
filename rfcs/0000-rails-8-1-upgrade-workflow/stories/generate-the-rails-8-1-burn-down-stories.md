@@ -31,4 +31,10 @@ comparison without the list
       `--title`.
 - [ ] Every test added upstream between the two refs that
       `parity:test --missing` reports appears in some story.
+- [ ] The burn-down RFC sets `max-est-loc` with prose justifying it
+      (RFC § 2: about 40–60 PRs, one per package, the LOC ceiling waived).
+- [ ] The generator's `--config` splits activerecord by subsystem
+      (RFC 0191's `burn-down-generator-rails-dep-graph-and-splits`), and
+      activesupport, actiondispatch and trailties where they exceed
+      `splitThreshold`; the split output is checked by hand before filing.
 - [ ] The ledger rows carry their story ids.

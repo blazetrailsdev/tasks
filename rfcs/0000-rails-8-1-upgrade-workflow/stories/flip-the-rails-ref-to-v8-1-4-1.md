@@ -51,8 +51,9 @@ Target: `rails` `v8.1.4.1`, commit `3f290b759c8e2ffe7c257951b1255740751355e4`
 - [ ] `pnpm parity:api:inlined:fix`, the regenerated manifests and the
       schema-parity `Gemfile` are committed; every `gem-version.ts` reads
       `8.1.4.1`.
-- [ ] Every gate is green, including the three the dry run does not run
+- [ ] Every gate is green with the seed ledgered, including the three the dry run does not run
       (models comparison, AR-closure guard, class-path gate); a red outside
       the ledger is fixed in this PR, never baselined.
-- [ ] The dependent-source bumps of RFC § 3 are filed as stories in this
-      RFC, gemspec-forced first.
+- [ ] The `SerializeCastValue#initialize` segment is removed from
+      `NormalizedValueType`'s constructor, and the off-ledger rows RFC § 2
+      assigns to the flip are fixed.
