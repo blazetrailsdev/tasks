@@ -1,0 +1,27 @@
+---
+title: "abstract-controller-rendering-drops-the-carrier"
+status: draft
+updated: 2026-12-04
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`actionpack-renderers-and-rendering-chain-without-live-include` converted `Renderers`, `Renderers::All`, `ActionController::Rendering` and `ApiRendering` to plain-object modules. `AbstractController::Rendering` (`packages/actionpack/lib/abstract-controller/rendering.ts`, `vendor/rails/v8.0.5.2/actionpack/lib/abstract_controller/rendering.rb`) stays a `new Module` carrier: in `Base::MODULES` it sits below `ActionView::Rendering` and `ActionView::Layouts` (`packages/actionview/lib/rendering.ts:318`, `layouts.ts:254`), which are still carriers and override `_normalizeArgs`, `_processFormat` and `_normalizeOptions`. A plain module's copies outrank every carrier, so converting it first would hide ActionView's overrides. `packages/actionpack/test/action-controller/base-render-action.trails.test.ts` also redefines `_processFormat` on it after the include, and reads it through `instanceMethod` / `superMethod`.
+
+## Acceptance criteria
+
+- After `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` lands, `AbstractController::Rendering` is a plain-object module (`extend(Rendering, Concern)`, `include(Rendering, ViewPaths)`).
+- `base-render-action.trails.test.ts` defines its `_processFormat` override before the include, reading super through `rbCallSuper`.
+- No `new Module` remains in `abstract-controller/rendering.ts`; `pnpm parity:modules:tighten` lowers actionpack.
