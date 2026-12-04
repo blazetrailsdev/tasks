@@ -69,6 +69,8 @@ status, not as mismatches:
 - `lossy_input`: an integral Float or a Symbol as input.
 - `int_float`: an unboxed number returned where Ruby returns a Float.
 - `encoding`: an ASCII-8BIT String, which ruby-compat represents as a `Uint8Array`.
+- `symbol`: an equal result whose String starts with `:`, which `rbInspect`
+  renders as the Symbol ruby-compat reads it as.
 
 These are language shortcomings, not debt, and no story converges them. A
 Ruby Symbol is a JS string and a binary String is a `Uint8Array` (trails
