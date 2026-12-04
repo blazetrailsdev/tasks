@@ -1060,3 +1060,12 @@ Resolved or deferred:
   the citations in `vendor/sources.ts` and `vendor/README.md` were re-read by
   hand; and Rails `v8.0.5.2`'s `Gemfile.lock` resolves rake 13.3.0 while the
   source is pinned at 13.2.1, filed as `bump-rake-to-13-3-0`.
+
+- 2026-12-04: close-out (`retire-the-rails-ledger-and-prune-v8-0-2`,
+  trails#11085). Flip to `v8.0.5.2` on 2026-11-22 (trails#10554); the
+  `rails-8.0.2` tag on 2026-11-22 (`d434cb6d63`); the Rails ledger emptied and
+  deleted on 2026-11-29 (trails#10917); closed 2026-12-04 with
+  `parity:api:pins` 0 DRIFT / 0 STALE and no `vendor/rails/v8.0.2` citation.
+  `vendor:fetch --prune --source rails` run in the main checkout. Final rows:
+  `parity:api` 30592/31882 methods (96%), files 2064/2138;
+  `parity:test` 37222/40622 tests (91.6%), files 1818/1967.
