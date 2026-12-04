@@ -477,14 +477,19 @@ recorded in that story's PR.
    licence, and adds no 37signals branding beyond what the MIT source
    contains. No hosted instance carries the name.
 
-5. **How the non-MIT terms are expressed.** Recommendation: carry each
-   upstream licence and notice unchanged beside the trails MIT notice, and
-   publish under the SPDX `AND` expression (for example `MIT AND
-Apache-2.0`). Moving the non-MIT ports to another repo was considered and
-   rejected: obligations attach to the package, not the repo, and
-   `ruby-compat`, `pg`, `sqlite3`, `date` and `msgpack` sit under the
-   framework. Get a lawyer to review the expression and the audit once before
-   publishing.
+5. **How the non-MIT terms are expressed.** Decided (owner, 2026-12-04):
+   trails is MIT, as Rails is. "trails" means the framework packages that
+   port `rails/rails` and trails' own tooling; each is MIT, and its `LICENSE`
+   carries Rails' MIT notice beside the trails one. The ports of separate gems
+   and of Ruby itself (`ruby-compat`, `date`, `net-smtp`, `marcel`,
+   `msgpack`, `addressable`, `pg`, `sqlite3`) are dependencies of trails,
+   each published under its upstream's licence and SPDX expression, as a
+   Rails app depends on Ruby and the `pg` gem. A root `LICENSES.md` and the
+   website state this split, with a per-package table. No files move and no
+   repo is split: obligations attach to the package, not the repo. Clean-room
+   rewrites to make a dependency MIT were rejected, because they contradict
+   how the ports are built. Get a lawyer to review the split and the audit
+   once before publishing.
 
 ## Changelog
 
@@ -509,3 +514,6 @@ Apache-2.0`). Moving the non-MIT ports to another repo was considered and
   files are renamed to it and the root file's package rulings distributed.
 - 2026-12-03: licence work reframed as respecting upstream licences term by
   term (owner); `launch-third-party-licence-audit` added.
+- 2026-12-04: Open question 5 decided: trails (the framework and tooling)
+  is MIT; gem and Ruby ports are dependencies under their own licences,
+  stated in `LICENSES.md`.
