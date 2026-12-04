@@ -119,11 +119,25 @@ A gem reopen is then written as Ruby's `def` inside `module X` is: one
 `def` in a reopened module and `define_method` share `rb_add_method`, so one
 port covers both.
 
+### 3b. A later `include` into a reopenable module writes through
+
+Since Ruby 3.0, `include` into a module that classes already include reaches
+those classes too: `rb_include_module` walks the module's subclass list after
+`include_modules_at`, skipping an includer whose ancestry already holds
+`other` (`vendor/ruby/v3.3.11/class.c:1189-1215`). So when
+`include(mod, other)` runs with `mod` reopenable, each of `other`'s instance
+methods is written to `mod`'s live recorded prototypes with the same guard and
+`super` seating as § 3, and `other` is recorded in each includer's ancestry so
+`isModuleIncluded` answers as Ruby's `include?` does. This is the case
+`RoutingUrlFor.static include` handles by hand today (the routes' `url_helpers`
+included into `RoutingUrlFor` after `ActionView::Base` has included it).
+
 ### 4. CLAUDE.md
 
 The per-module paragraphs in "A Ruby module is a JS object or a JS class"
 (the `RoutesHelpers.with` exception and its 2026-11-10 and 2026-11-17
-widenings) are replaced by one rule: _a module that code is ported to define
+widenings) are replaced by one rule, plus the route-set remainder named in
+§ Non-goals: _a module that code is ported to define
 into after it has been included, where no load order can put the definition
 first, is marked reopenable; its later members are defined with
 `rbModDefineMethod`._ RFC 0266's "many includers: no list" stays for every
@@ -133,6 +147,12 @@ site where the set can be fixed before the include.
 
 - **A live shared method table.** The write-through is a copy at definition
   time. `remove_method` / `undef_method` after include are not ported here.
+- **Removal write-through.** `NamedRouteCollection#clear!` deletes each helper
+  from its includers and restores a lower module's copy
+  (`_removeFromIncluders`, `route-set.ts:589-810`), and its includers are
+  filtered per kind (`_appendIncluder(proto, supportsPath)`: url-only against
+  path-and-url). Neither is `define_method`. Both stay at the route set as a
+  ratified remainder, and CLAUDE.md keeps one sentence for them.
 - **Marking modules by default.** Tracking is opt-in per module; ordinary
   includes keep their current cost.
 - **Reversing RFC 0266 for framework sites.** `Renderers.add`,
@@ -158,7 +178,8 @@ site where the set can be fixed before the include.
 1. `ruby-compat-reopenable-module-mark` — the symbol, the record in `include()`
    / `prepend()`, with the ancestry skip.
 2. `ruby-compat-define-method-writes-through-to-includers` — the plain-object
-   arm and the guarded write-through in `rbModDefineMethod`.
+   arm and the guarded write-through in `rbModDefineMethod` (§ 3), and the
+   later-include write-through in `include()` (§ 3b).
 3. Convergence, each independent after 1–2:
    `form-helper-actiontext-reopen-uses-reopenable`,
    `text-helper-autolink-reopen-uses-reopenable`,
@@ -168,8 +189,12 @@ site where the set can be fixed before the include.
 
 ## Verification
 
-- `grep -rnE "_includers|_appendIncluder|isIncludedMember" packages/*/lib`
-  returns 0 hits (today: 23, across the five files in § Motivation).
+- `grep -rnwE "_includers|_appendIncluder|isIncludedMember" --include='*.ts' packages/*/lib`
+  returns hits only in `route-set.ts` and `routes-helpers.ts`, for the removal
+  remainder (`_removeFromIncluders`, the `supportsPath` flag, and
+  `isIncludedMember`, which removal reads at `route-set.ts:788,800`); every
+  other site has none. No baseline count is given: `text-helper.ts` and `packages/autolink`
+  arrive with trails#11077.
 - CLAUDE.md's three dated includer-list widenings (2026-10-29, 2026-11-10,
   2026-11-17) are gone, replaced by one rule.
 - ruby-compat tests cover: an own method is not overwritten; a subclass
@@ -185,11 +210,15 @@ site where the set can be fixed before the include.
    a mark visible in review as the control.
 2. **The route set.** `NamedRouteCollection`'s helper modules are per-route-set
    classes reached through the `url_helpers` `included` hook, its singleton and
-   its proxy class (`route-set.ts:1060-1100`). Does the generic record cover
-   those three paths, or does that site keep its own bookkeeping?
-   Recommendation: attempt it in `route-set-named-routes-use-reopenable`; if a
-   path does not fit, the story closes `FALSIFIED:` with the reason and the
-   site stays as ratified.
+   its proxy class (`route-set.ts:1060-1100`). Its `clear!` also removes
+   helpers from includers (`_removeFromIncluders`, `route-set.ts:589-810`), and
+   it records each includer with a `supportsPath` flag (url-only against
+   path-and-url). Does the generic record cover the three include paths for
+   additions, with removal and the flag kept at the route set? Recommendation:
+   yes. `route-set-named-routes-use-reopenable` converges `add_url_helper` and
+   `define_mounted_helper` only; removal and the flag are the remainder named
+   in § Non-goals. If an include path does not fit the generic record, the
+   story closes `FALSIFIED:` naming it.
 3. **trails#11077 in the meantime.** Ratify the TextHelper site as a one-off
    now (and converge it under
    `text-helper-autolink-reopen-uses-reopenable`), or block that PR on this RFC.
@@ -199,3 +228,4 @@ site where the set can be fixed before the include.
 
 - 2026-12-04: initial RFC
 - 2026-12-04: per-story Verification commands; exact grep target in § Verification
+- 2026-12-04: review — § 3b later-include write-through (RoutingUrlFor); route-set removal and `supportsPath` named as a ratified remainder; grep scoped to TS

@@ -29,7 +29,7 @@ exception (2026-10-29) and its widenings (2026-11-10, 2026-11-17), and RFC 0266'
 
 ## Acceptance criteria
 
-- [ ] The dated per-module paragraphs are replaced by the one rule in RFC § Design 4, with the operator's ruling date.
+- [ ] The dated per-module paragraphs are replaced by the one rule in RFC § Design 4, with the operator's ruling date, keeping one sentence for the route set's `clear!` removal and `supportsPath` remainder (RFC § Non-goals).
 - [ ] RFC 0266's "fix the set before the include" stays for framework sites.
 - [ ] `docs/claude-md-decision-history.md` records the replaced rulings.
 
@@ -39,5 +39,5 @@ From the trails repo:
 
 ```sh
 grep -nE "2026-10-29|2026-11-10|2026-11-17" CLAUDE.md  # none in § "A Ruby module is a JS object or a JS class"
-grep -rnE "_includers|_appendIncluder" packages/*/lib  # 0 hits
+grep -rnwE "_includers|_appendIncluder|isIncludedMember" --include='*.ts' packages/*/lib | grep -vE "route-set.ts|routes-helpers.ts"  # 0 hits
 ```
