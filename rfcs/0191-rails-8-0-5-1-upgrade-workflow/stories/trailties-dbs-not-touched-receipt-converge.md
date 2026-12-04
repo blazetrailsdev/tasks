@@ -1,6 +1,6 @@
 ---
 title: "Converge or correct trailties dbs_test.rb:828 receipt, which the port already asserts"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

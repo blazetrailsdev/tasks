@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz specs for Set and Struct, converged"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs
@@ -9,7 +9,7 @@ deps: [compat-fuzz-wire-carries-structured-values]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11112
 claim: "2026-12-04T19:46:26Z"
 assignee: "base64-decode-answers-uint8array"
 blocked-by: null

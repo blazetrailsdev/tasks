@@ -1,6 +1,6 @@
 ---
 title: "send dispatches through the method-entry lookup respond_to? uses"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: dispatch

@@ -1,6 +1,6 @@
 ---
 title: "port-rails-8-0-5-2-tests-the-ledger-missed"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null

@@ -1,6 +1,6 @@
 ---
 title: "Bump ledger misses upstream tests added outside its ledgered files"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: tooling

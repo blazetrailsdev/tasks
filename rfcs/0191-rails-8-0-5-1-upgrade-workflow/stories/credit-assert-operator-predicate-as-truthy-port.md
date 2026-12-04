@@ -1,6 +1,6 @@
 ---
 title: "Credit assert_operator :start_with? against its truthy TS port; drop four activesupport receipts"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

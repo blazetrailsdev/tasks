@@ -1,6 +1,6 @@
 ---
 title: "openapi: import jbuilder's KeyFormatter instead of a local copy (break the trails-tsc/jbuilder build cycle)"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

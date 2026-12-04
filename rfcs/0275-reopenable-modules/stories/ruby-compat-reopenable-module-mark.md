@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: the reopenable mark, and include() records a reopenable module's includers"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: mechanism

@@ -1,6 +1,6 @@
 ---
 title: "openapi: apply jbuilder deep_format_keys! to typed response shapes"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

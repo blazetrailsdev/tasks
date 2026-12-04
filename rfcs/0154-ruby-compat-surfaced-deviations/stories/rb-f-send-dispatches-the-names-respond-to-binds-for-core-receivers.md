@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: rbFSend dispatches the core-receiver names basicObjRespondTo answers (to_sym, to_str, to_ary)"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

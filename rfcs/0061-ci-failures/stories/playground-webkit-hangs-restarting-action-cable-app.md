@@ -1,6 +1,6 @@
 ---
 title: "WebKit playground hangs restarting an app with Action Cable and Turbo loaded"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0061-ci-failures"
 cluster: null

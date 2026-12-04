@@ -1,6 +1,6 @@
 ---
 title: "CLASS_METHOD_TABLE and OBJECT_METHOD_TABLE answer respond_to? and send alike"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

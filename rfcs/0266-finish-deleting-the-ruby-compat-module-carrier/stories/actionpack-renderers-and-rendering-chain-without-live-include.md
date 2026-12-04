@@ -1,6 +1,6 @@
 ---
 title: "actionpack Renderers and the render_to_body chain become plain modules (Renderers.add live include)"
-status: blocked
+status: closed
 updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: trails#11101
 claim: "2026-12-04T17:16:27Z"
 assignee: "actionpack-renderers-and-rendering-chain-without-live-include"
-blocked-by: "turbo adds its renderer after Base includes Renderers (trails#11101 review); waits on renderers-add-uses-reopenable (RFC 0275 reopenable mark + write-through) and an operator ruling amending 0275's Renderers non-goal"
-closed-reason: null
+blocked-by: null
+closed-reason: "SUPERSEDED: RFC 0275 renderers-add-uses-reopenable carries the Renderers/All/Rendering/ApiRendering conversion with the reopenable mark (operator 2026-12-04); trails#11101 closed unmerged; AbstractController::Rendering is abstract-controller-rendering-drops-the-carrier"
 ---
 
 ## Context

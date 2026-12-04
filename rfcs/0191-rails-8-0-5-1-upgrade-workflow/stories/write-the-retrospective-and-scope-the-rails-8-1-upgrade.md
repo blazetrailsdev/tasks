@@ -1,6 +1,6 @@
 ---
 title: "Write the retrospective and scope the Rails 8.1 upgrade from the v8.0.5.2 base"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: close
