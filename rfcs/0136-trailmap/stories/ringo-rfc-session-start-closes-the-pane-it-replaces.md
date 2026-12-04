@@ -3,7 +3,7 @@ title: "ringo: an RFC session start under a new session id closes the pane it re
 status: draft
 updated: 2026-12-04
 rfc: "0136-trailmap"
-cluster: website-docs
+cluster: null
 packages: []
 deps:
   - ringo-rfc-discussion-sessions
@@ -26,11 +26,19 @@ the RFC a new session id and asks ringo to start it. ringo's `Start`
 so the stalled pane is no longer tracked: `Reap` walks only `sessions`, so it
 never parks or kills that pane, and the pane stays open indefinitely.
 
+The restart comes from `one-terminal-input-for-every-live-pane` (trailmap#244),
+which is still in progress, so there is no restart code on trailmap main yet.
+This ringo fix can land first: without the restart, it changes nothing.
+
 ## Acceptance criteria
 
 - `Start` for a slug whose tracked session has a different session id and a
-  live pane closes that pane (as `park` does: `/exit`, then kill-pane after
-  the grace period) before it spawns the new one.
-- A test in `webhook/rfcsession_test.go` starts a slug under one id, then
-  under another, and asserts the first pane is closed and the second is live.
+  live pane closes that pane without blocking: it sends `/exit` to the old
+  pane, schedules the kill-pane for after the grace period (as `park` does),
+  and spawns the new session right away. `Start` must not wait out the grace
+  period, so trailmap's `/rfc-session/start` latency stays the same.
+- A test in btwebooks `webhook/rfcsession_test.go` starts a slug under one id,
+  then under another, and asserts that `Start` returns before the grace period
+  ends, that `/exit` was sent to the first pane, that the first pane is killed
+  once the grace period passes, and that the second pane is live.
 - `Start` under the same id with a live pane still reuses it, unchanged.
