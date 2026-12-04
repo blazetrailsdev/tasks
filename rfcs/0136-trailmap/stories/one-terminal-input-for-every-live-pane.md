@@ -26,8 +26,9 @@ duplicating the pane), and the dashboard's composer textarea in
 
 ## Acceptance criteria
 
-- One prompt bar, docked over the bottom of the terminal, on the pane page, the RFC session tab and the dashboard's open terminals; same partial in `rails/`.
+- One prompt bar, docked over the bottom of the terminal, on the pane page, the RFC session tab and the dashboard's open terminals; one shared markup source (`termHtml` in `term-input.js`, symlinked into `rails/`), so both apps draw the same prompt.
 - Enter sends, Option/Alt+Enter inserts a newline; no Send / Start button. The first message on the RFC tab starts the session; the turns box is gone.
 - Empty prompt shows Claude Code's suggestion (`suggestedMessage`) as ghost text; Tab inserts it without sending; typing hides it.
-- Up/Down/Left/Right/Esc/Enter go to the pane when the prompt is empty, or when the caret is at the edge it moves toward; a key strip under the terminal has buttons for each plus Tab.
-- Screens autolink http(s) URLs and owner/repo#N, including URLs wrapped across rows, relinking only changed rows.
+- Up/Down/Left/Right/Esc/Enter go to the pane when the prompt is empty, or (arrows) when the caret is at the edge it moves toward; Esc never interrupts a draft. A key strip under the terminal has buttons for each plus Tab, and scroll-to-top / scroll-to-bottom buttons.
+- In a read-only preview the prompt and keys show, inert, rather than hidden.
+- Screens autolink http(s) URLs, owner/repo#N and story ids (checked against `/fleet/stories`, which the operator asked for mid-story), including URLs wrapped across rows, relinking only changed rows.
