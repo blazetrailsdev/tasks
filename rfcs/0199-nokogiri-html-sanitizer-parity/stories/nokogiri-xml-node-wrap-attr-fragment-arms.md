@@ -22,4 +22,4 @@ Left over from trails#10964, which ported every `noko_xml_node_wrap` switch arm 
 
 ## Acceptance criteria
 
-- [ ] The listed DTD / EntityDecl / ProcessingInstruction members are ported in `packages/nokogiri/lib/xml/`.
+- [ ] The listed DTD members are ported in `packages/nokogiri/lib/xml/`. `EntityDecl.new` and `ProcessingInstruction#initialize` need `xmlAddDocEntity` / `xmlNewDocPI`, which libxml2-wasm 0.7.2 does not export; they moved to `nokogiri-processing-instruction-and-entity-decl-new`.
