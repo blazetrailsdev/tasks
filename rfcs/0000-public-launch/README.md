@@ -134,7 +134,9 @@ Launch happens when all of these hold on `main`:
    for 54 packages. What is left: that guide timed at under five minutes from
    the published tarballs, the parity table generated from the parity outputs
    (site and README), a "what does not port" page in plain words, and the
-   package pages checked against the publish list.
+   package pages checked against the publish list; and every guide checked
+   against main, since several say "not ported" of things that have since
+   shipped (`launch-docs-accuracy-pass`).
 3. **Playground.** `/playground/` boots Bookshelf in Chromium, Firefox and
    WebKit, `playground:smoke` runs in CI on all three, an app can be shared by
    URL (RFC 0270's fork/export), and the cold boot on a mid-range laptop is
@@ -444,9 +446,9 @@ Package readiness is its own line, independent of the others:
 batches, `launch-license-notices`, `launch-security-policy`,
 `launch-agents-md-rename` then `launch-agents-md-distribute` run in parallel, and the gate turns blocking.
 
-`launch-capture-8-0-5-2-parity-baseline` first, before the 8.1 flip. Then two
+`launch-capture-8-0-5-2-parity-baseline` first, before the 8.1 flip. Then
 three lines in parallel: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC),
-and `launch-website-getting-started-and-limits`,
+and `launch-website-getting-started-and-limits`, `launch-docs-accuracy-pass`,
 `launch-playground-three-browser-ci`, `launch-openapi-on-bookshelf`,
 `launch-npm-publish-dry-run`; and the Campfire line, RFC 0262 and RFC
 0270's `tab-action-cable-transport` and
@@ -517,3 +519,6 @@ recorded in that story's PR.
 - 2026-12-04: Open question 5 decided: trails (the framework and tooling)
   is MIT; gem and Ruby ports are dependencies under their own licences,
   stated in `LICENSES.md`.
+- 2026-12-04: `launch-docs-accuracy-pass` added: the guides state as "not ported"
+  things main has since shipped (Jbuilder, cloud storage services,
+  `atomFeed`), and the docs home page dates from April.

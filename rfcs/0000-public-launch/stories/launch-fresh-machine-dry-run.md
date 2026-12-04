@@ -9,6 +9,7 @@ deps:
   [
     launch-rails-8-1-upgrade-landed,
     launch-website-getting-started-and-limits,
+    launch-docs-accuracy-pass,
     launch-playground-three-browser-ci,
     launch-openapi-on-bookshelf,
     launch-npm-publish-dry-run,
