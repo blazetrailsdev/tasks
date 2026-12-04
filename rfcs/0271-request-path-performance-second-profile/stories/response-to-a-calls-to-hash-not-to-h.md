@@ -5,7 +5,8 @@ updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
-deps: []
+deps:
+  - rack-middleware-read-response-headers-through-hash
 deps-rfc: []
 est-loc: null
 priority: null
