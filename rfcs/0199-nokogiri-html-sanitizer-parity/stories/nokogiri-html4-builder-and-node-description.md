@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - nokogiri-html4-document-and-fragment
 deps-rfc: []
 est-loc: null
 priority: null
