@@ -1,6 +1,6 @@
 ---
 title: "callbacks-catch-frame-per-run-callbacks-measurement"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: null
+pr: trails#11089
+claim: "2026-12-04T13:27:04Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
+blocked-by: "needs the RFC 0271 load rig (challenge checkout, k6, sudo systemd-run) for per-request bytes/time; code is in trails#11089"
 closed-reason: null
 ---
 

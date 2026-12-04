@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz specs for Kernel#format, pp and inspect paths, converged"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs

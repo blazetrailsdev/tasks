@@ -1,6 +1,6 @@
 ---
 title: "openapi: apply jbuilder key_format! to typed response shapes"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null

@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz runs every spec on a schedule and reds on a new mismatch"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: tooling

@@ -1,6 +1,6 @@
 ---
 title: "The bump ledger lives under vendor/<source>/"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: registers

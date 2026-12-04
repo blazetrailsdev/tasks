@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-node-name-is-libxml-node-name"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 7
-pr: null
-claim: null
-assignee: null
+pr: trails#11090
+claim: "2026-12-04T13:16:28Z"
+assignee: "nokogiri-html5-serialize-encoding"
 blocked-by: null
 closed-reason: null
 ---

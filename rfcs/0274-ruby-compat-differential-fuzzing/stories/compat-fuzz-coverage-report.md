@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz reports coverage of cited ruby-compat exports, and records permanent gaps"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: tooling

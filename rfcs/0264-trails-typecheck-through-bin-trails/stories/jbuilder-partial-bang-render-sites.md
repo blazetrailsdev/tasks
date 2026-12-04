@@ -1,6 +1,6 @@
 ---
 title: "jbuilder-partial-bang-render-sites"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

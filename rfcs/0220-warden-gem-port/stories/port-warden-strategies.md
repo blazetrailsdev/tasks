@@ -1,6 +1,6 @@
 ---
 title: "Port Warden::Strategies registry, Strategies::Base and Mixins::Common"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
