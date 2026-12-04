@@ -27,7 +27,7 @@ comparison without the list
 ## Acceptance criteria
 
 - [ ] A burn-down RFC is opened and `pnpm parity:bump:stories --source rails
-    --from v8.0.5.2 --to v8.1.4.1 …` writes its stories, filed with
+--from v8.0.5.2 --to v8.1.4.1 …` writes its stories, filed with
       `--title`.
 - [ ] Every test added upstream between the two refs that
       `parity:test --missing` reports appears in some story.
