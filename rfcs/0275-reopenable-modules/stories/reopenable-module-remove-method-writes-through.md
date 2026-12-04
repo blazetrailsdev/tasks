@@ -3,11 +3,11 @@ title: "ruby-compat: remove_method on a reopenable module reaches its includers"
 status: draft
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
-cluster: null
-packages: []
+cluster: mechanism
+packages: ["ruby-compat", "actionpack"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

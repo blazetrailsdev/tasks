@@ -44,7 +44,7 @@ Rails "register mime types on method missing" test.
 
 - [ ] `Collector` is a plain-object module carrying the reopenable mark; `generateMethodForMime` defines through `rbModDefineMethod`, so a type registered after the include reaches every existing includer.
 - [ ] `methodMissing` matches `collector.rb:27-41` with no invented arm: the `name in this` guard and its `@inventedArm` receipts are gone.
-- [ ] The five `respond-to.test.ts` tests above pass, and `collector.test.ts`'s "register mime types on method missing" runs (no `it.skip`).
+- [ ] The five `respond-to.test.ts` tests above pass. `collector.test.ts`'s "register mime types on method missing" stays skipped until `reopenable-module-remove-method-writes-through` ports `remove_method` write-through (its first assertion removes `js` from the module and expects an existing includer not to respond, `collector_test.rb:32-44`).
 - [ ] `pnpm parity:modules:tighten` lowers actionpack's marks.
 
 ## Verification
