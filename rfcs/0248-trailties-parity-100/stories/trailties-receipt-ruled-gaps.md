@@ -1,6 +1,6 @@
 ---
 title: "trailties: receipt the 2026-12-04 rulings (version managers, Regexp.timeout, rake test, web-console)"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: receipts
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T21:56:47Z"
+assignee: "mount-warden-manager-in-trails-middleware"
 blocked-by: null
 closed-reason: null
 ---

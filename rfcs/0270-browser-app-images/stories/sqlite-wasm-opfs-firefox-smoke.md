@@ -1,7 +1,7 @@
 ---
 title: "sqlite-wasm-opfs-firefox-smoke"
-status: ready
-updated: 2026-12-03
+status: closed
+updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "duplicate of playground-smoke-passes-on-firefox"
 ---
 
 ## Context

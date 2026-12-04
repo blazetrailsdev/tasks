@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a later include into a reopenable module attaches nested modules without hooks"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11115
+claim: "2026-12-04T21:21:11Z"
+assignee: "later-include-walk-fires-no-nested-hooks"
 blocked-by: null
 closed-reason: null
 ---

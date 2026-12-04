@@ -1,7 +1,7 @@
 ---
 title: "playground-smoke-firefox-service-worker-bypass"
-status: blocked
-updated: 2026-11-27
+status: closed
+updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-27T02:14:44Z"
 assignee: "playground-smoke-firefox-service-worker-bypass"
-blocked-by: "upstream Playwright: Juggler (Firefox 1.60) never lets a service worker control a reloaded page; minimal repro in trails#10828 body"
-closed-reason: null
+blocked-by: null
+closed-reason: "duplicate of playground-smoke-passes-on-firefox"
 ---
 
 ## Context

@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: "2026-12-04T19:17:28Z"
-assignee: "callbacks-catch-frame-request-profile-measurement"
+claim: "2026-12-04T21:44:03Z"
+assignee: "conduit-sqlite-page-cache-size-measured"
 blocked-by: null
 closed-reason: null
 ---

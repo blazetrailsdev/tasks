@@ -1,6 +1,6 @@
 ---
 title: "activestorage-proxy-rotated-session-cookie-test"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11116
+claim: "2026-12-04T21:24:16Z"
+assignee: "activestorage-proxy-rotated-session-cookie-test"
 blocked-by: null
 closed-reason: null
 ---
