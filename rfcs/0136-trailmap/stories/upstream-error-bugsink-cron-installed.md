@@ -1,6 +1,6 @@
 ---
 title: "Install the upstream-error Bugsink cron on the box and see one real event"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 5
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T17:46:18Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
+blocked-by: "needs root's crontab on the box; agent has no sudo. Owner runs: sudo crontab -e with the line scripts/upstream-error-bugsink.sh --crontab prints"
 closed-reason: null
 ---
 

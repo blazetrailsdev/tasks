@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-native-form-tag-backfill"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T17:26:34Z"
+assignee: "ruby-compat-native-form-tag-backfill"
+blocked-by: "waits on ruby-compat-native-form-tag (trails#11096): the @nativeForm tag, generator and untagged list are not on main yet"
 closed-reason: null
 ---
 

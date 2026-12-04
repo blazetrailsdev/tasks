@@ -1,6 +1,6 @@
 ---
 title: "trailmap-rails: a failed release task mails nobody (no EMAIL/SMTP_ADDRESS, relay network not on the release container)"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#243
+claim: "2026-12-04T17:46:18Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---

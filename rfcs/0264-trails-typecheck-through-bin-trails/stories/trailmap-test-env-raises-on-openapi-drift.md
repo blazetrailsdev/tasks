@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the test environment raises on OpenAPI drift through openapiDriftCheck"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 40
 priority: 1
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T17:27:23Z"
+assignee: "trailmap-test-env-raises-on-openapi-drift"
+blocked-by: "waiting on an @blazetrails/* npm release past 0.1.0-alpha0.6: trailmap (e09d1c0) now installs @blazetrails/trailties 0.1.0-alpha0.6 from npm, whose dist/rack/openapi-drift-check.js has no 'raise' action; trails main has it (packages/trailties/lib/rack/openapi-drift-check.ts:110)"
 closed-reason: null
 ---
 

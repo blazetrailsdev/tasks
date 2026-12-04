@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a fallback send copies its arguments once, as send_internal's argv++ does"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11100
+claim: "2026-12-04T17:26:34Z"
+assignee: "ruby-compat-native-form-tag-backfill"
 blocked-by: null
 closed-reason: null
 ---

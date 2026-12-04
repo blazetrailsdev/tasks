@@ -1,6 +1,6 @@
 ---
 title: "release-alert-live-preview-check: neither criterion can hold on a preview as written"
-status: ready
+status: done
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#234
+claim: "2026-12-04T17:46:18Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---

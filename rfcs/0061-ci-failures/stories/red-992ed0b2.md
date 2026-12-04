@@ -1,6 +1,6 @@
 ---
 title: "Bun Tests (non-blocking) (1) failing on main @992ed0b2"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0061-ci-failures"
 cluster: null

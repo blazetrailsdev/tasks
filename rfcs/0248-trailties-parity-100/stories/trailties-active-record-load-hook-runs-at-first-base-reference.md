@@ -1,7 +1,7 @@
 ---
 title: "trailties-active-record-load-hook-runs-at-first-base-reference"
-status: draft
-updated: 2026-11-25
+status: ready
+updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

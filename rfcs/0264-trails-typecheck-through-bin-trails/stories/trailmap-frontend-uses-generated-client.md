@@ -1,6 +1,6 @@
 ---
 title: "trailmap: frontend calls the trails-tsc --client output instead of fetch()"
-status: ready
+status: closed
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: openapi
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "trailmap is js"
 ---
 
 ## Context

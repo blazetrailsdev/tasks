@@ -1,6 +1,6 @@
 ---
 title: "A saturated rackup cluster worker misses its check-in and is killed"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11104
+claim: "2026-12-04T17:49:14Z"
+assignee: "callbacks-catch-frame-request-profile-measurement"
 blocked-by: null
 closed-reason: null
 ---

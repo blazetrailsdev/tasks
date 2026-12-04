@@ -1,6 +1,6 @@
 ---
 title: "Port Warden::Proxy::Errors and errors_spec"
-status: blocked
+status: closed
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "class-paths --check needs Warden::Proxy seated to resolve Warden::Proxy::Errors; land together with port-warden-proxy (proxy deps on errors, so fold errors into that PR)"
-closed-reason: null
+blocked-by: null
+closed-reason: "folded into port-warden-proxy: Errors is nested under Proxy and class-paths --check needs Proxy seated; the proxy->errors dep was a cycle"
 ---
 
 ## Context

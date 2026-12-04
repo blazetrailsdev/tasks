@@ -1,6 +1,6 @@
 ---
 title: "actionpack Renderers and the render_to_body chain become plain modules (Renderers.add live include)"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,10 +9,10 @@ deps: [claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: null
+pr: trails#11101
+claim: "2026-12-04T17:16:27Z"
+assignee: "actionpack-renderers-and-rendering-chain-without-live-include"
+blocked-by: "turbo adds its renderer after Base includes Renderers (trails#11101 review); waits on renderers-add-uses-reopenable (RFC 0275 reopenable mark + write-through) and an operator ruling amending 0275's Renderers non-goal"
 closed-reason: null
 ---
 

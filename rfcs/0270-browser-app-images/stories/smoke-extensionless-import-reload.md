@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke: an extensionless app import reloads after a watched-file edit"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null

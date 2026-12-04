@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-configuration-time-zone-aware-types-leak"
-status: draft
-updated: 2026-11-24
+status: ready
+updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

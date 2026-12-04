@@ -1,7 +1,7 @@
 ---
 title: "Port Warden::Proxy over kernelCatch / kernelThrow"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
 packages: ["warden"]
@@ -18,8 +18,8 @@ deps-rfc: []
 est-loc: 560
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T17:56:42Z"
+assignee: "port-warden-proxy"
 blocked-by: null
 closed-reason: null
 ---

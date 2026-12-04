@@ -1,6 +1,6 @@
 ---
 title: "AbstractController::Collector is a plain module with its Mime methods fixed before the include"
-status: blocked
+status: closed
 updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
@@ -12,8 +12,8 @@ priority: null
 pr: trails#11079
 claim: "2026-12-04T01:16:25Z"
 assignee: "collector-mime-methods-fixed-before-the-include"
-blocked-by: "Fixed-set ruling (RFC 0266 Q2) breaks 5 Rails respond_to tests that register Mime types in setup after the include (respond_to_test.rb:334-337: html fragment, custom constant, custom constant handling without block, format with custom response type [and request headers]); needs operator decision. trails#11079 draft."
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: operator marked AbstractController::Collector reopenable (2026-12-04), reversing the fixed set for this site; respond_to_test.rb:334-337 registers Mime types after the include. Continues as 0275 collector-mime-methods-use-reopenable on trails#11079."
 ---
 
 ## Context
