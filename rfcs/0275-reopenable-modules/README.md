@@ -166,6 +166,15 @@ site where the set can be fixed before the include.
     `Base` includes `Renderers::All`
     (`packages/actionpack/lib/action-controller/base.ts:749`). turbo depends
     on actionpack, so the set cannot be fixed before the include.
+- **Re-ruling RFC 0266's one-owner sites.** They are a third consumer of the
+  mechanism (operator, 2026-12-04): RFC 0266 question 1's seven one-owner
+  sites (`GeneratedAttributeMethods`, `generated_attribute_methods`,
+  `GeneratedAssociationMethods`, store accessors, `EnumMethods`, the
+  encrypted-attribute accessors, `LazilyDefineAttributes`' column arm) are
+  marked reopenable and define with `rbModDefineMethod`, with one recorded
+  includer. Where the module is an instance of a plain class, the instance
+  carries the plain-object arm's mark. RFC 0266's stories carry the
+  conversions; this RFC only provides the mechanism.
 - **The `Module` carrier.** No carrier is spliced into a prototype chain; this
   stays within CLAUDE.md's "no third shape".
 
@@ -242,3 +251,4 @@ site where the set can be fixed before the include.
 - 2026-12-04: review — § 3b later-include write-through (RoutingUrlFor); route-set removal and `supportsPath` named as a ratified remainder; grep scoped to TS
 - 2026-12-04: operator — `ActionController::Renderers` is marked reopenable
   (turbo's late `turbo_stream` renderer); story `renderers-add-uses-reopenable`
+- 2026-12-04: operator — RFC 0266's one-owner sites are marked reopenable too (Non-goals); a class-instance module carries the mark on the instance

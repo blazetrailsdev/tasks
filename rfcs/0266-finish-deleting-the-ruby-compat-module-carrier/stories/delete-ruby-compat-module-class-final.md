@@ -22,6 +22,7 @@ deps:
     "collector-mime-methods-use-reopenable",
     "abstract-controller-rendering-drops-the-carrier",
     "routing-url-for-uses-reopenable",
+    "routing-url-for-plain-modules-through-reopenable",
     "routing-url-for-and-collector-plain-modules",
     "actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier",
     "lazily-define-attributes-defines-before-the-include",
