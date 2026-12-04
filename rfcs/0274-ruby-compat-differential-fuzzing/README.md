@@ -87,11 +87,15 @@ excluded as unfuzzable (I/O, threads, process, sockets), and 709 uncovered.
 
 ### Permanent gaps
 
-Some divergences are not JS-representation statuses but still cannot
-converge. For example, `Regexp.escape` deliberately leaves `-`, `#` and space
+Some divergences are not JS-representation statuses and cannot be fixed
+inside an area story. For example, `Regexp.escape` leaves `-`, `#` and space
 unescaped, because those escapes are invalid under a `u`-flagged JS pattern.
+The operator declined to rule that one permanent on 2026-12-04, so it is
+recorded as `CONVERGEABLE regexp-escape-escapes-dash-hash-space`.
 A spec records each such case in a `permanent` field: a list of
-`{ match, receipt }` entries. `match` is a predicate over the input, and
+`{ match, receipt }` entries. `match(args, ts, rb)` is a predicate over the
+decoded input and both outcomes, narrowed to the one difference the receipt
+names, and
 `receipt` takes one of trails' two receipt shapes:
 
 - `PERMANENT <citation>`: the citation is a trails CLAUDE.md section or a
