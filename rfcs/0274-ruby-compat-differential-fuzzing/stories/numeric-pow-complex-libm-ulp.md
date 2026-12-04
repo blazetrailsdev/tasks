@@ -1,6 +1,6 @@
 ---
 title: "Numeric#** on a negative base matches MRI's libm to the last digit"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: divergences

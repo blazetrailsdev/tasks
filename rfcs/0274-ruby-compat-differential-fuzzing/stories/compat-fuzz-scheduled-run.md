@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz runs every spec on a schedule and reds on a new mismatch"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: tooling
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11084
+claim: "2026-12-04T04:46:27Z"
+assignee: "compat-fuzz-coverage-report"
 blocked-by: null
 closed-reason: null
 ---

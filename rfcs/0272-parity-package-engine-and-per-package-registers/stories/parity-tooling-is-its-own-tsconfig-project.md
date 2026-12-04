@@ -1,6 +1,6 @@
 ---
 title: "packages/parity typechecks as its own project, not inside scripts/tsconfig.json"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: package
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11083
+claim: "2026-12-04T04:16:26Z"
+assignee: "bump-ledger-moves-beside-its-vendored-source"
 blocked-by: null
 closed-reason: null
 ---
