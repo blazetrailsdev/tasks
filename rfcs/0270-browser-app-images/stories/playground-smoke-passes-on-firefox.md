@@ -1,12 +1,11 @@
 ---
-title: "playground-smoke-passes-on-firefox"
+title: "The playground smoke passes on Firefox, OPFS path included"
 status: ready
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
-packages: []
-deps:
-  - playground-smoke-firefox-service-worker-bypass
+packages: ["browser-runtime", "website"]
+deps: []
 deps-rfc: []
 est-loc: null
 priority: null
@@ -19,12 +18,15 @@ closed-reason: null
 
 ## Context
 
-trails#11097 added the extensionless-import reload step to `packages/website/playground/scripts/smoke.mjs` and verified it on chromium and webkit. Firefox is unverified for two reasons:
+Collapses three Firefox stories: this one, `sqlite-wasm-opfs-firefox-smoke` and `playground-smoke-firefox-service-worker-bypass` (moved from RFC 0136). All three are the same failure seen at different times.
 
-- `.github/workflows/playground.yml`'s `browsers` job picks the matrix `["chromium","webkit"]`, so no firefox smoke runs in CI.
-- Locally, `BROWSER=firefox node scripts/smoke.mjs` times out at the first-boot `waitForFunction` (smoke.mjs:~106, 120s), before any step. Unmodified `main` (b3f1ff49d6) fails the same way.
+- **CI never runs Firefox.** `.github/workflows/playground.yml`'s `browsers` job picks `["chromium","webkit"]`.
+- **Boot stalls locally.** `BROWSER=firefox node scripts/smoke.mjs` (`packages/website/playground/scripts/smoke.mjs`) times out at the first-boot `waitForFunction` before the host logs anything. Unmodified main fails the same way (seen at 2a609f988d and b3f1ff49d6).
+- **Likely cause, from 2026-11-27.** Under Playwright 1.60 Firefox (Juggler), the runtime frame reports `navigator.serviceWorker.controller` set. Even so, its `import()` of `/rt/<tab>/<session>/vfs/config/environment.ts` reaches the preview server (404, `NS_ERROR_CORRUPTED_CONTENT`), so `public/sw.js`'s fetch handler never answers it. A minimal repro in trails#10828's body points at Juggler never letting a service worker control a reloaded page. Real (non-Playwright) Firefox was never checked.
+- **Untested on Firefox as a result.** The OPFS worker (trails#11035, `lib/sqlite-worker.ts`, `lib/expo-sqlite-opfs.ts`) and the extensionless-import reload step (trails#11097) were verified only on Chromium and WebKit.
 
 ## Acceptance criteria
 
-- [ ] The playground boots under `BROWSER=firefox` and the whole smoke passes there, including the extensionless-import reload step.
+- [ ] Establish whether the stall is Playwright-Firefox-only or happens in real Firefox. Fix the playground, or file it upstream with the repro and record the link here (and `tasks block` this story on it).
+- [ ] `BROWSER=firefox pnpm playground:smoke` passes in full, including: - "a second page on the same app boots on the holder's copy" - "a browser without OPFS runs on sql.js in memory and says so" - the extensionless-import reload step
 - [ ] The playground CI matrix runs firefox, or the PR records why it does not.
