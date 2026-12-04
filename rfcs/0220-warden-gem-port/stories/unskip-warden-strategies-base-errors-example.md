@@ -1,16 +1,17 @@
 ---
-title: "unskip-warden-strategies-base-errors-example"
+title: "Un-skip the errors example in strategies/base.test.ts"
 status: draft
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
-cluster: null
-packages: []
+cluster: warden-specs
+packages:
+  - warden
 deps:
   - port-warden-proxy
   - port-warden-manager
   - port-warden-errors
 deps-rfc: []
-est-loc: null
+est-loc: 20
 priority: null
 pr: null
 claim: null
