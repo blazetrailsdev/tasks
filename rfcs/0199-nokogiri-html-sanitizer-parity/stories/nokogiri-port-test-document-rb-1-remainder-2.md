@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`nokogiri-port-test-document-rb-1-remainder` ported `collect_namespaces`, `million_laugh_attach_2`, `ignore_unknown_namespace`, the six `NoMethodError` tests (`vendor/nokogiri/v1.19.7/test/xml/test_document.rb:332-367`), `dup`/`clone` singleton-class tests (`:494-518`), `inspect_object_with_no_data_ptr`, `document_should_not_have_default_ns`, `XML_takes_block`, `namespace_should_not_exist` and `non_existent_function` into `packages/nokogiri/test/xml/test-document.test.ts`. Still unported, each needing library surface trails lacks:
+`nokogiri-port-test-document-rb-1-remainder` ported `collect_namespaces`, `million_laugh_attach_2`, the six `NoMethodError` tests (`vendor/nokogiri/v1.19.7/test/xml/test_document.rb:332-367`), `dup`/`clone` singleton-class tests (`:494-518`), `document_should_not_have_default_ns`, `XML_takes_block`, and `namespace_should_not_exist` into `packages/nokogiri/test/xml/test-document.test.ts`. Still unported, each needing library surface trails lacks:
 
 - `subclass_initialize_modify` (`:142-152`): `XML::Node.new(name, doc)`, `content=`.
 - `create_element_with_a_prefix_declared_on_the_root_uses_that_namespace` (`:199-207`): uses `assert_pattern`, permanently unportable (CLAUDE.md, "Ruby pattern matching has no port") unless rewritten to plain assertions.
@@ -29,6 +29,7 @@ closed-reason: null
 - the `dup`/`clone` loop (`:466-492`): `Document#dup(level)` / `#clone`.
 - `manually_adding_reference_entities` (`:61-70`): `EntityReference.new`, `Document#to_html`.
 - `pp` (`:261-265`).
+- `ignore_unknown_namespace` (`:115-126`), `non_existent_function` (`:592-603`) and `inspect_object_with_no_data_ptr` (`:520-530`): each has a `jruby?` / older-libxml2 / `respond_to?(:data_ptr?)` arm trails never takes; `vitest/no-conditional-in-test` forbids porting the arm and dropping it reds `assertion-count-mismatch`, so each needs a row in a new `packages/parity/lib/test-compare/assertion-receipts/nokogiri.ts`.
 - `Document`'s `undef_method :swap, :default_namespace=, :line, :add_namespace, :line=` (`lib/nokogiri/xml/document.rb:434-437`) are not in its `rbModUndefMethod` list (no `XML::Node` member carries those names yet).
 
 ## Acceptance criteria
