@@ -1,6 +1,6 @@
 ---
 title: "Dashboard with 3 open terminals hits a 101 ms long task against live ringo"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#242
+claim: "2026-12-04T12:16:19Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---

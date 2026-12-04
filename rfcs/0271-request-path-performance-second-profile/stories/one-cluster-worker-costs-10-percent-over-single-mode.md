@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: one worker costs 10% more CPU per request than single mode"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: cluster-mode
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T12:46:32Z"
+assignee: "cluster-worker-memory-is-2-8x-a-puma-worker"
 blocked-by: null
 closed-reason: null
 ---

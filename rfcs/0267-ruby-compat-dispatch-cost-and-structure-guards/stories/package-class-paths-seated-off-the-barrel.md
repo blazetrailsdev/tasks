@@ -1,6 +1,6 @@
 ---
 title: "package-class-paths-seated-off-the-barrel"
-status: claimed
+status: ready
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-04T11:46:28Z"
-assignee: "package-class-paths-seated-off-the-barrel"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
