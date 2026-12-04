@@ -77,6 +77,12 @@ string"). A Ruby Float is a JS `number`: the operator ruled on 2026-12-03 that
 a ported method such as `kernelFloat` does not box its result to keep `1.0`
 apart from `1`, so `int_float` is permanent.
 
+### Coverage
+
+`pnpm compat:fuzz coverage` counts the ruby-compat exports that cite
+`vendor/ruby/`. As of trails#11084 there are 979: 62 called by a spec, 208
+excluded as unfuzzable (I/O, threads, process, sockets), and 709 uncovered.
+
 ### Permanent gaps
 
 Some divergences are not JS-representation statuses but still cannot
