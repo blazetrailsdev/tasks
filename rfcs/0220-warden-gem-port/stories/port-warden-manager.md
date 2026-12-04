@@ -1,6 +1,6 @@
 ---
 title: "Port Warden::Manager, the Warden module and the spec request helper"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
@@ -9,7 +9,7 @@ deps: ["port-warden-proxy"]
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
+pr: trails#11105
 claim: "2026-12-04T17:56:42Z"
 assignee: "port-warden-proxy"
 blocked-by: null

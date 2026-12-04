@@ -1,6 +1,6 @@
 ---
 title: "Write the retrospective and scope the Rails 8.1 upgrade from the v8.0.5.2 base"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: close
@@ -9,7 +9,7 @@ deps: [retire-the-rails-ledger-and-prune-v8-0-2]
 deps-rfc: []
 est-loc: 0
 priority: null
-pr: null
+pr: trails#11108
 claim: "2026-12-04T17:45:11Z"
 assignee: "bump-ledger-misses-tests-added-outside-ledgered-files"
 blocked-by: null

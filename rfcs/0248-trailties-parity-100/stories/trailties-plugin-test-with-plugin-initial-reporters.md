@@ -1,6 +1,6 @@
 ---
 title: "trails-plugin.test.ts withPlugin takes initial_reporters"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11106
+claim: "2026-12-04T18:46:39Z"
+assignee: "framework-class-load-hooks-fire-after-app-initializers"
 blocked-by: null
 closed-reason: null
 ---

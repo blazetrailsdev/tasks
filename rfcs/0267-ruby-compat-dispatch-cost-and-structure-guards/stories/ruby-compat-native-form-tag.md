@@ -1,6 +1,6 @@
 ---
 title: "Tag every ruby-compat export with @nativeForm and generate the native-required data from the tags"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

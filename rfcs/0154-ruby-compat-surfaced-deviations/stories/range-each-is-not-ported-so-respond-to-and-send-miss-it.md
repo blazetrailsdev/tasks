@@ -1,7 +1,7 @@
 ---
 title: "Range#each is not ported, so respond_to?(:each) and send(:each) miss a Range"
-status: draft
-updated: 2026-10-06
+status: in-progress
+updated: 2026-12-04
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 90
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11110
+claim: "2026-12-04T18:57:54Z"
+assignee: "range-each-is-not-ported-so-respond-to-and-send-miss-it"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-passes-on-firefox"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null

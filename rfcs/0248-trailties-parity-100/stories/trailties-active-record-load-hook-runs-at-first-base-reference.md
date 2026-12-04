@@ -1,6 +1,6 @@
 ---
 title: "trailties-active-record-load-hook-runs-at-first-base-reference"
-status: ready
+status: blocked
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T18:46:39Z"
+assignee: "framework-class-load-hooks-fire-after-app-initializers"
+blocked-by: "waits on framework-class-load-hooks-fire-after-app-initializers operator ruling"
 closed-reason: null
 ---
 

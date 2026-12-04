@@ -1,6 +1,6 @@
 ---
 title: "Port the 48 activestorage tests added by the 8.0.5.2 security releases"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: post-flip
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11108
 claim: "2026-12-04T17:45:11Z"
 assignee: "bump-ledger-misses-tests-added-outside-ledgered-files"
 blocked-by: null

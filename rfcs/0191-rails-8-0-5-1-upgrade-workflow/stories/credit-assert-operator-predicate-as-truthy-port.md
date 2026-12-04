@@ -1,6 +1,6 @@
 ---
 title: "Credit assert_operator :start_with? against its truthy TS port; drop four activesupport receipts"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11108
 claim: "2026-12-04T17:45:11Z"
 assignee: "bump-ledger-misses-tests-added-outside-ledgered-files"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "autolink: the :link option takes kebab-case values (email-addresses)"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0262-campfire-port"
 cluster: campfire-deps

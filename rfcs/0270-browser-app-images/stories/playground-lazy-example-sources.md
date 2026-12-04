@@ -1,6 +1,6 @@
 ---
 title: "Playground example sources load only when an app needs them"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null

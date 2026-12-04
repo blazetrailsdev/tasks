@@ -1,7 +1,7 @@
 ---
 title: "CLASS_METHOD_TABLE and OBJECT_METHOD_TABLE answer respond_to? and send alike"
-status: draft
-updated: 2026-10-20
+status: in-progress
+updated: 2026-12-04
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11110
+claim: "2026-12-04T18:57:48Z"
+assignee: "core-method-tables-answer-respond-to-and-send-alike"
 blocked-by: null
 closed-reason: null
 ---

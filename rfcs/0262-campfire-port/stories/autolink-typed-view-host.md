@@ -1,6 +1,6 @@
 ---
 title: "autolink: type the view host instead of any"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0262-campfire-port"
 cluster: campfire-deps

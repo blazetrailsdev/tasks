@@ -1,7 +1,7 @@
 ---
 title: "document-decorate-extends-each-node-with-a-singleton-class"
 status: ready
-updated: 2026-12-03
+updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

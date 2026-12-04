@@ -1,6 +1,6 @@
 ---
 title: "Un-skip the errors example in strategies/base.test.ts"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-specs
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11105
 claim: "2026-12-04T17:56:42Z"
 assignee: "port-warden-proxy"
 blocked-by: null

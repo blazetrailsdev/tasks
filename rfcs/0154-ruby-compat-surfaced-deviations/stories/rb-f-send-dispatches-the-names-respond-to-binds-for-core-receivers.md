@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbFSend dispatches the core-receiver names basicObjRespondTo answers (to_sym, to_str, to_ary)"
-status: draft
-updated: 2026-10-01
+status: in-progress
+updated: 2026-12-04
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11110
+claim: "2026-12-04T18:57:51Z"
+assignee: "rb-f-send-dispatches-the-names-respond-to-binds-for-core-receivers"
 blocked-by: null
 closed-reason: null
 ---

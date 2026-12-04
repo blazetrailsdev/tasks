@@ -1,6 +1,6 @@
 ---
 title: "actionpack: NamedRouteCollection and MountedHelpers use reopenable"
-status: draft
+status: closed
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: convergence
@@ -13,6 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
+closed-reason: "FALSIFIED: the generic record cannot express the route set's addition path: the url_helpers module's own singleton is an extend() target, not an include, and each includer carries a wrap (inheritedDescriptor) and per-includer installed maps that clear!'s _removeFromIncluders reads, so moving additions off _includers would leave removal's maps stale; MountedHelpers' write-through also declares ivars per includer (rbDeclareIvar), which define_method does not."
 ---
 
 ## Context

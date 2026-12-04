@@ -1,6 +1,6 @@
 ---
 title: "actionpack: AbstractController::Collector uses reopenable for its Mime methods"
-status: draft
+status: blocked
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: convergence
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "waiting on trails#11079 (Collector plain-object conversion, still open); the mark lands on that shape"
 closed-reason: null
 ---
 

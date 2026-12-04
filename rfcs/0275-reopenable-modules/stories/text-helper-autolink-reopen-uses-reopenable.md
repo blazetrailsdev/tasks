@@ -1,6 +1,6 @@
 ---
 title: "actionview/autolink: TextHelper reopen through reopenable"
-status: draft
+status: in-progress
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: convergence
@@ -9,9 +9,9 @@ deps: [ruby-compat-define-method-writes-through-to-includers, autolink-extract-t
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11109
+claim: "2026-12-04T18:24:17Z"
+assignee: "ruby-compat-reopenable-module-mark"
 blocked-by: null
 ---
 

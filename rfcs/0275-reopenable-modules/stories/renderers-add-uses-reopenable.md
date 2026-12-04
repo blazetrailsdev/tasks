@@ -1,6 +1,6 @@
 ---
 title: "renderers-add-uses-reopenable"
-status: draft
+status: blocked
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: null
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "waiting on trails#11101 (Renderers plain-object conversion, still open) and an operator ruling amending RFC 0275 Non-goals for Renderers.add"
 closed-reason: null
 ---
 

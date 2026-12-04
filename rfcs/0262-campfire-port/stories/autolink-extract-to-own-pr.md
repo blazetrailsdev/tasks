@@ -1,6 +1,6 @@
 ---
 title: "autolink: ship packages/autolink in its own PR from main"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0262-campfire-port"
 cluster: campfire-deps

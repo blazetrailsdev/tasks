@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-node-wrap-attr-fragment-arms"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 8
-pr: null
-claim: null
-assignee: null
+pr: trails#11107
+claim: "2026-12-04T18:17:09Z"
+assignee: "nokogiri-xml-node-wrap-attr-fragment-arms"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: rbModDefineMethod writes through to a reopenable module's includers"
-status: draft
+status: in-progress
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: mechanism
@@ -9,9 +9,9 @@ deps: [ruby-compat-reopenable-module-mark]
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11109
+claim: "2026-12-04T18:24:17Z"
+assignee: "ruby-compat-reopenable-module-mark"
 blocked-by: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "One terminal input over every live pane, with autolinked screens"
-status: draft
+status: in-progress
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#244
+claim: "2026-12-04T18:35:28Z"
+assignee: "one-terminal-input-for-every-live-pane"
 blocked-by: null
 closed-reason: null
 ---
