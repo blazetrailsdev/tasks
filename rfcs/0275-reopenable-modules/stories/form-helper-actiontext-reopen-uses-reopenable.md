@@ -2,7 +2,7 @@
 title: "actionview/actiontext: FormHelper and FormBuilder reopen through reopenable"
 status: draft
 updated: 2026-12-04
-rfc: "0000-reopenable-modules"
+rfc: "0275-reopenable-modules"
 cluster: convergence
 packages: ["actionview", "actiontext"]
 deps: [ruby-compat-define-method-writes-through-to-includers]

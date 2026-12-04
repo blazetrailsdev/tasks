@@ -1,5 +1,5 @@
 ---
-rfc: "0000-reopenable-modules"
+rfc: "0275-reopenable-modules"
 title: "Reopenable modules: one sanctioned write-through to a module's includers"
 status: draft
 created: 2026-12-04
@@ -18,10 +18,7 @@ clusters:
   - ruling
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number at merge. -->
-
-# RFC — Reopenable modules: one sanctioned write-through to a module's includers
+# RFC 0275 — Reopenable modules: one sanctioned write-through to a module's includers
 
 ## Summary
 

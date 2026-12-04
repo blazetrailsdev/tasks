@@ -2,7 +2,7 @@
 title: "CLAUDE.md: one reopenable-module rule replaces the per-module includer-list rulings"
 status: draft
 updated: 2026-12-04
-rfc: "0000-reopenable-modules"
+rfc: "0275-reopenable-modules"
 cluster: ruling
 packages: ["scripts"]
 deps:

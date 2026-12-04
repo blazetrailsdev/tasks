@@ -2,7 +2,7 @@
 title: "ruby-compat: rbModDefineMethod writes through to a reopenable module's includers"
 status: draft
 updated: 2026-12-04
-rfc: "0000-reopenable-modules"
+rfc: "0275-reopenable-modules"
 cluster: mechanism
 packages: ["ruby-compat"]
 deps: [ruby-compat-reopenable-module-mark]
