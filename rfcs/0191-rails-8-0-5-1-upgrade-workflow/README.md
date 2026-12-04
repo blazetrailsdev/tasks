@@ -869,6 +869,97 @@ receipts), the ruby-compat call ratchet (2 rows) and the extra-surface ratchet
 adds `json` to activesupport's dependencies, drops `benchmark`, and adds
 `action_text-trix` to actiontext.
 
+## Retrospective
+
+Written 2026-12-04 (`write-the-retrospective-and-scope-the-rails-8-1-upgrade`),
+from the dry-run report the stats DB imported
+(`vendor_bump_reports`, `vendor_bump_gate_results`), the per-PR ledger counts
+(`bump_ledger_stats`), the bump row (`vendor_bumps` id 23) and trails#10554's
+description.
+
+### Prediction against the flip, per gate
+
+The 2026-11-22 dry run (`rails-v8.0.2-v8.0.5.2.2026-11-22.json`) predicted 254
+ledger rows. The flip seeded 257 pair rows and 30 test rows; the three extra
+pair rows were `signature` / `constant` kinds the 2026-11-10 tables did not
+count.
+
+| Gate                                | Dry run, with the ledger | At the flip (trails#10554)                                                                                                                   |
+| ----------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Body-pins, call, call-argument      | green                    | green                                                                                                                                        |
+| Parameter-name, block-parameter     | green                    | green                                                                                                                                        |
+| Test comparison                     | green                    | green                                                                                                                                        |
+| Missing-throw arm ratchet           | red (unattributed)       | red, +1 in `metal/live.ts`; fixed by porting `Live::Buffer#write`'s new arm                                                                  |
+| Extra-surface ratchet               | red                      | red, actiondispatch internal +1 from the removed `munge_body_object`; the ledger skip did not cover `@internal` counts, fixed in the tooling |
+| Assertion-mismatch ratchet          | red                      | red, activesupport value +1; fixed by converging `humanize` (`humanize-international-characters-converges-at-the-flip`)                      |
+| Inlined-from staleness              | red (no ledger column)   | green after `parity:api:inlined:fix` re-cited four spans and inlined the new `LoggerThreadSafeLevel#initialize`                              |
+| Every other `rails-comparison` step | green                    | green                                                                                                                                        |
+
+Every red the dry run predicted was red at the flip, and no gate it called
+green went red. The two it left unattributed (the arm ratchet, and six seed
+rows the story listed) were real: four were `signature` / `constant` rows, two
+`removed` rows, one the `live.ts` arm.
+
+### Gates the dry run did not exercise
+
+Run by hand on the flip's final tree: the bump-ledger gate (green), the
+rails-private manifest (regenerated, 1 line), method order (green), the
+test-name manifest (regenerated), the ESLint exclude baselines (regenerated,
++3/-1), fixtures (green), models (red: `book_identifier.rb`, `cpk_posts.yml`,
+`author.rb`, fixed by mirroring the 8.0.5.2 test schema in the flip), schema
+(green after that mirror), missing-call reasons, detached JSDoc tags, the
+conventions doc and legacy script names (green). Two more were outside the
+dry run's list and red at the flip: the AR-closure test manifest guard
+(`core_ext/benchmark_test.rb` removed upstream) and the class-path table gate
+(the NullStore prepend reached `Strategy::LocalCache`). The models comparison
+and the two guards are the ones the next dry run should run.
+
+### The burn-down
+
+- **Ledger rows opened:** 257 pair rows and 30 test rows at the flip,
+  2026-11-22.
+- **Days to empty:** 7. 253 rows were gone by 2026-11-24 (two days); the last
+  four, the sanitizer-dependent actionview helpers, waited on the
+  rails-html-sanitizer chain and left with trails#10917 on 2026-11-29, when
+  `vendor_bumps.closed_at` is stamped.
+- **PRs merged:** 18 PRs touched the ledger files: the flip, 15 burn-down PRs
+  (trails#10593, #10629, #10635, #10644, #10665, #10669, #10670, #10671,
+  #10676, #10677, #10684, #10689, #10699, #10704, #10917), the row-per-line
+  rewrite (#10774) and the close-out (#10987). § 2's estimate was 20–25.
+
+### Tooling changes along the way
+
+- trails#10679: `body-pins --pin-all --source`; `#`-private fields stop
+  counting as internal surface.
+- trails#10690: package-scoped `body-pins --pin` / `--prune`.
+- trails#10724: `body-pins.json` sharded per package, one pin per line.
+- trails#10774: the ledger written one row per line, so sibling burn-down PRs
+  stop conflicting.
+- trails#10759: `vendor:fetch` retries a failed upstream clone with backoff.
+- trails#11028, #11083, #11091: the tooling moved to `packages/parity`, the
+  ledger under `vendor/<source>/bump-ledger/`, and body pins per package.
+- This story's PR: the burn-down stories had dropped every upstream-added test
+  in a test file with a ported counterpart, because the dry run's test
+  comparison ran without `--missing` and `parity:bump:stories` read the absent
+  list as "nothing missing". 48 activestorage tests shipped untested
+  (`port-rails-8-0-5-2-activestorage-security-tests`); the rest are filed as
+  `port-rails-8-0-5-2-tests-the-ledger-missed`. The dry run now writes the
+  list and the generator refuses a comparison without it. `vendor:fetch
+--prune` now also removes a pre-versioned flat checkout.
+
+### Rules of § 3 that turned out wrong
+
+- A ledgered bump's pin floor merges in its own PR first (trails#10577), and a
+  gem's floor is per source (Changelog, 2026-11-23).
+- "The burn-down stories name every upstream test change": false until this
+  story, for the reason above.
+- The dry run's gate list is not ci.yml's whole comparison job: the models
+  comparison, the AR-closure guard and the class-path gate went red at the
+  flip unpredicted.
+- A stale cached Ruby manifest makes the dry run's active pass abort
+  ("`@inlinedFrom` names no Ruby body"); force a fresh `parity:api --calls`
+  before starting it.
+
 ## Non-goals
 
 - **Porting any Rails code.** The burn-down is a separate RFC generated by
@@ -1069,3 +1160,8 @@ Resolved or deferred:
   `vendor:fetch --prune --source rails` run in the main checkout. Final rows:
   `parity:api` 30592/31882 methods (96%), files 2064/2138;
   `parity:test` 37222/40622 tests (91.6%), files 1818/1967.
+
+- 2026-12-04: retrospective added (`write-the-retrospective-and-scope-the-rails-8-1-upgrade`).
+  § 8's figures are superseded by the `v8.0.5.2` → `v8.1.4.1` dry run, whose
+  report is committed in trails and whose tables open the Rails 8.1 upgrade
+  RFC.
