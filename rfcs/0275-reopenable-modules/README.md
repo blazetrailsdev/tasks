@@ -1,7 +1,7 @@
 ---
 rfc: "0275-reopenable-modules"
 title: "Reopenable modules: one sanctioned write-through to a module's includers"
-status: draft
+status: active
 created: 2026-12-04
 updated: 2026-12-04
 owner: "@deanmarano"
