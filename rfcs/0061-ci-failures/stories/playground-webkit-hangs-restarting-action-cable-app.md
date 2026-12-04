@@ -39,8 +39,17 @@ passed the step, including under 3x parallel load). The playground's runtime
 iframe is same-origin, so in WebKit a runtime boot that spins blocks the host
 page too, which fits the unresponsive `#console`.
 
+Not yet shown to predate trails#11103's redesign. The Playground workflow
+runs only on pull requests, and no WebKit run has reached this step on another
+branch since trails#11087 merged. trails#11087's own branch failed once in the
+step with the older `waitForResponse` timeout, not a host-page hang.
+
 ## Acceptance criteria
 
+- [ ] First, rule trails#11103 in or out: run the WebKit lane with the step
+      unskipped on a branch without the redesign (the host's `.modal` /
+      popover markup, the dropped `host:export`, the `listed: false` starter),
+      and record the run id here
 - [ ] Reproduce the hang (CI webkit with a trace or `page.on("console")`
       capture from the runtime iframe uploaded as an artifact, or a local
       repro under CPU throttling)
