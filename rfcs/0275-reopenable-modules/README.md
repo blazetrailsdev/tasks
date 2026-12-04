@@ -166,7 +166,7 @@ site where the set can be fixed before the include.
     `Base` includes `Renderers::All`
     (`packages/actionpack/lib/action-controller/base.ts:749`). turbo depends
     on actionpack, so the set cannot be fixed before the include.
-- **Re-ruling RFC 0266's one-owner sites.** They are a third consumer of the
+- **Converting RFC 0266's one-owner sites.** They are a third consumer of the
   mechanism (operator, 2026-12-04): RFC 0266 question 1's seven one-owner
   sites (`GeneratedAttributeMethods`, `generated_attribute_methods`,
   `GeneratedAssociationMethods`, store accessors, `EnumMethods`, the
