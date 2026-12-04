@@ -31,6 +31,11 @@ the day the flip starts.
 - [ ] `port-rails-8-0-5-2-tests-the-ledger-missed` and
       `activestorage-proxy-rotated-session-cookie-test` are closed, so
       `parity:test --missing` names no test 8.0.5.2 added.
+- [ ] The `@inlinedFrom ActiveModel::Type::SerializeCastValue#initialize`
+      segment in `NormalizedValueType`'s constructor
+      (`packages/activerecord/lib/normalization.ts`) is handled so the
+      candidate's `parity:api --calls` completes (8.1 removes that body);
+      the 2026-12-04 dry run could not measure the call gates.
 - [ ] `API_COMPARE_FORCE=1 pnpm parity:api --calls`, then
       `pnpm parity:bump:dry-run --source rails --ref v8.1.4.1`; the report is
       committed under `vendor/rails/bump-ledger/reports/`, and the RFC's § 2

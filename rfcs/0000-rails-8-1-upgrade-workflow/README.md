@@ -75,11 +75,88 @@ RFC 0191 § 3 and § 7 and trails' `vendor/README.md` § "Upgrading a source
 
 ### 2. The size of the upgrade
 
-Pending: `pnpm parity:bump:dry-run --source rails --ref v8.1.4.1` from the
-`v8.0.5.2` base is running, and its tables replace this paragraph before the
-RFC moves to `active`. RFC 0191 § 8's `v8.0.2` → `v8.1.4` figures (728 DRIFT /
-125 STALE pins in 288 files, 1,239 tests added, 13 gates red) are the upper
-bound.
+All numbers are `v8.0.5.2` → `v8.1.4.1`, measured 2026-12-04 by
+`pnpm parity:bump:dry-run --source rails --ref v8.1.4.1` from trails
+at `936aff5f34`, `main` `b4435e3183` plus this bundle's tooling fixes (report
+`vendor/rails/bump-ledger/reports/rails-v8.0.5.2-v8.1.4.1.2026-12-04.json`,
+committed by trails' `write-the-retrospective-and-scope-the-rails-8-1-upgrade`
+PR). Tracked files were byte-identical after the run.
+
+**Ruby source and body pins:**
+
+| Package                   | Files changed | +lines | -lines | Pins DRIFT | Pins STALE | Ruby files with either | Unpinned pairs that change | Methods before | Methods after |
+| ------------------------- | ------------- | ------ | ------ | ---------- | ---------- | ---------------------- | -------------------------- | -------------- | ------------- |
+| arel                      | 12            | 138    | 63     | 26         | 3          | 17                     | 0                          | 1058/1058      | 1059/1059     |
+| activerecord              | 156           | 3752   | 1708   | 358        | 70         | 121                    | 0                          | 6979/6979      | 6906/7131     |
+| activerecord-test-support | 5             | 136    | 3      | 4          | 0          | 4                      | 0                          | 43/58          | 43/71         |
+| activemodel               | 32            | 406    | 84     | 19         | 2          | 11                     | 0                          | 821/821        | 828/857       |
+| activesupport             | 106           | 2656   | 633    | 111        | 25         | 54                     | 0                          | 2375/2375      | 2366/2511     |
+| actiondispatch            | 57            | 1322   | 595    | 89         | 14         | 32                     | 0                          | 1816/1816      | 1796/1848     |
+| actioncontroller          | 23            | 448    | 99     | 25         | 2          | 15                     | 0                          | 859/859        | 845/903       |
+| abstractcontroller        | 5             | 29     | 11     | 0          | 0          | 0                      | 0                          | 178/178        | 158/164       |
+| actionpackversion         | 1             | 3      | 3      | 0          | 0          | 0                      | 0                          | 2/2            | 2/2           |
+| actionview                | 36            | 495    | 177    | 67         | 0          | 27                     | 0                          | 3077/3077      | 3087/3132     |
+| actioncable               | 13            | 49     | 22     | 5          | 0          | 5                      | 0                          | 497/497        | 497/499       |
+| activejob                 | 38            | 1270   | 321    | 24         | 4          | 13                     | 0                          | 370/370        | 372/477       |
+| actionmailer              | 10            | 66     | 28     | 1          | 0          | 1                      | 0                          | 229/229        | 232/241       |
+| activestorage             | 27            | 321    | 307    | 10         | 23         | 10                     | 0                          | 721/721        | 715/726       |
+| actionmailbox             | 3             | 8      | 4      | 0          | 0          | 0                      | 0                          | 177/177        | 177/178       |
+| actiontext                | 7             | 93     | 42     | 14         | 2          | 5                      | 0                          | 253/253        | 251/258       |
+| trailties                 | 107           | 1175   | 427    | 72         | 11         | 32                     | 0                          | 1784/1787      | 1767/1802     |
+
+Totals: 638 files changed (+12,367 / -4,527), 825 DRIFT and 156 STALE pins in
+347 Ruby files. RFC 0191 § 8 measured 728 / 125 in 288 files from `v8.0.2` to
+`v8.1.4`; the `v8.0.5.2` base does not shrink it, because 8.1.4.1 adds its
+own 21 GHSAs and pins grew since (activerecord alone has 358 / 70).
+
+**Tests:**
+
+| Package            | Tests v8.0.5.2 | Tests v8.1.4.1 | Added | Removed | Changed in place | Moved |
+| ------------------ | -------------- | -------------- | ----- | ------- | ---------------- | ----- |
+| arel               | 730            | 728            | 1     | 3       | 0                | 187   |
+| activerecord       | 9183           | 9654           | 514   | 43      | 60               | 0     |
+| activemodel        | 1043           | 1064           | 21    | 0       | 2                | 0     |
+| activesupport      | 4273           | 4509           | 263   | 27      | 31               | 0     |
+| actiondispatch     | 1687           | 1758           | 86    | 15      | 14               | 0     |
+| actioncontroller   | 1962           | 2031           | 73    | 4       | 13               | 0     |
+| abstractcontroller | 52             | 52             | 0     | 0       | 0                | 0     |
+| actionview         | 2613           | 2684           | 74    | 3       | 6                | 0     |
+| actioncable        | 218            | 222            | 5     | 1       | 7                | 0     |
+| activejob          | 421            | 488            | 70    | 3       | 13               | 0     |
+| actionmailer       | 255            | 268            | 13    | 0       | 4                | 0     |
+| activestorage      | 568            | 592            | 37    | 13      | 4                | 0     |
+| actionmailbox      | 107            | 108            | 1     | 0       | 1                | 0     |
+| actiontext         | 117            | 126            | 9     | 0       | 22               | 0     |
+| trailties          | 2438           | 2546           | 118   | 10      | 65               | 0     |
+
+Totals: 25,831 → 26,861 tests, 1,285 added, 125 removed, 364 changed in place
+and 192 moved (187 of them arel's describe rename).
+
+**Ledger seed:** 992 pair rows (825 drift, 156 removed, 11 signature or
+constant) and 198 test rows, four times RFC 0191's 257 + 30.
+
+**Gates.** Without a ledger, 16 of 27 steps go red on the candidate; with the
+seed ledgered, these stay red: call-mismatches, call-argument, ruby-compat
+call, missing-throw arm, extra-surface (127 new rows, 122 on seeded files, 5
+unattributed), parameter-name (28), block-parameter (9), test comparison and
+assertion-mismatch. Three rows sit on a pair the ledger does not hold
+(`read_attribute_for_validation`; `with` in `base.ts` and `querying.ts`), and
+the class-path gate loses two generated tables (AzureStorageService, the
+test-unit plugin generator).
+
+**Not measured.** The candidate's `parity:api --calls` aborts: 8.1 deletes
+`ActiveModel::Type::SerializeCastValue#initialize`
+(`activemodel/lib/active_model/type/serialize_cast_value.rb:41-44` at
+`v8.0.5.2`), which `NormalizedValueType`'s constructor in
+`packages/activerecord/lib/normalization.ts` is tagged `@inlinedFrom`. So
+the five gates that read its output (call, call-argument, ruby-compat call,
+arm reports, returns-block) report a missing file, not a count. The flip
+removes that segment first; `rails-8-1-entry-checks` re-runs the dry run with
+it removed to measure them.
+
+**What this means.** About 4× RFC 0191's burn-down: one PR per package with
+the LOC ceiling waived gives on the order of 40–60 PRs, activerecord split by
+subsystem and activesupport, actiondispatch and trailties likely split too.
 
 ### 3. Dependent sources the 8.1 lock moves
 
