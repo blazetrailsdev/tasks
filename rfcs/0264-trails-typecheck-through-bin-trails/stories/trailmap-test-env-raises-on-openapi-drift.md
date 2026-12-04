@@ -28,15 +28,16 @@ or `"log"` only calls `logger.warn`. The option is read by the
 `packages/trailties/lib/trailties/action-controller.ts`.
 
 trailmap still fails its suite on drift by wrapping `Trails.logger.warn` in
-`test/test-helper.ts` (trailmap#228). trailmap installs trails from vendored
-tarballs (`vendor/blazetrails-*.tgz`), so the wrapper can only go once those
-tarballs are rebuilt from a trails `main` that carries the option. That is why
-this half of the acceptance criteria was split out of
-`openapi-drift-check-can-raise`.
+`test/test-helper.ts:83-91` (trailmap#228), and `config/environments/test.ts:35`
+sets `openapiDriftCheck = true`. trailmap pins published `@blazetrails/*`
+alphas; trailmap#240 moved it to `0.1.0-alpha0.7`, which contains trails#11004,
+so the option is available today. This half of the acceptance criteria was
+split out of `openapi-drift-check-can-raise`.
 
 ## Acceptance criteria
 
-- [ ] trailmap's vendored trails tarballs include the `"raise"` option.
+- [ ] trailmap is on an `@blazetrails/*` alpha that includes the `"raise"`
+      option (`0.1.0-alpha0.7` or later).
 - [ ] `config/environments/test.ts` sets
       `config.actionController.openapiDriftCheck = "raise"`.
 - [ ] The `Trails.logger.warn` wrapper in `test/test-helper.ts` is deleted, and
