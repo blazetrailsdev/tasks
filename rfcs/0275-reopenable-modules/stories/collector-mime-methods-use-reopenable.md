@@ -3,12 +3,12 @@ title: "actionpack: AbstractController::Collector uses reopenable for its Mime m
 status: draft
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
-cluster: null
-packages: []
+cluster: convergence
+packages: ["actionpack"]
 deps:
   - ruby-compat-define-method-writes-through-to-includers
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
