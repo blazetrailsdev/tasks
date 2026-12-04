@@ -5,7 +5,7 @@ updated: 2026-10-28
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
-deps: []
+deps: [routing-url-for-uses-reopenable]
 deps-rfc: []
 est-loc: null
 priority: null
@@ -25,7 +25,10 @@ Left over from `actionpack-proxy-and-url-for-module-super-sites`. Two carriers i
 
 - `Integration::Runner` and `RoutingAssertions` (`packages/actionpack/src/action-dispatch/testing/integration.ts`, `testing/assertions/routing.ts`). Their `method_missing` / `respond_to_missing?` `super` reaches `ActiveRecord::TestFixtures`, which `vendor/rails/v8.0.2/railties/lib/rails/test_help.rb:19` includes into `ActiveSupport::TestCase` after `IntegrationTest` has been defined. A seated `super` is a snapshot and cannot see that later include. Converting them on trails#9390 reddened `packages/trailties/src/boot-app-test-help.trails.test.ts`. They wait on the same live-include decision.
 
+Since 2026-12-04 (RFC 0266 Rulings): `RoutingUrlFor` is reopenable (RFC 0275's `routing-url-for-uses-reopenable`), so `Routing::UrlFor` included into it later reaches existing views through RFC 0275 § 3b. Only `Integration::Runner` / `RoutingAssertions` still wait on question 3.
+
 ## Acceptance criteria
 
-- `routing/url-for.ts` and actionview's `routing-url-for.ts` are plain-object modules in one PR, and each `super` is `rbCallSuper`.
+- `routing/url-for.ts` is a plain-object module; its later include into the reopenable `RoutingUrlFor` reaches existing views, and a test pins that a view's `urlOptions` still reaches `controller.urlOptions` through `rbCallSuper` (the precedence that turned 46 tests red before).
+- `Integration::Runner` and `RoutingAssertions` convert under the operator's answer to question 3.
 - `pnpm parity:modules:tighten` lowers the actionpack and actionview marks.

@@ -252,10 +252,34 @@ Operator, 2026-12-03:
 - **Question 3: open.** `routing-url-for-and-collector-plain-modules` and
   `delete-ruby-compat-module-class-final` stay blocked on it.
 
+Operator, 2026-12-04, with RFC 0275 (reopenable modules):
+
+- **Question 1 is amended: one-owner sites use the reopenable mark.** Each
+  one-owner module carries RFC 0275's `reopenable` mark, and its later members
+  are defined with `rbModDefineMethod`, which writes through to its one
+  recorded includer. The guards (a class's own method is kept, `super` seated
+  by `rbSeatSuper`, `rbClearMethodCache()` once) live in ruby-compat in one
+  place, not at seven sites. A site's own Rails-level guard (for example
+  `instance_method_already_implemented?`) still runs before it defines. Every
+  question 1 story depends on `ruby-compat-define-method-writes-through-to-includers`.
+- **Question 2: `Collector` and `Renderers` are reopenable.** Rails' own
+  `respond_to` tests register a Mime type after the include, and turbo adds its
+  renderer after `Base` includes `Renderers`; neither set can be fixed first.
+  RFC 0275 carries both (`collector-mime-methods-use-reopenable`,
+  `renderers-add-uses-reopenable`). `register_detail` and `format_version=` stay
+  under B; `GeneratedRelationMethods` stays under C.
+- **Question 3 narrows to one site.** `RoutingUrlFor.include(Routing::UrlFor)`
+  after views include `RoutingUrlFor` is RFC 0275 § 3b's later include into a
+  reopenable module (`routing-url-for-uses-reopenable`). What remains is
+  `Integration::Runner` / `RoutingAssertions`, whose seated `super` cannot see
+  `TestFixtures` included into `ActiveSupport::TestCase` later: options (B)
+  call-time resolution or (C) a permanent limit.
+
 ## Changelog
 
 - 2026-12-01: initial RFC
 - 2026-12-01: open question 2 carries the `GeneratedRelationMethods` measurement (trails#11000)
 - 2026-12-03: operator rulings on questions 1 and 2; question 3 still open
 - 2026-12-03: rehomed the five live-include stories in from RFC 0123
+- 2026-12-04: question 1 amended to the RFC 0275 reopenable mark; `Collector` and `Renderers` move to RFC 0275; question 3 narrows to `Integration::Runner`
 - 2026-12-03: Rollout rewritten for the partial ruling; `LazilyDefineAttributes` is a question 1 site; `Collector` split out; CLAUDE.md story filed

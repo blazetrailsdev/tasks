@@ -36,7 +36,7 @@ The port (`packages/activemodel/lib/validations/acceptance.ts:38`) `extends Modu
 
 - [ ] `LazilyDefineAttributes` does not extend `Module`. Its instance is a module by the shape `module-subclasses-with-no-late-definitions-drop-the-carrier` uses.
 - [ ] Accessors that can be defined before `include(klass, mod)` runs are on the module before it runs (reordering, which CLAUDE.md § "A Ruby module is a JS object or a JS class" allows).
-- [ ] The column-backed arm, where `define_on` must ask `klass.attribute_method?(name)` after the schema loads (`acceptance.rb:57-63`; trails#11015, `loading.test.ts` 'constants in app are autoloaded'), writes through to `klass`'s prototype under RFC 0266's question 1 ruling: it skips a name the class already answers, and seats `super` with `rbSeatSuper`. The copied accessor never shadows the generated reader.
+- [ ] The column-backed arm, where `define_on` must ask `klass.attribute_method?(name)` after the schema loads (`acceptance.rb:57-63`; trails#11015, `loading.test.ts` 'constants in app are autoloaded'), writes through under RFC 0266's question 1 ruling as amended 2026-12-04: the module carries RFC 0275's `reopenable` mark and the accessor is defined with `rbModDefineMethod`, which skips a name the class already answers and seats `super`. The copied accessor never shadows the generated reader.
 - [ ] `matches`, `defineOn` and `equals` stay methods of the class, so they are the module's singleton methods and are not copied onto the model.
 - [ ] `includedModules(klass)` still finds an equal module through `equals`, so a second `validates_acceptance_of` with the same attributes does not include twice.
 - [ ] The eager definition keeps its existing receipt, or the story records why Rails' lazy arm cannot be ported.

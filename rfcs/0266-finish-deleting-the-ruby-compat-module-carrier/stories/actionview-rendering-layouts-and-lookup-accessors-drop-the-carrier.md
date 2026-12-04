@@ -5,11 +5,7 @@ updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
 packages: [actionview]
-deps:
-  [
-    actionpack-renderers-and-rendering-chain-without-live-include,
-    claude-md-records-live-include-rulings,
-  ]
+deps: [renderers-add-uses-reopenable, claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -28,7 +24,7 @@ No open story covers them. `actionview-module-super-blocked-on-actionpack-module
 
 Two of the four are tied to shapes that wait on the owner's live-include ruling:
 
-- `ActionView::Rendering` and `Layouts` call `super` into actionpack's rendering chain, which `actionpack-renderers-and-rendering-chain-without-live-include` (this RFC) keeps on carriers. A plain module's copied method outranks a carrier link, so these convert with or after that chain.
+- `ActionView::Rendering` and `Layouts` call `super` into actionpack's rendering chain, which RFC 0275's `renderers-add-uses-reopenable` converts (it superseded `actionpack-renderers-and-rendering-chain-without-live-include`). A plain module's copied method outranks a carrier link, so these convert with or after that chain.
 - `LookupContext.register_detail` (`vendor/rails/v8.0.5.2/actionview/lib/action_view/lookup_context.rb:21-37`) defines methods on `Accessors` each time it is called. The four calls in `lookup-context.ts:421-437` run at module evaluation, before any include, but an application calling `registerDetail` later is a definition after the include.
 
 ## Acceptance criteria
