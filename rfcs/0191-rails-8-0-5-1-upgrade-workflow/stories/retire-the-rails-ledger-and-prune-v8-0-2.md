@@ -11,6 +11,7 @@ deps:
   - document-the-minor-bump-runbook
   - mirror-the-v8-0-5-2-activerecord-test-schema-models-and-fixtures
   - trailties-five-assertion-receipts-cite-no-ratified-section
+  - converge-assertion-receipts-added-since-rails-8-0-2
 deps-rfc: []
 est-loc: 50
 priority: null
