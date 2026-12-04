@@ -1,6 +1,6 @@
 ---
 title: "/audits/<id>/raw answers 500 when the audit's file is missing"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null

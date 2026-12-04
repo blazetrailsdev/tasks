@@ -1,6 +1,6 @@
 ---
 title: "Land the Rails-vs-trails benchmark script in trailmap"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null

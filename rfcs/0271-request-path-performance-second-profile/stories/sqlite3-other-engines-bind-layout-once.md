@@ -1,6 +1,6 @@
 ---
 title: "sqlite3: bun, node, libsql and expo engines compute the bind layout once"
-status: ready
+status: done
 updated: 2026-12-03
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11070
+claim: "2026-12-03T23:11:41Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
 blocked-by: null
 closed-reason: null
 ---

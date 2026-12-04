@@ -1,6 +1,6 @@
 ---
 title: "Ringo-unreachable tests aim at fetch's bad port 1, not a refused connection"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0136-trailmap"
 cluster: null

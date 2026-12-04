@@ -1,6 +1,6 @@
 ---
 title: "Smoke checks an export with the sqlite3 CLI; rename keeps trails_meta.name in step"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null

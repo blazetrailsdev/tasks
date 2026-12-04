@@ -1,6 +1,6 @@
 ---
 title: "Browser runtime implements registerGenerationalLoader so Zeitwerk reload works"
-status: in-progress
+status: done
 updated: 2026-12-03
 rfc: "0270-browser-app-images"
 cluster: null
