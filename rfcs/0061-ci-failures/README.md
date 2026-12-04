@@ -13,6 +13,8 @@ packages:
   - "mail"
   - "solid-queue"
   - "activestorage"
+  - "website"
+  - "browser-runtime"
 clusters: []
 priority: 0
 ---
