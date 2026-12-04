@@ -1,7 +1,7 @@
 ---
 title: "share-a-running-app-view-peer-to-peer"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []

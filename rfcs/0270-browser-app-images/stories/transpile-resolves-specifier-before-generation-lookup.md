@@ -1,7 +1,7 @@
 ---
 title: "Browser transpile resolves a relative import to its file before the Zeitwerk generation lookup"
-status: draft
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11078
+claim: "2026-12-04T01:01:11Z"
+assignee: "playground-smoke-webkit-service-worker-install-flake"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Five trailties assertion receipts cite no ratified section (authentication generator, dbs_test schema comment)"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: 1
-pr: null
+pr: trails#11076
 claim: "2026-12-04T00:36:12Z"
 assignee: "trailties-five-assertion-receipts-cite-no-ratified-section"
 blocked-by: null

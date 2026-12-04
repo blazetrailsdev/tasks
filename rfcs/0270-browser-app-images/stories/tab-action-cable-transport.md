@@ -1,7 +1,7 @@
 ---
 title: "Action Cable in a playground tab: a MessagePort transport behind ClientSocket and ActionCable.adapters.WebSocket"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["actioncable", "browser-runtime", "website"]

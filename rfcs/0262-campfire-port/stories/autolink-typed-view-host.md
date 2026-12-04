@@ -1,7 +1,7 @@
 ---
 title: "autolink: type the view host instead of any"
-status: draft
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: ["autolink"]
@@ -9,9 +9,9 @@ deps: ["autolink-extract-to-own-pr"]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11077
+claim: "2026-12-04T01:04:45Z"
+assignee: "autolink-extract-to-own-pr"
 blocked-by: null
 closed-reason: null
 ---

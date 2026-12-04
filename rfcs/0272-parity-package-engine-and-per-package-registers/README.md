@@ -12,6 +12,7 @@ clusters:
   - registers
   - config
   - package
+priority: 4
 ---
 
 # RFC 0272 — @blazetrails/parity: engine, config and per-package registers

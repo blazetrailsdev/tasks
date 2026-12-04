@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc openapi: a status passed to a private render helper, and params read over a literal list, are not documented"
-status: draft
+status: ready
 updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

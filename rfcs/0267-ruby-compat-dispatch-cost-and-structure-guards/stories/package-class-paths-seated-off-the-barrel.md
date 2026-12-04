@@ -1,7 +1,7 @@
 ---
 title: "package-class-paths-seated-off-the-barrel"
 status: ready
-updated: 2026-12-03
+updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "parity:ruby-compat:native: report native-receiver sites per helper, with report-only candidate rows"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T01:46:35Z"
+assignee: "core-classes-seat-themselves-on-top-level"
 blocked-by: null
 closed-reason: null
 ---

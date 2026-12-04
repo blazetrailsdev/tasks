@@ -1,7 +1,7 @@
 ---
 title: "AbstractController::Collector is a plain module with its Mime methods fixed before the include"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
 packages: [actionpack]
@@ -9,9 +9,9 @@ deps: [claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11079
+claim: "2026-12-04T01:16:25Z"
+assignee: "collector-mime-methods-fixed-before-the-include"
 blocked-by: null
 closed-reason: null
 ---

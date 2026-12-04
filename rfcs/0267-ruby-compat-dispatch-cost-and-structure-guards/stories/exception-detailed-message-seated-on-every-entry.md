@@ -1,7 +1,7 @@
 ---
 title: "Install Exception#detailed_message on every ruby-compat entry point"
-status: ready
-updated: 2026-12-03
+status: blocked
+updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: [ruby-compat]
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T01:46:35Z"
+assignee: "core-classes-seat-themselves-on-top-level"
+blocked-by: "operator ruling: the story's own Decisions section leaves rbInspect's import-free path OPEN (TopLevel seat for the inspect entry vs moving the highlight inspect behind the ArgumentError seat)"
 closed-reason: null
 ---
 
