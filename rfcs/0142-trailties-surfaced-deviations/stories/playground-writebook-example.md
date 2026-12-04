@@ -5,7 +5,8 @@ updated: 2026-11-29
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
-deps: []
+deps:
+  - playground-lazy-example-sources
 deps-rfc: []
 est-loc: 400
 priority: null
