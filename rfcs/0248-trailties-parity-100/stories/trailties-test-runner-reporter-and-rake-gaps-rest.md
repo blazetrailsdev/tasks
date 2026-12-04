@@ -28,8 +28,10 @@ rest of `vendor/rails/v8.0.5.2/railties/test/application/test_runner_test.rb:638
 - `InvalidTestError` is printed with a `file:///` backtrace header instead of
   `bin/trails: Could not load test file: … (Trails::TestUnit::InvalidTestError)`
   ("did you mean when specified file name is close", `:968-980`).
-- A generated app has no `bin/rake`, so the `bin/rake test …` tests (`:1000-1118`, `:1228-1258`, `:1273`) cannot run.
+- The `bin/rake test …` tests (`:1000-1118`, `:1228-1258`, `:1273`) are not ported (operator ruling 2026-12-04: tests run through package.json scripts) and are receipted by `trailties-receipt-ruled-gaps`. `:1041`, `:1058` and `:1120` belong to `trailties-test-runner-ruby-binary`.
 - Parallelization (`parallelize`, `PARALLEL_WORKERS`, `:774-962`) and the system test session/screenshot tests (`:1131-1211`) have no runner support.
+
+**Option to stay unported (process parallelization only).** "fail fast in parallel with processes" (`:774`), "run in parallel with processes" (`:806`) and "run in parallel with process worker crash" (`:883`) should port onto vitest's forks pool. If one turns out to need Ruby `fork` semantics, such as per-pid heap state, get an operator ruling and park it `PERMANENT-SKIP:` citing root CLAUDE.md "Runtime facts Node does not expose" (`fork`).
 
 ## Acceptance criteria
 

@@ -36,6 +36,9 @@ restore).
   (`vendor/rails/v8.0.5.2/activestorage/lib/active_storage.rb`) and its engine wiring
   (`activestorage/lib/active_storage/engine.rb:34,132`) are unported in
   `packages/activestorage/lib/engine.ts`; port them first.
+  **Option to stay unported:** if trails' previewers do not shell out to ffmpeg, get an
+  operator ruling and park the four tests `PERMANENT-SKIP:` under a section that names it,
+  in place of porting the allow-list.
 - `ActiveRecord::Base.filter_attributes should equal to filter_parameters`,
   `encrypted attributes are added to record's filter_attributes by default`,
   `encrypted attributes are not added to record filter_attributes if disabled`,
