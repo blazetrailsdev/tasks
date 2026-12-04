@@ -30,6 +30,7 @@ a re-including subclass.
 - [ ] `include()` / `prepend()` record `WeakRef(klass.prototype)` for a reopenable `mod`, privately to ruby-compat.
 - [ ] No record when `isModuleMethodTablePresent(klass, mod)` (`include_modules_at`, `vendor/ruby/v3.3.11/class.c:1253`).
 - [ ] A module including a reopenable module records nothing itself; the class that later includes it is recorded.
+- [ ] A module that is an instance of a plain class (RFC 0266 § Design) is marked by a non-enumerable `[reopenable]` own member on the instance, and `include()` records its includer; a `static [reopenable]` on that class does not mark its instances.
 - [ ] Tests for each arm in `packages/ruby-compat/test/include.test.ts`.
 
 ## Verification

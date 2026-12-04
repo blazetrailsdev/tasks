@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: conversion
 packages: ["activemodel", "activesupport"]
-deps: [claude-md-records-live-include-rulings]
+deps:
+  [claude-md-records-live-include-rulings, ruby-compat-define-method-writes-through-to-includers]
 deps-rfc: []
 est-loc: 250
 priority: 15
@@ -29,6 +30,7 @@ define attribute methods into it later. Rails:
 
 - Each generated module is a plain-object module. Its methods are written to the
   including class at definition time with no carrier, under RFC 0266's question 1
-  ruling (write-through to the single owner, `super` seated by `rbSeatSuper`), and
+  ruling as amended 2026-12-04 (RFC 0275's `reopenable` mark, methods defined with
+  `rbModDefineMethod`; no hand-written write-through), and
   the Rails precedence is kept (a class body method outranks a generated one).
 - activemodel attribute-method tests and current-attributes tests pass.

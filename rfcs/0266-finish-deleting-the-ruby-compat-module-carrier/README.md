@@ -159,17 +159,26 @@ exist; this RFC does not restate them.
    the five RFC 0123 stories are rehomed here.
    `claude-md-records-live-include-rulings` writes the rulings into trails
    CLAUDE.md; every story in phase 4 depends on it.
-4. Unblocked by questions 1 and 2, once phase 3's CLAUDE.md story lands:
-   `lazily-define-attributes-defines-before-the-include` (question 1),
-   `generated-attribute-methods-without-live-include` (question 1),
-   `live-include-module-sites-after-module-super-conversion` (questions 1
-   and 2), `actionpack-renderers-and-rendering-chain-without-live-include`
-   (question 2), `collector-mime-methods-fixed-before-the-include`
-   (question 2), then
-   `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier`
-   (question 2, after the actionpack chain).
-5. Still blocked on question 3: `routing-url-for-and-collector-plain-modules`
-   (`Routing::UrlFor`, `Integration::Runner`, `RoutingAssertions`), then
+4. Unblocked by questions 1 and 2 (as amended 2026-12-04):
+   - Question 1, each after phase 3's CLAUDE.md story and RFC 0275's
+     `ruby-compat-define-method-writes-through-to-includers`:
+     `lazily-define-attributes-defines-before-the-include`,
+     `generated-attribute-methods-without-live-include`,
+     `live-include-module-sites-after-module-super-conversion` (which also
+     holds the question 2 sites `GeneratedRelationMethods` and
+     `Marshalling::Methods`).
+   - Carried by RFC 0275: `renderers-add-uses-reopenable` (`Renderers`, `All`,
+     both `Rendering` modules, `ApiRendering`),
+     `collector-mime-methods-use-reopenable`, and
+     `routing-url-for-uses-reopenable`.
+   - After `renderers-add-uses-reopenable`:
+     `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier`,
+     then `abstract-controller-rendering-drops-the-carrier`.
+   - After `routing-url-for-uses-reopenable`:
+     `routing-url-for-plain-modules-through-reopenable` (`Routing::UrlFor` and
+     actionview's `RoutingUrlFor` carrier).
+5. Still blocked on question 3: `routing-url-for-and-collector-plain-modules`,
+   now holding only `Integration::Runner` and `RoutingAssertions`. Then
    `delete-ruby-compat-module-class-final`, whose `deps` name every story
    above. With the capstone, rehome in from
    `0154-ruby-compat-surfaced-deviations`:
@@ -202,7 +211,7 @@ Phases 1 and 2 did not depend on any of these. Questions 1 and 2 are answered (�
    `Renderers.add` / `register_detail` / Mime registration as a permanent
    limit; (C) for `GeneratedRelationMethods` only, stop generating and answer
    through the Proxy miss, at a cost
-   `generated-relation-methods-proxy-miss-cost-is-measured` measured (below). No recommendation is made here. Deferred to `actionpack-renderers-and-rendering-chain-without-live-include` (`Renderers.add`), `collector-mime-methods-fixed-before-the-include` (`Collector`'s Mime callback, split out of `routing-url-for-and-collector-plain-modules`), `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
+   `generated-relation-methods-proxy-miss-cost-is-measured` measured (below). No recommendation is made here. Answered: see § Rulings (2026-12-03, amended 2026-12-04: `Renderers.add` and `Collector`'s Mime callback are reopenable and carried by RFC 0275's `renderers-add-uses-reopenable` and `collector-mime-methods-use-reopenable`). Deferred to `live-include-module-sites-after-module-super-conversion` (`GeneratedRelationMethods`, `Marshalling::Methods`) and `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` (`LookupContext.register_detail`).
 
    Measured by `scripts/bench/activerecord-relation-delegation.mts`
    (trails#11000), against built `dist` outside vitest, Node 26.13.0, best of 5
@@ -225,7 +234,10 @@ Phases 1 and 2 did not depend on any of these. Questions 1 and 2 are answered (�
 3. **A module included later into something already included.** Options: (A)
    order the include first where the port controls it (the `RoutingUrlFor`
    railtie hook); (B) `rbCallSuper` resolves at call time instead of from a
-   seat for these two sites; (C) a permanent limit. Deferred to
+   seat for these two sites; (C) a permanent limit. Narrowed 2026-12-04 (§ Rulings):
+   the `RoutingUrlFor` site goes through RFC 0275 § 3b
+   (`routing-url-for-plain-modules-through-reopenable`), so only B or C for
+   `Integration::Runner` / `RoutingAssertions` remain. Deferred to
    `routing-url-for-and-collector-plain-modules`.
 
 ## Rulings
@@ -252,6 +264,33 @@ Operator, 2026-12-03:
 - **Question 3: open.** `routing-url-for-and-collector-plain-modules` and
   `delete-ruby-compat-module-class-final` stay blocked on it.
 
+Operator, 2026-12-04, with RFC 0275 (reopenable modules):
+
+- **Question 1 is amended: one-owner sites use the reopenable mark.** Each
+  one-owner module carries RFC 0275's `reopenable` mark, and its later members
+  are defined with `rbModDefineMethod`, which writes through to its one
+  recorded includer. The guards (a class's own method is kept, `super` seated
+  by `rbSeatSuper`, `rbClearMethodCache()` once) live in ruby-compat in one
+  place, not at seven sites. Where the module is an instance of a plain class
+  (`EnumMethods`, `GeneratedAttributeMethods`, `LazilyDefineAttributes`), the
+  instance carries the plain-object arm's mark, a non-enumerable
+  `[reopenable]` own member set in the constructor; `static` on the class
+  would mark the wrong object. A site's own Rails-level guard (for example
+  `instance_method_already_implemented?`) still runs before it defines. Every
+  question 1 story depends on `ruby-compat-define-method-writes-through-to-includers`.
+- **Question 2: `Collector` and `Renderers` are reopenable.** Rails' own
+  `respond_to` tests register a Mime type after the include, and turbo adds its
+  renderer after `Base` includes `Renderers`; neither set can be fixed first.
+  RFC 0275 carries both (`collector-mime-methods-use-reopenable`,
+  `renderers-add-uses-reopenable`). `register_detail` and `format_version=` stay
+  under B; `GeneratedRelationMethods` stays under C.
+- **Question 3 narrows to one site.** `RoutingUrlFor.include(Routing::UrlFor)`
+  after views include `RoutingUrlFor` is RFC 0275 § 3b's later include into a
+  reopenable module (`routing-url-for-uses-reopenable`). What remains is
+  `Integration::Runner` / `RoutingAssertions`, whose seated `super` cannot see
+  `TestFixtures` included into `ActiveSupport::TestCase` later: options (B)
+  call-time resolution or (C) a permanent limit.
+
 ## Changelog
 
 - 2026-12-01: initial RFC
@@ -259,3 +298,4 @@ Operator, 2026-12-03:
 - 2026-12-03: operator rulings on questions 1 and 2; question 3 still open
 - 2026-12-03: rehomed the five live-include stories in from RFC 0123
 - 2026-12-03: Rollout rewritten for the partial ruling; `LazilyDefineAttributes` is a question 1 site; `Collector` split out; CLAUDE.md story filed
+- 2026-12-04: question 1 amended to the RFC 0275 reopenable mark; `Collector` and `Renderers` move to RFC 0275; question 3 narrows to `Integration::Runner`; `Routing::UrlFor` split into `routing-url-for-plain-modules-through-reopenable`

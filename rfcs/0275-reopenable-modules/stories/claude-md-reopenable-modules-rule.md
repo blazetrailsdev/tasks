@@ -32,6 +32,7 @@ exception (2026-10-29) and its widenings (2026-11-10, 2026-11-17), and RFC 0266'
 - [ ] The dated per-module paragraphs are replaced by the one rule in RFC § Design 4, with the operator's ruling date, keeping one sentence for the route set's `clear!` removal and `supportsPath` remainder (RFC § Non-goals).
 - [ ] RFC 0266's "fix the set before the include" stays for framework sites.
 - [ ] "Many includers: no list" no longer names `Collector`'s Mime callback; it is marked reopenable.
+- [ ] RFC 0266 question 1's one-owner write-through (2026-12-03) is folded into the rule: a one-owner module is marked reopenable too (operator, 2026-12-04), so CLAUDE.md names one mechanism.
 - [ ] `docs/claude-md-decision-history.md` records the replaced rulings.
 
 ## Verification

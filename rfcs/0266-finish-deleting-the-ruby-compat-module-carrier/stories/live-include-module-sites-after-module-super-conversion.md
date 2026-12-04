@@ -9,6 +9,7 @@ deps:
   - activemodel-activesupport-module-super-inlined-into-includers
   - activerecord-module-super-and-live-include-sites
   - claude-md-records-live-include-rulings
+  - ruby-compat-define-method-writes-through-to-includers
 deps-rfc: []
 est-loc: null
 priority: 9
@@ -53,9 +54,10 @@ The `instanceof Module` checks in activesupport (`class-attribute.ts`, `delegati
 - Each site is converted under RFC 0266's rulings (no carrier, no includer list), or closed by
   the story already named for it:
   - `GeneratedAttributeMethods`, `generatedAssociationMethods`, `EnumMethods`, the store
-    accessors and the encrypted-attribute accessors (one owner): write through to the single
-    includer's prototype, skipping a name the class already answers, `super` seated by
-    `rbSeatSuper` (question 1).
+    accessors and the encrypted-attribute accessors (one owner): each module carries RFC 0275's
+    `reopenable` mark and defines later members with `rbModDefineMethod`, which writes through
+    to its one includer (question 1, amended 2026-12-04). A site's Rails-level guard still runs
+    first.
   - `GeneratedRelationMethods`: stops generating; a delegated call answers through the
     Relation Proxy's miss path (question 2, option C).
   - `Marshalling::Methods`: either the alias is fixed before `Base` includes it, with a later
