@@ -136,7 +136,12 @@ Launch happens when all of these hold on `main`:
    (site and README), a "what does not port" page in plain words, and the
    package pages checked against the publish list; and every guide checked
    against main, since several say "not ported" of things that have since
-   shipped (`launch-docs-accuracy-pass`).
+   shipped (`launch-docs-accuracy-pass`); an API reference for every
+   published package, where today typedoc covers six
+   (`launch-api-reference-all-packages`); all nine examples listed and built
+   in CI, where today the site lists three and CI builds one
+   (`launch-examples-built-and-listed`); and issue templates, a code of
+   conduct and an outsider's contributing guide (`launch-community-files`).
 3. **Playground.** `/playground/` boots Bookshelf in Chromium, Firefox and
    WebKit, `playground:smoke` runs in CI on all three, an app can be shared by
    URL (RFC 0270's fork/export), and the cold boot on a mid-range laptop is
@@ -149,6 +154,10 @@ Launch happens when all of these hold on `main`:
    coordinated version, installs cleanly into an empty directory, and
    `trails new` → `scaffold` → `db:migrate` → request works on SQLite,
    PostgreSQL and MariaDB from the published tarballs, not the workspace.
+   npm's `latest` tag points at the launch version: on 2026-12-04 it still
+   points at `0.1.0-alpha0.1` while `alpha` is at `0.1.0-alpha0.7`, so a plain
+   `npm install @blazetrails/trails` gets the oldest alpha (RFC 0100's
+   `release-dist-tag-matches-readme`).
 6. **No red.** RFC 0061 (CI failures) has no open story at p1.
 7. **Request path.** Every RFC 0271 story is done or closed, and the
    request-path benchmark it profiles is re-run with no hot spot from its
@@ -437,6 +446,8 @@ batches, `launch-license-notices`, `launch-security-policy`,
 `launch-capture-8-0-5-2-parity-baseline` first, before the 8.1 flip. Then
 three lines in parallel: `launch-rails-8-1-upgrade-landed` (tracks the 8.1 RFC),
 and `launch-website-getting-started-and-limits`, `launch-docs-accuracy-pass`,
+`launch-api-reference-all-packages`, `launch-examples-built-and-listed`,
+`launch-community-files`,
 `launch-playground-three-browser-ci`, `launch-openapi-on-bookshelf`,
 `launch-npm-publish-dry-run`; and the Campfire line, RFC 0262 and RFC
 0270's `tab-action-cable-transport` and
@@ -511,3 +522,7 @@ recorded in that story's PR.
   things main has since shipped (Jbuilder, cloud storage services,
   `atomFeed`), and the docs home page dates from April.
 - 2026-12-04: the DHH message is dropped (owner); no direct outreach.
+- 2026-12-04: a sweep of the other public surfaces after the docs miss adds
+  `launch-api-reference-all-packages`, `launch-examples-built-and-listed`
+  and `launch-community-files`, and records that npm `latest` points at
+  `0.1.0-alpha0.1`.
