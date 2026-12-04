@@ -153,8 +153,12 @@ site where the set can be fixed before the include.
 - **Marking modules by default.** Tracking is opt-in per module; ordinary
   includes keep their current cost.
 - **Reversing RFC 0266 for framework sites.** `Renderers.add`,
-  `register_detail`, the Mime callback and `format_version=` keep "fix the set
-  before the include".
+  `register_detail` and `format_version=` keep "fix the set before the
+  include". `AbstractController::Collector`'s Mime callback is the one
+  exception: the operator marked `Collector` reopenable (2026-12-04), because
+  Rails' own tests register a Mime type after the include
+  (`actionpack/test/controller/mime/respond_to_test.rb:334-337`) and call it on
+  an existing collector (`collector.rb:21-23`).
 - **The `Module` carrier.** No carrier is spliced into a prototype chain; this
   stays within CLAUDE.md's "no third shape".
 
@@ -181,7 +185,8 @@ site where the set can be fixed before the include.
    `form-helper-actiontext-reopen-uses-reopenable`,
    `text-helper-autolink-reopen-uses-reopenable`,
    `routing-url-for-uses-reopenable`,
-   `route-set-named-routes-use-reopenable`.
+   `route-set-named-routes-use-reopenable`,
+   `collector-mime-methods-use-reopenable`.
 4. `claude-md-reopenable-modules-rule` — the CLAUDE.md rewrite, after 3.
 
 ## Verification
@@ -225,4 +230,6 @@ site where the set can be fixed before the include.
 
 - 2026-12-04: initial RFC
 - 2026-12-04: per-story Verification commands; exact grep target in § Verification
+- 2026-12-04: operator — `AbstractController::Collector` is marked reopenable;
+  story `collector-mime-methods-use-reopenable`
 - 2026-12-04: review — § 3b later-include write-through (RoutingUrlFor); route-set removal and `supportsPath` named as a ratified remainder; grep scoped to TS
