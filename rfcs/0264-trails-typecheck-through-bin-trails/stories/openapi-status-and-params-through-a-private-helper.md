@@ -90,6 +90,6 @@ names this story.
   literal ones, without a "not a known status code" warning.
 - `["a", "b"].map((name) => this.params.get(name))` documents `a` and `b`
   and prints no "params key name is not a literal" warning.
-- trailmap's `PushTestsController#deliver` can go back to `_answer` and the
-  mapped params read with no change to `tmp/openapi.json`, and the
-  `rails/DEVIATIONS.md` entry is removed in that change.
+- trailmap's revert of `PushTestsController#deliver` is its own story,
+  `trailmap-push-tests-controller-back-to-answer-helper`, since it needs this
+  change released first.
