@@ -1,0 +1,26 @@
+---
+title: "nokogiri-gumbo-max-attributes-counts-before-dedup"
+status: draft
+updated: 2026-12-04
+rfc: "0199-nokogiri-html-sanitizer-parity"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+gumbo checks `max_attributes` in the tokenizer before dropping duplicate attributes, and counts end-tag attributes too (`gumbo-parser/src/tokenizer.c:797-805`). trails' `performParse` walk in `packages/nokogiri/lib/gumbo.ts` counts parse5's `attrs` on the built tree, after parse5 has de-duplicated them, so `<a x x>` with `maxAttributes: 1` raises in nokogiri and not in trails.
+
+## Acceptance criteria
+
+- [ ] The attribute limit counts tokenizer attributes (duplicates and end-tag attributes included), e.g. through parse5's tokenizer hooks.
+- [ ] The `@inventedArm attrs — CONVERGEABLE nokogiri-gumbo-max-attributes-counts-before-dedup` receipt in `gumbo.ts` is removed.
