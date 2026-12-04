@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: post-flip
 packages: ["activestorage"]
-deps: []
+deps:
+  - activestorage-proxy-rotated-session-cookie-test
 deps-rfc: []
 est-loc: 450
 priority: null
