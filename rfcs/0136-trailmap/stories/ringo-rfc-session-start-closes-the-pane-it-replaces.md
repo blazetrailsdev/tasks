@@ -22,7 +22,7 @@ closed-reason: null
 trailmap#244 starts a stalled RFC session again: when Claude writes no
 transcript within three minutes of `POST /rfc-session/start`, trailmap gives
 the RFC a new session id and asks ringo to start it. ringo's `Start`
-(`webhook/rfcsession.go`) then replaces `sessions[slug]` with the new session,
+(btwebooks `webhook/rfcsession.go`) then replaces `sessions[slug]` with the new session,
 so the stalled pane is no longer tracked: `Reap` walks only `sessions`, so it
 never parks or kills that pane, and the pane stays open indefinitely.
 
