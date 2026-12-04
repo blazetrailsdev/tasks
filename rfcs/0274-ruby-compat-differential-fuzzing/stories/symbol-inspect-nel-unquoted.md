@@ -1,6 +1,6 @@
 ---
 title: "Symbol#inspect leaves U+0085 unquoted as MRI does"
-status: ready
+status: claimed
 updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: divergences
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 50
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-04T14:46:28Z"
+assignee: "compat-fuzz-specs-stdlib-helpers"
 blocked-by: null
 closed-reason: null
 ---

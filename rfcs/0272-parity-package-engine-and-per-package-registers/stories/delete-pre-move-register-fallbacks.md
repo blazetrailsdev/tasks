@@ -1,6 +1,6 @@
 ---
 title: "Delete the pre-move scripts/ fallbacks in class-paths and the assertion ratchet"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11091
+claim: "2026-12-04T14:17:09Z"
+assignee: "delete-pre-move-register-fallbacks"
 blocked-by: null
 closed-reason: null
 ---

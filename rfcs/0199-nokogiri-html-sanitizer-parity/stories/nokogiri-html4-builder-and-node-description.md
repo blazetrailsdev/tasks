@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html4-builder-and-node-description"
-status: draft
+status: closed
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicates the remainders kept open on nokogiri-html4-html5-builder and nokogiri-node-canonicalize-and-description"
 ---
 
 ## Context
