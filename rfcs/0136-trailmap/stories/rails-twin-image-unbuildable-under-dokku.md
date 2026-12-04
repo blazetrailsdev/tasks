@@ -1,5 +1,5 @@
 ---
-title: "rails-twin-image-unbuildable-under-dokku"
+title: "trailmap-rails could not build under dokku for five weeks: ignore file, two missing symlink targets, no CI build"
 status: done
 updated: 2026-12-04
 rfc: "0136-trailmap"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: trailmap#243
 claim: "2026-12-04T23:06:08Z"
