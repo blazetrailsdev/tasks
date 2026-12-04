@@ -2,7 +2,7 @@
 title: "Re-read every recited Rails citation against the v8.1.4.1 tree"
 status: draft
 updated: 2026-12-04
-rfc: "0000-rails-8-1-upgrade-workflow"
+rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: post-flip
 packages: [parity]
 deps: [flip-the-rails-ref-to-v8-1-4-1]

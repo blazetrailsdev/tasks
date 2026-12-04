@@ -2,7 +2,7 @@
 title: "Entry check: v8.0.5.2 is fully re-verified and a fresh v8.1.4.1 dry run is committed"
 status: draft
 updated: 2026-12-04
-rfc: "0000-rails-8-1-upgrade-workflow"
+rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: entry
 packages: [parity]
 deps: [bump-ledger-covers-the-8-1-row-shapes]

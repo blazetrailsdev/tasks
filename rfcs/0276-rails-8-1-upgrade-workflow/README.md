@@ -1,5 +1,5 @@
 ---
-rfc: "0000-rails-8-1-upgrade-workflow"
+rfc: "0276-rails-8-1-upgrade-workflow"
 title: "Rails 8.1 upgrade: v8.0.5.2 to v8.1.4.1 by RFC 0191's procedure, the dependent sources the 8.1 lock moves, and the version scheme"
 status: draft
 created: 2026-12-04
@@ -31,10 +31,7 @@ related-rfcs:
   - "0100-package-size-and-publish-shape"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number at merge. -->
-
-# RFC — Rails 8.1 upgrade workflow
+# RFC 0276 — Rails 8.1 upgrade workflow
 
 ## Summary
 
