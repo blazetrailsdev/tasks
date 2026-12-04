@@ -9,7 +9,7 @@ deps:
   - ruby-compat-reopenable-module-mark
   - ruby-compat-define-method-writes-through-to-includers
 deps-rfc: []
-est-loc: null
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -27,11 +27,10 @@ With `Renderers` plain:
 - `Base.prototype._render_with_renderer_turboStream` is undefined, so `packages/turbo/test/engine.trails.test.ts` ("renders turbo_stream: html with the turbo_stream content type") fails.
 - Because `All`'s `included` block shares `RENDERERS` by reference (`renderers.rb:41`), a late key reaches `_renderers`, and `_renderToBodyWithRenderer`'s `send` raises `NoMethodError`.
 
-Ruby's includers share the module's method table (`rb_include_module`, `vendor/ruby/v3.3.11/class.c:1179`), so `define_method` in `Renderers.add` reaches `Base` in Rails. This is the gem-reopen case RFC 0275 exists for. Its Non-goals list keeps `Renderers.add` under "fix the set before the include", which turbo shows cannot hold. That needs an operator ruling, as `Collector` got on 2026-12-04.
+Ruby's includers share the module's method table (`rb_include_module`, `vendor/ruby/v3.3.11/class.c:1179`), so `define_method` in `Renderers.add` reaches `Base` in Rails. This is the gem-reopen case RFC 0275 exists for. Its Non-goals list keeps `Renderers.add` under "fix the set before the include", which turbo shows cannot hold. The operator ruled on 2026-12-04 that `Renderers` is reopenable (README Non-goals amended). trails#11101 was closed without merging, so this story also carries the plain-object conversion.
 
 ## Acceptance criteria
 
-- The operator marks `Renderers` reopenable (README Non-goals amended), or records another ruling.
 - `Renderers` carries the `reopenable` mark, and `Renderers.add` defines through `rbModDefineMethod`, which writes through to `Base` / `API` / any includer.
-- `Renderers`, `All`, `ActionController::Rendering` and `ApiRendering` are plain-object modules with `rbCallSuper` (the converted shape from trails#11101).
+- `Renderers`, `All`, `ActionController::Rendering` and `ApiRendering` are plain-object modules with `rbCallSuper` (the shape trails#11101 proposed; that PR closed unmerged, so the conversion lands here).
 - `packages/turbo/test/engine.trails.test.ts` and `streams-controller.test.ts` pass, and a renderers test pins that a renderer added after the include renders on an existing controller.

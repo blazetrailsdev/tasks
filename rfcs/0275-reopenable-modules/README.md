@@ -153,13 +153,19 @@ site where the set can be fixed before the include.
   ratified remainder, and CLAUDE.md keeps one sentence for them.
 - **Marking modules by default.** Tracking is opt-in per module; ordinary
   includes keep their current cost.
-- **Reversing RFC 0266 for framework sites.** `Renderers.add`,
-  `register_detail` and `format_version=` keep "fix the set before the
-  include". `AbstractController::Collector`'s Mime callback is the one
-  exception: the operator marked `Collector` reopenable (2026-12-04), because
-  Rails' own tests register a Mime type after the include
-  (`actionpack/test/controller/mime/respond_to_test.rb:334-337`) and call it on
-  an existing collector (`collector.rb:21-23`).
+- **Reversing RFC 0266 for framework sites.** `register_detail` and
+  `format_version=` keep "fix the set before the include". Two exceptions are
+  operator rulings (2026-12-04):
+  - `AbstractController::Collector`'s Mime callback is marked reopenable,
+    because Rails' own tests register a Mime type after the include
+    (`actionpack/test/controller/mime/respond_to_test.rb:334-337`) and call it
+    on an existing collector (`collector.rb:21-23`).
+  - `ActionController::Renderers` is marked reopenable, because turbo-rails
+    adds `turbo_stream` in its `turbo.renderer` initializer
+    (`lib/turbo/engine.rb:81`; `packages/turbo/lib/engine.ts:168-176`) after
+    `Base` includes `Renderers::All`
+    (`packages/actionpack/lib/action-controller/base.ts:749`). turbo depends
+    on actionpack, so the set cannot be fixed before the include.
 - **The `Module` carrier.** No carrier is spliced into a prototype chain; this
   stays within CLAUDE.md's "no third shape".
 
@@ -234,3 +240,5 @@ site where the set can be fixed before the include.
 - 2026-12-04: operator — `AbstractController::Collector` is marked reopenable;
   story `collector-mime-methods-use-reopenable`
 - 2026-12-04: review — § 3b later-include write-through (RoutingUrlFor); route-set removal and `supportsPath` named as a ratified remainder; grep scoped to TS
+- 2026-12-04: operator — `ActionController::Renderers` is marked reopenable
+  (turbo's late `turbo_stream` renderer); story `renderers-add-uses-reopenable`
