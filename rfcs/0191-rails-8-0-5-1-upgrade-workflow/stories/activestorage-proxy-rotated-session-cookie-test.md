@@ -28,7 +28,20 @@ activestorage's test harness (`packages/activestorage/test/support/database/setu
 stubs `TopLevel.Trails.application` with `envConfig: () => ({})` and no `config`, so
 none of those reads exist and the integration stack carries no session middleware.
 
+Found on trails#11108: `proxy-controller.test.ts`'s `integrationTest` points
+`t.app` at the bare route set, so no cookie or session middleware runs and the
+test would pass vacuously. Pointing it at the dummy `app` (exported by
+`test/support/database/setup.ts`) reaches the middleware stack, but every
+proxy test then fails in `Rack::Logger#call_app` (`this.logger` is null): the
+dummy app is not booted the way Rails' `ActionDispatch::IntegrationTest`
+boots `Rails.application`. The setup's `TopLevel.Trails.application` stub also
+answers `envConfig` with `{}` and has no `config`, where the test reads
+`Rails.application.config.session_options[:key]` and `env_config`.
+
 ## Acceptance criteria
+
+- [ ] The activestorage integration tests run against the booted dummy
+      application, as Rails' do, with every existing proxy test still green.
 
 - [ ] `TopLevel.Trails.application` in the activestorage test setup is the `Dummy` app (or exposes its `config` and a persistent `envConfig()`), with the session cookie store in its middleware as the Rails dummy app has
 - [ ] "a session cookie under a rotated secret is not rewritten" is ported by name in `packages/activestorage/test/controllers/blobs/proxy-controller.test.ts` and passes
