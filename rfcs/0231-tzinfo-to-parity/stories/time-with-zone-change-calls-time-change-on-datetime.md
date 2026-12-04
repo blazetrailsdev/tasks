@@ -1,7 +1,7 @@
 ---
 title: "TimeWithZone#change calls time.change / utc_offset with no instanceof DateTime arm"
-status: draft
-updated: 2026-11-22
+status: in-progress
+updated: 2026-12-04
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11075
+claim: "2026-12-04T00:46:24Z"
+assignee: "time-with-zone-change-calls-time-change-on-datetime"
 blocked-by: null
 closed-reason: null
 ---

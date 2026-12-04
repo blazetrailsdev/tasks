@@ -1,7 +1,7 @@
 ---
 title: "Port Warden::SessionSerializer and its two specs"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
 packages: ["warden"]
@@ -9,9 +9,9 @@ deps: ["warden-package-setup"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11074
+claim: "2026-12-04T00:39:31Z"
+assignee: "port-warden-config"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Delete the pre-move scripts/ fallbacks in class-paths and the assertion ratchet"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "response-to-a-calls-to-hash-not-to-h"
-status: draft
-updated: 2026-12-03
+status: blocked
+updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-04T00:48:43Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
+blocked-by: "needs rack-middleware-read-response-headers-through-hash: rack middleware index headers as plain objects"
 closed-reason: null
 ---
 

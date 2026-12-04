@@ -1,7 +1,7 @@
 ---
 title: "Preflight test: every ruby-compat parity row with a native form has a native-form credit"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: ["parity"]

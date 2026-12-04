@@ -1,7 +1,7 @@
 ---
 title: "Rename the example app to examples/conduit and move its bench harness to scripts/bench/conduit"
-status: draft
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
 packages: ["examples", "website"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11073
+claim: "2026-12-04T00:48:43Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "rbObjClone/rbObjDup read the copy hooks directly, and rbObjDup takes the plainIvars fast path"
-status: ready
-updated: 2026-12-03
+status: done
+updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11070
+claim: "2026-12-04T00:48:43Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
 blocked-by: null
 closed-reason: null
 ---

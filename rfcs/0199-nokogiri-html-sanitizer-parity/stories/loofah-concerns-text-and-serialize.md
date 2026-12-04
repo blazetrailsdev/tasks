@@ -1,7 +1,7 @@
 ---
 title: "loofah-concerns-text-and-serialize"
-status: claimed
-updated: 2026-12-03
+status: done
+updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["html-sanitizer"]
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: 3
-pr: null
+pr: trails#11072
 claim: "2026-12-03T23:57:13Z"
 assignee: "loofah-concerns-text-and-serialize"
 blocked-by: null

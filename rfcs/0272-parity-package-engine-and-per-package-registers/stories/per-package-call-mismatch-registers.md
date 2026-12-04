@@ -1,7 +1,7 @@
 ---
 title: "call-mismatches-exclude and -unreviewed shards live in packages/<pkg>/parity/"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: registers
 packages: [parity]

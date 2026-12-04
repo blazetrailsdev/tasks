@@ -1,7 +1,7 @@
 ---
 title: "String#grapheme_clusters follows MRI's Unicode 15.0 grapheme rules, not Intl.Segmenter"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: divergences
 packages: [ruby-compat]

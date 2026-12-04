@@ -1,7 +1,7 @@
 ---
 title: "compat-fuzz wire format carries Range, Set, Rational, Complex, BigDecimal and Struct values"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: tooling
 packages: [ruby-compat]

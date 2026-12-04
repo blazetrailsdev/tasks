@@ -1,7 +1,7 @@
 ---
 title: "jbuilder-templates-virtualized-for-typecheck"
-status: in-progress
-updated: 2026-12-03
+status: done
+updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []

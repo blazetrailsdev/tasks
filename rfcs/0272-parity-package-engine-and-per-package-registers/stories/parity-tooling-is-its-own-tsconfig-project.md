@@ -1,7 +1,7 @@
 ---
 title: "packages/parity typechecks as its own project, not inside scripts/tsconfig.json"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: package
 packages: [parity]

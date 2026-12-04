@@ -1,7 +1,7 @@
 ---
 title: "parity:ruby-compat:native: report native-receiver sites per helper, with report-only candidate rows"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: ["parity", "ruby-compat"]

@@ -1,7 +1,7 @@
 ---
 title: "Bump trailmap to the first alpha that publishes @blazetrails/web-push"
-status: in-progress
-updated: 2026-12-03
+status: done
+updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
 packages: ["web-push"]

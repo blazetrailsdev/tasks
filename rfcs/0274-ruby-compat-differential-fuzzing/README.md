@@ -11,6 +11,7 @@ clusters:
   - divergences
   - specs
   - tooling
+priority: 5
 ---
 
 # RFC 0274 — ruby-compat differential fuzzing against MRI

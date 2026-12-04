@@ -1,7 +1,7 @@
 ---
 title: "Port Warden::Proxy::Errors and errors_spec"
-status: ready
-updated: 2026-12-03
+status: blocked
+updated: 2026-12-04
 rfc: "0220-warden-gem-port"
 cluster: warden-core
 packages: ["warden"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "class-paths --check needs Warden::Proxy seated to resolve Warden::Proxy::Errors; land together with port-warden-proxy (proxy deps on errors, so fold errors into that PR)"
 closed-reason: null
 ---
 

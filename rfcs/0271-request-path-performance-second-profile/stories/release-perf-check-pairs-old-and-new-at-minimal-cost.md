@@ -1,7 +1,7 @@
 ---
 title: "Release perf check: paired old-vs-new bench, allocation in CI, CPU on one spot instance"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-04
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
 packages: ["examples", "scripts"]
