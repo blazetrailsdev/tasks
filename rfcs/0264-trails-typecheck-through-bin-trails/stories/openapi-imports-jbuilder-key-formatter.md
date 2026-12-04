@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
-deps: []
+deps:
+  - break-trails-tsc-activerecord-cli-reference-cycle
 deps-rfc: []
 est-loc: 60
 priority: null
