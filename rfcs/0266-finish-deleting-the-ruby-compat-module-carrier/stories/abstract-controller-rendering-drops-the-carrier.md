@@ -26,3 +26,4 @@ RFC 0275's `renderers-add-uses-reopenable` converts `Renderers`, `Renderers::All
 - After `actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier` lands, `AbstractController::Rendering` is a plain-object module (`extend(Rendering, Concern)`, `include(Rendering, ViewPaths)`).
 - `base-render-action.trails.test.ts` defines its `_processFormat` override before the include, reading super through `rbCallSuper`.
 - No `new Module` remains in `abstract-controller/rendering.ts`; `pnpm parity:modules:tighten` lowers actionpack.
+- `packages/actionview/test/actionpack/abstract/abstract-controller.test.ts` `RenderingController#render` (trails#11128 reads `render` off the parent prototype because the carrier seats nothing) is converted to `rbCallSuper(this, RenderingController.prototype.render, options)`; otherwise it throws once the carrier is gone.
