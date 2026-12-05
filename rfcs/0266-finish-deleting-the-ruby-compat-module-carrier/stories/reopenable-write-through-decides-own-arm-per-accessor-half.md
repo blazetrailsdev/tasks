@@ -1,6 +1,6 @@
 ---
 title: "rbModDefineMethod's own arm decides each accessor half by include order"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11163
+claim: "2026-12-05T18:03:49Z"
+assignee: "class-paths-manifest-hash-local-ci-agree"
 blocked-by: null
 closed-reason: null
 ---

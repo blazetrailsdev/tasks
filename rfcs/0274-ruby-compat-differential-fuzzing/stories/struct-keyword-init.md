@@ -1,6 +1,6 @@
 ---
 title: "Struct.new keyword_init and rb_struct_initialize_m's keyword arm"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11164
+claim: "2026-12-05T18:05:50Z"
+assignee: "grapheme-clusters-port-mri-grapheme-rules"
 blocked-by: null
 closed-reason: null
 ---

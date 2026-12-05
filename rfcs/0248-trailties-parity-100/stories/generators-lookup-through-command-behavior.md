@@ -1,6 +1,6 @@
 ---
 title: "generators-lookup-through-command-behavior"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0248-trailties-parity-100"
 cluster: null

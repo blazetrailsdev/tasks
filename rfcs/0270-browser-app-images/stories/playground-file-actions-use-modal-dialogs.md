@@ -1,6 +1,6 @@
 ---
 title: "Playground file actions (New, Rename, Delete file) use the modal dialog, not prompt/confirm/alert"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null

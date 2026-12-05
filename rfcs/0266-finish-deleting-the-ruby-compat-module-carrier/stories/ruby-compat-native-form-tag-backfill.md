@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-native-form-tag-backfill"
-status: blocked
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-04T17:26:34Z"
-assignee: "ruby-compat-native-form-tag-backfill"
-blocked-by: "waits on ruby-compat-native-form-tag (trails#11096): the @nativeForm tag, generator and untagged list are not on main yet"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

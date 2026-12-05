@@ -1,6 +1,6 @@
 ---
 title: "Naming taxonomy: key the Module.new/defineProperty pair by receiver, not every new"
-status: draft
+status: in-progress
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11163
+claim: "2026-12-05T18:03:49Z"
+assignee: "class-paths-manifest-hash-local-ci-agree"
 blocked-by: null
 closed-reason: null
 ---

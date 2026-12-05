@@ -1,6 +1,6 @@
 ---
 title: "app-dialog-enter-submits"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11162
+claim: "2026-12-05T18:24:20Z"
+assignee: "app-dialog-enter-submits"
 blocked-by: null
 closed-reason: null
 ---

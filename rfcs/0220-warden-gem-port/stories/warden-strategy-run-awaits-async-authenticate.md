@@ -1,6 +1,6 @@
 ---
 title: "warden-strategy-run-awaits-async-authenticate"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: null
