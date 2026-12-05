@@ -2,7 +2,7 @@
 title: "class-paths-seated-beside-each-class-remaining-packages"
 status: in-progress
 updated: 2026-12-05
-rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
 deps: []
