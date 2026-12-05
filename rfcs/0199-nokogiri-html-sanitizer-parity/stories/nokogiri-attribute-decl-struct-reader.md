@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: read xmlAttribute fields through a real struct reader"
-status: draft
-updated: 2026-12-04
+status: blocked
+updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "libxml2-wasm 0.7.2 exposes no heap read (getValue/UTF8ToString) or xmlAttribute struct reader; waits on nokogiri-libxml2-wasm-export-missing-c-functions"
 closed-reason: null
 ---
 

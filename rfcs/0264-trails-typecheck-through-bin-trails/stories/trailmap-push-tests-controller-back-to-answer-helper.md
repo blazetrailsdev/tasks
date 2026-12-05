@@ -1,7 +1,7 @@
 ---
 title: "trailmap-push-tests-controller-back-to-answer-helper"
-status: blocked
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: "waiting on an operator release: trails#11081 (f3710be) merged after v0.1.0-alpha0.7 and no published alpha contains it; also PushTestsController lands via trailmap#235, still open. Unblock once alpha0.8+ is on npm and trailmap#235 merges"
+pr: trailmap#249
+claim: "2026-12-05T04:33:41Z"
+assignee: "trailmap-test-env-raises-on-openapi-drift"
+blocked-by: null
 closed-reason: null
 ---
 

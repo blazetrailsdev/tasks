@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: seat LIBXML_* build constants from the extension load, not literals in version/info.ts"
-status: ready
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: 9
-pr: null
-claim: null
-assignee: null
+pr: trails#11139
+claim: "2026-12-05T04:36:44Z"
+assignee: "html4-sanitizer-serializes-nbsp-as-entity"
 blocked-by: null
 closed-reason: null
 ---

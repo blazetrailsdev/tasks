@@ -1,7 +1,7 @@
 ---
 title: "compat-fuzz specs for lib/hash and rb-hash, converged"
-status: ready
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs
 packages: [ruby-compat]
@@ -9,9 +9,9 @@ deps: [compat-fuzz-wire-carries-structured-values]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11138
+claim: "2026-12-05T04:28:42Z"
+assignee: "compat-fuzz-specs-hash"
 blocked-by: null
 closed-reason: null
 ---

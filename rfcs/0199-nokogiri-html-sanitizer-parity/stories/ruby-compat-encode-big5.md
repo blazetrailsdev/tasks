@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: String#encode transcodes UTF-8 to and from Big5"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["ruby-compat"]

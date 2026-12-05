@@ -1,7 +1,7 @@
 ---
 title: "document-decorate-extends-each-node-with-a-singleton-class"
-status: ready
-updated: 2026-12-04
+status: claimed
+updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: 9
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T04:36:44Z"
+assignee: "html4-sanitizer-serializes-nbsp-as-entity"
 blocked-by: null
 closed-reason: null
 ---

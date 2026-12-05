@@ -1,6 +1,6 @@
 ---
 title: "class-undef-is-recorded-per-name"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0275-reopenable-modules"
 cluster: null

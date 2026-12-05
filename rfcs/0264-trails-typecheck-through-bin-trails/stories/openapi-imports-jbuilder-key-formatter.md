@@ -1,7 +1,7 @@
 ---
 title: "openapi: import jbuilder's KeyFormatter instead of a local copy (break the trails-tsc/jbuilder build cycle)"
-status: blocked
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []
@@ -10,10 +10,10 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: "2026-12-04T21:54:47Z"
-assignee: "openapi-imports-jbuilder-key-formatter"
-blocked-by: "tsc reference cycle trails-tsc→jbuilder→trailties→activerecord-cli→trails-tsc; waits on break-trails-tsc-activerecord-cli-reference-cycle"
+pr: trails#11137
+claim: "2026-12-05T04:33:41Z"
+assignee: "trailmap-test-env-raises-on-openapi-drift"
+blocked-by: null
 closed-reason: null
 ---
 

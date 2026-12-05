@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: prepend HTML5::Node onto XML::Node instead of per-class delegates"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]

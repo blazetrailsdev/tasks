@@ -1,9 +1,9 @@
 ---
 rfc: "0275-reopenable-modules"
 title: "Reopenable modules: one sanctioned write-through to a module's includers"
-status: active
+status: closed
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 owner: "@deanmarano"
 packages:
   - "ruby-compat"

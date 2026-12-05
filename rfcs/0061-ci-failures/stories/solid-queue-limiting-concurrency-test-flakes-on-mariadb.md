@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-limiting-concurrency-test-flakes-on-mariadb"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null

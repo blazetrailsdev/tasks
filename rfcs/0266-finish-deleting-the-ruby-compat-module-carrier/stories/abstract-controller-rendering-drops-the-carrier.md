@@ -1,7 +1,7 @@
 ---
 title: "abstract-controller-rendering-drops-the-carrier"
-status: ready
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11136
+claim: "2026-12-05T04:02:44Z"
+assignee: "abstract-controller-rendering-drops-the-carrier"
 blocked-by: null
 closed-reason: null
 ---

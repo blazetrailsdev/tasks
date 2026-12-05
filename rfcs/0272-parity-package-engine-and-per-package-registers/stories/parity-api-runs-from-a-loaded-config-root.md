@@ -1,6 +1,6 @@
 ---
 title: "parity-api-runs-from-a-loaded-config-root"
-status: ready
+status: claimed
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T04:56:15Z"
+assignee: "parity-api-runs-from-a-loaded-config-root"
 blocked-by: null
 closed-reason: null
 ---

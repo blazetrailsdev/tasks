@@ -1,7 +1,7 @@
 ---
 title: "Routing::UrlFor and ActionView's RoutingUrlFor drop the carrier through the reopenable later include"
-status: ready
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
 packages: [actionpack, actionview]
@@ -9,9 +9,9 @@ deps: [routing-url-for-uses-reopenable]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11109
+claim: "2026-12-05T04:02:44Z"
+assignee: "abstract-controller-rendering-drops-the-carrier"
 blocked-by: null
 closed-reason: null
 ---
