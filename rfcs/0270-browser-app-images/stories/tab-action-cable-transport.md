@@ -41,20 +41,23 @@ the one `share-a-running-app-view-peer-to-peer` carries over its data channel.
 
 ## Acceptance criteria
 
-- [ ] A tab-side `ClientSocket` with the ported class's interface carries
-      already-split messages over a `MessagePort`: `transmit` posts, and an
-      incoming message reaches `connection.receive`. It is the one receipted
-      deviation; `Connection::Base` and everything above it is the ported code.
+- [ ] The ported `ClientSocket` and `Connection::WebSocket` load unchanged in a
+      tab: Vite resolves their `websocket-driver` import to a tab stand-in
+      (`packages/browser-runtime/lib/websocket-driver.ts`, the one receipted
+      deviation) whose driver carries already-split messages over a
+      `MessagePort`. `Connection::Base` and everything above it is the ported
+      code.
 - [ ] `Connection::WebSocket#possible?` answers true for a request the runtime
       marks as a tab upgrade.
 - [ ] A client `TabSocket` (the `WebSocket` interface: `send`, `close`,
       `readyState`, `onopen` / `onmessage` / `onclose` / `onerror`) is installed
       as `ActionCable.adapters.WebSocket` in the playground preview, and speaks
       to the runtime over a `MessageChannel`.
-- [ ] The playground build resolves `client-socket.ts` and `web-socket.ts` to
-      the tab versions (a `browser` export condition or the Vite alias), and a
-      bundle check proves `websocket-driver`, `ioredis` and `pg` are absent.
-- [ ] Pub/sub is the `async` adapter; Turbo's `broadcast_later` runs on
-      ActiveJob's async adapter.
+- [ ] The playground build resolves `websocket-driver` to the stand-in (the
+      `tabActionCable` Vite resolver), and a bundle check proves
+      `websocket-driver`, `ioredis` and `pg` are absent.
+- [ ] Pub/sub is the `async` adapter; in a tab, Turbo's `broadcast_later` runs
+      on ActiveJob's `inline` adapter. Running it on the `async` adapter is
+      `tab-async-job-adapter-needs-async-context`.
 - [ ] A playground smoke test: a scaffolded model with `turbo_stream_from`
       appends a record created in a second tab without a reload.
