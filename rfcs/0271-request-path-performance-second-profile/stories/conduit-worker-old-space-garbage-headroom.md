@@ -1,7 +1,7 @@
 ---
 title: "A conduit worker carries 200-300 MB of old-space garbage between major GCs"
-status: in-progress
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: trails#11121
-claim: "2026-12-04T21:44:03Z"
-assignee: "conduit-sqlite-page-cache-size-measured"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

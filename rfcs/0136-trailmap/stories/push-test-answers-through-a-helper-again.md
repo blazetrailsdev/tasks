@@ -1,7 +1,7 @@
 ---
 title: "/push-test: put the answer helper back once trailmap is on the alpha with trails#11081, and delete the DEVIATIONS entry"
-status: draft
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trailmap#249
 claim: null
 assignee: null
 blocked-by: null

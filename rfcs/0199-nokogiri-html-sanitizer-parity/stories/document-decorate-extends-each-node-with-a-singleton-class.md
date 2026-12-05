@@ -1,6 +1,6 @@
 ---
 title: "document-decorate-extends-each-node-with-a-singleton-class"
-status: claimed
+status: closed
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-05T04:36:44Z"
 assignee: "html4-sanitizer-serializes-nbsp-as-entity"
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: operator ruled the direct-define perf arm permanent (2026-12-04): extend() per decorated node measured 1.9x per sanitize (2.2 vs 4.1 ms) from extendObject's per-receiver registries; receipts are @perf 1.9x/1.8x — PERMANENT since trails#11139."
 ---
 
 ## Context

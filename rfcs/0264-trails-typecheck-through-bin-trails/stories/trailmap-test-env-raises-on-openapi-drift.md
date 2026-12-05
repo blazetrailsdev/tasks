@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the test environment raises on OpenAPI drift through openapiDriftCheck"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

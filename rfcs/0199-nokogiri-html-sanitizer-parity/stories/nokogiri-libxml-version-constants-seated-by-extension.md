@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: seat LIBXML_* build constants from the extension load, not literals in version/info.ts"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

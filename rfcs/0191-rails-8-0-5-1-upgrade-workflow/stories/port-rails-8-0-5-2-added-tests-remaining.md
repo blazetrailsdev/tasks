@@ -1,6 +1,6 @@
 ---
 title: "port-rails-8-0-5-2-added-tests-remaining"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11142
 claim: "2026-12-05T04:57:31Z"
 assignee: "port-rails-8-0-5-2-added-tests-remaining"
 blocked-by: null

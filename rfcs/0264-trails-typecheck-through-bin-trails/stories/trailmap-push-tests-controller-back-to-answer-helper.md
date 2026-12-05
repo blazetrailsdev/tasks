@@ -1,6 +1,6 @@
 ---
 title: "trailmap-push-tests-controller-back-to-answer-helper"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
