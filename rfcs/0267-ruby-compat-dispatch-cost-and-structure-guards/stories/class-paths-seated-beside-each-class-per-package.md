@@ -40,4 +40,7 @@ so it lands one package (or a few) per PR.
   verifies them; activesupport converts first, the rest in follow-up slices.
 - A plain-node import of any exported subpath of a converted package answers
   `rbModName` for the classes it loads, without the barrel.
+  A zero-import module (CLAUDE.md § "Call-time constant resolution") cannot seat
+  itself. Its rows are seated by each module that imports it as a namespace, so
+  importing it alone answers no path (operator ruling, 2026-12-04; trails#11130).
 - `pnpm tsx scripts/boot-graph/measure.mts` raises no mark; `pnpm parity:class-paths --check` stays green.

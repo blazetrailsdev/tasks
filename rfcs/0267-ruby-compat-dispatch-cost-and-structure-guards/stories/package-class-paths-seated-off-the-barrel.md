@@ -35,5 +35,8 @@ package's subpath exports have none.
 - A plain-node import of any one exported subpath of activesupport (and every
   other package with a `constants.generated.ts`) seats the class paths of the
   classes that subpath loads, without the barrel.
+  A zero-import module (CLAUDE.md § "Call-time constant resolution") cannot seat
+  itself. Its rows are seated by each module that imports it as a namespace, so
+  importing it alone answers no path (operator ruling, 2026-12-04; trails#11130).
 - `pnpm tsx scripts/boot-graph/measure.mts` does not raise any mark.
 - `pnpm parity:class-paths --check` stays green.
