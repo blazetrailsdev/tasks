@@ -1,6 +1,6 @@
 ---
 title: "trailties-command-behavior-extended-onto-generators-and-command"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11159
+claim: "2026-12-05T15:24:24Z"
+assignee: "generated-plugin-bin-test-runs-in-harness"
 blocked-by: null
 closed-reason: null
 ---
