@@ -27,7 +27,16 @@ plus `report-void-returns.ts:302` / `report-key-reads.ts:535`. Pointed at a
 non-checkout config, `parity api` therefore still fetches and projects trails'
 sources and writes `packages/parity/lib/api-compare/output/`.
 
+`vendor:fetch --print-lib-paths` (`libPathsManifest()`) also still feeds
+`LIB_PATHS_JSON` to CI's Ruby-extraction step (`.github/workflows/ci.yml`, cache
+key and run), `packages/parity/lib/changed.ts:59` and
+`api-compare/drift.ts:189`; `packages/parity/test/config.test.ts` asserts it
+equals `libPathsFromConfig` until then.
+
 ## Acceptance criteria
+
+- `--print-lib-paths` prints `libPathsFromConfig` of the loaded config, so CI,
+  `changed.ts` and `drift.ts` read package Ruby roots from it.
 
 - `runFetch` and both manifest builders take the loaded config's `sources`
   and root (`libPathsFromConfig`, `libEntryFilesManifest(sources, vendorDir)`).
