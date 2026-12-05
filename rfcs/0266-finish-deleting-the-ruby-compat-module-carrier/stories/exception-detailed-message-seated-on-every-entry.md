@@ -2,7 +2,7 @@
 title: "Install Exception#detailed_message on every ruby-compat entry point"
 status: blocked
 updated: 2026-12-04
-rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: [ruby-compat]
 deps:
