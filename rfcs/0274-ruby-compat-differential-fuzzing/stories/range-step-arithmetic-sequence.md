@@ -31,7 +31,7 @@ story, along with two more `step` arms over a non-Integer endpoint:
 - **Rational begin.** `range.ts` sends a Rational through its `objSucc`
   branch and raises "can't iterate from Rational", where MRI steps it
   arithmetically: `(Rational(-7)..).step(2).first(3)` is
-  `[(-7/1), -5.0, -3.0]` with a Float step, and Rationals with an Integer one.
+  `[(-7/1), -5.0, -3.0]` (`range_step`'s Float path after the first element).
 - **Float begin, end or step.** `range.ts` accumulates `current += n`, where
   MRI's `ruby_float_step` (`numeric.c`) computes `beg + i * unit` over
   `ruby_float_step_size`'s count, so the two drift apart in the last bit, and
