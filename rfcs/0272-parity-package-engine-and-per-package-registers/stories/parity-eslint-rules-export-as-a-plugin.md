@@ -1,6 +1,6 @@
 ---
 title: "The parity ESLint rules are one plugin export of @blazetrails/parity"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: package
@@ -9,7 +9,7 @@ deps: [parity-config-file-holds-packages-and-sources]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11147
 claim: "2026-12-05T09:24:17Z"
 assignee: "parity-eslint-rules-export-as-a-plugin"
 blocked-by: null

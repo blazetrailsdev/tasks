@@ -1,6 +1,6 @@
 ---
 title: "Port hooks_spec.rb and authenticated_data_store_spec.rb"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-specs

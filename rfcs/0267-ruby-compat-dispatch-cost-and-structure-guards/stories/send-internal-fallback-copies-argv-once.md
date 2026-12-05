@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: a fallback send copies its arguments once, as send_internal's argv++ does"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: []

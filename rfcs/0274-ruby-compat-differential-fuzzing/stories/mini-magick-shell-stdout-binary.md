@@ -1,6 +1,6 @@
 ---
 title: "mini-magick-shell-stdout-binary"
-status: ready
+status: claimed
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T10:14:12Z"
+assignee: "compat-fuzz-specs-string-remaining"
 blocked-by: null
 closed-reason: null
 ---

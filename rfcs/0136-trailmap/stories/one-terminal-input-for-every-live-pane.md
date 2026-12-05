@@ -1,7 +1,7 @@
 ---
 title: "One terminal input over every live pane, with autolinked screens"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
 packages: []
