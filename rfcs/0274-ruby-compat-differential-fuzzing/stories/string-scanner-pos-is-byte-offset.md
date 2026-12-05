@@ -1,7 +1,7 @@
 ---
 title: "string-scanner-pos-is-byte-offset"
-status: ready
-updated: 2026-12-04
+status: claimed
+updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T12:24:21Z"
+assignee: "live-include-module-sites-after-module-super-conversion"
 blocked-by: null
 closed-reason: null
 ---

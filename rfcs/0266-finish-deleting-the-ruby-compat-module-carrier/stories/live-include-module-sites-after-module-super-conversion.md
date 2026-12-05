@@ -1,6 +1,6 @@
 ---
 title: "live-include-module-sites-after-module-super-conversion"
-status: ready
+status: claimed
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -14,8 +14,8 @@ deps-rfc: []
 est-loc: 500
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T12:24:21Z"
+assignee: "live-include-module-sites-after-module-super-conversion"
 blocked-by: null
 closed-reason: null
 ---

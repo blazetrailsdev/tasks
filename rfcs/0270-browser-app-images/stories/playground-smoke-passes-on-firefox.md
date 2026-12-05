@@ -1,6 +1,6 @@
 ---
 title: "The playground smoke passes on Firefox, OPFS path included"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11151
 claim: "2026-12-05T11:39:18Z"
 assignee: "playground-smoke-passes-on-firefox"
 blocked-by: null
