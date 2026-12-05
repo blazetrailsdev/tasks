@@ -10,7 +10,6 @@ deps:
     sqlite3-statement-metadata-reads-columns-once,
     sqlite3-prepare-and-bind-scan-sql-once,
     plain-data-clone-without-per-key-descriptors,
-    callbacks-terminator-catch-without-context-copy,
     serialized-attribute-load-skips-models-without-async-coders,
     twelve-dollar-profile-passes-and-analysis-are-checked-in,
   ]
@@ -38,3 +37,7 @@ harness once its dependencies have landed and records the result.
 - [ ] The results table and each landed story's site share, before and after,
       are added to the RFC's Changelog and the example's README.
 - [ ] A hot spot over 1% of busy CPU with no story is filed in this RFC.
+- [ ] Per-scavenge heap growth at 4,000 users (`--trace-gc`) and p99 against
+      Rails on the same boot, after
+      `request-graph-outlives-a-scavenge-interval` lands, are recorded (moved
+      here from that story, which runs without the rig).

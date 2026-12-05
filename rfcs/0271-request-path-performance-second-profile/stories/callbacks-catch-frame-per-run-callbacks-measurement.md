@@ -44,12 +44,16 @@ StandardError` inside the callback would swallow the throw, and an outer
 
 ## Acceptance criteria
 
-- [ ] Measure bytes and time per request for the frame-per-`runCallbacks`
-      design on the request profile used by RFC 0271, with the executor's
-      `run`/`complete` chains and `process_action`.
-- [ ] Ship it if it saves at least the 12.5 KB/request the parent story cites.
-      If it doesn't, close `callbacks-terminator-catch-without-context-copy`
-      `FALSIFIED:` with the measurement.
-- [ ] Concurrent sibling chains do not see each other's tags, and an
+- [x] Concurrent sibling chains do not see each other's tags, and an
       await-then-`throw :abort` callback still halts. Tests in
-      `packages/activesupport/test` cover both.
+      `packages/activesupport/test` cover both (trails#11089).
+- [ ] Count the framed `before` callbacks (sequences of two or more, the only
+      ones `kernelCatchFrame` opens) in one conduit feed request, by in-process
+      instrumentation on the agent host, with no load rig. Multiply by the
+      trails#11089 microbenchmark (about 1.2 KB and 1.1 µs per `before`
+      callback after the first) and record bytes and time per request.
+- [ ] If that saves at least the 12.5 KB/request the parent story cites, keep
+      the frame and close `callbacks-terminator-catch-without-context-copy` as
+      superseded by trails#11089. If it doesn't, delete `kernelCatchFrame` /
+      `kernelCatchFramed` (their `@perf` tags say so) and close that story
+      `FALSIFIED:` with the measurement.

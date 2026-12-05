@@ -48,6 +48,12 @@ construction under `rbCatchObj` is 0.38% of busy CPU by self time.
 
 ## Notes
 
+2026-12-05: `kernelCatchSettling` was dropped from trails#11056 (no correct
+design skips the per-callback frame), and trails#11089 landed one frame per
+`before` sequence instead. This story has no work of its own: it closes when
+`callbacks-catch-frame-per-run-callbacks-measurement` decides keep (superseded
+by trails#11089) or falsify.
+
 An async function's continuations capture the async context at its first
 `await`, which is inside the block, so the frame cannot be entered lazily after
 the block returns a promise. Options to measure: one frame per `runCallbacks`

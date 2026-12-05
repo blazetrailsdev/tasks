@@ -47,5 +47,10 @@ includeObjectsCollectedByMajorGC: true` (objects that survived a scavenge, wheth
   instrumentation buffer, executor/`Current` state), with a retainer path from a heap snapshot
   taken while the objects are still young-surviving (for example `--trace-gc-object-stats`, or a
   snapshot with `--no-scavenge-task` and a forced minor GC only).
-- Release them at request end, or record why they stay; re-measure per-scavenge growth at 4,000
-  users with `--trace-gc` and p99 against Rails on one boot.
+- This runs on the agent host: `examples/conduit` under a Node load generator (for example
+  `autocannon`) with keep-alive connections and think time, and `--trace-gc`. The challenge's
+  k6 `load.js` and the c7i rig are not needed to find the retainer.
+- Release them at request end, or record why they stay, and show per-scavenge growth before and
+  after on the agent-host load.
+- The rig re-measurement (growth at 4,000 users and p99 against Rails on one boot) belongs to
+  `rebench-after-second-profile-fixes`.
