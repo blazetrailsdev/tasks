@@ -11,6 +11,7 @@ packages:
   - "date"
   - "image-processing"
   - "tzinfo"
+  - "ruby-compat"
 clusters: []
 related-rfcs:
   - "0176-actionview-helpers"

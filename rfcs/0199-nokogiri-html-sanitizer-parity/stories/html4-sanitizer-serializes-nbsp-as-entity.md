@@ -4,7 +4,7 @@ status: ready
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
+packages: ["html-sanitizer"]
 deps: []
 deps-rfc: []
 est-loc: 80
