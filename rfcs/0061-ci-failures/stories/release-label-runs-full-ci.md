@@ -1,5 +1,5 @@
 ---
-title: "The release label runs every CI suite and gates the merge on it"
+title: "A release PR runs every CI suite and gates the merge on it"
 status: draft
 updated: 2026-12-05
 rfc: "0061-ci-failures"
@@ -41,13 +41,17 @@ the 2026-11-30 weekly sweep when Generated App Tests failed, and the
 
 ## Acceptance criteria
 
-- On a PR with the `release` label, the `changes` job in `ci.yml` turns on
-  every suite the `schedule|workflow_dispatch` branch turns on (`ci.yml:333`),
-  in addition to the Website build.
-- The suites the label turns on are added to the `ci` aggregator's `needs:`, as
-  `run-sqlite-mem` and `run-mysql-prepared` already are, so a release cannot
-  merge while one is red. Bun Tests stays non-blocking.
-- The `release` line in the label comment at the top of `ci.yml` describes what
-  the label now does.
-- `docs/releasing.md` step 1 says to add the `release` label to the release PR,
-  and `pnpm release:version` adds it if it opens the PR itself.
+- The `changes` job in `ci.yml` treats a PR as a release when its diff against
+  the base changes the `"version"` field of `packages/trails/package.json`.
+  Only `pnpm release:version` (`scripts/release/version.mts`) writes that field.
+  No label is needed: the agent opens the release PR by hand, so a label would
+  be one more step that can be forgotten. The PR title is not used either.
+- On a release PR, the `changes` job turns on every suite the
+  `schedule|workflow_dispatch` branch turns on (`ci.yml:333`), plus the Website
+  build.
+- The `release` label stays as a manual way to do the same on any PR.
+- The suites a release PR turns on are added to the `ci` aggregator's
+  `needs:`, as `run-sqlite-mem` and `run-mysql-prepared` already are, so a
+  release cannot merge while one is red. Bun Tests stays non-blocking.
+- The label comment at the top of `ci.yml` and `docs/releasing.md` step 1
+  describe how a release PR is detected and what it runs.
