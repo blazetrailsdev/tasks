@@ -23,3 +23,4 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] `Loofah::HTML4::Document` / `DocumentFragment` are ported over the nokogiri HTML4 classes, including the concerns from `loofah-concerns-text-and-serialize`.
+- [ ] The HTML4 examples of `vendor/loofah/v2.25.3/test/integration/test_scrubbers.rb` are ported into `packages/html-sanitizer/test/loofah/integration/test-scrubbers.test.ts`: the `is a shortcut for parse-and-scrub` examples under `#scrub_document`, `#scrub_html4_document`, `#scrub_fragment` and `#scrub_html4_fragment` (`:84-150`), and the HTML4 classes' `only scrub subtree` / `only scrub subtrees` (`:165` onward), so `pnpm parity:test --package loofah` lists none missing.

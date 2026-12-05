@@ -22,5 +22,5 @@ libxml2-wasm 0.7.1 (`node_modules/libxml2-wasm/lib/libxml2raw.mjs`) exports no `
 
 ## Acceptance criteria
 
-- [ ] A libxml2-wasm release (upstream PR, or a vendored build) exports those six functions.
+- [ ] A libxml2-wasm release (upstream PR, or a vendored build) exports those six functions, plus `_xmlNewDocPI` and `_xmlAddDocEntity` (`nokogiri-processing-instruction-and-entity-decl-new`) and a heap read/write (`getValue` / `setValue`, or `xmlAttribute` / `xmlNode` field accessors) for `nokogiri-attribute-decl-struct-reader` and `nokogiri-libxml2-wasm-node-sibling-writers`.
 - [ ] `packages/nokogiri/lib/extension.ts` seats them on `Nokogiri.LibXml2`.

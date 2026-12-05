@@ -5,7 +5,8 @@ updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
-deps: []
+deps:
+  - nokogiri-libxml2-wasm-export-missing-c-functions
 deps-rfc: []
 est-loc: 40
 priority: null
