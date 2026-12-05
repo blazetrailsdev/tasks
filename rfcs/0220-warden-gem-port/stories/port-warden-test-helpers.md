@@ -1,7 +1,7 @@
 ---
 title: "Port Warden::Test (Helpers, Mock, WardenHelpers), Warden.test_mode! and their specs"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-specs
 packages: ["warden"]
@@ -9,9 +9,9 @@ deps: ["port-warden-manager"]
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11150
+claim: "2026-12-05T11:15:17Z"
+assignee: "port-warden-proxy-spec-authentication"
 blocked-by: null
 closed-reason: null
 ---

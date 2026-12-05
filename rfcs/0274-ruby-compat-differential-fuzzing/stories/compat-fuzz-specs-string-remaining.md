@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz specs for the remaining lib/string methods, converged"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11149
 claim: "2026-12-05T10:14:12Z"
 assignee: "compat-fuzz-specs-string-remaining"
 blocked-by: null

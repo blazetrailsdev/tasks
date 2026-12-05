@@ -1,6 +1,6 @@
 ---
 title: "WebKit playground hangs restarting an app with Action Cable and Turbo loaded"
-status: ready
+status: claimed
 updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T11:39:18Z"
+assignee: "playground-smoke-passes-on-firefox"
 blocked-by: null
 closed-reason: null
 ---
