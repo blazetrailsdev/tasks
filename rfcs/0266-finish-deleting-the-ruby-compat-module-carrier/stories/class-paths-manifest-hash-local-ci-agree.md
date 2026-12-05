@@ -2,7 +2,7 @@
 title: "class-paths-manifest-hash-local-ci-agree"
 status: ready
 updated: 2026-12-05
-rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
+rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
 deps: []
