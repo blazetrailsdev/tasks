@@ -1,7 +1,7 @@
 ---
 title: "unported-files and assertion-receipts modules live in the package they describe"
 status: ready
-updated: 2026-12-04
+updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: registers
 packages: [parity]

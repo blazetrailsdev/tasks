@@ -1,6 +1,6 @@
 ---
 title: "Active Record SQLite Tests (3) failing on main @c72be199"
-status: claimed
+status: closed
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-05T21:57:16Z"
 assignee: "red-c72be199"
 blocked-by: null
-closed-reason: null
+closed-reason: "Infrastructure: runner received a shutdown signal mid-run (job 145841425756, no test failures). Active Record SQLite Tests (3) passes on next main run 47574211491."
 ---
 
 ## Context

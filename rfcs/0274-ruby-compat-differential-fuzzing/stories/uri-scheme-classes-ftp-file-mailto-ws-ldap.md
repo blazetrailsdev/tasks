@@ -1,7 +1,7 @@
 ---
 title: "uri-scheme-classes-ftp-file-mailto-ws-ldap"
-status: ready
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11170
+claim: "2026-12-05T22:21:11Z"
+assignee: "libm-sin-cos-match-glibc"
 blocked-by: null
 closed-reason: null
 ---

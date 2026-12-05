@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: gumbo errors carry caret-diagnostic messages"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

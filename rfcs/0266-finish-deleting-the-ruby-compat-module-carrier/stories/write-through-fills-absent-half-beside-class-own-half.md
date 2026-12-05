@@ -1,6 +1,6 @@
 ---
 title: "write-through-fills-absent-half-beside-class-own-half"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Seat Warden::Test's Ruby path in warden's generated constants"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11173
+claim: "2026-12-05T22:26:24Z"
+assignee: "warden-strategy-run-awaits-async-authenticate"
 blocked-by: null
 closed-reason: null
 ---

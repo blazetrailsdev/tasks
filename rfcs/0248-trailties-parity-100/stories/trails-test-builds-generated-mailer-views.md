@@ -1,6 +1,6 @@
 ---
 title: "bin/trails test runs before freshly generated views are built"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11172
+claim: "2026-12-05T22:24:24Z"
+assignee: "generated-plugin-bin-test-runs-in-harness"
 blocked-by: null
 closed-reason: null
 ---

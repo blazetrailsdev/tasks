@@ -1,6 +1,6 @@
 ---
 title: "conduit-cpu-per-request-below-rails"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

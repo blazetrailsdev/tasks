@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: seat HTML5.parse/fragment/read_and_encode/reencode in html5.ts"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
