@@ -1,6 +1,6 @@
 ---
 title: "actionmailbox postmark ingress test intermittently raises secret_key_base must be a String"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11165
+claim: "2026-12-05T19:09:25Z"
+assignee: "actionmailbox-postmark-ingress-secret-key-base-flake"
 blocked-by: null
 closed-reason: null
 ---

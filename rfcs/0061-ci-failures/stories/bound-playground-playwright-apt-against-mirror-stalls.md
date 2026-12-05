@@ -1,6 +1,6 @@
 ---
 title: "Bound playground playwright --with-deps apt install against mirror stalls"
-status: ready
+status: done
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10983
+claim: "2026-12-05T19:09:25Z"
+assignee: "actionmailbox-postmark-ingress-secret-key-base-flake"
 blocked-by: null
 closed-reason: null
 ---
