@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: remove_method on a reopenable module reaches its includers"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: mechanism

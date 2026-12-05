@@ -1,6 +1,6 @@
 ---
 title: "rails-twin-image-unbuildable-under-dokku"
-status: draft
+status: done
 updated: 2026-12-04
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#243
+claim: "2026-12-04T23:06:08Z"
+assignee: "rails-twin-image-unbuildable-under-dokku"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trailties: receipt the 2026-12-04 rulings (version managers, Regexp.timeout, rake test, web-console)"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: receipts

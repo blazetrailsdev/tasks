@@ -1,6 +1,6 @@
 ---
 title: "Playground Rename, Delete and Reset use the modal dialog, not prompt/confirm"
-status: ready
+status: in-progress
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11124
+claim: "2026-12-04T23:26:25Z"
+assignee: "playground-lazy-example-sources"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trailties: port or rule the test_runner tests that run Ruby directly"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0248-trailties-parity-100"
 cluster: test-ports

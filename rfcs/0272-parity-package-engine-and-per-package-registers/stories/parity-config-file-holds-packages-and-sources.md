@@ -1,6 +1,6 @@
 ---
 title: "parity.config.ts names the compared packages and the vendored sources"
-status: claimed
+status: in-progress
 updated: 2026-12-04
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: config
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11122
 claim: "2026-12-04T22:41:28Z"
 assignee: "autolink-parity-enrollment"
 blocked-by: null

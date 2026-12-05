@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a later include into a reopenable module attaches nested modules without hooks"
-status: in-progress
+status: done
 updated: 2026-12-04
 rfc: "0275-reopenable-modules"
 cluster: null
