@@ -1,6 +1,6 @@
 ---
 title: "ActionView's Rendering, Layouts and LookupContext::Accessors drop the carrier"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
@@ -9,7 +9,7 @@ deps: [renderers-add-uses-reopenable, claude-md-records-live-include-rulings]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11128
 claim: "2026-12-05T00:56:25Z"
 assignee: "actionview-rendering-layouts-and-lookup-accessors-drop-the-carrier"
 blocked-by: null

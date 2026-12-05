@@ -1,7 +1,7 @@
 ---
 title: "Playground Rename, Delete and Reset use the modal dialog, not prompt/confirm"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website"]

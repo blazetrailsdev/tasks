@@ -1,7 +1,7 @@
 ---
 title: "class-paths-seated-beside-each-class-per-package"
-status: ready
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11130
+claim: "2026-12-05T01:41:24Z"
+assignee: "class-paths-seated-beside-each-class-per-package"
 blocked-by: null
 closed-reason: null
 ---

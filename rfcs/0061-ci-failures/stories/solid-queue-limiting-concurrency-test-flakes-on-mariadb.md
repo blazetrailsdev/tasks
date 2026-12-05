@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-limiting-concurrency-test-flakes-on-mariadb"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11129
+claim: "2026-12-05T01:11:38Z"
+assignee: "solid-queue-limiting-concurrency-test-flakes-on-mariadb"
 blocked-by: null
 closed-reason: null
 ---
