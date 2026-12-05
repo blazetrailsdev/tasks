@@ -26,13 +26,19 @@ the range is numeric or beginless with a numeric end
 trails where MRI raises `TypeError: nil can't be coerced into Integer` from the
 arithmetic sequence's `first` (`enumerator.c` `arith_seq_first`). The
 `range-methods` compat-fuzz spec receipts these cases `CONVERGEABLE` to this
-story, along with `step` and `size` over a Float or Rational endpoint:
-`ruby_num_interval_step_size` (`numeric.c:2798`) and the arithmetic
-sequence's `each` take any Numeric, where `range.ts` reads only Integers and
-answers `nil` for `(Rational(1, 3)...-2.5).size` (MRI: `0`).
+story, along with two more `step` arms over a non-Integer endpoint:
+
+- **Rational begin.** `range.ts` sends a Rational through its `objSucc`
+  branch and raises "can't iterate from Rational", where MRI steps it
+  arithmetically: `(Rational(-7)..).step(2).first(3)` is
+  `[(-7/1), -5.0, -3.0]` with a Float step, and Rationals with an Integer one.
+- **Float begin, end or step.** `range.ts` accumulates `current += n`, where
+  MRI's `ruby_float_step` (`numeric.c`) computes `beg + i * unit` over
+  `ruby_float_step_size`'s count, so the two drift apart in the last bit, and
+  `(7...7.75).step(1).to_a` is `[7.0]` in MRI against `[7]` here.
 
 ## Acceptance criteria
 
 - [ ] `Enumerator::ArithmeticSequence` is ported (`enumerator.c`), and `Range#step` without a block answers one on the `range_step` numeric arms.
-- [ ] `Range#size` and `Range#step` take Float and Rational endpoints as `range.c` does.
+- [ ] `Range#step` steps a Rational begin arithmetically, and a Float range through `ruby_float_step`'s `beg + i * unit`.
 - [ ] The `range-methods` spec's `CONVERGEABLE range-step-arithmetic-sequence` receipt is removed and the spec matches at seed 5, 2,000 cases.
