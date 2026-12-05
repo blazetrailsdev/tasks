@@ -27,6 +27,6 @@ Only `C` should be stored, but the job `H` ran and wrote too. The test enqueues 
 
 ## Acceptance criteria
 
-- [ ] Find which arm lets `H` run before `C` finishes: semaphore expiry (`concurrency_duration`), `ConcurrencyMaintenance` unblocking, or claim timing. Cite the solid_queue v1.7.2 `file:line` it diverges from.
-- [ ] Fix the port so the test is deterministic on MariaDB. Do not raise timeouts beyond what the Rails test uses, and do not skip the test.
-- [ ] The test passes 20 consecutive local runs against the MariaDB compose stack.
+- [ ] Find which arm lets `H` run before `C` finishes and cite the solid_queue v1.7.2 `file:line`. Found on trails#11129: none of the three. MariaDB 11.6.2+ defaults `innodb_snapshot_isolation=ON`, so `Semaphore::Proxy#wait`'s `Semaphore.lock.find_by` (`app/models/solid_queue/semaphore.rb:36`) raises error 1020 after the snapshot read of `job` in `BlockedExecution#release` (`app/models/solid_queue/blocked_execution.rb:47-54`), inside `release_one`'s transaction (`:27-28`). The finisher's slot goes back with no blocked job released. The port matches upstream, which tests on `mysql:8.0.31` (`.github/workflows/main.yml:40`) and does not handle 1020.
+- [ ] Make the test deterministic on CI's MariaDB without raising timeouts beyond the Rails test's or skipping it. Ruled by the operator on 2026-12-05: turn `innodb_snapshot_isolation` OFF in the MariaDB lanes' provisioning (MySQL 8 locking-read semantics), not a port change.
+- [ ] The test passes 20 consecutive local runs against `mariadb:11` (11.8.6, an ad-hoc container: docker-compose.yml has only `mysql:8`) with the variable set OFF by hand.
