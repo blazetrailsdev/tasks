@@ -1,7 +1,7 @@
 ---
 title: "conduit's 64 MiB SQLite page cache per connection is unmeasured"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []

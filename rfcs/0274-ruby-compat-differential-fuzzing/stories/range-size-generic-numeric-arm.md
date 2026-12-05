@@ -1,6 +1,6 @@
 ---
 title: "Range#size over a BigDecimal endpoint runs ruby_num_interval_step_size's generic arm"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

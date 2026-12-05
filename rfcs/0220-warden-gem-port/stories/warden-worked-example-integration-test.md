@@ -1,6 +1,6 @@
 ---
 title: "Worked example: password strategy, protected controller, failure app, login_as"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-wiring

@@ -1,6 +1,6 @@
 ---
 title: "actions/cache logs DEP0040 and DEP0169 deprecation warnings in CI"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Struct.new keyword_init and rb_struct_initialize_m's keyword arm"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

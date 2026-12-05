@@ -1,7 +1,7 @@
 ---
 title: "A conduit worker holds ~200 MB of anonymous RSS outside the V8 heap, unattributed"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []

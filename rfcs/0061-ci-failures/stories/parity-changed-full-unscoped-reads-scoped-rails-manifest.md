@@ -1,6 +1,6 @@
 ---
 title: "parity:changed --full: unscoped parity:api reads the scoped rails-api.json"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Range#step answers an Enumerator::ArithmeticSequence"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Garbage promoted at every scavenge stalls the event loop every five seconds"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
 packages: ["sqlite3", "rackup", "examples"]

@@ -1,6 +1,6 @@
 ---
 title: "Drop the SOURCE_ONLY isolation-resolver entry for browser-runtime"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null

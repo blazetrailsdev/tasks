@@ -1,6 +1,6 @@
 ---
 title: "app-dialog-enter-submits"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
