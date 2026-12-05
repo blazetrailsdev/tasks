@@ -1,6 +1,6 @@
 ---
 title: "class-paths-seated-beside-each-class-remaining-packages"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

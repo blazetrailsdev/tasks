@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a plain-module undef entry is recorded per name, not per table"
-status: ready
+status: done
 updated: 2026-12-05
 rfc: "0275-reopenable-modules"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11131
+claim: "2026-12-05T02:26:23Z"
+assignee: "plain-module-undef-is-recorded-per-name"
 blocked-by: null
 closed-reason: null
 ---

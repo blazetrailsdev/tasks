@@ -1,6 +1,6 @@
 ---
 title: "openapi: type jbuilder merge! in response shapes"
-status: ready
+status: claimed
 updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T02:58:56Z"
+assignee: "break-trails-tsc-activerecord-cli-reference-cycle"
 blocked-by: null
 closed-reason: null
 ---
