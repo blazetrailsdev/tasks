@@ -11,7 +11,7 @@ deps:
   - claude-md-records-live-include-rulings
   - ruby-compat-define-method-writes-through-to-includers
 deps-rfc: []
-est-loc: null
+est-loc: 500
 priority: null
 pr: null
 claim: null
