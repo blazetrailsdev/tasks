@@ -24,4 +24,5 @@ closed-reason: null
 
 - [ ] EOF with open elements in body records gumbo's "Premature end of file." error, with its tag stack.
 - [ ] Each remaining `parser_add_parse_error` site in `parser.c` is either matched by a recorded error or listed in this story with the parse5 hook it needs.
+- [ ] A misplaced DOCTYPE records gumbo's "This is not a legal doctype": `<p>public "x</p><!DOCTYPE html PUBLIC 'a>` gives `1:17: ERROR: This is not a legal doctype` in Ruby, and trails records nothing for it.
 - [ ] `test/html5/test_tree_construction.rb`'s error-count assertions run where ported.
