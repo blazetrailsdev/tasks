@@ -1,6 +1,6 @@
 ---
 title: "verify_wildcard on an empty SAN raises NoMethodError, not TypeError"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: divergences
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#11157
 claim: "2026-12-05T12:24:21Z"
 assignee: "live-include-module-sites-after-module-super-conversion"
 blocked-by: null

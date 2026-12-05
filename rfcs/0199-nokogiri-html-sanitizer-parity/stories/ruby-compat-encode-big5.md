@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: String#encode transcodes UTF-8 to and from Big5"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11157
 claim: "2026-12-05T12:24:21Z"
 assignee: "live-include-module-sites-after-module-super-conversion"
 blocked-by: null

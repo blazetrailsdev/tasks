@@ -1,7 +1,7 @@
 ---
 title: "Concurrent vitest runs race on the precompiled-views fixture build"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

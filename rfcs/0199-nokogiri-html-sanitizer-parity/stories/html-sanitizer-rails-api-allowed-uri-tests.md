@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: port rails_api_test.rb allowed_uri? tests"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11158
+claim: "2026-12-05T14:39:18Z"
+assignee: "html-sanitizer-rails-api-allowed-uri-tests"
 blocked-by: null
 closed-reason: null
 ---

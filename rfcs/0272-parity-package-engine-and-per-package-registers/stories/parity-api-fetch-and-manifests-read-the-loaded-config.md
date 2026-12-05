@@ -1,6 +1,6 @@
 ---
 title: "parity-api-fetch-and-manifests-read-the-loaded-config"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11156
+claim: "2026-12-05T14:24:46Z"
+assignee: "parity-api-fetch-and-manifests-read-the-loaded-config"
 blocked-by: null
 closed-reason: null
 ---

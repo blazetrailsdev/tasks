@@ -1,6 +1,6 @@
 ---
 title: "Tag and publish automatically when a release PR merges"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null

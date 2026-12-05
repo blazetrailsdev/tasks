@@ -1,7 +1,7 @@
 ---
 title: "activestorage-proxy-controller-secret-key-base-flake"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "Test seatedRows' zero-import importer move and its no-importer throw"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0267-ruby-compat-dispatch-cost-and-structure-guards"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "actionmailbox postmark ingress test intermittently raises secret_key_base must be a String"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

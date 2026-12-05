@@ -1,6 +1,6 @@
 ---
 title: "A release PR runs every CI suite and gates the merge on it"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
