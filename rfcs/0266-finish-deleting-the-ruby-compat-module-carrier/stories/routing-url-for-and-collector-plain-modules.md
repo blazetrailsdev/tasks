@@ -1,7 +1,7 @@
 ---
 title: "Integration::Runner and RoutingAssertions reach a later-included TestFixtures (RFC 0266 question 3)"
 status: blocked
-updated: 2026-10-28
+updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-10-28T17:49:26Z"
 assignee: "routing-url-for-and-collector-plain-modules"
-blocked-by: "Live include: ActionView::RoutingUrlFor.include(ActionDispatch::Routing::UrlFor) runs in actionview/railtie.rb:100 (trailties action-view.ts onLoad) after view classes include RoutingUrlFor, and Collector#generate_method_for_mime runs from Mime::Type.register_callback (collector.rb:21-23); both wait on the owner's live-include decision (same as actionpack-renderers-and-rendering-chain-without-live-include)"
+blocked-by: "RFC 0266 open question 3 (B: rbCallSuper resolves at call time, or C: permanent limit) is still unanswered; it now gates only Integration::Runner and RoutingAssertions (on trails origin/main 2026-12-04: integration.ts:598 Runner and testing/assertions/routing.ts:429 RoutingAssertions are new Module carriers with superMethod reads). The Collector and RoutingUrlFor railtie sites moved to collector-mime-methods-use-reopenable (done) and routing-url-for-plain-modules-through-reopenable."
 closed-reason: null
 ---
 

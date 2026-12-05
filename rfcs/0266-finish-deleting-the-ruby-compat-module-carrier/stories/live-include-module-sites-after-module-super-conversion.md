@@ -1,7 +1,7 @@
 ---
 title: "live-include-module-sites-after-module-super-conversion"
 status: ready
-updated: 2026-12-04
+updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: [ruby-compat]
@@ -12,7 +12,7 @@ deps:
   - ruby-compat-define-method-writes-through-to-includers
 deps-rfc: []
 est-loc: null
-priority: 9
+priority: null
 pr: null
 claim: null
 assignee: null

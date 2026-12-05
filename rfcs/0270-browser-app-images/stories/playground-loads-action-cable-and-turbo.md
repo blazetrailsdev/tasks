@@ -1,7 +1,7 @@
 ---
 title: "The playground loads Action Cable, Turbo and Active Job"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["browser-runtime", "website"]

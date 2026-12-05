@@ -1,6 +1,6 @@
 ---
 title: "/audits: the Fullscreen toggle covers the first line of the open report"
-status: ready
+status: done
 updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#248
+claim: "2026-12-05T03:11:20Z"
+assignee: "audits-fullscreen-toggle-covers-frame-text"
 blocked-by: null
 closed-reason: null
 ---

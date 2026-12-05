@@ -1,6 +1,6 @@
 ---
 title: "docs/deploy.md's ringo-readonly setup fails as written: conf copy, proxy and DNS"
-status: ready
+status: done
 updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#248
+claim: "2026-12-05T03:11:20Z"
+assignee: "audits-fullscreen-toggle-covers-frame-text"
 blocked-by: null
 closed-reason: null
 ---

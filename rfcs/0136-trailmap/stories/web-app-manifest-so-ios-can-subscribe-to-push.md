@@ -1,6 +1,6 @@
 ---
 title: "Serve a web app manifest so iOS can install trailmap and subscribe to web push"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#248
+claim: "2026-12-05T03:11:20Z"
+assignee: "audits-fullscreen-toggle-covers-frame-text"
 blocked-by: null
 closed-reason: null
 ---

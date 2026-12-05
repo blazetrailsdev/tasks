@@ -1,6 +1,6 @@
 ---
 title: "request-graph-outlives-a-scavenge-interval"
-status: ready
+status: blocked
 updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-05T03:51:34Z"
+assignee: "callbacks-catch-frame-request-profile-measurement"
+blocked-by: "needs the RFC 0271 load rig (c7i.4xlarge, k6, Rails side-by-side boot) for --trace-gc growth at 4,000 users and a young-survivor heap snapshot; k6 is absent from the agent host"
 closed-reason: null
 ---
 

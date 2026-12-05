@@ -1,7 +1,7 @@
 ---
 title: "activemodel/activesupport: generated_attribute_methods without live include"
 status: ready
-updated: 2026-12-04
+updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: conversion
 packages: ["activemodel", "activesupport"]
@@ -9,7 +9,7 @@ deps:
   [claude-md-records-live-include-rulings, ruby-compat-define-method-writes-through-to-includers]
 deps-rfc: []
 est-loc: 250
-priority: 15
+priority: null
 pr: null
 claim: null
 assignee: null

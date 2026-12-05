@@ -1,6 +1,6 @@
 ---
 title: "Static files are served with Rack::Mime's content types (.webmanifest is text/plain)"
-status: draft
+status: closed
 updated: 2026-12-05
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "invalid: Rack 3's Rack::Mime has no .webmanifest either; Rails also serves it text/plain (tandem SAME, trailmap#248)"
 ---
 
 ## Context

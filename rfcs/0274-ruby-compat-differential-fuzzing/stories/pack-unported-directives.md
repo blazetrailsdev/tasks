@@ -1,7 +1,7 @@
 ---
 title: "pack-unported-directives"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
 packages: []
