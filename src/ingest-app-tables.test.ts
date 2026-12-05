@@ -38,7 +38,7 @@ async function seed() {
     `INSERT INTO refinements (rfc_id, outcome, stories, created_at, updated_at) VALUES ('0001-a', 'changed', 3, '${now}', '${now}')`,
   );
   await Base.connection.execute(
-    `INSERT INTO rfc_sessions (rfc_id, session_id, created_at, updated_at) VALUES ('0001-a', '2e1d0a1d-1b36-4dbe-8095-3b31d51526f0', '${now}', '${now}')`,
+    `INSERT INTO rfc_sessions (rfc_id, session_id, last_screen, created_at, updated_at) VALUES ('0001-a', '2e1d0a1d-1b36-4dbe-8095-3b31d51526f0', '❯ the last screen', '${now}', '${now}')`,
   );
 }
 
