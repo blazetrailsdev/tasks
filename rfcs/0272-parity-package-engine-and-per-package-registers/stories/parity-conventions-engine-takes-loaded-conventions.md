@@ -1,6 +1,6 @@
 ---
 title: "parity-conventions-engine-takes-loaded-conventions"
-status: ready
+status: done
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11160
+claim: "2026-12-05T16:09:19Z"
+assignee: "parity-conventions-engine-takes-loaded-conventions"
 blocked-by: null
 closed-reason: null
 ---

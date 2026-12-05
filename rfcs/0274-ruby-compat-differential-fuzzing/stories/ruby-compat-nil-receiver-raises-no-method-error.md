@@ -1,6 +1,6 @@
 ---
 title: "verify_wildcard on an empty SAN raises NoMethodError, not TypeError"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: divergences

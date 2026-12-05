@@ -1,6 +1,6 @@
 ---
 title: "live-include-module-sites-after-module-super-conversion"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

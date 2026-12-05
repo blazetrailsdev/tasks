@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: sanitizer_test.rb tests resolve by their Ruby names"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

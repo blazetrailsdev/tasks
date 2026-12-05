@@ -1,7 +1,7 @@
 ---
 title: "Worked example: password strategy, protected controller, failure app, login_as"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-wiring
 packages: ["trailties", "warden"]
@@ -9,9 +9,9 @@ deps: ["mount-warden-manager-in-trails-middleware", "port-warden-test-helpers"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11161
+claim: "2026-12-05T17:39:52Z"
+assignee: "warden-session-serializer-awaits-async-rack-session"
 blocked-by: null
 closed-reason: null
 ---

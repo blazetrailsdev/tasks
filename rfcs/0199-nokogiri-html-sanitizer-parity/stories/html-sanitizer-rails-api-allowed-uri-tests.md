@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: port rails_api_test.rb allowed_uri? tests"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
