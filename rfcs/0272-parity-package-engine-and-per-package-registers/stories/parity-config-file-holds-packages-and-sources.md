@@ -1,7 +1,7 @@
 ---
 title: "parity.config.ts names the compared packages and the vendored sources"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: config
 packages: [parity]

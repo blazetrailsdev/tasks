@@ -1,7 +1,7 @@
 ---
 title: "/audits: the Fullscreen toggle covers the first line of the open report"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
 packages: []

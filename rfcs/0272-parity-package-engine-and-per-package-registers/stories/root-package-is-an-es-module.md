@@ -1,7 +1,7 @@
 ---
 title: "root-package-is-an-es-module"
-status: draft
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11127
+claim: "2026-12-05T00:45:58Z"
+assignee: "root-package-is-an-es-module"
 blocked-by: null
 closed-reason: null
 ---

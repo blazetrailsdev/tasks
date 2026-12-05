@@ -1,7 +1,7 @@
 ---
 title: "solid-queue-limiting-concurrency-test-flakes-on-mariadb"
 status: ready
-updated: 2026-12-04
+updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

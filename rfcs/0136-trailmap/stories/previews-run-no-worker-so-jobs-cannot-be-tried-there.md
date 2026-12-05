@@ -1,7 +1,7 @@
 ---
 title: "Previews run no worker, so the delayed test push sleeps inside the request and no job can be tried on a preview"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
 packages: []

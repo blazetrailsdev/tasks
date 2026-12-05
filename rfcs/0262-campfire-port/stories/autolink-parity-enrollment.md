@@ -1,7 +1,7 @@
 ---
 title: "autolink: enroll in the parity gates and reach 100% api/test"
-status: in-progress
-updated: 2026-12-04
+status: done
+updated: 2026-12-05
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: ["autolink", "parity"]

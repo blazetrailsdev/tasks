@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: a plain-module undef entry is recorded per name, not per table"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0275-reopenable-modules"
 cluster: null
 packages: []

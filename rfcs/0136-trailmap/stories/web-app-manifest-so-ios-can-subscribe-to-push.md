@@ -1,7 +1,7 @@
 ---
 title: "Serve a web app manifest so iOS can install trailmap and subscribe to web push"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
 packages: []

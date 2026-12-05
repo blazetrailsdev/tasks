@@ -1,7 +1,7 @@
 ---
 title: "parity-api-runs-from-a-loaded-config-root"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "request-graph-outlives-a-scavenge-interval"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []

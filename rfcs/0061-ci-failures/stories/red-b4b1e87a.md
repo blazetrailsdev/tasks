@@ -1,6 +1,6 @@
 ---
 title: "Active Record MariaDB Tests (2) failing on main @b4b1e87a"
-status: ready
+status: done
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11125
+claim: "2026-12-05T00:01:42Z"
+assignee: "red-b4b1e87a"
 blocked-by: null
 closed-reason: null
 ---

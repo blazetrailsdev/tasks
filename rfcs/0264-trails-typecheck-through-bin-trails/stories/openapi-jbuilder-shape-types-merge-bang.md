@@ -1,7 +1,7 @@
 ---
 title: "openapi: type jbuilder merge! in response shapes"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []

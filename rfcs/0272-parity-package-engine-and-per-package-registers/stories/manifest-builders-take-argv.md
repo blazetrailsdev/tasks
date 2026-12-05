@@ -1,7 +1,7 @@
 ---
 title: "The api-compare manifest builders export main(argv); the bin stops rewriting process.argv"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
 packages: []

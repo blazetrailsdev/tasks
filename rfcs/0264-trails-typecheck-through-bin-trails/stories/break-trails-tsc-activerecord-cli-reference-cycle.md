@@ -1,7 +1,7 @@
 ---
 title: "break-trails-tsc-activerecord-cli-reference-cycle"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null
 packages: []

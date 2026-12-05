@@ -1,7 +1,7 @@
 ---
 title: "docs/deploy.md's ringo-readonly setup fails as written: conf copy, proxy and DNS"
-status: draft
-updated: 2026-12-03
+status: ready
+updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
 packages: []
