@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-native-form-tag-backfill"
-status: claimed
+status: in-progress
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11166
 claim: "2026-12-05T19:54:18Z"
 assignee: "ruby-compat-native-form-tag-backfill"
 blocked-by: null

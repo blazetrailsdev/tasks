@@ -1,6 +1,6 @@
 ---
 title: "Drop the SOURCE_ONLY isolation-resolver entry for browser-runtime"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11167
+claim: "2026-12-05T20:39:09Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---
