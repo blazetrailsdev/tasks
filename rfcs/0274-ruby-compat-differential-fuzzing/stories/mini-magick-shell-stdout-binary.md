@@ -1,6 +1,6 @@
 ---
 title: "mini-magick-shell-stdout-binary"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

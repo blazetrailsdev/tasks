@@ -1,7 +1,7 @@
 ---
 title: "Port spec/warden/proxy_spec.rb lines 645-1081 (state)"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-specs
 packages: ["warden"]
@@ -9,9 +9,9 @@ deps: ["port-warden-manager", "port-warden-proxy-spec-authentication"]
 deps-rfc: []
 est-loc: 560
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11154
+claim: "2026-12-05T13:42:32Z"
+assignee: "port-warden-proxy-spec-state"
 blocked-by: null
 closed-reason: null
 ---

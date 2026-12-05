@@ -1,6 +1,6 @@
 ---
 title: "fuzz failing on main @e7ba7266"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11155
+claim: "2026-12-05T13:46:22Z"
+assignee: "red-e7ba7266"
 blocked-by: null
 closed-reason: null
 ---

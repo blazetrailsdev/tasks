@@ -1,6 +1,6 @@
 ---
 title: "parity-conventions-engine-takes-loaded-conventions"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null

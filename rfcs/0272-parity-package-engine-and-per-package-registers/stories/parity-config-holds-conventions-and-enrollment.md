@@ -1,6 +1,6 @@
 ---
 title: "parity.config.ts holds the trails convention tables and gate enrollment"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: config

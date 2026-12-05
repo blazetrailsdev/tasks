@@ -1,6 +1,6 @@
 ---
 title: "compat-fuzz specs for the remaining lib/string methods, converged"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: specs

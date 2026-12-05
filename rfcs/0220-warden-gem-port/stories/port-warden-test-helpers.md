@@ -1,6 +1,6 @@
 ---
 title: "Port Warden::Test (Helpers, Mock, WardenHelpers), Warden.test_mode! and their specs"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-specs

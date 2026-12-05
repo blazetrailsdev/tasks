@@ -1,6 +1,6 @@
 ---
 title: "String#unicode_normalize normalizes with MRI's Unicode 15.0 tables"
-status: draft
+status: ready
 updated: 2026-12-05
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

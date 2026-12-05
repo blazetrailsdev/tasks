@@ -1,6 +1,6 @@
 ---
 title: "Previews run no worker, so the delayed test push sleeps inside the request and no job can be tried on a preview"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#252
+claim: "2026-12-05T13:54:08Z"
+assignee: "browser-runtime-drop-isolation-source-only-allowlist"
 blocked-by: null
 closed-reason: null
 ---
