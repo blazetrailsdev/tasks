@@ -35,7 +35,11 @@ over the gates: `ENROLLED_PACKAGES` (`api-compare/lint-ruby-compat-calls.ts:82`)
 - [ ] `pnpm parity:api:conventions --check` still verifies the generated
       doc, now from engine rules plus config.
 - [ ] `@blazetrails/parity/conventions` keeps exporting what the ESLint rules
-      and `scripts/` import, resolved through the loaded config.
+      and `scripts/` import, resolved through `loadParityConfig` from the
+      engine's own location (the module is synchronous to those consumers, so
+      it loads the config once at module evaluation). Answering a
+      _different_ loaded config's conventions per call is
+      `parity-conventions-engine-takes-loaded-conventions`.
 - [ ] CLAUDE.md and `docs/parity-gates.md` point at the config for the
       tables that moved.
 - [ ] Every gate reports the same counts.
