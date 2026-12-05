@@ -40,4 +40,7 @@ loads, but the API comparer cannot be pointed at it: `compare.ts#main`
   built from each package's `rubyRoot` (defaulting to `sources`).
 - `packages/parity/test/fixtures/parity-config/` gains a two-file Ruby source
   and its TS port, and a test runs the API comparer over it green.
+- Each `packages` row gains its Ruby root (defaulting to its `sources`
+  package's `libPath`), its Ruby namespaces and its register directory, and
+  each field has a reader in the engine.
 - `pnpm parity:api` and `pnpm parity:test` numbers are unchanged.

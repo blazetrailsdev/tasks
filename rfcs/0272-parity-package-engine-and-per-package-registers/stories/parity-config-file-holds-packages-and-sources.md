@@ -30,9 +30,11 @@ root `parity.config.ts` default-exporting `defineParityConfig({ … })`.
 - [ ] `@blazetrails/parity` exports `defineParityConfig` and a loader that
       finds `parity.config.ts` by walking up from the working directory.
 - [ ] `parity.config.ts` at the repository root holds `sources` and
-      `packages` (Ruby root, TS root, Ruby namespaces, register directory);
+      `packages` (TS root, test root and globs, privates projection);
       `api-compare/config.ts` and `test-compare` read them and declare no
       package list of their own.
-- [ ] A fixture repository under `packages/parity/test/` with a two-file
-      Ruby source and its own config runs the API comparer green.
+- A package's Ruby root, Ruby namespaces and register directory, and the
+  fixture repository the API comparer runs green over, moved to
+  `parity-api-runs-from-a-loaded-config-root` (the register directory is
+  consumed there, with the per-package register stories).
 - [ ] `pnpm parity:api` and `pnpm parity:test` numbers are unchanged.
