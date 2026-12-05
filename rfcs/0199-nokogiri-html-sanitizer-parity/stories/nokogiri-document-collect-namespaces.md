@@ -1,13 +1,13 @@
 ---
-title: "nokogiri-document-collect-namespaces"
+title: "nokogiri: HTML5::Document answers collect_namespaces"
 status: draft
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
+packages: ["nokogiri"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -18,9 +18,12 @@ closed-reason: null
 
 ## Context
 
-`XML::Document#collect_namespaces` (`vendor/nokogiri/v1.19.7/lib/nokogiri/xml/document.rb`, `xpath("//namespace::*")` folded into a `"xmlns[:prefix]" => href` hash) is not ported in trails, on `XmlDocument` or on `HTML5::Document` (`packages/nokogiri/lib/html5/document.ts`). After `nokogiri-html5-foreign-namespace-declared-on-root`, a parsed HTML5 document with `<svg>` / `<math>` declares those namespaces on the root (`nsDef` on the parse5 root, read by `HTML5::Node#namespaceDefinitions`). On ruby 3.3.11 / nokogiri 1.19.7, `Nokogiri::HTML5("<svg><circle/></svg><math/>").collect_namespaces` is `{"xmlns:math"=>"http://www.w3.org/1998/Math/MathML", "xmlns:svg"=>"http://www.w3.org/2000/svg"}`.
+`XML::Document#collect_namespaces` (`vendor/nokogiri/v1.19.7/lib/nokogiri/xml/document.rb`, `xpath("//namespace::*")` folded into a `"xmlns[:prefix]" => href` hash) is ported on `XmlDocument` (`packages/nokogiri/lib/xml/document.ts`, `collectNamespaces`), and `test_collect_namespaces` runs in `packages/nokogiri/test/xml/test-document.test.ts`. `HTML5::Document` (`packages/nokogiri/lib/html5/document.ts`) extends `HTML5::Node`, not `XmlDocument`, so it has no `collectNamespaces`, while in Ruby every HTML5 document inherits it. After `nokogiri-html5-foreign-namespace-declared-on-root`, a parsed HTML5 document with `<svg>` / `<math>` declares those namespaces on the root. On ruby 3.3.11 / nokogiri 1.19.7, `Nokogiri::HTML5("<svg><circle/></svg><math/>").collect_namespaces` is `{"xmlns:math"=>"http://www.w3.org/1998/Math/MathML", "xmlns:svg"=>"http://www.w3.org/2000/svg"}`.
+
+The `NOT_CALLED` per-test row for `xml/test_document.rb` in `packages/parity/lib/unported-files/nokogiri.ts` still lists `"collect namespaces"`, though the test is now ported.
 
 ## Acceptance criteria
 
-- [ ] `Document#collectNamespaces` is ported at its nokogiri name and answers as MRI does for an XML document and for that HTML5 document.
+- [ ] `HTML5::Document#collectNamespaces` answers the hash above, reached through the same body as `XML::Document#collect_namespaces` (inherited once `nokogiri-html4-document` gives HTML5 its Ruby chain; until then, a shared call, not a copy).
 - [ ] `packages/nokogiri/test/html5/foreign-namespace.trails.test.ts` asserts the HTML5 answer.
+- [ ] `"collect namespaces"` is removed from the `NOT_CALLED` row in `unported-files/nokogiri.ts`.

@@ -1,13 +1,13 @@
 ---
-title: "nokogiri-html5-parse-tree-construction-errors"
+title: "nokogiri: HTML5 parse records gumbo's tree-construction errors"
 status: draft
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
+packages: ["nokogiri"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 250
 priority: null
 pr: null
 claim: null

@@ -1,13 +1,13 @@
 ---
-title: "nokogiri-libxml2-wasm-node-sibling-writers"
+title: "nokogiri: dealloc_node_i2 writes next/prev instead of xmlUnlinkNode"
 status: draft
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
+packages: ["nokogiri"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 40
 priority: null
 pr: null
 claim: null

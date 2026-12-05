@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: 8
 pr: trails#11090
 claim: "2026-12-04T13:16:28Z"

@@ -9,7 +9,7 @@ deps:
   - nokogiri-libxml2-wasm-export-missing-c-functions
   - nokogiri-xml-node-to-s-and-fragment-to-xhtml
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: trails#10698
 claim: "2026-11-24T15:52:37Z"

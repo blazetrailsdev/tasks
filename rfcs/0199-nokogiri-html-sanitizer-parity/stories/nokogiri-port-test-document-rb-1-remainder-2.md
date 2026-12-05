@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
+packages: ["nokogiri"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 450
 priority: null
 pr: null
 claim: null
@@ -35,3 +35,4 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] Every test listed above is ported with nokogiri's name under `TestDocument > Nokogiri::XML::Document`, or skipped naming the story for the missing surface.
+- [ ] The JRuby-only tests ("wraps a Java document", "shares the same data structure as shown when modified via Java interop" / "…via Nokogiri", "returns the underlying java object") get a per-test `PERMANENT` row in `packages/parity/lib/unported-files/nokogiri.ts`, so `pnpm parity:test --package nokogiri --missing` lists none of them.

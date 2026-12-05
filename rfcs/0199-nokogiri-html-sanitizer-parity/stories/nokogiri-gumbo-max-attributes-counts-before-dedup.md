@@ -1,13 +1,13 @@
 ---
-title: "nokogiri-gumbo-max-attributes-counts-before-dedup"
+title: "nokogiri: gumbo max_attributes counts tokenizer attributes before dedup"
 status: draft
 updated: 2026-12-04
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
+packages: ["nokogiri"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 100
 priority: null
 pr: null
 claim: null
