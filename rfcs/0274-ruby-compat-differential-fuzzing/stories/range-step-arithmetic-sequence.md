@@ -26,9 +26,13 @@ the range is numeric or beginless with a numeric end
 trails where MRI raises `TypeError: nil can't be coerced into Integer` from the
 arithmetic sequence's `first` (`enumerator.c` `arith_seq_first`). The
 `range-methods` compat-fuzz spec receipts these cases `CONVERGEABLE` to this
-story.
+story, along with `step` and `size` over a Float or Rational endpoint:
+`ruby_num_interval_step_size` (`numeric.c:2798`) and the arithmetic
+sequence's `each` take any Numeric, where `range.ts` reads only Integers and
+answers `nil` for `(Rational(1, 3)...-2.5).size` (MRI: `0`).
 
 ## Acceptance criteria
 
 - [ ] `Enumerator::ArithmeticSequence` is ported (`enumerator.c`), and `Range#step` without a block answers one on the `range_step` numeric arms.
+- [ ] `Range#size` and `Range#step` take Float and Rational endpoints as `range.c` does.
 - [ ] The `range-methods` spec's `CONVERGEABLE range-step-arithmetic-sequence` receipt is removed and the spec matches at seed 5, 2,000 cases.
