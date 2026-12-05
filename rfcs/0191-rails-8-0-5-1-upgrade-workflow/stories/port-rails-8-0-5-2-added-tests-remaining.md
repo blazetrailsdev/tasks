@@ -1,6 +1,6 @@
 ---
 title: "port-rails-8-0-5-2-added-tests-remaining"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0191-rails-8-0-5-1-upgrade-workflow"
 cluster: null

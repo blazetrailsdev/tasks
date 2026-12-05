@@ -1,6 +1,6 @@
 ---
 title: "parity-api-compares-a-fixture-config-root"
-status: draft
+status: closed
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: split premise withdrawn; ceiling lifted and the work shipped in trails#11141"
 ---
 
 ## Context

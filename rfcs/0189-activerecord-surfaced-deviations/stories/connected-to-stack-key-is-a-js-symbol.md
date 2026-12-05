@@ -1,6 +1,6 @@
 ---
 title: "connected-to-stack-key-is-a-js-symbol"
-status: draft
+status: done
 updated: 2026-12-05
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11142
 claim: null
 assignee: null
 blocked-by: null

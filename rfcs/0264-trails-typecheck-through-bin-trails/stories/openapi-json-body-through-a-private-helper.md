@@ -1,6 +1,6 @@
 ---
 title: "openapi-json-body-through-a-private-helper"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0264-trails-typecheck-through-bin-trails"
 cluster: null

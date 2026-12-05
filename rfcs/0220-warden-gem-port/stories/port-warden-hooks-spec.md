@@ -1,7 +1,7 @@
 ---
 title: "Port hooks_spec.rb and authenticated_data_store_spec.rb"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-05
 rfc: "0220-warden-gem-port"
 cluster: warden-specs
 packages: ["warden"]
@@ -9,9 +9,9 @@ deps: ["port-warden-manager"]
 deps-rfc: []
 est-loc: 520
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11144
+claim: "2026-12-05T09:28:04Z"
+assignee: "port-warden-hooks-spec"
 blocked-by: null
 closed-reason: null
 ---

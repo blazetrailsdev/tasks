@@ -1,7 +1,7 @@
 ---
 title: "tab-async-job-adapter-needs-async-context"
 status: ready
-updated: 2026-12-04
+updated: 2026-12-05
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []

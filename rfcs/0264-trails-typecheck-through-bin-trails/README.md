@@ -1,9 +1,9 @@
 ---
 rfc: "0264-trails-typecheck-through-bin-trails"
 title: "Type checking through bin/trails, over a core, a models package and a views package"
-status: active
+status: closed
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-05
 owner: "@deanmarano"
 packages:
   - activerecord-cli

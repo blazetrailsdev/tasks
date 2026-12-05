@@ -1,6 +1,6 @@
 ---
 title: "A conduit worker carries 200-300 MB of old-space garbage between major GCs"
-status: ready
+status: claimed
 updated: 2026-12-05
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T09:33:25Z"
+assignee: "conduit-worker-old-space-garbage-headroom"
 blocked-by: null
 closed-reason: null
 ---

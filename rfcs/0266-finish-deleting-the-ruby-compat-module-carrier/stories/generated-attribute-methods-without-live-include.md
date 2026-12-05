@@ -1,6 +1,6 @@
 ---
 title: "activemodel/activesupport: generated_attribute_methods without live include"
-status: in-progress
+status: done
 updated: 2026-12-05
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: conversion

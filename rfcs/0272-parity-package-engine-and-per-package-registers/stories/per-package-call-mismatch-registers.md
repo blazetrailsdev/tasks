@@ -1,7 +1,7 @@
 ---
 title: "call-mismatches-exclude and -unreviewed shards live in packages/<pkg>/parity/"
-status: ready
-updated: 2026-12-04
+status: claimed
+updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: registers
 packages: [parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-05T09:24:17Z"
+assignee: "parity-eslint-rules-export-as-a-plugin"
 blocked-by: null
 closed-reason: null
 ---
