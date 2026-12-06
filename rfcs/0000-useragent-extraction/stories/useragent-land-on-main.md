@@ -36,9 +36,18 @@ branch:
 Upstream licence: `vendor/useragent/v0.16.11/LICENSE` ("Copyright (c) 2015
 Garry Shutler", MIT).
 
+`useragent-port` (RFC 0262) is deliberately not a `deps` edge, and RFC 0262
+is not in `deps-rfc`. That story is done only when trails#10888 merges, and
+this story exists so the package reaches main before then. It lifts from the
+pinned commit above, which needs nothing from 0262 to be finished.
+
 ## Acceptance criteria
 
-- [ ] `packages/useragent` on main with the branch's `lib/` and `test/` content
+- [ ] `packages/useragent` on main with the `lib/` and `test/` content of
+      `examples/campfire/packages/useragent`, and `vendor/useragent`, as of
+      trails commit `675456291859845be1a6593b558eb74661db8fc1` (the last commit
+      touching either on `campfire-port-mega-997995`, 2026-12-05). If the
+      branch has since changed them, lift its head and say so in the PR body
       (no `dist`, `dist-test`, `node_modules`, `tsbuildinfo`), `package.json`
       `repository.directory` / `homepage` rewritten to `packages/useragent`.
 - [ ] `vendor/useragent/v0.16.11` vendored with its `sources.lock.json` /
@@ -50,7 +59,8 @@ Garry Shutler", MIT).
       fixture, tsconfig references, the website alias.
 - [ ] `packages/useragent/LICENSE` holds the trails MIT notice followed by
       Garry Shutler's copyright and permission notice verbatim from upstream.
-- [ ] the Campfire hand-off is recorded on trails#10888: that branch deletes
+- [ ] the Campfire hand-off is a comment on trails#10888, linked from this
+      story's PR body, stating that the branch deletes
       `examples/campfire/packages/useragent` and its CI/parity rows on its next
       rebase and depends on `@blazetrails/useragent` via `workspace:*`; no
       duplicate copy remains on either side.

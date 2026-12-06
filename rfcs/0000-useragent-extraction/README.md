@@ -52,7 +52,8 @@ Verified on 2026-12-06:
   `UserAgent::Browsers::Base#bot?`
   (`vendor/useragent/v0.16.11/lib/user_agent/browsers/base.rb:67`).
 - The port lives only on branch `campfire-port-mega-997995` (trails#10888):
-  landed by 995e3fbca6, moved under `examples/campfire/packages/useragent` by 6754562918. That branch also vendors `vendor/useragent/v0.16.11` (in
+  landed by 995e3fbca6, moved under `examples/campfire/packages/useragent`
+  by 6754562918. That branch also vendors `vendor/useragent/v0.16.11` (in
   `vendor/sources.lock.json`), maps it in
   `packages/parity/lib/api-compare/config.ts:187` (`APP_GEM_ROOTS`), and
   aliases it at `packages/website/aliases.ts:65`. Main has none of it.
@@ -116,7 +117,10 @@ lands. `useragent-full-parity-enrollment` reaches 100% on `parity:api` and
   `pnpm licenses list` shows another AGPL package in a published
   `@blazetrails` package, `allow-browser-parses-with-ua-parser-js-not-the-useragent-gem` files a story
   for it rather than growing.
-- **A repo-wide licence check:** keeping notices and dependency licences current in CI is RFC 0278 (`0278-third-party-licensing`, story `papers-ci-job`), whose AGPL policy allows `ua-parser-js` only until this RFC's AllowBrowser story lands.
+- **A repo-wide licence check:** keeping notices and dependency licences
+  current in CI is RFC 0278 (`0278-third-party-licensing`, story
+  `papers-ci-job`), whose AGPL policy allows `ua-parser-js` only until this
+  RFC's AllowBrowser story lands.
 - **Extending useragent's bot list:** upstream refuses such patches
   (`base.rb:67-80`); trails mirrors that.
 

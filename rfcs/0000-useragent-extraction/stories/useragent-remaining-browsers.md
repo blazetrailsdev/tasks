@@ -35,6 +35,16 @@ Remaining, under `vendor/useragent/v0.16.11/lib/user_agent/browsers/`:
 `libavformat`, `other`, `playstation`, `podcast_addict`, `vivaldi`,
 `wechat_browser`, `windows_media_player` (`*_user_agent_spec.rb`).
 
+`Browsers::ALL` is `browsers.rb:25-40` (`ALL = [` at `:25`, `].freeze` at
+`:40`), checked against `vendor/useragent/v0.16.11`. The `:22-37` cited by this
+story's RFC 0262 version was wrong.
+
+Sizing: the 12 specs are 1,373 Ruby lines and the eight classes 623. The six
+ported specs came to 1.16× their Ruby size (2,934 → 3,402 lines), so the specs
+are about 1,600 TS lines and the classes about 200. The 900 in the RFC 0262
+version counted the classes and not the specs. The specs translate
+mechanically, as the six ported ones did.
+
 Moved from RFC 0262 by this RFC.
 
 ## Acceptance criteria

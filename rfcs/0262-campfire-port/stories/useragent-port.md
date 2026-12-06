@@ -24,14 +24,13 @@ Rails itself reads this gem: `ActionController::AllowBrowser`'s
 `BrowserBlocker` parses with `UserAgent.parse`
 (`vendor/rails/v8.0.5.2/actionpack/lib/action_controller/metal/allow_browser.rb:89-91`).
 trails parses with ua-parser-js instead, and
-`allow-browser-parses-with-ua-parser-js-not-the-useragent-gem` (now in the `useragent-extraction` RFC) is
-blocked on the operator decision to vendor and port this gem. Approving this
-RFC is that decision; this story unblocks that one.
+`allow-browser-parses-with-ua-parser-js-not-the-useragent-gem` was blocked on the operator decision to vendor and port this gem. Approving
+this RFC was that decision. That story now lives in the `useragent-extraction`
+RFC, which also lands this port on main.
 
 ## Acceptance criteria
 
 - [ ] useragent 0.16.11 vendored, `packages/useragent` created (on main through `useragent-land-on-main`)
-- [ ] `pnpm tasks status-set allow-browser-parses-with-ua-parser-js-not-the-useragent-gem ready` run on merge, with its `blocked-by` cleared
 - [ ] the new package registered as a new package needs (`ci.yml` lanes, the workspace guard fixture, `vendor/sources.ts`)
-- [ ] in scope, with their specs ported and passing: `UserAgent.parse`, `UserAgent::Version`, `UserAgent::Comparable`, operating-system detection, and the browser classes `BrowserBlocker` compares and platform_agent reads (`Chrome`, `Edge`, `Firefox`, `Opera`, `Safari`, `InternetExplorer`, `Webkit`); this is all RFC 0141's `AllowBrowser` story needs
+- [ ] in scope, with their specs ported and passing: `UserAgent.parse`, `UserAgent::Version`, `UserAgent::Comparable`, operating-system detection, and the browser classes `BrowserBlocker` compares and platform_agent reads (`Chrome`, `Edge`, `Gecko`, `InternetExplorer`, `Opera`, `Webkit`; useragent has no `Firefox` or `Safari` class: `Gecko` reports Firefox and `Webkit` reports Safari); this is all the `AllowBrowser` story needs
 - [ ] the remaining browser classes and their specs filed as the follow-up story `useragent-remaining-browsers` (now in the `useragent-extraction` RFC, where `AllowBrowser` does not wait on it but full parity enrollment does)
