@@ -30,7 +30,7 @@ In the `enrollment-all` audit (trailmap `/audits/enrollment-all-20261206T035221Z
 - `xml/pp/node.rb`: `XML::PP::Node#inspect`, `#pretty_print`
 - `html4/element_description.rb`: `HTML4::ElementDescription#inspect`
 
-Depends on `enroll-protocol-free-packages` only for the stale `toHash` tags, which that story deletes.
+Enrolling nokogiri makes six `@missingRailsCall … PERMANENT` tags on `packages/nokogiri/lib/version/info.ts` `toHash` stale (`expand_path`, `join`, `dirname`, `shellescape`, `exist?`, `local`); they are deleted here (`pnpm parity:api:build --package nokogiri` drops them).
 
 ## Acceptance criteria
 
