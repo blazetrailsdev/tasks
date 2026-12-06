@@ -1,7 +1,7 @@
 ---
 title: "jwt: port Claims and the claims/*.rb verifiers"
-status: draft
-updated: 2026-12-01
+status: claimed
+updated: 2026-12-06
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode
 packages: ["jwt"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T20:59:30Z"
+assignee: "jwt-claims-verifiers-port"
 blocked-by: null
 closed-reason: null
 ---

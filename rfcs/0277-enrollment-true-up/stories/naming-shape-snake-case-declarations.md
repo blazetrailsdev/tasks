@@ -1,6 +1,6 @@
 ---
 title: "Declarations spelled snake_case converge to camelCase"
-status: draft
+status: ready
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: null

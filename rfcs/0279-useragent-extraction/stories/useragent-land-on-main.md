@@ -1,6 +1,6 @@
 ---
 title: "useragent: land the port on main at packages/useragent"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0279-useragent-extraction"
 cluster: useragent

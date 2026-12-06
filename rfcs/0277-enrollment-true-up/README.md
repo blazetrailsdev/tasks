@@ -42,7 +42,7 @@ clusters:
   - naming-shape
   - protocol
   - call-args-naming
-priority: 4
+priority: 3
 ---
 
 # RFC 0277 — Enrollment true-up: every package in every parity enrollment list

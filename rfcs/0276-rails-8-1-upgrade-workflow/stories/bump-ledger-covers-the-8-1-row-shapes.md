@@ -1,7 +1,7 @@
 ---
 title: "Bump ledger and dry run cover the 8.1 row shapes: file seeds, param and block skips, test rows, an unfounded @inlinedFrom"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-06
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: entry
 packages: [parity]

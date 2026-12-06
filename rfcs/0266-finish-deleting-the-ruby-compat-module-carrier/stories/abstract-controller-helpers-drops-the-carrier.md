@@ -1,6 +1,6 @@
 ---
 title: "AbstractController::Helpers and its ClassMethods drop the carrier"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

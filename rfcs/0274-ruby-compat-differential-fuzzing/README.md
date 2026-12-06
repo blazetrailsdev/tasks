@@ -1,9 +1,9 @@
 ---
 rfc: "0274-ruby-compat-differential-fuzzing"
 title: "ruby-compat differential fuzzing against MRI"
-status: active
+status: closed
 created: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-06
 owner: "@deanmarano"
 packages:
   - ruby-compat

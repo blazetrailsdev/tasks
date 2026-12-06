@@ -1,6 +1,6 @@
 ---
 title: "Public ivar mirrors become internal or protected"
-status: draft
+status: ready
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: null

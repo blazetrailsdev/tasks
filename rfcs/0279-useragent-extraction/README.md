@@ -14,6 +14,7 @@ packages:
 max-est-loc: 5500 # useragent-land-on-main moves an already-written, already-tested package (1,151 lib + 4,056 test lines) onto main; splitting a package's first landing leaves main with a half-registered package
 clusters:
   - useragent
+priority: 3
 ---
 
 # RFC 0279 — Extract useragent from Campfire, enroll it fully in parity, and replace ua-parser-js in actionpack

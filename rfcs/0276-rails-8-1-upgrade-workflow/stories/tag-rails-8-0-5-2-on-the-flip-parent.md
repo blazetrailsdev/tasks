@@ -1,7 +1,7 @@
 ---
 title: "Tag the last commit on main whose source of truth is Rails v8.0.5.2"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-06
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: flip
 packages: [parity]

@@ -1,6 +1,6 @@
 ---
 title: "papers CI job keeps package notices and dependency licenses current up the dependency chain"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0278-third-party-licensing"
 cluster: papers

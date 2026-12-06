@@ -1,7 +1,7 @@
 ---
 rfc: "0278-third-party-licensing"
 title: "Third-party licensing: notices and dependency licenses kept current by CI"
-status: active
+status: closed
 created: 2026-12-06
 updated: 2026-12-06
 owner: "@deanmarano"

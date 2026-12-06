@@ -1,6 +1,6 @@
 ---
 title: "The playground smoke fails fast on a hung page and uploads a trace"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11198
+claim: "2026-12-06T20:52:04Z"
+assignee: "playground-smoke-bounds-hung-page-calls-and-uploads-trace"
 blocked-by: null
 closed-reason: null
 ---

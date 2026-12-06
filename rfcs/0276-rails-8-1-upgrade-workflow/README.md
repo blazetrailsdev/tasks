@@ -29,6 +29,7 @@ related-rfcs:
   - "0191-rails-8-0-5-1-upgrade-workflow"
   - "0159-versioned-vendor-layout"
   - "0100-package-size-and-publish-shape"
+priority: 4
 ---
 
 # RFC 0276 — Rails 8.1 upgrade workflow

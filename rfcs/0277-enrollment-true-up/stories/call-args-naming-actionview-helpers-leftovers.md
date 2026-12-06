@@ -1,6 +1,6 @@
 ---
 title: "call-args-naming-actionview-helpers-leftovers"
-status: draft
+status: ready
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: null

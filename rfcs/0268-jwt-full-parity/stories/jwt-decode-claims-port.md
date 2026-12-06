@@ -1,7 +1,7 @@
 ---
 title: "jwt: port Decode and JWT.decode; finish jwt_spec, error_spec, signing_algorithm_spec"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-06
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode
 packages: ["jwt"]

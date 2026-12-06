@@ -1,7 +1,7 @@
 ---
 title: "jwt: port JWK core (KeyBase, EC, HMAC, Thumbprint, KidAsKeyDigest), JwkConfiguration and JWA.create_verifiers"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2026-12-06
 rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk
 packages: ["jwt", "ruby-compat"]
