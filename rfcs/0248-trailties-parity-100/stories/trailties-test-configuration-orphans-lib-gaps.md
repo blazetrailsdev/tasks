@@ -1,6 +1,6 @@
 ---
 title: "trailties: port the 4 configuration_test.rb tests blocked on load order and harness gaps"
-status: draft
+status: blocked
 updated: 2026-12-06
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -16,7 +16,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "waits on framework-class-load-hooks-fire-after-app-initializers (operator ruling) for :4397/:4902"
 closed-reason: null
 ---
 

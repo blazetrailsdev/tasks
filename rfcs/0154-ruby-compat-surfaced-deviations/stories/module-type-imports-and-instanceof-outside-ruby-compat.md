@@ -1,7 +1,7 @@
 ---
 title: "No package outside ruby-compat imports Module or checks instanceof Module"
-status: ready
-updated: 2026-10-21
+status: in-progress
+updated: 2026-12-06
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: retire
 packages:
@@ -27,9 +27,9 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: 12
-pr: null
-claim: null
-assignee: null
+pr: trails#11180
+claim: "2026-12-06T02:24:19Z"
+assignee: "module-type-imports-and-instanceof-outside-ruby-compat"
 blocked-by: null
 closed-reason: null
 ---

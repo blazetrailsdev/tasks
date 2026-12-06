@@ -1,7 +1,7 @@
 ---
 title: "trailties: port the 17 unowned configuration_test.rb misses"
-status: ready
-updated: 2026-12-04
+status: in-progress
+updated: 2026-12-06
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11180
+claim: "2026-12-06T02:24:19Z"
+assignee: "module-type-imports-and-instanceof-outside-ruby-compat"
 blocked-by: null
 closed-reason: null
 ---

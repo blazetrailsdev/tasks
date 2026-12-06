@@ -1,6 +1,6 @@
 ---
 title: "unicode-normalize tables.ts has a generator freshness test"
-status: claimed
+status: in-progress
 updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11179
 claim: "2026-12-06T01:49:27Z"
 assignee: "libm-sin-cos-match-glibc"
 blocked-by: null
