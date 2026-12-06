@@ -34,7 +34,7 @@ closed. What remained was held by four stories parked in
 methods defined on a module after it is included. This RFC states that ruling
 as three separate questions with options and files the sites no story covered.
 The operator answered questions 1 and 2 on 2026-12-03 (§ Rulings), and the
-parked stories and the capstone now live here. Question 3 is still open.
+parked stories and the capstone now live here. Question 3 was answered on 2026-12-05.
 
 ## Motivation
 
@@ -177,8 +177,9 @@ exist; this RFC does not restate them.
    - After `routing-url-for-uses-reopenable`:
      `routing-url-for-plain-modules-through-reopenable` (`Routing::UrlFor` and
      actionview's `RoutingUrlFor` carrier).
-5. Still blocked on question 3: `routing-url-for-and-collector-plain-modules`,
-   now holding only `Integration::Runner` and `RoutingAssertions`. Then
+5. Question 3 answered (C, 2026-12-05): `routing-url-for-and-collector-plain-modules`
+   (`Integration::Runner`, `RoutingAssertions`) and
+   `abstract-controller-helpers-drops-the-carrier`. Then
    `delete-ruby-compat-module-class-final`, whose `deps` name every story
    above. With the capstone, rehome in from
    `0154-ruby-compat-surfaced-deviations`:
@@ -291,6 +292,21 @@ Operator, 2026-12-04, with RFC 0275 (reopenable modules):
   `TestFixtures` included into `ActiveSupport::TestCase` later: options (B)
   call-time resolution or (C) a permanent limit.
 
+Operator, 2026-12-05:
+
+- **Question 3: C.** `rbCallSuper` keeps resolving from a seat; it does not
+  resolve at call time for these two sites. `Integration::Runner` and
+  `RoutingAssertions` become plain-object modules. Where the port controls the
+  order (trailties' `test_help`), `TestFixtures` is included into
+  `ActiveSupport::TestCase` before the integration modules are seated, which is
+  the reordering CLAUDE.md already allows. A `TestFixtures` include that
+  happens later than that is not seen by their seated `super`; that is a
+  permanent limit, recorded in CLAUDE.md.
+- **Tail:** `abstract-controller-helpers-drops-the-carrier` files the last
+  `new Module(` sites outside ruby-compat that no story covered.
+  `exception-detailed-message-seated-on-every-entry` is import-cycle work, not
+  carrier removal, and moves to `0154-ruby-compat-surfaced-deviations`.
+
 ## Changelog
 
 - 2026-12-01: initial RFC
@@ -299,3 +315,4 @@ Operator, 2026-12-04, with RFC 0275 (reopenable modules):
 - 2026-12-03: rehomed the five live-include stories in from RFC 0123
 - 2026-12-03: Rollout rewritten for the partial ruling; `LazilyDefineAttributes` is a question 1 site; `Collector` split out; CLAUDE.md story filed
 - 2026-12-04: question 1 amended to the RFC 0275 reopenable mark; `Collector` and `Renderers` move to RFC 0275; question 3 narrows to `Integration::Runner`; `Routing::UrlFor` split into `routing-url-for-plain-modules-through-reopenable`
+- 2026-12-05: question 3 answered (C); `AbstractController::Helpers` filed; `exception-detailed-message-seated-on-every-entry` moved to RFC 0154

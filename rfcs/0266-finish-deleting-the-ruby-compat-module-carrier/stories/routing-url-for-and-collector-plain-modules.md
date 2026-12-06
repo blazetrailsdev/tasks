@@ -29,5 +29,7 @@ What remains here:
 
 ## Acceptance criteria
 
-- `Integration::Runner` and `RoutingAssertions` convert under the operator's answer to RFC 0266 question 3 (B: call-time `super` resolution; C: a permanent limit), and `boot-app-test-help.trails.test.ts` passes.
+- `Integration::Runner` and `RoutingAssertions` are plain-object modules with no `new Module(` or `superMethod(`; their `method_missing` / `respond_to_missing?` `super` is `rbCallSuper`, resolved from a seat (RFC 0266 question 3, option C, 2026-12-05).
+- trailties' `test_help` includes `TestFixtures` into `ActiveSupport::TestCase` before the integration modules are seated, so `boot-app-test-help.trails.test.ts` passes unchanged. If no load order achieves that, the story stops and reports the order it found; it does not skip the test or add call-time resolution.
+- The definition cites the permanent limit (a `TestFixtures` include after seating is not seen) in CLAUDE.md, and the PR adds that CLAUDE.md sentence.
 - `pnpm parity:modules:tighten` lowers the actionpack marks.
