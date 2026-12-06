@@ -2,7 +2,7 @@
 title: "papers CI job keeps package notices and dependency licenses current up the dependency chain"
 status: ready
 updated: 2026-12-06
-rfc: "0000-third-party-licensing"
+rfc: "0278-third-party-licensing"
 cluster: papers
 packages: []
 deps: []

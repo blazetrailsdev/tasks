@@ -1,5 +1,5 @@
 ---
-rfc: "0000-third-party-licensing"
+rfc: "0278-third-party-licensing"
 title: "Third-party licensing: notices and dependency licenses kept current by CI"
 status: active
 created: 2026-12-06
@@ -10,12 +10,7 @@ clusters:
   - papers
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Third-party licensing: notices and dependency licenses kept current by CI
+# RFC 0278 — Third-party licensing: notices and dependency licenses kept current by CI
 
 ## Summary
 
