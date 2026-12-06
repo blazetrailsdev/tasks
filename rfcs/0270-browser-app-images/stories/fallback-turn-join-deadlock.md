@@ -1,6 +1,6 @@
 ---
 title: "Fallback async context: a turn that joins a queued pool task must not hang"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: 2
-pr: null
-claim: null
-assignee: null
+pr: trails#11209
+claim: "2026-12-06T22:24:20Z"
+assignee: "fallback-turn-join-deadlock"
 blocked-by: null
 closed-reason: null
 ---

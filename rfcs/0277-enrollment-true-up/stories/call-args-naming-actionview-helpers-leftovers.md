@@ -1,6 +1,6 @@
 ---
 title: "call-args-naming-actionview-helpers-leftovers"
-status: claimed
+status: blocked
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-06T21:02:13Z"
 assignee: "call-args-naming-actionview-helpers-leftovers"
-blocked-by: null
+blocked-by: "contentTag capture row waits on output-buffer-capture-async-block-converge; merge! row converged in trails#11208"
 closed-reason: null
 ---
 

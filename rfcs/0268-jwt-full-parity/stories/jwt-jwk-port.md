@@ -1,6 +1,6 @@
 ---
 title: "jwt: port JWK core (KeyBase, EC, HMAC, Thumbprint, KidAsKeyDigest), JwkConfiguration and JWA.create_verifiers"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk
