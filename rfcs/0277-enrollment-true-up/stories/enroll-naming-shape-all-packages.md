@@ -25,6 +25,6 @@ Existing debt that the gate will hold from then on (`pnpm parity:api:naming-shap
 
 ## Acceptance criteria
 
-- `enrollment.namingShape` lists every `packages` entry in `parity.config.ts`.
+- `enrollment.namingShape` lists the directory of every `packages` entry in `parity.config.ts` (75 entries in 67 directories, the gate's `DIR_TO_PACKAGES` keys). Directories with no `packages` entry (`parity`, `website`, `trails-tsc`, …) are outside the gate's population.
 - `pnpm parity:api:naming-shape` is green.
-- The debt above is filed per package in each `<package>-surfaced-deviations` bucket, with the `--list` rows (`file:line name → dimension`) in each story body.
+- The debt above is filed as RFC 0277 stories, one per dimension, with the `--list` rows in each body (most packages have no `<package>-surfaced-deviations` bucket).

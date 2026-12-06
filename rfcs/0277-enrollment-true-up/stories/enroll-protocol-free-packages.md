@@ -1,11 +1,10 @@
 ---
-title: "Packages with no protocol rows join both protocol enrollments; nokogiri's stale toHash tags go"
+title: "Packages with no protocol rows join both protocol enrollments"
 status: ready
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: protocol
 packages:
-  - "nokogiri"
   - "parity"
 deps: []
 deps-rfc: []
