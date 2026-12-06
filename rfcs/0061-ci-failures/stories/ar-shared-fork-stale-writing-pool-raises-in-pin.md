@@ -1,7 +1,7 @@
 ---
 title: "ar-shared-fork-stale-writing-pool-raises-in-pin"
 status: ready
-updated: 2026-12-05
+updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

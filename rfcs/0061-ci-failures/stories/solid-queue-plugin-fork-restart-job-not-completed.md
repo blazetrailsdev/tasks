@@ -1,7 +1,7 @@
 ---
 title: "solid-queue-plugin-fork-restart-job-not-completed"
 status: ready
-updated: 2026-12-05
+updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

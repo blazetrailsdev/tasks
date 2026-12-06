@@ -1,7 +1,7 @@
 ---
 title: "ar-shared-fork-remaining-rerun-families"
-status: ready
-updated: 2026-12-05
+status: in-progress
+updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11187
+claim: "2026-12-06T11:24:18Z"
+assignee: "ar-shared-fork-remaining-rerun-families"
 blocked-by: null
 closed-reason: null
 ---
