@@ -1,0 +1,40 @@
+---
+title: "useragent: full parity enrollment at zero debt"
+status: ready
+updated: 2026-12-06
+rfc: "0000-useragent-extraction"
+cluster: useragent
+packages: [useragent, parity]
+deps: [useragent-land-on-main, useragent-remaining-browsers]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`parity.config.ts:111` `enrollment` holds the per-gate package lists
+(`protocolDefinition`, `protocolCall`, `rubyCompatCalls`, `namingShape`,
+`callArgsNaming`); `useragent` is in none of them on main (the package is not
+on main yet). The per-package mark gates (`parity:api:extra:gate`,
+`parity:api:params`, `parity:api:predicates`, `parity:modules`,
+`parity:promises`, the call-mismatch baselines, `rails-private-jsdoc` /
+`unbacked-internal-needs-receipt` enrollment) are enumerated in
+`docs/parity-gates.md`; use that file as the checklist, not this list.
+
+## Acceptance criteria
+
+- [ ] `pnpm parity:api --package useragent` reports 100% (every Ruby
+      method in `vendor/useragent/v0.16.11/lib` matched).
+- [ ] `pnpm parity:test` reports 100% for useragent (every `it` in
+      `vendor/useragent/v0.16.11/spec` matched, assertions included).
+- [ ] `useragent` added to every `enrollment` list in `parity.config.ts` and
+      every enrollment set / mark file named in `docs/parity-gates.md`, each mark
+      at 0, with zero baseline rows and zero `CONVERGEABLE` receipts in the
+      package.
+- [ ] `pnpm parity:changed` green for useragent.
