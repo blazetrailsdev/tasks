@@ -1,9 +1,9 @@
 ---
 rfc: "0276-rails-8-1-upgrade-workflow"
 title: "Rails 8.1 upgrade: v8.0.5.2 to v8.1.4.1 by RFC 0191's procedure, the dependent sources the 8.1 lock moves, and the version scheme"
-status: draft
+status: active
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 owner: "@deanmarano"
 packages:
   - "parity"
