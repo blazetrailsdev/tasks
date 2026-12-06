@@ -1,7 +1,7 @@
 ---
 title: "RFC page: actions (and story action buttons) keep the current tab instead of dropping back to README"
-status: draft
-updated: 2026-12-05
+status: ready
+updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
 packages: []

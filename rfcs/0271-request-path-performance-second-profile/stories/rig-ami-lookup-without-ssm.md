@@ -1,6 +1,6 @@
 ---
 title: "rig.sh resolves the Ubuntu AMI without ssm:GetParameter"
-status: draft
+status: in-progress
 updated: 2026-12-06
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11178
+claim: "2026-12-06T01:50:17Z"
+assignee: "conduit-cpu-per-request-below-rails"
 blocked-by: null
 closed-reason: null
 ---

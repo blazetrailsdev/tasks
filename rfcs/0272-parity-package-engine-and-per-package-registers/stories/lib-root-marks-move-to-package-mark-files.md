@@ -1,7 +1,7 @@
 ---
 title: "lib-root-marks-move-to-package-mark-files"
-status: in-progress
-updated: 2026-12-05
+status: done
+updated: 2026-12-06
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
 packages: []

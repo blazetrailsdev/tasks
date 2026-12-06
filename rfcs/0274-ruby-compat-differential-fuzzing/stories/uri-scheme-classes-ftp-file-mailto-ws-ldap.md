@@ -1,7 +1,7 @@
 ---
 title: "uri-scheme-classes-ftp-file-mailto-ws-ldap"
-status: in-progress
-updated: 2026-12-05
+status: done
+updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "Native-form orphan scan covers members and has a fixture test"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

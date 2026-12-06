@@ -1,7 +1,7 @@
 ---
 title: "Port glibc's s_sin.c so sin/cos match MRI bit for bit"
-status: ready
-updated: 2026-12-05
+status: claimed
+updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T01:49:27Z"
+assignee: "libm-sin-cos-match-glibc"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Seat Warden::Test's Ruby path in warden's generated constants"
-status: in-progress
-updated: 2026-12-05
+status: done
+updated: 2026-12-06
 rfc: "0220-warden-gem-port"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "rails-twin-deploy-lags-trails"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
 packages: []

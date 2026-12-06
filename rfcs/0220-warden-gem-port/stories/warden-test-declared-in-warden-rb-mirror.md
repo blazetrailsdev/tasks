@@ -1,6 +1,6 @@
 ---
 title: "Declare Warden::Test in the warden.rb mirror, not test/helpers.ts"
-status: draft
+status: ready
 updated: 2026-12-06
 rfc: "0220-warden-gem-port"
 cluster: null

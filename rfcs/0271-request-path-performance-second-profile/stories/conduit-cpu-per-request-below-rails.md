@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-06T00:57:27Z"
-assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
+claim: "2026-12-06T01:50:17Z"
+assignee: "conduit-cpu-per-request-below-rails"
 blocked-by: null
 closed-reason: null
 ---

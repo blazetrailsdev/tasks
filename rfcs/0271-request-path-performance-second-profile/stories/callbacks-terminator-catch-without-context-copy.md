@@ -1,6 +1,6 @@
 ---
 title: "The callbacks terminator's catch(:abort) stops copying the async context per callback"
-status: claimed
+status: done
 updated: 2026-12-06
 rfc: "0271-request-path-performance-second-profile"
 cluster: framework
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11177
 claim: "2026-12-06T00:57:27Z"
 assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
 blocked-by: null

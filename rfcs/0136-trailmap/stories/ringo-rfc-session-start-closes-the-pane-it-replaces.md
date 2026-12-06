@@ -1,7 +1,7 @@
 ---
 title: "ringo: an RFC session start under a new session id closes the pane it replaces"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
 packages: []
