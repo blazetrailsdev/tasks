@@ -2,7 +2,7 @@
 title: "Install Exception#detailed_message on every ruby-compat entry point"
 status: blocked
 updated: 2026-12-04
-rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
+rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: [ruby-compat]
 deps:
