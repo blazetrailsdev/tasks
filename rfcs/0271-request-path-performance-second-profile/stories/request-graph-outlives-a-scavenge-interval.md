@@ -1,6 +1,6 @@
 ---
 title: "request-graph-outlives-a-scavenge-interval"
-status: ready
+status: claimed
 updated: 2026-12-06
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T14:24:17Z"
+assignee: "conduit-cpu-per-request-below-rails"
 blocked-by: null
 closed-reason: null
 ---

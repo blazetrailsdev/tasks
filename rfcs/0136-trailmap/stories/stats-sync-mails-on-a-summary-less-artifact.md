@@ -1,6 +1,6 @@
 ---
 title: "Stats sync reports a post-#9743 artifact with no package summary, instead of only logging it"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null

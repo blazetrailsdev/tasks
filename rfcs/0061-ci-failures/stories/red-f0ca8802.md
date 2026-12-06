@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks failing on main @f0ca8802"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
