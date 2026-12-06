@@ -1,14 +1,17 @@
 ---
-title: "trailties-test-configuration-orphans-lib-gaps"
+title: "trailties: port the 4 configuration_test.rb tests blocked on load order and harness gaps"
 status: draft
 updated: 2026-12-06
 rfc: "0248-trailties-parity-100"
 cluster: null
-packages: []
+packages:
+  - trailties
+  - actionpack
+  - activesupport
 deps:
   - framework-class-load-hooks-fire-after-app-initializers
 deps-rfc: []
-est-loc: null
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -19,12 +22,35 @@ closed-reason: null
 
 ## Context
 
-Left over from `trailties-test-configuration-orphans`: four `vendor/rails/v8.0.5.2/railties/test/application/configuration_test.rb` tests that were ported into `packages/trailties/test/application/configuration.test.ts` and failed on lib behaviour, so they were not shipped.
+Left over from `trailties-test-configuration-orphans` (trails#11180). Each of these
+`vendor/rails/v8.0.5.2/railties/test/application/configuration_test.rb` tests was ported
+into `packages/trailties/test/application/configuration.test.ts`, run, and pulled because
+it fails on a concrete cause outside the test:
 
-- `:816` "Use key_generator when secret_key_base is set": `MessageVerifier.new(app.key_generator.generate_key("signed cookie")).verify(body)` raises "Unsupported serialization format". The signed cookie jar (`actionpack/lib/action-dispatch/middleware/cookies.ts` `SignedKeyRotatingCookieJar#commit`) and a default `MessageVerifier` disagree on serializer and/or purpose metadata under `make_basic_app`, which has no `load_defaults`.
-- `:4397` "ParamsWrapper is enabled in an upgrade and uses JSON as the format": a `config/initializers/new_framework_defaults_7_0.ts` setting `wrapParametersByDefault = true` arrives after `ActionController::Base`'s on_load hook has already read it (`trailties/lib/trailties/action-controller.ts:128`), so `_wrapperOptions.format` stays `[]`. Probably the same root cause as `framework-class-load-hooks-fire-after-app-initializers`.
-- `:4501` "config.active_support.cache_format_version affects Rails.cache when set in an environment file (or earlier)": `Trails.cache.coder` is not the `Coder` a `NullStore.new` builds, so the env-file `cacheFormatVersion = 7.0` is not applied before the cache is built.
-- `:4902` "new Active Record connection adapters can be registered as aliases in application initializers": with a `config/database.ts` naming adapter `potato`, `ActiveRecord::Base.lease_connection.pool.db_config.adapter` reads `sqlite3`. Check whether the isolation harness overrides the database config.
+- `:4397` "ParamsWrapper is enabled in an upgrade and uses JSON as the format":
+  `ActionController::Base`'s `on_load` hook (`trailties/lib/trailties/action-controller.ts:128`,
+  Rails `action_controller/railtie.rb:77`) runs before `config/initializers/new_framework_defaults_7_0.ts`,
+  so `wrapParametersByDefault = true` is read too late and `_wrapperOptions.format` is `[]`.
+  Blocked on `framework-class-load-hooks-fire-after-app-initializers`.
+- `:4902` "new Active Record connection adapters can be registered as aliases in application
+  initializers": raises "Database configuration specifies nonexistent 'potato' adapter" because
+  the connection is resolved before `config/initializers/*` registers the alias. Rails resolves it
+  lazily on first `lease_connection`. Same blocker. Note the test also needs
+  `t.switchEnv("DATABASE_URL", undefined, ...)`: the describe's `useInMemoryDatabaseUrl()` sets a URL
+  Rails' isolation tests do not.
+- `:4501` "config.active_support.cache_format_version affects Rails.cache when set in an environment
+  file (or earlier)": the isolation harness sets `cacheStore = ":memory_store"`
+  (`packages/trailties/test/support/isolation/abstract-unit.ts:183`) where Rails sets
+  `:mem_cache_store` (`railties/test/isolation/abstract_unit.rb:144`). MemoryStore's DupCoder can
+  never equal `NullStore.new`'s coder. Converge the harness to `:mem_cache_store`, which needs a
+  check that every isolated test still boots without a memcached server.
+- `:816` "Use key_generator when secret_key_base is set": the signed cookie written by
+  `SignedKeyRotatingCookieJar#commit` (`actionpack/lib/action-dispatch/middleware/cookies.ts`)
+  does not verify with `new MessageVerifier(app.keyGenerator().generateKey("signed cookie"))`.
+  The verifier raises "Unsupported serialization format". Under `make_basic_app` (no
+  `load_defaults`) the cookie serializer and the verifier's default serializer disagree, or
+  purpose metadata is embedded. Compare with `cookies.rb` `SerializedCookieJars` and
+  `messages/serializer_with_fallback.rb`.
 
 ## Acceptance criteria
 
