@@ -114,8 +114,9 @@ lands. `useragent-full-parity-enrollment` reaches 100% on `parity:api` and
 - **platform_agent:** depends on useragent, stays in Campfire (RFC 0262).
 - **Other AGPL in the graph:** this RFC removes ua-parser-js; if
   `pnpm licenses list` shows another AGPL package in a published
-  `@blazetrails` package, `allow-browser-converges-on-useragent` files a story
+  `@blazetrails` package, `allow-browser-parses-with-ua-parser-js-not-the-useragent-gem` files a story
   for it rather than growing.
+- **A repo-wide licence check:** keeping notices and dependency licences current in CI is RFC 0278 (`0278-third-party-licensing`, story `papers-ci-job`), whose AGPL policy allows `ua-parser-js` only until this RFC's AllowBrowser story lands.
 - **Extending useragent's bot list:** upstream refuses such patches
   (`base.rb:67-80`); trails mirrors that.
 
@@ -161,3 +162,7 @@ lands. `useragent-full-parity-enrollment` reaches 100% on `parity:api` and
 
 None. The extraction target (`packages/`), the ordering, and the Campfire
 hand-off are decided above.
+
+## Changelog
+
+- 2026-12-06: initial RFC; folds in `allow-browser-parses-with-ua-parser-js-not-the-useragent-gem` (from RFC 0141) and `useragent-remaining-browsers` (from RFC 0262)

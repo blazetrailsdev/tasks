@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`parity.config.ts:111` `enrollment` holds the per-gate package lists
+`parity.config.ts:112` `enrollment` holds the per-gate package lists
 (`protocolDefinition`, `protocolCall`, `rubyCompatCalls`, `namingShape`,
 `callArgsNaming`); `useragent` is in none of them on main (the package is not
 on main yet). The per-package mark gates (`parity:api:extra:gate`,
