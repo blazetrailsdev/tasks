@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: SAX Document/Parser names; SyntaxErrors extend Nokogiri::SyntaxError"
-status: ready
-updated: 2026-12-05
+status: in-progress
+updated: 2026-12-06
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11190
+claim: "2026-12-06T15:24:18Z"
+assignee: "nokogiri-html5-node-prepended-onto-xml-node"
 blocked-by: null
 closed-reason: null
 ---

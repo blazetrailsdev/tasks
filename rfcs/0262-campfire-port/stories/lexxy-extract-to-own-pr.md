@@ -1,6 +1,6 @@
 ---
 title: "lexxy: ship packages/lexxy in its own PR from main"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0262-campfire-port"
 cluster: campfire-deps
