@@ -1,6 +1,6 @@
 ---
 title: "unicode-normalize tables.ts has a generator freshness test"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null

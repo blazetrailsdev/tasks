@@ -1,6 +1,6 @@
 ---
 title: "promise-count-drop-legacy-mark-fallback"
-status: ready
+status: done
 updated: 2026-12-06
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11181
+claim: "2026-12-06T03:08:12Z"
+assignee: "promise-count-drop-legacy-mark-fallback"
 blocked-by: null
 closed-reason: null
 ---

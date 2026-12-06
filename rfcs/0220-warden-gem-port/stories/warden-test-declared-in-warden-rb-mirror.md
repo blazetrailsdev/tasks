@@ -1,6 +1,6 @@
 ---
 title: "Declare Warden::Test in the warden.rb mirror, not test/helpers.ts"
-status: ready
+status: claimed
 updated: 2026-12-06
 rfc: "0220-warden-gem-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T03:24:17Z"
+assignee: "warden-test-declared-in-warden-rb-mirror"
 blocked-by: null
 closed-reason: null
 ---

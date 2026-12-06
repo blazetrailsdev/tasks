@@ -1,6 +1,6 @@
 ---
 title: "Re-bench trails against Rails after the second-profile fixes land"
-status: claimed
+status: ready
 updated: 2026-12-06
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
@@ -17,8 +17,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: "2026-12-06T01:50:17Z"
-assignee: "conduit-cpu-per-request-below-rails"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

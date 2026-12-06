@@ -1,6 +1,6 @@
 ---
 title: "rig.sh resolves the Ubuntu AMI without ssm:GetParameter"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

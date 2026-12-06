@@ -1,6 +1,6 @@
 ---
 title: "Port glibc's s_sin.c so sin/cos match MRI bit for bit"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
