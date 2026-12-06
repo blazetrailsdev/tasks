@@ -1,6 +1,6 @@
 ---
 title: "RFC page: actions (and story action buttons) keep the current tab instead of dropping back to README"
-status: ready
+status: done
 updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#256
+claim: "2026-12-06T13:24:08Z"
+assignee: "example-app-typecheck-without-skiplibcheck"
 blocked-by: null
 closed-reason: null
 ---

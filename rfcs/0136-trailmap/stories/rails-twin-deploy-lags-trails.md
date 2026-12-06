@@ -1,6 +1,6 @@
 ---
 title: "rails-twin-deploy-lags-trails"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#257
+claim: "2026-12-06T13:24:08Z"
+assignee: "example-app-typecheck-without-skiplibcheck"
 blocked-by: null
 closed-reason: null
 ---

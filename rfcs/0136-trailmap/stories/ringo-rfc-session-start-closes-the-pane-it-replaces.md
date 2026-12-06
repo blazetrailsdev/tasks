@@ -1,6 +1,6 @@
 ---
 title: "ringo: an RFC session start under a new session id closes the pane it replaces"
-status: ready
+status: blocked
 updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "fix done on btwebooks branch trailmap-deploy-script-and-rfc-restart (c8c6a49), unpushed; mark done once ringo deploys it"
 closed-reason: null
 ---
 

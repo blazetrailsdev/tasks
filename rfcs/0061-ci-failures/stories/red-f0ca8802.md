@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks failing on main @f0ca8802"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11189
+claim: "2026-12-06T13:17:36Z"
+assignee: "red-f0ca8802"
 blocked-by: null
 closed-reason: null
 ---
