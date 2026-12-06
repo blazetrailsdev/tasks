@@ -1,9 +1,9 @@
 ---
 rfc: "0268-jwt-full-parity"
 title: "jwt: full API and test parity with ruby-jwt 3.3.1"
-status: draft
+status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 owner: "@deanmarano"
 packages:
   - "jwt"
