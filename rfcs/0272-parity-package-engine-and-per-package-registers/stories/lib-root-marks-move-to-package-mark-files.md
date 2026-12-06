@@ -1,6 +1,6 @@
 ---
 title: "lib-root-marks-move-to-package-mark-files"
-status: ready
+status: in-progress
 updated: 2026-12-05
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11174
+claim: "2026-12-05T23:24:19Z"
+assignee: "lib-root-marks-move-to-package-mark-files"
 blocked-by: null
 closed-reason: null
 ---
