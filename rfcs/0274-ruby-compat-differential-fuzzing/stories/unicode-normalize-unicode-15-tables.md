@@ -1,7 +1,7 @@
 ---
 title: "String#unicode_normalize normalizes with MRI's Unicode 15.0 tables"
-status: ready
-updated: 2026-12-05
+status: in-progress
+updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11175
+claim: "2026-12-06T00:24:18Z"
+assignee: "unicode-normalize-unicode-15-tables"
 blocked-by: null
 closed-reason: null
 ---

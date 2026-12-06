@@ -1,7 +1,7 @@
 ---
 title: "promise-count-drop-legacy-mark-fallback"
-status: draft
-updated: 2026-12-05
+status: ready
+updated: 2026-12-06
 rfc: "0272-parity-package-engine-and-per-package-registers"
 cluster: null
 packages: []

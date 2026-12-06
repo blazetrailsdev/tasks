@@ -1,7 +1,7 @@
 ---
 title: "conduit-cpu-per-request-below-rails"
-status: ready
-updated: 2026-12-05
+status: claimed
+updated: 2026-12-06
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T00:57:27Z"
+assignee: "callbacks-catch-frame-per-run-callbacks-measurement"
 blocked-by: null
 closed-reason: null
 ---

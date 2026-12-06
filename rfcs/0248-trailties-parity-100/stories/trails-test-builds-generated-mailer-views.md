@@ -1,7 +1,7 @@
 ---
 title: "bin/trails test runs before freshly generated views are built"
-status: in-progress
-updated: 2026-12-05
+status: done
+updated: 2026-12-06
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
