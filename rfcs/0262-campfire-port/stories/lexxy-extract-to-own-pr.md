@@ -1,7 +1,7 @@
 ---
 title: "lexxy: ship packages/lexxy in its own PR from main"
-status: draft
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-06
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: ["lexxy", "actiontext"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11185
+claim: "2026-12-06T05:12:07Z"
+assignee: "lexxy-extract-to-own-pr"
 blocked-by: null
 closed-reason: null
 ---

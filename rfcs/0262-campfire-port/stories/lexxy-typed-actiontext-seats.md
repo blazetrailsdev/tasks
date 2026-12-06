@@ -1,6 +1,6 @@
 ---
 title: "lexxy-typed-actiontext-seats"
-status: draft
+status: closed
 updated: 2026-12-06
 rfc: "0262-campfire-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Converged in trails#11185: lexxy reads the typed actiontext seats directly."
 ---
 
 ## Context

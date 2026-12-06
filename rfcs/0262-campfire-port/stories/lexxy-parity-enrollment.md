@@ -1,7 +1,7 @@
 ---
 title: "lexxy: enroll in the parity gates"
-status: draft
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-06
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: ["lexxy", "parity"]
@@ -9,9 +9,9 @@ deps: ["lexxy-extract-to-own-pr"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11185
+claim: "2026-12-06T05:12:10Z"
+assignee: "lexxy-parity-enrollment"
 blocked-by: null
 closed-reason: null
 ---
