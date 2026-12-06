@@ -124,9 +124,13 @@ byte for byte.
 
 `useragent` is also what Rails' `AllowBrowser` parses with
 (`actionpack/lib/action_controller/metal/allow_browser.rb:89-91`). trails uses
-ua-parser-js there, and `allow-browser-parses-with-ua-parser-js-not-the-useragent-gem`
-(RFC 0141) is blocked on the operator decision to vendor and port the gem.
-Approving this RFC makes that decision, and `useragent-port` unblocks it.
+ua-parser-js there. Approving this RFC was the operator decision to vendor and
+port the gem, and `useragent-port` wrote the port. The `useragent-extraction`
+RFC owns everything after that: landing the package on main at
+`packages/useragent`, `useragent-remaining-browsers`, and the `AllowBrowser`
+convergence (`allow-browser-parses-with-ua-parser-js-not-the-useragent-gem`).
+Campfire consumes that copy rather than keeping its own under
+`examples/campfire/packages`.
 
 Every new package is vendored in `vendor/sources.ts` and registered the way a
 new package must be (`ci.yml` lanes, the workspace guard fixture).
