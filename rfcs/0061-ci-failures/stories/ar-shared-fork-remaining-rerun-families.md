@@ -1,6 +1,6 @@
 ---
 title: "ar-shared-fork-remaining-rerun-families"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null

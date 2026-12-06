@@ -1,6 +1,6 @@
 ---
 title: "actionview helpers/tags/* spell Rails' argument identifiers"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming

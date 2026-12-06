@@ -1,6 +1,6 @@
 ---
 title: "Packages with no protocol rows join both protocol enrollments"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: protocol

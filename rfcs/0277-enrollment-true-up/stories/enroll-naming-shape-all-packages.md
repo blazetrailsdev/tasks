@@ -1,6 +1,6 @@
 ---
 title: "Every package is enrolled in the naming-shape gate"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: naming-shape

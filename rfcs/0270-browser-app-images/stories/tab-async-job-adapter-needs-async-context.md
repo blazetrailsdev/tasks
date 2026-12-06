@@ -1,6 +1,6 @@
 ---
 title: "tab-async-job-adapter-needs-async-context"
-status: claimed
+status: in-progress
 updated: 2026-12-06
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11188
 claim: "2026-12-06T04:24:19Z"
 assignee: "tab-async-job-adapter-needs-async-context"
 blocked-by: null
