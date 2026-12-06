@@ -1,6 +1,6 @@
 ---
 title: "papers CI job keeps package notices and dependency licenses current up the dependency chain"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0278-third-party-licensing"
 cluster: papers
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11194
+claim: "2026-12-06T18:02:29Z"
+assignee: "papers-ci-job"
 blocked-by: null
 ---
 

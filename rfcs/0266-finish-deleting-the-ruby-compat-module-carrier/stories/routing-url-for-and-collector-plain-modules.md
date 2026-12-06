@@ -1,6 +1,6 @@
 ---
 title: "Integration::Runner and RoutingAssertions become plain modules, with TestFixtures included before they are seated"
-status: claimed
+status: blocked
 updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-06T17:41:36Z"
 assignee: "routing-url-for-and-collector-plain-modules"
-blocked-by: null
+blocked-by: "boot-app-test-help.trails.test.ts statically imports @blazetrails/actionpack/testing (include(IntegrationTest, Runner) seats at module eval) before its beforeAll imports test-help (include(TestCase, TestFixtures)); no port-controlled order puts TestFixtures first, so seated super misses TestFixtures#method_missing (this.posts). Needs operator decision: reorder the test's imports or accept the limit. WIP on branch routing-url-for-and-collector-plain-modules-e2ad."
 closed-reason: null
 ---
 

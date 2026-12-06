@@ -1,6 +1,6 @@
 ---
 title: "actionview lookup, renderer and template spell Rails' argument identifiers; actionview enrolls"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
@@ -11,9 +11,9 @@ deps: ["call-args-naming-actionview-helpers-tags", "call-args-naming-actionview-
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11196
+claim: "2026-12-06T18:24:20Z"
+assignee: "call-args-naming-actionview-lookup-renderer-template"
 blocked-by: null
 closed-reason: null
 ---
