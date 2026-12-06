@@ -1,14 +1,14 @@
 ---
 title: "The playground smoke fails fast on a hung page and uploads a trace"
-status: draft
-updated: 2026-12-05
+status: ready
+updated: 2026-12-06
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null
