@@ -127,6 +127,9 @@ byte for byte.
 ua-parser-js there, and `allow-browser-parses-with-ua-parser-js-not-the-useragent-gem`
 (RFC 0141) is blocked on the operator decision to vendor and port the gem.
 Approving this RFC makes that decision, and `useragent-port` unblocks it.
+The `useragent-extraction` RFC now owns that story, `useragent-remaining-browsers`,
+and the package's landing on main at `packages/useragent`; Campfire consumes
+that copy rather than keeping its own under `examples/campfire/packages`.
 
 Every new package is vendored in `vendor/sources.ts` and registered the way a
 new package must be (`ci.yml` lanes, the workspace guard fixture).
