@@ -1,7 +1,7 @@
 ---
 title: "LazilyDefineAttributes defines its accessors before it is included"
-status: blocked
-updated: 2026-12-05
+status: ready
+updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: needs-ruling
 packages: [activemodel]
@@ -14,10 +14,10 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: trails#11136
-claim: "2026-12-05T04:02:44Z"
-assignee: "abstract-controller-rendering-drops-the-carrier"
-blocked-by: "needs live-include-module-sites-after-module-super-conversion: written through to the model prototype, the eager accessor shadows ActiveRecord's GeneratedAttributeMethods carrier (trailties loading.test.ts 'validates_acceptance_of' column title read null), until AR's generated module also writes through"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

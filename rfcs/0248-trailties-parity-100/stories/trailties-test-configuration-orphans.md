@@ -1,6 +1,6 @@
 ---
 title: "trailties: port the 17 unowned configuration_test.rb misses"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0248-trailties-parity-100"
 cluster: test-ports

@@ -1,6 +1,6 @@
 ---
 title: "No package outside ruby-compat imports Module or checks instanceof Module"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: retire

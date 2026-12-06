@@ -1,6 +1,6 @@
 ---
 title: "Every package is enrolled in the naming-shape gate"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: naming-shape
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11183
+claim: "2026-12-06T04:09:30Z"
+assignee: "enroll-naming-shape-all-packages"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Integration::Runner and RoutingAssertions reach a later-included TestFixtures (RFC 0266 question 3)"
-status: blocked
-updated: 2026-12-05
+status: ready
+updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: "2026-10-28T17:49:26Z"
-assignee: "routing-url-for-and-collector-plain-modules"
-blocked-by: "RFC 0266 open question 3 (B: rbCallSuper resolves at call time, or C: permanent limit) is still unanswered; it now gates only Integration::Runner and RoutingAssertions (on trails origin/main 2026-12-04: integration.ts:598 Runner and testing/assertions/routing.ts:429 RoutingAssertions are new Module carriers with superMethod reads). The Collector and RoutingUrlFor railtie sites moved to collector-mime-methods-use-reopenable (done) and routing-url-for-plain-modules-through-reopenable."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

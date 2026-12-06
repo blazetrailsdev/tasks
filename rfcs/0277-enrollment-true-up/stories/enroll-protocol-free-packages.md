@@ -1,6 +1,6 @@
 ---
 title: "Packages with no protocol rows join both protocol enrollments"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: protocol
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11183
+claim: "2026-12-06T04:09:34Z"
+assignee: "enroll-protocol-free-packages"
 blocked-by: null
 closed-reason: null
 ---
