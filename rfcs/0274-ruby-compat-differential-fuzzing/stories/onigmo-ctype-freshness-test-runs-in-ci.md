@@ -1,6 +1,6 @@
 ---
 title: "onigmo-ctype-freshness-test-runs-in-ci"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11192
+claim: "2026-12-06T17:34:32Z"
+assignee: "onigmo-ctype-freshness-test-runs-in-ci"
 blocked-by: null
 closed-reason: null
 ---

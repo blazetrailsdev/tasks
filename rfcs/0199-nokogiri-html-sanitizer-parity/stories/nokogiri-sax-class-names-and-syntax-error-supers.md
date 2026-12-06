@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: SAX Document/Parser names; SyntaxErrors extend Nokogiri::SyntaxError"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

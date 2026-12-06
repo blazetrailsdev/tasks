@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-document-rb-1-remainder-2"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

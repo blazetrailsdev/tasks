@@ -1,7 +1,7 @@
 ---
 title: "AllowBrowser parses with ua-parser-js, not the useragent gem Rails uses"
 status: ready
-updated: 2026-12-06
+updated: 2026-12-01
 rfc: "0279-useragent-extraction"
 cluster: useragent
 packages: [actionpack]

@@ -1,6 +1,6 @@
 ---
 title: "Integration::Runner and RoutingAssertions become plain modules, with TestFixtures included before they are seated"
-status: ready
+status: claimed
 updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T17:41:36Z"
+assignee: "routing-url-for-and-collector-plain-modules"
 blocked-by: null
 closed-reason: null
 ---

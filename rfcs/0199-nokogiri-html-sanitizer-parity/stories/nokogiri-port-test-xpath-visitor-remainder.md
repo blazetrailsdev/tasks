@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: test_xpath_visitor.rb remaining examples and describe placement"
-status: in-progress
+status: done
 updated: 2026-12-06
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

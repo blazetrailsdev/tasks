@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-server-restart-tmp-restart"
 status: ready
-updated: 2026-12-04
+updated: 2026-12-06
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

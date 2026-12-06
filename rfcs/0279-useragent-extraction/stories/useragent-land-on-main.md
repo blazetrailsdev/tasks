@@ -1,6 +1,6 @@
 ---
 title: "useragent: land the port on main at packages/useragent"
-status: ready
+status: claimed
 updated: 2026-12-06
 rfc: "0279-useragent-extraction"
 cluster: useragent
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 5400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T17:34:43Z"
+assignee: "useragent-land-on-main"
 blocked-by: null
 closed-reason: null
 ---
