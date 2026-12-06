@@ -1,6 +1,6 @@
 ---
 title: "unicode-normalize freshness test fails instead of skipping, and runs on generator-only PRs"
-status: draft
+status: ready
 updated: 2026-12-06
 rfc: "0274-ruby-compat-differential-fuzzing"
 cluster: null
