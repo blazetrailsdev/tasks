@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore#rescue_error_with and RedisCacheStore#failsafe match client errors by message and name, not class"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-06
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

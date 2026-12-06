@@ -1,6 +1,6 @@
 ---
 title: "thor and rake spell Rails' argument identifiers and enroll"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
@@ -12,9 +12,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11204
+claim: "2026-12-06T21:02:23Z"
+assignee: "call-args-naming-thor-rake"
 blocked-by: null
 closed-reason: null
 ---

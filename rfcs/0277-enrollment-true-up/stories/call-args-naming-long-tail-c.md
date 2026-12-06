@@ -1,6 +1,6 @@
 ---
 title: "rqrcode-core, chunky-png, jwt, web-push, fugit and addressable spell Rails' argument identifiers and enroll"
-status: ready
+status: claimed
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
@@ -17,8 +17,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-06T21:02:13Z"
+assignee: "call-args-naming-actionview-helpers-leftovers"
 blocked-by: null
 closed-reason: null
 ---

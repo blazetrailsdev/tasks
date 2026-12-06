@@ -1,7 +1,7 @@
 ---
 title: "active-support.ts scores as no-counterpart instead of active_support.rb"
-status: draft
-updated: 2026-11-16
+status: ready
+updated: 2026-12-06
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

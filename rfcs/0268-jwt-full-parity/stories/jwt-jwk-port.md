@@ -1,6 +1,6 @@
 ---
 title: "jwt: port JWK core (KeyBase, EC, HMAC, Thumbprint, KidAsKeyDigest), JwkConfiguration and JWA.create_verifiers"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11207
+claim: "2026-12-06T21:24:19Z"
+assignee: "jwt-jwk-port"
 blocked-by: null
 closed-reason: null
 ---

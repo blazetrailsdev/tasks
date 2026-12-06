@@ -1,6 +1,6 @@
 ---
 title: "AllowBrowser parses with ua-parser-js, not the useragent gem Rails uses"
-status: claimed
+status: done
 updated: 2026-12-06
 rfc: "0279-useragent-extraction"
 cluster: useragent
@@ -9,7 +9,7 @@ deps: [useragent-land-on-main]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11200
 claim: "2026-12-06T20:51:09Z"
 assignee: "allow-browser-parses-with-ua-parser-js-not-the-useragent-gem"
 blocked-by: null
