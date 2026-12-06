@@ -1,7 +1,7 @@
 ---
 title: "ringo: handlers that act on any HTTP method check it, so a GET never writes"
-status: in-progress
-updated: 2026-12-05
+status: done
+updated: 2026-12-06
 rfc: "0136-trailmap"
 cluster: null
 packages: []

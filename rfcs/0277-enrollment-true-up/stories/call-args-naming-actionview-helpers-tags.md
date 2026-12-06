@@ -1,6 +1,6 @@
 ---
 title: "actionview helpers/tags/* spell Rails' argument identifiers"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
@@ -11,9 +11,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11186
+claim: "2026-12-06T10:24:21Z"
+assignee: "call-args-naming-actionview-helpers"
 blocked-by: null
 closed-reason: null
 ---

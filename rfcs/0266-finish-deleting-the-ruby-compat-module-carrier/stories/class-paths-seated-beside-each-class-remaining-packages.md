@@ -1,7 +1,7 @@
 ---
 title: "class-paths-seated-beside-each-class-remaining-packages"
-status: in-progress
-updated: 2026-12-05
+status: done
+updated: 2026-12-06
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: []
