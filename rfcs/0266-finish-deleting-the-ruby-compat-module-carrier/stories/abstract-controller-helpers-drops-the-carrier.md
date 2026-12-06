@@ -22,6 +22,6 @@ On trails main (2026-12-05) the only `new Module(` sites left outside ruby-compa
 
 ## Acceptance criteria
 
-- [ ] `Helpers` and `ClassMethods` are plain-object modules (`Helpers` extended with `Concern`), with no `new Module(` or `superMethod(` in `helpers.ts`; each `super` is inlined with `@inlinedFrom` or written `rbCallSuper`.
-- [ ] If a member turns out to be defined on either module after it is included, the site is handled under RFC 0266's rulings (one owner: reopenable mark per the amended question 1; many includers: RFC 0275), and the PR body says which.
+- [ ] `Helpers` and `ClassMethods` are plain-object modules; `Helpers` keeps `extend(Helpers, Concern)` as the port does today (`helpers.ts:248`; Rails `extend ActiveSupport::Concern`, `vendor/rails/v8.0.5.2/actionpack/lib/abstract_controller/helpers.rb:10`), the same shape the other converted Concern modules use, with no `new Module(` or `superMethod(` in `helpers.ts`; each `super` is inlined with `@inlinedFrom` or written `rbCallSuper`.
+- [ ] This story assumes nothing is defined on either module after it is included; `ready` and `est-loc: 150` hold only under that assumption. If the conversion finds a late definition, the story stops, files a follow-up under RFC 0266's rulings (one owner: the reopenable mark per amended question 1; many includers: RFC 0275) with the RFC 0275 mechanism story as its dep, and does not work around it.
 - [ ] actionpack's helpers tests pass unchanged, and `pnpm parity:modules:tighten` lowers actionpack's marks.

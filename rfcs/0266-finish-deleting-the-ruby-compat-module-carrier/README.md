@@ -49,17 +49,18 @@ Counted in `packages/*/lib` outside ruby-compat on trails `b93373ccb0`:
 On 2026-10-21 the first two were 123 and 146. The carrier itself is a 598-line
 class (`packages/ruby-compat/lib/include.ts:217-814`).
 
-Who held what when this RFC was written (all five 0123 stories now live here; see § Rollout for their state):
+Who holds what (the five 0123 stories now live here; State is the ruling each waited on; see § Rollout for order):
 
-| Story                                                           | RFC         | State                                                              | Sites                                                                                                                                                                                            |
-| --------------------------------------------------------------- | ----------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `live-include-module-sites-after-module-super-conversion`       | 0123 → 0266 | blocked on the ruling                                              | activerecord's `GeneratedAttributeMethods`, `GeneratedAssociationMethods`, `GeneratedRelationMethods`, `EnumMethods`, store accessors, `Marshalling::Methods`, the encrypted-attribute accessors |
-| `generated-attribute-methods-without-live-include`              | 0123 → 0266 | blocked on the ruling (trails#9056: an includer list is ruled out) | ActiveModel's and `CurrentAttributes`' `generated_attribute_methods`                                                                                                                             |
-| `actionpack-renderers-and-rendering-chain-without-live-include` | 0123 → 0266 | blocked on the ruling                                              | `Renderers`, `All`, both `Rendering` modules, `ApiRendering`                                                                                                                                     |
-| `routing-url-for-and-collector-plain-modules`                   | 0123 → 0266 | blocked on the ruling                                              | `Routing::UrlFor`, `Collector`, `Integration::Runner`, `RoutingAssertions`                                                                                                                       |
-| `delete-ruby-compat-module-class-final`                         | 0123 → 0266 | blocked on the four above                                          | the class, Marshal, `rbModConstSet`, ruby-compat's own tests                                                                                                                                     |
-| none                                                            |             |                                                                    | actionview's `Layouts`, `LayoutConditions`, `Rendering`, `LookupContext::Accessors`                                                                                                              |
-| none                                                            |             |                                                                    | four `Module` subclasses with no live include                                                                                                                                                    |
+| Story                                                              | RFC         | State                                                         | Sites                                                                                                                                                                                            |
+| ------------------------------------------------------------------ | ----------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `live-include-module-sites-after-module-super-conversion`          | 0123 → 0266 | question 1 / 2 (answered)                                     | activerecord's `GeneratedAttributeMethods`, `GeneratedAssociationMethods`, `GeneratedRelationMethods`, `EnumMethods`, store accessors, `Marshalling::Methods`, the encrypted-attribute accessors |
+| `generated-attribute-methods-without-live-include`                 | 0123 → 0266 | question 1 (answered; trails#9056 ruled out an includer list) | ActiveModel's and `CurrentAttributes`' `generated_attribute_methods`                                                                                                                             |
+| `actionpack-renderers-and-rendering-chain-without-live-include`    | 0123 → 0266 | question 1 / 2 (answered)                                     | `Renderers`, `All`, both `Rendering` modules, `ApiRendering`                                                                                                                                     |
+| `routing-url-for-and-collector-plain-modules`                      | 0123 → 0266 | question 3 (answered C, 2026-12-05)                           | `Integration::Runner`, `RoutingAssertions` (`Routing::UrlFor` and `Collector` split out)                                                                                                         |
+| `delete-ruby-compat-module-class-final`                            | 0123 → 0266 | gated by its `deps`                                           | the class, Marshal, `rbModConstSet`, ruby-compat's own tests                                                                                                                                     |
+| none                                                               |             |                                                               | actionview's `Layouts`, `LayoutConditions`, `Rendering`, `LookupContext::Accessors`                                                                                                              |
+| none                                                               |             |                                                               | four `Module` subclasses with no live include                                                                                                                                                    |
+| `abstract-controller-helpers-drops-the-carrier` (filed 2026-12-05) | 0266        | ready                                                         | `AbstractController::Helpers`, its `ClassMethods`                                                                                                                                                |
 
 So the tail is owned, but every owner is waiting on the same decision, and that
 decision has been written only as "the live-include ruling". The blocked
@@ -123,7 +124,7 @@ for route helpers and ActionText's form helpers and for nothing else.
    into `ActiveSupport::TestCase` after `IntegrationTest` is defined, which a
    seated `super` in `Integration::Runner` cannot see.
 
-Each is an open question below. The stories that convert the sites already
+Each was an open question below; all three are answered (§ Rulings). The stories that convert the sites already
 exist; this RFC does not restate them.
 
 ## Non-goals
@@ -198,7 +199,7 @@ exist; this RFC does not restate them.
 
 ## Open questions
 
-Phases 1 and 2 did not depend on any of these. Questions 1 and 2 are answered (§ Rulings) and gate phase 4; question 3 is open and gates phase 5. Each question is deferred to the stories named with it.
+Phases 1 and 2 did not depend on any of these. Questions 1 and 2 are answered (§ Rulings) and gate phase 4; question 3 was answered on 2026-12-05 (C) and gates phase 5. Each question is deferred to the stories named with it.
 
 1. **One owner, defined later.** May a module that one class creates and
    includes in the same expression define straight onto that class's prototype,
@@ -238,7 +239,8 @@ Phases 1 and 2 did not depend on any of these. Questions 1 and 2 are answered (�
    seat for these two sites; (C) a permanent limit. Narrowed 2026-12-04 (§ Rulings):
    the `RoutingUrlFor` site goes through RFC 0275 § 3b
    (`routing-url-for-plain-modules-through-reopenable`), so only B or C for
-   `Integration::Runner` / `RoutingAssertions` remain. Deferred to
+   `Integration::Runner` / `RoutingAssertions` remain. Answered C on
+   2026-12-05 (§ Rulings). Deferred to
    `routing-url-for-and-collector-plain-modules`.
 
 ## Rulings
@@ -262,8 +264,6 @@ Operator, 2026-12-03:
     version at call time, which needs no definition after the include.
   - `GeneratedRelationMethods`: stop generating, and answer through the Relation
     Proxy's miss path (about 0.12% of a `/feed` request, measured above).
-- **Question 3: open.** `routing-url-for-and-collector-plain-modules` and
-  `delete-ruby-compat-module-class-final` stay blocked on it.
 
 Operator, 2026-12-04, with RFC 0275 (reopenable modules):
 
