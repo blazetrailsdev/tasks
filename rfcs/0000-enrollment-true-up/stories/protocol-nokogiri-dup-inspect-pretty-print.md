@@ -1,0 +1,38 @@
+---
+title: "nokogiri ports dup, inspect and pretty_print and joins both protocol enrollments"
+status: ready
+updated: 2026-12-06
+rfc: "0000-enrollment-true-up"
+cluster: protocol
+packages:
+  - "nokogiri"
+  - "parity"
+deps: ["enroll-protocol-free-packages"]
+deps-rfc: []
+est-loc: 350
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+In the `enrollment-all` audit (trailmap `/audits/enrollment-all-20261206T035221Z.md`, measured at trails `9265476771`), adding nokogiri to `enrollment.protocolDefinition` reports 11 missing members (`vendor/nokogiri/v1.19.7/lib/nokogiri/`):
+
+- `xml/node.rb`: `Nokogiri::XML::Node#dup`, `#inspect`, `#pretty_print`
+- `xml/document.rb`: `XML::Document#dup`
+- `xml/document_fragment.rb`: `XML::DocumentFragment#dup`
+- `xml/namespace.rb`: `XML::Namespace#inspect`, `#pretty_print`
+- `xml/node_set.rb`: `XML::NodeSet#inspect`
+- `xml/pp/node.rb`: `XML::PP::Node#inspect`, `#pretty_print`
+- `html4/element_description.rb`: `HTML4::ElementDescription#inspect`
+
+Depends on `enroll-protocol-free-packages` only for the stale `toHash` tags, which that story deletes.
+
+## Acceptance criteria
+
+- `pnpm parity:api` reports none of the missing members above, and `pnpm parity:api:calls` is green, with `nokogiri` added to both `enrollment.protocolDefinition` and `enrollment.protocolCall` in `parity.config.ts`.
+- Each member is ported from the cited Ruby body by CLAUDE.md § "Fidelity is the job": `dup` / `initialize_copy` through `rbObjDup` and the `initializeCopy` hook, `inspect` matching Ruby's string.
