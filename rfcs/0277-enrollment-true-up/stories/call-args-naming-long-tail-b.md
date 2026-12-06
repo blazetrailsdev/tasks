@@ -2,7 +2,7 @@
 title: "activestorage, vite-assets, turbo-rails, tzinfo, sqlite3 and jbuilder spell Rails' argument identifiers and enroll"
 status: ready
 updated: 2026-12-06
-rfc: "0000-enrollment-true-up"
+rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
 packages:
   - "activestorage"

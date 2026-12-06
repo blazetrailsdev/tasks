@@ -2,7 +2,7 @@
 title: "rack-proxy, rack-cache, actiondispatch, crass, nokogiri and racc spell Rails' argument identifiers and enroll"
 status: ready
 updated: 2026-12-06
-rfc: "0000-enrollment-true-up"
+rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
 packages:
   - "actionpack"

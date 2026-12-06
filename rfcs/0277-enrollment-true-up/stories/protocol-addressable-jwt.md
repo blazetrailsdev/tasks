@@ -2,7 +2,7 @@
 title: "addressable and jwt port their copy, coder and inspect hooks and join both protocol enrollments"
 status: ready
 updated: 2026-12-06
-rfc: "0000-enrollment-true-up"
+rfc: "0277-enrollment-true-up"
 cluster: protocol
 packages:
   - "addressable"

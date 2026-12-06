@@ -1,5 +1,5 @@
 ---
-rfc: "0000-enrollment-true-up"
+rfc: "0277-enrollment-true-up"
 title: "Enrollment true-up: every package in every parity enrollment list"
 status: active
 created: 2026-12-06
@@ -44,11 +44,7 @@ clusters:
   - call-args-naming
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. -->
-
-# RFC — Enrollment true-up: every package in every parity enrollment list
+# RFC 0277 — Enrollment true-up: every package in every parity enrollment list
 
 ## Summary
 

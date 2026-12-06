@@ -2,7 +2,7 @@
 title: "racc's grammar-compiler files are permanent unported-files rows"
 status: ready
 updated: 2026-12-06
-rfc: "0000-enrollment-true-up"
+rfc: "0277-enrollment-true-up"
 cluster: protocol
 packages:
   - "parity"

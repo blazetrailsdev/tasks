@@ -2,7 +2,7 @@
 title: "actionview helpers (outside tags/) spell Rails' argument identifiers"
 status: ready
 updated: 2026-12-06
-rfc: "0000-enrollment-true-up"
+rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
 packages:
   - "actionview"
