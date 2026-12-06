@@ -1,5 +1,5 @@
 ---
-rfc: "0000-useragent-extraction"
+rfc: "0279-useragent-extraction"
 title: "Extract useragent from Campfire, enroll it fully in parity, and replace ua-parser-js in actionpack"
 status: active
 created: 2026-12-06
@@ -16,10 +16,7 @@ clusters:
   - useragent
 ---
 
-<!-- Unnumbered until merge: scripts/finalize-rfc.mjs swaps 0000 for the
-     assigned number at merge. -->
-
-# RFC — Extract useragent from Campfire, enroll it fully in parity, and replace ua-parser-js in actionpack
+# RFC 0279 — Extract useragent from Campfire, enroll it fully in parity, and replace ua-parser-js in actionpack
 
 ## Summary
 

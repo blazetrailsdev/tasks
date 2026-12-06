@@ -2,7 +2,7 @@
 title: "useragent: land the port on main at packages/useragent"
 status: ready
 updated: 2026-12-06
-rfc: "0000-useragent-extraction"
+rfc: "0279-useragent-extraction"
 cluster: useragent
 packages: [useragent, parity, examples, scripts]
 deps: []

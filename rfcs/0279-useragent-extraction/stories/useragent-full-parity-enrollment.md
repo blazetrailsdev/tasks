@@ -2,7 +2,7 @@
 title: "useragent: full parity enrollment at zero debt"
 status: ready
 updated: 2026-12-06
-rfc: "0000-useragent-extraction"
+rfc: "0279-useragent-extraction"
 cluster: useragent
 packages: [useragent, parity]
 deps: [useragent-land-on-main, useragent-remaining-browsers]
