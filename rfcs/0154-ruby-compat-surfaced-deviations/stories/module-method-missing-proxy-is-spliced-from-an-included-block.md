@@ -18,52 +18,37 @@ closed-reason: null
 
 ## Context
 
-Surfaced by trails PR 8406 (`action-dispatch-assertions-is-not-an-includable-module`).
+Restated 2026-12-07 against trails `159a4e5e22`, after trails#11215 deleted the
+`Module` carrier. The original premise (a Proxy spliced beneath a carrier link)
+is gone; the hand-written `included` block that places the Proxy is not.
 
 Ruby dispatches `method_missing` for any module that defines it, with no hook on
-the includer. Two trails modules carry a `methodMissing` in their carrier and
-each splices its own Proxy beneath its link from a Concern `included` block:
+the includer. In trails:
 
-- `ActiveRecord::TestFixtures` (`packages/activerecord/src/test-fixtures.ts`,
-  the `included` block's `Object.setPrototypeOf(link, new Proxy(...))`). Rails
-  has an `included do` there (`activerecord/lib/active_record/test_fixtures.rb:26-42`),
-  but it does not contain this.
 - `ActionDispatch::Assertions::RoutingAssertions`
-  (`packages/actionpack/src/action-dispatch/testing/assertions/routing.ts`,
-  `spliceMethodMissing`, called from an `included` block). Rails'
-  `RoutingAssertions` has **no** `included do` block at all
-  (`vendor/rails/v8.0.2/actionpack/lib/action_dispatch/testing/assertions/routing.rb:15-16`);
-  the block exists only to place the Proxy. `method_missing` itself is at
-  `routing.rb:265-271`.
+  (`packages/actionpack/lib/action-dispatch/testing/assertions/routing.ts:272`,
+  `spliceMethodMissing`, `@noRailsEquivalent PERMANENT`) is placed by a
+  `Concern.included.call(RoutingAssertions, null, ...)` block
+  (`routing.ts:425-435`, `@inventedArm if — PERMANENT`). Rails'
+  `RoutingAssertions` has **no** `included do` block
+  (`vendor/rails/v8.0.5.2/actionpack/lib/action_dispatch/testing/assertions/routing.rb:15-16`);
+  `method_missing` is at `routing.rb:265-271`.
+- `packages/actionpack/lib/action-dispatch/testing/integration.ts:822` defines a
+  second `spliceMethodMissing` and calls both at module eval
+  (`integration.ts:872`, `:891`).
+- `ActiveRecord::TestFixtures`' `included` block
+  (`packages/activerecord/lib/test-fixtures.ts:482`) is the other host
+  (`activerecord/lib/active_record/test_fixtures.rb:26-42`).
 
-Both traps are hand-written copies of the same shape: read through the target,
-and on a miss ask the receiver (`respondToMissing`, or the route-defined check)
-before handing back a function that calls `methodMissing`. `spliceMethodMissing`
-carries `@noRailsEquivalent PERMANENT`.
-
-Related, not duplicates: `move-method-missing-proxy-to-ruby-compat` and
-`extract-method-missing-proxy-helper` are about `methodMissingProxy` for
-instances returned from constructors, not about a `Module`'s link.
-
-## Converged shape
-
-`Module#appendFeatures` (`packages/ruby-compat/src/include.ts`) splices the
-method_missing Proxy beneath the link itself when the module's carrier defines
-`methodMissing`, consulting the carrier's `respondToMissing` where one exists,
-so a module that defines `method_missing` needs nothing in an `included` block.
-Then:
-
-- `RoutingAssertions` has no `included` block and `spliceMethodMissing` is deleted;
-- `TestFixtures`' `included` block holds only what `test_fixtures.rb:26-42` holds.
+The per-class decision for each definer is in
+`docs/method-missing-definers.md` (CLAUDE.md § "Ruby protocol methods with a
+different JS mechanism").
 
 ## Acceptance criteria
 
-- No `included(null, …)` call in `testing/assertions/routing.ts`; no
-  `spliceMethodMissing` export.
-- `TestFixtures`' `included` block has no `Object.setPrototypeOf`.
-- `RoutingAssertions#methodMissing`'s `super` arm still reaches
-  `TestFixtures#methodMissing` (`boot-app-test-help.trails.test.ts`), and
-  `assertions.trails.test.ts`'s method_missing test stays green.
-- CLAUDE.md § "Ruby protocol methods with a different JS mechanism" rows for
-  `active_record/test_fixtures.rb` and `action_dispatch/testing/assertions/routing.rb`
-  still read "Proxy (proto chain)".
+- No `included(null, …)` call in `testing/assertions/routing.ts` exists only to
+  place the Proxy; the splice happens where the module is included
+  (`rbModAppendFeatures` for a plain-object module defining `methodMissing`, or
+  the one includer site Rails' ancestry implies).
+- One `spliceMethodMissing`, not two.
+- `TestFixtures`' `included` block holds only what `test_fixtures.rb:26-42` holds.

@@ -18,25 +18,24 @@ closed-reason: null
 
 ## Context
 
-trails PR 8408 added ruby-compat's `Kernel` module (`packages/ruby-compat/src/include.ts`), the
-root `Module#superMethod` ends its search in. It defines `initializeDup` as
-`vendor/ruby/v3.3.11/object.c:654` `rb_obj_init_dup_clone` does: send `initialize_copy`.
+Restated 2026-12-07 against trails `159a4e5e22` (carrier deleted by
+trails#11215; this story never depended on it).
 
-`rbObjDup` and `rbObjClone` in the same file still open-code that dispatch in `initCopyHook`:
-call `initializeDup` / `initializeClone` if the object answers it, else `initializeCopy`. So
-`Kernel#initialize_dup` now has two definitions, and `Kernel#initialize_clone`
-(`object.c:669` `rb_obj_init_clone`, which also sends `initialize_copy`) has only the open-coded
-one, so a module's `initialize_clone` that calls `super` has no root.
+ruby-compat's `Kernel` (`packages/ruby-compat/lib/include.ts:2065-2089`) now
+defines `initializeCopy`, `initializeDup` and `initializeClone`, each sending
+`initialize_copy` as `rb_obj_init_dup_clone` / `rb_obj_init_clone` do
+(`vendor/ruby/v3.3.11/object.c:654`, `:669`).
 
-## Converged shape
-
-`rb_obj_dup` (`object.c:591`) and `rb_obj_clone` send `initialize_dup` / `initialize_clone`
-unconditionally; the fallback to `initialize_copy` is `Kernel`'s method, not the caller's. `Kernel`
-defines `initializeClone` beside `initializeDup`, and `initCopyHook` dispatches the hook and falls
-to `Kernel`'s method when the object defines none.
+`initCopyHook` (`include.ts:1750-1764`), called from `rbObjClone` /
+`rbObjDup` (`include.ts:1466`, `:1486`, `:1516`, `:1543`), still open-codes the
+fallback: it tries the hook, then `initializeCopy` itself. `rb_obj_dup`
+(`object.c:591`) sends `initialize_dup` unconditionally; the fallback is
+`Kernel`'s method.
 
 ## Acceptance criteria
 
-- [ ] `Kernel` defines `initializeClone`, citing `object.c`.
-- [ ] `initCopyHook` holds no `initializeCopy` fallback of its own.
-- [ ] `packages/ruby-compat/src/include.test.ts` (`rbObjDup`, `rbObjClone`) stays green, with a case for a module `initializeClone` that calls `super`.
+- [ ] `initCopyHook` holds no `initializeCopy` fallback of its own; a receiver
+      that defines only `initializeCopy` reaches it through `Kernel`'s
+      `initializeDup` / `initializeClone`.
+- [ ] A ruby-compat test covers a module `initializeClone` that calls `super`
+      (`rbCallSuper`) and reaches `Kernel#initializeClone`.
