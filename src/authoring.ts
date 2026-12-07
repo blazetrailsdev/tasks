@@ -185,6 +185,23 @@ export function assertValidateClean(abs: string, rel: string, cwd: string): void
 }
 
 /**
+ * `tasks new`'s own usage. Agents probe the CLI with a throwaway slug (`x`), and
+ * every real run commits, pushes and ingests into the shared DB, so the help
+ * says so before anything is written.
+ */
+export const NEW_USAGE = `usage: tasks new <rfc> <slug> --body-file <path> [--dry-run]
+
+  <slug>        kebab-case, at least two words and 5 characters
+  --body-file   markdown with a "## Context" (the file:line you are looking at)
+                and a "## Acceptance criteria" with at least one bullet
+  --dry-run     (alias --no-commit) validate the RFC, slug and body; print the file it would write
+                and the row it would ingest; commit and ingest nothing
+
+WARNING: without --dry-run this COMMITS to tasks main, PUSHES, and INGESTS a row
+into the shared .git/tasks.db every agent reads. Never probe it with a
+placeholder slug.`;
+
+/**
  * A slug is a story's permanent id and its filename. `x`, `zz` and `t` all
  * reached main as stories — seven `x.md` alone, each a duplicate id that reds
  * `pnpm validate` — and every real slug in the tree is kebab-case of at least
@@ -207,13 +224,14 @@ export function widenRfcDeclarations(
   dir: string,
   rfcSlug: string,
   wanted: { packages: string[]; cluster: string | null },
+  dryRun = false,
 ): string | null {
   const { rfcs } = loadAll(join(dir, "rfcs"), { parseStory: () => false });
   const widening = planRfcWidening(rfcs, rfcSlug, {
     packages: wanted.packages,
     clusters: wanted.cluster != null ? [wanted.cluster] : [],
   });
-  return applyRfcWidening(dir, rfcSlug, widening);
+  return applyRfcWidening(dir, rfcSlug, widening, dryRun);
 }
 
 export interface RfcWidening {
@@ -260,12 +278,20 @@ export function planRfcWidening(
 }
 
 /** Write a planned widening onto the README. Returns its path when it changed. */
-export function applyRfcWidening(dir: string, rfcSlug: string, w: RfcWidening): string | null {
+export function applyRfcWidening(
+  dir: string,
+  rfcSlug: string,
+  w: RfcWidening,
+  dryRun = false,
+): string | null {
   if (w.packages.length === 0 && w.clusters.length === 0) return null;
   const readme = join("rfcs", rfcSlug, "README.md");
   for (const key of ["packages", "clusters"] as const) {
     appendFrontmatterListItems(join(dir, readme), key, w[key]);
-    if (w[key].length > 0) console.log(`declared ${key} ${w[key].join(", ")} on ${readme}`);
+    if (w[key].length > 0)
+      console.log(
+        `${dryRun ? "would declare" : "declared"} ${key} ${w[key].join(", ")} on ${readme}`,
+      );
   }
   return readme;
 }
@@ -283,10 +309,11 @@ export async function newStory(
   storySlug: string,
   opts: Partial<Omit<NewStoryOpts, "date">> & { commit?: boolean; allowEmpty?: boolean } = {},
 ): Promise<NewStoryResult> {
-  if (!STORY_SLUG_RE.test(storySlug)) {
+  if (storySlug.length < 5 || !STORY_SLUG_RE.test(storySlug)) {
+    console.error(NEW_USAGE);
     console.error(
       `error: "${storySlug}" is not a story slug — a slug is kebab-case of at least two\n` +
-        `  words (e.g. relation-or-drops-bind-params). Check the arguments: tasks new <rfc> <slug>.`,
+        `  words and 5 characters (e.g. relation-or-drops-bind-params). Check the arguments: tasks new <rfc> <slug>.`,
     );
     throw new VerbExit(1);
   }
@@ -353,10 +380,15 @@ export async function newStory(
       console.error(`error: ${rel} already exists`);
       throw new VerbExit(1);
     }
-    const readme = widenRfcDeclarations(dir, rfcSlug, {
-      packages: opts.packages ?? [],
-      cluster: opts.cluster ?? null,
-    });
+    const readme = widenRfcDeclarations(
+      dir,
+      rfcSlug,
+      {
+        packages: opts.packages ?? [],
+        cluster: opts.cluster ?? null,
+      },
+      opts.commit === false,
+    );
     mkdirSync(dirname(abs), { recursive: true });
     writeFileSync(abs, content);
     assertMarkdownlintClean(abs, rel, dir);
@@ -366,6 +398,7 @@ export async function newStory(
       // Nothing to land; hand back a copy the caller can inspect, since the
       // scratch tree is about to be removed.
       console.log(content);
+      console.log(`would ingest: story ${storySlug} (rfc ${rfcSlug}, status ${status})`);
       return { path: rel, committed: false };
     }
     const git = (args: string[]): string =>

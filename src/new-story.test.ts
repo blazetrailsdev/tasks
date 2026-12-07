@@ -114,10 +114,25 @@ describe("newStory", () => {
     expect(r.committed).toBe(true);
   });
 
-  it.each(["x", "zz", "Story-One", "single"])("refuses the degenerate slug %j", async (slug) => {
-    await expect(newStory("0001-a", slug, { body })).rejects.toMatchObject({ code: 1 });
+  it("dry run writes, commits and ingests nothing", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const r = await newStory("0001-a", "story-one", { body, commit: false });
+      expect(r).toEqual({ path: "rfcs/0001-a/stories/story-one.md", committed: false });
+    } finally {
+      log.mockRestore();
+    }
     expect(git(origin, ["log", "--format=%s", "main"])).toBe("seed");
+    expect(git(dir, ["worktree", "list"]).split("\n")).toHaveLength(1);
   });
+
+  it.each(["x", "zz", "a-b", "Story-One", "single"])(
+    "refuses the degenerate slug %j",
+    async (slug) => {
+      await expect(newStory("0001-a", slug, { body })).rejects.toMatchObject({ code: 1 });
+      expect(git(origin, ["log", "--format=%s", "main"])).toBe("seed");
+    },
+  );
 
   it("refuses a story that fails pnpm validate: an id another RFC already uses", async () => {
     await newStory("0001-a", "story-one", { body });
