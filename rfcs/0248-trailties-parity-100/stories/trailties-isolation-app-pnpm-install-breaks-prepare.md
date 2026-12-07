@@ -1,7 +1,7 @@
 ---
 title: "trailties-isolation-app-pnpm-install-breaks-prepare"
-status: in-progress
-updated: 2026-12-06
+status: done
+updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
