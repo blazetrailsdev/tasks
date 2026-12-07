@@ -1,6 +1,6 @@
 ---
 title: "Bump ledger and dry run cover the 8.1 row shapes: file seeds, param and block skips, test rows, an unfounded @inlinedFrom"
-status: claimed
+status: in-progress
 updated: 2026-12-07
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: entry
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11219
 claim: "2026-12-07T01:24:22Z"
 assignee: "call-args-naming-trailties-generators-commands"
 blocked-by: null

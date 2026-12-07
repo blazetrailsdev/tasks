@@ -1,6 +1,6 @@
 ---
 title: "useragent-remaining-browser-specs"
-status: claimed
+status: done
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11217
 claim: "2026-12-07T03:45:30Z"
 assignee: "test-compare-credits-parameterised-shared-helpers"
 blocked-by: null

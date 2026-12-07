@@ -1,7 +1,7 @@
 ---
 title: "generated-plugin-bin-test-runs-in-harness"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11220
+claim: "2026-12-07T04:24:27Z"
+assignee: "generated-plugin-bin-test-runs-in-harness"
 blocked-by: null
 closed-reason: null
 ---

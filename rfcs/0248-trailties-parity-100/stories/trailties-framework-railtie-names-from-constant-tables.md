@@ -1,7 +1,7 @@
 ---
 title: "trailties-framework-railtie-names-from-constant-tables"
 status: ready
-updated: 2026-12-06
+updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

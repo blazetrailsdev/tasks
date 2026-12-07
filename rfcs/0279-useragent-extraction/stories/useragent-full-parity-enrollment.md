@@ -1,6 +1,6 @@
 ---
 title: "useragent: full parity enrollment at zero debt"
-status: claimed
+status: ready
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: useragent
@@ -13,8 +13,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: "2026-12-07T03:45:30Z"
-assignee: "test-compare-credits-parameterised-shared-helpers"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

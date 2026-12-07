@@ -1,6 +1,6 @@
 ---
 title: "A new app's layout title is the app's name"
-status: draft
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11218
+claim: "2026-12-07T04:11:30Z"
+assignee: "playground-new-app-title-uses-app-name"
 blocked-by: null
 closed-reason: null
 ---

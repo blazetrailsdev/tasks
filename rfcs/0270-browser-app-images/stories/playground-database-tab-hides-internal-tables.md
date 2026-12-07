@@ -1,6 +1,6 @@
 ---
 title: "Database tab opens on an app table and hides internal tables"
-status: draft
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11218
+claim: "2026-12-07T04:11:36Z"
+assignee: "playground-database-tab-hides-internal-tables"
 blocked-by: null
 closed-reason: null
 ---

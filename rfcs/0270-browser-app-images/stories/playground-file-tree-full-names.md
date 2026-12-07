@@ -1,6 +1,6 @@
 ---
 title: "File tree is resizable and shows full names"
-status: draft
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11218
+claim: "2026-12-07T04:11:39Z"
+assignee: "playground-file-tree-full-names"
 blocked-by: null
 closed-reason: null
 ---
