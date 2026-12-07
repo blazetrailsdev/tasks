@@ -5,7 +5,9 @@ updated: 2026-12-07
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: entry
 packages: [parity]
-deps: [bump-ledger-covers-the-8-1-row-shapes]
+deps:
+  - bump-ledger-covers-the-8-1-row-shapes
+  - bump-dry-run-survives-unpaired-inlined-from
 deps-rfc: []
 est-loc: 20
 priority: null
