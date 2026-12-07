@@ -1,7 +1,7 @@
 ---
 title: 'toS of a primitive -0 answers "-0.0" where Integer#to_s answers "0"'
 status: draft
-updated: 2026-10-26
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

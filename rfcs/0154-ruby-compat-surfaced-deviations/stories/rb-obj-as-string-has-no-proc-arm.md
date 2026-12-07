@@ -1,7 +1,7 @@
 ---
 title: "rbObjAsString renders a function as its source instead of Proc#to_s"
 status: draft
-updated: 2026-09-23
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

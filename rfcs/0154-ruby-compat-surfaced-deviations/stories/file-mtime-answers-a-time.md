@@ -1,7 +1,7 @@
 ---
 title: "File.mtime answers a Time so FileUpdateChecker can call Time.at(0)"
 status: draft
-updated: 2026-11-20
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

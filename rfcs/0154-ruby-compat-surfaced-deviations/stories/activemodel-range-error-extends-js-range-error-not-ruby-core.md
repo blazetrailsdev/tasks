@@ -1,7 +1,7 @@
 ---
 title: "ActiveModel::RangeError extends JS RangeError instead of Ruby core ::RangeError"
 status: draft
-updated: 2026-09-26
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

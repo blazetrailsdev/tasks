@@ -1,7 +1,7 @@
 ---
 title: "BigDecimal(Float) keeps a 17th digit and drops negative zero's sign"
 status: draft
-updated: 2026-10-07
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

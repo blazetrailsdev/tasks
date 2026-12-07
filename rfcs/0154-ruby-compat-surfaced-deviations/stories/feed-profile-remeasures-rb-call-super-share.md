@@ -1,7 +1,7 @@
 ---
 title: "Re-profile /feed for rbCallSuper's share of self time after trails#10062"
 status: draft
-updated: 2026-11-13
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

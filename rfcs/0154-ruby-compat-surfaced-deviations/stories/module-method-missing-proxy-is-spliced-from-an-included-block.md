@@ -1,7 +1,7 @@
 ---
 title: "A Module defining method_missing gets its Proxy from a hand-written included block (RoutingAssertions, TestFixtures) instead of from append_features"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

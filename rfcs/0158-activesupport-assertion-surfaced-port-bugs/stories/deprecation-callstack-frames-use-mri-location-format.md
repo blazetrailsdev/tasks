@@ -1,6 +1,6 @@
 ---
 title: "deprecation-callstack-frames-use-mri-location-format"
-status: draft
+status: in-progress
 updated: 2026-12-07
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11219
+claim: "2026-12-07T15:52:49Z"
+assignee: "deprecation-callstack-frames-use-mri-location-format"
 blocked-by: null
 closed-reason: null
 ---

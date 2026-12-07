@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat's NilClass is a method table, so nil.class has no class object to pass"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

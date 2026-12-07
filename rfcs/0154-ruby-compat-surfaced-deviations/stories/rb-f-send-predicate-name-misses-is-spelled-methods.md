@@ -1,7 +1,7 @@
 ---
 title: "numericality NUMBER_CHECKS dispatches through a registry, not a send predicate arm"
 status: draft
-updated: 2026-10-11
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

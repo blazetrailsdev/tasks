@@ -1,7 +1,7 @@
 ---
 title: "Unify the eight divergent Ruby class-name message helpers onto one ActiveSupport pair"
 status: draft
-updated: 2026-08-21
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages:

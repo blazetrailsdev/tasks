@@ -1,7 +1,7 @@
 ---
 title: "Sweep rtest / symbolToS / toS / rbObjAsString to their native forms on native receivers"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "activerecord", "actionpack", "activesupport", "thor"]

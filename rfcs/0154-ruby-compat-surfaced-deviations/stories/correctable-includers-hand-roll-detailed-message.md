@@ -1,7 +1,7 @@
 ---
 title: "Association errors and Thor hand-roll what DidYouMean::Correctable now provides"
 status: draft
-updated: 2026-10-07
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

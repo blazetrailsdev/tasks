@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-document-subset-version-dup-surface"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-07
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbObjMethod / Method#owner / rbObjIsKindOf cost 0.5 µs per new through scope_attributes?"
 status: draft
-updated: 2026-10-08
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

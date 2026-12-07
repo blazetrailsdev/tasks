@@ -1,7 +1,7 @@
 ---
 title: "RUBY_ENGINE is a function because a module-level literal const has no extra-surface receipt path"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

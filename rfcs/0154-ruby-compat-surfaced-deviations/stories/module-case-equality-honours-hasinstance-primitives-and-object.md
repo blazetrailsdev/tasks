@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: one Module#=== that honours Symbol.hasInstance, primitives and Object"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

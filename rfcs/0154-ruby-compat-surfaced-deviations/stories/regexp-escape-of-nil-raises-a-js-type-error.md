@@ -1,7 +1,7 @@
 ---
 title: "Regexp.escape of a non-String raises a JS TypeError, not MRI's no-implicit-conversion TypeError"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

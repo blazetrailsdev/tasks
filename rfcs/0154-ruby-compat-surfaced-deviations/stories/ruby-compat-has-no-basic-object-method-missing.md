@@ -1,7 +1,7 @@
 ---
 title: "Port BasicObject#method_missing so a methodMissing override has a super to call"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

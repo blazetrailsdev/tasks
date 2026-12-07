@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: the to_str protocol reads toStr while the naming table credits to_str to toString"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

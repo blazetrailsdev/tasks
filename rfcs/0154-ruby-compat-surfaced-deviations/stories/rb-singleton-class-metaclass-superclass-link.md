@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbSingletonClass's metaclass links to its superclass's metaclass (make_metaclass)"
 status: draft
-updated: 2026-11-21
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

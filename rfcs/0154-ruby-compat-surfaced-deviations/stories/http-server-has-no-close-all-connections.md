@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: HttpServer has no closeAllConnections, so a server with an unanswered request cannot be torn down"
-status: draft
-updated: 2026-10-08
+status: ready
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

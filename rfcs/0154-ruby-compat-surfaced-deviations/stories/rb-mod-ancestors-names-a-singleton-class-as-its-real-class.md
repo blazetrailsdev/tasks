@@ -1,7 +1,7 @@
 ---
 title: "rbModAncestors and rbModInstanceMethod name a singleton class as the object's real class"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

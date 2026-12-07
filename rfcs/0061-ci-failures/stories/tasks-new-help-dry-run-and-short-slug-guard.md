@@ -1,6 +1,6 @@
 ---
 title: "tasks-new-help-dry-run-and-short-slug-guard"
-status: ready
+status: done
 updated: 2026-12-07
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#409
+claim: "2026-12-07T15:24:41Z"
+assignee: "ar-non-isolated-cases-remove-rerun"
 blocked-by: null
 closed-reason: null
 ---

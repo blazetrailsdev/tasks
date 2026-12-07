@@ -1,7 +1,7 @@
 ---
 title: "Dir.glob (sync): take flags, answer '.', and stop descending symlinks under **, as MRI and Dir.globAsync do"
 status: draft
-updated: 2026-10-01
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

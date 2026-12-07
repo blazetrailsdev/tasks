@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat $stdout answers IO#puts so vite-assets IO.capture defaults to it"
 status: draft
-updated: 2026-11-15
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "load_interlock_aware_monitor_test.rb's parked reason no longer holds"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: [scripts]

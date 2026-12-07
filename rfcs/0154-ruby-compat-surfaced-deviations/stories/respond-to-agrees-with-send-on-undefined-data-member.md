@@ -1,7 +1,7 @@
 ---
 title: "rbObjRespondTo agrees with rbFSend on an own undefined data member"
 status: draft
-updated: 2026-12-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

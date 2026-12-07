@@ -1,7 +1,7 @@
 ---
 title: "Port Pathname#exist? and use it at config_for / cable engine"
 status: draft
-updated: 2026-10-27
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: detect/find take ifnone and the block in separate slots"
 status: draft
-updated: 2026-10-13
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

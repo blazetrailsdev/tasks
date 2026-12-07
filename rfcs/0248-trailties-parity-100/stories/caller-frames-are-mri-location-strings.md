@@ -1,6 +1,6 @@
 ---
 title: "caller-frames-are-mri-location-strings"
-status: draft
+status: in-progress
 updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11219
+claim: "2026-12-07T15:06:24Z"
+assignee: "caller-frames-are-mri-location-strings"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat fs adapter: add async appendFile"
-status: draft
-updated: 2026-11-09
+status: ready
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

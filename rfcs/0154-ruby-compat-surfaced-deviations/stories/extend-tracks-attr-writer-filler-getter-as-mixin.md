@@ -1,7 +1,7 @@
 ---
 title: "extend() records rbAttr's writer-only filler getter as a mixin reader, so a later extend overwrites a class's own redefined reader"
 status: draft
-updated: 2026-12-06
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "actionpack"]

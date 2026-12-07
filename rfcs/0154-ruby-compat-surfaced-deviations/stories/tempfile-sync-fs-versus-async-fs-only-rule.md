@@ -1,7 +1,7 @@
 ---
 title: "Decide: Tempfile uses sync fs primitives against the async-fs-only rule"
 status: draft
-updated: 2026-08-24
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages:

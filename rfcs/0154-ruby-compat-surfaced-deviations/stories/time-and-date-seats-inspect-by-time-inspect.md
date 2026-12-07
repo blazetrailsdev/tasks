@@ -1,7 +1,7 @@
 ---
 title: "Time and Date seats inspect by time_inspect, not JS toString"
 status: draft
-updated: 2026-10-18
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

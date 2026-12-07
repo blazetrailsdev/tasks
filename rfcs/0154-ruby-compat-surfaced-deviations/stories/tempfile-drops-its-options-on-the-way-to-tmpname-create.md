@@ -1,7 +1,7 @@
 ---
 title: "Tempfile drops its options on the way to Dir::Tmpname.create and File.open"
 status: draft
-updated: 2026-09-26
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

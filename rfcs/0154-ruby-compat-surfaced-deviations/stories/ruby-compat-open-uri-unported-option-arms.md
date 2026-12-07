@@ -1,7 +1,7 @@
 ---
 title: "OpenURI: port or fail loud on proxy, TLS, timeout and encoding options"
 status: draft
-updated: 2026-10-28
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

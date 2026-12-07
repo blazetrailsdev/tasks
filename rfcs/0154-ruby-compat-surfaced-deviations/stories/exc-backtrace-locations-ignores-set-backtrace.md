@@ -1,7 +1,7 @@
 ---
 title: "excBacktraceLocations reads frames set_backtrace wrote; MRI answers nil"
 status: draft
-updated: 2026-10-18
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

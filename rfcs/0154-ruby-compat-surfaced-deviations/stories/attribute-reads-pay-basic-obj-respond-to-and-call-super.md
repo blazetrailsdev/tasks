@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: a plain attribute read pays basicObjRespondTo, hashAref and rbCallSuper; reads ~1.5-2x 9e17ddc98d"
 status: draft
-updated: 2026-10-28
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: [scripts]

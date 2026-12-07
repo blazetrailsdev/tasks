@@ -1,7 +1,7 @@
 ---
 title: "rbModName answers a truncated path for Rack::Session::Cookie's nested Marshal classes"
 status: draft
-updated: 2026-11-12
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

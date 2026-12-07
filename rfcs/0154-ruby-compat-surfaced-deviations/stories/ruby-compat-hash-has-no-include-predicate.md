@@ -1,7 +1,7 @@
 ---
 title: "Hash#include? has no ruby-compat spelling; Thor's script fixture calls Map#has"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

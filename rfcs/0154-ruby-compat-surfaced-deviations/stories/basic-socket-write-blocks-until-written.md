@@ -1,7 +1,7 @@
 ---
 title: "BasicSocket#write blocks until written and raises once the peer has gone, as IO#write does"
 status: draft
-updated: 2026-10-27
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: fidelity
 packages: ["ruby-compat"]

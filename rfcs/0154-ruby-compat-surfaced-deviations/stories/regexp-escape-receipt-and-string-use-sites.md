@@ -1,7 +1,7 @@
 ---
 title: "regexpEscape: fix stale RegExp.escape receipt and audit string-use sites for MRI's dash, hash and space escapes"
 status: draft
-updated: 2026-12-03
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

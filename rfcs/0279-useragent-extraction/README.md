@@ -1,9 +1,9 @@
 ---
 rfc: "0279-useragent-extraction"
 title: "Extract useragent from Campfire, enroll it fully in parity, and replace ua-parser-js in actionpack"
-status: active
+status: closed
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 owner: "@deanmarano"
 packages:
   - useragent

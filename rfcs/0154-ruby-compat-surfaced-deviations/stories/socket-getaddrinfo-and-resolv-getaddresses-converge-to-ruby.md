@@ -1,7 +1,7 @@
 ---
 title: "Socket.getaddrinfo and Resolv.getaddresses converge to Ruby 3.3.11"
 status: draft
-updated: 2026-12-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

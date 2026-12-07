@@ -1,7 +1,7 @@
 ---
 title: "Core method-table writes clear the respond_to? cache"
 status: draft
-updated: 2026-12-04
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

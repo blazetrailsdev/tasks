@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbObjMethod's NameError carries the NoMethodError message, not rb_method_name_error's"
 status: draft
-updated: 2026-10-06
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

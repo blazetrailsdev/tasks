@@ -1,7 +1,7 @@
 ---
 title: "Plain-object include merges a reader-only module with an existing writer"
 status: draft
-updated: 2026-10-19
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

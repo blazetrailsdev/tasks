@@ -1,7 +1,7 @@
 ---
 title: "A String instance answers and dispatches every STRING_METHOD_TABLE name, not just actsLikeString"
 status: draft
-updated: 2026-11-17
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

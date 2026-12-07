@@ -1,7 +1,7 @@
 ---
 title: "IO#reopen converges on io_reopen's dup2 and path form"
 status: draft
-updated: 2026-10-30
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

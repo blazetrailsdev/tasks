@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-hash-keyed-ops-find-a-mutated-key-by-identity"
 status: draft
-updated: 2026-10-01
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

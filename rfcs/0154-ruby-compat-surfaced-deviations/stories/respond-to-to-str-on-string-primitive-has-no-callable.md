@@ -1,7 +1,7 @@
 ---
 title: "rbObjRespondTo(string, toStr) is true but a string has no toStr; converge Rake.from_pathname's guard"
-status: draft
-updated: 2026-11-10
+status: ready
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

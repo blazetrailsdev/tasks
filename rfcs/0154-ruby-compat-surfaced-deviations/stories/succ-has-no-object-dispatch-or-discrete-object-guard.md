@@ -1,7 +1,7 @@
 ---
 title: "Range#step's successor arm type-switches where Ruby sends succ behind discrete_object_p"
 status: draft
-updated: 2026-09-20
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

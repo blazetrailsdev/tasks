@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Float#round with ndigits 0 answers Infinity / NaN where MRI raises FloatDomainError"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

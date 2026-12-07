@@ -1,7 +1,7 @@
 ---
 title: "Kernel.Float answers a Float (rbDbl2num) for an integral value"
 status: draft
-updated: 2026-11-04
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

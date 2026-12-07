@@ -1,7 +1,7 @@
 ---
 title: "Net::HTTP#connect forwards every SSL_IVNAMES param (ca_file, cert_store) to startSsl"
 status: draft
-updated: 2026-11-16
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

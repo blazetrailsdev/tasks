@@ -1,7 +1,7 @@
 ---
 title: "include() of a class module seats super only for value descriptors, not get/set"
 status: draft
-updated: 2026-11-19
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

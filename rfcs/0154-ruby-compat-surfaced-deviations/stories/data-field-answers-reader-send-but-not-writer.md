@@ -1,7 +1,7 @@
 ---
 title: "A declared data field answers send(:name) but not send(:name=): attr_accessor's halves disagree"
 status: draft
-updated: 2026-10-06
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

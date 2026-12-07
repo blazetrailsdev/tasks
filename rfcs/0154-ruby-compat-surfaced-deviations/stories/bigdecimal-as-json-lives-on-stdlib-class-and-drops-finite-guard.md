@@ -1,7 +1,7 @@
 ---
 title: "BigDecimal#toJSON sits on the ruby-compat stdlib class, and ActiveSupport's as_json drops the finite? guard"
 status: draft
-updated: 2026-09-17
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

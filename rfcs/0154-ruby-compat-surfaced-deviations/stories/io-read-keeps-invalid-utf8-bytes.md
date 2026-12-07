@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat IO#read keeps invalid UTF-8 bytes instead of U+FFFD"
 status: draft
-updated: 2026-10-21
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

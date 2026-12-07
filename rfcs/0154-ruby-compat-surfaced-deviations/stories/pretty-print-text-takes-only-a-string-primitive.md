@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: PrettyPrint#text takes only a string primitive, so Core#pretty_print converts the mask"
 status: draft
-updated: 2026-10-09
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

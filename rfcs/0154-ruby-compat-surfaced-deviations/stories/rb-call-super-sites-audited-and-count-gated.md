@@ -1,7 +1,7 @@
 ---
 title: "rbCallSuper call sites are classified open-set or closed-set and their count is gated only-shrink"
 status: draft
-updated: 2026-11-13
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

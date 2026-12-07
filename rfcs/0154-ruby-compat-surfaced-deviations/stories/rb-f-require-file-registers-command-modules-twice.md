@@ -1,7 +1,7 @@
 ---
 title: "rbFRequireFile registers a required command module twice, so Command lookup inlines a load-path search"
 status: draft
-updated: 2026-11-09
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

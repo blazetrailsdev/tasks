@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Hash#delete_if / keep_if / reject have no Map arm; reject dups through rb_obj_dup, not hash_dup_with_compare_by_id"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

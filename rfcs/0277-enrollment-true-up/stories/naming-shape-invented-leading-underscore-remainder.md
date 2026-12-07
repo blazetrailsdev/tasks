@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-invented-leading-underscore-remainder"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null

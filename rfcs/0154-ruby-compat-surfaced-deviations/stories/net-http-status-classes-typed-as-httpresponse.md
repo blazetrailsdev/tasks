@@ -1,7 +1,7 @@
 ---
 title: "Net::HTTP status classes are typed as HTTPResponse, collapsing instanceof narrowing"
 status: draft
-updated: 2026-11-06
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

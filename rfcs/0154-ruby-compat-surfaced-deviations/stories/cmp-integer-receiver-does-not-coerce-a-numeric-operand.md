@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: cmp answers nil for an Integer or Float against a BigDecimal or Rational, where rb_num_coerce_cmp coerces"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Dir.mkdir drops its permissions argument, so mktmpdir and fu_mkdir chmod after the create"
 status: draft
-updated: 2026-09-26
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

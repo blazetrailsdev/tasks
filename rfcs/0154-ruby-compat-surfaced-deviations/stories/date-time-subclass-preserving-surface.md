@@ -1,7 +1,7 @@
 ---
 title: "date-time-subclass-preserving-surface"
-status: draft
-updated: 2026-11-12
+status: ready
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

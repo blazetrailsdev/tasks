@@ -1,7 +1,7 @@
 ---
 title: "Port Ruby's Class === as one ruby-compat test; replace the fragile /^class[\\s{]/ copies in validatesWith and ensureOptionNotGivenAsClassBang"
 status: draft
-updated: 2026-09-22
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "JS protocol members are receipted and the stray quoted predicate converges"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11230
+claim: "2026-12-07T15:01:13Z"
+assignee: "call-args-ivar-equality-requires-ivar-ref"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "rbAryReplace raises FrozenError on a frozen receiver (rb_ary_modify_check)"
 status: draft
-updated: 2026-11-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

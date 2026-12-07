@@ -1,7 +1,7 @@
 ---
 title: "to_f / fdiv / calculated Floats still hand back a bare number, not the Float seat"
 status: draft
-updated: 2026-09-26
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

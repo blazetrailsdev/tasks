@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbObjDup copies through property descriptors (~35x a plain clone); MRI rb_obj_dup copies the ivar table (object.c:295,591)"
 status: draft
-updated: 2026-10-03
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

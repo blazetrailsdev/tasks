@@ -1,7 +1,7 @@
 ---
 title: "racc's grammar-compiler files are permanent unported-files rows"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: protocol
 packages:
@@ -11,9 +11,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11230
+claim: "2026-12-07T15:01:13Z"
+assignee: "call-args-ivar-equality-requires-ivar-ref"
 blocked-by: null
 closed-reason: null
 ---

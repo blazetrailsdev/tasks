@@ -1,7 +1,7 @@
 ---
 title: "file_fixture and save_page return a Pathname (dirname, mkpath, exist?)"
 status: draft
-updated: 2026-09-30
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

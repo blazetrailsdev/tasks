@@ -1,7 +1,7 @@
 ---
 title: "File.expandPath accepts a Pathname, so generate/destroy pass Command.root unconverted"
 status: draft
-updated: 2026-11-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

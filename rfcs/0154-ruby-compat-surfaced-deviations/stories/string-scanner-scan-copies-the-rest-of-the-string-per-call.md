@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: StringScanner#scan slices the remaining string on every call"
 status: draft
-updated: 2026-10-04
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

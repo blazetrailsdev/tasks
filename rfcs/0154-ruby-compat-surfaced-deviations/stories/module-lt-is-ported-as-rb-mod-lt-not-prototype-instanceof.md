@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Module#< is rbModLt; klass < ActiveRecord::Base stops being prototype instanceof"
 status: draft
-updated: 2026-10-08
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "activerecord"]

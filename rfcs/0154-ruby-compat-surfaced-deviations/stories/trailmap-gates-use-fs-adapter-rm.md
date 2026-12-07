@@ -1,7 +1,7 @@
 ---
 title: "trailmap-gates-use-fs-adapter-rm"
 status: draft
-updated: 2026-10-12
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "psych: a :name plain scalar loads as a Symbol (to_yaml symbol keys)"
 status: draft
-updated: 2026-11-18
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

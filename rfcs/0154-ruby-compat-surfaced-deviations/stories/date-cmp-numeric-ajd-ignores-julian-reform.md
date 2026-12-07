@@ -1,7 +1,7 @@
 ---
 title: "cmp's Date<=>Numeric ajd is proleptic Gregorian where Ruby's Date uses the ITALY reform"
 status: draft
-updated: 2026-09-25
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

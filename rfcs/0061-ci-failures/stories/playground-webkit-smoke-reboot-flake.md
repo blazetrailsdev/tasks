@@ -1,7 +1,7 @@
 ---
 title: "playground-webkit-smoke-reboot-flake"
-status: ready
-updated: 2026-12-06
+status: claimed
+updated: 2026-12-07
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T15:24:41Z"
+assignee: "ar-non-isolated-cases-remove-rerun"
 blocked-by: null
 closed-reason: null
 ---

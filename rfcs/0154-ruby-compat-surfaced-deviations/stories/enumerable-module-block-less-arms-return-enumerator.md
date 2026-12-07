@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Enumerable's block-taking members answer the enumerator's elements with no block"
 status: draft
-updated: 2026-10-13
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat ancestry readers walk through a DelegateClass and rbModAncestors answers links"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

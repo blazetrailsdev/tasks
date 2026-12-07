@@ -1,7 +1,7 @@
 ---
 title: "Move Ruby core Enumerable#sum (enum_sum) from activesupport into ruby-compat's Enumerable"
 status: draft
-updated: 2026-09-30
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

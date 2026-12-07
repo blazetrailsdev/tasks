@@ -1,7 +1,7 @@
 ---
 title: "rb_reg_search does not set $~: only String#=~ writes the last-match backref, and $N has no reader"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

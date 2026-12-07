@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: cut rbFSend's per-call cost — Visitor#visit made SQL compile 1.5x slower"
 status: draft
-updated: 2026-12-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

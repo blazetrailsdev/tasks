@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat/date: a Temporal.PlainDate seat and the Date it seats are not == in both directions, nor one Hash key"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

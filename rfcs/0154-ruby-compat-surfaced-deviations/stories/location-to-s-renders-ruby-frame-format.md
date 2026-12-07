@@ -1,7 +1,7 @@
 ---
 title: "location-to-s-renders-ruby-frame-format"
 status: draft
-updated: 2026-11-23
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "trailmap-start-worktree-branch-reuses-tasks-checkout"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0232-trailmap-fleet-session-redesign"
 cluster: null

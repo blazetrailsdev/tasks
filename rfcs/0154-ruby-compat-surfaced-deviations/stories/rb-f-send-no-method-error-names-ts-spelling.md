@@ -1,7 +1,7 @@
 ---
 title: "rbFSend's NoMethodError names the TS spelling and 'an instance of NilClass' where Ruby names the method and nil"
 status: draft
-updated: 2026-10-02
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

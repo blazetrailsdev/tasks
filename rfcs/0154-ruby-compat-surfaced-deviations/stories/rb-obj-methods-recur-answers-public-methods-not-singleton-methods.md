@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbObjMethods(obj, false) answers public_methods(false), not methods(false)"
 status: draft
-updated: 2026-10-23
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

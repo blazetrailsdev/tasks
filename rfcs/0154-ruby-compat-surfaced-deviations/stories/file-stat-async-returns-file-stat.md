@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat async File.stat for vite-assets Builder#file_digest"
-status: draft
-updated: 2026-11-15
+status: ready
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

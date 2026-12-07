@@ -1,7 +1,7 @@
 ---
 title: "StringIO built from a String reads and sizes by bytes, as strio_read does"
-status: draft
-updated: 2026-10-19
+status: ready
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

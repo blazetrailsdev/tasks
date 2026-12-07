@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: FileUtils calls File.readlink instead of a private fileReadlink copy"
 status: draft
-updated: 2026-10-04
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

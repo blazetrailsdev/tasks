@@ -1,7 +1,7 @@
 ---
 title: "rbObjClass answers String for a colon-prefixed Symbol; MRI answers Symbol"
 status: draft
-updated: 2026-09-25
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

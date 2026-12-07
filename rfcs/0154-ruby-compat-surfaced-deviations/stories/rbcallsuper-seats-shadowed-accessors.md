@@ -1,7 +1,7 @@
 ---
 title: "rbCallSuper seats shadowed accessors so getter super works through extend"
 status: draft
-updated: 2026-10-22
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

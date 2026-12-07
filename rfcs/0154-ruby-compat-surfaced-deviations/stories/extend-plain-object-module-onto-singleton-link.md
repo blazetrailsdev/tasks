@@ -1,7 +1,7 @@
 ---
 title: "extend(obj, plainObject) writes own properties instead of a singleton link, so it shadows Module extensions"
 status: draft
-updated: 2026-09-22
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

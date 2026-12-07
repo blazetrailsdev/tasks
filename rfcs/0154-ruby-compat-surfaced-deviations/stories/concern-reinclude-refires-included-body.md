@@ -1,7 +1,7 @@
 ---
 title: "Concern re-include re-fires the included body where concern.rb returns false"
 status: draft
-updated: 2026-09-20
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

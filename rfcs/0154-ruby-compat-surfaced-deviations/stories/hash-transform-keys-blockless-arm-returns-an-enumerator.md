@@ -1,7 +1,7 @@
 ---
 title: "Hash#transformKeys and transformKeysBang answer a sized Enumerator when blockless"
 status: draft
-updated: 2026-11-22
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

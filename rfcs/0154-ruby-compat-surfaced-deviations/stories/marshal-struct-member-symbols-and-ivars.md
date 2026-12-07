@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Marshal TYPE_STRUCT writes camelCase member names and drops a Struct's ivars"
 status: draft
-updated: 2026-10-12
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

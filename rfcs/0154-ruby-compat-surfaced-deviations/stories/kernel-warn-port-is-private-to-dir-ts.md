@@ -1,7 +1,7 @@
 ---
 title: "assertEqual's deprecation warning calls ruby-compat's Kernel#warn"
 status: draft
-updated: 2026-09-23
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "activesupport"]

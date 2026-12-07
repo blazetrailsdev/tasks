@@ -1,7 +1,7 @@
 ---
 title: "File.join takes a to_path component; port LoadAllFixturesWithPathnameTest"
 status: draft
-updated: 2026-10-11
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

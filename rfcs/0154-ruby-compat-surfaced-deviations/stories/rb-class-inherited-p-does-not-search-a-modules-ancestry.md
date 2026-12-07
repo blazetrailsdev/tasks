@@ -1,7 +1,7 @@
 ---
 title: "rbClassInheritedP answers nil for a module receiver or a module's own ancestry, where Module#<= answers true or false"
 status: draft
-updated: 2026-10-07
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "net-http-multipart-buf-append-mirrors-string-lshift"
 status: draft
-updated: 2026-11-16
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "converge valuesAt and each-iterator copies onto ruby-compat"
 status: draft
-updated: 2026-10-03
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["actionpack", "rack"]

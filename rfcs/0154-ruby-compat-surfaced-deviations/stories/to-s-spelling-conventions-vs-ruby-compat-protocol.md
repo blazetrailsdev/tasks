@@ -1,7 +1,7 @@
 ---
 title: "to-s-spelling-conventions-vs-ruby-compat-protocol"
 status: draft
-updated: 2026-11-21
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

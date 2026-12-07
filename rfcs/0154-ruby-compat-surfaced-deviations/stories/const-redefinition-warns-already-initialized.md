@@ -1,7 +1,7 @@
 ---
 title: "Constant redefinition warns 'already initialized constant' (const_tbl_update), used by Tool's setter"
 status: draft
-updated: 2026-10-27
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

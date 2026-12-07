@@ -1,6 +1,6 @@
 ---
 title: "test-compare: Ruby extractor collects shared_examples_for like shared_examples"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: null

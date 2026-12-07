@@ -1,7 +1,7 @@
 ---
 title: "BasicSocket#waitReadable takes IO#wait_readable's timeout and answers nil when it passes"
 status: draft
-updated: 2026-10-27
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: fidelity
 packages: ["ruby-compat"]

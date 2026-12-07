@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: plain-object Hash mutators besides hashAset re-parent on a __proto__ key and skip the frozen check"
 status: draft
-updated: 2026-10-03
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

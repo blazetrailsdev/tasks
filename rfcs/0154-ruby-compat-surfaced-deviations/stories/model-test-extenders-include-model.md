@@ -1,7 +1,7 @@
 ---
 title: "model-test-extenders-include-model"
 status: draft
-updated: 2026-11-26
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

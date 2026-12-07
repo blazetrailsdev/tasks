@@ -1,7 +1,7 @@
 ---
 title: "Port Warning.[] / Warning.[]= so the :deprecated category can be enabled"
 status: draft
-updated: 2026-10-22
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: [ruby-compat]

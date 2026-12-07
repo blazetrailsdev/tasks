@@ -1,7 +1,7 @@
 ---
 title: "Split lib/time.rb and ext/date members out of core Time so it imports nothing from date.ts"
 status: draft
-updated: 2026-10-27
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

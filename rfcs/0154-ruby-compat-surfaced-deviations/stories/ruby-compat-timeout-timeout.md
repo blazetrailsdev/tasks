@@ -1,7 +1,7 @@
 ---
 title: "Port Timeout.timeout and Timeout::Error to ruby-compat"
 status: draft
-updated: 2026-10-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

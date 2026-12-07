@@ -1,7 +1,7 @@
 ---
 title: "StringScanner: a scan after a mid-character pos= matches from the raw byte offset"
 status: draft
-updated: 2026-12-05
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

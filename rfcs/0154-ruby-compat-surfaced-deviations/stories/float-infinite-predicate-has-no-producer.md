@@ -1,7 +1,7 @@
 ---
 title: "Float#infinite? has no ruby-compat producer, so tests hand-roll it"
 status: draft
-updated: 2026-09-20
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

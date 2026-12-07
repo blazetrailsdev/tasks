@@ -1,6 +1,6 @@
 ---
 title: "Net::HTTP.new accepts a String port, as MRI does"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

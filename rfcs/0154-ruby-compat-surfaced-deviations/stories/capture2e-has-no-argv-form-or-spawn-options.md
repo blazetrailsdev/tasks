@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Open3.capture2e takes argv and spawn options, the port takes one shell string"
 status: draft
-updated: 2026-10-11
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

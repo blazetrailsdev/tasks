@@ -1,7 +1,7 @@
 ---
 title: "rbObjAsString's unknown overload is typed string though it returns a Uint8Array unchanged"
 status: draft
-updated: 2026-11-06
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "jwt: port JWK::RSA, JWK::Set and JWK::KeyFinder"
-status: claimed
+status: in-progress
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk
@@ -9,7 +9,7 @@ deps: ["jwt-jwk-port"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11228
 claim: "2026-12-07T14:41:00Z"
 assignee: "jwt-jwk-rsa-set-port"
 blocked-by: null

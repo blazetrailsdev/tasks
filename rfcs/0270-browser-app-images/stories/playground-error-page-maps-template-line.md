@@ -1,6 +1,6 @@
 ---
 title: "Error page shows the template line number and source extract for .tse errors"
-status: claimed
+status: in-progress
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11227
 claim: "2026-12-07T14:24:22Z"
 assignee: "fallback-turn-blocking-waits-release-children"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "date: a value derived from a zoned DateTime seat reads as Time again"
 status: draft
-updated: 2026-10-13
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []

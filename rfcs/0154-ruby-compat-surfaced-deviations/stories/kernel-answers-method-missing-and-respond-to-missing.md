@@ -1,7 +1,7 @@
 ---
 title: "Kernel lacks method_missing / respond_to_missing?, so ports hand-build the terminal super arm"
 status: draft
-updated: 2026-11-19
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
