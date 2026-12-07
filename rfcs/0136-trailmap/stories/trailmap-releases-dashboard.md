@@ -30,12 +30,17 @@ trailmap side.
 
 ## Acceptance
 
-- `/releases`: every `v*` tag of blazetrailsdev/trails, newest first, with its
-  commit sha, date, release PR, the public packages at that version, and the
-  release.yml run.
+- `/releases`: every release npm has (a version of `@blazetrails/trails`),
+  newest first, with its tag, commit sha, publish date, release PR, a link to
+  its release.yml runs (filtered to its tag), how many public packages it
+  carried and which were new. The full package list is on the release's page.
+  trailmap has no GitHub API client, so a `v*` tag whose publish failed is not
+  listed: such a tag is a failed release.yml run, visible from the run page
+  of the release that pushed it.
 - `/releases/:version`: a vertical timeline (pre-flight, bootstrap, release PR,
   CI, merge, tag, publish) with each step's state, a live log of the ringo
-  pane, and every npm `auth/cli` login URL the log prints shown as a button.
+  pane, and every npm `auth/cli` login URL the running step printed shown as
+  a button, for as long as that step runs.
 - "New release" proposes the next alpha and POSTs ringo's `release/start`
   through the fleet control allowlist; a release in flight is linked from the
   index.

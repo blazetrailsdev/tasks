@@ -40,3 +40,9 @@ longer script.
   (id, version, status, started, seconds, logFile, pr, error), and
   `GET /releases/output?id=` the run's log.
 - Refuses a second start while one is running.
+- Validates `version` against `^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$` before it
+  reaches a shell, on both `release/start` and `release/tag`, and refuses
+  anything else with a 400. trailmap relays the bodies as they come.
+- `GET /api/releases` and `GET /releases/output` have no side effects: trailmap
+  previews reach them through the read-only ringo proxy
+  (`config/ringo-readonly/default.conf`).
