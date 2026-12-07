@@ -1,7 +1,7 @@
 ---
 title: "ar-non-isolated-cases-remove-rerun"
 status: ready
-updated: 2026-12-02
+updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

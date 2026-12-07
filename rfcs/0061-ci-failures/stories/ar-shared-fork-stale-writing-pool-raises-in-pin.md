@@ -1,6 +1,6 @@
 ---
 title: "ar-shared-fork-stale-writing-pool-raises-in-pin"
-status: ready
+status: in-progress
 updated: 2026-12-06
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11210
+claim: "2026-12-06T23:24:20Z"
+assignee: "ar-non-isolated-cases-remove-rerun"
 blocked-by: null
 closed-reason: null
 ---
