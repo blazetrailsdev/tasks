@@ -5,7 +5,10 @@ updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: useragent
 packages: [useragent, parity]
-deps: [useragent-land-on-main, useragent-remaining-browsers]
+deps:
+  - useragent-land-on-main
+  - useragent-remaining-browsers
+  - useragent-windows-media-player-spec
 deps-rfc: []
 est-loc: 400
 priority: null
