@@ -1,7 +1,7 @@
 ---
 title: "tzinfo test titles match the extracted Ruby names (encoded suffixes, subsequent rules N args)"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: ["tzinfo"]

@@ -1,6 +1,6 @@
 ---
 title: "useragent: port the remaining browser classes"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: useragent

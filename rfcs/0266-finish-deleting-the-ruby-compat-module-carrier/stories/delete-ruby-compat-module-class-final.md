@@ -1,7 +1,7 @@
 ---
 title: "Delete ruby-compat's Module class and carrier machinery"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
 packages: ["ruby-compat"]
@@ -33,9 +33,9 @@ deps:
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11215
+claim: "2026-12-07T03:06:45Z"
+assignee: "delete-ruby-compat-module-class-final"
 blocked-by: null
 closed-reason: null
 ---

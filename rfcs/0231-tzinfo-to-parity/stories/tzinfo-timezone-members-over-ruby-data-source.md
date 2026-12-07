@@ -1,7 +1,7 @@
 ---
 title: "Port Timezone's lookup, enumeration, period and offsets_up_to members over the RubyDataSource"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: ["tzinfo"]

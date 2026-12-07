@@ -1,6 +1,6 @@
 ---
 title: "test-compare: credit parameterised shared-example helpers under each describe"
-status: draft
+status: claimed
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T03:45:30Z"
+assignee: "test-compare-credits-parameterised-shared-helpers"
 blocked-by: null
 closed-reason: null
 ---

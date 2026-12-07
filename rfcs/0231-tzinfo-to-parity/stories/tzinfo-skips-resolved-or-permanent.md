@@ -1,7 +1,7 @@
 ---
 title: "tzinfo's 19 skipped tests pass or are PERMANENT-SKIP with a reason"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: ["tzinfo"]

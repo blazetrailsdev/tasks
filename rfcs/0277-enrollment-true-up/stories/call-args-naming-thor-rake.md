@@ -1,7 +1,7 @@
 ---
 title: "thor and rake spell Rails' argument identifiers and enroll"
-status: in-progress
-updated: 2026-12-06
+status: done
+updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
 packages:

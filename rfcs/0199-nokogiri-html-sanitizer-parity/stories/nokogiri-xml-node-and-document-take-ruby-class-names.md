@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: XmlNode/XmlDocument become Node/Document"
-status: ready
-updated: 2026-12-05
+status: in-progress
+updated: 2026-12-07
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11216
+claim: "2026-12-07T03:24:19Z"
+assignee: "nokogiri-xml-node-and-document-take-ruby-class-names"
 blocked-by: null
 closed-reason: null
 ---
