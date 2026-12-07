@@ -25,3 +25,8 @@ closed-reason: null
 ## Acceptance criteria
 
 - Ported, i18n lookups through `@blazetrails/i18n`; test file passes.
+- `packages/responders/lib/responders.ts` registers the `responders.flash_responder`
+  initializer (`vendor/responders/v3.2.1/lib/responders.rb:29-34`) on its `Trailtie`, and drops
+  its `@missingRailsCall initializer` receipt. The initializer also seats
+  `ActionController::Responder.error_status` / `redirect_status`, so this lands after
+  `responders-action-controller-responder`.

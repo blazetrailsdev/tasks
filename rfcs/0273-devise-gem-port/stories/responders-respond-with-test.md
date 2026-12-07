@@ -27,3 +27,8 @@ responders' coverage of `Responder` and `RespondWith`. Uses
 - Every test in the file ported under its Rails name and passing.
 - Any implementation gap found is fixed in this PR when under the LOC
   ceiling, otherwise filed against this RFC.
+- The rest of `vendor/responders/v3.2.1/test/test_helper.rb` lands in
+  `packages/responders/test/test-helper.ts`: `ApplicationController`'s
+  `respond_to :html, :xml` (`:35`, dropping its `@missingRailsCall respondTo` receipt) and the
+  `ActiveSupport::TestCase` `setup { @routes = Responders::Routes }` (`:38-44`), as each test
+  case's routes. `ENV["RAILS_ENV"] = "test"` (`:8`) is already true under Vitest.

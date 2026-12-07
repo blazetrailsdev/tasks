@@ -27,3 +27,5 @@ responder subclass by including the named modules.
 ## Acceptance criteria
 
 - Three files and three tests ported and passing.
+- `packages/responders/lib/responders.ts` imports `./responders/controller-method.js`, the port
+  of `require "responders/controller_method"` (`vendor/responders/v3.2.1/lib/responders.rb:16`).

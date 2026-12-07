@@ -30,3 +30,5 @@ closed-reason: null
   `@blazetrails/responders` loads (an `include()`, no carrier).
 - `test/action_controller/respond_with_api_test.rb` and
   `verify_requested_format_test.rb` ported and passing.
+- The include is `responders.rb:38-40`'s `ActiveSupport.on_load(:action_controller)` block, in
+  `packages/responders/lib/responders.ts`; drop its `@missingRailsCall onLoad` receipt there.
