@@ -1,7 +1,7 @@
 ---
 title: "trailties generators and commands spell Rails' argument identifiers"
-status: ready
-updated: 2026-12-06
+status: claimed
+updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
 packages:
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T01:24:22Z"
+assignee: "call-args-naming-trailties-generators-commands"
 blocked-by: null
 closed-reason: null
 ---

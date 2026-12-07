@@ -1,7 +1,7 @@
 ---
 title: "trailties: port watcher, help_integration, recommended rails versions and active_storage engine_integration"
-status: ready
-updated: 2026-12-04
+status: claimed
+updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T01:24:22Z"
+assignee: "call-args-naming-trailties-generators-commands"
 blocked-by: null
 closed-reason: null
 ---

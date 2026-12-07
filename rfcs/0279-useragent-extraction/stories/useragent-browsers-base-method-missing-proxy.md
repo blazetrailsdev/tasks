@@ -1,7 +1,7 @@
 ---
 title: "useragent-browsers-base-method-missing-proxy"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11212
+claim: "2026-12-07T01:03:43Z"
+assignee: "ruby-compat-comparable-is-an-includable-module"
 blocked-by: null
 closed-reason: null
 ---
