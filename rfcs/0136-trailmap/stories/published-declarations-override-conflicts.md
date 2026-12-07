@@ -1,7 +1,7 @@
 ---
 title: "DisableJoinsAssociationRelation#limit and two nokogiri overrides emit .d.ts that fails tsc without skipLibCheck"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11211
+claim: "2026-12-07T00:24:18Z"
+assignee: "example-app-typecheck-without-skiplibcheck"
 blocked-by: null
 closed-reason: null
 ---

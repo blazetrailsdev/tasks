@@ -1,7 +1,7 @@
 ---
 title: "Fallback async context: a turn that joins a queued pool task must not hang"
-status: in-progress
-updated: 2026-12-06
+status: done
+updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
