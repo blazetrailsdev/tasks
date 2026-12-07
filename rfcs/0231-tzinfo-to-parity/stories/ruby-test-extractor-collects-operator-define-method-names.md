@@ -1,0 +1,27 @@
+---
+title: "ruby-test-extractor-collects-operator-define-method-names"
+status: draft
+updated: 2026-12-07
+rfc: "0231-tzinfo-to-parity"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`vendor/tzinfo/v2.0.6/test/tc_country.rb:175-184` defines `define_method("test_=~_operator_matches_against_code")` and `define_method("test_=~_operator_returns_nil_when_regexp_does_not_match")`, and `tc_timezone.rb:1706-1715` defines the two matching `Timezone` tests. `packages/parity/lib/test-compare/extract-ruby-tests.rb` does not collect a `define_method` test whose literal name holds an operator, so `pnpm parity:test --package tzinfo` lists none of the four. trails#11224 moved the `Country` pair to `packages/tzinfo/test/country.trails.test.ts`.
+
+## Acceptance criteria
+
+- [ ] The Ruby extractor collects `test_=~_*` names, matching `=~ operator matches against code` and its siblings.
+- [ ] The two `Country` tests move back into `packages/tzinfo/test/country.test.ts`, and `country.trails.test.ts` is deleted.
+- [ ] `tc_country.rb` shows 0 Miss and 0 Extra.
