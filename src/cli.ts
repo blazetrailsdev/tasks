@@ -60,7 +60,7 @@ Read:
 Author:
   new <rfc> <slug> [--title T] [--status S] [--cluster C] [--est-loc N]
                    [--body-file F]
-                   [--deps a,b] [--packages a,b] [--priority N] [--dry-run] [--allow-empty]
+                   [--deps a,b] [--packages a,b] [--priority N] [--dry-run|--no-commit] [--allow-empty]
                    (new --help: commits, pushes and ingests into the shared DB)
 
 Mutate:

@@ -200,7 +200,7 @@ export const NEW_USAGE = `usage: tasks new <rfc> <slug> --body-file <path> [--dr
   <slug>        kebab-case, at least two words and 5 characters
   --body-file   markdown with a "## Context" (the file:line you are looking at)
                 and a "## Acceptance criteria" with at least one bullet
-  --dry-run     validate the RFC, slug and body; print the file it would write
+  --dry-run     (alias --no-commit) validate the RFC, slug and body; print the file it would write
                 and the row it would ingest; commit and ingest nothing
 
 WARNING: without --dry-run this COMMITS to tasks main, PUSHES, and INGESTS a row
