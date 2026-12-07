@@ -1,7 +1,7 @@
 ---
 title: "Vendor responders 3.2.1 and create @blazetrails/responders, registered and parity-enrolled"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-07
 rfc: "0273-devise-gem-port"
 cluster: devise-setup
 packages: ["responders"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 260
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T19:47:00Z"
+assignee: "responders-package-setup"
 blocked-by: null
 closed-reason: null
 ---

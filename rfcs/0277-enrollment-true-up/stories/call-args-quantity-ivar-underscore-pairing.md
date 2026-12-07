@@ -1,6 +1,6 @@
 ---
 title: "call-args quantity keys pair a Ruby ivar with its _ spelling"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11241
+claim: "2026-12-07T19:31:04Z"
+assignee: "call-args-no-js-equivalent-receiver-aware"
 blocked-by: null
 closed-reason: null
 ---

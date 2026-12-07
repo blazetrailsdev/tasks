@@ -1,7 +1,7 @@
 ---
 title: "jwt: port Decode and JWT.decode; finish jwt_spec, error_spec, signing_algorithm_spec"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode
 packages: ["jwt"]
@@ -9,9 +9,9 @@ deps: ["jwt-encoded-token-port", "jwt-jwk-rsa-set-port"]
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11242
+claim: "2026-12-07T19:15:02Z"
+assignee: "jwt-decode-claims-port"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Scaffold invokes resource-route once"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11240
+claim: "2026-12-07T19:43:56Z"
+assignee: "playground-generate-dialog-groups-and-describes-generators"
 blocked-by: null
 closed-reason: null
 ---
