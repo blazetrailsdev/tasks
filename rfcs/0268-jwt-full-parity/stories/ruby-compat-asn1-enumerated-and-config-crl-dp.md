@@ -35,3 +35,7 @@ trails#11222 ported `X509::Store#verify`, `StoreContext`, `CRL`, `Revoked` and
 - `OpenSSL.ASN1.Enumerated` encodes tag 10 and round-trips through `ASN1.decode`.
 - `Config.parse` reads the spec's `[crlDistPts]` section; `createExtension("crlDistributionPoints", "@crlDistPts")` emits the CRL DP extension.
 - ruby-compat tests cover both.
+- This story owns the remainder of `ruby-compat-x509-store-verify`'s AC 1:
+  with it, every fixture in `x5c_key_finder_spec.rb` builds, so the spec can
+  run against trails' X509 port (trails#11222 shipped `Store#verify`,
+  `StoreContext`, `CRL`, `Revoked` and `Certificate#sign(key, 'sha256')`).
