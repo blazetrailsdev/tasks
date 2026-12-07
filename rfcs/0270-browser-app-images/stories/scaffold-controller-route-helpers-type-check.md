@@ -1,6 +1,6 @@
 ---
 title: "Generated scaffold controller type-checks: route helpers are typed on controllers"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "useragent: full parity enrollment at zero debt"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: useragent
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11226
+claim: "2026-12-07T13:34:35Z"
+assignee: "test-compare-ruby-collects-shared-examples-for"
 blocked-by: null
 closed-reason: null
 ---

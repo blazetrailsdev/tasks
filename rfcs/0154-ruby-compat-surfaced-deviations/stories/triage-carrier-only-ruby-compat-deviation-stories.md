@@ -1,6 +1,6 @@
 ---
 title: "Triage the RFC 0154 drafts that exist only because of the Module carrier"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: ledger

@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: OpenSSL::X509 Store#verify, StoreContext, CRL and Certificate.new(der)"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode

@@ -1,6 +1,6 @@
 ---
 title: "Port the accessor and equality tests of TimezoneOffset and the TimezonePeriod family"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11224
+claim: "2026-12-07T13:24:21Z"
+assignee: "tzinfo-offset-and-period-accessor-tests"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Port Timezone's get, all_identifiers, period_for_*, offsets_up_to, abbreviation and marshal members over the DataSource"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null

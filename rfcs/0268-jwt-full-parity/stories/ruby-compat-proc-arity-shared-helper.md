@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: port Proc#arity and drop jwt-id's private arity helper"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: null
 packages: []

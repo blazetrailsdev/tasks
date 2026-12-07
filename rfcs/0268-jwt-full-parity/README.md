@@ -11,6 +11,7 @@ packages:
 clusters:
   - jwt-claims-decode
   - jwt-jwk
+priority: 3
 ---
 
 # RFC 0268 — jwt: full API and test parity with ruby-jwt 3.3.1

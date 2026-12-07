@@ -1,6 +1,6 @@
 ---
 title: "Retire the parity:modules gate and its mark files"
-status: ready
+status: done
 updated: 2026-12-07
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11223
+claim: "2026-12-07T13:03:04Z"
+assignee: "retire-module-count-gate"
 blocked-by: null
 closed-reason: null
 ---
