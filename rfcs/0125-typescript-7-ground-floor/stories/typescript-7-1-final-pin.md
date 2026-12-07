@@ -1,0 +1,49 @@
+---
+title: "Move the TypeScript pin from 7.1.1-rc to the 7.1 final release"
+status: draft
+updated: 2026-12-07
+rfc: "0125-typescript-7-ground-floor"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+trails builds on the typescript `7.1.1-rc` dist-tag as an interim. It was moved off
+the `7.1.0-dev.20260920.1` nightly, which renamed `typescript/unstable/*` to
+`typescript/*`. The rc pins and its allowance are:
+
+- `package.json` (root devDependency `typescript: 7.1.1-rc`)
+- `packages/actionview/package.json`, `packages/activerecord/package.json` (devDependency)
+- `packages/trailties/package.json` and `packages/activerecord-cli/package.json`:
+  devDependency `7.1.1-rc`, peerDependency `>=7.1.1-rc <8` (optional in trailties)
+- `pnpm-workspace.yaml` `patchedDependencies: typescript@7.1.1-rc` →
+  `patches/typescript@7.1.1-rc.patch` (Bun FIFO transport in `dist/api/syncChannel.js`)
+- `scripts/typescript-prerelease-pin.test.ts`: the `ALLOWED` set carries the one
+  only-shrink row `">=7.1.1-rc <8"`
+- `README.md` § Requirements (TypeScript 7.1 table) and `CLAUDE.md` § "Working in this
+  repo" (compiler bullet) name `7.1.1-rc`
+- `.pnpmfile.cjs` and the `typescript-6` alias: typescript-eslint peers `typescript <6.1.0`
+  and typedoc peers `<=6.0.x`, so lint and typedoc stay on 6.0.
+
+## Acceptance criteria
+
+- When typescript 7.1.x is final on npm, every `7.1.1-rc` pin becomes `~7.1.x`
+  (root, actionview, activerecord, trailties, activerecord-cli devDependencies), and the
+  patch is rebased and renamed to the final version (or dropped if upstream ships Bun
+  support).
+- The trailties and activerecord-cli peer range becomes `>=7.1 <8`.
+- The `">=7.1.1-rc <8"` row in `scripts/typescript-prerelease-pin.test.ts`'s `ALLOWED` is
+  deleted, leaving the set empty, and the guard stays green.
+- README and CLAUDE.md name the final pin.
+- Re-check typescript-eslint's and typedoc's typescript peer ranges. If both accept 7, drop
+  the `typescript-6` alias and the `.pnpmfile.cjs` peer move; otherwise record the ranges seen.
