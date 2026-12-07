@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore#rescue_error_with and RedisCacheStore#failsafe match client errors by message and name, not class"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11221
+claim: "2026-12-07T11:24:21Z"
+assignee: "active-support-ts-maps-to-no-rails-file"
 blocked-by: null
 closed-reason: null
 ---
