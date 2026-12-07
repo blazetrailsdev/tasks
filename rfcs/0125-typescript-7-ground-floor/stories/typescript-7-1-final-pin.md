@@ -25,11 +25,13 @@ the `7.1.0-dev.20260920.1` nightly, which renamed `typescript/unstable/*` to
 - `package.json` (root devDependency `typescript: 7.1.1-rc`)
 - `packages/actionview/package.json`, `packages/activerecord/package.json` (devDependency)
 - `packages/trailties/package.json` and `packages/activerecord-cli/package.json`:
-  devDependency `7.1.1-rc`, peerDependency `>=7.1.1-rc <8` (optional in trailties)
+  dependency `7.1.1-rc`. These stay dependencies, not peers: `trails new` writes
+  `typescript: "^5.8.0"` (`packages/trailties/lib/generators/trails/app/templates/package.json.tt:37`),
+  which cannot satisfy a 7.x peer (trails#10909, trails#11236 review)
 - `pnpm-workspace.yaml` `patchedDependencies: typescript@7.1.1-rc` →
   `patches/typescript@7.1.1-rc.patch` (Bun FIFO transport in `dist/api/syncChannel.js`)
 - `scripts/typescript-prerelease-pin.test.ts`: the `ALLOWED` set carries the one
-  only-shrink row `">=7.1.1-rc <8"`
+  only-shrink row `"7.1.1-rc"` (an unused row fails the guard)
 - `README.md` § Requirements (TypeScript 7.1 table) and `CLAUDE.md` § "Working in this
   repo" (compiler bullet) name `7.1.1-rc`
 - `.pnpmfile.cjs` and the `typescript-6` alias: typescript-eslint peers `typescript <6.1.0`
@@ -38,11 +40,12 @@ the `7.1.0-dev.20260920.1` nightly, which renamed `typescript/unstable/*` to
 ## Acceptance criteria
 
 - When typescript 7.1.x is final on npm, every `7.1.1-rc` pin becomes `~7.1.x`
-  (root, actionview, activerecord, trailties, activerecord-cli devDependencies), and the
+  (root, actionview, activerecord devDependencies; trailties, activerecord-cli dependencies), and the
   patch is rebased and renamed to the final version (or dropped if upstream ships Bun
   support).
-- The trailties and activerecord-cli peer range becomes `>=7.1 <8`.
-- The `">=7.1.1-rc <8"` row in `scripts/typescript-prerelease-pin.test.ts`'s `ALLOWED` is
+- trailties and activerecord-cli keep typescript in `dependencies`. They move to a peer only once the
+  generated app's own `typescript` (`package.json.tt:37`) is on 7.x.
+- The `"7.1.1-rc"` row in `scripts/typescript-prerelease-pin.test.ts`'s `ALLOWED` is
   deleted, leaving the set empty, and the guard stays green.
 - README and CLAUDE.md name the final pin.
 - Re-check typescript-eslint's and typedoc's typescript peer ranges. If both accept 7, drop
