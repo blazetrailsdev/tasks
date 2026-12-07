@@ -1,0 +1,34 @@
+---
+title: "MemCacheStore drops Rails' serializer option and c.get options without receipts"
+status: draft
+updated: 2026-12-07
+rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 80
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`MemCacheStore` (`packages/activesupport/lib/cache/mem-cache-store.ts`) differs from
+`vendor/rails/v8.0.5.2/activesupport/lib/active_support/cache/mem_cache_store.rb` at two call sites that
+carry no receipt:
+
+- `initialize` sets `@mem_cache_options[:serializer] = Marshal` (`:95`). The port omits it because memjs's
+  `serializer` option is a different protocol.
+- `read_serialized_entry` calls `@data.with { |c| c.get(key, options) }` (`:189-192`). The port calls
+  `c.get(key)` because memjs's second parameter is a callback.
+
+## Acceptance criteria
+
+- Converge both toward Rails: pass the options through, and set the serializer, wherever the memjs boundary
+  can take them (see `mem-cache-store-async-over-npm-client`). Any arm that cannot converge carries a
+  `@missingRailsCall` / `@missingRailsArgs` receipt at the call site.
