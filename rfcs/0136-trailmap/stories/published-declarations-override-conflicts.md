@@ -1,6 +1,6 @@
 ---
 title: "DisableJoinsAssociationRelation#limit and two nokogiri overrides emit .d.ts that fails tsc without skipLibCheck"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0136-trailmap"
 cluster: null

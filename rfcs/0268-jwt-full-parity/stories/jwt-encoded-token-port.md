@@ -1,6 +1,6 @@
 ---
 title: "jwt: port EncodedToken, ClaimsContext and Token claim checks"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode

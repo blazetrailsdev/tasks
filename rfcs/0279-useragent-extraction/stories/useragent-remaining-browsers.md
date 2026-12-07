@@ -1,7 +1,7 @@
 ---
 title: "useragent: port the remaining browser classes"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: useragent
 packages: [useragent]
@@ -9,9 +9,9 @@ deps: [useragent-land-on-main]
 deps-rfc: []
 est-loc: 1800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11214
+claim: "2026-12-07T02:24:20Z"
+assignee: "useragent-remaining-browsers"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "useragent-browsers-base-method-missing-proxy"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0279-useragent-extraction"
 cluster: null
