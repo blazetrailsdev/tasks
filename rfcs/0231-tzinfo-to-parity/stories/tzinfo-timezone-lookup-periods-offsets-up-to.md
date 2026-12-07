@@ -1,13 +1,14 @@
 ---
-title: "tzinfo-timezone-lookup-periods-offsets-up-to"
+title: "Port Timezone's get, all_identifiers, period_for_*, offsets_up_to, abbreviation and marshal members over the DataSource"
 status: draft
 updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null
-packages: []
+packages:
+  - "tzinfo"
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 500
 priority: null
 pr: null
 claim: null
@@ -29,10 +30,10 @@ Still missing from `tc_timezone.rb` (vendor/tzinfo/v2.0.6/test/tc*timezone.rb), 
 - `marshal data` (`:1716`), `_dump` / `_load` (`lib/tzinfo/timezone.rb:1137-1150`).
 - `… missing data source` (`:1801-1855`).
 - `abbreviation`, `abbr`, `dst?`, `base utc offset` (`:1869-1909`): `abbreviation` / `base_utc_offset` at `lib/tzinfo/timezone.rb:1048-1083`.
-- `tc_timezone_proxy.rb`'s `valid with … encoded identifier` (`:44-79`) and `canonical linked` (`:82-106`), still `BLOCKED` skips.
+- `tc_timezone_proxy.rb`'s `canonical linked` (`:82-106`), still a `BLOCKED` skip. Its encoded-identifier groups reach `now` / `strftime` / `to_local` and stay with `tzinfo-timezone-reads-the-data-source`.
 
 ## Acceptance criteria
 
 - [ ] The `timezone.rb` members those tests reach are ported at their Ruby names (`offsets_up_to`, `abbreviation`, `base_utc_offset`, `_dump` / `_load`, `all_identifiers` over `data_source`).
 - [ ] The tests above are ported by name in `packages/tzinfo/test/timezone.test.ts`; taint tests are `PERMANENT-SKIP: upstream`.
-- [ ] `tc_timezone_proxy.rb`'s `valid with … encoded identifier`, `not exist with … encoded identifier` (parked: its 20 assertions reach `current_period_and_time`, `current_time_and_period`, `now`, `offsets_up_to`, `strftime`, `to_local`, `tc_timezone_proxy.rb:15-41`) and `canonical linked` pass.
+- [ ] `tc_timezone_proxy.rb`'s `canonical linked` (`:82-106`) passes.
