@@ -1,6 +1,6 @@
 ---
 title: "delete-extract-ts-api-new-module-harvest"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 cluster: null

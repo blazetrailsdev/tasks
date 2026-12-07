@@ -1,6 +1,6 @@
 ---
 title: "tasks-new-help-dry-run-and-short-slug-guard"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0061-ci-failures"
 cluster: null

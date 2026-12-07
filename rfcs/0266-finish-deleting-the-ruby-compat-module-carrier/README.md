@@ -1,9 +1,9 @@
 ---
 rfc: "0266-finish-deleting-the-ruby-compat-module-carrier"
 title: "Finish deleting the ruby-compat Module carrier: the live-include ruling and the sites it does not cover"
-status: active
+status: closed
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-07
 owner: "@deanmarano"
 packages:
   - "ruby-compat"

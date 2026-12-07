@@ -1,6 +1,6 @@
 ---
 title: "Port the accessor and equality tests of TimezoneOffset and the TimezonePeriod family"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0231-tzinfo-to-parity"
 cluster: null

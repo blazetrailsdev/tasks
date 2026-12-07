@@ -1,7 +1,7 @@
 ---
 title: "btwhooks: tell the worker to run `tasks stage <id> self`"
 status: ready
-updated: 2026-11-28
+updated: 2026-12-07
 rfc: "0232-trailmap-fleet-session-redesign"
 cluster: fleet-stage-signal
 packages: []

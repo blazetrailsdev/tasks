@@ -1,7 +1,7 @@
 ---
 title: "jwt: port JWK::RSA, JWK::Set and JWK::KeyFinder"
-status: ready
-updated: 2026-12-06
+status: claimed
+updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk
 packages: ["jwt", "ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T14:41:00Z"
+assignee: "jwt-jwk-rsa-set-port"
 blocked-by: null
 closed-reason: null
 ---

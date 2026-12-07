@@ -1,7 +1,7 @@
 ---
 title: "trailmap: live transcript steps in a running session's log"
 status: ready
-updated: 2026-11-28
+updated: 2026-12-07
 rfc: "0232-trailmap-fleet-session-redesign"
 cluster: fleet-session-detail
 packages: [actionpack]

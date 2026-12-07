@@ -1,7 +1,7 @@
 ---
 title: "trailmap-start-worktree-branch-reuses-tasks-checkout"
-status: draft
-updated: 2026-11-28
+status: in-progress
+updated: 2026-12-07
 rfc: "0232-trailmap-fleet-session-redesign"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#258
+claim: "2026-12-07T14:42:01Z"
+assignee: "btwhooks-stage-prompt-line"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Fallback async context: Queue#pop / Mutex#lock waits release queued child turns, as join does"
-status: ready
+status: claimed
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-07T14:24:22Z"
+assignee: "fallback-turn-blocking-waits-release-children"
 blocked-by: null
 closed-reason: null
 ---
