@@ -159,3 +159,23 @@ None. The statement-reuse ruling is out of scope here by Non-goals.
 ## Changelog
 
 - 2026-12-02: initial RFC
+- 2026-12-06: re-bench after the second-profile fixes
+  (`rebench-after-second-profile-fixes`). One c7i.4xlarge, solo plain passes,
+  4,000 users for 3 minutes, two passes per side; Rails and main on one boot,
+  `f8fb864232` on a second. All passes 0% errors, same req/s (fixed by the
+  load script).
+
+  |                          | CPU µs/req    | p99      | GC busy  | peak RSS   |
+  | ------------------------ | ------------- | -------- | -------- | ---------- |
+  | Rails 8.1.4 + YJIT, Puma | 1,270 / 1,291 | 24–26 ms | —        | 259–267 MB |
+  | trails main `6f858b2608` | 1,229 / 1,246 | 79–88 ms | 7.4–7.6% | 334–341 MB |
+  | trails `f8fb864232`      | 1,224 / 1,235 | 67–74 ms | 6.0–6.1% | 562–567 MB |
+
+  Both Verification targets are met: main is at or below Rails' CPU per
+  request, and allocates 236 KB per request. Site shares of busy CPU on main,
+  before → after: `stmt.columns()` 3.75% → 0.95%; `statementTail` and
+  bind-index scans about 2% → 0.1%; `loadSerializedAttributes` 0.8% → under
+  0.1%; `_plainDataClone` 2.85% → 3.7%. better-sqlite3 `prepare` is 9.4% and
+  stays out of scope by Non-goals. Main scavenges every ~285 ms against
+  ~430 ms at `f8fb864232`; per-scavenge growth and p99 after
+  `request-graph-outlives-a-scavenge-interval` are still to record.
