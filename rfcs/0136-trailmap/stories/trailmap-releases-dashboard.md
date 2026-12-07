@@ -1,6 +1,6 @@
 ---
 title: "trailmap: /releases dashboard that shows and drives trails releases"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0136-trailmap"
 cluster: null

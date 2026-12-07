@@ -1,6 +1,6 @@
 ---
 title: "_plainDataClone under 1% of busy CPU without per-key descriptors"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11239
+claim: "2026-12-07T18:24:33Z"
+assignee: "plain-data-clone-under-one-percent"
 blocked-by: null
 closed-reason: null
 ---

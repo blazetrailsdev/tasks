@@ -1,6 +1,6 @@
 ---
 title: "Entry check: v8.0.5.2 is fully re-verified and a fresh v8.1.4.1 dry run is committed"
-status: claimed
+status: in-progress
 updated: 2026-12-07
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: entry
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11245
 claim: "2026-12-07T19:24:18Z"
 assignee: "call-args-naming-trailties-rest"
 blocked-by: null
