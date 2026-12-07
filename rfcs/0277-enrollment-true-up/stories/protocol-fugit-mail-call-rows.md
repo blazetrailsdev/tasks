@@ -1,6 +1,6 @@
 ---
 title: "fugit and mail make the to_a / merge! calls Rails makes and join both protocol enrollments"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: protocol

@@ -1,6 +1,6 @@
 ---
 title: "Name what promotes 11.7 KB per request with no old-to-new holder"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,7 +9,7 @@ deps:
   - conduit-cpu-per-request-below-rails
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 3
 pr: null
 claim: null
 assignee: null

@@ -1,6 +1,6 @@
 ---
 title: "Call-args ivar-underscore equality applies only to Ruby ivar refs"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "chunky-png: port canvas operations, drawing, geometry and the rest of Color, with specs"
-status: draft
-updated: 2026-12-01
+status: closed
+updated: 2026-12-07
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: operator ruled on 2026-12-07 (trails#11229) that chunky-png is scoped to the path rqrcode's PNG export reaches; this file is listed in packages/chunky-png/parity/unported-files.ts."
 ---
 
 ## Context

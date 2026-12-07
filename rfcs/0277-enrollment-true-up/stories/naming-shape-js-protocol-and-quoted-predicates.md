@@ -1,6 +1,6 @@
 ---
 title: "JS protocol members are receipted and the stray quoted predicate converges"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null

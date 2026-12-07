@@ -1,6 +1,6 @@
 ---
 title: "did-you-mean: rule or converge the local-variable and binding-eval skips"
-status: draft
+status: closed
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: operator ruled on 2026-12-07 (trails#11229) that did-you-mean's remaining variable-name tests (frame locals, class variables, binding eval) are unported; listed in packages/did-you-mean/parity/unported-files.ts."
 ---
 
 ## Context

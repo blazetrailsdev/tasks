@@ -1,6 +1,6 @@
 ---
 title: "encrypted-configuration-options-async-config-peek"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trailties generators and commands spell Rails' argument identifiers"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming

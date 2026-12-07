@@ -1,6 +1,6 @@
 ---
 title: "caller-frames-are-mri-location-strings"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trailties: port watcher, help_integration, recommended rails versions and active_storage engine_integration"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
