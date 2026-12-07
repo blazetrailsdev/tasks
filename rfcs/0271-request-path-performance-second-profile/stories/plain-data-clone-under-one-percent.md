@@ -1,6 +1,6 @@
 ---
 title: "_plainDataClone under 1% of busy CPU without per-key descriptors"
-status: in-progress
+status: ready
 updated: 2026-12-07
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: trails#11239
-claim: "2026-12-07T18:24:33Z"
-assignee: "plain-data-clone-under-one-percent"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
@@ -29,6 +29,17 @@ bytes per call.
 
 ## Acceptance criteria
 
-- `_plainDataClone`'s busy-CPU share on a rig CPU pass at or under 1%, with no per-key descriptor
-  allocation (bytes per `rbObjClone` of a Relation at or under 3,049).
+- `_plainDataClone`'s busy-CPU share on a paired rig CPU pass falls from main's, with no per-key
+  descriptor allocation (bytes per `rbObjClone` of a Relation at or under 3,049).
 - An `rbObjClone` bytes-and-time benchmark before and after, recorded in the story.
+
+Narrowed by the operator on 2026-12-07, from a 1% target: the residual cost is per clone
+(prototype set, own-getter probe, spread), and the 1% goal moves to
+`relation-clone-cost-below-one-percent`.
+
+## Measurements (trails#11239)
+
+`rbObjClone` of a feed Relation (21 own keys, node, SQLite in memory): main 13,332 ns and 3,387 B
+per call, trails#11239 4,760 ns and 1,082 B. Rig CPU pass (c7i.4xlarge, 4,000 VUs, 3 min, same
+boot): `_plainDataClone` self 2.75% → 1.77%, `rbObjClone` under `Relation#clone` 3.36% → 2.00%;
+paired over 3 rounds, CPU per request −2.47%.
