@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: OpenSSL::X509 Store#verify, StoreContext, CRL and Certificate.new(der)"
-status: ready
-updated: 2026-12-06
+status: in-progress
+updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11222
+claim: "2026-12-07T12:24:19Z"
+assignee: "triage-carrier-only-ruby-compat-deviation-stories"
 blocked-by: null
 closed-reason: null
 ---

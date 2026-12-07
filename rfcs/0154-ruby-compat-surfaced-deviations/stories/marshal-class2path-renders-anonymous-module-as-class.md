@@ -1,7 +1,7 @@
 ---
 title: "Marshal.dump of an anonymous Module raises with a #<Class:…> path, not #<Module:…>"
-status: draft
-updated: 2026-10-05
+status: closed
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#11215 deleted the Module class; rbModToS renders a non-function module as #<Module:0x…> (object.ts:513-516), the expression class2path and wExtended share."
 ---
 
 ## Context

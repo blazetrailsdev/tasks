@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbObjIsKindOf answers false for a module the object was extended with"
-status: draft
-updated: 2026-10-12
+status: closed
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#11215 deleted Module#extendObject; extend(obj, plainModule) makes rbObjIsKindOf(obj, mod) true, including for a module that module includes (measured on 159a4e5e22)."
 ---
 
 ## Context

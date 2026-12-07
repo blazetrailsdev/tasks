@@ -1,7 +1,7 @@
 ---
 title: "prepend copies the module onto the class, so superMethod cannot resume from a prepended method"
-status: draft
-updated: 2026-10-02
+status: closed
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#11215 deleted the Module carrier and superMethod; prepend() now seats the class's own method beneath the module's (rbSeatSuper, include.ts:1100-1102) and rbCallSuper reaches it; a later include is a ratified permanent limit (CLAUDE.md, seated super)."
 ---
 
 ## Context

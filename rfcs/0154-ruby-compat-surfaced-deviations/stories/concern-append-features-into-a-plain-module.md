@@ -1,7 +1,7 @@
 ---
 title: "Concern#append_features cannot include a Concern into a plain (non-Concern) Module"
-status: draft
-updated: 2026-09-27
+status: closed
+updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#11215 made modules plain objects; Concern.appendFeatures goes through rbModAppendFeatures for a plain-object base (concern.ts:48-62), and include(UrlFor, RoutingUrlFor) works (abstract-controller/url-for.ts:59)."
 ---
 
 ## Context
