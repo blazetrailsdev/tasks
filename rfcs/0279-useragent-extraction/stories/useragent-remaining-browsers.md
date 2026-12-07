@@ -52,4 +52,8 @@ Moved from RFC 0262 by this RFC.
 - [ ] each remaining browser class ported to `packages/useragent/lib/browsers/`
 - [ ] `Browsers.ALL` lists all fourteen classes in the gem's order
       (`browsers.rb:25-40`)
-- [ ] each remaining spec ported and passing, test names unrenamed
+- [ ] the bot, chrome_lighthouse, iron, libavformat, vivaldi and wechat_browser
+      specs ported and passing, test names unrenamed; the other six specs
+      (apple_core_media, itunes, other, playstation, podcast_addict,
+      windows_media_player) moved to `useragent-remaining-browser-specs` to
+      keep the PR under the LOC ceiling
