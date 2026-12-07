@@ -25,10 +25,11 @@ trails#11234 ported `OpenSSL::Config.parse` (`packages/ruby-compat/lib/openssl.t
 - `section::name = value` keys
 - `.include` directives (a missing include is ignored) and `.pragma` directives (`.pragma abspath:true`)
 - a trailing `\` continuing a comment line onto the next line
+- `get_value("ENV", name)` reading the environment (NCONF's `ENV` section: section entry, then environment, then `default`); `vendor/ruby/v3.3.11/test/openssl/test_config.rb:218-225` `test_get_value_ENV`. `Config#getValue` (`packages/ruby-compat/lib/openssl.ts`) currently skips that arm
 
 `vendor/ruby/v3.3.11/test/openssl/test_config.rb` `test_s_parse_format` and `test_s_parse_include` cover these.
 
 ## Acceptance criteria
 
 - `Config.parse` handles each syntax above as NCONF does, and the `NotImplementedError` arms are removed.
-- `test_s_parse_format` and `test_s_parse_include` are ported in `packages/ruby-compat/test/openssl/test-config.test.ts`, with Ruby's test names.
+- `test_s_parse_format`, `test_s_parse_include` and `test_get_value_ENV` are ported in `packages/ruby-compat/test/openssl/test-config.test.ts`, with Ruby's test names.
