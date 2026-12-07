@@ -7,7 +7,6 @@ cluster: entry
 packages: [parity]
 deps:
   - bump-ledger-covers-the-8-1-row-shapes
-  - bump-dry-run-survives-unpaired-inlined-from
 deps-rfc: []
 est-loc: 20
 priority: null
