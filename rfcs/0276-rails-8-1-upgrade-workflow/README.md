@@ -74,7 +74,10 @@ RFC 0191 § 3 and § 7 and trails' `vendor/README.md` § "Upgrading a source
 
 ### 2. The size of the upgrade
 
-All numbers are `v8.0.5.2` → `v8.1.4.1`, measured 2026-12-04 by
+All numbers are `v8.0.5.2` → `v8.1.4.1`. The source, test and ledger tables
+were measured 2026-12-04, and the entry re-run on 2026-12-07 (trails#11245,
+report `rails-v8.0.5.2-v8.1.4.1.2026-12-07.json`) reproduced them exactly; the
+gate table is the 2026-12-07 run's. Originally measured by
 `pnpm parity:bump:dry-run --source rails --ref v8.1.4.1` from trails
 at `936aff5f34`, `main` `b4435e3183` plus this bundle's tooling fixes (report
 `vendor/rails/bump-ledger/reports/rails-v8.0.5.2-v8.1.4.1.2026-12-04.json`,
@@ -135,36 +138,38 @@ and actionpackversion have no test tree, so they have no row.
 **Ledger seed:** 992 pair rows (825 drift, 156 removed, 11 signature or
 constant) and 198 test rows, four times RFC 0191's 257 + 30.
 
-**Gates.** Without a ledger, 16 of 27 steps go red on the candidate. Each red
-gets one disposition and an owner:
+**Gates.** Without a ledger, 14 of 27 steps go red on the candidate; every
+call-derived gate is measured. Each red gets one disposition and an owner:
 
-| Gate                                                                                                                          | Candidate, seed ledgered | Why                                                                                                                                                                               | Owner                                                          |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Body-pins                                                                                                                     | green                    | 825 DRIFT / 156 STALE all ledgered                                                                                                                                                | flip                                                           |
-| API comparison (calls), call-mismatches, call-argument, ruby-compat call, arm-parity report, missing-throw arm, returns-block | unmeasured               | input missing: `parity:api --calls` aborts (below)                                                                                                                                | `bump-ledger-covers-the-8-1-row-shapes`, then the entry re-run |
-| Extra-surface ratchet                                                                                                         | red, 127 new rows        | 122 sit on a seeded file the ledger's skip does not cover; 5 unattributed (`vitest-reporter.ts` `results`, `AzureStorageService`, `Timezones`, `performAllLater`, `Translation`)  | tooling story for the 122; the flip fixes the 5                |
-| Parameter-name (28), block-parameter (9)                                                                                      | red                      | the ledgered pass skipped 0 rows where 24 and 7 are on drift pairs; 3 are on pairs the ledger does not hold (`read_attribute_for_validation`; `with` in `base.ts`, `querying.ts`) | tooling story for the skip; the flip fixes the 3               |
-| Test comparison, assertion-mismatch                                                                                           | red                      | 1 mismatch skipped against 198 test rows: new rows on tests the ledger names are not yet scoped, plus a stale `action_text_install_generator` receipt                             | tooling story; the flip retires the receipt                    |
-| Exports ratchet                                                                                                               | red (no ledger arm)      | one mark above the measurement                                                                                                                                                    | flip                                                           |
-| Inlined-from staleness                                                                                                        | red (no ledger arm)      | the one unfounded tag below; `inlined:fix` re-cites 49 files                                                                                                                      | flip                                                           |
-| Class-path table                                                                                                              | red (no ledger arm)      | two generated tables lose their classes (AzureStorageService, the test-unit plugin generator)                                                                                     | flip                                                           |
-| Every other step                                                                                                              | green                    |                                                                                                                                                                                   |                                                                |
+| Gate                                     | Candidate, seed ledgered              | Why                                                                                                                                                                                   | Owner                                                        |
+| ---------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Body-pins                                | green                                 | 825 DRIFT / 156 STALE all ledgered                                                                                                                                                    | flip                                                         |
+| Ruby-compat call                         | green                                 | 2 new rows, both ledgered                                                                                                                                                             | flip                                                         |
+| Call-mismatches                          | red, 94 new rows                      | 86 attributed (77 drift, 1 unpinned changed, 8 file seed), 5 stale `@missingRailsCall` tags; `to_time_preserves_timezone` (`active-support.ts`) is on a pair the ledger does not hold | tooling story for the ledgered skip; the flip fixes the rest |
+| Call-argument                            | red, 56 new rows + 27 naming failures | 86 artifact rows (81 drift, 4 file seed, 1 unattributed: `broadcast_to` in `channel/broadcasting.ts`)                                                                                 | tooling story; the flip fixes the unattributed row           |
+| Missing-throw arm                        | red                                   | 5 stale `@inventedArm` receipts                                                                                                                                                       | flip                                                         |
+| Arm-parity report, returns-block         | green                                 | 18 new skeleton rows (17 drift, 1 unattributed: `core.ts` `deserialize`), report-only                                                                                                 | flip                                                         |
+| Receipt audit (activerecord)             | red                                   | skipped 0 rows on a ledgered pair                                                                                                                                                     | tooling story for the skip                                   |
+| Extra-surface ratchet                    | red, 127 new rows                     | 122 sit on a seeded file the ledger's skip does not cover; 5 unattributed (`vitest-reporter.ts` `results`, `AzureStorageService`, `Timezones`, `performAllLater`, `Translation`)      | tooling story for the 122; the flip fixes the 5              |
+| Parameter-name (28), block-parameter (9) | red                                   | the ledgered pass skipped 0 rows where 24 and 7 are on drift pairs; 3 are on pairs the ledger does not hold (`read_attribute_for_validation`; `with` in `base.ts`, `querying.ts`)     | tooling story for the skip; the flip fixes the 3             |
+| Test comparison, assertion-mismatch      | red                                   | 1 mismatch skipped against 198 test rows: new rows on tests the ledger names are not yet scoped                                                                                       | tooling story                                                |
+| Exports ratchet                          | red (no ledger arm)                   | one mark above the measurement                                                                                                                                                        | flip                                                         |
+| Inlined-from staleness                   | red (no ledger arm)                   | `NormalizedValueType`'s `@inlinedFrom` (below); `inlined:fix` re-cites 49 files                                                                                                       | flip                                                         |
+| Class-path table                         | red (no ledger arm)                   | two generated tables lose their classes (AzureStorageService, the test-unit plugin generator)                                                                                         | flip                                                         |
+| Every other step                         | green                                 |                                                                                                                                                                                       |                                                              |
 
 So the flip is not asked to absorb gates the ledger should scope: a tooling
 story makes the ledgered pass green except for the off-ledger rows named above,
 and the entry re-run proves it before the flip starts.
 
-**Not measured.** The candidate's `parity:api --calls` aborts: 8.1 deletes
-`ActiveModel::Type::SerializeCastValue#initialize`
-(`activemodel/lib/active_model/type/serialize_cast_value.rb:41-44` at
-`v8.0.5.2`), which `NormalizedValueType`'s constructor in
-`packages/activerecord/lib/normalization.ts` is tagged `@inlinedFrom`. The
-body is live at `v8.0.5.2`, so the tag stays and the inlined-from gate stays
-green at the base. `bump-ledger-covers-the-8-1-row-shapes` makes
-`compare.ts --calls` report an unfounded tag as an inlined-from finding
-instead of throwing, so the candidate pass measures the seven call-derived
-gates; the flip then removes the segment, as RFC 0191's flip re-seated
-`LoggerThreadSafeLevel#initialize`.
+**The unfounded `@inlinedFrom`.** 8.1 moves `NormalizedValueType` to
+`activemodel/lib/active_model/attributes/normalization.rb`, so the tag on its
+constructor in `packages/activerecord/lib/normalization.ts`
+(`SerializeCastValue#initialize`, `serialize_cast_value.rb:41-44` at
+`v8.0.5.2`) pairs no Rails `initialize` on the candidate. The dry run's
+candidate pass now reports it as an inlined-from finding instead of aborting
+`parity:api --calls` (trails#11245); the flip moves the class and re-cites the
+segment, as RFC 0191's flip re-seated `LoggerThreadSafeLevel#initialize`.
 
 **What this means.** About 4× RFC 0191's burn-down (992 + 198 rows against 257 + 30): one PR per
 package with the LOC ceiling waived gives on the order of 40–60 PRs, activerecord split by
