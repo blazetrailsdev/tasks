@@ -5,7 +5,8 @@ updated: 2026-12-07
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
-deps: []
+deps:
+  - conduit-cpu-per-request-below-rails
 deps-rfc: []
 est-loc: null
 priority: null
