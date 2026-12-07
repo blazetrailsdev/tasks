@@ -179,3 +179,35 @@ None. The statement-reuse ruling is out of scope here by Non-goals.
   stays out of scope by Non-goals. Main scavenges every ~285 ms against
   ~430 ms at `f8fb864232`; per-scavenge growth and p99 after
   `request-graph-outlives-a-scavenge-interval` are still to record.
+
+- 2026-12-07: CPU per request below Rails, and the request graph released
+  (`conduit-cpu-per-request-below-rails`, `request-graph-outlives-a-scavenge-interval`,
+  `rebench-after-second-profile-fixes`). One c7i.4xlarge boot, two plain passes
+  per side at 4,000 users, 0% errors.
+
+  |                          | CPU µs/req    | p99        | GC busy  | peak RSS   |
+  | ------------------------ | ------------- | ---------- | -------- | ---------- |
+  | Rails 8.1.4 + YJIT, Puma | 1,424 / 1,482 | 33–37 ms   | —        | 273–279 MB |
+  | trails main `6396394f5a` | 1,344 / 1,298 | 105–117 ms | 7.5–7.6% | 356–363 MB |
+  | trails `3969b3dc67`      | 1,172 / 1,204 | 61–69 ms   | 4.7–4.8% | 344–354 MB |
+
+  The branch is 16–19% below Rails on CPU per request, past the 10% target.
+  `paired.sh` (3 rounds, 200 users, old = main): CPU −7.1%, p99 −7.1%,
+  anonymous RSS −11.2%. Sites converged, busy share on main → branch:
+  `_plainDataClone` 3.7% → 2.08% (one descriptor read per key);
+  `_chainEntry` 1.2% → 1.00% and `rbCallSuper` 1.0% → 0.66% (memoized
+  super-slot walk and respond_to miss); `runMicrotasks` 2.2% → 2.01% (monitor
+  and SQLite3 `perform_query` settle synchronously, 200 → 182 promises per
+  request). The finished request was held by four dead old-space hosts of
+  old-to-new slots (`BroadcastLogger#dispatch`'s once-wrapper, the obsolete
+  tables `Map#clear` leaves on `ExecutionContext` and the query cache `Store`,
+  and the per-call `stripThenable` handler); released, mean scavenge falls
+  6.7 → 3.8 ms and mark-compacts 59 → 33 per run at an unchanged ~250 ms
+  scavenge interval. Locally, promotion is 25 → 11.7 KB per feed request.
+  Byte growth per scavenge at 4,000 users is not recorded: the `--trace-gc`
+  pass did not start, since Node refuses the flag in `NODE_OPTIONS`.
+  Remaining sites over 1%: better-sqlite3 `prepare` 8.51% (Non-goal), the
+  engine's native step 8.3% and the socket write `writeUtf8String` 2.98%
+  (native, as in Rails), `_plainDataClone` (its stories), and
+  `runMicrotasks`, filed as
+  `request-path-settles-synchronous-work-without-a-promise`.
