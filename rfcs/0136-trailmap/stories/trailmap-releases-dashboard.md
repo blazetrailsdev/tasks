@@ -1,6 +1,6 @@
 ---
 title: "trailmap: /releases dashboard that shows and drives trails releases"
-status: draft
+status: in-progress
 updated: 2026-12-07
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#260
+claim: "2026-12-07T21:16:12Z"
+assignee: "trailmap-releases-dashboard"
 blocked-by: null
 closed-reason: null
 ---

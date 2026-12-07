@@ -1,6 +1,6 @@
 ---
 title: "test-parser-prism-arm-pairing-enrolls-trailties"
-status: draft
+status: closed
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: folded into call-args-naming-trailties-rest, shipped by trails#11245"
 ---
 
 ## Context

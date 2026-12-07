@@ -1,6 +1,6 @@
 ---
 title: "Narrow screens get an app switcher and a read-only code view"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null

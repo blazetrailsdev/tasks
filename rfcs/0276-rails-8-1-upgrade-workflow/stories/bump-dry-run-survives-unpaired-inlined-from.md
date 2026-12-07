@@ -1,6 +1,6 @@
 ---
 title: "bump-dry-run-survives-unpaired-inlined-from"
-status: draft
+status: closed
 updated: 2026-12-07
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: folded into rails-8-1-entry-checks, shipped by trails#11245"
 ---
 
 ## Context

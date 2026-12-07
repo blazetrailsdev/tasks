@@ -1,6 +1,6 @@
 ---
 title: "Absolute links in the preview stay inside the app"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null

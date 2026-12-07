@@ -1,6 +1,6 @@
 ---
 title: "parity-assertion-kinds-negated-kind-of"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: null

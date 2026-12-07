@@ -1,6 +1,6 @@
 ---
 title: "Vendor responders 3.2.1 and create @blazetrails/responders, registered and parity-enrolled"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0273-devise-gem-port"
 cluster: devise-setup

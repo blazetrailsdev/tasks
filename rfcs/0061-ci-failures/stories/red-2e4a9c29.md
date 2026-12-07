@@ -1,6 +1,6 @@
 ---
 title: "Active Record MariaDB Tests (prepared statements) failing on main @2e4a9c29"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0061-ci-failures"
 cluster: null

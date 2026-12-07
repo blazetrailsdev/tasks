@@ -1,6 +1,6 @@
 ---
 title: "Routes page fits the preview and source locations open the editor"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
