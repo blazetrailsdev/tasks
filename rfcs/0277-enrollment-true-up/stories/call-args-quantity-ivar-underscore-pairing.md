@@ -1,6 +1,6 @@
 ---
 title: "call-args quantity keys pair a Ruby ivar with its _ spelling"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
