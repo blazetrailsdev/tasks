@@ -23,7 +23,8 @@ trails#11234 ported `OpenSSL::Config.parse` (`packages/ruby-compat/lib/openssl.t
 - double, single and backtick quoting, and `\` escapes (including `\#` and trailing `\` line continuation)
 - `$var` / `${var}` / `$section::var` expansion
 - `section::name = value` keys
-- `.include` directives (a missing include is ignored)
+- `.include` directives (a missing include is ignored) and `.pragma` directives (`.pragma abspath:true`)
+- a trailing `\` continuing a comment line onto the next line
 
 `vendor/ruby/v3.3.11/test/openssl/test_config.rb` `test_s_parse_format` and `test_s_parse_include` cover these.
 
