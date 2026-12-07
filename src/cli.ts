@@ -94,6 +94,21 @@ interface Flags {
   [k: string]: string | boolean;
 }
 
+const NEW_FLAGS = new Set([
+  "title",
+  "status",
+  "cluster",
+  "est-loc",
+  "body-file",
+  "deps",
+  "packages",
+  "priority",
+  "no-commit",
+  "dry-run",
+  "allow-empty",
+  "help",
+]);
+
 function parseArgs(argv: string[]): { cmd: string; pos: string[]; flags: Flags } {
   const [cmd = "", ...rest] = argv;
   const pos: string[] = [];
@@ -278,9 +293,18 @@ async function main(): Promise<number> {
 
     // ── authoring ──
     case "new": {
-      if (pos.length < 2 || flags.help) {
+      if (flags.help) {
+        console.log(NEW_USAGE);
+        return 0;
+      }
+      // An unknown flag or a stray positional (`--dryrun`, `-n`, `-h`) used to
+      // be ignored, so a mistyped dry run committed, pushed and ingested.
+      const unknown = Object.keys(flags).filter((k) => !NEW_FLAGS.has(k));
+      if (pos.length !== 2 || unknown.length > 0) {
+        if (unknown.length > 0) console.error(`error: unknown flag --${unknown.join(", --")}`);
+        if (pos.length > 2) console.error(`error: unexpected argument ${pos.slice(2).join(" ")}`);
         console.error(NEW_USAGE);
-        return pos.length < 2 ? 1 : 0;
+        return 1;
       }
       const csv = (k: string): string[] | undefined => {
         const v = str(flags, k);
