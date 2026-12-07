@@ -190,6 +190,23 @@ export function assertValidateClean(abs: string, rel: string, cwd: string): void
  * `pnpm validate` — and every real slug in the tree is kebab-case of at least
  * two words, so a slug that is not is a typo, not a story.
  */
+/**
+ * `tasks new`'s own usage. Agents probe the CLI with a throwaway slug (`x`), and
+ * every real run commits, pushes and ingests into the shared DB, so the help
+ * says so before anything is written.
+ */
+export const NEW_USAGE = `usage: tasks new <rfc> <slug> --body-file <path> [--dry-run]
+
+  <slug>        kebab-case, at least two words and 5 characters
+  --body-file   markdown with a "## Context" (the file:line you are looking at)
+                and a "## Acceptance criteria" with at least one bullet
+  --dry-run     validate the RFC, slug and body; print the file it would write
+                and the row it would ingest; commit and ingest nothing
+
+WARNING: without --dry-run this COMMITS to tasks main, PUSHES, and INGESTS a row
+into the shared .git/tasks.db every agent reads. Never probe it with a
+placeholder slug.`;
+
 export const STORY_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)+$/;
 
 /**
@@ -283,7 +300,8 @@ export async function newStory(
   storySlug: string,
   opts: Partial<Omit<NewStoryOpts, "date">> & { commit?: boolean; allowEmpty?: boolean } = {},
 ): Promise<NewStoryResult> {
-  if (!STORY_SLUG_RE.test(storySlug)) {
+  if (storySlug.length < 5 || !STORY_SLUG_RE.test(storySlug)) {
+    console.error(NEW_USAGE);
     console.error(
       `error: "${storySlug}" is not a story slug — a slug is kebab-case of at least two\n` +
         `  words (e.g. relation-or-drops-bind-params). Check the arguments: tasks new <rfc> <slug>.`,
@@ -366,6 +384,7 @@ export async function newStory(
       // Nothing to land; hand back a copy the caller can inspect, since the
       // scratch tree is about to be removed.
       console.log(content);
+      console.log(`would ingest: story ${storySlug} (rfc ${rfcSlug}, status ${status})`);
       return { path: rel, committed: false };
     }
     const git = (args: string[]): string =>
