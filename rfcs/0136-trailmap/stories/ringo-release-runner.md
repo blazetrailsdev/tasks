@@ -1,6 +1,6 @@
 ---
 title: "ringo: run a trails release in a tmux window, as a deploy runs"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0136-trailmap"
 cluster: null

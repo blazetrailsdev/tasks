@@ -1,6 +1,6 @@
 ---
 title: "trailties application, paths and test-unit spell Rails' argument identifiers; trailties enrolls"
-status: claimed
+status: in-progress
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
@@ -11,7 +11,7 @@ deps: ["call-args-naming-trailties-generators-commands"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11245
 claim: "2026-12-07T19:24:18Z"
 assignee: "call-args-naming-trailties-rest"
 blocked-by: null

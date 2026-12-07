@@ -1,6 +1,6 @@
 ---
 title: "jwt: port X5cKeyFinder (x5c_key_finder.rb) with ruby-compat X509 chain verification"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-claims-decode

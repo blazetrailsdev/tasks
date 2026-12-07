@@ -1,6 +1,6 @@
 ---
 title: "Scaffold controller status is not a colon-prefixed Symbol string"
-status: in-progress
+status: closed
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11240
 claim: "2026-12-07T19:43:56Z"
 assignee: "playground-generate-dialog-groups-and-describes-generators"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the trails Rack status_code (packages/rack/lib/utils.ts:497) needs the leading colon: isSymbol(status) is how it tells a Symbol from an Integer-like string, which is the Symbol-vs-String control flow CLAUDE.md keeps the colon for; a bare string takes the to_i arm. Templates stay as written. Investigated in trails#11240."
 ---
 
 ## Context

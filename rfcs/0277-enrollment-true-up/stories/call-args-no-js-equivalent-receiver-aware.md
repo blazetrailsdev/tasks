@@ -1,6 +1,6 @@
 ---
 title: "NO_JS_EQUIVALENT equality checks the Ruby receiver kind"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
