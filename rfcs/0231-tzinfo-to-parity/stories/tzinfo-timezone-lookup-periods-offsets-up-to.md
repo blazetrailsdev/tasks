@@ -35,4 +35,4 @@ Still missing from `tc_timezone.rb` (vendor/tzinfo/v2.0.6/test/tc*timezone.rb), 
 
 - [ ] The `timezone.rb` members those tests reach are ported at their Ruby names (`offsets_up_to`, `abbreviation`, `base_utc_offset`, `_dump` / `_load`, `all_identifiers` over `data_source`).
 - [ ] The tests above are ported by name in `packages/tzinfo/test/timezone.test.ts`; taint tests are `PERMANENT-SKIP: upstream`.
-- [ ] `tc_timezone_proxy.rb`'s `valid with … encoded identifier` and `canonical linked` pass.
+- [ ] `tc_timezone_proxy.rb`'s `valid with … encoded identifier`, `not exist with … encoded identifier` (parked: its 20 assertions reach `current_period_and_time`, `current_time_and_period`, `now`, `offsets_up_to`, `strftime`, `to_local`, `tc_timezone_proxy.rb:15-41`) and `canonical linked` pass.
