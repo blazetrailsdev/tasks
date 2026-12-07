@@ -1,0 +1,26 @@
+---
+title: "cluster-restart-honours-stop-during-reboot"
+status: draft
+updated: 2026-12-07
+rfc: "0142-trailties-surfaced-deviations"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/rackup/lib/cluster.ts` `Cluster#restart` (after trails#11235) checks `this.stopping` after stopping workers and after `fireBeforeRestart`, but not after `fireAfterStopped`, the config-file reload (`dsl.loadFrom`) or `boot()`'s plugin awaits (`plugins.create`, `fireStarts`). A TERM/INT handled by `stop()` in any of those awaits completes the stop with nothing to stop, and `restart` then forks workers and plugin background threads that nothing will ever stop. Puma does not have this window: `Launcher#restart!` execs right after `before_restart`. Raised in the trails#11235 review.
+
+## Acceptance criteria
+
+- `restart` abandons the reboot when `stopping` becomes true at any await after the workers stop, and no worker or `#background` thread outlives `stop()`.
+- A test in `packages/rackup/test/cluster.trails.test.ts` calls `cluster.stop()` from an `afterStopped` hook and from a plugin `start` during the reboot, and asserts `cluster.workers` is empty after the restart resolves.
