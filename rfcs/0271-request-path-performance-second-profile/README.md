@@ -191,10 +191,12 @@ None. The statement-reuse ruling is out of scope here by Non-goals.
   | trails main `6396394f5a` | 1,344 / 1,298 | 105–117 ms | 7.5–7.6% | 356–363 MB |
   | trails `3969b3dc67`      | 1,172 / 1,204 | 61–69 ms   | 4.7–4.8% | 344–354 MB |
 
-  The branch is 16–19% below Rails on CPU per request, past the 10% target.
+  `3969b3dc67` held a descriptor-reading `_plainDataClone`, reverted in
+  trails#11232 for allocating 2 KB more per clone, so these branch figures
+  include it; a pass of the shipped code is pending. On them the branch is
+  16–19% below Rails on CPU per request.
   `paired.sh` (3 rounds, 200 users, old = main): CPU −7.1%, p99 −7.1%,
   anonymous RSS −11.2%. Sites converged, busy share on main → branch:
-  `_plainDataClone` 3.7% → 2.08% (one descriptor read per key);
   `_chainEntry` 1.2% → 1.00% and `rbCallSuper` 1.0% → 0.66% (memoized
   super-slot walk and respond_to miss); `runMicrotasks` 2.2% → 2.01% (monitor
   and SQLite3 `perform_query` settle synchronously, 200 → 182 promises per
@@ -208,6 +210,6 @@ None. The statement-reuse ruling is out of scope here by Non-goals.
   pass did not start, since Node refuses the flag in `NODE_OPTIONS`.
   Remaining sites over 1%: better-sqlite3 `prepare` 8.51% (Non-goal), the
   engine's native step 8.3% and the socket write `writeUtf8String` 2.98%
-  (native, as in Rails), `_plainDataClone` (its stories), and
+  (native, as in Rails), `_plainDataClone` (about 2%, `plain-data-clone-under-one-percent`), and
   `runMicrotasks`, filed as
   `request-path-settles-synchronous-work-without-a-promise`.
