@@ -1,6 +1,6 @@
 ---
 title: "naming-shape-invented-leading-underscore-remainder"
-status: ready
+status: closed
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "duplicate: its rows stay on naming-shape-invented-leading-underscore, which trails#11230 advances and leaves open"
 ---
 
 ## Context

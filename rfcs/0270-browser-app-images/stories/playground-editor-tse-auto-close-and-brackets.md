@@ -1,6 +1,6 @@
 ---
 title: "Editor: no stray > after %> in .tse, no doubled braces, consistent auto-indent"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null

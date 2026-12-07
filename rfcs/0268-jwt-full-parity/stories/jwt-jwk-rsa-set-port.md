@@ -1,6 +1,6 @@
 ---
 title: "jwt: port JWK::RSA, JWK::Set and JWK::KeyFinder"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: jwt-jwk

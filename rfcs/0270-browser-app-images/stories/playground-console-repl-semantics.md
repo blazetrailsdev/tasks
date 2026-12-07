@@ -1,6 +1,6 @@
 ---
 title: "Console prints the last expression's value and keeps top-level declarations"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null

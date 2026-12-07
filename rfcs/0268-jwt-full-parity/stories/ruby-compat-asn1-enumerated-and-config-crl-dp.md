@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-asn1-enumerated-and-config-crl-dp"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11234
+claim: "2026-12-07T16:24:23Z"
+assignee: "ruby-compat-asn1-enumerated-and-config-crl-dp"
 blocked-by: null
 closed-reason: null
 ---

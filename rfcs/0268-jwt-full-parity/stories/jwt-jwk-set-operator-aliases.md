@@ -1,6 +1,6 @@
 ---
 title: "jwt: JWK::Set operator aliases (|, +, <<) via OPERATOR_SPELLING pins"
-status: draft
+status: ready
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: null

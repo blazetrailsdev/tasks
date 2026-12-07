@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-openssl-error-claims-host-ssl-errors"
-status: draft
+status: in-progress
 updated: 2026-12-07
 rfc: "0268-jwt-full-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11234
+claim: "2026-12-07T16:53:41Z"
+assignee: "ruby-compat-asn1-enumerated-and-config-crl-dp"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "encrypted-configuration-options-async-config-peek"
-status: ready
+status: in-progress
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11230
+claim: "2026-12-07T16:52:55Z"
+assignee: "encrypted-configuration-options-async-config-peek"
 blocked-by: null
 closed-reason: null
 ---

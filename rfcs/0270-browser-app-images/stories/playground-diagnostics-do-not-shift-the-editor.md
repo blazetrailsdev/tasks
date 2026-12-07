@@ -1,6 +1,6 @@
 ---
 title: "TypeScript diagnostics do not push the editor's lines down"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0270-browser-app-images"
 cluster: null
