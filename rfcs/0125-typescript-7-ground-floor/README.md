@@ -1,9 +1,9 @@
 ---
 rfc: "0125-typescript-7-ground-floor"
 title: "Make TypeScript 7 the ground-floor version for trails"
-status: draft
+status: active
 created: 2026-08-25
-updated: 2026-09-24
+updated: 2026-12-08
 owner: "@deanmarano"
 packages:
   - scripts
