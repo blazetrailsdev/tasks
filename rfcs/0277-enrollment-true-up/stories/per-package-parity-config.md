@@ -30,8 +30,8 @@ The operator ruled (2026-12-07) that each npm package owns a `packages/<pkg>/par
 
 Phase 1 (this story):
 
-- `definePackageParityConfig` and a loader that collects `packages/*/parity.config.ts`; the root config's `packages` comes from them.
+- a package config is a plain default export `satisfies PackageParityConfig` (no define function; operator, 2026-12-07), validated when a loader collects `packages/*/parity.config.ts`; the root config's `packages` comes from them. A prettier override keeps the files free of `prettier-ignore`.
 - `findParityConfig` walks past a package config to the root one.
-- every unit row moves out of the root config into its package's file, with its unported-files list; `unported-files/index.ts` aggregates from the package configs.
+- every unit row moves out of the root config into its package's file, with its unported-files entries inline (the `parity/unported-files.ts` modules are deleted); `unported-files/index.ts` aggregates from the package configs.
 
 Follow-ups (file as separate stories when phase 1 lands): enrollment lists become per-package `exempt` entries; the hard-coded lists in `packages/parity` read the config; package-scoped conventions move; mark references and `sources` move.
