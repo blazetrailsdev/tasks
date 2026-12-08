@@ -41,3 +41,17 @@ harness once its dependencies have landed and records the result.
       Rails on the same boot, after
       `request-graph-outlives-a-scavenge-interval` lands, are recorded (moved
       here from that story, which runs without the rig).
+
+## Results
+
+Per-scavenge heap growth (trails#11247): `v8.GCProfiler` in the serving
+process, old-space promotion per scavenge over the measured run, c7i.4xlarge
+on-demand, one paired round, 2026-12-07. `--trace-gc` cannot measure it:
+`AppLoader.execApp` re-executes `bin/trails` without node's flags.
+
+| users | side         | promotion per scavenge | promoted per request | p99 ms |
+| ----- | ------------ | ---------------------- | -------------------- | ------ |
+| 4,000 | main         | 1.37 MB                | 12.3 KB              | 64.0   |
+| 4,000 | trails#11247 | 1.37 MB                | 12.3 KB              | 65.9   |
+| 600   | main         | 1.28 MB                | 12.1 KB              | 5.9    |
+| 600   | trails#11247 | 1.28 MB                | 12.2 KB              | 5.8    |
