@@ -2,7 +2,7 @@
 title: "Port Pagy::I18n, plural rules and locales"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy", "i18n"]
 deps: ["pagy-vendor-and-package"]

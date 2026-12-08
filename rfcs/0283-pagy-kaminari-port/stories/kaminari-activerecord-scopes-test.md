@@ -2,7 +2,7 @@
 title: "Port Kaminari's scopes_test.rb"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: km-core
 packages: ["kaminari"]
 deps: ["kaminari-activerecord"]

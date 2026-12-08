@@ -2,7 +2,7 @@
 title: "Port action_view_extension_test.rb lines 1-376"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: km-views
 packages: ["kaminari"]
 deps: ["kaminari-view-helpers"]

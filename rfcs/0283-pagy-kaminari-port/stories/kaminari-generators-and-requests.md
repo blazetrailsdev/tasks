@@ -2,7 +2,7 @@
 title: "Port Kaminari's config/views generators and request tests"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: km-views
 packages: ["kaminari", "trailties"]
 deps: ["kaminari-view-helpers"]

@@ -2,7 +2,7 @@
 title: "Port Pagy's cross-cutting tests (api, configurable, method)"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-core
 packages: ["pagy"]
 deps: ["pagy-keynav", "pagy-calendar", "pagy-i18n", "pagy-nav-helpers", "pagy-console-and-sync"]

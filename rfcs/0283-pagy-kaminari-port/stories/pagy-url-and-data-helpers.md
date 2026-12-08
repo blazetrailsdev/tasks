@@ -1,11 +1,11 @@
 ---
-title: "Port Pagy's Bootstrap and Bulma nav helpers"
+title: "Port Pagy's URL, data and header helpers"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy"]
-deps: ["pagy-nav-helpers"]
+deps: ["pagy-offset", "pagy-i18n"]
 deps-rfc: []
 est-loc: 450
 priority: null
@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-RFC §3. `helpers/{bootstrap,bulma}/**`.
+RFC §3. `helpers/{page_url,urls_hash,data_hash,headers_hash}.rb`, `support/a_lambda.rb`.
 
 ## Acceptance criteria
 
-- Their tests (22) pass.
+- Their tests (38) pass.

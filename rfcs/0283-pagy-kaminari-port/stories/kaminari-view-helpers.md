@@ -2,7 +2,7 @@
 title: "Port Kaminari's paginator, tags, helper methods and partials"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: km-views
 packages: ["kaminari", "actionview", "actionpack"]
 deps: ["kaminari-models"]

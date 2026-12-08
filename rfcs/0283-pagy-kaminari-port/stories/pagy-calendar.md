@@ -2,7 +2,7 @@
 title: "Port Pagy::Calendar and its units"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy", "activesupport"]
 deps: ["pagy-offset"]

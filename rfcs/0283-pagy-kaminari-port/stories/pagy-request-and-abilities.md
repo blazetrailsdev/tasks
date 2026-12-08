@@ -2,7 +2,7 @@
 title: "Port Pagy::Request, Linkable, Countable and B64"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-core
 packages: ["pagy", "rack"]
 deps: ["pagy-vendor-and-package"]

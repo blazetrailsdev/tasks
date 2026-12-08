@@ -2,7 +2,7 @@
 title: "Port Kaminari's page-scope, configuration and array models"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: km-core
 packages: ["kaminari"]
 deps: ["kaminari-vendor-and-package"]

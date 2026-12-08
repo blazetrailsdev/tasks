@@ -2,7 +2,7 @@
 title: "Port Pagy's offset family and Pagy::Method"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy", "activerecord", "actionpack"]
 deps: ["pagy-request-and-abilities"]

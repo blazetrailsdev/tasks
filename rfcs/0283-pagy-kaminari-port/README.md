@@ -1,5 +1,5 @@
 ---
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 title: "@blazetrails/kaminari and @blazetrails/pagy: port the two pagination gems"
 status: draft
 created: 2026-12-08
@@ -30,7 +30,7 @@ related-rfcs:
   - "0262-campfire-port"
 ---
 
-# RFC — Port the Kaminari and Pagy pagination gems
+# RFC 0283 — Port the Kaminari and Pagy pagination gems
 
 ## Summary
 

@@ -2,7 +2,7 @@
 title: "Port Pagy's nav helpers and support builders"
 status: draft
 updated: 2026-12-08
-rfc: "0000-pagy-kaminari-port"
+rfc: "0283-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy"]
 deps: ["pagy-url-and-data-helpers", "pagy-js-client"]
