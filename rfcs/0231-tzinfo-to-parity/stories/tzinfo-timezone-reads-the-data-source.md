@@ -30,9 +30,10 @@ Narrowed by `tzinfo-timezone-members-over-ruby-data-source` (trails#11224),
 which ported `all_data_zones`, `all_data_zone_identifiers`, `all_linked_zones`,
 `all_linked_zone_identifiers`, `all_country_zones`,
 `all_country_zone_identifiers`, `get_proxies`, `data_source`, `<=>`, `hash`
-and `include Comparable`. `tzinfo-timezone-lookup-periods-offsets-up-to` owns
-`get`, `all` / `all_identifiers`, `period_for_*`, `offsets_up_to`, `_dump` /
-`_load`, `abbreviation`, `base_utc_offset` and the missing-data-source tests.
+and `include Comparable`. `tzinfo-timezone-lookup-periods-offsets-up-to` ported
+`period_for_*`, `offsets_up_to`, `_dump` / `_load`, `abbreviation` and
+`base_utc_offset`; `tzinfo-timezone-get-over-data-source` owns `get`,
+`all` / `all_identifiers` and the missing-data-source tests.
 
 What remains here (`vendor/tzinfo/v2.0.6/lib/tzinfo/timezone.rb`): `to_local`
 (`:548`), `utc_to_local` (`:572`), `local_time` / `local_datetime` /

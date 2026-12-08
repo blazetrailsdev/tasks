@@ -1,13 +1,14 @@
 ---
-title: "tzinfo-timezone-get-over-data-source"
+title: "Timezone.get and all_identifiers read the DataSource"
 status: draft
 updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
-packages: []
+packages:
+  - "tzinfo"
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null
@@ -25,10 +26,11 @@ What is left depends on `Timezone.get` being `data_source.get_timezone_info(iden
 - `get …` / `get proxy …` encoded-identifier variants, `get nil` (`tc_timezone.rb:188-295`); taint variants are `PERMANENT-SKIP: upstream`.
 - `all`, `all identifiers` (`:328-337`).
 - `… missing data source` (`:1801-1862`).
-- `tc_timezone_proxy.rb` `canonical linked` (`:82-106`): it needs `Timezone.get("UTC")` to answer a `LinkedTimezone` under RubyDataSource. It is still `it.skip` under `BLOCKED: tzinfo-timezone-reads-the-data-source`.
-- The `*_time_with_unspecified_offset` / `*_nil_time` variants for `abbreviation`, `abbr`, `dst?` and `base_utc_offset` (`:14-31`, `:1883-1924`), and `period for local unsupported` / `period for utc unsupported` / `offsets up to unsupported *`.
+- `tc_timezone_proxy.rb` `canonical linked` (`:82-106`): it needs `Timezone.get("UTC")` to answer a `LinkedTimezone` under RubyDataSource. It is `it.skip` under `BLOCKED: tzinfo-timezone-get-over-data-source`.
+- `offsets_up_to` on a real zone: `Timezone.get("Europe/London").offsetsUpTo(...)` raises `NotImplementedError: Subclasses must override transitions_up_to`. `_IntlDataTimezoneInfo` (`lib/timezone.ts`) overrides only `periodFor` / `periodsForLocal`. Ruby's `get` result answers `transitions_up_to` through its `DataTimezoneInfo` (`lib/tzinfo/data_sources/transitions_data_timezone_info.rb`).
 
 ## Acceptance criteria
 
 - [ ] `Timezone.get` and `Timezone.allIdentifiers` read `DataSource.get()` as Ruby does, without breaking activesupport's `TimeZone`.
+- [ ] `Timezone.get("Europe/London").offsetsUpTo(Time.utc(2020, 1, 1))` answers offsets instead of raising.
 - [ ] The tests listed above are ported by name in `packages/tzinfo/test/timezone.test.ts` / `timezone-proxy.test.ts`, and `canonical linked` passes.
