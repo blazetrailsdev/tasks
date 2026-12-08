@@ -22,10 +22,10 @@ closed-reason: null
 five lines of the Ruby file name code that was not ported when it landed, so
 they are absent from the port rather than written against an empty seat:
 
-- `devise.rb:227`: `@@responder = Devise::Controllers::Responder`. The port
+- `devise.rb:229`: `@@responder = Devise::Controllers::Responder`. The port
   defines the `responder` accessor (`mattrAccessor.call(Devise, "responder")`)
   and never assigns it.
-- `devise.rb:285`: `@@helpers << Devise::Controllers::Helpers`. `Devise.helpers`
+- `devise.rb:292`: `@@helpers << Devise::Controllers::Helpers`. `Devise.helpers`
   is an empty `Set`, so `Devise.addMapping` defines no helpers.
 - `devise.rb:529-533`: `require 'warden'`, `'devise/mapping'`,
   `'devise/models'`, `'devise/modules'`, `'devise/rails'`. `devise.ts` imports
@@ -45,7 +45,7 @@ they name must import `./namespaces.js`, not `./devise.js` (CLAUDE.md,
 ## Acceptance criteria
 
 - `devise.ts` assigns `Devise.responder` and adds `Devise.Controllers.Helpers`
-  to `Devise.helpers` at the positions `devise.rb:227` and `:285` hold them,
+  to `Devise.helpers` at the positions `devise.rb:229` and `:292` hold them,
   importing the two modules.
 - `models.ts`, `orm/active-record.ts` and the package entry import the three
   required files once each exists.

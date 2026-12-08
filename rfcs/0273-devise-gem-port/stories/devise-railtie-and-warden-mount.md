@@ -29,3 +29,9 @@ RFC § Design 2. `vendor/devise/v5.0.4/lib/devise/rails.rb` (57): `Devise::Engin
   `env["warden"]` on every request.
 - `test/integration/mounted_engine_test.rb` passes once routes land (or is
   moved to `devise-routes-test`).
+- The three `devise_test.rb` tests parked in
+  `packages/devise/test/devise.test.ts` under
+  `// BLOCKED: devise-railtie-and-warden-mount` ("stores warden
+  configuration", "warden manager user configuration through a block" and
+  "warden manager user configuration through multiple blocks",
+  `test/devise_test.rb`) are un-skipped and pass.
