@@ -1,6 +1,6 @@
 ---
 title: "ar-non-isolated-cases-remove-rerun"
-status: claimed
+status: blocked
 updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-12-08T11:57:40Z"
 assignee: "ar-non-isolated-cases-remove-rerun"
-blocked-by: null
+blocked-by: "main still re-runs ~85 distinct AR files (60 runs, 2026-12-06..08); each needs fixing before the re-run can be deleted"
 closed-reason: null
 ---
 

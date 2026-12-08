@@ -1,7 +1,7 @@
 ---
 title: "Flip the rails ref to v8.1.4.1: lockfile, seeded ledger, recite, regenerated artifacts, gem versions"
-status: ready
-updated: 2026-12-06
+status: claimed
+updated: 2026-12-08
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: flip
 packages:
@@ -26,8 +26,8 @@ deps-rfc: []
 est-loc: 700
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T12:24:26Z"
+assignee: "bump-dry-run-candidate-arms-tested"
 blocked-by: null
 closed-reason: null
 ---

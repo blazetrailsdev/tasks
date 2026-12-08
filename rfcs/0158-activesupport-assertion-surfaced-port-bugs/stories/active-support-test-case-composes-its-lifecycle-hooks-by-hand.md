@@ -1,7 +1,7 @@
 ---
 title: "ActiveSupport::TestCase composes before_setup / after_teardown by hand instead of inheriting them"
-status: ready
-updated: 2026-10-02
+status: done
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T12:54:22Z"
+assignee: "active-support-test-case-composes-its-lifecycle-hooks-by-hand"
 blocked-by: null
 closed-reason: null
 ---

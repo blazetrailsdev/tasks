@@ -1,6 +1,6 @@
 ---
 title: "trailties-boot-loads-actionview-after-activerecord"
-status: claimed
+status: blocked
 updated: 2026-12-08
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,10 +10,10 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11257
 claim: "2026-12-08T11:55:46Z"
 assignee: "trailties-boot-loads-actionview-after-activerecord"
-blocked-by: null
+blocked-by: "waits on actionpack-loads-actionview-only-at-call-time (deps edge), which now holds both imports"
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-recurring-task-args-aj-symbol-keys-double-serialized"
-status: draft
+status: closed
 updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicate of solid-queue-recurring-schedule-serializes-symbol-keys"
 ---
 
 ## Context

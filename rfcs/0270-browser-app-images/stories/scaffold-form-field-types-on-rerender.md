@@ -1,6 +1,6 @@
 ---
 title: "Scaffold form keeps its field types on re-render after a failed submit"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null

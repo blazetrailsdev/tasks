@@ -1,6 +1,6 @@
 ---
 title: "Port Timezone's period_for_*, offsets_up_to, abbreviation, base_utc_offset and marshal members"
-status: claimed
+status: done
 updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11256
 claim: "2026-12-08T11:48:58Z"
 assignee: "tzinfo-skips-resolved-or-permanent"
 blocked-by: null

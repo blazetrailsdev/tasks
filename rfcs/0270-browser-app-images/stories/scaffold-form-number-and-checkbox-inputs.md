@@ -1,6 +1,6 @@
 ---
 title: "Scaffold form uses number and checkbox fields from the first render"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11255
 claim: "2026-12-08T11:49:55Z"
 assignee: "error-page-template-line-on-non-v8-stacks"
 blocked-by: null

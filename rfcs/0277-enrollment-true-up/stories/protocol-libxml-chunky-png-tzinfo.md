@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby, chunky-png and tzinfo port their to_a / to_h / dup / inspect members and join both protocol enrollments"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: protocol
@@ -13,7 +13,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11254
 claim: "2026-12-08T11:30:01Z"
 assignee: "protocol-libxml-chunky-png-tzinfo"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Timezone.get and all_identifiers read the DataSource"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null

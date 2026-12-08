@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-plugin-fork-restart-job-not-completed"
-status: claimed
+status: ready
 updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-08T11:57:40Z"
-assignee: "ar-non-isolated-cases-remove-rerun"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

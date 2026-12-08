@@ -1,6 +1,6 @@
 ---
 title: "trailties-framework-railtie-names-from-constant-tables"
-status: claimed
+status: ready
 updated: 2026-12-08
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-08T11:55:46Z"
-assignee: "trailties-boot-loads-actionview-after-activerecord"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

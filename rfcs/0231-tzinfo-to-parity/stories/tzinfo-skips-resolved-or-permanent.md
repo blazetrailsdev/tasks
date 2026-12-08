@@ -1,6 +1,6 @@
 ---
 title: "tzinfo's 19 skipped tests pass or are PERMANENT-SKIP with a reason"
-status: claimed
+status: blocked
 updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -11,10 +11,10 @@ deps:
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11256
 claim: "2026-12-08T11:48:58Z"
 assignee: "tzinfo-skips-resolved-or-permanent"
-blocked-by: null
+blocked-by: "waits on tzinfo-timezone-get-over-data-source (canonical linked) and tzinfo-timezone-reads-the-data-source (encoded-identifier proxy groups)"
 closed-reason: null
 ---
 
