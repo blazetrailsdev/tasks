@@ -1,0 +1,25 @@
+---
+title: "Port InertiaRails::MetaTag and MetaTagBuilder"
+status: draft
+updated: 2026-12-08
+rfc: "0000-inertia-rails-port"
+cluster: in-features
+packages: ["inertia", "actionview"]
+deps: ["inertia-renderer"]
+deps-rfc: []
+est-loc: 250
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC Design §2. `vendor/inertia_rails/v3.24.0/lib/inertia_rails/meta_tag.rb`, `meta_tag_builder.rb`. Owns `meta_tag_spec.rb` and `meta_tag_rendering_spec.rb` (52).
+
+## Acceptance criteria
+
+- Both spec files pass.
