@@ -1,6 +1,6 @@
 ---
 title: "per-package-parity-config"
-status: draft
+status: in-progress
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11248
+claim: "2026-12-08T01:12:40Z"
+assignee: "per-package-parity-config"
 blocked-by: null
 closed-reason: null
 ---

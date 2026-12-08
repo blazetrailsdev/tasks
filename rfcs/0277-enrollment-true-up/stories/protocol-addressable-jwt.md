@@ -1,6 +1,6 @@
 ---
 title: "addressable and jwt port their copy, coder and inspect hooks and join both protocol enrollments"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: protocol
@@ -12,7 +12,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11250
 claim: "2026-12-08T00:58:21Z"
 assignee: "call-args-native-spelling-ts-receiver-type"
 blocked-by: null

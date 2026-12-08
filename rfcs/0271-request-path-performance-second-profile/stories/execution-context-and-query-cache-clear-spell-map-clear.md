@@ -1,7 +1,7 @@
 ---
 title: "ExecutionContext and QueryCache::Store clear with Map#clear again"
-status: in-progress
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: trails#11247
-claim: "2026-12-07T23:37:30Z"
-assignee: "conduit-trace-gc-reaches-the-serving-process"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

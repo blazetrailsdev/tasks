@@ -1,6 +1,6 @@
 ---
 title: "parity-assertion-kinds-negated-kind-of"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0268-jwt-full-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11249
 claim: "2026-12-08T00:57:54Z"
 assignee: "jwt-jwk-set-operator-aliases"
 blocked-by: null
