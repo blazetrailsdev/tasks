@@ -1,13 +1,13 @@
 ---
-title: "Port ViewComponent::Cacheable and CacheDigest from the build's component map"
+title: "Port ViewComponent::Cacheable (cache_on, cache_key, cached render)"
 status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-features
-packages: []
-deps: [view-component-compiler, view-component-build-views-sidecars]
+packages: ["view-component"]
+deps: [view-component-compiler]
 deps-rfc: []
-est-loc: 700
+est-loc: 450
 priority: null
 pr: null
 claim: null
@@ -18,22 +18,20 @@ closed-reason: null
 
 ## Context
 
-`vendor/view_component/v4.25.0/lib/view_component/cacheable.rb:1-236` (`cache_on`, `cache_key`,
-`__vc_render_cached`) and `cache_digest.rb:1-565` with
-`cache_digest/{dependency_tracking,digestor_lookup,resolver}.rb`.
-`CacheDigest.renders_in` / `template_renders_in` (`:160-193`) and
-`partition_render_calls` (`:366-470`) parse compiled Ruby with Prism to
-find rendered components. RFC §5: the build step's component map already
-records every `render(new X(...))` site, so those methods read it, and the
-`Prism.parse` calls carry `@missingRailsCall parse — PERMANENT`.
+`vendor/view_component/v4.25.0/lib/view_component/cacheable.rb:1-236`: `cache_on` and its
+`if:` / `unless:` conditions (`:57-110`), `cache_key` (`:125-154`),
+`__vc_render_cached` (`:160-186`) and the variant / condition helpers
+(`:188-236`). `Base#render_in` branches on `__vc_cache_output`
+(`base.rb:129-133`), set by `Compiler#compile` (`compiler.rb:53`).
+`cache_key` reads `CacheDigest.digest`; until
+`view-component-cache-digest` lands it reads the component's own template
+digest only, under a `CONVERGEABLE view-component-cache-digest` receipt.
 
-Tests: `cacheable_test.rb` (135), `cacheable_integration_test.rb` (14),
-`cacheable_review_test.rb` (21). If the port plus tests exceeds the LOC
-ceiling, ship lib plus `cacheable_test.rb` and file the other two as a
-follow-up story.
+Tests are their own story (`view-component-cacheable-test`).
 
 ## Acceptance criteria
 
-- `cache_on :user` caches a component's output, keyed by its digest, and a
-  change to a rendered child component's template changes the digest.
-- The cacheable test files ported, or the remainder filed.
+- `cache_on :user` caches a component's output through
+  `Rails.cache`, honouring `if:` / `unless:` and slots set by the caller.
+- `parity:api:calls` clean for `cacheable.rb` apart from the receipted
+  digest call.

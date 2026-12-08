@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-core
-packages: []
+packages: ["trails-tsc"]
 deps: [view-component-vendor-and-package]
 deps-rfc: []
 est-loc: 600
@@ -35,7 +35,8 @@ declaration-merged interface for slot methods (Design §4).
 
 ## Acceptance criteria
 
-- `trails build` on an app with `app/components/user_card_component.{ts,tse}`
+- `trails build` on an app with `app/components/user-card-component.ts` and
+  `user-card-component.html.tse`
   emits a module the loader finds, with a source map back to the `.tse`.
 - A template reading a nonexistent component member fails `tsc`.
 - A `static tseTemplate` string literal is emitted as an inline template; a

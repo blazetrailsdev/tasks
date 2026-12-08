@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-core
-packages: []
+packages: ["view-component", "actionview"]
 deps: [view-component-base-rendering]
 deps-rfc: []
 est-loc: 650
@@ -40,7 +40,7 @@ own-property memo guards (CLAUDE.md, "`inherited` is deferred").
 
 ## Acceptance criteria
 
-- A component with `user_card_component.tse` (and `+phone` / `.json`
+- A component with `user-card-component.html.tse` (and `+phone` / `.json`
   variants) renders after `build-views` has emitted its modules, picking
   the template `find_templates_for` picks.
 - `render_parent` renders the parent's template.

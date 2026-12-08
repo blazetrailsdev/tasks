@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-core
-packages: []
+packages: ["view-component", "trailties"]
 deps: [view-component-compiler, view-component-build-views-sidecars]
 deps-rfc: []
 est-loc: 400

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-tooling
-packages: []
+packages: ["view-component", "trailties"]
 deps: [view-component-engine]
 deps-rfc: []
 est-loc: 650
@@ -34,7 +34,7 @@ Tests: `test/sandbox/test/generators/*_test.rb` except haml / slim / rspec.
 ## Acceptance criteria
 
 - `trails g component UserCard user` writes
-  `app/components/user-card-component.ts` (or the path the conventions
-  table gives) and its `.tse`, and the app builds.
+  `app/components/user-card-component.ts` and
+  `user-card-component.html.tse`, and the app builds.
 - The ported generator test files pass; haml / slim / rspec have
   `PERMANENT` unported rows.

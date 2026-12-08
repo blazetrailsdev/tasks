@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-features
-packages: []
+packages: ["view-component", "i18n"]
 deps: [view-component-compiler]
 deps-rfc: []
 est-loc: 450
@@ -30,6 +30,6 @@ Tests: `test/sandbox/test/translatable_test.rb` (29 tests).
 
 ## Acceptance criteria
 
-- A component's `user_card_component.en.yml` is read and `this.t(".title")`
+- A component's `user-card-component.en.yml` is read and `this.t(".title")`
   resolves against it, falling back to the app's I18n.
 - `translatable_test.rb` ported.

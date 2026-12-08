@@ -10,6 +10,9 @@ packages:
   - actionview
   - trails-tsc
   - trailties
+  - actionpack
+  - i18n
+  - activejob
 clusters:
   - vc-setup
   - vc-core
@@ -88,10 +91,13 @@ docs/ruby-ts-conventions.md: the gem `view_component` is kebab-case
 `ViewComponent::Base` keeps its constant path (`ViewComponent.Base`). File
 paths mirror `lib/view_component/*.rb` in kebab-case
 (`slotable.rb` → `lib/slotable.ts`, `inline_template.rb` →
-`lib/inline-template.ts`). Every `__vc_`-prefixed Rails method keeps its
-leading-underscore name camelCased (`__vc_render_in_block_provided?` →
-`__vcIsRenderInBlockProvided`), per CLAUDE.md § "A `?` or `_` in a name",
-rule 2(a).
+`lib/inline-template.ts`). Every `__vc_`-prefixed Rails method takes the spelling
+docs/ruby-ts-conventions.md produces (leading underscores collapse; a method
+Rails marks private also gets the `_`-prefixed candidate), checked by
+`pnpm parity:api:naming-shape`; no story invents its own spelling.
+Sidecar and component files are kebab-case like every other file:
+`user_card_component.rb` / `.html.erb` are `user-card-component.ts` /
+`.html.tse`, and `Base.sidecar_files`' glob is ported against that spelling.
 
 The gem is vendored by a `vendor/sources.ts` entry (`libPath:
 "lib/view_component"`, `libEntryFile: "lib/view_component.rb"`,
@@ -133,8 +139,9 @@ nothing about it:
    (`buildViews`, `:49-51`). It additionally walks `app/components` (Rails'
    `config.view_component.view_component_path`, default
    `app/components`, `lib/view_component/config.rb:106-230`), finds each
-   sidecar the way `Base.sidecar_files` does (`base.rb:631-686`: `foo.tse`,
-   `foo.html+phone.tse`, `foo/foo.tse` beside `foo_component.ts`), and emits
+   sidecar the way `Base.sidecar_files` does (`base.rb:631-686`: `foo-component.html.tse`,
+   `foo-component.html+phone.tse`, `foo-component/foo-component.html.tse`
+   beside `foo-component.ts`), and emits
    the same typed stand-in module it emits for a view, with the component
    instance as the receiver type instead of a view context. The stand-in is
    type-checked against the component class, so a template that reads
@@ -260,7 +267,7 @@ items below, every generator a trails app can use, and every test file under
 - **`CacheDigest`'s Prism walk** (`cache_digest.rb:160-470`) parses compiled
   Ruby to find the components a template renders. trails' compiled source is
   TS; the build step already knows every `render(new X(...))` site
-  (`renderSite`, `build-views.ts:1076`), so `view-component-cacheable` reads
+  (`renderSite`, `build-views.ts:1076`), so `view-component-cache-digest` reads
   dependencies from the build's component map and receipts the Prism calls
   `@missingRailsCall parse — PERMANENT`, as `Template#spot` does.
 - **haml and slim generators** (`lib/generators/view_component/{haml,slim}/`):
@@ -305,9 +312,11 @@ what a JavaScript developer coming from Storybook looks for.
    a sidecar template in a booted app.
 3. Features — `view-component-inline-template`, `view-component-slots`,
    `view-component-collection`, `view-component-translatable`,
-   `view-component-cacheable`, `view-component-serializable`.
+   `view-component-cacheable`, `view-component-cache-digest`,
+   `view-component-serializable`.
 4. Testing — `view-component-test-helpers`, `view-component-rendering-test`,
-   `view-component-slotable-test`, `view-component-system-test-helpers`.
+   `view-component-slotable-test`, `view-component-cacheable-test`,
+   `view-component-system-test-helpers`.
 5. Tooling — `view-component-generators`, `view-component-previews`.
 
 **Launch.** The operator has a pre-launch scope freeze. This RFC ships in the
@@ -344,3 +353,5 @@ user` renders `render(new UserCardComponent({ user }))` from a sidecar
 ## Changelog
 
 - 2026-12-08: initial RFC
+- 2026-12-08: kebab-case sidecar names; split caching into cacheable,
+  cache-digest and cacheable-test stories; per-story package attribution
