@@ -33,6 +33,7 @@ packages:
   - examples
   - scripts
   - "parity"
+  - "trails-tsc"
 clusters:
   - campfire-deps
   - campfire-app
