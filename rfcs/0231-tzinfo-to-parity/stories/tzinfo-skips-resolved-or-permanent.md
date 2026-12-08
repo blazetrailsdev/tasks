@@ -1,7 +1,7 @@
 ---
 title: "tzinfo's 19 skipped tests pass or are PERMANENT-SKIP with a reason"
 status: claimed
-updated: 2026-12-07
+updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: ["tzinfo"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: "2026-12-07T13:24:21Z"
-assignee: "tzinfo-offset-and-period-accessor-tests"
+claim: "2026-12-08T11:48:58Z"
+assignee: "tzinfo-skips-resolved-or-permanent"
 blocked-by: null
 closed-reason: null
 ---

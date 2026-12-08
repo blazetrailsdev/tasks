@@ -1,7 +1,7 @@
 ---
 title: 'solid-queue PluginForkTest "stop the queue on puma''s restart" intermittently finds 0 completed jobs'
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T11:57:40Z"
+assignee: "ar-non-isolated-cases-remove-rerun"
 blocked-by: null
 closed-reason: null
 ---

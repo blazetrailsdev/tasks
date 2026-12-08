@@ -1,7 +1,7 @@
 ---
 title: "trailties-boot-loads-actionview-after-activerecord"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-08
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T11:55:46Z"
+assignee: "trailties-boot-loads-actionview-after-activerecord"
 blocked-by: null
 closed-reason: null
 ---

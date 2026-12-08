@@ -1,7 +1,7 @@
 ---
 title: "Vendor devise 5.0.4 and create @blazetrails/devise, registered and parity-enrolled"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: devise-setup
 packages: ["devise"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T11:46:18Z"
+assignee: "devise-vendor-and-package-setup"
 blocked-by: null
 closed-reason: null
 ---

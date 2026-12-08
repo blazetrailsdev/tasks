@@ -1,7 +1,7 @@
 ---
 title: "solid-queue-limiting-concurrency-pauses-restore-rails"
 status: claimed
-updated: 2026-12-07
+updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,7 +10,7 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-07T15:24:41Z"
+claim: "2026-12-08T11:57:40Z"
 assignee: "ar-non-isolated-cases-remove-rerun"
 blocked-by: null
 closed-reason: null

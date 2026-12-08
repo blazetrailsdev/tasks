@@ -1,6 +1,6 @@
 ---
 title: "call-args credits a native spelling only on a TS Array or plain-object receiver"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null

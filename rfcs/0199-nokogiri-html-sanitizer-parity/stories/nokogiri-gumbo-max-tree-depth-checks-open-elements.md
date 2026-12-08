@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-gumbo-max-tree-depth-checks-open-elements"
-status: ready
-updated: 2026-12-07
+status: in-progress
+updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11252
+claim: "2026-12-08T11:32:59Z"
+assignee: "nokogiri-document-allocate-uninitialized-raises"
 blocked-by: null
 closed-reason: null
 ---

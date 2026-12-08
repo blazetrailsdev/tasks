@@ -1,6 +1,6 @@
 ---
 title: "Declarations spelled snake_case converge to camelCase"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11251
 claim: "2026-12-08T10:59:40Z"
 assignee: "naming-shape-invented-leading-underscore"
 blocked-by: null

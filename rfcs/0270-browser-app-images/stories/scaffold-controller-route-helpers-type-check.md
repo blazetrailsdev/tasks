@@ -1,7 +1,7 @@
 ---
 title: "Generated scaffold controller type-checks: route helpers are typed on controllers"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T11:49:55Z"
+assignee: "error-page-template-line-on-non-v8-stacks"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-gumbo-parse-error-site-audit"
-status: draft
+status: closed
 updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicate of nokogiri-gumbo-tree-construction-error-coverage, which stays open for AC2/AC4"
 ---
 
 ## Context

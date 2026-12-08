@@ -1,7 +1,7 @@
 ---
 title: "Port Timezone's get, all_identifiers, period_for_*, offsets_up_to, abbreviation and marshal members over the DataSource"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 500
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T11:48:58Z"
+assignee: "tzinfo-skips-resolved-or-permanent"
 blocked-by: null
 closed-reason: null
 ---

@@ -35,7 +35,7 @@ packages:
   - "web-push"
 clusters:
   - "website-docs"
-priority: 3
+priority: 7
 ---
 
 # RFC 0136 — trailmap: one application owns the task domain

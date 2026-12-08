@@ -1,6 +1,6 @@
 ---
 title: "Conduit bench GC count and busy share span only the measured window"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
