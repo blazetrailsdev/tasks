@@ -6,10 +6,10 @@
 // commands can reuse them against in-memory state and fail fast.
 import { execFileSync } from "node:child_process";
 import { loadAll, REPO_ROOT } from "./lib.mjs";
-import { unattributedWarnings, validate } from "./validate-lib.mjs";
+import { parseMaxEstLoc, unattributedWarnings, validate } from "./validate-lib.mjs";
 
 const { rfcs, stories } = loadAll();
-const { errors } = validate({ rfcs, stories });
+const { errors } = validate({ rfcs, stories, maxEstLoc: parseMaxEstLoc(process.env.PR_MAX_LOC) });
 
 let changed = new Set();
 try {

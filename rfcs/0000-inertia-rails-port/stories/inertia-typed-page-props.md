@@ -1,0 +1,26 @@
+---
+title: "Typed Inertia page props registry (trails extension)"
+status: draft
+updated: 2026-12-08
+rfc: "0000-inertia-rails-port"
+cluster: in-tooling
+packages: ["inertia"]
+deps: ["inertia-renderer", "inertia-install-generator"]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC Design §6, `@trailsExtension`. **Blocked on Open question 1.** Add the `InertiaPages` declaration-merge registry, make `render({ inertia, props })` generic over it, and add wrapper types (`Deferred<T>`, `Optional<T>`, `Merge<T>`, …) and `PageProps<K>`. The install generator's `types/index.ts` re-exports `PageProps`. Apps without the registry keep `Record<string, unknown>` props.
+
+## Acceptance criteria
+
+- A type test shows `tsc` rejecting a missing or mistyped prop for a registered page.
+- An app without the registry compiles unchanged.

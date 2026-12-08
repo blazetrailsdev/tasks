@@ -8,7 +8,9 @@
 // uncaught exception sets a non-zero exit code. No node:* imports, no process.*
 // references — the same purity constraints the validator itself holds to.
 import {
+  DEFAULT_MAX_EST_LOC,
   MAX_EST_LOC,
+  parseMaxEstLoc,
   effectiveStoryStatus,
   unattributedWarnings,
   validate,
@@ -448,6 +450,19 @@ test("est-loc above the ceiling is legal once the story is closed", () => {
     expectClean(validate({ rfcs: [rfc({}, { packages: [] })], stories: [story()] }).errors);
   });
 }
+
+test("parseMaxEstLoc reads PR_MAX_LOC and falls back to the default", () => {
+  assert(parseMaxEstLoc("1200") === 1200, "reads an integer");
+  assert(parseMaxEstLoc(undefined) === DEFAULT_MAX_EST_LOC, "unset falls back");
+  assert(parseMaxEstLoc("abc") === DEFAULT_MAX_EST_LOC, "garbage falls back");
+  assert(parseMaxEstLoc("0") === DEFAULT_MAX_EST_LOC, "zero falls back");
+});
+
+test("validate honours a passed maxEstLoc", () => {
+  const stories = [story({}, { "est-loc": DEFAULT_MAX_EST_LOC + 100 })];
+  expectError(validate({ rfcs: [rfc()], stories }).errors, "LOC per-PR ceiling");
+  expectClean(validate({ rfcs: [rfc()], stories, maxEstLoc: DEFAULT_MAX_EST_LOC + 200 }).errors);
+});
 
 if (failures.length) {
   throw new Error(`${failures.length} test(s) failed:\n  ${failures.join("\n  ")}`);
