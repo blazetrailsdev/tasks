@@ -1,6 +1,6 @@
 ---
 title: "Conduit bench's trace-gc pass reaches the process that serves requests"
-status: draft
+status: in-progress
 updated: 2026-12-07
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11247
+claim: "2026-12-07T23:37:30Z"
+assignee: "conduit-trace-gc-reaches-the-serving-process"
 blocked-by: null
 closed-reason: null
 ---

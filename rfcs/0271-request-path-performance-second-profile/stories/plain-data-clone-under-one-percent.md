@@ -1,6 +1,6 @@
 ---
 title: "_plainDataClone under 1% of busy CPU without per-key descriptors"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

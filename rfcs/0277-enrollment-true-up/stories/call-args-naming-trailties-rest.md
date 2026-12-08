@@ -1,6 +1,6 @@
 ---
 title: "trailties application, paths and test-unit spell Rails' argument identifiers; trailties enrolls"
-status: in-progress
+status: done
 updated: 2026-12-07
 rfc: "0277-enrollment-true-up"
 cluster: call-args-naming
