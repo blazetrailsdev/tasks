@@ -1,0 +1,26 @@
+---
+title: "playground-single-boot-overlapping-async-context"
+status: draft
+updated: 2026-12-08
+rfc: "0270-browser-app-images"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+The playground's preview smoke at trails#11255 (head f96f0bea82, which already merged host restarts into one boot) still logged `Boot failed: Error: Overlapping async context scopes are not supported without AsyncLocalStorage or AsyncContext.` for a single boot (run 8, after run 7 had finished its request). The message comes from the fallback context in `packages/ruby-compat/lib/async-context-adapter.ts:136-145`, at `/config/environment.ts:3` (`await Trails.initialize()`). So two host boots overlapping is not the only cause: inside one runtime iframe, something runs an async-context scope that interleaves with initialize (a host message such as `ask` or a request, or a timer).
+
+## Acceptance criteria
+
+- [ ] Find which scope interleaves with `Trails.initialize()` during a single playground boot, and serialize it behind the boot (or run it in a fork).
+- [ ] The smoke's Reset files and generate-scaffold steps boot without this error on chromium and webkit.
