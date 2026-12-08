@@ -1,6 +1,6 @@
 ---
 title: "A Concern's included hook does not typecheck on a Module, and include() does not type the methods it adds"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
