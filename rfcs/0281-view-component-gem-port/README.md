@@ -1,7 +1,7 @@
 ---
 rfc: "0281-view-component-gem-port"
 title: "@blazetrails/view-component: port the ViewComponent gem onto precompiled templates"
-status: draft
+status: postponed
 created: 2026-12-08
 updated: 2026-12-08
 owner: "@deanmarano"
