@@ -21,7 +21,10 @@ packages:
     actiontext,
     trailties,
   ]
-deps: [rails-8-1-entry-checks]
+deps:
+  - rails-8-1-entry-checks
+  - bump-ledger-skips-removed-units-in-surface-gates
+  - querying-with-takes-object-with-block
 deps-rfc: []
 est-loc: 700
 priority: null
