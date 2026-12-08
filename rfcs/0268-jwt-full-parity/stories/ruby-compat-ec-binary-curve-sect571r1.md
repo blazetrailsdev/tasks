@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-ec-binary-curve-sect571r1"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-08
 rfc: "0268-jwt-full-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T00:57:54Z"
+assignee: "jwt-jwk-set-operator-aliases"
 blocked-by: null
 closed-reason: null
 ---

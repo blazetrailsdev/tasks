@@ -1,7 +1,7 @@
 ---
 title: "Invented leading-underscore names converge or are receipted"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 500
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T00:58:21Z"
+assignee: "call-args-native-spelling-ts-receiver-type"
 blocked-by: null
 closed-reason: null
 ---
