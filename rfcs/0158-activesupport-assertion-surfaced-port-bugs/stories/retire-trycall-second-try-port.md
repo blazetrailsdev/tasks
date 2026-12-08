@@ -1,7 +1,7 @@
 ---
 title: "activesupport: retire tryCall (lib/try.ts), a second try port with no Rails counterpart"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

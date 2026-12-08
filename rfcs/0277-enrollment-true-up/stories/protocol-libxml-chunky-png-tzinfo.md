@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby, chunky-png and tzinfo port their to_a / to_h / dup / inspect members and join both protocol enrollments"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: protocol

@@ -1,7 +1,7 @@
 ---
 title: "active_support.rb: port eager_load!, error_reporter and utc_to_local_returns_utc_offset_times"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

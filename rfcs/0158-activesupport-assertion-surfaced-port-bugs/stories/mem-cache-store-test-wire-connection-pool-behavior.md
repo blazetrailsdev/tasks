@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore test does not wire ConnectionPoolBehavior (SlowDalliClient latency host)"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

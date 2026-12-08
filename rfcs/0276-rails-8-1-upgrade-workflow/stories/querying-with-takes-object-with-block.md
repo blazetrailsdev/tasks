@@ -1,6 +1,6 @@
 ---
 title: "Querying#with forwards a block to Object#with (Rails 8.1)"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Deprecation proxy wrappers render inspect through rbInspect, not a local helper"
-status: draft
-updated: 2026-12-02
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "The bump ledger's removed skip covers class-path, extra-surface, rails-private lints and the ledgered test gates"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

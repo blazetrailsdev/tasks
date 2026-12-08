@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore#read_multi_entries sends one get per key where Rails calls get_multi"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

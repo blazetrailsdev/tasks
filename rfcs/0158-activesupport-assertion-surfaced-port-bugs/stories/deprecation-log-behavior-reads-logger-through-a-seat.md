@@ -1,7 +1,7 @@
 ---
 title: "Deprecation log behavior reads ActiveSupport::Logger through a namespace seat instead of an import"
-status: draft
-updated: 2026-11-18
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

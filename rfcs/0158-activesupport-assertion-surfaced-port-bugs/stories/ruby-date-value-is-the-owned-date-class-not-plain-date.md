@@ -1,7 +1,7 @@
 ---
 title: "ruby-date-value-is-the-owned-date-class-not-plain-date"
-status: draft
-updated: 2026-11-19
+status: blocked
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Acceptance criterion 1 is an operator ruling (port's ::Date value = owned Date, not Temporal.PlainDate) not yet given; origin/main date.ts:4806 Date.today still answers Temporal.PlainDate. Unblock once ruled."
 closed-reason: null
 ---
 

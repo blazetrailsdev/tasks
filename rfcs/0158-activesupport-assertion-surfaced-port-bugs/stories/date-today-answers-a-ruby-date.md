@@ -1,7 +1,7 @@
 ---
 title: "date-today-answers-a-ruby-date"
-status: draft
-updated: 2026-11-19
+status: blocked
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Subset of the ruby-date-value-is-the-owned-date-class-not-plain-date sweep (today is in its builder list); converging today alone splits ::Date into two values. Waits on that story's operator ruling."
 closed-reason: null
 ---
 

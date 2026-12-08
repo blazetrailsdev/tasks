@@ -1,7 +1,7 @@
 ---
 title: "code-tag-block-bodies-await-helpers"
-status: draft
-updated: 2026-11-19
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

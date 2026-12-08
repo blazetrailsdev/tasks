@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore drops Rails' serializer option and c.get options without receipts"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
