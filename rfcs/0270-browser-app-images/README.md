@@ -9,6 +9,8 @@ packages:
   - "browser-runtime"
   - "website"
   - "actioncable"
+  - ruby-compat
+  - actionview
 clusters: []
 ---
 

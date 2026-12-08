@@ -10,6 +10,7 @@ packages:
   - scripts
   - actionpack
   - activesupport
+  - actionview
 clusters:
   - test-ports
   - test-structure
