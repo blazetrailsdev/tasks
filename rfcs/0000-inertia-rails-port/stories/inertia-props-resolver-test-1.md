@@ -5,9 +5,9 @@ updated: 2026-12-08
 rfc: "0000-inertia-rails-port"
 cluster: in-testing
 packages: ["inertia"]
-deps: ["inertia-props-resolver", "inertia-test-helpers"]
+deps: ["inertia-props-resolver"]
 deps-rfc: []
-est-loc: 800
+est-loc: 700
 priority: null
 pr: null
 claim: null

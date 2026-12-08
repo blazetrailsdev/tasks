@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC Design §6, `@trailsExtension`. **Blocked on Open question 1.** Add the `InertiaPages` declaration-merge registry, make `render({ inertia, props })` generic over it, add wrapper types (`Deferred<T>`, `Optional<T>`, `Merge<T>`, …) and `PageProps<K>`. Have the install generator's `types/index.ts` re-export it. Untyped apps stay `Record<string, unknown>`.
+RFC Design §6, `@trailsExtension`. **Blocked on Open question 1.** Add the `InertiaPages` declaration-merge registry, make `render({ inertia, props })` generic over it, and add wrapper types (`Deferred<T>`, `Optional<T>`, `Merge<T>`, …) and `PageProps<K>`. The install generator's `types/index.ts` re-exports `PageProps`. Apps without the registry keep `Record<string, unknown>` props.
 
 ## Acceptance criteria
 

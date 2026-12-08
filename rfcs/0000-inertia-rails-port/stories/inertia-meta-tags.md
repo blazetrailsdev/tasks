@@ -1,13 +1,13 @@
 ---
-title: "Port InertiaRails::MetaTag and MetaTagBuilder"
+title: "Port InertiaRails::MetaTag, MetaTagBuilder and Controller#inertia_meta"
 status: draft
 updated: 2026-12-08
 rfc: "0000-inertia-rails-port"
 cluster: in-features
 packages: ["inertia", "actionview"]
-deps: ["inertia-renderer"]
+deps: ["inertia-renderer", "inertia-ssr", "inertia-test-dummy-app"]
 deps-rfc: []
-est-loc: 250
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC Design §2. `vendor/inertia_rails/v3.24.0/lib/inertia_rails/meta_tag.rb`, `meta_tag_builder.rb`. Owns `meta_tag_spec.rb` and `meta_tag_rendering_spec.rb` (52).
+RFC Design §2. `vendor/inertia_rails/v3.24.0/lib/inertia_rails/meta_tag.rb`, `meta_tag_builder.rb` (replacing the renderer's seam), and `Controller#inertia_meta`. Owns `meta_tag_spec.rb` and `meta_tag_rendering_spec.rb` (52). The latter's SSR-enabled context needs `inertia-ssr`. Ports the `spec/dummy` controllers and routes these examples hit into `packages/inertia/test/dummy` (RFC §1).
 
 ## Acceptance criteria
 

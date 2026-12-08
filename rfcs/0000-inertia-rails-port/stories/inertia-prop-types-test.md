@@ -7,7 +7,7 @@ cluster: in-testing
 packages: ["inertia"]
 deps: ["inertia-prop-types", "inertia-test-helpers"]
 deps-rfc: []
-est-loc: 550
+est-loc: 750
 priority: null
 pr: null
 claim: null
@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-RFC Design §7 spec table: `{always,base,lazy,defer,merge,once,cached}_prop_spec.rb`, `prop_{mergeable,onceable,cacheable,transformer}_spec.rb` (99 examples).
+RFC §7: `{always,base,lazy,defer,merge,once,cached}_prop_spec.rb`, `prop_{mergeable,onceable,cacheable,transformer}_spec.rb` (126 examples before shared-example expansion). `prop_transformer_spec` asserts through the test helpers.
 
 ## Acceptance criteria
 
-- All listed files pass or carry `PERMANENT-SKIP:` per §8.
+- All listed files pass.

@@ -7,7 +7,7 @@ cluster: in-setup
 packages: ["inertia"]
 deps: []
 deps-rfc: []
-est-loc: 500
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -18,10 +18,9 @@ closed-reason: null
 
 ## Context
 
-RFC Design §1. Add the `vendor/sources.ts` entry (tag `v3.24.0`, the extraLibPaths in §1, `testPath: "spec"`) and enroll in `parity:api` / `parity:test`. Create `packages/inertia` modelled on `packages/warden`. Port `vendor/inertia_rails/v3.24.0/lib/inertia_rails.rb`, `version.rb`, `configuration.rb`, `errors.rb`, `current.rb`, `engine.rb`, and the `lib/tasks/inertia_rails.rake` install tasks. Port `vendor/inertia_rails/v3.24.0/spec/dummy` to `packages/inertia/test/dummy` as the fixture app for every request spec.
+RFC Design §1. Add the `vendor/sources.ts` entry (tag `v3.24.0`, §1 extraLibPaths, `testPath: "spec"`) and enroll in `parity:api` / `parity:test`. Create `packages/inertia` modelled on `packages/warden`, with the `./testing` subpath export (§4). Port `vendor/inertia_rails/v3.24.0/lib/inertia_rails.rb`, `vendor/inertia_rails/v3.24.0/lib/inertia_rails/version.rb`, `configuration.rb`, `errors.rb`, `current.rb`, `lib/tasks/inertia_rails.rake`, and the `Engine` class with no initializers except `better_errors`, receipted `@missingRailsCall … — PERMANENT` (§8). Other initializers land with their owners (§1 table). Owns `configuration_spec.rb` (35, a unit spec that needs no dummy app).
 
 ## Acceptance criteria
 
 - `pnpm parity:api --package inertia` and `pnpm parity:test --package inertia` run and list the gem.
-- `configuration_spec.rb` (15 examples) passes.
-- The dummy app boots in a vitest request test.
+- `configuration_spec.rb` (35 examples) passes.

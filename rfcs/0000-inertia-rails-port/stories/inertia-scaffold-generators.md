@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC Design §5. `vendor/inertia_rails/v3.24.0/lib/generators/inertia/{controller,scaffold,scaffold_controller}`, `lib/generators/inertia_templates/**`, `lib/generators/inertia_tw_templates/**`, `lib/inertia_rails/generators/{controller,scaffold}_template_base.rb`. Owns `generators/{controller,scaffold}/*_spec.rb` (3).
+RFC Design §5. `vendor/inertia_rails/v3.24.0/lib/generators/inertia/{controller,scaffold,scaffold_controller}`, `lib/generators/inertia_templates/**`, `lib/generators/inertia_tw_templates/**`, `vendor/inertia_rails/v3.24.0/lib/inertia_rails/generators/{controller,scaffold}_template_base.rb`. Owns `generators/{controller,scaffold}/*_spec.rb` (3).
 
 ## Acceptance criteria
 

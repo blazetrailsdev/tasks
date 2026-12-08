@@ -10,11 +10,11 @@ packages:
   - actionpack
   - actionview
   - actioncable
+  - activerecord
   - activejob
   - trailties
   - trails-tsc
   - vite-trails
-  - vitest-matchers
 clusters:
   - in-setup
   - in-core
@@ -56,11 +56,15 @@ wires it. A trails-only extension types the page props end to end (Design §6).
   trails will look for it. It is the counterpart of the ViewComponent port
   (RFC 0281): that RFC serves server-rendered views, this one serves
   client-rendered pages.
-- **The dependencies are met.** The gemspec has one runtime dependency,
-  `railties >= 6`. The gem also uses actionpack, actionview, ActionCable for
-  live props, ActiveJob for live broadcasts, and ViteRuby for the SSR dev
-  server. Every one of them is ported, as `vite-assets` / `vite-trails` in the
-  ViteRuby case (`vendor/sources.ts`, `vite_ruby@3.11.1`).
+- **The dependencies are mostly met.** The gemspec has one runtime
+  dependency, `railties >= 6`. The gem also uses actionpack and actionview.
+  Live props use ActionCable and ActiveJob. ActiveRecord is used by
+  `LiveBroadcastable` (included on AR load, `engine.rb:25-29`) and by
+  precognition's `while_preventing_writes` (`middleware.rb:22`). The SSR dev
+  server is found through ViteRuby. All of these are ported, ViteRuby as
+  `vite-assets` / `vite-trails` (`vendor/sources.ts`, `vite_ruby@3.11.1`).
+  Pagy and Kaminari are not ported. `ScrollMetadata` only detects them
+  (`scroll_metadata.rb:25-45`); §8 covers how that ports.
 - **No prior art.** `grep -rli inertia rfcs` finds nothing (2026-12-08), and
   nothing under `packages/` or `vendor/` names the gem.
 
@@ -72,8 +76,9 @@ wires it. A trails-only extension types the page props end to end (Design §6).
 `type: module`, and depends on `@blazetrails/actionpack`,
 `@blazetrails/actionview`, `@blazetrails/activesupport` and
 `@blazetrails/ruby-compat`. `@blazetrails/actioncable`,
-`@blazetrails/activejob` and `@blazetrails/vite-trails` are optional peers,
-loaded only by live props and SSR. The Ruby module `InertiaRails` keeps its
+`@blazetrails/activejob`, `@blazetrails/activerecord` and
+`@blazetrails/vite-trails` are optional peers, loaded only by live props,
+precognition's write guard and SSR. The Ruby module `InertiaRails` keeps its
 constant path (`InertiaRails.defer`, `InertiaRails.Configuration`). File paths
 mirror `lib/inertia_rails/*.rb` in kebab-case (`props_resolver.rb` →
 `lib/props-resolver.ts`).
@@ -92,19 +97,49 @@ a `.test.ts` with the same `describe`/`context`/`it` titles. The gem is not in
 `vendor/rails/v8.0.5.2/Gemfile.lock`; the entry's comment cites this RFC as
 the pin's authority, as warden's does.
 
-`spec/dummy` (the gem's Rails app, with ~1k lines of controllers and routes)
-ports to `packages/inertia/test/dummy`. It is the fixture app for every
-request spec. The vendor story ports it before any spec story runs.
+`spec/dummy` and `spec/support` hold about 2.4k lines of Ruby. The 13
+dummy controllers and `routes.rb` are about 1.8k of that. They port to
+`packages/inertia/test/dummy` and `test/support`. `inertia-test-dummy-app`
+ports the app shell: config, the application controller and layout,
+`spec/support` (including `shared_examples.rb`), and a `routes.rb` that starts
+empty. Each spec story ports the dummy controllers and routes its examples
+hit. The dummy app therefore grows with the features, and no story ports
+controllers for code that does not exist yet.
+
+`engine.rb` wires pieces owned by several stories. The vendor story ports
+the `Engine` class with no initializers, and each initializer lands with the
+code it wires:
+
+| Initializer                                                                  | Story                                                    |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `configure_rails_initialization` (`Middleware`)                              | `inertia-middleware`                                     |
+| `configure_rails_initialization` (`Devtools::Middleware`), `devtools` routes | `inertia-devtools`                                       |
+| `live_frameworks`, `live_broadcastable`                                      | `inertia-live-props`                                     |
+| `action_controller`, `flash_extension`, `request`, `debug_exceptions`        | `inertia-controller`                                     |
+| `renderer`, `mapper`                                                         | `inertia-renderer`                                       |
+| `better_errors`                                                              | `inertia-vendor-and-package`, receipted `PERMANENT` (§8) |
 
 ### 2. Rendering core
 
-- **`render inertia:`** is registered through `ActionController::Renderers`
-  in `extensions/mapper.rb` and the engine. `Renderer`
-  (`lib/inertia_rails/renderer.rb`, 255 lines) builds the page object:
-  `component`, `props`, `url`, `version`, plus `mergeProps`, `deferredProps`,
-  `onceProps`, `scrollProps`, `encryptHistory` and `clearHistory`. On an
-  `X-Inertia` request it renders JSON. Otherwise it renders `inertia.html.erb`
-  (ported to `inertia.html.tse`) with the page embedded.
+- **`render inertia:`** is registered by `ActionController::Renderers.add
+:inertia` in the engine's `inertia_rails.renderer` initializer
+  (`engine.rb:37-57`). `extensions/mapper.rb` is only the `inertia` route
+  helper. `Renderer` (`lib/inertia_rails/renderer.rb`, 255 lines) builds the
+  page object: `component`, `props`, `url`, `version`, plus `mergeProps`,
+  `deferredProps`, `onceProps`, `scrollProps`, `encryptHistory` and
+  `clearHistory`. On an `X-Inertia` request it renders JSON. Otherwise it
+  renders `inertia.html.erb` (ported to `inertia.html.tse`) with the page
+  embedded. The renderer calls the controller
+  (`inertia_configuration`, `inertia_shared_data`, `inertia_view_assigns`,
+  `inertia_collect_flash_data`, `inertia_meta`), so `inertia-controller` comes
+  before `inertia-renderer`. It also reaches `SSRRenderer`, `MetaTagBuilder`
+  and `Devtools` (`renderer.rb:25,51,97,103,208`). `inertia-renderer` creates
+  those three modules as seams. `SSRRenderer#render` returns `nil`, as it
+  does when SSR is disabled. `MetaTagBuilder` is empty.
+  `Devtools.recorder` returns `nil`, as it does when devtools is off.
+  `inertia-ssr`, `inertia-meta-tags` and `inertia-devtools` replace those
+  bodies. `Controller#inertia_meta` is added with `inertia-meta-tags`. Until
+  then, the seam builder answers it.
 - **`Controller`** (`controller.rb`) is a concern included into
   `ActionController::Base`. It provides `inertia_share`, `inertia_config`,
   `use_inertia_instance_props`, the `redirect_to` 409 handling, and the error
@@ -123,7 +158,8 @@ request spec. The vendor story ports it before any spec story runs.
 - **Prop types** (`always`, `optional`, `lazy` (deprecated), `defer`,
   `merge`, `deep_merge`, `once`, `cached`, `scroll`) are small classes over
   the `PropMergeable` / `PropOnceable` / `PropCacheable` / `PropLiveable`
-  mixins. Mixins follow the repo's `include` idiom (CLAUDE.md, "Ruby idioms").
+  mixins. Seven of them `prepend PropLiveable`, so `prop_liveable.rb` belongs
+  to `inertia-prop-types`, not `inertia-live-props`. Mixins follow the repo's `include` idiom (CLAUDE.md, "Ruby idioms").
 - **`Middleware`** handles asset-version mismatch (409 with
   `X-Inertia-Location`), the 302 → 303 rewrite for PUT/PATCH/DELETE, and
   flash keeping on empty responses.
@@ -156,14 +192,27 @@ request spec. The vendor story ports it before any spec story runs.
 
 ### 4. Test helpers
 
-`testing.rb`, `rspec.rb` (and `rspec/deprecated.rb`) and `minitest.rb` provide
-`inertia` response inspection and matchers (`have_exact_props`,
-`render_component`, `include_props`, …). The RSpec matchers port to
-`@blazetrails/vitest-matchers` as `expect(inertia).toRenderComponent(...)`.
-The names follow the existing matcher conventions in that package. The
-minitest assertions port to trails' test-case assertions.
-`test/integration/inertia_test.rb` (64 tests) is the minitest helper suite and
-is owned by `inertia-test-helpers`.
+`testing.rb`, `rspec.rb` (and `rspec/deprecated.rb`) and `minitest.rb` stay in
+`@blazetrails/inertia`, so `parity:api` scores them with the rest of the gem.
+They are exported from a `@blazetrails/inertia/testing` subpath, so the main
+entry never loads Vitest:
+
+- `lib/testing.ts` ports `testing.rb`, the `inertia` response inspector.
+- `lib/rspec.ts` ports `rspec.rb` and `rspec/deprecated.rb`. Each RSpec matcher
+  (`render_component`, `have_exact_props`, `include_props`, …) becomes a
+  Vitest custom matcher (`toRenderComponent`, `toHaveExactProps`, …)
+  registered with `expect.extend` when `@blazetrails/inertia/testing/vitest`
+  is imported.
+- `lib/minitest.ts` ports `minitest.rb` as assertions on trails' integration
+  test case.
+
+`@blazetrails/vitest-matchers` is not touched. It stays Ruby-semantics
+assertion matchers that depend only on `ruby-compat`.
+
+Few spec files assert through these helpers. A grep of `spec/` finds only
+`rspec_helper`, `rails_mimic`, `prop_transformer`, `devtools`,
+`preserve_big_integers` and `flash_sharing`. Only the stories that own those
+files depend on `inertia-test-helpers`.
 
 ### 5. Generators
 
@@ -203,60 +252,78 @@ This is not in the gem. It is marked `@trailsExtension`, scored outside
 
 ### 7. File map
 
-| Ruby files                                                                                                                                     |            Lines | Story                         |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------: | ----------------------------- |
-| `lib/inertia_rails.rb`, `version.rb`, `configuration.rb`, `errors.rb`, `current.rb`, `engine.rb`, `lib/tasks/inertia_rails.rake`, `spec/dummy` |     ~550 + dummy | `inertia-vendor-and-package`  |
-| `base_prop.rb`, `*_prop.rb`, `prop_{mergeable,onceable,cacheable,evaluator}.rb`, `scroll_metadata.rb`, `raw_json.rb`, `big_integers.rb`        |             ~520 | `inertia-prop-types`          |
-| `props_resolver.rb`, `props_resolver/{dotted_keys,partial_filter}.rb`                                                                          |              489 | `inertia-props-resolver`      |
-| `renderer.rb`, `extensions/mapper.rb`, `app/views/inertia.html.erb`, `static_controller.rb`                                                    |             ~315 | `inertia-renderer`            |
-| `controller.rb`, `helper.rb`, `flash_extension.rb`, `xsrf_cookie_refresh_policy.rb`, `extensions/{request,debug_exceptions,better_errors}.rb`  |             ~510 | `inertia-controller`          |
-| `meta_tag.rb`, `meta_tag_builder.rb`                                                                                                           |              171 | `inertia-meta-tags`           |
-| `middleware.rb`                                                                                                                                |              199 | `inertia-middleware`          |
-| `ssr.rb`, `ssr_renderer.rb`                                                                                                                    |              158 | `inertia-ssr`                 |
-| `lib/puma/plugin/inertia_ssr.rb` (and the `trails server` plugin hook)                                                                         |              198 | `inertia-ssr-server-plugin`   |
-| `precognition.rb`                                                                                                                              |               66 | `inertia-precognition`        |
-| `live_prop.rb`, `prop_liveable.rb`, `live_broadcast{,able}.rb`, `live_stream.rb`, live channel, broadcast job                                  |             ~240 | `inertia-live-props`          |
-| `devtools.rb`, `devtools/{config,middleware,collector,recorder,body_capture,entry_builder,entry_store}.rb`, `Devtools::EntriesController`      |             ~810 | `inertia-devtools`            |
-| `devtools/{redaction,prop_classifier,source_locator,route_locator}.rb`                                                                         |              307 | `inertia-devtools-locators`   |
-| `testing.rb`, `rspec.rb`, `rspec/deprecated.rb`, `minitest.rb`                                                                                 |              607 | `inertia-test-helpers`        |
-| `generators/inertia/install/**`, `generators/helper.rb`                                                                                        | ~650 + templates | `inertia-install-generator`   |
-| `generators/inertia/{controller,scaffold,scaffold_controller}`, `inertia_templates`, `inertia_tw_templates`, `generators/*_template_base.rb`   | ~350 + templates | `inertia-scaffold-generators` |
-| (trails-only) page-props registry and wrapper types                                                                                            |                — | `inertia-typed-page-props`    |
+| Ruby files                                                                                                                                              |            Lines | Story                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------: | ----------------------------- |
+| `lib/inertia_rails.rb`, `version.rb`, `configuration.rb`, `errors.rb`, `current.rb`, `engine.rb` (class only), `lib/tasks/inertia_rails.rake`           |             ~450 | `inertia-vendor-and-package`  |
+| `spec/dummy` shell (config, application controller, layout, empty routes), `spec/support/**`                                                            |             ~600 | `inertia-test-dummy-app`      |
+| `base_prop.rb`, `*_prop.rb`, `prop_{mergeable,onceable,cacheable,liveable,evaluator}.rb`, `scroll_metadata.rb`, `raw_json.rb`, `big_integers.rb`        |             ~560 | `inertia-prop-types`          |
+| `props_resolver.rb`, `props_resolver/{dotted_keys,partial_filter}.rb`                                                                                   |              489 | `inertia-props-resolver`      |
+| `controller.rb` (except `inertia_meta`), `helper.rb`, `flash_extension.rb`, `xsrf_cookie_refresh_policy.rb`, `extensions/{request,debug_exceptions}.rb` |             ~490 | `inertia-controller`          |
+| `renderer.rb`, `extensions/mapper.rb`, `app/views/inertia.html.erb`, `static_controller.rb`, SSR/meta/devtools seams                                    |             ~315 | `inertia-renderer`            |
+| `meta_tag.rb`, `meta_tag_builder.rb`, `Controller#inertia_meta`                                                                                         |             ~180 | `inertia-meta-tags`           |
+| `middleware.rb`                                                                                                                                         |              199 | `inertia-middleware`          |
+| `ssr.rb`, `ssr_renderer.rb`                                                                                                                             |              158 | `inertia-ssr`                 |
+| `lib/puma/plugin/inertia_ssr.rb` (onto the `trails server` hook)                                                                                        |              198 | `inertia-ssr-server-plugin`   |
+| `precognition.rb`                                                                                                                                       |               66 | `inertia-precognition`        |
+| `live_prop.rb`, `live_broadcast{,able}.rb`, `live_stream.rb`, live channel, broadcast job                                                               |             ~205 | `inertia-live-props`          |
+| `devtools.rb`, `devtools/{config,middleware,collector,recorder,body_capture,entry_builder,entry_store}.rb`, `Devtools::EntriesController`               |             ~810 | `inertia-devtools`            |
+| `devtools/{redaction,prop_classifier,source_locator,route_locator}.rb`                                                                                  |              307 | `inertia-devtools-locators`   |
+| `testing.rb`, `rspec.rb`, `rspec/deprecated.rb`                                                                                                         |              470 | `inertia-test-helpers`        |
+| `minitest.rb`                                                                                                                                           |              137 | `inertia-minitest-helpers`    |
+| `generators/inertia/install/**`, `generators/helper.rb`                                                                                                 | ~650 + templates | `inertia-install-generator`   |
+| `generators/inertia/{controller,scaffold,scaffold_controller}`, `inertia_templates`, `inertia_tw_templates`, `generators/*_template_base.rb`            | ~350 + templates | `inertia-scaffold-generators` |
+| (trails-only) page-props registry and wrapper types                                                                                                     |                — | `inertia-typed-page-props`    |
 
-Spec files (`it` examples counted by grep on v3.24.0; 1,067 in `spec/`, plus
-64 minitest tests in `test/`). Each file has one owning story:
+The spec counts below match every `it` / `specify` form (`it '…'`,
+`it { … }`, `it do`) in v3.24.0. They total 1,178 before shared-example
+expansion (`spec/support/shared_examples.rb`, 16 call sites), plus 64
+minitest tests in `test/`. Each file has one owning story.
 
-| Spec file(s)                                                                                                                                                | Examples | Story                               |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------: | ----------------------------------- |
-| `configuration_spec.rb`                                                                                                                                     |       15 | `inertia-vendor-and-package`        |
-| `{always,base,lazy,defer,merge,once,cached}_prop_spec.rb`, `prop_{mergeable,onceable,cacheable,transformer}_spec.rb`                                        |       99 | `inertia-prop-types-test`           |
-| `scroll_{prop,metadata}_spec.rb`, `raw_json_spec.rb`, `{,preserve_}big_integers_spec.rb`                                                                    |       61 | `inertia-scroll-and-json-test`      |
-| `props_resolver_spec.rb` `:1-811` / `:812-1686`                                                                                                             |  74 / 79 | `inertia-props-resolver-test-{1,2}` |
-| `props_resolver/dotted_keys_spec.rb`                                                                                                                        |       27 | `inertia-props-resolver`            |
-| `rendering_spec.rb` `:1-1095` / `:1096-1751`                                                                                                                |  62 / 66 | `inertia-rendering-test-{1,2}`      |
-| `{,conditional_,error_,flash_}sharing_spec.rb`                                                                                                              |       41 | `inertia-sharing-test`              |
-| `request`, `response`, `conditional_get_variant`, `rails_mimic`, `renderer`, `static_controller`, `helper`, `encrypt_history`, `instrumentation` `_spec.rb` |       93 | `inertia-request-response-test`     |
-| `meta_tag_spec.rb`, `meta_tag_rendering_spec.rb`                                                                                                            |       52 | `inertia-meta-tags`                 |
-| `middleware_spec.rb`                                                                                                                                        |       34 | `inertia-middleware`                |
-| `ssr_spec.rb`                                                                                                                                               |       57 | `inertia-ssr`                       |
-| `puma_plugin_spec.rb`                                                                                                                                       |        6 | `inertia-ssr-server-plugin`         |
-| `precognition_spec.rb`                                                                                                                                      |       43 | `inertia-precognition`              |
-| `live_{prop,broadcast,channel,frameworks,stream}_spec.rb`                                                                                                   |       48 | `inertia-live-props`                |
-| `devtools_spec.rb`                                                                                                                                          |       91 | `inertia-devtools-test`             |
-| `devtools/{config,entry_store}_spec.rb`                                                                                                                     |        7 | `inertia-devtools`                  |
-| `devtools/{redaction,source_locator}_spec.rb`                                                                                                               |        9 | `inertia-devtools-locators`         |
-| `rspec_helper_spec.rb`                                                                                                                                      |       88 | `inertia-rspec-helper-test`         |
-| `test/integration/inertia_test.rb` (minitest)                                                                                                               |       64 | `inertia-test-helpers`              |
-| `generators/install/install_generator_spec.rb`, `generators/generators_helper_spec.rb`                                                                      |       12 | `inertia-install-generator`         |
-| `generators/{controller,scaffold}/*_spec.rb`                                                                                                                |        3 | `inertia-scaffold-generators`       |
+| Spec file(s)                                                                                                         |          Examples | Story                                 |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------: | ------------------------------------- |
+| `configuration_spec.rb`                                                                                              |                35 | `inertia-vendor-and-package`          |
+| `{always,base,lazy,defer,merge,once,cached}_prop_spec.rb`, `prop_{mergeable,onceable,cacheable,transformer}_spec.rb` |               126 | `inertia-prop-types-test`             |
+| `scroll_{prop,metadata}_spec.rb`, `raw_json_spec.rb`, `{,preserve_}big_integers_spec.rb`                             |                61 | `inertia-scroll-and-json-test`        |
+| `props_resolver_spec.rb` `:1-811` / `:812-1686`                                                                      |           74 / 79 | `inertia-props-resolver-test-{1,2}`   |
+| `props_resolver/dotted_keys_spec.rb`                                                                                 |                27 | `inertia-props-resolver`              |
+| `rendering_spec.rb` `:1-377` / `:378-824` / `:825-1328` / `:1329-1751`                                               | 41 / 54 / 50 / 43 | `inertia-rendering-test-{1,2,3,4}`    |
+| `{,conditional_,error_,flash_}sharing_spec.rb`                                                                       |                51 | `inertia-sharing-test`                |
+| `request`, `response`, `conditional_get_variant`, `renderer`, `static_controller` `_spec.rb`                         |                63 | `inertia-request-response-test`       |
+| `helper`, `rails_mimic`, `encrypt_history`, `instrumentation` `_spec.rb`                                             |                48 | `inertia-helper-instrumentation-test` |
+| `meta_tag_spec.rb`, `meta_tag_rendering_spec.rb`                                                                     |                52 | `inertia-meta-tags`                   |
+| `middleware_spec.rb`                                                                                                 |                37 | `inertia-middleware`                  |
+| `ssr_spec.rb`                                                                                                        |                57 | `inertia-ssr`                         |
+| `puma_plugin_spec.rb`                                                                                                |                 6 | `inertia-ssr-server-plugin`           |
+| `precognition_spec.rb`                                                                                               |                43 | `inertia-precognition`                |
+| `live_{prop,broadcast,channel,frameworks,stream}_spec.rb`                                                            |                48 | `inertia-live-props`                  |
+| `devtools_spec.rb`                                                                                                   |                91 | `inertia-devtools-test`               |
+| `devtools/{config,entry_store}_spec.rb`                                                                              |                 7 | `inertia-devtools`                    |
+| `devtools/{redaction,source_locator}_spec.rb`                                                                        |                 9 | `inertia-devtools-locators`           |
+| `rspec_helper_spec.rb`                                                                                               |                88 | `inertia-rspec-helper-test`           |
+| `test/integration/inertia_test.rb` (minitest)                                                                        |                64 | `inertia-minitest-helpers`            |
+| `generators/install/install_generator_spec.rb`, `generators/generators_helper_spec.rb`                               |                12 | `inertia-install-generator`           |
+| `generators/{controller,scaffold}/*_spec.rb`                                                                         |                 3 | `inertia-scaffold-generators`         |
 
-**Sequencing.** `inertia-vendor-and-package` ports the dummy app, so it comes
-first. `inertia-renderer` depends on `inertia-props-resolver`, which depends on
-`inertia-prop-types`. `inertia-test-helpers` depends only on `inertia-renderer`.
-Every `*-test` story depends on `inertia-test-helpers`, since the request
-specs assert through the `inertia` helper. Lib-only stories own no spec file.
-Their specs are the `*-test` stories that depend on them, so nothing is parked
-to be unparked later.
+**Sequencing.**
+
+- **Setup.** `inertia-vendor-and-package`, then `inertia-test-dummy-app`.
+- **Core chain.** `inertia-prop-types`, then `inertia-props-resolver`.
+  `inertia-controller` follows the vendor story, and `inertia-renderer` needs
+  both the controller and the props resolver.
+- **Request specs.** Every story that ports a request spec depends on
+  `inertia-test-dummy-app`, plus the lib stories whose code its examples
+  reach:
+  - `meta_tag_rendering_spec`'s SSR context gives `inertia-meta-tags` a dep
+    on `inertia-ssr`.
+  - `instrumentation_spec`'s `ssr.inertia_rails` events give
+    `inertia-helper-instrumentation-test` the same dep.
+  - `devtools_spec`'s precognition requests give `inertia-devtools-test` a
+    dep on `inertia-precognition`.
+- **Test helpers.** Only the owners of the six helper-using files depend on
+  `inertia-test-helpers` (§4).
+- **No parking.** Lib-only stories own no spec file. Their specs belong to
+  the `*-test` stories that depend on them, so nothing is parked to be
+  unparked later.
 
 ### 8. Scope
 
@@ -273,6 +340,15 @@ spec, with the following exceptions.
 - **Puma internals** (`Puma::Plugin.create`, `launcher.events` APIs) are
   replaced by the `trails server` hook (§3). The Puma-version branches
   (`respond_to?(:after_booted)`) collapse to one path.
+- **No Pagy or Kaminari port.** `ScrollMetadata::KaminariAdapter` and
+  `PagyAdapter` are ported. They detect their library through a ruby-compat
+  constant lookup (`defined?(Kaminari)`, `defined?(Pagy)`), so they are
+  inert unless an app supplies objects of that shape.
+  `scroll_metadata_spec.rb` already stubs both constants (`stub_const`,
+  `instance_double`), so those examples port as written. Dummy-app actions
+  that build real Pagy or Kaminari pages use small `Pagy` /
+  `Kaminari::PageScopeMethods` fixtures in `test/support`. No example is
+  parked for this, and a `geared-pagination` adapter is out of scope.
 - **`better_errors` extension** (`extensions/better_errors.rb`): there is no
   trails better_errors. It is receipted `PERMANENT`.
 - **The gem's own `docs/`, `lefthook.yml`, release tooling.**
@@ -301,14 +377,14 @@ spec, with the following exceptions.
 
 ## Rollout
 
-1. Setup: `inertia-vendor-and-package`.
+1. Setup: `inertia-vendor-and-package` and `inertia-test-dummy-app`.
 2. Core:
    - `inertia-prop-types`
    - `inertia-props-resolver`
-   - `inertia-renderer`
    - `inertia-controller`
+   - `inertia-renderer`
    - `inertia-middleware`
-   - `inertia-test-helpers`
+   - `inertia-test-helpers` and `inertia-minitest-helpers`
 
    After phase 2, a controller renders an Inertia page and answers partial
    reloads and version mismatches.
@@ -330,8 +406,8 @@ spec, with the following exceptions.
 - `pnpm parity:api` lists `inertia` at 100% of the scored surface. The §8
   exclusions appear as `PERMANENT` receipts. §6 is excluded as a trails
   extension.
-- `pnpm parity:test` counts the gem's suite (1,067 RSpec examples in `spec/`
-  and 64 minitest tests in `test/`). It reaches every test that is not parked
+- `pnpm parity:test` counts the gem's suite (1,178 RSpec `it` examples in `spec/`,
+  before shared-example expansion, and 64 minitest tests in `test/`). It reaches every test that is not parked
   `PERMANENT-SKIP:` under §8.
 - In an app from `trails new`, `trails g inertia:install --framework react
 --typescript` followed by `trails g inertia:scaffold Post title:string`
@@ -355,3 +431,15 @@ spec, with the following exceptions.
 ## Changelog
 
 - 2026-12-08: initial RFC
+- 2026-12-08: review fixes:
+  - Recounted examples (1,178), including one-liner `it { }` / `it do`.
+  - Split the dummy app out of the vendor story and grew it per spec story.
+  - Assigned each engine initializer to a story.
+  - Moved `PropLiveable` to prop types.
+  - Put the controller before the renderer, with SSR, meta and devtools seams.
+  - Narrowed the deps on `inertia-test-helpers`.
+  - Added activerecord.
+  - Kept Pagy and Kaminari as duck-typed adapters.
+  - Moved the matchers to `@blazetrails/inertia/testing`.
+  - Split rendering, request/response and the test helpers.
+  - Fixed the location of the renderer registration.

@@ -1,10 +1,10 @@
 ---
-title: "Port inertia testing helpers to vitest matchers and test-case assertions"
+title: "Port inertia testing.rb and rspec.rb as @blazetrails/inertia/testing"
 status: draft
 updated: 2026-12-08
 rfc: "0000-inertia-rails-port"
 cluster: in-core
-packages: ["inertia", "vitest-matchers"]
+packages: ["inertia"]
 deps: ["inertia-renderer"]
 deps-rfc: []
 est-loc: 600
@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-RFC Design §4. `vendor/inertia_rails/v3.24.0/lib/inertia_rails/testing.rb`, `rspec.rb`, `rspec/deprecated.rb`, `minitest.rb`. RSpec matchers become `@blazetrails/vitest-matchers` matchers (`toRenderComponent`, `toHaveExactProps`, `toIncludeProps`, …). Minitest assertions become trails test-case assertions. Owns `test/integration/inertia_test.rb` (64 tests).
+RFC Design §4. `vendor/inertia_rails/v3.24.0/lib/inertia_rails/testing.rb`, `rspec.rb`, `rspec/deprecated.rb` → `packages/inertia/lib/{testing,rspec}.ts`, exported from `@blazetrails/inertia/testing`. The RSpec matchers become Vitest custom matchers registered by `@blazetrails/inertia/testing/vitest`. `@blazetrails/vitest-matchers` is not touched. Specs are owned by `inertia-rspec-helper-test`.
 
 ## Acceptance criteria
 
-- `inertia_test.rb` (64) passes.
-- Every `*-test` story can assert through `inertia` and the matchers.
+- `expect(response).toRenderComponent('X')` and the other ported matchers work in a scratch test.
+- `pnpm parity:api` scores `testing.rb` and `rspec.rb` under `inertia` with no missing methods.

@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC Design §3 and Open question 2. `vendor/inertia_rails/v3.24.0/lib/puma/plugin/inertia_ssr.rb` spawns and supervises the SSR process. Add the `trails server` lifecycle hook (booted / stopped / restart) in `packages/trailties/lib/commands/server.ts` and port the plugin onto it. Owns `puma_plugin_spec.rb` (6). **Blocked on Open question 2.**
+RFC Design §3 and Open question 2. `vendor/inertia_rails/v3.24.0/lib/puma/plugin/inertia_ssr.rb` spawns and supervises the SSR process. Add the `trails server` lifecycle hook (booted, stopped, restart) in `packages/trailties/lib/commands/server.ts` and port the plugin onto it. Owns `puma_plugin_spec.rb` (6). **Blocked on Open question 2.**
 
 ## Acceptance criteria
 
