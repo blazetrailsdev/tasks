@@ -1,13 +1,13 @@
 ---
-title: "playground-smoke-firefox-module-reload"
+title: "Playground smoke passes on Firefox, which joins the CI matrix"
 status: draft
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null
-packages: []
+packages: [browser-runtime, website]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

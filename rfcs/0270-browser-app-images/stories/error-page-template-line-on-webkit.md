@@ -1,13 +1,13 @@
 ---
-title: "error-page-template-line-on-webkit"
+title: "Error page shows the template line on WebKit (templates loaded by URL)"
 status: draft
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null
-packages: []
+packages: [browser-runtime, website]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
