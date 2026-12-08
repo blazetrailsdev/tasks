@@ -6,7 +6,8 @@ rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
   - "tzinfo"
-deps: []
+deps:
+  - tzinfo-data-source-loaded-at-boot
 deps-rfc: []
 est-loc: 300
 priority: null
