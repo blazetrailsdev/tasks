@@ -1,13 +1,14 @@
 ---
-title: "Port ViewComponent::InlineTemplate as a static per-handler template field"
+title: "Port ViewComponent::InlineTemplate as a static template field emitted by build-views"
 status: draft
 updated: 2026-12-08
 rfc: "0000-view-component-gem-port"
 cluster: vc-features
 packages: ["view-component", "trails-tsc"]
-deps: [view-component-compiler]
+deps:
+  ["view-component-compiler", "view-component-build-views-sidecars", "view-component-test-helpers"]
 deps-rfc: []
-est-loc: 300
+est-loc: 500
 priority: null
 pr: null
 claim: null
@@ -18,18 +19,22 @@ closed-reason: null
 
 ## Context
 
-`vendor/view_component/v4.25.0/lib/view_component/inline_template.rb:1-55`: a class-level
-`method_missing` that answers any `*_template` call (`:10-39`) and stores
-`Template.new(source, language, path, lineno)`. RFC Design §4: a static
-`tseTemplate` field per registered handler, read by the build step; no
-Proxy. `Template::Inline` (`template.rb:76-108`) loads the emitted
-module like a sidecar. `MultipleInlineTemplatesError` is raised by the
-build step and by the class if two are declared.
+`vendor/view_component/v4.25.0/lib/view_component/inline_template.rb:1-55` has a class-level `method_missing` that answers
+any `*_template` call (`:10-39`). RFC Design §4 replaces it with a static
+`tseTemplate` field per registered handler. This story owns both halves:
 
-Tests: `test/sandbox/test/inline_template_test.rb` (19 tests).
+- the runtime: `Template::Inline`, `template.rb:76-108`;
+- the build-views emission: read the field's plain template literal from the
+  component's TS AST, emit it as a module, and fail the build on an
+  interpolated literal or on two inline templates
+  (`MultipleInlineTemplatesError`).
+
+The test file is `vendor/view_component/v4.25.0/test/sandbox/test/inline_template_test.rb` (315 lines, 19 tests).
 
 ## Acceptance criteria
 
-- A component whose `static tseTemplate` field is `` `<h1><%= this.title %></h1>` `` renders after `trails build`.
-- `inline_template_test.rb` ported; anonymous-class cases parked
+- A component whose static `tseTemplate` field holds a plain template literal
+  renders after `trails build`.
+- A template literal with an interpolation fails the build and names the file.
+- `inline_template_test.rb` is ported, with the anonymous-class cases parked
   `PERMANENT-SKIP:` per RFC §5.

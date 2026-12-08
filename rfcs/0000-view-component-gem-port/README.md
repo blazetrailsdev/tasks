@@ -192,31 +192,70 @@ separate `build-components` step with its own output tree.
 
 ### 3. File map
 
-| Ruby file                                                      | Lines | Story                                 |
-| -------------------------------------------------------------- | ----: | ------------------------------------- |
-| `lib/view_component.rb`, `version.rb`, `deprecation.rb`        |    52 | `view-component-vendor-and-package`   |
-| `lib/view_component/config.rb`, `configurable.rb`, `errors.rb` |   620 | `view-component-config-and-errors`    |
-| `lib/view_component/base.rb` (instance render path)            |   937 | `view-component-base-rendering`       |
-| `with_content_helper.rb`, `request_details.rb`                 |    53 | `view-component-base-rendering`       |
-| `instrumentation.rb`                                           |    42 | `view-component-base-rendering`       |
-| `template.rb`, `compiler.rb`, `compile_cache.rb`               |   620 | `view-component-compiler`             |
-| (trails-tsc `build-views`)                                     |     — | `view-component-build-views-sidecars` |
-| `inline_template.rb`                                           |    55 | `view-component-inline-template`      |
-| `slotable.rb`, `slot.rb`                                       |   616 | `view-component-slots`                |
-| `collection.rb`                                                |    85 | `view-component-collection`           |
-| `translatable.rb`                                              |   178 | `view-component-translatable`         |
-| `cacheable.rb`, `cache_digest.rb`, `cache_digest/*.rb`         | 1,222 | `view-component-cacheable`            |
-| `serializable.rb`, `serializable/proxy.rb`, `active_job_…rb`   |   160 | `view-component-serializable`         |
-| `test_helpers.rb`, `test_case.rb`                              |   351 | `view-component-test-helpers`         |
-| `system_test_*.rb`, `view_components_system_test_controller`   |    88 | `view-component-system-test-helpers`  |
-| `engine.rb`                                                    |   165 | `view-component-engine`               |
-| `preview.rb`, `preview_actions.rb`, previews controller/views  |   242 | `view-component-previews`             |
-| `lib/generators/view_component/**`                             |   600 | `view-component-generators`           |
+Library files:
 
-Test files (`test/sandbox/test/`, 790 tests in all) go to the story that
-ports their subject; `rendering_test.rb` (142 tests, 1,417 lines) and
-`slotable_test.rb` (79, 978 lines) get their own stories because they exceed
-the LOC ceiling alongside the lib port.
+| Ruby file                                                                                     | Lines | Story                                 |
+| --------------------------------------------------------------------------------------------- | ----: | ------------------------------------- |
+| `lib/view_component.rb`, `version.rb`, `deprecation.rb`                                       |    52 | `view-component-vendor-and-package`   |
+| `config.rb`, `configurable.rb`, `errors.rb`                                                   |   620 | `view-component-config-and-errors`    |
+| `base.rb` instance side, `with_content_helper.rb`, `request_details.rb`, `instrumentation.rb` |  ~600 | `view-component-base-rendering`       |
+| (trails-tsc `build-views`: sidecar modules, component map)                                    |     — | `view-component-build-views-sidecars` |
+| `template.rb`, `compile_cache.rb`                                                             |   340 | `view-component-template`             |
+| `compiler.rb`, `base.rb` class side (`:612-855`)                                              |  ~520 | `view-component-compiler`             |
+| `engine.rb` configs, autoload, eager compile, dev reload                                      |   ~90 | `view-component-engine`               |
+| `engine.rb` `cache_digest` initializer and `precompute!`                                      |   ~10 | `view-component-cache-digest`         |
+| `engine.rb` `serializable` initializer                                                        |     6 | `view-component-serializable`         |
+| `engine.rb` preview routes                                                                    |    18 | `view-component-previews`             |
+| `engine.rb` `_system_test_entrypoint` route                                                   |     5 | `view-component-system-test-helpers`  |
+| `inline_template.rb`, plus the build-views inline emission                                    |    55 | `view-component-inline-template`      |
+| `slotable.rb`, `slot.rb`                                                                      |   616 | `view-component-slots`                |
+| (trails-tsc `build-views`: slot-method interface)                                             |     — | `view-component-slot-types`           |
+| `collection.rb`                                                                               |    85 | `view-component-collection`           |
+| `translatable.rb`                                                                             |   178 | `view-component-translatable`         |
+| `cacheable.rb`                                                                                |   236 | `view-component-cacheable`            |
+| `cache_digest.rb`, `cache_digest/*.rb`                                                        |   986 | `view-component-cache-digest`         |
+| `serializable.rb`, `serializable/proxy.rb`, `active_job_serializer.rb`                        |   160 | `view-component-serializable`         |
+| `test_helpers.rb` (except `render_preview`), `test_case.rb`                                   |   320 | `view-component-test-helpers`         |
+| `system_test_helpers.rb`, `system_test_case.rb`, system-test controller                       |    77 | `view-component-system-test-helpers`  |
+| `preview.rb`, `preview_actions.rb`, previews controller and views, `render_preview`           |   260 | `view-component-previews`             |
+| `generators/view_component/{abstract_generator.rb,component,erb,test_unit}`                   |  ~250 | `view-component-component-generator`  |
+| `generators/view_component/{locale,preview,stimulus,tailwindcss}`                             |  ~180 | `view-component-auxiliary-generators` |
+
+Test files: `test/sandbox/test/` holds 45 `*_test.rb` files with 813 tests,
+counting `components/`, `generators/` and `initializers/`. Every file has one
+owning story, and the three files too large for one PR are split at test
+boundaries into ranged stories.
+
+| Test file(s)                                                                                                                                              | Tests | Story                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----: | ------------------------------------------- |
+| `config_test.rb`                                                                                                                                          |    25 | `view-component-config-test`                |
+| `base_test.rb`, `reused_instance_test.rb`                                                                                                                 |    37 | `view-component-base-test`                  |
+| `template_regression_test.rb`                                                                                                                             |    13 | `view-component-template-regression-test`   |
+| `test_helper_test.rb`, `components/{described_class,my_component,nil_described_class,request_url_component}_test.rb`                                      |    24 | `view-component-test-helpers-test`          |
+| `action_view_compatibility`, `layouts`, `mailer`, `instrumentation`, `template_annotation`, `rendering_allocations`, `better_html`, `initializers/engine` |    28 | `view-component-compat-tests`               |
+| `inline_template_test.rb`                                                                                                                                 |    19 | `view-component-inline-template`            |
+| `collection_test.rb`                                                                                                                                      |    18 | `view-component-collection`                 |
+| `translatable_test.rb`, `components/{deeply_nested_translation,relative_translation_partial_component}_test.rb`                                           |    33 | `view-component-translatable`               |
+| `serializable_test.rb`                                                                                                                                    |    26 | `view-component-serializable`               |
+| `rendering_test.rb` `:1-486` / `:487-961` / `:962-1417`                                                                                                   |   142 | `view-component-rendering-test-{1,2,3}`     |
+| `slotable_test.rb` `:1-494` / `:495-978`                                                                                                                  |    79 | `view-component-slotable-test-{1,2}`        |
+| `cacheable_test.rb` `:1-550` / `:551-1072` / `:1073-1606`                                                                                                 |   135 | `view-component-cacheable-test-{1,2,3}`     |
+| `cacheable_integration_test.rb`, `cacheable_review_test.rb`                                                                                               |    35 | `view-component-cacheable-integration-test` |
+| `integration_test.rb` `:1-401` / `:402-799`                                                                                                               |    79 | `view-component-integration-test-{1,2}`     |
+| `view_component_system_test.rb`, `system_test_entrypoint_path_traversal_poc_test.rb`                                                                      |     6 | `view-component-system-test-helpers`        |
+| `components/{render_preview,without_preview_component}_test.rb`, `default_preview_layout_integration_test.rb`, `security_preview_template_poc_test.rb`    |    21 | `view-component-previews`                   |
+| `generators/{component,erb,test_unit}_generator_test.rb`                                                                                                  |    46 | `view-component-component-generator`        |
+| `generators/{locale,preview,stimulus,tailwindcss}_generator_test.rb`                                                                                      |    30 | `view-component-auxiliary-generators`       |
+| `generators/{haml,slim,rspec}_generator_test.rb`                                                                                                          |    17 | out of scope (§5), `PERMANENT` rows         |
+
+**Sequencing.** `view-component-test-helpers` depends only on
+`view-component-base-rendering`, so `render_inline` works on `call()`
+components and every story that ports a test file depends on it.
+`view-component-template` depends on `view-component-build-views-sidecars`,
+since it loads the modules that story emits. Everything that compiles a
+sidecar depends on both transitively, through `view-component-compiler`.
+Lib-only stories own no test file; their tests are the `*-test` stories that
+depend on them, so nothing is parked to be unparked later.
 
 **Content areas are not in this version.** `with_content_areas` was removed
 in ViewComponent 3.0; `grep -rn content_area lib` on v4.25.0 finds nothing,
@@ -305,22 +344,33 @@ what a JavaScript developer coming from Storybook looks for.
 
 ## Rollout
 
-1. Setup — `view-component-vendor-and-package`.
-2. Core — `view-component-config-and-errors`, `view-component-base-rendering`,
-   `view-component-compiler`, `view-component-build-views-sidecars`,
-   `view-component-engine`. After this a `render(new XComponent(...))` renders
-   a sidecar template in a booted app.
-3. Features — `view-component-inline-template`, `view-component-slots`,
-   `view-component-collection`, `view-component-translatable`,
-   `view-component-cacheable`, `view-component-cache-digest`,
-   `view-component-serializable`.
-4. Testing — `view-component-test-helpers`, `view-component-rendering-test`,
-   `view-component-slotable-test`, `view-component-cacheable-test`,
+1. Setup: `view-component-vendor-and-package`.
+2. Core:
+   - `view-component-config-and-errors`
+   - `view-component-base-rendering`
+   - `view-component-test-helpers`
+   - `view-component-build-views-sidecars`
+   - `view-component-template`
+   - `view-component-compiler`
+   - `view-component-engine`
+
+   After phase 2, `render(new XComponent(...))` renders a sidecar template in a
+   booted app.
+
+3. Features:
+   - `view-component-inline-template`
+   - `view-component-slots` and `view-component-slot-types`
+   - `view-component-collection`
+   - `view-component-translatable`
+   - `view-component-cacheable` and `view-component-cache-digest`
+   - `view-component-serializable`
+4. Test files: the `*-test` and `*-tests` stories in the test table (§3), and
    `view-component-system-test-helpers`.
-5. Tooling — `view-component-generators`, `view-component-previews`.
+5. Tooling: `view-component-component-generator`,
+   `view-component-auxiliary-generators` and `view-component-previews`.
 
 **Launch.** The operator has a pre-launch scope freeze. This RFC ships in the
-launch only if phases 1–2 and the slots / collection / test-helpers stories
+launch only if phases 1–2 and the slots and collection stories
 are done by the time core Devise (RFC 0273) is; otherwise it is the first
 post-launch item. It does not displace any Devise story.
 
@@ -328,8 +378,8 @@ post-launch item. It does not displace any Devise story.
 
 - `pnpm parity:api` lists `view-component` at 100% of the scored surface,
   with the Scope §5 exclusions as `PERMANENT` receipts or unported-files rows.
-- `pnpm parity:test` counts the sandbox suite (790 Ruby tests across 36
-  files) and reaches every test not parked `PERMANENT-SKIP:` under §5.
+- `pnpm parity:test` counts the sandbox suite (813 Ruby tests in 45 files,
+  `components/`, `generators/` and `initializers/` included) and reaches every test not parked `PERMANENT-SKIP:` under §5.
 - A trails app generated with `trails new` and `trails g component UserCard
 user` renders `render(new UserCardComponent({ user }))` from a sidecar
   `.tse` after `trails build`, and `tsc` rejects a misspelled constructor
@@ -344,7 +394,8 @@ user` renders `render(new UserCardComponent({ user }))` from a sidecar
    `import()`. Alternative: a separate `build-components` step and
    `.trails/components/` tree. Recommendation: the same step, since it already
    owns handler dispatch, source maps and the loader's path rule. This blocks
-   `view-component-compiler` and `view-component-build-views-sidecars`.
+   `view-component-build-views-sidecars`, `view-component-template` and
+   `view-component-compiler`.
 2. **Launch inclusion.** Rollout's rule (ships only if ready with core
    Devise) is the operator's stated direction; confirm before `active`.
 3. **The pin's authority.** `view_component` is not in Rails' Gemfile.lock;
@@ -355,3 +406,8 @@ user` renders `render(new UserCardComponent({ user }))` from a sidecar
 - 2026-12-08: initial RFC
 - 2026-12-08: kebab-case sidecar names; split caching into cacheable,
   cache-digest and cacheable-test stories; per-story package attribution
+- 2026-12-08: review fixes. Sequencing: test-helpers comes before compiler,
+  and template depends on build-views. Every test file has an owner (813 tests
+  in 45 files). Oversized stories are split by range. Engine parts each have
+  an owner. Build-step work has a single owner (inline emission in
+  inline-template, slot interface in slot-types).
