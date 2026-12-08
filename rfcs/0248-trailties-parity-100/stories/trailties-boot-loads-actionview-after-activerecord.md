@@ -5,7 +5,8 @@ updated: 2026-12-08
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - actionpack-loads-actionview-only-at-call-time
 deps-rfc: []
 est-loc: null
 priority: null
