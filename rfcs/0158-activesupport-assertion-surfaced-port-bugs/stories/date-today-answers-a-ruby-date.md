@@ -5,7 +5,8 @@ updated: 2026-11-19
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
-deps: []
+deps:
+  - ruby-date-value-is-the-owned-date-class-not-plain-date
 deps-rfc: []
 est-loc: null
 priority: null
