@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-document-subset-version-dup-surface"
-status: claimed
+status: blocked
 updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: "2026-12-08T18:44:52Z"
 assignee: "nokogiri-gumbo-tree-construction-error-coverage"
-blocked-by: null
+blocked-by: "constructors, version, external_subset reader and PP shipped; create_internal_subset / create_external_subset / dup / clone wait on libxml2-wasm exporting xmlCreateIntSubset, xmlNewDtd and xmlCopyDoc (nokogiri-libxml2-wasm-export-missing-c-functions), Node#parse on nokogiri-xml-node-parse-in-context, dtdload on nokogiri-xml-parse-dtdload-resolves-external-dtd"
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "responders: port ActionController::Responder"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: responders
 packages: ["responders"]
@@ -9,9 +9,9 @@ deps: [responders-package-setup]
 deps-rfc: []
 est-loc: 520
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11267
+claim: "2026-12-08T19:58:03Z"
+assignee: "devise-module-config-and-orm"
 blocked-by: null
 closed-reason: null
 ---

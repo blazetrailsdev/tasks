@@ -1,7 +1,7 @@
 ---
 title: "orm_adapter: port OrmAdapter::ActiveRecord and its shared example app spec"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: orm-adapter
 packages: ["orm-adapter"]
@@ -9,9 +9,9 @@ deps: [orm-adapter-package-and-base]
 deps-rfc: []
 est-loc: 420
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11267
+claim: "2026-12-08T19:30:35Z"
+assignee: "devise-module-config-and-orm"
 blocked-by: null
 closed-reason: null
 ---

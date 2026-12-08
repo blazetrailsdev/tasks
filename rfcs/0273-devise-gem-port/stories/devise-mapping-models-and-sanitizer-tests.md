@@ -1,6 +1,6 @@
 ---
 title: "devise-mapping-models-and-sanitizer-tests"
-status: draft
+status: closed
 updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicate of the test criteria already owned by devise-mapping-and-models-dsl (mapping_test.rb, models_test.rb) and devise-encryptor-token-generator-and-sanitizers (parameter_sanitizer_test.rb); those two stories stay open as the single owners"
 ---
 
 ## Context

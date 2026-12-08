@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11270
 claim: "2026-12-08T17:25:01Z"
 assignee: "tzinfo-timezone-get-over-data-source"
 blocked-by: null

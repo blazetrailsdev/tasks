@@ -1,6 +1,6 @@
 ---
 title: "devise: port the Devise module (lib/devise.rb), modules.rb, orm and small helpers"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -9,7 +9,7 @@ deps: [devise-vendor-and-package-setup]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11267
 claim: "2026-12-08T18:14:24Z"
 assignee: "devise-module-config-and-orm"
 blocked-by: null

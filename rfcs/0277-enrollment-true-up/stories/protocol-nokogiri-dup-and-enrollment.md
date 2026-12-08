@@ -1,6 +1,6 @@
 ---
 title: "protocol-nokogiri-dup-and-enrollment"
-status: draft
+status: blocked
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "upstream libxml2-wasm release: no _xmlDocCopyNode / _xmlCopyDoc export; tracked by nokogiri-libxml2-wasm-export-missing-c-functions (deps edge added)"
 closed-reason: null
 ---
 

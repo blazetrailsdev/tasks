@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-gumbo-tree-construction-error-coverage"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11269
 claim: "2026-12-08T18:44:52Z"
 assignee: "nokogiri-gumbo-tree-construction-error-coverage"
 blocked-by: null

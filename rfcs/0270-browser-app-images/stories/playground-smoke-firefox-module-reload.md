@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke passes on Firefox, which joins the CI matrix"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11268
 claim: "2026-12-08T18:24:29Z"
 assignee: "error-page-template-line-on-webkit"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html5-node-split-parse5-backend"
-status: claimed
+status: ready
 updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 900
 priority: null
 pr: null
-claim: "2026-12-08T18:44:52Z"
-assignee: "nokogiri-gumbo-tree-construction-error-coverage"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

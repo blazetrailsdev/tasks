@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Mapping and the Devise::Models DSL"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -9,7 +9,7 @@ deps: [devise-module-config-and-orm]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11267
 claim: "2026-12-08T18:19:43Z"
 assignee: "devise-module-config-and-orm"
 blocked-by: null

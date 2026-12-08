@@ -1,6 +1,6 @@
 ---
 title: "call-args-walker-folds-fail-new-like-raise-new"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
