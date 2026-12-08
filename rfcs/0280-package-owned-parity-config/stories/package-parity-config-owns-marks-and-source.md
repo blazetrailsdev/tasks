@@ -1,6 +1,6 @@
 ---
 title: "package-parity-config-owns-marks-and-source"
-status: claimed
+status: ready
 updated: 2026-12-08
 rfc: "0280-package-owned-parity-config"
 cluster: config
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: "2026-12-08T15:55:07Z"
-assignee: "manifest-mtime-gate-sees-removed-package-config"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

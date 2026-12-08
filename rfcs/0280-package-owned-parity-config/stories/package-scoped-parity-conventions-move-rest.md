@@ -1,6 +1,6 @@
 ---
 title: "package-scoped-parity-conventions-move-rest"
-status: draft
+status: closed
 updated: 2026-12-08
 rfc: "0280-package-owned-parity-config"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicate of package-scoped-parity-conventions-move, which stays open for the remaining rows (trails#11263 shipped merge support and the first rows)"
 ---
 
 ## Context

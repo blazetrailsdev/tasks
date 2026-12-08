@@ -1,6 +1,6 @@
 ---
 title: "Manifest mtime gates notice a removed package parity config"
-status: claimed
+status: done
 updated: 2026-12-08
 rfc: "0280-package-owned-parity-config"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11263
 claim: "2026-12-08T15:55:07Z"
 assignee: "manifest-mtime-gate-sees-removed-package-config"
 blocked-by: null

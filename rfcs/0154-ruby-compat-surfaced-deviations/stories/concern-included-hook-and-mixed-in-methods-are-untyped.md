@@ -1,7 +1,7 @@
 ---
 title: "A Concern's included hook does not typecheck on a Module, and include() does not type the methods it adds"
-status: ready
-updated: 2026-12-07
+status: in-progress
+updated: 2026-12-08
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11264
+claim: "2026-12-08T16:46:05Z"
+assignee: "concern-included-hook-and-mixed-in-methods-are-untyped"
 blocked-by: null
 closed-reason: null
 ---
