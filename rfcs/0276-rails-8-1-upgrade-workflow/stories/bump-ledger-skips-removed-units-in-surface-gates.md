@@ -46,6 +46,11 @@ the seed ledgered, these gates are still red on units whose Rails source 8.1
   deprecated alias of `max_connections`
   (`activerecord/lib/active_record/database_configurations/hash_config.rb:73-85`),
   a ledgered drift pair whose port is burn-down work.
+- Query Parity (diff) has no ledger arm: 18 fixtures (ar-38 … ar-158,
+  arel-02, arel-42..45) differ on trails#11259 because two ledgered drift
+  pairs changed in 8.1 — SQLite quotes booleans `TRUE` / `FALSE`, and Arel's
+  table alias is written `"posts" AS "user_posts"`. Either the gate reads the
+  ledger, or those two pairs are converged before the flip.
 - Test comparison / assertion-mismatch ratchets: still red ledgered
   (297 rows skipped; arel assertion-value-mismatch +5).
 - `to_time_preserves_timezone` (`active-support.ts`, call-mismatches `warn`):
