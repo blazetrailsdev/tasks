@@ -5,7 +5,9 @@ updated: 2026-12-05
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure
 packages: [activestorage]
-deps: [activestorage-azure-service-object-calls]
+deps:
+  - activestorage-azure-service-object-calls
+  - flip-the-rails-ref-to-v8-1-4-1
 deps-rfc: [0191-rails-8-0-5-1-upgrade-workflow]
 est-loc: 40
 priority: null
