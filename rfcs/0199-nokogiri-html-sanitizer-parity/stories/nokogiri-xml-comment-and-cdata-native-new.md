@@ -27,3 +27,4 @@ trails ported `Node.new`, `Text.new` and `EntityReference.new` in trails#11269 (
 - [ ] `new Comment(document, content, block?)` and `new CDATA(document, content, block?)` port the two C bodies line for line, with `Text.new`'s shape for the deprecated-Node arm, and both receipts are deleted.
 - [ ] `Document#createComment` and `#createCdata` call them, as `document.rb` does.
 - [ ] Tests cover the type checks, the block, and a Node passed as the document, with expected messages taken from ruby 3.3.11 / nokogiri 1.19.x.
+- [ ] `nokoXmlDocumentUnwrap` (`packages/nokogiri/lib/xml/node.ts`) raises `TypeError` "wrong argument type String (expected xmlDoc)" for a non-Document, as `TypedData_Get_Struct` does (`vendor/nokogiri/v1.19.7/ext/nokogiri/xml_document.c:741`), so `new EntityReference("x", "amp")` no longer raises `RuntimeError` "Uninitialized String struct" (trails#11269 review).
