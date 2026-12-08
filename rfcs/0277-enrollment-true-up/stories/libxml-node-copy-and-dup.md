@@ -1,6 +1,6 @@
 ---
 title: "libxml-node-copy-and-dup"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null

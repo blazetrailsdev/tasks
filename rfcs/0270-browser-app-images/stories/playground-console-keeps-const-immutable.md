@@ -1,6 +1,6 @@
 ---
 title: "Console: a kept top-level const stays constant, as in Node's REPL"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null

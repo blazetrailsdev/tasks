@@ -1,6 +1,6 @@
 ---
 title: "chunky-png-dimension-and-point"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null

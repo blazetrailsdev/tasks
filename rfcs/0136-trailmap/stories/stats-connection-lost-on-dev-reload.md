@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the stats connection is lost after a development code reload"
-status: ready
-updated: 2026-12-07
+status: in-progress
+updated: 2026-12-08
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#261
+claim: "2026-12-08T14:24:08Z"
+assignee: "ringo-release-runner"
 blocked-by: null
 closed-reason: null
 ---

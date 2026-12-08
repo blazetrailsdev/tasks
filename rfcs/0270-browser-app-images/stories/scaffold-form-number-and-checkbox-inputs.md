@@ -1,6 +1,6 @@
 ---
 title: "Scaffold form uses number and checkbox fields from the first render"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null

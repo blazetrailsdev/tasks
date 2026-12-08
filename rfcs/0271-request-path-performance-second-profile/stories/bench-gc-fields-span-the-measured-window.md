@@ -1,6 +1,6 @@
 ---
 title: "Conduit bench GC count and busy share span only the measured window"
-status: ready
+status: done
 updated: 2026-12-08
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11260
+claim: "2026-12-08T14:11:13Z"
+assignee: "bench-gc-fields-span-the-measured-window"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Reset files clears the pending autorun restart, so boots never overlap"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null

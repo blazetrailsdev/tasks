@@ -1,6 +1,6 @@
 ---
 title: "test-unit-scaffold-generator-renders-through-template"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0248-trailties-parity-100"
 cluster: null
