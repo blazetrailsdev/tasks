@@ -1,0 +1,26 @@
+---
+title: "Port Kaminari's paginator, tags, helper methods and partials"
+status: draft
+updated: 2026-12-08
+rfc: "0000-pagy-kaminari-port"
+cluster: km-views
+packages: ["kaminari", "actionview", "actionpack"]
+deps: ["kaminari-models"]
+deps-rfc: []
+est-loc: 750
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC §2. `helpers/{tags,paginator,helper_methods}.rb`, `kaminari-actionview/**`, and the `app/views/kaminari/*.html.erb` partials ported to `.tse` (Haml/Slim partials are PERMANENT, §5).
+
+## Acceptance criteria
+
+- `helpers/tags_test.rb` (27), `paginator_tags_test.rb` (2), `helpers_test.rb` (6) pass.
+- An app partial at `app/views/kaminari/_page.html.tse` overrides the gem's.
