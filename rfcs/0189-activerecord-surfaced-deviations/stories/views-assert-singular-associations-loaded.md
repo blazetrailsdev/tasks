@@ -1,5 +1,5 @@
 ---
-title: "views-assert-singular-associations-loaded"
+title: "Singular reader types AssociationNotLoaded / Preloaded converge or are ratified"
 status: draft
 updated: 2026-12-08
 rfc: "0189-activerecord-surfaced-deviations"
@@ -18,24 +18,26 @@ closed-reason: null
 
 ## Context
 
-A TSE view cannot `await` a singular association reader, so trails views are
-typed as if every `belongs_to` / `has_one` reader were loaded (`Loaded<T>` in
-`packages/trails-tsc/lib/plugins/tse.ts` `scopeTypes`), and
-`SingularAssociation#reader` (`packages/activerecord/lib/associations/singular-association.ts`,
-`raiseIfRenderingView`) raises `StrictLoadingViolationError` naming the
-controller fix when a view reads one that is not loaded. `Template#render`
-(`packages/actionview/lib/template.ts`) marks rendering through an
-`IsolatedExecutionState.fork` keyed `action_view_rendering_template`.
+Rails' singular association reader loads synchronously
+(`vendor/rails/v8.0.5.2/activerecord/lib/active_record/associations/singular_association.rb:7-15`),
+so a view reads `book.author.name` with no preload. In trails an unloaded
+reader answers a promise, so trails-tsc types it `Target | AssociationNotLoaded<Target, Hint>`
+(`packages/activerecord-cli/lib/type-virtualization/synthesize.ts`,
+`renderSingularAssoc`). `Hint` names the controller fix, and
+`Preloaded<T, K>` (`packages/activerecord/lib/associations/singular-association.ts`)
+is the type a controller declares for a record whose `K` readers it preloaded.
+Both are exported type surface with no Rails counterpart, receipted
+`CONVERGEABLE views-assert-singular-associations-loaded`.
 
-Rails has neither: its reader lazy-loads synchronously
-(`vendor/rails/v8.0.5.2/activerecord/lib/active_record/associations/singular_association.rb`
-`reader`), and the closest Rails mechanism is `strict_loading`
-(`core.rb` `strict_loading!`, `association.rb` `violates_strict_loading?`).
+A runtime raise in views was tried and dropped (trails#11265 review): TSE
+templates are async, so `await record.assoc` in a view and framework code that
+awaits readers mid-render (ActiveStorage `Attached::One#load`, autosave,
+uniqueness) are legitimate.
 
 ## Acceptance criteria
 
-- The view-time check converges onto Rails' `strict_loading` machinery
-  (`violates_strict_loading?` / `strict_loading_violation!` with the
-  reflection's `strict_loading_violation_message`), or the operator rules the
-  view arm PERMANENT and both `CONVERGEABLE views-assert-singular-associations-loaded`
-  receipts become `PERMANENT`.
+- Either `includes` / `preload` / `eagerLoad` carry the loaded names in the
+  relation's record type, so `Preloaded` is inferred and no controller casts
+  (tried in trails#11265: 29 type errors through `QueryMethodsChain` and tests),
+  or the operator rules both types PERMANENT and the receipts become
+  `PERMANENT`.
