@@ -1,13 +1,13 @@
 ---
-title: "scaffold-form-field-types-on-rerender"
+title: "Scaffold form keeps its field types on re-render after a failed submit"
 status: draft
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null
-packages: []
+packages: [website, actionview]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
