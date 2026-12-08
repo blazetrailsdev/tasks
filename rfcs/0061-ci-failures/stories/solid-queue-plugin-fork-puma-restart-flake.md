@@ -1,6 +1,6 @@
 ---
 title: 'solid-queue PluginForkTest "stop the queue on puma''s restart" intermittently finds 0 completed jobs'
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#11271
+pr: trails#11258
 claim: "2026-12-08T16:59:38Z"
 assignee: "playground-smoke-boot-current-fiber-not-owner"
 blocked-by: null

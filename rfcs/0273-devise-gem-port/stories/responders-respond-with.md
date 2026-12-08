@@ -1,7 +1,7 @@
 ---
 title: "responders: port ActionController::RespondWith (respond_with, respond_to class macro)"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: responders
 packages: ["responders", "actionpack"]
@@ -9,9 +9,9 @@ deps: [responders-action-controller-responder]
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11267
+claim: "2026-12-08T20:16:58Z"
+assignee: "devise-module-config-and-orm"
 blocked-by: null
 closed-reason: null
 ---

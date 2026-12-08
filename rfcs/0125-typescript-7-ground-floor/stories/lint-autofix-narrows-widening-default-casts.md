@@ -1,7 +1,7 @@
 ---
 title: "no-unnecessary-type-assertion autofix narrows widening casts in destructured defaults"
-status: draft
-updated: 2026-12-04
+status: ready
+updated: 2026-12-08
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []

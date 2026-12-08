@@ -12,6 +12,7 @@ packages:
   - ruby-compat
   - actionview
 clusters: []
+priority: 6
 ---
 
 # RFC 0270 — A playground app is one SQLite file, run and forked in the browser

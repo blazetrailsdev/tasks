@@ -1,6 +1,6 @@
 ---
 title: "relation-clone-cost-below-one-percent"
-status: claimed
+status: in-progress
 updated: 2026-12-08
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11274
 claim: "2026-12-08T18:38:34Z"
 assignee: "execution-context-and-query-cache-clear-spell-map-clear"
 blocked-by: null

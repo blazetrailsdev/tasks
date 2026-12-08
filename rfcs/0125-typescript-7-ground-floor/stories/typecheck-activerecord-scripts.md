@@ -1,7 +1,7 @@
 ---
 title: "Type-check packages/activerecord/scripts so compiler-API changes fail the build"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []

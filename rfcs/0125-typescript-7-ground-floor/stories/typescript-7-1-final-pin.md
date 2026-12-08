@@ -1,7 +1,7 @@
 ---
 title: "Move the TypeScript pin from 7.1.1-rc to the 7.1 final release"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []

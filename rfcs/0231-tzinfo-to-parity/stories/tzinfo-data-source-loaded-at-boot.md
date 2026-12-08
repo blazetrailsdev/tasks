@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-data-source-loaded-at-boot"
-status: in-progress
+status: blocked
 updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11270
 claim: "2026-12-08T18:32:00Z"
 assignee: "tzinfo-timezone-get-over-data-source"
-blocked-by: null
+blocked-by: "parked on operator design decision: how tzinfo data reaches synchronous Timezone.get callers (awaited boot load broke non-booted consumers, CLI/generated apps and CI jobs without build:data; static import is the alternative) — see trails#11270"
 closed-reason: null
 ---
 

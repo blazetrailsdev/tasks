@@ -1,7 +1,7 @@
 ---
 title: "Run the Playground smoke when activerecord-cli's virtualizer or the typescript pin changes"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []

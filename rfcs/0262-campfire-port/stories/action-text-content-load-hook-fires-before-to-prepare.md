@@ -1,6 +1,6 @@
 ---
 title: "action-text-content-load-hook-fires-before-to-prepare"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0262-campfire-port"
 cluster: null
