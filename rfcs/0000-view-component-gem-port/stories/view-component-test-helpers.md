@@ -1,0 +1,40 @@
+---
+title: "Port ViewComponent::TestHelpers and TestCase onto Vitest"
+status: draft
+updated: 2026-12-08
+rfc: "0000-view-component-gem-port"
+cluster: vc-testing
+packages: []
+deps: [view-component-compiler]
+deps-rfc: []
+est-loc: 500
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`vendor/view_component/v4.25.0/lib/view_component/test_helpers.rb:1-342`: `render_inline`
+(`:40-51`), `rendered_content`, `page` / Capybara assertions
+(`:8-25`), `render_in_view_context` (`:120-133`), `with_variant`,
+`with_controller_class`, `with_format`, `with_request_url`
+(`:135-281`), `vc_test_controller` / `vc_test_request`
+(`:283-321`). `test_case.rb:1-9` is `TestCase < ActiveSupport::TestCase`
+including them.
+
+Tests run on Vitest (CLAUDE.md, "System testing runs on Vitest"); assertions
+port by CONTRIBUTING.md's Minitest table. `page` uses
+actionpack's rails-dom-testing (HTML5 only) where Capybara's matchers are
+used, the way actionpack's integration tests do.
+
+Tests: `test/sandbox/test/test_helper_test.rb` (19 tests).
+
+## Acceptance criteria
+
+- `renderInline(new UserCardComponent({ user }))` returns a parsed fragment
+  an `expect` can query, inside a Vitest test.
+- `test_helper_test.rb` ported.
