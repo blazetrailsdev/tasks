@@ -5,7 +5,8 @@ updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []
-deps: []
+deps:
+  - nokogiri-libxml2-wasm-export-missing-c-functions
 deps-rfc: []
 est-loc: null
 priority: null
