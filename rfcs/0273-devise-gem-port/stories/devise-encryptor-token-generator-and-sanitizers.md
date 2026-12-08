@@ -1,7 +1,7 @@
 ---
 title: "devise: port Encryptor, TokenGenerator, ParameterFilter and ParameterSanitizer"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: devise-core
 packages: ["devise", "bcrypt"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 520
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T18:19:43Z"
+assignee: "devise-module-config-and-orm"
 blocked-by: null
 closed-reason: null
 ---

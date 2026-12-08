@@ -1,7 +1,7 @@
 ---
 title: "lexxy-remaining-system-tests"
-status: ready
-updated: 2026-12-07
+status: in-progress
+updated: 2026-12-08
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11266
+claim: "2026-12-08T18:04:31Z"
+assignee: "lexxy-remaining-system-tests"
 blocked-by: null
 closed-reason: null
 ---

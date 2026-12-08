@@ -1,6 +1,6 @@
 ---
 title: "Querying#with forwards a block to Object#with (Rails 8.1)"
-status: ready
+status: claimed
 updated: 2026-12-08
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T18:37:23Z"
+assignee: "bump-ledger-skips-removed-units-in-surface-gates"
 blocked-by: null
 closed-reason: null
 ---

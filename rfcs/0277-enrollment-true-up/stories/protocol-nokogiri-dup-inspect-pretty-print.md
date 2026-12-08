@@ -1,7 +1,7 @@
 ---
 title: "nokogiri ports dup, inspect and pretty_print and joins both protocol enrollments"
-status: ready
-updated: 2026-12-06
+status: claimed
+updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: protocol
 packages:
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T18:38:08Z"
+assignee: "chunky-png-dimension-and-point"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "package-summary.json carries each package's parity.config.ts"
-status: draft
+status: closed
 updated: 2026-12-08
 rfc: "0280-package-owned-parity-config"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "superseded: trailmap#263 reads parity.config.ts from the local trails checkout"
 ---
 
 `pnpm parity:packages` (`packages/parity/lib/package-summary.ts`) writes one

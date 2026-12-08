@@ -1,6 +1,6 @@
 ---
 title: "playground-cable-upgrade-runs-outside-a-turn"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null

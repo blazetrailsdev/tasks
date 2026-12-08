@@ -1,6 +1,6 @@
 ---
 title: "chunky-png-dimension-and-point"
-status: ready
+status: claimed
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T18:38:08Z"
+assignee: "chunky-png-dimension-and-point"
 blocked-by: null
 closed-reason: null
 ---

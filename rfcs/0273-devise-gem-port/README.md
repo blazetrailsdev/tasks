@@ -26,6 +26,7 @@ clusters:
   - devise-generators
 related-rfcs:
   - "0220-warden-gem-port"
+priority: 5
 ---
 
 # RFC 0273 — `@blazetrails/devise` and its mandatory dependencies

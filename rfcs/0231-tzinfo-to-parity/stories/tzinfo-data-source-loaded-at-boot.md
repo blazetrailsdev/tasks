@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-data-source-loaded-at-boot"
-status: draft
+status: claimed
 updated: 2026-12-08
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-08T18:32:00Z"
+assignee: "tzinfo-timezone-get-over-data-source"
 blocked-by: null
 closed-reason: null
 ---
