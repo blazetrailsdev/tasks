@@ -7,7 +7,9 @@ cluster: protocol
 packages:
   - "nokogiri"
   - "parity"
-deps: ["enroll-protocol-free-packages"]
+deps:
+  - enroll-protocol-free-packages
+  - nokogiri-libxml2-wasm-export-missing-c-functions
 deps-rfc: []
 est-loc: 350
 priority: null
