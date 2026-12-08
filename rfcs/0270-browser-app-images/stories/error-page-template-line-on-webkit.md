@@ -1,6 +1,6 @@
 ---
 title: "Error page shows the template line on WebKit (templates loaded by URL)"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
 cluster: null

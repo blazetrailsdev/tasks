@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-gumbo-tree-construction-error-coverage"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

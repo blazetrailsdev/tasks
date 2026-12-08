@@ -1,6 +1,6 @@
 ---
 title: "protocol-nokogiri-dup-and-enrollment"
-status: blocked
+status: closed
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "upstream libxml2-wasm release: no _xmlDocCopyNode / _xmlCopyDoc export; tracked by nokogiri-libxml2-wasm-export-missing-c-functions (deps edge added)"
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: duplicate. The dup members, ElementDescription#inspect and both enrollments stay on protocol-nokogiri-dup-inspect-pretty-print, which trails#11275 does not close."
 ---
 
 ## Context

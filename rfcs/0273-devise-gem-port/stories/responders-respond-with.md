@@ -1,6 +1,6 @@
 ---
 title: "responders: port ActionController::RespondWith (respond_with, respond_to class macro)"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: responders

@@ -1,6 +1,6 @@
 ---
 title: "devise: port the Devise module (lib/devise.rb), modules.rb, orm and small helpers"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: devise-core

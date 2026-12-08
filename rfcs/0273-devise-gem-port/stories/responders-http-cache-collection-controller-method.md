@@ -1,6 +1,6 @@
 ---
 title: "responders: port HttpCacheResponder, CollectionResponder and ControllerMethod"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0273-devise-gem-port"
 cluster: responders

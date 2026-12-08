@@ -1,6 +1,6 @@
 ---
 title: "Singular reader types AssociationNotLoaded / Preloaded converge or are ratified"
-status: blocked
+status: in-progress
 updated: 2026-12-08
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: "waiting on trails#11265 (open, unmerged): AssociationNotLoaded / Preloaded and their CONVERGEABLE receipts exist only on that PR's branch, not on origin/main, so there is nothing to converge from main and PRs may not stack. Unblock when trails#11265 merges."
+pr: trails#11277
+claim: "2026-12-08T21:46:34Z"
+assignee: "views-assert-singular-associations-loaded"
+blocked-by: null
 closed-reason: null
 ---
 
