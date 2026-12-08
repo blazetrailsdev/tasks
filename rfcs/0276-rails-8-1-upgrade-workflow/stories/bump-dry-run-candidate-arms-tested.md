@@ -1,7 +1,7 @@
 ---
 title: "Test the dry run's candidate @inlinedFrom warn arm and skeleton-row guard"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []

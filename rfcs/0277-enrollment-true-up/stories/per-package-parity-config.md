@@ -1,6 +1,6 @@
 ---
 title: "per-package-parity-config"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0277-enrollment-true-up"
 cluster: null

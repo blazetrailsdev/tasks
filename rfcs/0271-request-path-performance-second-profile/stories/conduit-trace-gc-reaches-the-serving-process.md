@@ -1,7 +1,7 @@
 ---
 title: "Conduit bench's trace-gc pass reaches the process that serves requests"
-status: in-progress
-updated: 2026-12-07
+status: done
+updated: 2026-12-08
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []

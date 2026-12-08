@@ -1,7 +1,7 @@
 ---
 title: "ar-non-isolated-cases-remove-rerun"
-status: claimed
-updated: 2026-12-07
+status: ready
+updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-07T15:24:41Z"
-assignee: "ar-non-isolated-cases-remove-rerun"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
