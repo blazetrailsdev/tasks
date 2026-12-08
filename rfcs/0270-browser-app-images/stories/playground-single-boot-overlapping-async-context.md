@@ -1,5 +1,5 @@
 ---
-title: "A single playground boot never hits "Overlapping async context scopes""
+title: "A single playground boot never hits the overlapping async context scopes error"
 status: draft
 updated: 2026-12-08
 rfc: "0270-browser-app-images"
