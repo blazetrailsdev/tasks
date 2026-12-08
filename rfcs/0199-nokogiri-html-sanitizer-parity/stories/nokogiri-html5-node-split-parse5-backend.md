@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 900
 priority: null
 pr: null
 claim: "2026-12-08T18:44:52Z"
@@ -24,3 +24,7 @@ closed-reason: null
 
 - [ ] The parse5 tree primitives move off `HTML5::Node` onto the node backend (where `XML::Node`'s libxml primitives live), so `HTML5::Node` holds only `node.rb`'s methods.
 - [ ] `XML::DocumentFragment` answers `content` / `htmlStandardSerialize` over a parse5 `_node` without a per-class delegate.
+
+## Sizing
+
+Measured on 2026-12-08: `packages/nokogiri/lib/html5/node.ts` is ~690 lines and all but the four `node.rb` methods move, so the diff is ~700 lines removed and as many added in the backend file (`git diff --shortstat` counts a move twice unless the file is renamed), plus a dispatch arm in each `XML::Node` primitive that today reaches `HTML5::Node` by subclass override. It does not share a PR with other work. Rename `html5/node.ts` to the backend file in the same commit so rename detection keeps the count near the dispatch arms alone, and write the four-method module fresh.

@@ -30,3 +30,15 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] Each surface above is ported at its nokogiri name, and every `BLOCKED: nokogiri-xml-document-subset-version-dup-surface` test runs unskipped with the `PendingDocument` cast removed.
+
+## Shipped and remaining
+
+Shipped by the trails PR for `nokogiri-gumbo-tree-construction-error-coverage`: `XML::Node.new(name, doc)`, `Text.new`, `EntityReference.new(doc, name)` (`Element.new` inherits `Node`'s), `Document#version`, `Node#external_subset`, `PP::Node` (`inspect`, `pretty_print`) on `Node` and `Namespace`, and `NodeSet#inspect`. `subclass initialize modify`, `version` and `pp` run unskipped. `manually adding reference entities` builds its tree and is parked under `nokogiri-xml-document-to-html-writes-nothing`.
+
+Still open, and why:
+
+- `create_internal_subset` (`xmlCreateIntSubset`, `ext/nokogiri/xml_node.c:852-876`) and `create_external_subset` (`xmlNewDtd`, `:885-909`): libxml2-wasm 0.7.2 exports neither. `nokogiri-libxml2-wasm-nsdef-write-and-create-int-subset` already covers the first.
+- `Document#dup(level)` / `#clone(level)` (`xmlCopyDoc`) and the `Node.new` yield arm's `dup`: not exported.
+- `Node#parse` (`xmlParseInNodeContext`): `nokogiri-xml-node-parse-in-context`.
+- `ParseOptions#dtdload` loading `staff.dtd`: `external_subset` answers `nil` after `Document.parse(STAFF, XML_FILE) { |c| c.dtdload }` because no input provider resolves the DTD's path. libxml2-wasm exports `xmlRegisterInputProvider`; this one needs no upstream release.
+- `undef_method :swap, :default_namespace=, :line, :add_namespace, :line=`: `XML::Node` has none of those five members in trails yet, and `rbModUndefMethod` raises `NameError` for an undefined name, so each is undefined once `Node` ports it. The `line` / `line=` tests already pass.
