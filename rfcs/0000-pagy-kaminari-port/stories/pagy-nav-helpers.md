@@ -1,0 +1,25 @@
+---
+title: "Port Pagy's nav helpers and support builders"
+status: draft
+updated: 2026-12-08
+rfc: "0000-pagy-kaminari-port"
+cluster: pg-helpers
+packages: ["pagy"]
+deps: ["pagy-url-and-data-helpers", "pagy-js-client"]
+deps-rfc: []
+est-loc: 700
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC §3. `helpers/{anchor_tags,series_nav,series_nav_js,input_nav_js,limit_tag_js,info_tag}.rb` and the remaining `support/*`.
+
+## Acceptance criteria
+
+- Their tests (55) pass.
