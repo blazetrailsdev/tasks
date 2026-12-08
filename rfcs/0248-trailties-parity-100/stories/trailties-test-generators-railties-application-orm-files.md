@@ -24,7 +24,7 @@ Split from `trailties-test-generators-lookup-namespace-nesting`, whose PR ported
 `railties/lib/rails/generators.rb:134-160`, and `print_list`'s `base.camelize`, `rails/command/behavior.rb:23-32`).
 Still unported, all Miss:
 
-- `vendor/rails/v8.0.5.2/railties/test/railties/generators_test.rb` (8)
+- `vendor/rails/v8.0.5.2/railties/test/railties/generators_test.rb:124` "assert file with special characters" (1). The file's seven engine-namespacing tests (`:58-122`) are in `trailties-test-railties-generators-engine-namespacing`, because a generated engine cannot run `bin/trails g` yet.
 - `vendor/rails/v8.0.5.2/railties/test/application/generators_test.rb` (8)
 - `vendor/rails/v8.0.5.2/railties/test/generators/generator_test.rb` (2)
 - `vendor/rails/v8.0.5.2/railties/test/generators/orm_test.rb` (2)
@@ -32,4 +32,4 @@ Still unported, all Miss:
 ## Acceptance criteria
 
 - [ ] Each test is ported under its Rails name and body into the mirrored `packages/trailties/test/...` file and passes.
-- [ ] No Miss left for the four files in `pnpm parity:test -- --package trailties`.
+- [ ] No Miss left in `pnpm parity:test -- --package trailties` for the three application/generators files, or for `railties/generators_test.rb:124`.
