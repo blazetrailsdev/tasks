@@ -10,6 +10,7 @@ deps:
     "view-component-compiler",
     "view-component-test-helpers",
     "view-component-slots",
+    "view-component-slot-types",
     "view-component-collection",
     "view-component-inline-template",
   ]

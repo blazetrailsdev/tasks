@@ -19,8 +19,8 @@ closed-reason: null
 ## Context
 
 RFC Design §2 item 2. **Blocked on RFC Open question 1.**
-`vendor/view_component/v4.25.0/lib/view_component/template.rb:18-242`: `Template::File`, `Inline`, `InlineCall` and
-`Inherited`, with `compile_to_component` at `:156-168` and `call_method_name`
+`vendor/view_component/v4.25.0/lib/view_component/template.rb:18-242`: `Template::File`, `InlineCall` and `Inherited`
+(`Template::Inline`, `:76-108`, is `view-component-inline-template`), with `compile_to_component` at `:156-168` and `call_method_name`
 / `safe_method_name` at `:196-204`. `compile_cache.rb:13-98`. The `class_eval`
 in `compile_to_component` becomes loading the module `build-views` emitted,
 through actionview's `rbFLoad`-shaped `import()`, and seating its export at

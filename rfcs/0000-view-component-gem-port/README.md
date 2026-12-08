@@ -201,14 +201,14 @@ Library files:
 | `config.rb`, `configurable.rb`, `errors.rb`                                                   |   620 | `view-component-config-and-errors`    |
 | `base.rb` instance side, `with_content_helper.rb`, `request_details.rb`, `instrumentation.rb` |  ~600 | `view-component-base-rendering`       |
 | (trails-tsc `build-views`: sidecar modules, component map)                                    |     — | `view-component-build-views-sidecars` |
-| `template.rb`, `compile_cache.rb`                                                             |   340 | `view-component-template`             |
+| `template.rb` (except `Template::Inline`), `compile_cache.rb`                                 |   340 | `view-component-template`             |
 | `compiler.rb`, `base.rb` class side (`:612-855`)                                              |  ~520 | `view-component-compiler`             |
 | `engine.rb` configs, autoload, eager compile, dev reload                                      |   ~90 | `view-component-engine`               |
 | `engine.rb` `cache_digest` initializer and `precompute!`                                      |   ~10 | `view-component-cache-digest`         |
 | `engine.rb` `serializable` initializer                                                        |     6 | `view-component-serializable`         |
 | `engine.rb` preview routes                                                                    |    18 | `view-component-previews`             |
 | `engine.rb` `_system_test_entrypoint` route                                                   |     5 | `view-component-system-test-helpers`  |
-| `inline_template.rb`, plus the build-views inline emission                                    |    55 | `view-component-inline-template`      |
+| `inline_template.rb`, `Template::Inline`, plus the build-views inline emission                |    55 | `view-component-inline-template`      |
 | `slotable.rb`, `slot.rb`                                                                      |   616 | `view-component-slots`                |
 | (trails-tsc `build-views`: slot-method interface)                                             |     — | `view-component-slot-types`           |
 | `collection.rb`                                                                               |    85 | `view-component-collection`           |
@@ -371,7 +371,7 @@ what a JavaScript developer coming from Storybook looks for.
    `view-component-auxiliary-generators` and `view-component-previews`.
 
 **Launch.** The operator has a pre-launch scope freeze. This RFC ships in the
-launch only if phases 1–2 and the slots and collection stories
+launch only if phases 1–2 and the slots, slot-types and collection stories
 are done by the time core Devise (RFC 0273) is; otherwise it is the first
 post-launch item. It does not displace any Devise story.
 

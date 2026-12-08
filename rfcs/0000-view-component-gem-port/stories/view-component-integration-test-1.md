@@ -10,6 +10,7 @@ deps:
     "view-component-engine",
     "view-component-test-helpers",
     "view-component-slots",
+    "view-component-slot-types",
     "view-component-collection",
     "view-component-previews",
   ]
