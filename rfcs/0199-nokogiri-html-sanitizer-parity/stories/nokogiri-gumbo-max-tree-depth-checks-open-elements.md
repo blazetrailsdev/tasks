@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-gumbo-max-tree-depth-checks-open-elements"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

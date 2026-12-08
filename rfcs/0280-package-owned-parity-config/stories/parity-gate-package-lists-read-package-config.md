@@ -1,6 +1,6 @@
 ---
 title: "parity-gate-package-lists-read-package-config"
-status: draft
+status: ready
 updated: 2026-12-08
 rfc: "0280-package-owned-parity-config"
 cluster: default-on

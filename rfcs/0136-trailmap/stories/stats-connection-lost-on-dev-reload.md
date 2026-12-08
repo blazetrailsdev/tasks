@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the stats connection is lost after a development code reload"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0136-trailmap"
 cluster: null
