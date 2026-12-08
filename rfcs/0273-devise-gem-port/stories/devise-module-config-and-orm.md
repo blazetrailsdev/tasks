@@ -28,3 +28,4 @@ closed-reason: null
 
 - All files ported; `mattr_accessor` via activesupport's port.
 - `test/devise_test.rb` (114) ported and passing.
+- Its first test registers the package for running: `packages/devise/tsconfig.test.json` (plus the root `tsconfig.json` reference), a vitest project include for `packages/devise/test/**/*.test.ts`, and a CI lane (beside `packages/responders` in `ci.yml`), so devise tests cannot land unrun (trails#11253 deferred these).
