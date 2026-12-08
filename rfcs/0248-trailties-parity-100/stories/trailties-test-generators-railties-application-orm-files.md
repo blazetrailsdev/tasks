@@ -25,7 +25,7 @@ Split from `trailties-test-generators-lookup-namespace-nesting`, whose PR ported
 Still unported, all Miss:
 
 - `vendor/rails/v8.0.5.2/railties/test/railties/generators_test.rb:124` "assert file with special characters" (1). The file's seven engine-namespacing tests (`:58-122`) are in `trailties-test-railties-generators-engine-namespacing`, because a generated engine cannot run `bin/trails g` yet.
-- `vendor/rails/v8.0.5.2/railties/test/application/generators_test.rb` (8)
+- `vendor/rails/v8.0.5.2/railties/test/application/generators_test.rb` (8). Of these, `:226` "generators with after_generate callback" is ported under `// BLOCKED: test-unit-scaffold-generator-renders-through-template`, because trails' test-unit scaffold generator writes its test files with `createFile` rather than `template` (`test_unit/scaffold/scaffold_generator.rb:21-29`).
 - `vendor/rails/v8.0.5.2/railties/test/generators/generator_test.rb` (2)
 - `vendor/rails/v8.0.5.2/railties/test/generators/orm_test.rb` (2)
 
