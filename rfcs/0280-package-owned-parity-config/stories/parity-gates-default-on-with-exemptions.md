@@ -2,7 +2,7 @@
 title: "parity-gates-default-on-with-exemptions"
 status: draft
 updated: 2026-12-08
-rfc: "0000-package-owned-parity-config"
+rfc: "0280-package-owned-parity-config"
 cluster: default-on
 packages:
   - "parity"

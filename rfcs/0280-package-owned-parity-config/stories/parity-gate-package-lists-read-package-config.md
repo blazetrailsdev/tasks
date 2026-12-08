@@ -2,7 +2,7 @@
 title: "parity-gate-package-lists-read-package-config"
 status: draft
 updated: 2026-12-08
-rfc: "0000-package-owned-parity-config"
+rfc: "0280-package-owned-parity-config"
 cluster: default-on
 packages:
   - "parity"

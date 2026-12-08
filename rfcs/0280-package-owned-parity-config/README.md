@@ -1,5 +1,5 @@
 ---
-rfc: "0000-package-owned-parity-config"
+rfc: "0280-package-owned-parity-config"
 title: "Package-owned parity config: one parity.config.ts per package, gates on by default"
 status: draft
 created: 2026-12-08
@@ -12,12 +12,7 @@ clusters:
   - default-on
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Package-owned parity config
+# RFC 0280 — Package-owned parity config
 
 ## Summary
 
