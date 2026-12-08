@@ -36,7 +36,7 @@ closed-reason: null
 
 ## Shipped and remaining
 
-Shipped by the trails PR for `nokogiri-gumbo-tree-construction-error-coverage`: `XML::Node.new(name, doc)`, `Text.new`, `EntityReference.new(doc, name)` (`Element.new` inherits `Node`'s), `Document#version`, `Node#external_subset`, `PP::Node` (`inspect`, `pretty_print`) on `Node` and `Namespace`, and `NodeSet#inspect`. `subclass initialize modify`, `version` and `pp` run unskipped. `manually adding reference entities` builds its tree and is parked under `nokogiri-xml-document-to-html-writes-nothing`.
+Shipped by the trails PR for `nokogiri-gumbo-tree-construction-error-coverage`: `XML::Node.new(name, doc)`, `Text.new`, `EntityReference.new(doc, name)` (`Element.new` inherits `Node`'s), `Document#version` and `Node#external_subset`. `subclass initialize modify` and `version` run unskipped. `PP.pp(document, out)` is left to `protocol-nokogiri-dup-inspect-pretty-print` (RFC 0277), which ports `PP::Node`; its `inspect` also needs a class path for the C-defined `Nokogiri::XML::Element` and `Comment`, which `constant-residue.json` lists as `excluded`. `manually adding reference entities` builds its tree and is parked under `nokogiri-xml-document-to-html-writes-nothing`.
 
 Still open, and why:
 

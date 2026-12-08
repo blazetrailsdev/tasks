@@ -29,7 +29,7 @@ closed-reason: null
 
 ## Site audit
 
-`GumboParser` now records at every `parser_add_parse_error` site parse5 exposes a hook for: its token handlers, `_startTagOutsideForeignContent` / `_endTagOutsideForeignContent`, `_insertFakeElement`, the open-element stack's pop methods, the active formatting list's scope lookup (adoption agency), and the `fosterParentingEnabled` setter (`handle_in_table`'s "anything else", `parser.c:3632`). Against ruby 3.3.11 / nokogiri 1.19.4 over 260 inputs in 7 contexts, 1315 of 1820 probes differed before and 105 after, 4 of them document parses.
+`GumboParser` now records at every `parser_add_parse_error` site parse5 exposes a hook for: its token handlers, `_startTagOutsideForeignContent` / `_endTagOutsideForeignContent`, `_insertFakeElement`, the open-element stack's pop methods, the active formatting list's scope lookup (adoption agency), and the `fosterParentingEnabled` setter (`handle_in_table`'s "anything else", `parser.c:3632`). NUL tokens (`parser.c:2861`, `:3640`, `:3985`, `:4454`) are recorded too, and a character error is recorded at each code point's source offset. Against ruby 3.3.11 / nokogiri 1.19.4 over 303 inputs in 7 contexts, 109 of 2121 probes differ, 4 of them document parses; on the first 260 inputs 1315 of 1820 differed before.
 
 The sites still unmatched, each with the parse5 hook it needs, are listed in `nokogiri-gumbo-table-mode-and-reprocess-error-sites`:
 
