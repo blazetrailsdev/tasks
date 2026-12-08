@@ -61,6 +61,11 @@ the seed ledgered, these gates are still red on units whose Rails source 8.1
 
 ## Acceptance criteria
 
+- `AzureStorageService` stays ported: Rails 8.1 deletes
+  `azure_storage_service.rb`, but RFC 0265 keeps the service as a trails
+  extension (`activestorage-azure-rails-8-1-extension-marker`, which lands
+  its `@noRailsEquivalent PERMANENT` receipt after the flip). The skip must
+  hold it until then; nothing here deletes or moves it.
 - A ledgered `removed` (or file-removed) unit is skipped by the class-path
   gate, the extra-surface ratchet and the rails-private / unbacked-internal
   lints, as it is by the call gates; the dry run's ledgered pass reports them
