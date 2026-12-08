@@ -40,6 +40,12 @@ the seed ledgered, these gates are still red on units whose Rails source 8.1
   reds any touched file (e.g. `postgresql/quoting.ts` `lookupCastType`, which
   is why that file's stale `@inventedArm try` on `lookupCastTypeFromColumn`
   was left in place).
+- `blazetrails/rails-deprecated-jsdoc` after the deprecation manifest
+  regenerates at 8.1: `HashConfig#pool` (`database-configurations/hash-config.ts:47`)
+  reds Lint (activerecord) on trails#11259, because 8.1 makes `pool` a
+  deprecated alias of `max_connections`
+  (`activerecord/lib/active_record/database_configurations/hash_config.rb:73-85`),
+  a ledgered drift pair whose port is burn-down work.
 - Test comparison / assertion-mismatch ratchets: still red ledgered
   (297 rows skipped; arel assertion-value-mismatch +5).
 - `to_time_preserves_timezone` (`active-support.ts`, call-mismatches `warn`):
