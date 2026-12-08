@@ -34,9 +34,6 @@ they are absent from the port rather than written against an empty seat:
   cannot be an import of `devise.ts`); `devise/rails` is not imported.
 - `vendor/devise/v5.0.4/lib/devise/models.rb:122`:
   `require 'devise/models/authenticatable'` has no import in `models.ts`.
-- `vendor/devise/v5.0.4/lib/devise/orm/active_record.rb:3`:
-  `require 'orm_adapter/adapters/active_record'` has no import in
-  `packages/devise/lib/orm/active-record.ts`.
 
 Both module-eval reads are read while `devise.ts`'s body runs, so the files
 they name must import `./namespaces.js`, not `./devise.js` (CLAUDE.md,
@@ -47,7 +44,7 @@ they name must import `./namespaces.js`, not `./devise.js` (CLAUDE.md,
 - `devise.ts` assigns `Devise.responder` and adds `Devise.Controllers.Helpers`
   to `Devise.helpers` at the positions `devise.rb:229` and `:292` hold them,
   importing the two modules.
-- `models.ts`, `orm/active-record.ts` and the package entry import the three
-  required files once each exists.
+- `models.ts` and the package entry import the two required files
+  (`devise/models/authenticatable`, `devise/rails`) once each exists.
 - A plain-node import of the built `dist/devise.js`, `dist/mapping.js` and
   `dist/index.js` as entry modules raises no TDZ error.
