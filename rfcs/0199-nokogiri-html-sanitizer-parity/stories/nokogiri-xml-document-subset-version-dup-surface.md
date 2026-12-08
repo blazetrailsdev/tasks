@@ -5,7 +5,10 @@ updated: 2026-12-08
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - nokogiri-libxml2-wasm-export-missing-c-functions
+  - nokogiri-xml-parse-dtdload-resolves-external-dtd
+  - nokogiri-xml-node-parse-in-context
 deps-rfc: []
 est-loc: null
 priority: null
