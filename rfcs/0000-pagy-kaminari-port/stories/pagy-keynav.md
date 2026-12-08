@@ -5,7 +5,7 @@ updated: 2026-12-08
 rfc: "0000-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy"]
-deps: ["pagy-keyset", "pagy-js-client"]
+deps: ["pagy-keyset", "pagy-js-client", "pagy-nav-helpers"]
 deps-rfc: []
 est-loc: 550
 priority: null

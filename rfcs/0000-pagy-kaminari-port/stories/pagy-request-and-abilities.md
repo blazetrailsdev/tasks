@@ -1,5 +1,5 @@
 ---
-title: "Port Pagy::Request, the ability mixins, B64 and Searcher"
+title: "Port Pagy::Request, Linkable, Countable and B64"
 status: draft
 updated: 2026-12-08
 rfc: "0000-pagy-kaminari-port"
@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-RFC §3. `classes/request.rb`, `abilities/{linkable,countable,rangeable,shiftable}.rb`, `modules/{b64,searcher}.rb`.
+RFC §3. `classes/request.rb`, `abilities/{linkable,countable}.rb`, `modules/b64.rb`. `rangeable`/`shiftable` go to `pagy-offset` and `searcher` to `pagy-search-paginators` (their tests need those classes).
 
 ## Acceptance criteria
 
-- Their tests (65) pass.
+- `request_test` (20), `linkable_test` (20), `countable_test` (7), `b64_test` (6) and `pagy_test` (10) pass.

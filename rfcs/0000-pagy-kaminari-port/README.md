@@ -89,6 +89,8 @@ both are always present. One `vendor/sources.ts` entry:
 - `libPath: "kaminari-core/lib/kaminari"`
 - `libEntryFile: "kaminari-core/lib/kaminari/core.rb"`
 - `extraLibPaths: ["kaminari-activerecord/lib/kaminari", "kaminari-actionview/lib/kaminari", "kaminari-core/lib/generators/kaminari", "kaminari-core/app/views/kaminari"]`
+- `kaminari-core/config/locales/kaminari.yml` is vendored with the source and
+  shipped as `packages/kaminari/config/locales/kaminari.yml` (§2)
 - `testPath: "kaminari-core/test"` (all tests, including the AR ones, live there)
 
 The suite is test-unit style (`sub_test_case` / `test`), which `parity:test`
@@ -99,8 +101,15 @@ reads as `describe` / `it`. Depends on `@blazetrails/activerecord`,
 **`@blazetrails/pagy`.** One vendor entry:
 
 - `libPath: "gem/lib/pagy"`, `libEntryFile: "gem/lib/pagy.rb"`
-- `extraLibPaths: ["gem/locales", "gem/javascripts", "src"]`
-- `testPath: "test/unit"`, plus `test/api`
+- `extraLibPaths: ["gem/locales", "gem/javascripts", "gem/stylesheets", "gem/config", "src"]`
+- `testPath: "test/unit"`, `extraTestPaths: ["test/api"]`
+
+`extraTestPaths` does not exist yet: `testPath` is one string and there is no
+exclusion field, so `testPath: "test"` would pull in `test/e2e` (§5). The
+field mirrors `extraLibPaths` (each path is read as another suite root,
+names merged) and is added to `vendor/sources.ts` and the `parity:test`
+extractor by `pagy-vendor-and-package` (~80 LOC of tooling, in its
+`est-loc`).
 
 Depends on `@blazetrails/activesupport` and `@blazetrails/ruby-compat`.
 `@blazetrails/activerecord` and `@blazetrails/actionpack` are optional peers,
@@ -118,8 +127,11 @@ constant names, so an app that never paginates by calendar never loads it.
   version does. `per`, `padding`, `total_count`, `total_pages`,
   `current_page`, `without_count`, `max_paginates_per` and the
   `paginates_per` class macro port with their names camelCased.
-  `total_count` and the other count-dependent readers are async (they run a
-  query); the chainable ones stay sync and return the relation.
+  The count-dependent readers are async because they run a query:
+  `total_count`, `total_pages`, `last_page?`, `out_of_range?`, `next_page`,
+  `prev_page` and `paginated?` (`page_scope_methods.rb:37-97`). The chainable
+  ones (`page`, `per`, `padding`, `without_count`) and `current_page`,
+  `first_page?`, `limit_value` stay sync. See Open question 2.
   `Kaminari.paginate_array` wraps an array in `PaginatableArray`.
 - **View layer** (`helpers/{tags,paginator,helper_methods}.rb`,
   `actionview/action_view_extension.rb`). `paginate`, `link_to_next_page`,
@@ -129,6 +141,13 @@ constant names, so an app that never paginates by calendar never loads it.
   `_*.html.tse`, so apps override them by dropping a partial in
   `app/views/kaminari/`, exactly as in Rails. Themes resolve the same way
   (`app/views/kaminari/<theme>/`).
+- **Locale strings.** `kaminari-core/config/locales/kaminari.yml` holds the
+  `views.pagination.*` and `helpers.page_entries_info.*` strings that the
+  partials and `page_entries_info` translate. It is owned by
+  `kaminari-view-helpers`. As Rails' engine does for every engine's
+  `config/locales`, the `Kaminari::Engine` port appends the package's
+  `config/locales/*.yml` to `I18n.load_path` in an `i18n.railtie`-ordered
+  initializer, so app locale files loaded later override it.
 - **Config and generators.** `Kaminari.configure` / `Kaminari.config`, the
   `kaminari:config` generator (writes `config/initializers/kaminari_config.ts`)
   and `kaminari:views` (copies the `.tse` partials, or downloads a theme from
@@ -173,13 +192,22 @@ a Rack request, so most of it ports without touching actionview.
 - **Browser client.** `src/pagy.ts` (254 lines) is already TypeScript. It is
   exported unmodified as `@blazetrails/pagy/client` (plus `pagy.d.ts`) for
   vite-trails to bundle. The prebuilt `pagy.js`/`pagy.min.js`/`pagy.mjs` are
-  served from the package for apps without a bundler. `wand.js` and
+  served from the package for apps without a bundler, with the two
+  stylesheets. `wand.js` and
   `ai_widget.js` (dev-only demo widgets) are not shipped (§5).
-- **Console, CLI, sync task** (`modules/console.rb`, `cli.rb`,
-  `tasks/sync.rb`). `Pagy::Console` ports for `trails console`. The `pagy`
-  CLI (copy/serve demo apps) ports as `trails pagy` commands; serving the
-  Rack demo apps is out (§5). The sync task (copy JS/CSS assets into the app)
-  ports as a trails task.
+- **Console and sync task** (`lib/pagy/console.rb`, the loader, and
+  `modules/console.rb`; `tasks/sync.rb`). `Pagy::Console` ports for
+  `trails console`. The sync task copies the JS client and the
+  `gem/stylesheets/{pagy,pagy-tailwind}.css` files into the app, and ports as
+  a trails task.
+- **CLI** (`cli.rb`). Every `pagy` command (`clone`, `run`, the showcase
+  launcher) works on the demo apps in `gem/apps` through `PagyApps::INDEX`.
+  `clone` copies a demo app, so with no apps there is nothing to clone. The
+  whole CLI is out (§5).
+- **Initializer template** (`gem/config/pagy.rb`). Apps copy it to
+  `config/initializers/pagy.rb`; it ports as a TS template
+  (`config/initializers/pagy.ts`) shipped in the package, owned by
+  `pagy-vendor-and-package`.
 
 ### 4. File and test map
 
@@ -197,39 +225,64 @@ files under `kaminari-core/test`. Pagy: 551 `it` examples in 80 files under
 | `helpers/action_view_extension_test.rb` `:1-376` / `:377-822`                                                                                            |          — | 39 / 51 | `kaminari-action-view-extension-test-{1,2}` |
 | `generators/kaminari/**`; `generators/views_generator_test.rb`, `requests/{navigation,request_format}_test.rb`                                           |       ~200 |      12 | `kaminari-generators-and-requests`          |
 
-| Pagy files                                                                                                                                                                                                                        |       Lines | Tests | Story                        |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: | ----: | ---------------------------- |
-| `pagy.rb`, `classes/exceptions.rb`, `abilities/configurable.rb`, `helpers/loaders.rb`, `deprecated.rb`, `next.rb`; `pagy_test`, `version_test`, `exceptions_test`, `configurable_test`, `loaders_test`, `api/{current,next}_test` |        ~370 |    63 | `pagy-vendor-and-package`    |
-| `classes/request.rb`, `abilities/{linkable,countable,rangeable,shiftable}.rb`, `modules/{b64,searcher}.rb` and their tests                                                                                                        |        ~300 |    65 | `pagy-request-and-abilities` |
-| `classes/offset/{offset,countless,countish}.rb`, `paginators/{method,offset,countless,countish}.rb` and their tests                                                                                                               |        ~280 |    53 | `pagy-offset`                |
-| `classes/offset/search.rb`, the five search paginators, and their tests                                                                                                                                                           |        ~280 |    38 | `pagy-search-paginators`     |
-| `classes/keyset/keyset.rb`, `adapters/{active_record,sequel}.rb`, `paginators/keyset.rb`; `keyset_test`, adapter tests, `paginators/keyset_test`                                                                                  |        ~270 |    48 | `pagy-keyset`                |
-| `classes/keyset/keynav.rb`, `paginators/keynav_js.rb`; `keynav_test`, `paginators/keynav_test`                                                                                                                                    |        ~160 |    39 | `pagy-keynav`                |
-| `classes/calendar/**`, `paginators/calendar.rb` and their tests                                                                                                                                                                   |        ~430 |    60 | `pagy-calendar`              |
-| `modules/i18n/**`, `gem/locales/*.yml` and their tests                                                                                                                                                                            | ~250 + YAML |    46 | `pagy-i18n`                  |
-| `helpers/{page_url,urls_hash,data_hash,headers_hash}.rb`, `support/a_lambda.rb` and their tests                                                                                                                                   |        ~180 |    38 | `pagy-url-and-data-helpers`  |
-| `helpers/{anchor_tags,series_nav,series_nav_js,input_nav_js,limit_tag_js,info_tag}.rb`, the rest of `support/*` and their tests                                                                                                   |        ~300 |    55 | `pagy-nav-helpers`           |
-| `helpers/{bootstrap,bulma}/**` and their tests                                                                                                                                                                                    |        ~200 |    22 | `pagy-styled-nav-helpers`    |
-| `modules/console.rb`, `cli.rb`, `tasks/sync.rb`; `console_test`, `console_examples_test`, `cli_test`, `sync_test`                                                                                                                 |        ~175 |    24 | `pagy-console-cli-sync`      |
-| `src/pagy.ts`, `javascripts/pagy.{js,min.js,mjs,d.ts}`                                                                                                                                                                            |         254 |     — | `pagy-js-client`             |
+| Pagy files                                                                                                                                                                                                                                                                                                                       |          Lines | Tests | Story                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------: | ----: | ---------------------------- |
+| `pagy.rb`, `classes/exceptions.rb`, `abilities/configurable.rb`, `helpers/loaders.rb`, `deprecated.rb`, `next.rb`, `gem/config/pagy.rb`; test support (`test/test_helper.rb`, `test/unit/test_helper.rb`, `test/unit/helpers/{models,test_case,url_assertions}.rb`); `extraTestPaths` tooling; `exceptions_test`, `loaders_test` | ~450 + support |    10 | `pagy-vendor-and-package`    |
+| `classes/request.rb`, `abilities/{linkable,countable}.rb`, `modules/b64.rb`; `request_test`, `linkable_test`, `countable_test`, `b64_test`, `pagy_test` (asserts `Linkable`)                                                                                                                                                     |           ~250 |    63 | `pagy-request-and-abilities` |
+| `classes/offset/{offset,countless,countish}.rb`, `abilities/{rangeable,shiftable}.rb`, `paginators/{method,offset,countless,countish}.rb`, `test/unit/mocks/app.rb`; their class and paginator tests, `rangeable_test`, `shiftable_test`                                                                                         |           ~330 |    56 | `pagy-offset`                |
+| `classes/offset/search.rb`, `modules/searcher.rb`, the five search paginators, `test/unit/mocks/{elasticsearch_rails,meilisearch,rails_active_search,searchkick,typesense_rails}.rb`; their tests, `searcher_test`                                                                                                               |           ~310 |    42 | `pagy-search-paginators`     |
+| `classes/keyset/keyset.rb`, `adapters/{active_record,sequel}.rb`, `paginators/keyset.rb`; `keyset_test`, adapter tests, `paginators/keyset_test`                                                                                                                                                                                 |           ~270 |    48 | `pagy-keyset`                |
+| `classes/keyset/keynav.rb`, `paginators/keynav_js.rb`; `keynav_test`, `paginators/keynav_test`                                                                                                                                                                                                                                   |           ~160 |    39 | `pagy-keynav`                |
+| `classes/calendar/**`, `paginators/calendar.rb` and their tests                                                                                                                                                                                                                                                                  |           ~430 |    60 | `pagy-calendar`              |
+| `modules/i18n/**`, `gem/locales/*.yml` and their tests                                                                                                                                                                                                                                                                           |    ~250 + YAML |    46 | `pagy-i18n`                  |
+| `helpers/{page_url,urls_hash,data_hash,headers_hash}.rb`, `support/a_lambda.rb` and their tests                                                                                                                                                                                                                                  |           ~180 |    38 | `pagy-url-and-data-helpers`  |
+| `helpers/{anchor_tags,series_nav,series_nav_js,input_nav_js,limit_tag_js,info_tag}.rb`, the rest of `support/*` and their tests                                                                                                                                                                                                  |           ~300 |    55 | `pagy-nav-helpers`           |
+| `helpers/{bootstrap,bulma}/**` and their tests                                                                                                                                                                                                                                                                                   |           ~200 |    22 | `pagy-styled-nav-helpers`    |
+| `src/pagy.ts`, `javascripts/pagy.{js,min.js,mjs,d.ts}`, `gem/stylesheets/*.css`; `version_test` (5 run, 6 `PERMANENT-SKIP:`, §5)                                                                                                                                                                                                 |      254 + CSS |    11 | `pagy-js-client`             |
+| `lib/pagy/console.rb`, `modules/console.rb`, `tasks/sync.rb`; `console_test`, `console_examples_test`, `sync_test`; `cli_test` (all 13 `PERMANENT-SKIP:`, §5)                                                                                                                                                                    |            ~90 |    24 | `pagy-console-and-sync`      |
+| (no lib) `api/{current,next}_test`, `configurable_test`, `paginators/method_test`                                                                                                                                                                                                                                                |              — |    37 | `pagy-cross-cutting-tests`   |
 
 Sums: Kaminari 14+60+41+79+35+39+51+12 = 331. Pagy
-63+65+53+38+48+39+60+46+38+55+22+24 = 551.
+10+63+56+42+48+39+60+46+38+55+22+11+24+37 = 551.
 
-**Sequencing.** Each package's vendor story comes first. Kaminari:
-`kaminari-models` → `kaminari-activerecord` → `kaminari-activerecord-scopes-test`;
-`kaminari-view-helpers` needs `kaminari-models`; the two extension-test
-stories and `kaminari-generators-and-requests` need `kaminari-view-helpers`.
-Pagy: `pagy-request-and-abilities` → `pagy-offset` → (`pagy-search-paginators`,
-`pagy-keyset` → `pagy-keynav`, `pagy-calendar`); `pagy-i18n` → `pagy-url-and-data-helpers`
-→ `pagy-nav-helpers` → `pagy-styled-nav-helpers`. `pagy-keynav` and
-`pagy-nav-helpers` need `pagy-js-client` for the `data-pagy` attribute
-contract.
+A test file goes to the earliest story that has every class it reaches, not
+to the story that owns the file it is named after. The four files that reach
+across the whole gem — `api/{current,next}_test` (Offset, Countless,
+Keynav over the `Pet` AR model, Request), `configurable_test` (`Pagy.sync`,
+the `:i18n` delegation, `info_tag`) and `method_test` (`pagy(:keyset)`,
+`pagy(:calendar)`) — go to the closing story `pagy-cross-cutting-tests`.
+
+`mocks/app.rb` requires the `groupdate` gem for its calendar
+`group_by_period` counts (`mocks/app.rb:4,54`). groupdate is not ported;
+`pagy-offset` ports the mock with that one method written by hand over the
+fixture rows, and notes the deviation in the file.
+
+**Sequencing.** Each package's vendor story comes first.
+
+- Kaminari: `kaminari-models` → `kaminari-activerecord` →
+  `kaminari-activerecord-scopes-test`. `kaminari-view-helpers` needs
+  `kaminari-models`; the two extension-test stories and
+  `kaminari-generators-and-requests` need `kaminari-view-helpers`.
+- Pagy core: `pagy-request-and-abilities` → `pagy-offset` →
+  (`pagy-search-paginators`, `pagy-keyset` → `pagy-keynav`, `pagy-calendar`).
+- Pagy helpers: `pagy-i18n` and `pagy-offset` → `pagy-url-and-data-helpers`
+  → `pagy-nav-helpers` → `pagy-styled-nav-helpers`. `pagy-nav-helpers` needs
+  `pagy-js-client` for the `data-pagy` contract.
+- `pagy-keynav` needs `pagy-nav-helpers` (`paginators/keynav_test` calls
+  `info_tag`) and `pagy-js-client`.
+- `pagy-console-and-sync` needs `pagy-js-client` (`sync_test` copies
+  `pagy.js`).
+- `pagy-cross-cutting-tests` needs `pagy-keynav`, `pagy-calendar`,
+  `pagy-i18n`, `pagy-nav-helpers` and `pagy-console-and-sync`.
+
+None of these makes a cycle: no story depends on a story that depends on it.
 
 ### 5. Scope
 
-**Ported:** everything under Kaminari's `lib/` and `app/`, every Pagy file
-under `gem/lib`, `gem/locales`, `gem/javascripts/pagy*` and `src/pagy.ts`,
+**Ported:** everything under Kaminari's `lib/` and `app/` plus
+`config/locales/kaminari.yml`, every Pagy file under `gem/lib` except
+`cli.rb`, `gem/locales`, `gem/config/pagy.rb`, `gem/stylesheets`,
+`gem/javascripts/pagy*` and `src/pagy.ts`,
 and every unit/api test, with these exceptions.
 
 **Out, permanent** (receipted `PERMANENT`; their tests are `it.skip` with
@@ -240,9 +293,16 @@ and every unit/api test, with these exceptions.
   (`views_generator.rb:81`): trails has one template language, `.tse`.
 - **Pagy's Sequel keyset adapter** (`adapters/sequel.rb`, `sequel_test.rb`,
   11 tests): there is no Sequel port.
-- **Pagy's demo apps** (`gem/apps/*.ru`), `wand.js`, `ai_widget.js`, and the
-  `pagy` CLI's `serve`/`run` of those apps: they are Rack demo apps for
-  Pagy's docs site, not library code.
+- **Pagy's demo apps** (`gem/apps/*.ru`, `apps/index.rb`), `wand.js`,
+  `ai_widget.js`, and the whole `pagy` CLI (`cli.rb`), whose every command
+  (`clone`, `run`, showcase) operates on those apps. `cli_test`'s 13 tests are
+  `PERMANENT-SKIP:`.
+- **`version_test`'s repo-file checks.** 6 of its 11 examples read files
+  outside the gem library (`docs/retype.yml`, `docs/CHANGELOG.md`,
+  `docs/guides/{pagy-next,quick-start}.md`, `.github/ISSUE_TEMPLATE/Code.yml`,
+  `apps/*.ru`); they are `PERMANENT-SKIP:`. The `has version`,
+  `config/pagy.rb` and three JS-asset examples run, and the port drops the
+  load-time `require 'apps/index'`.
 - **Pagy's browser e2e suite** (`test/e2e`, Cypress-style against the demo
   apps): it tests the demo apps. The client's behavior is covered by the
   helper tests' `data-pagy` assertions.
@@ -250,8 +310,11 @@ and every unit/api test, with these exceptions.
 
 ## Non-goals
 
-- **Changing RFC 0282's adapters.** The `ScrollMetadata` adapters stay
-  duck-typed; this RFC only swaps their test fixtures for the real packages.
+- **Reworking RFC 0282's adapters.** The `ScrollMetadata` adapters stay
+  duck-typed. The one change is that `KaminariAdapter#call` awaits
+  `prev_page`/`next_page`, because they are async here (Open question 2);
+  awaiting a plain value is a no-op, so 0282's stubbed specs are unaffected.
+  `inertia-scroll-metadata-real-pagination` owns that change.
 - **A trails-native pagination API.** Apps choose a gem's API as in Rails.
 - **geared-pagination.** Already ported (RFC 0262); no change.
 - **Older Pagy major versions** (≤ 9.x, the `extras/` layout). 43.x reorganized
@@ -282,30 +345,40 @@ and every unit/api test, with these exceptions.
    After this phase `pagy(:offset, scope)` and `seriesNav()` work.
 4. Pagy paginators and the rest: `pagy-keyset`, `pagy-keynav`,
    `pagy-calendar`, `pagy-search-paginators`, `pagy-styled-nav-helpers`,
-   `pagy-console-cli-sync`.
+   `pagy-console-and-sync`, then `pagy-cross-cutting-tests`.
 5. Integration: `inertia-scroll-metadata-real-pagination`.
 
 ## Verification
 
 - `pnpm parity:api` lists `kaminari` and `pagy` at 100% of the scored
   surface, with the §5 exclusions as `PERMANENT` receipts.
-- `pnpm parity:test` reaches every Kaminari test (331) and every Pagy unit/api
-  example (551) except the `PERMANENT-SKIP:` ones (Pagy's 11 Sequel tests,
-  plus any Haml/Slim arms in `views_generator_test`).
+- `pnpm parity:test` reaches every Kaminari test (331, none skipped) and
+  every Pagy unit/api example (551) except the 30 `PERMANENT-SKIP:` ones:
+  11 Sequel adapter tests, 13 `cli_test` tests and 6 `version_test`
+  repo-file checks.
 - In an app from `trails new`, a scaffolded index paginated with Kaminari and
   another with `pagy(:offset)` render page links, and `pagy(:keyset)` pages a
   10k-row table without `OFFSET` in the SQL log.
-- RFC 0282's `scroll_metadata_spec` examples pass against the real packages.
+- RFC 0282's dummy-app actions that paginate (the scroll-prop actions in
+  `spec/dummy`) run against real `@blazetrails/kaminari` and
+  `@blazetrails/pagy` collections, with the `test/support` fixtures deleted.
+  (`scroll_metadata_spec` itself stubs both constants, so it proves nothing
+  here.)
 
 ## Open questions
 
 1. **The pins' authority.** Neither gem is in Rails' Gemfile.lock; this RFC
    admits Kaminari 1.3.3 and Pagy 43.8.9 as RFC 0220 admitted warden.
-2. **Async readers.** Kaminari's `total_count`/`total_pages`/`last_page?`
-   run a query, so they are async in TS, which makes `paginate(users)` need
-   the count resolved before render. Recommendation: the helper awaits
-   `total_count` once and caches it on the relation, as `@total_count`
-   already does in `active_record_relation_methods.rb`.
+2. **Async readers — decided.** `total_count`, `total_pages`, `last_page?`,
+   `out_of_range?`, `next_page`, `prev_page` and `paginated?` all reach
+   `total_count`, so all are async. `total_count` caches in `@total_count`
+   (`active_record_relation_methods.rb:18`), so the first await is the only
+   query. Callers await: `paginate(users)` and `page_entries_info` await it
+   before rendering, and inertia's `KaminariAdapter` awaits
+   `prev_page`/`next_page` (Non-goals). The alternative, preloading the count
+   when the relation loads, was rejected: it runs a `COUNT` for every
+   `page()` call even when no reader is used, which `without_count` exists to
+   avoid.
 3. **Pagy `deprecated.rb` vs `next.rb`.** Port both and select by
    `PAGY_NEXT` (recommended), or port only `next.rb` since trails has no
    legacy callers? Porting both keeps `api/*_test` parity.
@@ -313,3 +386,12 @@ and every unit/api test, with these exceptions.
 ## Changelog
 
 - 2026-12-08: initial RFC
+- 2026-12-08: review fixes:
+  - Reassigned Pagy tests to the story with every class they reach; added
+    `pagy-cross-cutting-tests`.
+  - Excluded the Pagy CLI and `version_test`'s repo-file checks; listed all
+    30 skips.
+  - Assigned `kaminari.yml`, the Pagy stylesheets, `config/pagy.rb`,
+    `lib/pagy/console.rb` and the test support.
+  - Added `extraTestPaths` for `test/api`.
+  - Decided the Kaminari async reader set and the inertia adapter change.

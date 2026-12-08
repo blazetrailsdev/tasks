@@ -22,4 +22,4 @@ RFC §2. `generators/kaminari/{config,views}_generator.rb` and the initializer t
 
 ## Acceptance criteria
 
-- `views_generator_test.rb` (10), `requests/navigation_test.rb` (1), `requests/request_format_test.rb` (1) pass; Haml/Slim arms are `PERMANENT-SKIP:`.
+- `views_generator_test.rb` (10), `requests/navigation_test.rb` (1), `requests/request_format_test.rb` (1) pass (none touches Haml or Slim).

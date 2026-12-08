@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-RFC §3. `classes/offset/search.rb`, `paginators/{rails_active_search,elasticsearch_rails,meilisearch,searchkick,typesense_rails}.rb`, duck-typed; port `test/unit/mocks` as needed.
+RFC §3. `classes/offset/search.rb`, `paginators/{rails_active_search,elasticsearch_rails,meilisearch,searchkick,typesense_rails}.rb`, `modules/searcher.rb`, duck-typed, and the five search mocks under `test/unit/mocks`.
 
 ## Acceptance criteria
 
-- Their tests (38) pass.
+- Their tests (38) and `searcher_test` (4) pass.

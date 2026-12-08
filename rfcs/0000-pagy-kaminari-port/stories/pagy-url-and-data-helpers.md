@@ -5,7 +5,7 @@ updated: 2026-12-08
 rfc: "0000-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy"]
-deps: ["pagy-request-and-abilities", "pagy-i18n"]
+deps: ["pagy-offset", "pagy-i18n"]
 deps-rfc: []
 est-loc: 450
 priority: null
