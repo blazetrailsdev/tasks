@@ -13,6 +13,7 @@ packages:
   - actionpack
   - i18n
   - activejob
+  - actionmailer
 clusters:
   - vc-setup
   - vc-core
