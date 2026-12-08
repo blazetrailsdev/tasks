@@ -1,6 +1,6 @@
 ---
 title: "rack-test-drops-activesupport-dependency"
-status: draft
+status: in-progress
 updated: 2026-12-08
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11279
+claim: "2026-12-08T22:04:47Z"
+assignee: "rack-test-drops-activesupport-dependency"
 blocked-by: null
 closed-reason: null
 ---

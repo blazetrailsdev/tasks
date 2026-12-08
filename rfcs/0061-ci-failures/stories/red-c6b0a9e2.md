@@ -1,6 +1,6 @@
 ---
 title: "Deploy to GitHub Pages failing on main @c6b0a9e2"
-status: ready
+status: in-progress
 updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11280
+claim: "2026-12-08T22:28:58Z"
+assignee: "red-c6b0a9e2"
 blocked-by: null
 closed-reason: null
 ---
