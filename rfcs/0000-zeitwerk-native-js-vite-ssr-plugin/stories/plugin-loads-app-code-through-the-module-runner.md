@@ -7,7 +7,7 @@ cluster: plugin
 packages: ["trailties", "rackup"]
 deps: ["vite-plugin-trails-package-promotes-trails-plugin"]
 deps-rfc: []
-est-loc: 450
+est-loc: 550
 priority: null
 pr: null
 claim: null
@@ -35,8 +35,18 @@ the server environment's runner. `vite-ssr-runner-spike` settles the
 ## Acceptance criteria
 
 - [ ] The plugin defines a server environment and loads `config/environment`
-      through its runner. Framework packages are external to it; the identity
-      assertions from the spike run as tests.
+      through its runner, and builds its Rack handler after that import.
+- [ ] Framework packages are external to the runner. The plugin leaves
+      Vite's default where the framework resolves under `node_modules`, and
+      sets `resolve.external: true` where it is workspace-linked (RFC
+      § "Phase 0 findings", point 2). A test covers each case; the installed
+      case uses packed tarballs of the workspace packages, not the registry.
+- [ ] After the entry loads, the plugin compares the `Trails` the runner
+      imported with its own and raises, naming the package, if they differ.
+- [ ] The plugin's `hotUpdate` returns an empty list for the server
+      environment, so a changed application file does not re-run the entry,
+      and the watcher ignores `log/`, `tmp/`, `storage/` and `.trails/` by
+      patterns anchored at the application root (point 3).
 - [ ] In development, with the plugin in `vite.config.ts`, `trails server`
       does not import the application through Node before the handler runs.
       The place Rails `require`s `APP_PATH` keeps its position in

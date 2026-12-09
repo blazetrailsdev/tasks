@@ -46,8 +46,11 @@ records are never evicted (RFC 0213 § "Reload").
       through the reloader. `config.reloadClassesOnlyOnChange = false` still
       reloads on every request.
 - [ ] Before the loader's `setup` for the new generation, the modules under
-      the reloadable roots are invalidated in the runner, and files are
-      imported through the glob table. No module id carries `zeitwerk=`, and
+      the reloadable roots are invalidated in the environment's module graph
+      and in the runner's evaluated modules, and files are imported through
+      the glob table. No reload runs without that invalidation: ActiveSupport's
+      own `FileUpdateChecker` is not also watching the roots (RFC § "Phase 0
+      findings", point 4). No module id carries `zeitwerk=`, and
       the Node resolve hook is not installed in that process.
 - [ ] `on_unload` fires for every unloaded constant before any `on_load` of
       the new generation, and each `on_load` receives the new class. After a

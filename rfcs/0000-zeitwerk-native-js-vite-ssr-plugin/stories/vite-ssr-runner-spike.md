@@ -64,3 +64,10 @@ before another story starts.
 
 Spike code that proves a point stays as a test. No production code path
 changes in this story.
+
+## Notes
+
+Run on 2026-12-08, ahead of promotion, at the operator's request. The findings
+are in the RFC README § "Phase 0 findings". No gating point failed. The test
+and its fixtures are written and unmerged; this story's status is set by the
+trails PR that lands them.

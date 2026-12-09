@@ -49,6 +49,12 @@ Vite re-evaluates it when a matching file is added or removed.
 - [ ] A custom root (`config.autoload_paths << "extras"`, a `push_dir` in an
       initializer) is in the table. A root added after the virtual module was
       loaded falls back to `import(url)` and logs once.
+- [ ] A path outside the application root (a package-shipped engine's
+      `app/models`) is imported by the host's own `import`, not the runner's,
+      and the eager load of `ActionMailbox::InboundEmail` passes under the
+      plugin (RFC § "Phase 0 findings", point 4).
+- [ ] With the plugin active and the table not consulted, boot raises; it
+      does not seat a second copy of each class.
 - [ ] Under vitest with the plugin and with no `importer` set,
       `TopLevel.Post === (await import("../app/models/post.ts")).Post`, and an
       initializer that imports an app module by its `.js` specifier boots.

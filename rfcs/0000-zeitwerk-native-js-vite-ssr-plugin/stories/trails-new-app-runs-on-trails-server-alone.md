@@ -37,9 +37,12 @@ deviation RFC open question 1 asks about.
 - [ ] Under the plugin, a changed view is precompiled and served on the next
       request with no second process, by the plugin calling the same
       `watchViews` step.
+- [ ] A rebuilt template module is loaded by the host's `import` under a
+      fresh URL, as now. A test asserts that no emitted view module has a
+      runtime import of an application file (RFC § "trails-tsc").
 - [ ] The type check in watch mode remains available as
       `bin/trails build --watch`, run by hand or by the editor. The plugin
-      does not run `tsc`.
+      does not run `tsc` unless RFC open question 8 is ruled (b) or (c).
 - [ ] `vite:install` still writes its `Procfile.dev` line and `bin/vite` for
       an app that selects the separate-process mode. `AppGenerator#bin` no
       longer templates `Procfile.dev`.

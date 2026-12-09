@@ -42,8 +42,8 @@ build.
       does not reimplement either.
 - [ ] The built entry boots under rackup with `vite` and the plugin package
       absent from `node_modules`, and serves a request. The test removes them.
-- [ ] `Dockerfile.tt` builds with one step and still ends in rackup; a Kamal
-      deploy of a generated app is unchanged from the operator's side.
+- [ ] `Dockerfile.tt` is not edited unless RFC open question 7 is ruled (a).
+      The `node` target is opt-in, and a test boots its output under rackup.
 - [ ] `trails build` still writes `.trails/` for a host that does not bundle,
       and `assets:precompile` still triggers the build.
 - [ ] `packages/trailties/test/production-boot.trails.test.ts` passes, and the

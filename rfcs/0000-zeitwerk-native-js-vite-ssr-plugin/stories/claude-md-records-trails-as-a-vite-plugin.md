@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
-packages: []
+packages: ["trailties", "scripts"]
 deps: ["plugin-loads-app-code-through-the-module-runner"]
 deps-rfc: []
 est-loc: 60

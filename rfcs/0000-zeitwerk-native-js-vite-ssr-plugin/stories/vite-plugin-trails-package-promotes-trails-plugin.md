@@ -62,4 +62,6 @@ Rails has no counterpart: `Rails::Server#start` is `super()`
 ## Definition of done
 
 Behaviour is unchanged: the plugin still takes a built `app`. Loading through
-the runner is `plugin-loads-app-code-through-the-module-runner`.
+the runner is `plugin-loads-app-code-through-the-module-runner`, which is
+also where the handler moves to being built after the runner import
+(RFC § "Phase 0 findings", point 1).
