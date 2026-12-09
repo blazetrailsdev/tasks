@@ -19,6 +19,8 @@ packages:
   - trailties
   - vitest-matchers
   - activerecord-cli
+  - mysql2
+  - activerecord
 clusters:
   - toolchain
   - website
