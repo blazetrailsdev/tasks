@@ -147,7 +147,8 @@ single process in any gate.
 - The host was shared. The 1-minute load average at the start of a run ranged
   from 5.0 to 28.7 for the full runs (two of the three cold and warm pairs
   started at 8.3 or below), 9.4 to 22.0 for `activerecord` and 19.5 to 21.7
-  for `thor`.
+  for `thor`. These figures are a reference from the shared agent host; the
+  baselines the cutover criteria compare against are measured on the rig.
 
 ### The stats feed is scraped from log text
 
