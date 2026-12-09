@@ -118,6 +118,37 @@ unscoped paths disagreeing because they share on-disk manifests:
 `API_COMPARE_FORCE=1` exists because the three layers can disagree
 (`orchestrate.ts:30-40`).
 
+### What the gate stack costs today
+
+Measured by `packages/parity/lib/engine/bench/bench.ts` on trails `main` at
+`702541983c` on 2026-12-09 (Node 26.13.0, 24-core Xeon E5-2690 v3, 60 GB),
+and committed per gate as `packages/parity/lib/engine/bench/baseline.json`.
+Each gate ran alone, in spec order, under `/usr/bin/time`; a figure is the
+median of three runs. Wall time is the sum over the stack's gates, so it is
+the serial cost and not a CI job's elapsed time; peak RSS is the largest
+single process in any gate.
+
+| Run                                | Gates | Wall, cold | Wall, warm | Peak RSS, cold       | Peak RSS, warm           |
+| ---------------------------------- | ----- | ---------- | ---------- | -------------------- | ------------------------ |
+| Full (`ci.yml` `rails-comparison`) | 51    | 818.0 s    | 668.6 s    | 12,066 MB (`ts-api`) | 2,573 MB (`test-names`)  |
+| Scoped, `activerecord`             | 28    | 119.8 s    | 114.6 s    | 939 MB (`ts-api`)    | 518 MB (`rails-private`) |
+| Scoped, `thor`                     | 28    | 49.3 s     | 46.3 s     | 579 MB (`ts-api`)    | 311 MB (`class-paths`)   |
+
+- Cold removes both `output/` directories and sets `API_COMPARE_FORCE=1`;
+  warm is the next run on the tree the cold run left.
+- The largest full-run gates, cold: the class-path table gate 252 s,
+  `rails-private` 69 s, `ruby-tests` 68 s, `ts-api` 64 s (4.3 s warm),
+  `test-compare` 47 s.
+- `ruby-compat` cannot be measured scoped: `scoped-comparison.sh ruby-compat`
+  exits with "has no vendored lib path, so it is not enrolled in the compare
+  tooling and cannot be compared alone".
+- Scoped to `activerecord`, `extra-ratchet`, `body-pins` and `call-args` exit 1
+  on a clean `main`; the full run's same gates exit 0.
+- The host was shared. The 1-minute load average at the start of a run ranged
+  from 5.0 to 28.7 for the full runs (two of the three cold and warm pairs
+  started at 8.3 or below), 9.4 to 22.0 for `activerecord` and 19.5 to 21.7
+  for `thor`.
+
 ### The stats feed is scraped from log text
 
 `lib/sync-stats/` reads CI job logs. This is the contract the re-architecture
