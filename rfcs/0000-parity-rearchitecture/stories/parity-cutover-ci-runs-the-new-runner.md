@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-parity-rearchitecture"
 cluster: cutover
-packages: [parity]
+packages: [parity, scripts]
 deps:
   - parity-cutover-scoreboard-criteria-and-signoff
 deps-rfc: []

@@ -23,7 +23,7 @@ closed-reason: null
 `syncCompareStats` (`packages/parity/lib/sync-stats/sync.ts:2291-2497`) parses job logs into
 `test_compare_stats`, `api_compare_stats`, `api_compare_privates_stats`, `api_calls_stats`,
 `api_call_args_stats` and `bump_ledger_stats`, each unique on `(merge_commit_sha, package)` or
-similar (`:2377`, `:2401`, `:2418`). No row records what the run covered: the two call tables hold one
+similar (`:2378`, `:2400`, `:2419`, `:2464`). No row records what the run covered: the two call tables hold one
 `"all"` row per commit (`:2423-2456`), a commit whose full job was skipped has no row, and
 `MISSING_STATS_PREDICATE` (`:2237-2283`) infers which steps ran from `LIKE` matches on the log.
 
@@ -44,4 +44,4 @@ Deleting or editing a log parser does not close this story; the parsers stay for
 
 ## Notes
 
-`stats.db` is shared and live. Write the migration to be idempotent, as the existing ones in `sync.ts:590-1100` are, and test it on a copy.
+`stats.db` is shared and live. Write the migration to be idempotent, as the existing ones in `sync.ts:590-1140` are, and test it on a copy.

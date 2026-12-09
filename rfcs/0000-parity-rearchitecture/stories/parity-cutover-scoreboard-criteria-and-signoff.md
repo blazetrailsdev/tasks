@@ -21,6 +21,8 @@ deps:
   - parity-engine-merge-base-count-gates
   - parity-engine-test-compare-gates
   - parity-engine-report-commands
+  - parity-engine-generated-manifests-and-writers
+  - parity-engine-drift-moves-and-skip-stories
   - parity-baseline-wall-time-and-memory
 deps-rfc: []
 est-loc: 200

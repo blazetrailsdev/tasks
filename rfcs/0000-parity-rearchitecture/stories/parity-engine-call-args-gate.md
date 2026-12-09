@@ -22,7 +22,7 @@ closed-reason: null
 `parity:api:calls:args` is `packages/parity/lib/api-compare/lint-call-args.ts` (reads
 `ts-api.json` at `:102`, `:310`), with the naming arm enrolled by `NAMING_ENROLLED_PACKAGES` (`:111`,
 from `parity.config.ts:47`), a report (`report-call-args.ts`) and a chained `:reseed`
-(`packages/parity/lib/commands.ts:47-48`, `:65-71`). The advisory total is printed at
+(`packages/parity/lib/commands.ts:42-43`, `:53-59`). The advisory total is printed at
 `compare.ts:7934`.
 
 Side-by-side rule (RFC § "Side-by-side build, then cutover"): this story adds code under

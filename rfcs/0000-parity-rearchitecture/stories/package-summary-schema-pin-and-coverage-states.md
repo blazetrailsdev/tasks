@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-parity-rearchitecture"
 cluster: stats
-packages: [parity]
+packages: [parity, website]
 deps:
   - parity-stats-contract-fixtures-and-summary-shape
 deps-rfc: []

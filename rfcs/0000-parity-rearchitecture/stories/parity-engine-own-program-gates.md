@@ -24,7 +24,7 @@ closed-reason: null
 Four modules call `ts.createProgram` outside the extractor:
 `packages/parity/lib/api-compare/lint-calls.ts:84` (behind `lint-ruby-compat-calls.ts`, enrolled at
 `:85` from `parity.config.ts:45`), `lint-deps.ts:310` (`parity:api:deps`, a three-step chain,
-`packages/parity/lib/commands.ts:137-140`), `packages/parity/lib/ruby-compat-native.ts:85` and
+`packages/parity/lib/commands.ts:140-144`), `packages/parity/lib/ruby-compat-native.ts:85` and
 `ruby-compat-native-forms.ts:67`. Each pays a full program build per run.
 
 Side-by-side rule (RFC § "Side-by-side build, then cutover"): this story adds code under

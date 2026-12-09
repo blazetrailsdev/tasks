@@ -44,10 +44,10 @@ The raw logs are already stored: `raw_job_logs.log_output` in `stats.db`.
 ## Acceptance criteria
 
 - [ ] `extractStepLogs` moves out of `sync.ts` into an exported, side-effect-free module; `sync.ts` imports it. No behaviour change.
-- [ ] Fixtures are committed under `packages/parity/test/sync-stats/fixtures/logs/`: at least two recent full `Rails API/Test Comparison` job logs from `main`, and one historic log for each format the parsers still carry: the `classes/modules` api format, the earliest `pkg: N% (a/b)` api format, a `--wide-calls` run, and a pre-RFC-0092 `test-compare/test-compare.ts` entry point. Logs are trimmed to the classified steps plus one unrelated step on each side, and each fixture file names its job id and commit.
+- [ ] Fixtures are committed under `packages/parity/test/sync-stats/fixtures/logs/`: at least two recent full `Rails API/Test Comparison` job logs from `main`, and one historic log for each format the parsers still carry: the `classes/modules` api format, the earliest `pkg: N% (a/b)` api format, a `--wide-calls` run, and a pre-RFC-0092 entry point (`classify-compare-step.ts:27`). Logs are trimmed to the classified steps plus one unrelated step on each side, and each fixture file names its job id and commit.
 - [ ] For each fixture a committed expectation file lists every extracted value: the step names, each package's api row, privates row and test row, the two call summaries, and every ledger row. The test parses the fixture through the same functions the sync calls and deep-equals the expectation.
 - [ ] A bump-report fixture copied from `vendor/*/bump-ledger/reports/` is parsed by `parseBumpReport` against a committed expectation.
-- [ ] `package-summary` gets a committed JSON Schema (`packages/parity/lib/package-summary.schema.json`) covering `packages[]`, `tagSites[]`, `files[]` and `claudeSections[]` as declared at `packages/parity/lib/package-summary.ts:76-140`; a test validates a generated summary against it and fails on a removed or retyped field.
+- [ ] `package-summary` gets a committed JSON Schema (`packages/parity/lib/package-summary.schema.json`) covering `packages[]`, `tagSites[]`, `files[]` and `claudeSections[]` as declared at `packages/parity/lib/package-summary.ts:68-144`; a test validates a generated summary against it and fails on a removed or retyped field.
 - [ ] The suite exports its expectations in a form the equivalence harness can import (a typed `ContractValues` per fixture).
 - [ ] The suite runs in the Unit Tests job with the rest of `packages/parity/test`.
 

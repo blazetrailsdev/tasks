@@ -8,6 +8,7 @@ owner: "@deanmarano"
 packages:
   - "parity"
   - "scripts"
+  - "website"
 clusters:
   - contract
   - measure
@@ -17,6 +18,13 @@ clusters:
   - gates
   - stats
   - cutover
+related-rfcs:
+  - "0092"
+  - "0097"
+  - "0127"
+  - "0222"
+  - "0272"
+  - "0280"
 ---
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
@@ -57,7 +65,7 @@ All figures below were measured on trails `main` at `da6aca5740` on
 - The root `package.json` has 79 `parity:*` scripts (83 that call the `parity`
   bin, counting `stats:sync` and three `vendor:*`). `lib/commands.ts` maps 82
   command names to modules; 9 of them are `:tighten` variants, 5 `:report`,
-  2 `:ci` and 2 `:reseed` (`packages/parity/lib/commands.ts:18-169`).
+  2 `:ci` and 2 `:reseed` (`packages/parity/lib/commands.ts:19-169`).
 - `lib/api-compare/` holds 89 `.ts` modules. `extract-ts-api.ts` is 10,246
   lines and `compare.ts` is 7,948.
 
@@ -135,7 +143,7 @@ must not break:
   `vendor/*/bump-ledger/reports/*.json` from `main`.
 - Trailmap's package pages read `lib/package-summary.ts` output (RFC 0222):
   `packages/parity/lib/output/package-summary.json`, uploaded by the full
-  comparison job as `parity-outputs-<sha>` (`.github/workflows/ci.yml:2917-2934`)
+  comparison job as `parity-outputs-<sha>` (`.github/workflows/ci.yml:2917-2935`)
   and read by `packages/website/src/lib/parity.ts:26` through
   `pages.yml:35-53`.
 
@@ -317,6 +325,45 @@ the existing `parity` bin run on the same tree with no shared name. At cutover
 `explain` subcommands, and the old `parity:*` script names retire through the
 existing mechanism (`lib/legacy-script-names.ts`,
 `lib/lint-legacy-script-names.ts`).
+
+### Command disposition
+
+Every command in `packages/parity/lib/commands.ts`, and the four root scripts
+that bypass the bin, has one of three fates. `port` means a gate or action on
+the new engine, with the story that does it; `wrap` means the runner calls the
+existing module unchanged; `stay` means it is not a gate over the index and
+this RFC does not touch it.
+
+| Command (and its `:tighten` / `:report` / `:ci` / `:reseed` variants)                                                                                             | Fate | Story                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------- |
+| `api`, `api:privates`                                                                                                                                             | port | `parity-engine-compare-gate`                                            |
+| `api:calls`, `api:calls:unreviewed`                                                                                                                               | port | `parity-engine-calls-gate`                                              |
+| `api:calls:args`                                                                                                                                                  | port | `parity-engine-call-args-gate`                                          |
+| `api:extra`, `api:extra:gate`                                                                                                                                     | port | `parity-engine-extra-surface-gate`                                      |
+| `api:params`, `api:blocks`, `api:predicates`                                                                                                                      | port | `parity-engine-mark-gates-params-blocks-predicates`                     |
+| `api:arms:throws`, `api:parents`, `api:exports`, `api:returns`                                                                                                    | port | `parity-engine-mark-gates-arms-parents-exports-returns`                 |
+| `api:reasons`, `api:detached`, `api:receipts`, `api:receipts:gate`, `api:inlined`, `api:naming-shape`                                                             | port | `parity-engine-tag-and-receipt-gates`                                   |
+| `api:pins`, `api:pins:ledger`, `class-paths:check`                                                                                                                | port | `parity-engine-pins-ledger-and-class-paths`                             |
+| `api:pins:pin`, `api:pins:all`, `class-paths`, `api:inlined:fix`, the privates and file-structure manifests                                                       | port | `parity-engine-generated-manifests-and-writers`                         |
+| `api:calls:ruby-compat`, `api:deps`, `api:deps:lint`, `ruby-compat:native`, `ruby-compat:native-forms`                                                            | port | `parity-engine-own-program-gates`                                       |
+| `api:sends`, `types:casts`, `import-cycles`                                                                                                                       | port | `parity-engine-merge-base-count-gates`                                  |
+| `promises`, `lint:counts`                                                                                                                                         | wrap | `parity-engine-merge-base-count-gates`                                  |
+| `test`, `test:assertions`, `test:closure`                                                                                                                         | port | `parity-engine-test-compare-gates`                                      |
+| `api:calls:report`, `api:calls:args:report`, `api:calls:ruby-compat:report`, `api:arms:report`, `api:duck-types`, `api:key-reads`, `structural-duplicates:report` | port | `parity-engine-report-commands`                                         |
+| `api:drift`, `api:moves`, `skips:stories`, `api:build`                                                                                                            | port | `parity-engine-drift-moves-and-skip-stories`                            |
+| `changed`                                                                                                                                                         | port | `parity-check-changed-scopes-in-process`                                |
+| `rails:find` (root script)                                                                                                                                        | port | `parity-explain-absorbs-rails-find`                                     |
+| `packages`                                                                                                                                                        | stay | extended additively by `package-summary-schema-pin-and-coverage-states` |
+| `api:ruby-extract`, `vendor:fetch`                                                                                                                                | wrap | called by the extraction                                                |
+| `legacy-names`, `api:conventions`, `test:stubs`, `test:stubs:generate`, `test:names:tighten`                                                                      | stay | not gates over the index                                                |
+| `app`, `bump:dry-run`, `bump:stories`, `pipeline:*`, `fixtures`, `fixtures:models`, `schema`, `schema:reseed`                                                     | stay | separate pipelines with their own inputs                                |
+| `stats:sync`, `vendor:mirrors`, `vendor:recite`                                                                                                                   | stay | not gates                                                               |
+
+A `stay` command keeps its root script and its module through cutover and
+removal. `bump:dry-run` reads `ts-api.json` and `rails-api.json` from a
+directory it builds itself (`packages/parity/lib/bump-dry-run/dry-run.ts:202-203`,
+`:353-364`), so the removal story keeps the old extractor entry points it
+calls, or ports that one reader; the story decides and says which.
 
 ### 6. Optional later: a warm index
 
@@ -511,7 +558,9 @@ Stories are in `stories/`. Each phase's stories may run in parallel unless a
    `parity-engine-pins-ledger-and-class-paths`,
    `parity-engine-own-program-gates`,
    `parity-engine-merge-base-count-gates`,
-   `parity-engine-test-compare-gates`, `parity-engine-report-commands`.
+   `parity-engine-test-compare-gates`, `parity-engine-report-commands`,
+   `parity-engine-generated-manifests-and-writers`,
+   `parity-engine-drift-moves-and-skip-stories`.
 7. **Stats** — `parity-stats-v1-artifact-with-coverage`,
    `stats-sync-reads-parity-stats-artifact`,
    `package-summary-schema-pin-and-coverage-states`.
@@ -521,6 +570,20 @@ Stories are in `stories/`. Each phase's stories may run in parallel unless a
 9. **Optional** — `parity-warm-index-watch-mode`.
 
 Phases 2 to 6 can overlap phase 7; phase 8 depends on all of them.
+
+**Size.** 35 stories, about 18,000 estimated lines, every story at or under
+the 700 ceiling. The estimates assume a gate port reuses the old module's pure
+functions by import. Three ports are the likeliest to exceed one PR, and each
+says so and says to file the remainder rather than fan out:
+`parity-engine-compare-gate` (`compare.ts` is 7,948 lines),
+`parity-engine-test-compare-gates` and
+`parity-remove-old-paths-and-collapse-cli`. Expect the story count to grow by
+a third; the phase order does not change.
+
+**Ordering against RFC 0280.** `0280-package-owned-parity-config` is moving
+the enrollment lists while this RFC is built. Neither blocks the other: a gate
+definition reads its enrollment through the loaded config, and the coverage
+block reports whatever set applied.
 
 ## Verification
 
@@ -537,8 +600,9 @@ Phases 2 to 6 can overlap phase 7; phase 8 depends on all of them.
   - a full `parity check` takes at most the wall time of the full comparison
     job's gate steps and no more peak RSS than its largest step;
   - the gate stack starts one Node process, plus the Ruby extractors.
-- No module outside `lib/engine/extract/` calls `ts.createProgram` or
-  `createSourceFile`, and none reads `ts-api.json` or `rails-api.json`.
+- No gate module calls `ts.createProgram` or `createSourceFile` or reads
+  `ts-api.json` or `rails-api.json`; the only callers left are
+  `lib/engine/extract/` and the `stay` commands in the disposition table.
 - The root `package.json` has no `parity:*:tighten`, `:report`, `:ci` or
   `:reseed` script.
 - Every stats row written after the migration has a non-null `scope`, and a
@@ -560,7 +624,12 @@ Phases 2 to 6 can overlap phase 7; phase 8 depends on all of them.
    output; the extractor stays as it is.
 5. **Does RFC 0097's artifact half close as superseded?** Recommendation:
    yes, once the fact index stories are `done`; its register half stays.
-6. **Who backfills `coverage_hash` for historic rows?** Recommendation:
+6. **Does the trailmap repo read any stats table by a column list that the
+   added `scope` / `coverage_hash` columns or the widened unique index would
+   break?** Recommendation: `stats-sync-reads-parity-stats-artifact` checks
+   and lists every reader before it migrates; if one breaks, the columns move
+   to a side table keyed by row id.
+7. **Who backfills `coverage_hash` for historic rows?** Recommendation:
    nobody; `NULL` means "unknown population" and trends start at the first
    artifact-fed row.
 

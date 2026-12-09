@@ -20,7 +20,7 @@ closed-reason: null
 ## Context
 
 Each gate today implements its own argument parsing, scoping, ratchet comparison, `--tighten`,
-`--report` and output. `packages/parity/lib/commands.ts:18-169` lists 82 commands, 9 of them
+`--report` and output. `packages/parity/lib/commands.ts:19-169` lists 82 commands, 9 of them
 `:tighten`, 5 `:report`, 2 `:ci`, 2 `:reseed`. The three ratchet contracts are:
 
 - only-shrink marks under `packages/<pkg>/parity/*-mark.json`, read and written through

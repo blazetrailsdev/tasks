@@ -20,7 +20,7 @@ closed-reason: null
 
 The RFC's performance targets are relative to today's cost, and today's cost is not recorded
 anywhere per gate. `scripts/ci/bg-gates.mjs summary` prints per-gate timings for a CI run
-(`.github/workflows/ci.yml:2944-2946`, `scripts/ci/scoped-comparison.sh:98`) but not memory, and
+(`.github/workflows/ci.yml:2945-2947`, `scripts/ci/scoped-comparison.sh:98`) but not memory, and
 nothing measures a local run. Three spot measurements exist from 2026-12-08: `JSON.parse` of
 `ts-api.json` is 755 ms and leaves 416 MB RSS, `rails-api.json` is 728 ms, and
 `packages/parity/lib/api-compare/orchestrate.ts:12-16` cites ~1.7 s per tsx cold start.

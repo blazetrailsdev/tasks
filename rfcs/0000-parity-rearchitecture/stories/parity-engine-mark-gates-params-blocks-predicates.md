@@ -22,7 +22,7 @@ closed-reason: null
 Three only-shrink mark gates with the same shape: `lint-param-names.ts` (`param-name-mark.json`,
 gated packages at `param-name-mark.ts:31`), `lint-block-params.ts` (`block-param-mark.json`) and
 `lint-predicate-kinds.ts` (`predicate-kind-mark.json`), each with a `:tighten` variant
-(`packages/parity/lib/commands.ts:86`, `:98-104`, `:123-124`). CI runs them at
+(`packages/parity/lib/commands.ts:85`, `:97-102`, `:122-123`). CI runs them at
 `.github/workflows/ci.yml:2690`, `:2697`, `:2703`. `package-summary` reports params and predicates as
 `matched` / `total` (`packages/parity/lib/package-summary.ts:115-116`).
 

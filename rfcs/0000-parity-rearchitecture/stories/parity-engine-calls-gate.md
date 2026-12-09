@@ -21,7 +21,7 @@ closed-reason: null
 
 `parity:api:calls` is `packages/parity/lib/api-compare/lint-call-mismatches.ts`, over the
 `call-mismatches-exclude` and `call-mismatches-unreviewed` registers, with `--tighten`, `--report`,
-`--unreviewed` and a chained `:reseed` (`packages/parity/lib/commands.ts:45-46`, `:53`, `:74-84`). It
+`--unreviewed` and a chained `:reseed` (`packages/parity/lib/commands.ts:40-41`, `:60-63`, `:74-84`). It
 reads `ts-api.json` (`lint-call-mismatches.ts:345`, `:949`) and the skeletons `compare.ts --calls`
 wrote. `lint-calls.ts:84` builds its own program. CI also runs a `--write` drift check
 (`.github/workflows/ci.yml:2760-2771`). The advisory total the sync parses is printed at

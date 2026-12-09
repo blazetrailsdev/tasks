@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-parity-rearchitecture"
 cluster: cutover
-packages: [parity]
+packages: [parity, scripts]
 deps:
   - parity-cutover-ci-runs-the-new-runner
 deps-rfc: []
@@ -35,7 +35,8 @@ After cutover the old path is dead code: the per-gate modules under
 - [ ] `scripts/ci/scoped-comparison.sh`, the old gate modules, the old extractor entry points CI no longer calls, the mtime TS cache, the Ruby mtime gate's TS wrapper and `scripts/rails-find/` are deleted. The equivalence harness and the advisory job are deleted with them.
 - [ ] The log parsers under `lib/sync-stats/` and the contract fixtures are kept: historic logs are still re-parsed.
 - [ ] The ESLint rules that read generated manifests (`packages/parity/eslint/rails-private-jsdoc.mjs`, `rails-file-structure-method-order.mjs`, `unbacked-internal-needs-receipt.mjs`) still find their manifests at the same paths, written by the new engine.
-- [ ] The RFC's Verification greps hold: no `createProgram` outside `lib/engine/extract/`, no reader of `ts-api.json` or `rails-api.json`, no `:tighten` / `:report` / `:ci` / `:reseed` root script.
+- [ ] Every `stay` command in the RFC's disposition table still runs. `bump:dry-run` reads manifests from a directory it builds itself (`packages/parity/lib/bump-dry-run/dry-run.ts:202-203`, `:353-364`): either the extractor entry points it calls are kept, or that reader is ported; the PR body says which.
+- [ ] The RFC's Verification greps hold: no gate module calls `createProgram` or reads `ts-api.json` or `rails-api.json`, and there is no `:tighten` / `:report` / `:ci` / `:reseed` root script.
 
 ## Definition of done
 

@@ -23,7 +23,7 @@ closed-reason: null
 Five gates hold a count against the base tree or a mark: `send-count.ts` (merge-base at `:157`),
 `cast-count.ts`, `import-cycles.ts` (with `:list` and `:tighten`), `promise-count.ts` (with `:ci` and
 `:tighten`, per-package marks, a 10 GB heap) and `eslint-count.ts` (with `:ci`)
-(`packages/parity/lib/commands.ts:91-117`, `:121`). The first three and `promises` run in Preflight
+(`packages/parity/lib/commands.ts:91-96`, `:103-110`, `:113-115`, `:121`). The first three and `promises` run in Preflight
 (`.github/workflows/ci.yml:514`, `:544`, `:740-759`), not in the comparison job. `promise-count` and
 `eslint-count` run ESLint, which the index does not replace.
 

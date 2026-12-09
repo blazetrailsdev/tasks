@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-parity-rearchitecture"
 cluster: harness
-packages: [parity]
+packages: [parity, scripts]
 deps:
   - parity-equivalence-harness-diffs-old-and-new
 deps-rfc: []

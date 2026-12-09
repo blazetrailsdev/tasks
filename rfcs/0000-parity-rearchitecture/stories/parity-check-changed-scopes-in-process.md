@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-parity-rearchitecture"
 cluster: runner
-packages: [parity]
+packages: [parity, scripts]
 deps:
   - parity-check-cli-beside-the-old-bin
   - parity-fact-index-shard-store-measured

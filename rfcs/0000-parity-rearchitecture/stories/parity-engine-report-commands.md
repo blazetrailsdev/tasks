@@ -23,7 +23,7 @@ closed-reason: null
 Seven commands only report: `report-call-args.ts`, `report-ruby-compat.ts`,
 `report-structural-duplicates.ts`, `report-arms.ts`, `report-duck-type-instanceof.ts`,
 `report-key-reads.ts` and `lint-call-mismatches.ts --report`
-(`packages/parity/lib/commands.ts:46-64`). Four of them re-parse `ts-api.json`
+(`packages/parity/lib/commands.ts:41-52`, `:64-66`). Four of them re-parse `ts-api.json`
 (`report-call-args.ts:129`, `report-ruby-compat.ts:236`, `report-structural-duplicates.ts:159`), and
 two parse sources themselves.
 

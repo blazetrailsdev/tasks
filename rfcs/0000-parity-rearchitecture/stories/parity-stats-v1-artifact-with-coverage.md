@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-parity-rearchitecture"
 cluster: stats
-packages: [parity]
+packages: [parity, scripts]
 deps:
   - parity-stats-contract-fixtures-and-summary-shape
 deps-rfc: []
@@ -25,7 +25,7 @@ structured artifact to exist, and the sync to read it, before any log text or st
 
 The numbers already exist as data in the old path's outputs: `api-comparison.json`, the calls
 skeleton totals, `convention-comparison.json` and the ledger files. The full job already uploads
-`parity-outputs-<sha>` with `package-summary.json` (`.github/workflows/ci.yml:2917-2934`), on `push`
+`parity-outputs-<sha>` with `package-summary.json` (`.github/workflows/ci.yml:2917-2935`), on `push`
 only. The scoped job (`:2949-2985`) uploads nothing.
 
 ## Acceptance criteria
