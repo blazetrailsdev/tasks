@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy's offset family and Pagy::Method"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy", "activerecord", "actionpack"]
@@ -9,9 +9,9 @@ deps: ["pagy-request-and-abilities"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:19:13Z"
+assignee: "pagy-offset"
 blocked-by: null
 closed-reason: null
 ---

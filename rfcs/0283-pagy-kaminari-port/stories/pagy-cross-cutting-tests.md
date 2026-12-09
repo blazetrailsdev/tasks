@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy's cross-cutting tests (api, configurable, method)"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-core
 packages: ["pagy"]
@@ -9,9 +9,9 @@ deps: ["pagy-keynav", "pagy-calendar", "pagy-i18n", "pagy-nav-helpers", "pagy-co
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:18:55Z"
+assignee: "pagy-cross-cutting-tests"
 blocked-by: null
 closed-reason: null
 ---

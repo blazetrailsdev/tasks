@@ -1,7 +1,7 @@
 ---
 title: "Port trails-tsc to the TS 7 API (the split-env blocker)"
 status: blocked
-updated: 2026-09-24
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
 packages: ["trails-tsc", "tsc-core"]
@@ -12,7 +12,7 @@ priority: 6
 pr: null
 claim: null
 assignee: null
-blocked-by: "No TS 7 equivalent for programmatic --build (createSolutionBuilder) or LanguageService plugin hosting, as of typescript@7.0.2 and 7.1.0-dev.20260825.1 (verified 2026-08-25); neither is a line item in the 7.1 iteration plan (microsoft/TypeScript#63703). Two escapes were measured and ruled out: shelling out to tsc --build cannot carry the virtualizing host, and rebuilding the build on the API loses reference redirection (712 diagnostics vs 2), up-to-date checking, ordering, and emit."
+blocked-by: "waits on recheck-ts7-api-surface. 7.1.1-rc ships API#createBuildOrchestrator (typescript/sync), unprobed: unknown whether it reads source through the API's virtual fs, which tsc-core's virtualizing build needs. LS plugin hosting is still absent; 7.1.1-rc types CompilerOptions.plugins as 'parsed only so tools can report that native TypeScript does not support them'. Checked 2026-12-09."
 ---
 
 ## Context

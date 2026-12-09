@@ -1,7 +1,7 @@
 ---
 title: "Move the pin to 7.1 stable and re-check the trails-tsc gaps"
 status: blocked
-updated: 2026-10-18
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
 packages: ["trails-tsc", "activerecord-cli"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 30
 priority: 5
 pr: null
-claim: null
-assignee: null
-blocked-by: "TypeScript 7.1 stable — scheduled 2026-11-24, beta 2026-10-06 (microsoft/TypeScript#63703). Re-checked 2026-10-18: latest is still 7.0.2, next is 7.1.0-dev.20261018.1, beta dist-tag still 6.0.0-beta — no 7.1 beta published, so neither half is actionable yet."
+claim: "2026-12-09T18:14:56Z"
+assignee: "website-tsconfig-parses-without-svelte-kit-sync"
+blocked-by: "TypeScript 7.1 stable not on npm as of 2026-12-09: latest 7.0.2, rc 7.1.1-rc (already pinned), beta 7.1.0-beta, next 7.2.0-dev.20261209.1. Pin move and gap re-check wait on 7.1 stable."
 ---
 
 ## Context

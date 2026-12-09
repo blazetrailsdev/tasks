@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::I18n, plural rules and locales"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy", "i18n"]
@@ -9,9 +9,9 @@ deps: ["pagy-vendor-and-package"]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:18:58Z"
+assignee: "pagy-i18n"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Ship Pagy's browser client as @blazetrails/pagy/client"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-tooling
 packages: ["pagy", "vite-trails"]
@@ -9,9 +9,9 @@ deps: ["pagy-vendor-and-package"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:19:02Z"
+assignee: "pagy-js-client"
 blocked-by: null
 closed-reason: null
 ---

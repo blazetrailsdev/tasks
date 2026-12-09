@@ -1,7 +1,7 @@
 ---
 title: "build-freshness-guard-ts7-build-api"
 status: blocked
-updated: 2026-09-24
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "TS 7.1 exposes no programmatic solution builder / up-to-date API; waits on recheck-ts7-api-surface (TS 7.1 stable, 2026-11-24)"
+blocked-by: "waits on recheck-ts7-api-surface's probe of API#createBuildOrchestrator (7.1.1-rc, dry option present). Its BuildResponse carries counts only (Projects/ProjectsBuilt/TimestampUpdates), so per-project up-to-date reasons may have no source. Checked 2026-12-09."
 closed-reason: null
 ---
 

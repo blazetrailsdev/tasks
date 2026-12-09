@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::Console and the sync task"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-tooling
 packages: ["pagy", "trailties"]
@@ -9,9 +9,9 @@ deps: ["pagy-offset", "pagy-js-client"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:18:52Z"
+assignee: "pagy-console-and-sync"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Vendor Pagy 43.8.9 and scaffold @blazetrails/pagy"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-core
 packages: ["pagy"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:19:28Z"
+assignee: "pagy-vendor-and-package"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "The smoke's async-context overlap guard covers the phone and no-OPFS contexts"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null

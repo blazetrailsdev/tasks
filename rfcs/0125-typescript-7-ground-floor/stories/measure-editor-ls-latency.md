@@ -1,7 +1,7 @@
 ---
 title: "Measure editor language-service latency on activerecord (TS 5.9.3 vs TS 7)"
 status: blocked
-updated: 2026-09-24
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ priority: 7
 pr: null
 claim: null
 assignee: null
-blocked-by: "Deliberately postponed (RFC 0125 Rollout §5): the TSE language-service plugin is not wired into any tsconfig plugins array or editor config, and TS 7.1's LanguageService has no plugin hosting. Parked with the views pipeline; revisit with recheck-ts7-api-surface at 7.1 stable (2026-11-24)."
+blocked-by: "Deliberately postponed with the views pipeline (RFC 0125 Rollout §5): the TSE language-service plugin is not wired into any tsconfig or editor config, and 7.1.1-rc explicitly does not support LS plugins. Revisit when the views pipeline ships. Checked 2026-12-09."
 ---
 
 ## Context

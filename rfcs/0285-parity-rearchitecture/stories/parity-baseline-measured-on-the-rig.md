@@ -1,6 +1,6 @@
 ---
 title: "Baseline: re-measure the gate stack on the rig and make it the cutover comparison point"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: null

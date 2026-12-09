@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::Keyset and its ActiveRecord adapter"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy", "activerecord"]
@@ -9,9 +9,9 @@ deps: ["pagy-offset"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:19:07Z"
+assignee: "pagy-keyset"
 blocked-by: null
 closed-reason: null
 ---

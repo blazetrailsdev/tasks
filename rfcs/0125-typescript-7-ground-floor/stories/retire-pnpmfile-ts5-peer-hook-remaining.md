@@ -1,7 +1,7 @@
 ---
 title: "retire-pnpmfile-ts5-peer-hook-remaining"
 status: blocked
-updated: 2026-11-19
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: [scripts]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: "no hooked consumer works against TS 7's compiler entry yet (typescript-eslint 8.73.0 / canary 8.73.1-alpha.5 <6.1.0, typedoc 0.28.20 ≤6.0.x, @sveltejs/kit 3.4.0 ^6; ts-api-utils, @vitest/eslint-plugin, @expo/require-utils range-only), checked 2026-11-18"
+claim: "2026-12-09T18:14:56Z"
+assignee: "website-tsconfig-parses-without-svelte-kit-sync"
+blocked-by: "Rechecked 2026-12-09: typescript-eslint 8.75.0 >=4.8.4 <6.1.0; typedoc 0.28.20 <=6.0.x; @vitest/eslint-plugin 1.6.28 >=6.0.0 (loads ts-eslint utils); @sveltejs/kit 3.5.2 ^6||^7.1 but a 2->3 major bump and TS 7.1 bare import is version-only; @expo/require-utils 58.0.6 admits ^7 by range only. Waits on TS 7.1 stable + consumers loading typescript/* API."
 closed-reason: null
 ---
 

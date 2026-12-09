@@ -1,6 +1,6 @@
 ---
 title: "Rails API/Test Comparison failing on main @c9dc9693"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0061-ci-failures"
 cluster: null

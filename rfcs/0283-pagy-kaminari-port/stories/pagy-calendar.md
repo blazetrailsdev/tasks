@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::Calendar and its units"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy", "activesupport"]
@@ -9,9 +9,9 @@ deps: ["pagy-offset"]
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11300
+claim: "2026-12-09T18:18:50Z"
+assignee: "pagy-calendar"
 blocked-by: null
 closed-reason: null
 ---

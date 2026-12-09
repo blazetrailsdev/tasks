@@ -1,6 +1,6 @@
 ---
 title: "Fact index: the Ruby side is re-shaped into facts from the existing extractors"
-status: ready
+status: in-progress
 updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: index
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11301
+claim: "2026-12-09T18:30:23Z"
+assignee: "parity-fact-index-ruby-facts"
 blocked-by: null
 closed-reason: null
 ---
