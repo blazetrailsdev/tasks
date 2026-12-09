@@ -1,10 +1,10 @@
 ---
-title: "Move the website to playwright 1.65 with the WebKit playground smoke green"
+title: "Move the workspace to playwright 1.65 with the WebKit playground smoke green"
 status: ready
 updated: 2026-12-09
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
-packages: ["website", "browser-runtime"]
+packages: ["website", "browser-runtime", "actiontext"]
 deps: []
 deps-rfc: []
 est-loc: 100
@@ -18,9 +18,10 @@ closed-reason: null
 
 ## Context
 
-The 2026-12-08 sweep (trails#11286) moved every playwright importer to 1.65.2
-except `packages/website`, which is held at `1.60.0` exact
-(`packages/website/package.json`). With the website on 1.65.2,
+The 2026-12-08 sweep (trails#11286) left playwright and playwright-core at
+1.60.0 in every importer: the lockfile resolves one version, and
+`packages/website` and `examples/browser-sqlite` pin `1.60.0` exact. The sweep
+first moved every importer but the website to 1.65.2. With the website on 1.65.2,
 `Playground smoke (webkit)` in `playground.yml` failed on two consecutive pushes
 (8a3d8ee, 66b22ea) while chromium and firefox passed:
 
@@ -45,6 +46,16 @@ then runs that example's smoke against them (`:112`), so the two pins must
 match. With the example on 1.65.2 its smoke failed on all three browsers with
 `Executable doesn't exist`.
 
+A workspace split between 1.60.0 and 1.65.2 does not hold either. On run
+48305646135 `examples/chat` resolved 1.60.0 beside packages on 1.65.2: Examples
+Type Check failed on two `Page` / `Locator` types, and Chat System Tests failed
+with `Executable doesn't exist`, since CI installs the root `playwright-core`
+version's browsers (`.github/workflows/ci.yml:1033`). So the move is one
+version for the whole workspace. On 1.65 `Unboxed` is reworked, and
+`SystemTestHost#evaluate` in `packages/actiontext/lib/system-test-helper.ts`
+no longer accepts a `Page` through its generic `evaluate<A>`; typing the
+argument as the `string` it passes compiled.
+
 ## Acceptance criteria
 
 - [ ] The failure is reproduced on playwright 1.65.x WebKit and its cause named:
@@ -53,8 +64,9 @@ match. With the example on 1.65.2 its smoke failed on all three browsers with
 - [ ] Whether a current Safari release shows the same error is checked and
       recorded; if it does, the playground handles it for users, not only in the
       smoke test.
-- [ ] `packages/website` and `examples/browser-sqlite` are on the same playwright version as the rest of the
-      workspace, and all three `Playground smoke` jobs are green on it.
+- [ ] Every importer, the root `playwright-core` included, resolves one
+      playwright 1.65.x version, and typecheck, the system test lanes and all
+      three `Playground smoke` jobs are green on it.
 - [ ] `examples/browser-sqlite` moves with the website, and `playground.yml` no
       longer depends on two manifests agreeing by hand (one resolves the version
       from the other, or a check fails when they differ).
