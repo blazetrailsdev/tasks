@@ -1,6 +1,6 @@
 ---
 title: "devise-models-import-their-hooks-and-strategies"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11287
 claim: "2026-12-09T04:50:22Z"
 assignee: "devise-model-module-initialize-bodies"
 blocked-by: null

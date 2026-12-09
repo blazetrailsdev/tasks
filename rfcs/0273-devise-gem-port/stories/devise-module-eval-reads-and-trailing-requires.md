@@ -1,6 +1,6 @@
 ---
 title: "devise-module-eval-reads-and-trailing-requires"
-status: claimed
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -13,8 +13,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-09T04:08:02Z"
-assignee: "devise-model-module-initialize-bodies"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

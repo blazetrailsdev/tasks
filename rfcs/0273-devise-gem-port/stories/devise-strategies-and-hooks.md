@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Strategies and the Warden hooks"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -9,7 +9,7 @@ deps: [devise-mapping-and-models-dsl, port-warden-strategies, port-warden-hooks]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11287
 claim: "2026-12-09T04:44:30Z"
 assignee: "devise-model-module-initialize-bodies"
 blocked-by: null
