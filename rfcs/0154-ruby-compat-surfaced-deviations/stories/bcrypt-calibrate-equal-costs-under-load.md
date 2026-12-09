@@ -1,7 +1,7 @@
 ---
 title: "BCrypt::Engine.calibrate answers equal costs under load"
-status: ready
-updated: 2026-12-07
+status: done
+updated: 2026-12-09
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10861
+claim: "2026-12-09T22:40:52Z"
+assignee: "bcrypt-calibrate-equal-costs-under-load"
 blocked-by: null
 closed-reason: null
 ---

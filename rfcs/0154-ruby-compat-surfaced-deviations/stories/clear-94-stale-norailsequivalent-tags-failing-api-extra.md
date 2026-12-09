@@ -1,7 +1,7 @@
 ---
 title: "Clear the 94 stale @noRailsEquivalent tags failing api:extra on main"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-09
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "activesupport", "image-processing", "trailties", "nokogiri"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T22:40:52Z"
+assignee: "bcrypt-calibrate-equal-costs-under-load"
 blocked-by: null
 closed-reason: null
 ---

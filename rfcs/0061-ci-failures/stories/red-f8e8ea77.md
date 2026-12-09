@@ -1,6 +1,6 @@
 ---
 title: "Active Record SQLite Tests (3) failing on main @f8e8ea77"
-status: claimed
+status: closed
 updated: 2026-12-09
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-09T21:59:50Z"
 assignee: "red-f8e8ea77"
 blocked-by: null
-closed-reason: null
+closed-reason: "Infra: every AR shard (9 jobs) failed only in scripts/ci/ar-shard-queue.mts with 403 'Resource not accessible by integration' creating ci-queue claim refs, starting 21:56:44, 3s after #11309 landed on main; all tests passed. All 9 AR jobs green on the next main run 48414772565 (62d59006)."
 ---
 
 ## Context
