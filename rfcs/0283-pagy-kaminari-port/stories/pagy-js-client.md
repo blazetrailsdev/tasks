@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC §3. Export `src/pagy.ts` unmodified (plus `pagy.d.ts`) as `@blazetrails/pagy/client`; serve the prebuilt `pagy{,.min}.js`/`pagy.mjs`. Ship `gem/stylesheets/{pagy,pagy-tailwind}.css`. `wand.js`/`ai_widget.js` are out (§5). Owns `version_test`: drop its load-time `require 'apps/index'`.
+RFC §3. Export `src/pagy.ts` unmodified (plus `pagy.d.ts`) as `@blazetrails/pagy/client`; serve the prebuilt `pagy{,.min}.js`/`pagy.mjs`. Ship `gem/stylesheets/{pagy,pagy-tailwind}.css`. `wand.js`/`ai_widget.js` ship too: `Pagy.dev_tools` inlines them (§3). Owns `version_test`: drop its load-time `require 'apps/index'`.
 
 ## Acceptance criteria
 
