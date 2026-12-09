@@ -5,7 +5,10 @@ updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-models
 packages: ["devise"]
-deps: [devise-models-authenticatable, devise-encryptor-token-generator-and-sanitizers]
+deps:
+  - devise-models-authenticatable
+  - devise-encryptor-token-generator-and-sanitizers
+  - devise-model-tests-on-the-real-mailer
 deps-rfc: []
 est-loc: 650
 priority: null
