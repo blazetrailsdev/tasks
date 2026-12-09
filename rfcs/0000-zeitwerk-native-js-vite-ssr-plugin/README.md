@@ -1,0 +1,648 @@
+---
+rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+title: "Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload"
+status: draft
+created: 2026-12-08
+updated: 2026-12-08
+owner: "@deanmarano"
+packages:
+  - trailties
+  - zeitwerk
+  - ruby-compat
+  - vite-trails
+  - vite-assets
+  - trails-tsc
+  - activerecord-cli
+  - rackup
+  - activesupport
+  - activerecord
+  - actionpack
+  - scripts
+clusters:
+  - plugin
+  - graph
+  - reload
+  - build
+  - typed-index
+  - eager-load
+  - rails-api
+related-rfcs:
+  - "0213-zeitwerk-build-time-autoloader"
+  - "0235-hotwire-via-vite"
+  - "0224-aot-boot-files"
+  - "0258-ship-compiled-javascript"
+  - "0142-trailties-surfaced-deviations"
+---
+
+<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
+     assigned number at merge. -->
+
+# RFC — Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload
+
+## Summary
+
+The Zeitwerk port (`packages/zeitwerk`, RFC 0213) is faithful, and it stays as
+it is. What feels foreign to a JS developer is the wiring around it: two
+lambdas in `config/environment.ts`, a file-system walk in development against
+a generated table in a build, a reload that re-imports files under a query
+string, and a second process for assets.
+
+This RFC proposes one change of host. In development and in a build, a trails
+application is loaded by Vite. A plugin mounts the Rack app as dev-server
+middleware and loads application code through Vite's module runner
+(Environment API), so Vite's module graph is the application's graph:
+
+- `import.meta.glob` supplies the imports the loader uses;
+- the `loader.importer` / `setLoadImporter` lines leave `config/environment.ts`
+  and the `trails new` template;
+- a file change reaches Zeitwerk's `on_unload` / `on_load` through Vite's hot
+  update, and module invalidation replaces the `?zeitwerk=N` re-import;
+- `vite build` emits client assets and a server entry per target, and the
+  built server runs with no Vite installed.
+
+The Rails-facing API does not change: `Trails.autoloaders`, `autoload_lib`,
+inflections, `collapse`, `ignore`, `do_not_eager_load`, `on_load`,
+`on_unload`. It configures the graph the plugin builds.
+
+**Nothing here is decided.** The direction reverses a ruling made on
+2026-11-13, and one item reverses a second. Both are open questions, listed
+first. The RFC stays `draft`, and no story is promoted, until they are ruled
+on.
+
+## Open questions for the operator
+
+1. **`trails server` starts Vite. This reverses a ratified ruling.** Root
+   `CLAUDE.md` § "importmap-rails and propshaft are out of scope; JavaScript is
+   served by Vite (`vite_rails`)", ruled 2026-11-13 (RFC 0235, trails#10053),
+   says:
+
+   > `trails server` serves the Rack app through rackup's Node handler and
+   > never starts Vite. `vite_trails.proxy` inserts `DevServerProxy` at
+   > position 0 when `ViteAssets.isRunProxy()` (`vite_rails/engine.rb:6-8`),
+   > and the generated `bin/dev` runs `Procfile.dev` (`web:` plus
+   > `vite: bin/vite dev`), as Rails 8's jsbundling layout runs it through
+   > foreman.
+
+   and
+
+   > Both packages handle only the app's browser assets. trails' toolchain
+   > uses of Vite (vitest, trailties' test-only `trailsPlugin`, the website
+   > build) never import them, and they never import those. An ESLint
+   > `no-restricted-imports` boundary enforces this.
+
+   and
+
+   > `trailsPlugin` (Rack-inside-Vite) and `server/dev-server.ts` remain only
+   > as `@internal` test infrastructure.
+
+   RFC 0235 made that switch deliberately, as "the faithful port" of the
+   vite_rails topology (its § "Runtime topology", story
+   `vite-trails-dev-server-topology`, trails#10406). Before it, `trails server`
+   did run the Rack app inside Vite, through the same `trailsPlugin`. So this
+   is a return to the earlier topology, one step further: the earlier one
+   loaded application code with Node and only served HTTP through Vite.
+
+   Proposed replacement wording, if ruled yes:
+
+   > In development `trails server` runs Vite in process, through
+   > `@blazetrails/vite-plugin-trails`: the plugin loads the application
+   > through Vite's module runner and mounts it as dev-server middleware, so
+   > one process serves the Rack app and its assets. The generated app has no
+   > `Procfile.dev` and no `bin/dev`. A built application never loads Vite:
+   > `vite build` writes client assets and a server entry, and the entry runs
+   > on rackup or a platform adapter. The vite_rails topology stays ported and
+   > selectable: with `ViteAssets.isRunProxy()` true and the plugin's server
+   > mode off, `vite_trails.proxy` inserts `DevServerProxy` and `bin/vite dev`
+   > runs Vite in its own process. This is a deliberate deviation from
+   > vite_rails' two-process model.
+
+   and, for the boundary:
+
+   > `@blazetrails/vite-assets` and `@blazetrails/vite-trails` handle only
+   > the app's browser assets, and remain ports of their gems.
+   > `@blazetrails/vite-plugin-trails` is the one package that hosts a trails
+   > application in Vite; it may import both, and no framework package
+   > imports it. vitest and the website build still import none of the three.
+   > An ESLint `no-restricted-imports` boundary enforces this.
+
+   Options: (a) yes, as proposed; (b) yes for build only, leaving development
+   on the two-process model, which keeps the importer lines needed under
+   vitest only and drops the reload work; (c) no. **Recommendation:** (a),
+   after `vite-ssr-runner-spike` returns a go. The costs are in § "Risks".
+
+2. **`config.eager_load`.** `packages/trailties/CLAUDE.md` § "The application
+   loader is Zeitwerk" rules that `setup_main_autoloader` and
+   `setup_once_autoloader` "each end with an awaited `eagerLoad`, whatever
+   `config.eager_load` says". The brief for this RFC proposed restoring
+   `config.eager_load`'s Rails meaning "once a build-time graph exists". A
+   graph does not by itself make that possible: the ruling exists because
+   constant lookup is synchronous and a load is not, and a table of thunks is
+   still asynchronous. § "`config.eager_load`" lays out what a graph does make
+   possible. Story `non-eager-boot-defers-autoload-to-first-reference` (RFC
+   0142, draft) already asks the operator this question, with four parked
+   tests behind it. Options: (a) keep the ruling, and re-park those tests
+   `PERMANENT-SKIP:`; (b) a non-eager boot loads at the framework's own
+   awaited name lookups; (c) (b) plus load-on-demand of string-named
+   dependencies recorded in the graph. **Recommendation:** measure first
+   (`boot-eager-load-cost-measured`), and choose (a) unless the cost under
+   vitest is material. Not decided here.
+
+3. **Reload scope.** RFC 0213 open question 1 recommended a whole-loader
+   reload and recorded "Needs the owner's confirmation"; § "Reload" there
+   explains why reloading one file leaves two generations of a class alive.
+   The brief asks for "re-seating the changed class". Options: (a)
+   whole-loader, driven by Vite's hot update and re-evaluated through module
+   invalidation; (b) only the constants whose modules Vite invalidated, plus a
+   documented list of caches the framework must clear. **Recommendation:** (a)
+   first, since it is sound by the same argument as today; (b) is story
+   `hot-update-reloads-only-the-invalidated-constants`, filed and not to be
+   started without a ruling.
+
+4. **Which package holds the plugin.** Options: (a) a new
+   `@blazetrails/vite-plugin-trails`, with no Ruby counterpart and not
+   enrolled in parity; (b) `@blazetrails/vite-trails`, which is the
+   `vite_rails` port, parity-enrolled, and would carry the plugin as extra
+   surface; (c) a `@blazetrails/trailties/vite` subpath, where `trailsPlugin`
+   lives today, which puts `vite` one import away from a production boot
+   (`packages/trailties/test/production-boot.trails.test.ts` forbids it).
+   **Recommendation:** (a).
+
+5. **`Loader#importer` and `setLoadImporter`.** Once no template sets them,
+   keep them as a documented seam for a host this plugin does not cover, or
+   delete them. Both are `@noRailsEquivalent PERMANENT`. **Recommendation:**
+   delete `setLoadImporter`, keep `Loader#importer` until trailmap has moved
+   to the plugin, then delete it.
+
+6. **What "the ported Zeitwerk library stays untouched" covers.** The brief
+   says to keep the library and its parity untouched. Two stories change
+   `packages/zeitwerk/lib/core-ext/kernel.ts`'s `_evaluation` and the
+   generation bookkeeping in `Loader#unload`. Both are trails-only,
+   `@noRailsEquivalent` code with no Ruby counterpart; no ported body, test
+   or parity mark changes. The RFC reads "untouched" as that. If it means no
+   edit under `packages/zeitwerk` at all, the table seat moves to ruby-compat
+   and the two stories grow.
+
+## Corrections to the brief
+
+The brief's observations were checked against the code. Most hold. These do
+not, or need a qualifier.
+
+- **Development does not run through a bundler today.** `bin/trails server`
+  runs under Node, the Rack app is served by rackup's Node handler, and
+  application code is imported by Node. So the `importer` lines change
+  nothing there: the package's `import()` and the application's are the same
+  graph. They matter under vitest only
+  (`packages/zeitwerk/CLAUDE.md` § "`Module#autoload` is a build step").
+  A "Vite plugin step in dev" therefore needs open question 1 first.
+- **Not every example carries the lines.**
+  `examples/browser-sqlite/config/environment.ts` is three lines with no
+  importer: it runs in `@blazetrails/browser-runtime`. `twitter-clone`,
+  `chatter` and `electron-writebook` carry them.
+- **A built app that reloads leaves the generated table.** `Loader#reload`
+  sets `this.manifest = null` (`packages/zeitwerk/lib/loader.ts:240`), and
+  `_evaluation` uses an `imports` thunk only while `_generation === 1`
+  (`core-ext/kernel.ts:73`). So there are three paths, not two.
+- **The forced eager load has one exception already.**
+  `config.deferBootEagerLoad` (`packages/trailties/lib/application/finisher.ts:121`,
+  set by `tasks/zeitwerk.ts:31` for `zeitwerk:check`) skips the main loader's.
+- **`constants.generated.d.ts` exists and almost nothing reads it.** The
+  generated `tsconfig.json` does not include `.trails/autoload`
+  (`packages/trailties/lib/generators/trails/app/templates/tsconfig.json.tt`);
+  only `examples/electron-writebook/tsconfig.json:38` does. `constGet` returns
+  `unknown` (`packages/ruby-compat/lib/variable.ts:356`); only `constantize`
+  and `safeConstantize` are typed by `ConstantTable`
+  (`packages/activesupport/lib/inflector.ts:188-196`). And
+  `bin/trails build --watch` writes the autoload artifacts once at start
+  (`packages/trailties/lib/commands/build.ts:74`), so the table goes stale as
+  files are added.
+- **Association typing has an index of its own.** The type virtualizer builds
+  a `modelRegistry` of class short name → file
+  (`packages/activerecord-cli/lib/type-virtualization/transitive-extends-walker.ts:39-71`)
+  and resolves `hasMany("comments")` through it (`auto-import.ts:27`). It
+  does not read the constant table, and a short name cannot tell `Admin::User`
+  from `User`.
+- **"Re-seating the changed class" alone is unsound.** See open question 3.
+
+## Motivation
+
+`trails new` writes this `config/environment.ts`
+(`packages/trailties/lib/generators/trails/app/templates/config/environment.ts.tt`):
+
+```ts
+Trails.autoloaders.each((loader) => {
+  loader.importer = (url) => import(url);
+});
+setLoadImporter((url) => import(url));
+```
+
+Rails' `config/environment.rb` is two statements. The lines exist because a
+host with a module graph of its own, vitest, would otherwise seat a second
+instance of every class (story
+`zeitwerk-seats-a-second-module-instance-under-vitest`, trails#9683, and
+`setLoadImporter`, trails#10221). They are plumbing a bundler plugin should
+do.
+
+Application files already name each other with ES imports:
+`examples/browser-sqlite/app/models/post.ts` imports `ApplicationRecord`. What
+the loader adds is the name → class route (`hasMany("comments")` → `Comment`),
+the eager load, the file contract and reload. A JS developer expects the
+bundler to own the graph those run over.
+
+Today there are several graphs:
+
+| Host                           | Names come from        | Files are imported by                       | Reload                               |
+| ------------------------------ | ---------------------- | ------------------------------------------- | ------------------------------------ |
+| `trails server`, console, rake | file-system walk       | Node `import(url)`                          | `?zeitwerk=N` + Node resolve hook    |
+| vitest                         | file-system walk       | the app's `importer` lambda                 | not exercisable (RFC 0213)           |
+| `trails build` output          | `manifest.json`        | `imports.generated.js`, `boot.generated.js` | falls back to the walk and URLs      |
+| Worker, Lambda (`examples/`)   | `manifest.json`        | the above, bundled by a per-example script  | none                                 |
+| browser (`browser-runtime`)    | walk over a virtual fs | `import()` of blob URLs                     | its own `registerGenerationalLoader` |
+
+Reload needs a Node resolve hook (`module.registerHooks`,
+`packages/ruby-compat/lib/process-adapter.ts:1139-1157`), keeps every
+generation's module records for the life of the process, and cannot be
+exercised under vitest (RFC 0213 § "Reload"). Each deploy target in
+`examples/` has its own bundling script (`examples/cloudflare-worker/bundle.mjs`,
+`examples/serverless-lambda/bundle.mjs`, `bundle-vite.mjs`). And development
+needs two processes and a `Procfile.dev` (`web: bin/trails server`,
+`types: bin/trails build --watch`, plus `vite: bin/vite dev` from
+`packages/vite-trails/templates/Procfile.dev`).
+
+## Design
+
+### The plugin
+
+`@blazetrails/vite-plugin-trails` (open question 4) exports `trails()`, added
+to the generated `vite.config.ts`. It does four things.
+
+1. **Defines a server environment** (Vite's Environment API,
+   `createRunnableDevEnvironment`), whose module runner evaluates application
+   code in the `trails server` process. Framework packages are external to
+   it, so `Trails`, `TopLevel` and `Registry` are the same objects the CLI
+   holds. A workspace-linked package is not external by default, so the
+   plugin lists `@blazetrails/*` explicitly.
+2. **Loads the application through the runner.** It imports
+   `config/environment` with `runner.import`, where today `ServerCommand`'s
+   `require APP_PATH`
+   (`vendor/rails/v8.0.5.2/railties/lib/rails/commands/server/server_command.rb:139`)
+   reaches it through Node.
+3. **Mounts the Rack app as dev-server middleware**, forwarding upgrade
+   requests, which is what `trailsPlugin` does now.
+4. **Serves the import graph** as a virtual module (§ "The import graph").
+
+**`trailsPlugin` and `DevServer` are promoted, not replaced.**
+`packages/trailties/lib/server/vite-plugin.ts` already bridges a Rack app into
+Vite's `configureServer` and already forwards WebSocket upgrades past
+`vite-hmr`; `server/dev-server.ts` is already a registered Rackup handler
+(`Handler.register("vite", DevServer)`, story
+`vite-dev-server-is-a-rackup-handler`, trails#9725). Both move to the new
+package and lose `@internal`. One thing changes: the plugin takes an entry to
+load through the runner, where it takes a built `app` today. So `trails
+server` keeps Rails' shape, `Rackup::Server` picking a handler, and
+development picks `vite` where it picks `node` now; `-u node` still serves
+with no Vite.
+
+**Client assets come from the same server.** The app's client environment
+keeps `vite-plugin-ruby` and `config/vite.json`, so `ViteTrails::TagHelpers`
+and `ViteAssets::Manifest` are unchanged. Story
+`dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (RFC 0142) is the
+known conflict, `vite-plugin-ruby` taking the port and base; it is a
+dependency here, not a duplicate.
+
+**The vite_rails path stays.** `DevServerProxy`, `vite_trails.proxy` and
+`ViteAssets.isRunProxy()`
+(`vendor/vite_ruby/v3.11.1/vite_rails/lib/vite_rails/engine.rb:6-8`) are not
+edited. An app that wants Vite in its own process turns the plugin's server
+mode off and runs `bin/vite dev`; `vite:install` still writes the
+`Procfile.dev` line for it.
+
+**Plain-Node hosts need nothing.** `trails console`, `runner`, rake tasks and
+`db:*` load the application with Node, where the package's `import()` and the
+application's agree. They keep the file-system walk and the generation
+reload (`reload!` in a console).
+
+### The import graph
+
+The plugin resolves `virtual:trails/autoload`. Its body is `import.meta.glob`
+over the loaders' root directories and the files a boot loads by path, read
+from the configured application:
+
+```js
+export const autoload = import.meta.glob(["/app/models/**/*.{ts,js}", "/lib/**/*.{ts,js}"]);
+export const boot = import.meta.glob(["/config/initializers/**/*.{ts,js}", "/config/routes.ts"]);
+```
+
+- The patterns come from `Trails.autoloaders`' `dirs` and from the paths
+  `buildAutoload` already collects for `boot.generated.js`
+  (`packages/trails-tsc/lib/build-autoload.ts:123-132`). The module is loaded
+  after `config/application`, so the configuration is known.
+- One path-keyed table replaces three seams: `Loader#imports` (keyed by
+  cpath), `Loader#importer`, and `setLoadImporter`. `registerCompiledFiles`
+  (`packages/ruby-compat/lib/load.ts:62`, RFC 0224) is already a path → thunk
+  table, and `loadIseqEval` already prefers it. Zeitwerk's `_evaluation`
+  reads the same table.
+- A file that is added or removed changes the glob's result, and Vite
+  invalidates the virtual module. That is what makes the table safe to use in
+  development, where RFC 0213 rejected `imports.generated.js` as stale.
+- The plugin's `transform` prepends `import "virtual:trails/autoload"` to the
+  application's `config/environment`, so the file itself carries no wiring.
+  This is the one injected line, and it is the reason the template can lose
+  five. Under vitest the same plugin, from the same `vite.config.ts`, does the
+  same thing.
+
+**Names still come from the walk.** A cpath depends on `collapse`, `ignore`,
+inflections and custom namespaces, so it is computed by the ported walk in
+development and test, and read from `manifest.json` where there is no file
+system. The brief asked for "one manifest everywhere". This RFC unifies the
+imports and leaves the names with RFC 0213's rule, "one code path with two
+callers", because the runner process has both the configuration and a file
+system, and a manifest written ahead of that would need a second boot to
+compute.
+
+### Reload
+
+Rails' development reload is: a file watcher marks the application updated,
+the next request runs the reloader, `class_unload!` runs
+`ActiveSupport::Dependencies.clear`
+(`vendor/rails/v8.0.5.2/activesupport/lib/active_support/dependencies.rb:70-80`),
+which calls `autoloader.reload` (`vendor/zeitwerk/v2.7.3/lib/zeitwerk/loader.rb:233`),
+which runs `on_unload` for each constant (`loader/config.rb:270`), and the
+eager load afterwards runs `on_load` (`loader/config.rb:247`,
+`loader/callbacks.rb:9`). trails ports all of it
+(`packages/trailties/lib/application/finisher.ts:268-320`).
+
+Under the plugin two pieces change, and both are outside the ported bodies:
+
+- **Who notices the change.** The plugin's `hotUpdate` hook for the server
+  environment feeds an object with `ActiveSupport::FileUpdateChecker`'s
+  interface (`updated?`, `execute`, `execute_if_updated`), set as
+  `config.file_watcher`. Vite already watches the tree, so no second watcher
+  runs. The reload still happens on the next request, inside the reloader,
+  as in Rails.
+- **How a file is evaluated again.** Before the loader's `setup` runs for
+  the new generation, the plugin invalidates the modules under the reloadable
+  roots in the runner. The loader then imports through the same glob thunk
+  and gets a fresh evaluation. No `?zeitwerk=N`, no Node resolve hook, and
+  the runner drops the old module objects.
+
+`on_unload` and `on_load` fire from `Loader#unload` and
+`on_file_autoloaded` exactly as now. "Server-side HMR mapped onto
+`on_unload` / `on_load`" is this chain: hot update → reloader → `reload`.
+
+The plugin must stop Vite's default for a server environment, a full reload
+that re-runs the entry: that would call `Trails.initialize()` twice.
+`vite-ssr-runner-spike` confirms how.
+
+A changed file outside the autoload roots (an initializer,
+`config/application.ts`) needs a restart in Rails and needs one here.
+
+Package-shipped engine files (`ActiveStorage::Blob`) are external to the
+runner and cannot be invalidated. Story `package-engine-models-reload` (RFC
+0142, draft) owns that case and is unchanged.
+
+### Build
+
+`vite build`, which `bin/vite build` and `assets:precompile` already run for
+client assets, builds two environments.
+
+- **Client:** as today, through `vite-plugin-ruby`.
+- **Server:** an entry per target, with the virtual module's globs expanded
+  to literal imports, so a bundler sees every edge. The plugin runs
+  `buildAutoload`'s boot and walk in `buildStart` and embeds `manifest.json`
+  and the precompiled views, as `.trails/entry.generated.js` and
+  `boot.generated.js` do now.
+
+| Target              | Output                                         | Replaces                                      |
+| ------------------- | ---------------------------------------------- | --------------------------------------------- |
+| `node` (default)    | a server entry run by rackup; deps external    | `Dockerfile.tt`'s tsc + `trails build` steps  |
+| `cloudflare-worker` | one module with a `fetch` export, no externals | `examples/cloudflare-worker/bundle.mjs`       |
+| `serverless-lambda` | a handler module                               | `examples/serverless-lambda/bundle.mjs`       |
+| `electron`          | a main-process entry                           | `examples/electron-writebook`'s build scripts |
+
+**Production never depends on Vite.** The built entry imports no `vite`, the
+plugin package is a `devDependency`, and
+`packages/trailties/test/production-boot.trails.test.ts` keeps holding that.
+A Kamal deploy still ends in rackup serving a compiled tree (RFC 0258);
+`trails build` remains the command for views, the type check and OpenAPI, and
+its `.trails/` artifacts stay for hosts that do not bundle.
+
+### The typed name index
+
+Three gaps, from § "Corrections to the brief":
+
+- The plugin writes `constants.generated.d.ts` when the server starts and
+  when a file is added or removed, and the generated `tsconfig.json` includes
+  it.
+- `constGet(TopLevel, "Post")` gets an overload typed by `ConstantTable` for
+  a literal name on the `TopLevel` receiver. A nested receiver
+  (`constGet(Admin, "User")`) stays `unknown`: the table is keyed by full
+  cpath and a receiver's path is not a type.
+- The type virtualizer resolves an association's class name through the
+  constant table, with `compute_type`'s candidate order
+  (`vendor/rails/v8.0.5.2/activerecord/lib/active_record/inheritance.rb:255-261`),
+  where it uses a short-name registry now.
+
+### `config.eager_load`
+
+Open question 2. What a graph changes and what it does not:
+
+- **It does not make first-reference loading possible.** `constGet` is
+  synchronous, and a thunk is a promise.
+- **It may make the cost visible.** Under vitest each test file boots the
+  application in its own module graph and imports every managed file. Rails'
+  `test.rb` sets `eager_load = ENV["CI"].present?` so that one test loads what
+  it touches. Whether that cost is material is unmeasured.
+- **Option (b): load at awaited lookups.** The request path already awaits
+  where it resolves names: routing to a controller, deserializing a job. An
+  async `autoloadGet(cref)` exists (`packages/zeitwerk/lib/core-ext/kernel.ts:85`).
+  Static imports then bring in what a file names by identifier.
+- **Option (c): record string-named edges.** `hasMany("comments")` names
+  `Comment` by string. The virtualizer already reads those statically
+  (`resolveAssociationTarget`). A build or plugin step could record them, so
+  loading `Post` also loads `Comment`. A name built at run time (a
+  polymorphic type column) would still miss.
+
+### Rails-facing API
+
+Unchanged, and held by a test rather than by intention: trailties'
+`zeitwerk-integration` suite
+(`vendor/rails/v8.0.5.2/railties/test/application/zeitwerk_integration_test.rb`)
+runs once more with the application loaded through the plugin, so `collapse`,
+`ignore`, `autoload_lib`, inflections, a custom `push_dir` namespace,
+`autoload_once_paths` and `do_not_eager_load` are each seen to configure the
+glob and the walk alike.
+
+## Non-goals
+
+- **Changing the ported Zeitwerk API, its tests or its parity marks.** See
+  open question 6.
+- **Bare-name references in app code.** A file still imports what it names
+  (RFC 0213 non-goal).
+- **Client-side framework HMR.** React or Svelte fast refresh is whatever the
+  app's client plugins provide.
+- **Removing `DevServerProxy` or the vite_rails install path.** They stay
+  ported and selectable.
+- **Running `trails console`, `runner` or rake tasks inside Vite.** They have
+  one module graph already.
+- **A reload test inside vitest's own runner.** Reload tests start a Vite
+  server from a test, as `packages/trailties/test/server/dev-server-config-x.trails.test.ts`
+  does.
+- **Changing `@blazetrails/browser-runtime`.** It has its own virtual file
+  system and loader hook.
+
+## Alternatives considered
+
+- **Keep the two-process model and generate `imports.generated.js` in
+  development.** The first draft of this RFC. It needs the application booted
+  once to learn its configuration and again to run, a writer that races
+  `build --watch`, and still leaves reload on the resolve hook.
+- **A plugin that only injects the importer.** A virtual module whose body is
+  the two lambdas removes the boilerplate under vitest in about forty lines.
+  It is the fallback if open question 1 is ruled no, and
+  `import-meta-glob-supplies-the-autoload-imports` degrades to it.
+- **Inline `@blazetrails/zeitwerk` and ruby-compat under vitest**
+  (`server.deps.inline`), so their `import()` goes through Vite. Unverified;
+  trailties imports zeitwerk externally, so two zeitwerk instances are likely.
+- **A glob with fixed patterns** (`/app/**`), needing no configuration. It
+  misses a custom autoload path and silently reintroduces the second
+  instance for it.
+- **A manifest in development.** See § "The import graph".
+- **The rackup Node handler owns HTTP and Vite runs in middleware mode.** The
+  reverse embedding. It keeps `-p` and `-b` with rackup, and may be what
+  `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` needs; the
+  spike compares the two.
+
+## Risks
+
+- **Coupling to Vite's Environment API.** It arrived in Vite 6 and still
+  changes between majors; the repo is on Vite 7.3. Every use sits in one
+  package, behind the spike's findings, and a Vite major is taken as a
+  deliberate bump with the integration tests as its gate.
+- **A move away from Rails' model.** Rails runs a server and, separately, an
+  asset process. This puts both in one process by default, the opposite of
+  what RFC 0235 ratified four weeks ago as the faithful port. A Rails
+  developer reading `bin/dev` will not find it.
+- **Development and production load differently.** Development evaluates
+  through Vite's transform; production runs a bundle or a compiled tree. An
+  order-dependent bug can appear in one only. The plain-node entry check
+  (root `CLAUDE.md` § "Call-time constant resolution") and the nightly SSR
+  bundle check (story `vite-ssr-bundle-check-in-ci`, trails#10363) cover the
+  framework; an app has `trails server -e production` over its build.
+- **Rollup and cycles.** A Rollup SSR bundle already threw TDZ on a
+  framework cycle once (story `rollup-ssr-bundle-tdz-in-connection-adapters-cycles`,
+  trails#10324). Bundling the app by default makes that class of bug an
+  everyday one.
+- **Boot cost.** Vite transforms each application file on first import.
+  Unmeasured; the spike reports it.
+- **Two instances by another route.** A framework package the runner fails
+  to externalize is evaluated twice. The spike asserts identity for a linked
+  workspace package.
+- **Reversal churn.** `procfile-dev-written-by-an-install-step-not-app-generator-bin`
+  and `chatter-example-typechecks-clean` (RFC 0142, draft) edit files this
+  RFC deletes. A ruling on open question 1 should settle them first.
+
+## Rollout
+
+No story is promoted until open question 1 is ruled on. Stories are
+hand-written under `stories/` because `tasks new` refuses an un-ingested RFC.
+Every story is under the 700 ceiling.
+
+**Phase 0, evidence.**
+
+| Story                           | Cluster    | est-loc | Deps |
+| ------------------------------- | ---------- | ------- | ---- |
+| `vite-ssr-runner-spike`         | plugin     | 150     |      |
+| `boot-eager-load-cost-measured` | eager-load | 100     |      |
+
+**Phase 1, the plugin.** After open questions 1 and 4.
+
+| Story                                                | Cluster   | est-loc | Deps                                                                                                                   |
+| ---------------------------------------------------- | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `vite-plugin-trails-package-promotes-trails-plugin`  | plugin    | 300     | `vite-ssr-runner-spike`                                                                                                |
+| `plugin-loads-app-code-through-the-module-runner`    | plugin    | 450     | `vite-plugin-trails-package-promotes-trails-plugin`                                                                    |
+| `plugin-serves-client-assets-from-the-trails-server` | plugin    | 300     | `plugin-loads-app-code-through-the-module-runner`, `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (0142) |
+| `claude-md-records-trails-as-a-vite-plugin`          | rails-api | 60      | `plugin-loads-app-code-through-the-module-runner`                                                                      |
+
+**Phase 2, the graph.** The first user-visible result: the boilerplate goes.
+
+| Story                                                 | Cluster | est-loc | Deps                                              |
+| ----------------------------------------------------- | ------- | ------- | ------------------------------------------------- |
+| `import-meta-glob-supplies-the-autoload-imports`      | graph   | 400     | `plugin-loads-app-code-through-the-module-runner` |
+| `environment-template-drops-the-importer-boilerplate` | graph   | 200     | `import-meta-glob-supplies-the-autoload-imports`  |
+
+**Phase 3, reload and the default app.**
+
+| Story                                               | Cluster | est-loc | Deps                                                                                        |
+| --------------------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------- |
+| `vite-hot-update-drives-the-reloader`               | reload  | 450     | `import-meta-glob-supplies-the-autoload-imports`                                            |
+| `hot-update-reloads-only-the-invalidated-constants` | reload  | 500     | `vite-hot-update-drives-the-reloader`; open question 3                                      |
+| `trails-new-app-runs-on-trails-server-alone`        | plugin  | 400     | `vite-hot-update-drives-the-reloader`, `plugin-serves-client-assets-from-the-trails-server` |
+
+**Phase 4, build.**
+
+| Story                                  | Cluster | est-loc | Deps                                             |
+| -------------------------------------- | ------- | ------- | ------------------------------------------------ |
+| `vite-build-emits-a-node-server-entry` | build   | 450     | `import-meta-glob-supplies-the-autoload-imports` |
+| `vite-build-worker-and-lambda-targets` | build   | 400     | `vite-build-emits-a-node-server-entry`           |
+| `vite-build-electron-target`           | build   | 250     | `vite-build-emits-a-node-server-entry`           |
+
+**Phase 5, the typed index.** `const-get-…` depends on nothing here and may
+land at any time.
+
+| Story                                                    | Cluster     | est-loc | Deps                                              |
+| -------------------------------------------------------- | ----------- | ------- | ------------------------------------------------- |
+| `const-get-on-top-level-is-typed-by-the-constant-table`  | typed-index | 120     |                                                   |
+| `generated-app-sees-a-live-constant-table`               | typed-index | 200     | `plugin-loads-app-code-through-the-module-runner` |
+| `association-targets-resolve-through-the-constant-table` | typed-index | 400     | `generated-app-sees-a-live-constant-table`        |
+
+**Phase 6, held by rulings.**
+
+| Story                                               | Cluster    | est-loc | Deps                                                                                                         |
+| --------------------------------------------------- | ---------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `zeitwerk-integration-suite-runs-under-the-plugin`  | rails-api  | 300     | `vite-hot-update-drives-the-reloader`                                                                        |
+| `non-eager-boot-loads-on-demand-through-the-runner` | eager-load | 600     | `boot-eager-load-cost-measured`, `non-eager-boot-defers-autoload-to-first-reference` (0142); open question 2 |
+
+Total: about 6,000 lines over 19 stories.
+
+### Existing stories this RFC touches
+
+None is moved or edited by this PR.
+
+| Story (RFC)                                                                                                                   | Status | Relation                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------- |
+| `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (0142)                                                           | draft  | Dependency of `plugin-serves-client-assets-from-the-trails-server`                    |
+| `non-eager-boot-defers-autoload-to-first-reference` (0142)                                                                    | draft  | Is open question 2; dependency of `non-eager-boot-loads-on-demand-through-the-runner` |
+| `trailmap-boots-in-process-under-vitest` (0142)                                                                               | draft  | Its `setLoadImporter` criterion is superseded if open question 1 is yes               |
+| `package-engine-models-reload` (0142)                                                                                         | draft  | Unchanged; external files are outside the runner                                      |
+| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0142)                                                        | draft  | Moot if the default app has no `Procfile.dev`                                         |
+| `chatter-example-typechecks-clean` (0142)                                                                                     | draft  | Edits a `Procfile` this RFC removes                                                   |
+| `zeitwerk-push-dir-inside-configure-block` (0248)                                                                             | ready  | Unrelated mechanism; same test file as the integration-suite story                    |
+| `vite-trails-dev-server-topology` (0235), `vite-dev-server-is-a-rackup-handler` (0217)                                        | done   | The topology this reverses, and the handler it reuses                                 |
+| `zeitwerk-seats-a-second-module-instance-under-vitest` (0142), `rfc-0213-records-loader-importer` (0213)                      | done   | Introduced `Loader#importer`; this retires its use                                    |
+| `trails-build-writes-an-entry-that-installs-the-autoload-imports`, `trails-build-installs-config-file-imports-for-aot` (0142) | done   | The build artifacts the server build embeds                                           |
+
+## Verification
+
+- `config/environment.ts.tt` is three statements: the `Trails` import, the
+  `application` import, and `export default await Trails.initialize()`. No
+  file under `examples/*/config/environment.ts` names `importer` or
+  `setLoadImporter`.
+- In a generated app's vitest suite,
+  `TopLevel.Post === (await import("../app/models/post.ts")).Post`.
+- A test starts `trails server` in development, edits a model, and the next
+  request sees the change, with one generation of each class alive and no
+  `zeitwerk=` in any module URL.
+- `rm -rf node_modules/vite` in a built `node`-target app, then
+  `trails server -e production` serves a request.
+  `production-boot.trails.test.ts` stays green.
+- `examples/cloudflare-worker` and `examples/serverless-lambda` have no
+  `bundle.mjs`.
+- In a generated app with no edits, `constGet(TopLevel, "Post")` type-checks
+  as `typeof Post`.
+- `pnpm parity:api` and `pnpm parity:test` deltas for `zeitwerk` are zero.
+
+## Changelog
+
+- 2026-12-08: initial RFC. Restructured before filing, on operator direction,
+  from "generate the manifest in every environment" to "trails as a Vite SSR
+  plugin"; the first shape is under § "Alternatives considered".
