@@ -7,8 +7,9 @@ cluster: null
 packages: []
 deps:
   - ruby-compat-kernel-system-and-backtick-for-database-tasks
+  - ruby-compat-synchronous-backquote
 deps-rfc: []
-est-loc: 150
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -32,9 +33,18 @@ ruby-compat has no port of the backtick method (`rb_f_backquote`,
 `vendor/ruby/v3.3.11/io.c:10585`); `process-adapter.ts`' private `stty` helper already spawns
 with `stdio: [0, "pipe", "pipe"]`.
 
+## Ownership of the backtick port
+
+The synchronous backtick itself is `ruby-compat-synchronous-backquote`, in the
+`dotenv-gem-port` RFC, which this story depends on: it adds the port with the
+caller's stdin inherited and converges rake's two call sites. This story is
+the thor call-site change only. The call sites are now
+`packages/thor/lib/shell/terminal.ts:36` and `:41`, which exec `stty` and
+`tput` directly with no shell.
+
 ## Acceptance criteria
 
-- [ ] ruby-compat ports the backtick method (`rb_f_backquote`, `io.c:10585`) over the child-process adapter with
-      stdin inherited, running the command through the shell so `2>/dev/null` holds.
-- [ ] `dynamicWidthStty` / `dynamicWidthTput` call it with Thor's two command strings.
+- [ ] `dynamicWidthStty` / `dynamicWidthTput` call the synchronous backtick
+      from `ruby-compat-synchronous-backquote` with Thor's two command strings,
+      `2>/dev/null` included, and no longer name `getChildProcess`.
 - [ ] On a TTY, `terminalWidth()` answers the terminal's column count.
