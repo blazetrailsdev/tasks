@@ -32,7 +32,7 @@ existing gate module's behaviour, a CI step command, or any printed summary line
 ## Acceptance criteria
 
 - [ ] A script under `packages/parity/lib/engine/bench/` runs each gate of the existing stack as CI runs it (the specs at `ci.yml:2550-2573` and the steps at `:2577-2839`) and as `scoped-comparison.sh:54-85` runs it, and records wall time and peak RSS per gate (`/usr/bin/time -v` or `process.resourceUsage()` of the child).
-- [ ] It is run three times each for: full, scoped to `activerecord`, scoped to `thor`, scoped to `ruby-compat`; cold cache and warm cache.
+- [ ] It is run three times each for: full, scoped to `activerecord`, scoped to `thor`; cold cache and warm cache. `ruby-compat` is not measured scoped: `scripts/ci/scoped-comparison.sh ruby-compat` refuses it ("has no vendored lib path, so it is not enrolled in the compare tooling and cannot be compared alone"), so today's stack has no scoped run of it to baseline.
 - [ ] The medians are committed as `packages/parity/lib/engine/bench/baseline.json` with the commit, Node version, machine and date, and summarised in a table added to the RFC's Motivation.
 - [ ] The script can be re-run against the new runner later and prints old against new per gate.
 
