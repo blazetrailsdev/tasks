@@ -39,11 +39,12 @@ the suffix with `delete_suffix`.
 - [ ] `test/solid-errors/notifications.test.ts` ports the 5 tests under their
       names, with `capture_events` and `report_raised_error` as file-local
       helpers of the same names.
-- [ ] The events fire after commit. The test helper wraps each test in a
-      transaction; the commit callbacks must still run inside it, as Rails'
-      transactional tests run them. If they do not, the gap is in
-      ActiveRecord and is filed there with the Rails `file:line`, and the
-      affected tests are left failing-and-blocked, not rewritten.
+- [ ] The events fire after commit, inside the test's transaction. The test
+      transaction is non-joinable (`packages/activerecord/lib/connection-adapters/abstract/connection-pool.ts:396`),
+      so each `save` opens a savepoint transaction that runs commit callbacks
+      (`transaction.ts:778`, `runCommitCallbacks = !currentTransaction.joinable`,
+      as `transaction.rb` has it). No test disables transactional tests to
+      see an event.
 - [ ] The first test's payload assertion compares records with Ruby `==`
       (same class and id), through the vitest matcher that does.
 - [ ] The fourth test asserts the whole event list equals

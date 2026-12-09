@@ -41,10 +41,9 @@ settings (`:6-15`).
       take an async block and are awaited
       (`packages/actionmailer/lib/test-helper.ts:43`, `:80`).
 - [ ] The emails are enqueued from an `after_create_commit` callback inside
-      the test's transaction; the count is observed when the block returns.
-      If the commit callback does not fire inside a transactional test, the
-      gap is the one `solid-errors-notifications-test` names, and is not
-      worked around here.
+      the test's transaction, which runs there for the reason
+      `solid-errors-notifications-test` cites (`transaction.ts:778`); the
+      count is observed when the block returns.
 - [ ] The dummy app's queue adapter is the test adapter, so nothing is
       delivered.
 - [ ] No source file changes.
