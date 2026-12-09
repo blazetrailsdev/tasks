@@ -1,6 +1,6 @@
 ---
 title: "Port remaining unstarted railties application test files"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11284
 claim: "2026-12-09T01:20:51Z"
 assignee: "test-unit-scaffold-generator-renders-through-template"
 blocked-by: null

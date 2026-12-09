@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Models::Authenticatable"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-models
@@ -9,7 +9,7 @@ deps: [devise-mapping-and-models-dsl, devise-test-rails-app]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11285
 claim: "2026-12-09T01:26:38Z"
 assignee: "devise-encryptor-token-generator-and-sanitizers"
 blocked-by: null

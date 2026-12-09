@@ -1,6 +1,6 @@
 ---
 title: "devise: port Encryptor, TokenGenerator, ParameterFilter and ParameterSanitizer"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -9,7 +9,7 @@ deps: [devise-module-config-and-orm]
 deps-rfc: []
 est-loc: 520
 priority: null
-pr: null
+pr: trails#11285
 claim: "2026-12-09T01:23:23Z"
 assignee: "devise-encryptor-token-generator-and-sanitizers"
 blocked-by: null

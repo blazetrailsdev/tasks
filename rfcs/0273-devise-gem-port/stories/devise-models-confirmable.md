@@ -1,7 +1,7 @@
 ---
 title: "devise: port Devise::Models::Confirmable"
-status: ready
-updated: 2026-12-03
+status: blocked
+updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-models
 packages: ["devise"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "module ported in the PR for devise-encryptor-token-generator-and-sanitizers; parity:api row is 29/30 until devise-model-module-initialize-bodies settles Confirmable#initialize"
 closed-reason: null
 ---
 
