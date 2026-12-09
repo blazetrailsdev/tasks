@@ -34,7 +34,10 @@ In the `enrollment-all` audit (trailmap `/audits/enrollment-all-20261206T035221Z
 
 Enrolling nokogiri makes six `@missingRailsCall … PERMANENT` tags on `packages/nokogiri/lib/version/info.ts` `toHash` stale (`expand_path`, `join`, `dirname`, `shellescape`, `exist?`, `local`); they are deleted here (`pnpm parity:api:build --package nokogiri` drops them).
 
+trails#11275 ported the seven `inspect` / `pretty_print` members on `Node`, `Namespace`, `NodeSet` and `PP::Node`. The three `dup` members need `_xmlDocCopyNode` / `_xmlCopyDoc`, and `HTML4::ElementDescription` is defined in C over libxml2's `htmlTagLookup` (`ext/nokogiri/html4_element_description.c`); libxml2-wasm 0.7.2 exports none of them. The operator ruled (2026-12-08) that `htmlTagLookup` is pulled in and the class is ported, not ruled out of scope with its `NOT_CALLED` HTML4 siblings. `nokogiri-libxml2-wasm-export-missing-c-functions` tracks the exports.
+
 ## Acceptance criteria
 
 - `pnpm parity:api` reports none of the missing members above, and `pnpm parity:api:calls` is green, with `nokogiri` added to both `enrollment.protocolDefinition` and `enrollment.protocolCall` in `parity.config.ts`.
 - Each member is ported from the cited Ruby body by CLAUDE.md § "Fidelity is the job": `dup` / `initialize_copy` through `rbObjDup` and the `initializeCopy` hook, `inspect` matching Ruby's string.
+- `HTML4::ElementDescription` is ported over `Nokogiri.LibXml2.htmlTagLookup` (operator ruling, 2026-12-08), with its `#inspect`.
