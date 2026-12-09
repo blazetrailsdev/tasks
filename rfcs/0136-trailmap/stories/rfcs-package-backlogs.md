@@ -19,7 +19,7 @@ closed-reason: null
 A `backlog` RFC status and one backlog RFC per trails package.
 
 - `/rfcs` has a "backlogs" tab listing them; `/backlog` has a "Backlogs" filter of their unfinished stories.
-- Stories under a backlog RFC never reach the ready queue; they are spawned by hand (story page "Spawn worker", RFC "Spawn batch").
+- Stories under a backlog RFC never reach the ready queue; they are spawned by hand with "Spawn worker" on the story page. RFC "Spawn batch" waits on ringo (`ringo-batch-spawns-backlog-drafts`).
 - A backlog RFC never auto-closes and has no lifecycle moves.
 - Its page lists every open story and only the 10 most recently finished.
 - New trails packages get a backlog RFC automatically (tasks `scripts/package-backlogs.mjs`, hourly workflow).
