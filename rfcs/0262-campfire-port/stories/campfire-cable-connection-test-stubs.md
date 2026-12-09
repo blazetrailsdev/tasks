@@ -5,7 +5,8 @@ updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - actioncable-connection-test-socket-rails-8-2
 deps-rfc: []
 est-loc: 80
 priority: null
