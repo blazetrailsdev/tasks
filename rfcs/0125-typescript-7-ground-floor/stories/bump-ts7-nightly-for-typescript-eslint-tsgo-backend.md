@@ -27,3 +27,13 @@ The tsgo backend also refuses `projectService.allowDefaultProject` (`findUnsuppo
 - The root `typescript` pin is a 7.1 nightly at or after `7.1.0-dev.20261009.1`; `pnpm typecheck` and `pnpm build` pass.
 - typescript-eslint is `>=8.74.0`, and `@typescript/native` is a devDependency aliased to the same nightly as `typescript`.
 - The scoped `no-unnecessary-type-assertion` block runs on `EXPERIMENTAL_backend: "tsgo"`; the eight `allowDefaultProject` files are covered by a tsconfig or dropped from the block.
+
+## Findings (2026-12-09)
+
+Landed ahead of the backend switch: typescript-eslint is `^8.75.0`; the root pin `7.1.1-rc` already satisfies `checkNativeVersion.js`'s range (`>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev`); and the eight `allowDefaultProject` files are each in a tsconfig project (`packages/activerecord/tsconfig.scripts.json`, `scripts/tsconfig.json` for the two root vitest configs, the ruby-compat / actionview / trailties `tsconfig.test.json` includes, `packages/website/docs/.vitepress/tsconfig.json`), so the block is `projectService: true` with no default project.
+
+The backend switch itself is blocked upstream. With `@typescript/native` aliased to `npm:typescript@7.1.1-rc` and `EXPERIMENTAL_backend: "tsgo"`, the tsgo project service panics (Go nil-pointer dereference in `project/dirty.(*SyncMapEntry).ChangeIf`, reached from `configFileRegistryBuilder.acquireConfigForFile` under `findOrCreateDefaultConfiguredProjectWorker`) for any file whose nearest `tsconfig.json` has a non-empty file list that does not contain it. ESLint then reports `Parsing error: Failed to start the tsgo project service: Unexpected EOF while reading from child process`. `7.2.0-dev.20261209.1` panics the same way.
+
+Minimal repro, through `@typescript/native/sync`'s `API#createSnapshot({ openFiles: [file] })`: `pkg/tsconfig.json` with `include: ["lib"]`, and `pkg/test/b.ts` opened. It panics with or without a root `tsconfig.json`, and with or without a `pkg/tsconfig.test.json` that includes `test` and is referenced from the root. It resolves when the nearest `tsconfig.json` contains the file, or is solution-style (`files: []`) and references a project that does.
+
+5067 of the repo's 10090 tracked `.ts` files are in that shape: every `packages/*/test/**` (57 packages, each in `tsconfig.test.json` beside a `tsconfig.json` that includes only `lib`), 55 `parity.config.ts`, 19 `parity/` directories. So the switch needs either an upstream fix, or a layout change no smaller than one `tsconfig.json` per such directory (or every package `tsconfig.json` made solution-style). Lib files lint cleanly on the tsgo backend today.

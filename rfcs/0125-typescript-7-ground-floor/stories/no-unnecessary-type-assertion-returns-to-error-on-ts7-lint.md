@@ -30,3 +30,4 @@ So `eslint.config.mjs` (the scoped `no-unnecessary-type-assertion` block) holds 
 - typescript-eslint supports a TS version whose checker agrees with the 7.x compiler (a TS 7 typescript-eslint, or the lint chain moved onto `typescript/unstable/*`).
 - `@typescript-eslint/no-unnecessary-type-assertion` is `error` again in `eslint.config.mjs`.
 - Full-tree `pnpm lint` reports no `no-unnecessary-type-assertion` finding, and `pnpm typecheck` passes.
+- The pre-commit exclusion is removed: the rule's entry in `HELD_AT_WARN` in `scripts/lint-staged-eslint.mjs` (the lint-staged eslint command withholds that rule's autofix while it is at `warn`), and the script itself if the set is then empty, with `.lintstagedrc.mjs` back on `eslint --fix`.
