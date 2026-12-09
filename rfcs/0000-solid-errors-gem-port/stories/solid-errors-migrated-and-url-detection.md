@@ -53,11 +53,11 @@ The URL detection is covered through the mailer
       (`SolidErrors.url_options = nil` in its `ensure`).
 - [ ] `find_solid_errors_route` reads
       `Trails.application.routes.routes`, compares `r.name&.to_s`, and
-      memoises in a module-private slot. The mount's route name in trails is
-      checked against the string the Ruby compares (`"solid_errors"`); if
-      trails names a mounted engine's route in camelCase or kebab-case, the
-      comparison follows what the route is actually named and the PR says
-      so.
+      memoises in a module-private slot. A mounted engine's route is named by
+      `railtieName()` (`packages/actionpack/lib/action-dispatch/routing/mapper.ts:1597-1599`),
+      which is `solid_errors` for this engine, so the comparison is the
+      gem's. A test mounts the engine with `as: "admin_solid_errors"` and
+      asserts the detected helper name follows.
 - [ ] `detect_url_options` reads the route's `constraints` with `dig` and
       answers `{ subdomain }` only for a String.
 - [ ] The three private methods are `@internal` members, not exported

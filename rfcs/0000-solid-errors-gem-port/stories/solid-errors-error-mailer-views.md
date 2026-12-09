@@ -36,10 +36,11 @@ occurrence_url)` (`:114-116`); the message; a table of severity, status and
 
 ## Acceptance criteria
 
-- [ ] Both templates are ported to `.tse` at the path trails' mailer lookup
-      resolves for `SolidErrors::ErrorMailer#error_occurred` (the action's
-      file name is kebab-case per the "An action's name is its method's
-      name" rule; the PR body records the final path).
+- [ ] The templates are
+      `app/views/solid-errors/error-mailer/error-occurred.html.tse` and
+      `error-occurred.text.tse`: the mailer's directory and the action's file
+      are kebab-case, as `packages/actionmailer/test/fixtures/auto-layout-mailer/`
+      is (RFC §8).
 - [ ] The HTML template's `<style>` block is byte-identical to the gem's, and
       the rendered email does not contain the string `tailwindcss`, which
       `error_mailer_test.rb:28-34` asserts.

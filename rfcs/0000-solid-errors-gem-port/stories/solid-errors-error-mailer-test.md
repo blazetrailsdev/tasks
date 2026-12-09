@@ -64,9 +64,10 @@ and `ActionMailer::Base.add_delivery_method :failing, FailingDelivery`
       `ActionMailer::Base.default_url_options` and `SolidErrors.url_options`.
 - [ ] "a reopened error is emailed as reopened" uses
       `assert_enqueued_email_with` with an `args:` function
-      (`args.last == :reopened`); trails'
-      `assertEnqueuedEmailWith` (`packages/actionmailer/lib/test-helper.ts:48`)
-      accepts a function there, or the gap is filed against actionmailer.
+      (`args.last == :reopened`), which trails'
+      `assertEnqueuedEmailWith` already takes
+      (`packages/actionmailer/lib/test-helper.ts:48-60`, the `rbObjIsProc`
+      arm).
 - [ ] The two failed-delivery tests run the enqueued job with
       `perform_enqueued_jobs`; the delivery raises, the mailer's
       `rescue_from` records a `DeliveryFailed` error, and

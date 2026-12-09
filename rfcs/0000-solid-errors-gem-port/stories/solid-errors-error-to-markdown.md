@@ -5,7 +5,7 @@ updated: 2026-12-09
 rfc: "0000-solid-errors-gem-port"
 cluster: solid-errors-core
 packages: ["solid-errors"]
-deps: ["solid-errors-engine-dummy-app-and-subscriber-tests"]
+deps: ["solid-errors-routes-and-errors-controller"]
 deps-rfc: []
 est-loc: 300
 priority: null
@@ -56,9 +56,9 @@ occurrence exists", "includes source context for application lines",
       under their names. The third rewrites an occurrence's backtrace to
       point at the dummy app's routes file and the line holding
       `mount SolidErrors::Engine`; it reads that line number from the dummy's
-      `config/routes.ts` at run time, as the Ruby test does, so it lands
-      after the mount line exists. If this story is claimed first, the test
-      targets another stable line of the dummy app and the PR says which.
+      `config/routes.ts` at run time, as the Ruby test does. The mount line is added by
+      `solid-errors-routes-and-errors-controller`, which this story depends
+      on.
 - [ ] `test/models/solid-errors/error-to-markdown.test.ts` asserts
       `"#{line}:   mount SolidErrors::Engine"` against the trails source
       text: the three spaces are the file's indentation, so the dummy's

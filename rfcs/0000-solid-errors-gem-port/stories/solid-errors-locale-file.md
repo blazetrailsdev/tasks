@@ -34,11 +34,9 @@ An engine's `config/locales` is added to the i18n load path by trailties
 
 ## Acceptance criteria
 
-- [ ] The locale ships at the engine's `config/locales/` in the format
-      trails' i18n loads from a package (check how
-      `packages/activesupport/lib/locale/en.ts` and an engine's
-      `config/locales` are loaded, and use the engine path, not a hand
-      registration).
+- [ ] The locale is `packages/solid-errors/lib/config/locales/en.ts`, the
+      form `packages/devise/lib/config/locales/en.ts` has, found through the
+      engine's `config/locales` path and not registered by hand.
 - [ ] Every key and value matches the YAML, including the quoted ones
       (`">%{count}y"`, `"%{count}s"`) and the unquoted `.5m` and `<1m`, which
       YAML reads as strings.

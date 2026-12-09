@@ -40,10 +40,10 @@ nearest ported layout, and `packages/actionmailbox/package.json`'s
 
 ## Acceptance criteria
 
-- [ ] Both templates are ported to `.tse` under
-      `packages/solid-errors/app/views/layouts/`, in the directory spelling
-      RFC §8 settles on, and the layout name the controller declares
-      (`"solid_errors/application"`) resolves to it.
+- [ ] The templates are `app/views/layouts/solid-errors/application.html.tse`
+      and `app/views/layouts/solid-errors/_style.html.tse` (RFC §8), the
+      controller declares `layout("solid-errors/application")`, and the
+      layout renders `"layouts/solid-errors/style"`.
 - [ ] The CSS between the `<style>` tags is byte-identical to the gem's. A
       test compares the rendered partial, less the nonce attribute, with the
       vendored file, where `vendor/` is populated, and is skipped in the lane

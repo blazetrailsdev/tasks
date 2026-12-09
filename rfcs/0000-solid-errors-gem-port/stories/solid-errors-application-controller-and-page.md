@@ -46,7 +46,7 @@ Test: `vendor/solid_errors/v0.9.1/test/solid_errors_test.rb:10-12`,
 - [ ] A `.trails.test.ts` sets `config.solidErrors.baseControllerClass` to
       another controller in a second boot of the dummy and asserts the
       superclass follows.
-- [ ] `layout`, `protectFromForgery({ with: "exception" })` and the
+- [ ] `layout("solid-errors/application")`, `protectFromForgery({ with: "exception" })` and the
       conditional `httpBasicAuthenticateWith({ name, password })` run in the
       class's static block in the gem's order. The condition is Ruby
       truthiness on `SolidErrors.password`: an empty string installs basic

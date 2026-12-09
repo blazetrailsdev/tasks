@@ -12,6 +12,7 @@ packages:
   - actionpack
   - solid-queue
   - trailties
+  - ruby-compat
 max-est-loc: 1600 # one story copies the gem's 1,378-line generated stylesheet partial verbatim (Design §8)
 clusters:
   - solid-errors-foundation
@@ -247,11 +248,13 @@ verbatim, which is why this RFC sets `max-est-loc`. The layout's inline
 script (`application.html.erb:43-138`) is plain browser JavaScript and is
 also copied verbatim.
 
-Template directory names keep the gem's spelling where the name is a lookup
-key Rails derives (`solid_errors/errors/…`), kebab-cased where trails'
-conventions do; `packages/actionmailbox/app/views` is the precedent
-(`trails/conductor/action-mailbox/inbound-emails/`), and the views stories
-follow it.
+Template paths are kebab-case, as `packages/actionmailbox/app/views` and
+actionmailer's fixtures are: `app/views/solid-errors/errors/index.html.tse`,
+`app/views/solid-errors/occurrences/_backtrace-line.html.tse`,
+`app/views/layouts/solid-errors/application.html.tse` and
+`app/views/solid-errors/error-mailer/error-occurred.html.tse`. The names
+templates and controllers pass to `render` and `layout` change with them
+(`"solid-errors/errors/row"`).
 
 ### 9. Mailer
 
@@ -299,6 +302,10 @@ errors with no occurrences left (`occurrence.rb:42-53`).
 | `"error_created.solid_errors"`           | unchanged (a notification name is data)        |
 | `SOLIDERRORS_USERNAME` and its siblings  | unchanged                                      |
 | `Rails.application.credentials.dig(...)` | `Trails.application.credentials.dig(...)`      |
+| `error.exception_class`, `resolved_at`   | unchanged (a column reader is its column)      |
+| `BacktraceLine::RAILS_ROOT`              | `BacktraceLine.TRAILS_ROOT`                    |
+| `config/locales/en.yml`                  | `lib/config/locales/en.ts`                     |
+| the mount's route name, `solid_errors`   | unchanged (`railtieName()`)                    |
 
 ### 13. Tests
 
@@ -359,11 +366,11 @@ exercises several files at once. Two files have no upstream test and get a
    `solid-errors-engine-dummy-app-and-subscriber-tests`,
    `solid-errors-subscriber-readable-context`,
    `solid-errors-notifications-test`,
-   `solid-errors-occurrence-clears-resolved-errors`,
-   `solid-errors-error-to-markdown`,
-   `solid-errors-migrated-and-url-detection`.
+   `solid-errors-occurrence-clears-resolved-errors`.
 4. Dashboard — `solid-errors-application-controller-and-page`,
-   `solid-errors-routes-and-errors-controller`,
+   `solid-errors-routes-and-errors-controller`, then the two core stories
+   that need the mounted routes, `solid-errors-error-to-markdown` and
+   `solid-errors-migrated-and-url-detection`; then
    `solid-errors-layout-and-style-partial`, `solid-errors-locale-file`,
    `solid-errors-errors-views`, `solid-errors-occurrences-views`,
    `solid-errors-errors-controller-test`.
@@ -380,9 +387,9 @@ Three stories wait on an open question and say so in their Context:
 `solid-errors-package-scaffold-and-parity-enrollment` (question 3). Question 4
 decides one acceptance criterion of `solid-errors-error-to-markdown`.
 
-Estimates total about 11,250 lines across 34 stories for about 3,800 lines
+Estimates total about 11,300 lines across 34 stories for about 3,800 lines
 of gem source. Less the stylesheet on both sides and the three reporter
-stories (820 lines, in other packages), that is about 9,050 for 2,450, above
+stories (820 lines, in other packages), that is about 9,100 for 2,450, above
 the 2–3× recent gem ports have measured. The stories are seeded per file and
 per test file, and each file with no upstream test of its own
 gets a trails test.

@@ -54,7 +54,9 @@ Time.now } }` (`_resolve_button.html.erb:2`), which `button_to` renders as a
 
 ## Acceptance criteria
 
-- [ ] Each template is ported to `.tse` at the matching path, with its strict
+- [ ] Each template is ported to `.tse` under
+      `app/views/solid-errors/errors/`, with the partial names it renders
+      respelled to match (`"solid-errors/errors/row"`), and its strict
       locals declared the way trails' templates declare them, defaults
       included (`show_actions: true`).
 - [ ] The static HTML and class attributes are unchanged from the gem; only

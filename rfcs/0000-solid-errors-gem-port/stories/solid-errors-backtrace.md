@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-09
 rfc: "0000-solid-errors-gem-port"
 cluster: solid-errors-core
-packages: ["solid-errors"]
+packages: ["solid-errors", "ruby-compat"]
 deps: ["solid-errors-backtrace-line"]
 deps-rfc: []
-est-loc: 180
+est-loc: 240
 priority: null
 pr: null
 claim: null
@@ -43,12 +43,15 @@ globs `test/**/*_test.rb`, so upstream never runs this file.
 - [ ] `to_s` joins the lines with `"\n"` through each line's `to_s`, and
       `inspect` is `"<Backtrace: <Line:…>, …>"`.
 - [ ] `test_backtrace` is ported under its name at the path the scaffold
-      story recorded. `caller(0)` is `rbFCaller`
-      (`packages/ruby-compat/lib/backtrace-location.ts:200`); check that its
-      first frame is the calling function, as `caller(0)`'s is, and that the
-      frame's label is the test function's name. If Vitest runs the test body
-      as an anonymous function, the body is wrapped in a function named for
-      the Rails test so the assertion holds; say so in the PR.
+      story recorded. `caller(0)` includes the calling frame itself;
+      `rbFCaller` (`packages/ruby-compat/lib/backtrace-location.ts:200`) takes
+      no argument today and answers the frames above its caller, which is
+      `caller(1)`. This story adds Ruby's `start` parameter (default 1,
+      `vendor/ruby/v3.3.11/vm_backtrace.c:1233`) so `rbFCaller(0)` is
+      `caller(0)`, with a ruby-compat test for 0, 1 and 2.
+- [ ] The first frame's label is the test function's name. Vitest runs a
+      test body as an anonymous arrow, so the body is a function named
+      `test_backtrace`, and the PR says so.
 - [ ] `parity:test` credits the test even though its Ruby file is not named
       `*_test.rb`; if it does not, the gap is filed against the parity
       package and named here.

@@ -51,8 +51,9 @@ it through `Backtrace`, the model and the views.
 - [ ] The class is ported method for method. `RAILS_ROOT` and `ROOT_REGEXP`
       are read from `Trails.root` when the module is evaluated, as in Ruby,
       so the file is not imported from the package entry (RFC §4). The
-      constant keeps its Ruby name unless the `rails` token rename applies to
-      constants; check `docs/ruby-ts-conventions.md` and say which in the PR.
+      constant is `TRAILS_ROOT`, by the `RAILS` → `TRAILS` token rename
+      (`docs/ruby-ts-conventions.md:157-159`); the `[PROJECT_ROOT]` marker is
+      data and is unchanged.
 - [ ] `INPUT_FORMAT` matches what `excBacktrace`
       (`packages/ruby-compat/lib/backtrace-location.ts:142`) renders:
       `path:lineno:in 'label'`, a frame with no label, and a Windows drive

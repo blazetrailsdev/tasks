@@ -59,9 +59,10 @@ the generated constants file and `methodAdded` registration.
 - [ ] The inserted lines are the gem's seven, translated:
       `config.solidErrors.connectsTo = { database: { writing: "errors" } }`,
       `sendEmails = true`, `emailFrom = ""`, `emailTo = ""`, and `username` /
-      `password` from `Trails.application.credentials.dig("solidErrors", …)`
-      or `"solid_errors"`, whichever key spelling trails' credentials use for
-      a gem's namespace; the PR body says which and why.
+      `password` from
+      `Trails.application.credentials.dig("solid_errors", "username")`. A
+      credentials key is data and keeps its spelling, as the app generator's
+      `config/storage.ts.tt:15` keeps `"access_key_id"`.
 - [ ] Running the generator twice does not insert the block twice if the gem
       does not either; check `insert_into_file`'s idempotence in thor and
       match it.

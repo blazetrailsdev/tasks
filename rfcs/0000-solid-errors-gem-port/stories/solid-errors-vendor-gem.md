@@ -55,9 +55,6 @@ be compared yet.
 - [ ] `pnpm vendor:fetch` populates `vendor/solid_errors/v0.9.1/`, and the
       fetched tree holds `app/views/layouts/solid_errors/_style.html.erb`,
       `config/locales/en.yml` and `test/dummy/config/routes.rb`.
-- [ ] The licensing register the `third-party-licensing` RFC keeps
-      (`LICENSES.md`) names the gem, its MIT licence and its copyright line
-      from `LICENSE.txt`.
 
 ## Verification
 

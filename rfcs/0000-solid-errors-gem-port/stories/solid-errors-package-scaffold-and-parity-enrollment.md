@@ -71,6 +71,8 @@ Re-run the grep when claiming; do not trust this list.
       honeybadger-ruby (`sanitizer.rb:2`, `backtrace.rb:2`,
       `backtrace_line.rb:2`), pagy (`application_controller.rb:8`) and
       email_error_reporter (`error_mailer.rb:2`).
+- [ ] `LICENSES.md` gains the `@blazetrails/solid-errors` row beside the
+      other Solid packages (solid_errors, v0.9.1, MIT).
 - [ ] `test/solid-errors.test.ts` holds `test_that_it_has_a_version_number`
       under its Rails name. The PR body records the test path each of the
       gem's 14 test files maps to under `rubyToConventionTs`

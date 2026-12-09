@@ -49,8 +49,9 @@ SolidErrors::Occurrence.none, page: nil`.
 
 ## Acceptance criteria
 
-- [ ] Each template is ported to `.tse` at the matching path with its static
-      HTML unchanged.
+- [ ] Each template is ported to `.tse` under
+      `app/views/solid-errors/occurrences/` (`_backtrace-line.html.tse` for
+      `_backtrace_line`), with its static HTML unchanged.
 - [ ] `titled ||= false` and `open ||= …` keep `||=` on an optional local: an
       absent local and an explicit `false` both take the default. The
       `defined?(occurrence_counter)` arm is true only when the partial is

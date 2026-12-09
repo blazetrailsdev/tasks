@@ -65,9 +65,10 @@ dependent: "destroy" })` resolves once `Occurrence` exists; until
 - [ ] `test/error.trails.test.ts` covers the readers for each severity and
       status, both scopes, the three validations, and the event's three
       cases, subscribing with `ActiveSupport::Notifications.subscribed`.
-- [ ] Generated attribute readers are properties (`error.exceptionClass` per
-      the column-name rule the package's other models follow; solid-queue's
-      models are the reference for how a snake_case column is read).
+- [ ] Columns are declared under their own names, as
+      `packages/solid-queue/lib/job.ts:41` declares `queue_name`:
+      `declare exception_class: string`, `declare resolved_at`, and so on. A
+      column reader is its column's name and is not camelCased.
 
 ## Verification
 
