@@ -1,6 +1,6 @@
 ---
 title: "devise-engine-autoloads-app-controllers"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null

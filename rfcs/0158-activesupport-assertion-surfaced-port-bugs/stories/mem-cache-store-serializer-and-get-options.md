@@ -1,6 +1,6 @@
 ---
 title: "MemCacheStore drops Rails' serializer option and c.get options without receipts"
-status: in-progress
+status: blocked
 updated: 2026-12-09
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11306
 claim: "2026-12-09T20:00:52Z"
 assignee: "active-support-rb-remaining-singletons"
-blocked-by: null
+blocked-by: "Operator decision: memjs's serializer option (a serialize(opcode,value,extras) protocol) cannot take Rails' Marshal (mem_cache_store.rb:95), and memjs Client#get's 2nd param is a callback, not options (:198). Neither site is flagged by parity:api:calls/calls:args, and a @missingRailsArgs get receipt reports STALE, so the AC's 'receipt at each site' conflicts with the gate. Needs a ruling: close PERMANENT, or a gate change so the receipt is admitted (trails#11306)."
 closed-reason: null
 ---
 

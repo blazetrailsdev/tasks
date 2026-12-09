@@ -1,6 +1,6 @@
 ---
 title: "Reload only the constants whose modules Vite invalidated"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: reload

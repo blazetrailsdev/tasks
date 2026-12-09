@@ -1,6 +1,6 @@
 ---
 title: "Measure what the forced boot eager load costs under vitest and in development"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: eager-load

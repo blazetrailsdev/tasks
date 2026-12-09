@@ -1,6 +1,6 @@
 ---
 title: "A non-eager boot loads constants on demand, if the operator rules for it"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: eager-load

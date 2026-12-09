@@ -1,6 +1,6 @@
 ---
 title: "devise: credit Mapping's generated predicates instead of receipting them"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null

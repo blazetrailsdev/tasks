@@ -1,6 +1,6 @@
 ---
 title: "The smoke's async-context overlap guard covers the phone and no-OPFS contexts"
-status: claimed
+status: done
 updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11308
 claim: "2026-12-09T20:40:46Z"
 assignee: "smoke-overlap-guard-covers-phone-and-no-opfs-contexts"
 blocked-by: null

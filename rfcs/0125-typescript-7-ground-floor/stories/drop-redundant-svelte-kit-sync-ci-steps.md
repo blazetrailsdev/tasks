@@ -1,6 +1,6 @@
 ---
 title: "Drop CI svelte-kit sync steps made redundant by the website prepare script"
-status: ready
+status: done
 updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11309
+claim: "2026-12-09T21:20:45Z"
+assignee: "drop-redundant-svelte-kit-sync-ci-steps"
 blocked-by: null
 closed-reason: null
 ---

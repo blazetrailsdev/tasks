@@ -1,6 +1,6 @@
 ---
 title: "Release perf runs on tags pushed by release-tag.yml"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null

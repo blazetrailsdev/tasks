@@ -1,6 +1,6 @@
 ---
 title: "devise-passwords-and-custom-registrations-controller-tests"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
