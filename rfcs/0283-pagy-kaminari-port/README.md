@@ -115,8 +115,10 @@ Depends on `@blazetrails/activesupport` and `@blazetrails/ruby-compat`.
 `@blazetrails/activerecord` and `@blazetrails/actionpack` are optional peers,
 loaded by the keyset adapter and `Pagy::Method`. The Ruby class `Pagy` keeps
 its constant path (`Pagy.Offset`, `Pagy.Keyset`, `Pagy.I18n`). Its
-`autoload` table (`pagy.rb:21-34`) becomes lazy `import()`s behind the same
-constant names, so an app that never paginates by calendar never loads it.
+`autoload` table (`pagy.rb:21-34`) becomes plain ES imports behind the same
+constant names (root CLAUDE.md § "Call-time constant resolution": a plain
+import is the default, and `autoload` is a load-time optimisation). Only the
+optional peers are reached through `import()`.
 
 ### 2. Kaminari
 
@@ -162,11 +164,11 @@ Pagy 43 is framework-agnostic: it renders HTML strings and reads params from
 a Rack request, so most of it ports without touching actionview.
 
 - **Core** (`pagy.rb`, `classes/{exceptions,request}.rb`,
-  `modules/abilities/*`, `modules/{b64,searcher}.rb`, `toolbox/helpers/loaders.rb`,
+  `modules/abilities/*`, `modules/b64.rb`, `toolbox/helpers/loaders.rb`,
   `deprecated.rb`, `next.rb`). `deprecated.rb` is the default and `next.rb` is
   selected by `PAGY_NEXT=true`, as upstream's last line chooses.
 - **Paginators.** `Pagy::Method` (`toolbox/paginators/method.rb`) mixes
-  `pagy(:offset | :countless | :countish | :keyset | :keynav_js | :calendar | :searchkick | …, collection, **options)`
+  `pagy(:offset | :countless | :countish | :keyset | :keynav_js | :calendar, collection, **options)`
   into controllers; it registers through an actionpack `on_load` hook.
   - Offset family: `classes/offset/*`, `paginators/{offset,countless,countish}.rb`.
   - Keyset family: `classes/keyset/{keyset,keynav}.rb`, the ActiveRecord
@@ -174,11 +176,7 @@ a Rack request, so most of it ports without touching actionview.
     built with arel, which trails has.
   - Calendar: `classes/calendar/*` and its paginator, on activesupport's
     `TimeWithZone` (`beginning_of_week` etc.).
-  - Search: `classes/offset/search.rb` and the `rails_active_search`,
-    `elasticsearch_rails`, `meilisearch`, `searchkick`, `typesense_rails`
-    paginators. None of those search gems is ported; the paginators are
-    duck-typed over the result object, and upstream tests them with mocks
-    (`test/unit/mocks`), so they port as written.
+  - Search is not ported (§5).
 - **Helpers** (`toolbox/helpers/**`): `series_nav`, `series_nav_js`,
   `input_nav_js`, `limit_tag_js`, `info_tag`, `anchor_tags`, `page_url`,
   `urls_hash`, `data_hash`, `headers_hash`, the `support/*` builders and the
@@ -194,7 +192,8 @@ a Rack request, so most of it ports without touching actionview.
   vite-trails to bundle. The prebuilt `pagy.js`/`pagy.min.js`/`pagy.mjs` are
   served from the package for apps without a bundler, with the two
   stylesheets. `wand.js` and
-  `ai_widget.js` (dev-only demo widgets) are not shipped (§5).
+  `ai_widget.js` (dev-only demo widgets) are shipped too, because
+  `Pagy.dev_tools` inlines them and `configurable_test` covers it.
 - **Console and sync task** (`lib/pagy/console.rb`, the loader, and
   `modules/console.rb`; `tasks/sync.rb`). `Pagy::Console` ports for
   `trails console`. The sync task copies the JS client and the
@@ -230,7 +229,7 @@ files under `kaminari-core/test`. Pagy: 551 `it` examples in 80 files under
 | `pagy.rb`, `classes/exceptions.rb`, `abilities/configurable.rb`, `helpers/loaders.rb`, `deprecated.rb`, `next.rb`, `gem/config/pagy.rb`; test support (`test/test_helper.rb`, `test/unit/test_helper.rb`, `test/unit/helpers/{models,test_case,url_assertions}.rb`); `extraTestPaths` tooling; `exceptions_test`, `loaders_test` | ~450 + support |    10 | `pagy-vendor-and-package`    |
 | `classes/request.rb`, `abilities/{linkable,countable}.rb`, `modules/b64.rb`; `request_test`, `linkable_test`, `countable_test`, `b64_test`, `pagy_test` (asserts `Linkable`)                                                                                                                                                     |           ~250 |    63 | `pagy-request-and-abilities` |
 | `classes/offset/{offset,countless,countish}.rb`, `abilities/{rangeable,shiftable}.rb`, `paginators/{method,offset,countless,countish}.rb`, `test/unit/mocks/app.rb`; their class and paginator tests, `rangeable_test`, `shiftable_test`                                                                                         |           ~330 |    56 | `pagy-offset`                |
-| `classes/offset/search.rb`, `modules/searcher.rb`, the five search paginators, `test/unit/mocks/{elasticsearch_rails,meilisearch,rails_active_search,searchkick,typesense_rails}.rb`; their tests, `searcher_test`                                                                                                               |           ~310 |    42 | `pagy-search-paginators`     |
+| `classes/offset/search.rb`, `modules/searcher.rb`, the five search paginators, `test/unit/mocks/{elasticsearch_rails,meilisearch,rails_active_search,searchkick,typesense_rails}.rb`; their tests, `searcher_test` (not ported, §5)                                                                                              |           ~310 |    42 | `pagy-search-paginators`     |
 | `classes/keyset/keyset.rb`, `adapters/{active_record,sequel}.rb`, `paginators/keyset.rb`; `keyset_test`, adapter tests, `paginators/keyset_test`                                                                                                                                                                                 |           ~270 |    48 | `pagy-keyset`                |
 | `classes/keyset/keynav.rb`, `paginators/keynav_js.rb`; `keynav_test`, `paginators/keynav_test`                                                                                                                                                                                                                                   |           ~160 |    39 | `pagy-keynav`                |
 | `classes/calendar/**`, `paginators/calendar.rb` and their tests                                                                                                                                                                                                                                                                  |           ~430 |    60 | `pagy-calendar`              |
@@ -293,8 +292,13 @@ and every unit/api test, with these exceptions.
   (`views_generator.rb:81`): trails has one template language, `.tse`.
 - **Pagy's Sequel keyset adapter** (`adapters/sequel.rb`, `sequel_test.rb`,
   11 tests): there is no Sequel port.
-- **Pagy's demo apps** (`gem/apps/*.ru`, `apps/index.rb`), `wand.js`,
-  `ai_widget.js`, and the whole `pagy` CLI (`cli.rb`), whose every command
+- **Pagy's search integrations** (`classes/offset/search.rb`,
+  `modules/searcher.rb`, and the `elasticsearch_rails`, `meilisearch`,
+  `rails_active_search`, `searchkick` and `typesense_rails` paginators):
+  each paginates through a search gem trails has no port of. Their tests are
+  `PERMANENT-SKIP:`, and `pagy-search-paginators` is closed `PERMANENT:`
+  (operator, 2026-12-09).
+- **Pagy's demo apps** (`gem/apps/*.ru`, `apps/index.rb`) and the whole `pagy` CLI (`cli.rb`), whose every command
   (`clone`, `run`, showcase) operates on those apps. `cli_test`'s 13 tests are
   `PERMANENT-SKIP:`.
 - **`version_test`'s repo-file checks.** 6 of its 11 examples read files
