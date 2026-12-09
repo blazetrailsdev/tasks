@@ -5,7 +5,8 @@ updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []
-deps: []
+deps:
+  - website-playground-webkit-smoke-on-playwright-1-65
 deps-rfc: []
 est-loc: 20
 priority: null
