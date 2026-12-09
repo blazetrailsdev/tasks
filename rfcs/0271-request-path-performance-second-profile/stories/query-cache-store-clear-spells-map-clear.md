@@ -1,7 +1,7 @@
 ---
 title: "QueryCache::Store#clear and #check_version spell Rails' @map.clear"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []

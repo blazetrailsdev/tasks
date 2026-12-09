@@ -1,6 +1,6 @@
 ---
 title: "devise: port Recoverable and Registerable with recoverable_test"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-models

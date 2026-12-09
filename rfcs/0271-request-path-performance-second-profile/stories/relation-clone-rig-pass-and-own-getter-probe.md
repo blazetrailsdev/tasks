@@ -1,7 +1,7 @@
 ---
 title: "Relation#clone at or under 1% of busy CPU: rig pass, then the own-getter probe"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []

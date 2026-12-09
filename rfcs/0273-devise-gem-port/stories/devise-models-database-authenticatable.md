@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Models::DatabaseAuthenticatable and its test"
-status: in-progress
+status: blocked
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-models
@@ -15,7 +15,7 @@ priority: null
 pr: trails#11285
 claim: "2026-12-09T01:26:38Z"
 assignee: "devise-encryptor-token-generator-and-sanitizers"
-blocked-by: null
+blocked-by: "modules and tests landed in trails#11285; two tests each are parked until devise-model-tests-on-the-real-mailer"
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "devise: port Rememberable, Timeoutable and Trackable with their model tests"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-models

@@ -1,6 +1,6 @@
 ---
 title: "devise-models-import-their-hooks-and-strategies"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "devise: port test/models/confirmable_test.rb"
-status: in-progress
+status: blocked
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
@@ -14,7 +14,7 @@ priority: null
 pr: trails#11285
 claim: "2026-12-09T02:47:52Z"
 assignee: "devise-models-confirmable-test"
-blocked-by: null
+blocked-by: "modules and tests landed in trails#11285; two tests each are parked until devise-model-tests-on-the-real-mailer"
 closed-reason: null
 ---
 

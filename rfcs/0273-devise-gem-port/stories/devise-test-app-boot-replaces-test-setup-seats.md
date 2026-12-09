@@ -1,6 +1,6 @@
 ---
 title: "devise-test-app-boot-replaces-test-setup-seats"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
