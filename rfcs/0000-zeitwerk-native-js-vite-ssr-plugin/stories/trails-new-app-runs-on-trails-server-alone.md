@@ -32,6 +32,9 @@ deviation RFC open question 1 asks about.
 
 ## Acceptance criteria
 
+- [ ] `vite.config.ts.tt` turns the plugin's server mode on. This is the
+      story that makes it the default, and it depends on reload and client
+      assets both working under it.
 - [ ] The default generated app has no `Procfile.dev` and no `bin/dev`, and
       its README's development instruction is `bin/trails server`.
 - [ ] Under the plugin, a changed view is precompiled and served on the next

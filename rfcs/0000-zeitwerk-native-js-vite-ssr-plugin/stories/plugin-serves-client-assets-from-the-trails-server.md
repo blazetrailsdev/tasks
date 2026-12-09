@@ -5,13 +5,9 @@ updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["vite-trails", "vite-assets"]
-deps:
-  [
-    "plugin-loads-app-code-through-the-module-runner",
-    "dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby",
-  ]
+deps: ["plugin-loads-app-code-through-the-module-runner"]
 deps-rfc: []
-est-loc: 300
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -30,12 +26,33 @@ when `ViteRuby.run_proxy?`
 builds dev-server URLs from `config/vite.json`.
 
 With Vite inside `trails server`, a proxy from the server to itself is wrong,
-and the tags must point at the same origin. RFC 0142 story
-`dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` covers the port
-and base conflict and is a dependency; this story is what remains after it.
+and the tags must point at the same origin.
+
+RFC 0142 story `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby`
+describes the conflict this meets: `vite-plugin-ruby`'s `config()` hook sets
+`server.port` (3036) and `base` (`/vite-dev/`), so an embedded server binds
+there and not on `-p`, and application routes answer "did you mean
+/vite-dev/…". That story accepts either of two shapes, a separate Vite
+process behind `DevServerProxy` or stripped server settings, and its
+criterion reads "HMR through the proxy". Server mode needs the second shape
+and has no proxy, so that story is not a dependency: this one does the work
+for server mode, and the 0142 story is reported to the operator to be
+narrowed to the two-process mode or closed as superseded.
+
+This story also chooses the HTTP embedding: Vite owning the server, as
+`DevServer` does now, or Vite in middleware mode behind rackup's Node handler,
+which the spike used for Rack requests only (RFC § "Phase 0 findings", point
+7).
 
 ## Acceptance criteria
 
+- [ ] With server mode on and `vite-plugin-ruby` in `vite.config.ts`, the
+      server binds on `-p` and `-b`, application routes answer, and assets
+      are served under the configured `base`. The plugin overrides the
+      `server` settings `vite-plugin-ruby` sets; it does not ask the
+      application to apply that plugin to builds only.
+- [ ] The story records which HTTP embedding it chose and why, with the
+      client HMR socket working under it.
 - [ ] With the plugin's server mode on, a page rendered in development loads
       its entrypoint, stylesheet and the Vite client from the `trails server`
       origin, and browser HMR for a stylesheet works.

@@ -65,3 +65,10 @@ Behaviour is unchanged: the plugin still takes a built `app`. Loading through
 the runner is `plugin-loads-app-code-through-the-module-runner`, which is
 also where the handler moves to being built after the runner import
 (RFC § "Phase 0 findings", point 1).
+
+## Notes
+
+If RFC open question 1 is ruled no, this story is narrowed to its first
+criterion, creating the package, at about 100 lines: `trailsPlugin` and
+`DevServer` stay in trailties as test infrastructure, and the package holds
+the import-graph plugin only (RFC § "What each ruling changes").

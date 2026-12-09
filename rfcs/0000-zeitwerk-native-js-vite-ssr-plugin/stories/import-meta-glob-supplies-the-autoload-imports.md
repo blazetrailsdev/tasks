@@ -5,7 +5,7 @@ updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: graph
 packages: ["zeitwerk", "ruby-compat", "trails-tsc"]
-deps: ["plugin-loads-app-code-through-the-module-runner"]
+deps: ["vite-plugin-trails-package-promotes-trails-plugin"]
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -58,7 +58,11 @@ Vite re-evaluates it when a matching file is added or removed.
 - [ ] Under vitest with the plugin and with no `importer` set,
       `TopLevel.Post === (await import("../app/models/post.ts")).Post`, and an
       initializer that imports an app module by its `.js` specifier boots.
-- [ ] A file added while the server runs is in the table on the next reload.
+- [ ] The virtual module and the `transform` need no dev server: they work
+      wherever the plugin is in a Vite or vitest config. This story does not
+      load an application through the module runner; that is
+      `plugin-loads-app-code-through-the-module-runner`, which depends on
+      this one so that the table and its fallback exist first.
 - [ ] Under plain Node, with no plugin, nothing changes.
 - [ ] Zeitwerk's ported bodies and tests are not edited; the change in
       `packages/zeitwerk` is confined to `@noRailsEquivalent` members, and
@@ -66,6 +70,8 @@ Vite re-evaluates it when a matching file is added or removed.
 
 ## Notes
 
-If RFC open question 1 is ruled no, this story degrades to a vitest-only
-plugin whose virtual module sets the importer (RFC § "Alternatives
-considered"), and is re-sized to about 120.
+This story does not depend on RFC open question 1: under every answer the
+plugin supplies the imports under vitest. If question 1 is ruled no, the
+package it lives in is created by the narrowed
+`vite-plugin-trails-package-promotes-trails-plugin` (RFC § "What each ruling
+changes").

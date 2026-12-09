@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
-packages: ["trailties", "scripts"]
-deps: ["plugin-loads-app-code-through-the-module-runner"]
+packages: ["scripts"]
+deps: ["trails-new-app-runs-on-trails-server-alone"]
 deps-rfc: []
 est-loc: 60
 priority: null
@@ -39,9 +39,10 @@ is Zeitwerk" documents the boot.
       ruling, this reversal, and why.
 - [ ] `VITE_APP_ASSETS_MESSAGE` (`eslint.config.mjs:149-150`) matches the new
       section text.
-- [ ] `packages/trailties/CLAUDE.md` gains a short section on the development
-      host. The zeitwerk section's `importer` paragraph is left for
-      `environment-template-drops-the-importer-boilerplate`.
+- [ ] `packages/trailties/CLAUDE.md` § "The development host may be Vite's
+      module runner", written by
+      `plugin-loads-app-code-through-the-module-runner`, is updated to say
+      server mode is the default.
 
 ## Definition of done
 

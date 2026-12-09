@@ -36,16 +36,15 @@ carry the same lines; `examples/browser-sqlite` does not.
 
 - [ ] The template is the `Trails` import, the `application` import and
       `export default await Trails.initialize()`. `vite.config.ts.tt` adds the
-      plugin.
+      plugin with its server mode off, so it supplies the import graph under
+      vitest and changes nothing about how `trails server` runs. Turning
+      server mode on by default is
+      `trails-new-app-runs-on-trails-server-alone`.
 - [ ] The three examples drop the lines and their suites pass.
 - [ ] `packages/trailties/test/generators/app-generator.test.ts` asserts the
       new template and no longer asserts the lambdas.
-- [ ] `setLoadImporter` and `Loader#importer` are handled as RFC open question
-      5 is ruled. If deleted, their tests
-      (`packages/ruby-compat/test/load.trails.test.ts`,
-      `packages/zeitwerk/test/callbacks.trails.test.ts`) go with them.
+- [ ] `setLoadImporter` and `Loader#importer` are not deleted here. No
+      template or example sets them; the seams stay until
+      `importer-seams-are-deleted-once-trailmap-uses-the-plugin`.
 - [ ] `packages/zeitwerk/CLAUDE.md` § "`Module#autoload` is a build step" is
       rewritten where it says `trails new` sets `loader.importer`.
-- [ ] A note on RFC 0142 story `trailmap-boots-in-process-under-vitest` records
-      that its `setLoadImporter` criterion is superseded. That story's file is
-      edited by PR in the tasks repo; its status is not touched.

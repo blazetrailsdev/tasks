@@ -66,8 +66,8 @@ inflections, `collapse`, `ignore`, `do_not_eager_load`, `on_load`,
 
 **Nothing here is decided.** The direction reverses a ruling made on
 2026-11-13, and one item reverses a second. Both are open questions, listed
-first. The RFC stays `draft`, and no story is promoted, until they are ruled
-on.
+first. The RFC stays `draft`, and no story is promoted before the rulings its
+phase names (§ "Rollout").
 
 ## Open questions for the operator
 
@@ -126,8 +126,10 @@ on.
    > An ESLint `no-restricted-imports` boundary enforces this.
 
    Options: (a) yes, as proposed; (b) yes for build only, leaving development
-   on the two-process model, which keeps the importer lines needed under
-   vitest only and drops the reload work; (c) no. **Recommendation:** (a), now that
+   on the two-process model and dropping server mode and its reload work;
+   (c) no. The import graph, and with it the boilerplate, does not turn on
+   this question: Phase 1 runs under all three. § "What each ruling changes"
+   lists the stories each answer keeps. **Recommendation:** (a), now that
    `vite-ssr-runner-spike` has run with no gating point failed
    (§ "Phase 0 findings"), with open question 7 answered (c) so that a
    deployed Node application keeps loading as it does today. The costs are in
@@ -173,8 +175,12 @@ on.
 5. **`Loader#importer` and `setLoadImporter`.** Once no template sets them,
    keep them as a documented seam for a host this plugin does not cover, or
    delete them. Both are `@noRailsEquivalent PERMANENT`. **Recommendation:**
-   delete `setLoadImporter`, keep `Loader#importer` until trailmap has moved
-   to the plugin, then delete it.
+   delete both, after trailmap has moved to the plugin. trailmap's
+   `config/environment.ts` calls `setLoadImporter` (RFC 0142 story
+   `trailmap-boots-in-process-under-vitest`), so neither can go before that.
+   `environment-template-…` stops setting them and
+   `importer-seams-are-deleted-once-trailmap-uses-the-plugin` owns the move
+   and the deletion.
 
 6. **What "the ported Zeitwerk library stays untouched" covers.** The brief
    says to keep the library and its parity untouched. Two stories change
@@ -224,9 +230,9 @@ behaviour.
   take the plugin. Its value is mainly the build targets and reload; the
   boilerplate alone does not justify it.
 - **If it does not,** leave the development server as it is and take the
-  parts that stand alone: a vitest-only plugin that injects the importer
-  (about 40 lines, § "Alternatives considered"), which removes the boilerplate,
-  and the three typed-index stories.
+  parts that stand alone: the import graph under vitest, which removes the
+  boilerplate, and the three typed-index stories. Those are Phase 1 and
+  Phase 5, and neither depends on server mode (§ "What each ruling changes").
 
 The case for staying as is, which the spike has to outweigh:
 
@@ -264,7 +270,7 @@ The case against the plugin, beyond those:
 - **Boot cost is measured at one size only.** Vite transforms each
   application file on first import; an 11-file application boots about 0.3 s
   slower (§ "Phase 0 findings", point 7).
-- **It is about 6,100 lines** for something that changes nothing a user of a
+- **It is about 6,400 lines** for something that changes nothing a user of a
   production app sees.
 
 What the plugin buys: one import graph where there are five host-specific
@@ -548,7 +554,10 @@ needs two processes and a `Procfile.dev` (`web: bin/trails server`,
 ### The plugin
 
 `@blazetrails/vite-plugin-trails` (open question 4) exports `trails()`, added
-to the generated `vite.config.ts`. It does four things.
+to the generated `vite.config.ts`. It has two parts. The import graph, item 4
+below, is always on and is all the plugin does under vitest. **Server mode**,
+items 1 to 3, is an option: off until `trails-new-app-…` makes it the
+generated default (§ "Rollout"). The four things:
 
 1. **Defines a server environment** (Vite's Environment API,
    `createRunnableDevEnvironment`), whose module runner evaluates application
@@ -829,8 +838,9 @@ glob and the walk alike.
   `build --watch`, and still leaves reload on the resolve hook.
 - **A plugin that only injects the importer.** A virtual module whose body is
   the two lambdas removes the boilerplate under vitest in about forty lines.
-  It is the fallback if open question 1 is ruled no, and
-  `import-meta-glob-supplies-the-autoload-imports` degrades to it.
+  It was the fallback in an earlier draft. `import-meta-glob-…` now stands
+  without server mode and does the same job with the table, so this is not
+  needed under any ruling.
 - **Inline `@blazetrails/zeitwerk` and ruby-compat under vitest**
   (`server.deps.inline`), so their `import()` goes through Vite. Unverified;
   trailties imports zeitwerk externally, so two zeitwerk instances are likely.
@@ -887,11 +897,19 @@ glob and the walk alike.
 
 ## Rollout
 
-No story is promoted until open question 1 is ruled on. `vite-ssr-runner-spike`
-has been run ahead of that, at the operator's request; its findings are above
-and its test is unmerged. Stories are
-hand-written under `stories/` because `tasks new` refuses an un-ingested RFC.
-Every story is under the 700 ceiling.
+The plugin has two parts, and the order follows from that. The **import
+graph** (the virtual module and the injected import) needs no dev server and
+no ruling on open question 1: it is what removes the boilerplate, under
+vitest. **Server mode** (the application loaded through the module runner by
+`trails server`) is the reversal open question 1 asks about. It is opt-in
+from the story that adds it until the story that makes it the default, and
+that story depends on reload and client assets both working under it.
+
+Stories are hand-written under `stories/` because `tasks new` refuses an
+un-ingested RFC. Every story is under the 700 ceiling. No story is promoted
+before the rulings its phase names. `vite-ssr-runner-spike` was run ahead of
+that, at the operator's request; its findings are above and its test is
+unmerged.
 
 **Phase 0, evidence.**
 
@@ -900,32 +918,39 @@ Every story is under the 700 ceiling.
 | `vite-ssr-runner-spike`         | plugin     | 150     |      |
 | `boot-eager-load-cost-measured` | eager-load | 100     |      |
 
-**Phase 1, the plugin.** After open questions 1 and 4.
+**Phase 1, the import graph.** After open question 4. Does not wait for open
+question 1. The first user-visible result: the boilerplate goes.
 
-| Story                                                | Cluster   | est-loc | Deps                                                                                                                   |
-| ---------------------------------------------------- | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `vite-plugin-trails-package-promotes-trails-plugin`  | plugin    | 300     | `vite-ssr-runner-spike`                                                                                                |
-| `plugin-loads-app-code-through-the-module-runner`    | plugin    | 550     | `vite-plugin-trails-package-promotes-trails-plugin`                                                                    |
-| `plugin-serves-client-assets-from-the-trails-server` | plugin    | 300     | `plugin-loads-app-code-through-the-module-runner`, `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (0142) |
-| `claude-md-records-trails-as-a-vite-plugin`          | rails-api | 60      | `plugin-loads-app-code-through-the-module-runner`                                                                      |
+| Story                                                      | Cluster | est-loc | Deps                                                                   |
+| ---------------------------------------------------------- | ------- | ------- | ---------------------------------------------------------------------- |
+| `vite-plugin-trails-package-promotes-trails-plugin`        | plugin  | 300     | `vite-ssr-runner-spike`                                                |
+| `import-meta-glob-supplies-the-autoload-imports`           | graph   | 400     | `vite-plugin-trails-package-promotes-trails-plugin`                    |
+| `environment-template-drops-the-importer-boilerplate`      | graph   | 200     | `import-meta-glob-supplies-the-autoload-imports`                       |
+| `importer-seams-are-deleted-once-trailmap-uses-the-plugin` | graph   | 150     | `environment-template-drops-the-importer-boilerplate`; open question 5 |
 
-**Phase 2, the graph.** The first user-visible result: the boilerplate goes.
+**Phase 2, server mode, opt-in.** After open question 1. No template turns it
+on. Until `vite-hot-update-drives-the-reloader` lands, server mode runs with
+reloading off and says so.
 
-| Story                                                 | Cluster | est-loc | Deps                                              |
-| ----------------------------------------------------- | ------- | ------- | ------------------------------------------------- |
-| `import-meta-glob-supplies-the-autoload-imports`      | graph   | 400     | `plugin-loads-app-code-through-the-module-runner` |
-| `environment-template-drops-the-importer-boilerplate` | graph   | 200     | `import-meta-glob-supplies-the-autoload-imports`  |
+| Story                                                | Cluster | est-loc | Deps                                                   |
+| ---------------------------------------------------- | ------- | ------- | ------------------------------------------------------ |
+| `plugin-loads-app-code-through-the-module-runner`    | plugin  | 600     | `import-meta-glob-supplies-the-autoload-imports`       |
+| `vite-hot-update-drives-the-reloader`                | reload  | 450     | `plugin-loads-app-code-through-the-module-runner`      |
+| `plugin-serves-client-assets-from-the-trails-server` | plugin  | 400     | `plugin-loads-app-code-through-the-module-runner`      |
+| `hot-update-reloads-only-the-invalidated-constants`  | reload  | 500     | `vite-hot-update-drives-the-reloader`; open question 3 |
 
-**Phase 3, reload and the default app.**
+**Phase 3, server mode by default.** `trails-new-app-…` is the one story that
+turns server mode on in the template, and the root `CLAUDE.md` bullets are
+rewritten after it, when they are true.
 
-| Story                                               | Cluster | est-loc | Deps                                                                                        |
-| --------------------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------- |
-| `vite-hot-update-drives-the-reloader`               | reload  | 450     | `import-meta-glob-supplies-the-autoload-imports`                                            |
-| `hot-update-reloads-only-the-invalidated-constants` | reload  | 500     | `vite-hot-update-drives-the-reloader`; open question 3                                      |
-| `trails-new-app-runs-on-trails-server-alone`        | plugin  | 400     | `vite-hot-update-drives-the-reloader`, `plugin-serves-client-assets-from-the-trails-server` |
+| Story                                        | Cluster   | est-loc | Deps                                                                                        |
+| -------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------- |
+| `trails-new-app-runs-on-trails-server-alone` | plugin    | 400     | `vite-hot-update-drives-the-reloader`, `plugin-serves-client-assets-from-the-trails-server` |
+| `claude-md-records-trails-as-a-vite-plugin`  | rails-api | 60      | `trails-new-app-runs-on-trails-server-alone`                                                |
 
-**Phase 4, build.** Open question 7 decides whether the `node` target
-reaches the generated `Dockerfile`.
+**Phase 4, build.** Depends on the import graph, not on server mode. Open
+question 7 decides whether the `node` target reaches the generated
+`Dockerfile`.
 
 | Story                                  | Cluster | est-loc | Deps                                             |
 | -------------------------------------- | ------- | ------- | ------------------------------------------------ |
@@ -933,40 +958,61 @@ reaches the generated `Dockerfile`.
 | `vite-build-worker-and-lambda-targets` | build   | 400     | `vite-build-emits-a-node-server-entry`           |
 | `vite-build-electron-target`           | build   | 250     | `vite-build-emits-a-node-server-entry`           |
 
-**Phase 5, the typed index.** `const-get-…` depends on nothing here and may
-land at any time.
+**Phase 5, the typed index.** No story here depends on the plugin.
 
-| Story                                                    | Cluster     | est-loc | Deps                                              |
-| -------------------------------------------------------- | ----------- | ------- | ------------------------------------------------- |
-| `const-get-on-top-level-is-typed-by-the-constant-table`  | typed-index | 120     |                                                   |
-| `generated-app-sees-a-live-constant-table`               | typed-index | 200     | `plugin-loads-app-code-through-the-module-runner` |
-| `association-targets-resolve-through-the-constant-table` | typed-index | 400     | `generated-app-sees-a-live-constant-table`        |
+| Story                                                    | Cluster     | est-loc | Deps                                       |
+| -------------------------------------------------------- | ----------- | ------- | ------------------------------------------ |
+| `const-get-on-top-level-is-typed-by-the-constant-table`  | typed-index | 120     |                                            |
+| `generated-app-sees-a-live-constant-table`               | typed-index | 200     |                                            |
+| `association-targets-resolve-through-the-constant-table` | typed-index | 400     | `generated-app-sees-a-live-constant-table` |
 
 **Phase 6, held by rulings.**
 
-| Story                                               | Cluster    | est-loc | Deps                                                                                                         |
-| --------------------------------------------------- | ---------- | ------- | ------------------------------------------------------------------------------------------------------------ |
-| `zeitwerk-integration-suite-runs-under-the-plugin`  | rails-api  | 300     | `vite-hot-update-drives-the-reloader`                                                                        |
-| `non-eager-boot-loads-on-demand-through-the-runner` | eager-load | 600     | `boot-eager-load-cost-measured`, `non-eager-boot-defers-autoload-to-first-reference` (0142); open question 2 |
+| Story                                               | Cluster    | est-loc | Deps                                             |
+| --------------------------------------------------- | ---------- | ------- | ------------------------------------------------ |
+| `zeitwerk-integration-suite-runs-under-the-plugin`  | rails-api  | 300     | `vite-hot-update-drives-the-reloader`            |
+| `non-eager-boot-loads-on-demand-through-the-runner` | eager-load | 600     | `boot-eager-load-cost-measured`; open question 2 |
 
-Total: about 6,100 lines over 19 stories.
+Total: about 6,400 lines over 20 stories.
+
+### What each ruling changes
+
+Open question 1 has three answers, and the story graph is written for (a).
+Under the others:
+
+| Story                                                                                                                   | (a) yes                 | (b) build only                                                                                 | (c) no                                            |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `vite-plugin-trails-package-promotes-trails-plugin`                                                                     | as written              | as written                                                                                     | narrowed to creating the package, about 100 lines |
+| `import-meta-glob-…`, `environment-template-…`, `importer-seams-…`                                                      | as written              | as written                                                                                     | as written                                        |
+| `plugin-loads-…`, `vite-hot-update-…`, `plugin-serves-client-assets-…`, `trails-new-app-…`, `hot-update-reloads-only-…` | as written              | closed `FALSIFIED:`                                                                            | closed `FALSIFIED:`                               |
+| `claude-md-records-…`                                                                                                   | as written              | narrowed to the boundary bullet; its dependency becomes `vite-build-emits-a-node-server-entry` | closed `FALSIFIED:`                               |
+| `vite-build-…` (three stories)                                                                                          | as written              | as written                                                                                     | closed `FALSIFIED:`                               |
+| `zeitwerk-integration-suite-…`                                                                                          | as written              | runs under vitest's graph; its dependency becomes `import-meta-glob-…`                         | the same as (b)                                   |
+| typed index (three stories), `boot-eager-load-cost-measured`                                                            | as written              | as written                                                                                     | as written                                        |
+| `non-eager-boot-loads-on-demand-…`                                                                                      | follows open question 2 | follows open question 2                                                                        | follows open question 2                           |
+
+So "no" leaves about 2,000 lines: the narrowed package, the import graph
+under vitest, the seam deletion, the typed index, the integration suite and
+the measurement.
 
 ### Existing stories this RFC touches
 
-None is moved or edited by this PR.
+None is moved or edited by this PR. Where a row says a story is superseded,
+narrowed or absorbed, that is reported to the operator; no story here changes
+another story's status.
 
-| Story (RFC)                                                                                                                   | Status | Relation                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------- |
-| `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (0142)                                                           | draft  | Dependency of `plugin-serves-client-assets-from-the-trails-server`                    |
-| `non-eager-boot-defers-autoload-to-first-reference` (0142)                                                                    | draft  | Is open question 2; dependency of `non-eager-boot-loads-on-demand-through-the-runner` |
-| `trailmap-boots-in-process-under-vitest` (0142)                                                                               | draft  | Its `setLoadImporter` criterion is superseded if open question 1 is yes               |
-| `package-engine-models-reload` (0142)                                                                                         | draft  | Unchanged; external files are outside the runner                                      |
-| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0142)                                                        | draft  | Moot if the default app has no `Procfile.dev`                                         |
-| `chatter-example-typechecks-clean` (0142)                                                                                     | draft  | Edits a `Procfile` this RFC removes                                                   |
-| `zeitwerk-push-dir-inside-configure-block` (0248)                                                                             | ready  | Unrelated mechanism; same test file as the integration-suite story                    |
-| `vite-trails-dev-server-topology` (0235), `vite-dev-server-is-a-rackup-handler` (0217)                                        | done   | The topology this reverses, and the handler it reuses                                 |
-| `zeitwerk-seats-a-second-module-instance-under-vitest` (0142), `rfc-0213-records-loader-importer` (0213)                      | done   | Introduced `Loader#importer`; this retires its use                                    |
-| `trails-build-writes-an-entry-that-installs-the-autoload-imports`, `trails-build-installs-config-file-imports-for-aot` (0142) | done   | The build artifacts the server build embeds                                           |
+| Story (RFC)                                                                                                                   | Status | Relation                                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (0142)                                                           | draft  | Its server-mode case is absorbed by `plugin-serves-client-assets-…`; not a dependency                                        |
+| `non-eager-boot-defers-autoload-to-first-reference` (0142)                                                                    | draft  | Holds open question 2 and the parked tests; superseded by `non-eager-boot-loads-on-demand-…` under (b)/(c); not a dependency |
+| `trailmap-boots-in-process-under-vitest` (0142)                                                                               | draft  | Its `setLoadImporter` criterion is replaced by `importer-seams-are-deleted-…`                                                |
+| `package-engine-models-reload` (0142)                                                                                         | draft  | Unchanged; external files are outside the runner                                                                             |
+| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0142)                                                        | draft  | Moot if the default app has no `Procfile.dev`                                                                                |
+| `chatter-example-typechecks-clean` (0142)                                                                                     | draft  | Edits a `Procfile` this RFC removes                                                                                          |
+| `zeitwerk-push-dir-inside-configure-block` (0248)                                                                             | ready  | Unrelated mechanism; same test file as the integration-suite story                                                           |
+| `vite-trails-dev-server-topology` (0235), `vite-dev-server-is-a-rackup-handler` (0217)                                        | done   | The topology this reverses, and the handler it reuses                                                                        |
+| `zeitwerk-seats-a-second-module-instance-under-vitest` (0142), `rfc-0213-records-loader-importer` (0213)                      | done   | Introduced `Loader#importer`; this retires its use                                                                           |
+| `trails-build-writes-an-entry-that-installs-the-autoload-imports`, `trails-build-installs-config-file-imports-for-aot` (0142) | done   | The build artifacts the server build embeds                                                                                  |
 
 ## Verification
 
@@ -1005,3 +1051,9 @@ None is moved or edited by this PR.
   (default deploy) and 8 (type check in development); folded the spike's
   findings into § "Design", § "Risks" and six stories; explained the second
   reload the spike observed.
+- 2026-12-08: review of a4d303b56. The import graph now lands before server
+  mode, which is opt-in until `trails-new-app-…`; the CLAUDE.md story follows
+  that one; the two RFC 0142 dependencies are dropped and their cases
+  absorbed; § "What each ruling changes" added; the spike story's criteria
+  match what was run; `importer-seams-are-deleted-once-trailmap-uses-the-plugin`
+  added for open question 5.

@@ -38,12 +38,17 @@ the RFC README, and a no on any of the first four is reported to the operator
 before another story starts.
 
 - [ ] `config/environment.ts`, loaded with the server environment's
-      `runner.import`, boots the application and a request through
-      `trailsPlugin`'s middleware answers 200.
+      `runner.import`, boots the application, and a request through rackup's
+      Node handler mounted on the Vite server's middleware stack, the
+      `handler.service(req, res)` middleware `trailsPlugin` mounts, answers 200. `trailsPlugin` itself takes an application that has already
+      booted, so the spike cannot go through it; changing that is
+      `plugin-loads-app-code-through-the-module-runner`.
 - [ ] Identity: `Trails`, `TopLevel` and `Registry` seen from inside the
-      runner are the objects the test process holds, for a package installed
-      in `node_modules` and for a workspace-linked one. Record the `external`
-      setting that achieves it.
+      runner are the objects the test process holds, for the workspace-linked
+      packages and for one installed dependency. Record the `external`
+      setting that achieves it. An installed `@blazetrails/*` package needs
+      the registry, so that run is by hand and its result is recorded in the
+      RFC README, not asserted by the test.
 - [ ] A changed file under `app/models` does not make Vite re-run the entry.
       Record whether that takes a `hotUpdate` hook returning an empty list, a
       runner created with `hmr: false`, or something else.
@@ -56,9 +61,10 @@ before another story starts.
 - [ ] The same plugin, in a vitest config, makes a virtual module available to
       a test file.
 - [ ] Reported, not gated: cold boot time through the runner against plain
-      Node for `examples/twitter-clone`, and whether Vite owning the HTTP
-      server or running in middleware mode behind rackup's Node handler suits
-      `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` better.
+      Node for `examples/twitter-clone`, and which HTTP embedding the spike
+      used. The choice between Vite owning the server and middleware mode
+      behind rackup's Node handler needs the client HMR socket, and is made
+      in `plugin-serves-client-assets-from-the-trails-server`.
 
 ## Definition of done
 

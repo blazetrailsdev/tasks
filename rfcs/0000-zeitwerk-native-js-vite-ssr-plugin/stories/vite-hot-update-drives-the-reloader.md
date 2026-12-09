@@ -5,7 +5,7 @@ updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: reload
 packages: ["trailties", "zeitwerk", "activesupport"]
-deps: ["import-meta-glob-supplies-the-autoload-imports"]
+deps: ["plugin-loads-app-code-through-the-module-runner"]
 deps-rfc: []
 est-loc: 450
 priority: null
@@ -59,6 +59,10 @@ records are never evicted (RFC 0213 § "Reload").
 - [ ] A changed initializer or `config/application.ts` does not reload, as in
       Rails.
 - [ ] Vite does not re-run `config/environment`.
+- [ ] Server mode turns reloading back on; the restart notice from
+      `plugin-loads-app-code-through-the-module-runner` is removed.
+- [ ] A file added while the server runs is in the glob table on the next
+      reload.
 - [ ] The test starts a Vite server from a vitest file, edits a model, and
       issues two requests.
 - [ ] Plain-Node hosts are unchanged: a console `reload!` still reloads by

@@ -52,3 +52,8 @@ and runs against a Node-loaded app.
 
 `zeitwerk-push-dir-inside-configure-block` (RFC 0248, ready) edits the same
 test file for an unrelated reason.
+
+Under a ruling on RFC open question 1 other than (a) there is no server mode.
+The suite then runs once more under vitest with the plugin's import graph, and
+this story's dependency becomes `import-meta-glob-supplies-the-autoload-imports`
+(RFC § "What each ruling changes").

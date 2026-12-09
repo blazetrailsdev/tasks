@@ -5,9 +5,9 @@ updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["trailties", "rackup"]
-deps: ["vite-plugin-trails-package-promotes-trails-plugin"]
+deps: ["import-meta-glob-supplies-the-autoload-imports"]
 deps-rfc: []
-est-loc: 550
+est-loc: 600
 priority: null
 pr: null
 claim: null
@@ -51,11 +51,26 @@ the server environment's runner. `vite-ssr-runner-spike` settles the
       does not import the application through Node before the handler runs.
       The place Rails `require`s `APP_PATH` keeps its position in
       `ServerCommand#perform`; the arm that defers it carries an
-      `@inventedArm … — PERMANENT` receipt citing the root `CLAUDE.md`
-      section `claude-md-records-trails-as-a-vite-plugin` writes.
+      `@inventedArm … — PERMANENT` receipt citing a new section of
+      `packages/trailties/CLAUDE.md`, "The development host may be Vite's
+      module runner", which this story writes with the ruling's date. The
+      root `CLAUDE.md` bullets on `trails server` are not touched here; they
+      stay true until `trails-new-app-runs-on-trails-server-alone`.
 - [ ] `Rackup::Handler.default` (`packages/rackup/lib/handler.ts:89-99`) is not
-      edited. Development selects `vite` through the server command's own
-      default, and `-u node` serves with no Vite process or import.
+      edited. Server mode is opt-in in this story: `trails server` selects
+      `vite` only where the application's `vite.config.ts` turns the plugin's
+      server mode on, and no template does. `-u node` serves with no Vite
+      process or import.
+- [ ] The loader and by-path loads go through the path-keyed table from
+      `import-meta-glob-supplies-the-autoload-imports`, with its fallback to
+      the host's `import`, so a package engine's models eager load
+      (`ActionMailbox::InboundEmail`). An application that still sets
+      `loader.importer` itself, as older templates do, boots the same way: the
+      plugin's table takes precedence over it in server mode.
+- [ ] Until `vite-hot-update-drives-the-reloader` lands, server mode runs
+      with reloading off: `config.enableReloading` is false under it, and a
+      changed file under an autoload root logs once that a restart is needed.
+      No reload runs half-way through the Node resolve hook.
 - [ ] `-p`, `-b`, `-e` and `--pid` behave as they do under the node handler;
       `trails server -e production` never imports the plugin.
 - [ ] A WebSocket upgrade that is not `vite-hmr` still reaches the Rack

@@ -5,7 +5,7 @@ updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: eager-load
 packages: ["trailties", "zeitwerk", "activerecord", "actionpack"]
-deps: ["boot-eager-load-cost-measured", "non-eager-boot-defers-autoload-to-first-reference"]
+deps: ["boot-eager-load-cost-measured"]
 deps-rfc: []
 est-loc: 600
 priority: null
@@ -19,8 +19,16 @@ closed-reason: null
 ## Context
 
 Not to be started unless RFC open question 2 is ruled (b) or (c). Under (a)
-this story closes `FALSIFIED:` and the parked tests become `PERMANENT-SKIP:`
-through its dependency.
+this story closes `FALSIFIED:`, and RFC 0142 story
+`non-eager-boot-defers-autoload-to-first-reference` re-parks the four tests
+`PERMANENT-SKIP:`.
+
+That 0142 story is not a dependency. Its criteria are the operator decision
+and "if the boot is converged, the four tests pass unmodified", and making
+them pass is this story's work, so neither could finish first. Under (b) or
+(c) the ruling meets its first criterion and this story takes over its
+second; it is reported to the operator to be closed as superseded by this
+one. This story does not change its status.
 
 `packages/trailties/CLAUDE.md` § "The application loader is Zeitwerk" rules
 that both setup initializers end in an awaited `eagerLoad`, "whatever

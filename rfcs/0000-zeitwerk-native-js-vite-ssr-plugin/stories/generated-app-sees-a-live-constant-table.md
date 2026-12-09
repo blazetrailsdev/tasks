@@ -5,7 +5,7 @@ updated: 2026-12-08
 rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
 packages: ["trailties", "zeitwerk", "trails-tsc"]
-deps: ["plugin-loads-app-code-through-the-module-runner"]
+deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
@@ -35,11 +35,16 @@ closed-reason: null
 
 - [ ] `tsconfig.json.tt` includes `.trails/autoload/*/constants.generated.d.ts`,
       and the examples follow.
-- [ ] The plugin writes the file when the server starts and when a file under
-      an autoload root is added, removed or renamed. It writes only when the
-      content differs, so the editor's language service is not restarted on
-      every reload.
-- [ ] In a fresh `trails new` app, after `bin/trails server` has started once,
+- [ ] `bin/trails build --watch` rewrites the file when a file under an
+      autoload root is added, removed or renamed, where it writes it once at
+      start now. It writes only when the content differs, so the editor's
+      language service is not restarted on every change. This needs no
+      plugin, so the story stands under any ruling on RFC open question 1.
+- [ ] Where the plugin's server mode is on, the server does the same from
+      its own watcher, through the same function. That criterion is skipped,
+      and said to be, if this story lands before
+      `plugin-loads-app-code-through-the-module-runner`.
+- [ ] In a fresh `trails new` app, after `bin/trails build` has run once,
       `constantize("Post")` type-checks as `typeof Post` in the editor and
       under `bin/trails build`, with no hand edit.
 - [ ] A namespace row keeps its `object` type (`manifest.ts:148`).
