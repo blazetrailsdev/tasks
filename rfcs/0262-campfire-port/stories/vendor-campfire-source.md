@@ -1,7 +1,7 @@
 ---
 title: "Vendor Campfire v1.5.13 for the example port"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [scripts]

@@ -1,6 +1,6 @@
 ---
 title: "DeviseController and DeviseHelper derive top-level constant names"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null

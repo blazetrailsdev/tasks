@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: Stimulus controllers, helpers and initializers on Vite"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, stimulus, turbo, vite-trails]

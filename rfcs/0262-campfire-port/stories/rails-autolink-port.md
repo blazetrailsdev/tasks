@@ -1,7 +1,7 @@
 ---
 title: "autolink: port rails_autolink"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: [autolink]

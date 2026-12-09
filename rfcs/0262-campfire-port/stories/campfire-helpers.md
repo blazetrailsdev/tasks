@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: helpers with their tests"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actionview]

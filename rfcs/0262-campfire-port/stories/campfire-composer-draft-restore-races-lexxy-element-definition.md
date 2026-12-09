@@ -1,7 +1,7 @@
 ---
 title: "campfire-composer-draft-restore-races-lexxy-element-definition"
-status: draft
-updated: 2026-12-07
+status: done
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#10888
 claim: null
 assignee: null
 blocked-by: null
