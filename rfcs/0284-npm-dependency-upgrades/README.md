@@ -1,6 +1,6 @@
 ---
 rfc: "0284-npm-dependency-upgrades"
-title: "npm dependency upgrades: the majors and held-back bumps the 2026-12-08 sweep left"
+title: "Dependency upgrades: the bumps the 2026-12-08 npm sweep left, and a plan to automate npm and upstream Ruby upgrades"
 status: draft
 created: 2026-12-08
 updated: 2026-12-08
@@ -23,6 +23,7 @@ clusters:
   - website
   - runtime-libs
   - rails-line
+  - automation
 ---
 
 # RFC 0284 — npm dependency upgrades
@@ -32,7 +33,9 @@ clusters:
 On 2026-12-08 `pnpm outdated -r` listed 67 outdated npm dependencies across the
 trails workspace. One sweep PR (trails#11286) moved everything that was safe to move
 together. This RFC holds the eight upgrades that were not: each needs code
-changes, a decision, or a tree-wide mechanical commit of its own.
+changes, a decision, or a tree-wide mechanical commit of its own. It also
+commissions a plan for automating upgrades on both sides of the port: the npm
+dependencies, and the upstream Ruby sources trails mirrors.
 
 ## Motivation
 
@@ -61,7 +64,7 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
   `@noble/hashes` 2.5, tinyglobby 0.2.17, eslint 10.16, typescript-eslint 8.75,
   `@vitest/eslint-plugin`, eslint-config-prettier, ajv, `@sinonjs/fake-timers`,
   playwright and playwright-core 1.65.2, esbuild 0.28.2 in two examples, svelte,
-  tailwind, typedoc, monaco-editor, the fontsource fonts, trix 2.1.20 in
+  tailwind, monaco-editor, the fontsource fonts, trix 2.1.20 in
   actiontext, electron, wrangler, and the expo 58.0.x and react patch releases.
 - Majors that needed no code change: `@types/node` 26 (the engine floor is
   already Node 26), `@types/better-sqlite3` 9, lint-staged 17, marked 18 in
@@ -83,6 +86,7 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
 | `image-processing-vips-option-table-on-wasm-vips-0-0-20` | runtime-libs | 1 failing test; exact peer pin                              |
 | `activestorage-gcs-service-on-google-cloud-storage-9`    | runtime-libs | a major on a published peer range                           |
 | `rails-npm-companions-move-to-8-1-with-the-flip`         | rails-line   | `@rails/*` pins follow the vendored Rails ref               |
+| `plan-upgrade-automation-for-npm-and-upstream-ruby`      | automation   | the plan this RFC commissions; it files its own stories     |
 
 ### Rules for an upgrade PR
 
@@ -96,6 +100,47 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
   breaks the port, narrow the range in the same PR that discovers it and file
   the adaptation here.
 
+### Automation: a plan for npm and for upstream Ruby
+
+Both kinds of upgrade are found by hand today, and both sat unnoticed until
+someone looked.
+
+- **npm.** `.github/dependabot.yml` opens npm PRs for security advisories only
+  (`open-pull-requests-limit: 0`) and ignores the three `typescript` entries.
+  Nothing reports ordinary drift; this RFC exists because a manual
+  `pnpm outdated -r` found 67 entries.
+- **Upstream Ruby.** `vendor/sources.ts` pins about 160 sources (Rails, the
+  gems it locks, MRI) to exact refs. A bump is a manual procedure,
+  `vendor/README.md` § "Upgrading a source": `pnpm vendor:fetch --source --ref`,
+  `pnpm parity:bump:dry-run`, the flip, then `pnpm parity:bump:stories` to
+  generate the burn-down. Nothing watches upstream for a new tag, and nothing
+  runs the dry-run until a person decides to. The `rails-8-1-upgrade-workflow`
+  RFC found sixteen gem sources behind the 8.1 lock by reading a `Gemfile.lock`.
+
+Story `plan-upgrade-automation-for-npm-and-upstream-ruby` writes the plan into
+this section and files the stories that build it. The plan answers, for each
+side:
+
+1. **Detection.** What notices a new version, and how often: a scheduled
+   workflow, dependabot or Renovate version updates for npm, a tag watcher over
+   `vendor/sources.ts` origins for Ruby.
+2. **Triage without a person.** Which bumps are applied automatically. For npm
+   the sweep suggests a rule: in-range and patch bumps that pass CI open one
+   grouped PR; a bump that fails CI or changes a published range is filed as a
+   story with the failing output. For Ruby: the dry-run report sizes the bump,
+   and a source whose report is empty flips without a burn-down.
+3. **What a bot may not do.** Widen a published range past what CI installs,
+   reseed a ratchet, add a bump-ledger row by hand, or re-pin a body nobody
+   re-read (`vendor/README.md`); a major on a published peer range stays a
+   human-approved story.
+4. **Where the output goes.** One grouped PR per cadence, or stories in a
+   standing RFC, and how duplicates of an already-filed story are avoided.
+5. **Coupled pins.** `@rails/*` npm packages follow the vendored Rails ref,
+   `@37signals/lexxy` and lexxy's `trix` follow `vendor/lexxy`, and the
+   `typescript` aliases follow the `typescript-7-ground-floor` RFC. The
+   automation must move each pair together or leave both.
+6. **Cost.** CI minutes per cadence, and the PR volume the review loop absorbs.
+
 ## Non-goals
 
 - **`typescript`, `typescript-5`, `typescript-6`:** owned by the
@@ -107,8 +152,6 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
 - **expo 58.1 in `examples/react-native-notes`:** an Expo SDK minor moves its
   companion packages together; the example stays on its `~58.0` line until
   someone works on it.
-- **Turning dependabot version updates on:** a separate decision about PR
-  volume; this RFC is the one-off backlog.
 
 ## Alternatives considered
 
@@ -128,6 +171,8 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
    `website-moves-to-sveltekit-3-and-shiki-4`, which needs its vite.
 3. `prettier-3-10-reformats-the-tree`, when the open-PR queue is short.
 4. `rails-npm-companions-move-to-8-1-with-the-flip`, after the Rails 8.1 flip.
+5. `plan-upgrade-automation-for-npm-and-upstream-ruby`, independent of the
+   rest; the stories it files join this RFC.
 
 ## Verification
 
@@ -143,6 +188,11 @@ reports no issue (today: `vite` 6.4.6 against actionpack's `>=7.0.0`, and
 2. **Is this RFC activated now?** It is filed `draft` so the operator chooses
    when agents start on toolchain majors: `pnpm tasks rfc-status <this rfc> active`.
 
+3. **Which tool detects npm drift, and what watches upstream Ruby tags?**
+   Deferred to story `plan-upgrade-automation-for-npm-and-upstream-ruby`.
+
 ## Changelog
 
 - 2026-12-08: initial RFC, filed from the dependency sweep
+- 2026-12-08: added the automation plan for npm and upstream Ruby upgrades;
+  typedoc 0.28.20 joined the website story (its plugin guards 0.28.18)
