@@ -38,7 +38,7 @@ existing gate module's behaviour, a CI step command, or any printed summary line
 
 ## Definition of done
 
-A baseline measured on a loaded host (another full suite running) does not close this story; the PR body states the load average at measurement time.
+The script and a first `baseline.json` land, with the load average at measurement time recorded in the file and stated in the PR body. The shared agent host is always loaded, so its numbers are a reference, not the comparison point: the baselines the cutover criteria compare against (RFC § "Side-by-side build, then cutover") are measured on the rig.
 
 ## Notes
 
