@@ -42,16 +42,18 @@ dependencies, and the upstream Ruby sources trails mirrors.
 
 Dependabot's npm entry is security-only (`open-pull-requests-limit: 0` in
 `.github/dependabot.yml`), so version drift accumulates until someone sweeps.
-The sweep found two cases where a published manifest's range already admitted a
+The sweep found three cases where a published manifest's range already admitted a
 version that breaks the port, so a fresh install of the published package got
 code CI never tested:
 
 - `@blazetrails/nokogiri` declared `parse5 ^8.0.0`; parse5 8.1.1 fails 20 HTML5
   tests through `gumbo.ts`'s tokenizer hooks.
+- `@blazetrails/mysql2` and `@blazetrails/activerecord` declared the peer
+  `mysql2 ^3.18.2`; 3.26.1 fails two MariaDB tests.
 - `@blazetrails/actioncable` declared `websocket-driver >=0.7.4`; 0.8.3 rejects
   the versionless handshake Rails' own client-socket test sends.
 
-The sweep narrowed both ranges to what CI tests. Widening them again is work
+The sweep narrowed all three ranges to what CI tests. Widening them again is work
 this RFC tracks.
 
 ## Design
@@ -61,7 +63,7 @@ this RFC tracks.
 Moved, with build, typecheck, examples typecheck and targeted tests green:
 
 - Minor and patch: the AWS SDK trio (3.1186.0), better-sqlite3 13.2, pg 8.23,
-  mysql2 3.26, ioredis 6.1, nodemailer 10.6, smtp-server, yaml 2.9,
+  ioredis 6.1, nodemailer 10.6, smtp-server, yaml 2.9,
   `@noble/hashes` 2.5, tinyglobby 0.2.17, eslint 10.16, typescript-eslint 8.75,
   `@vitest/eslint-plugin`, eslint-config-prettier, ajv, `@sinonjs/fake-timers`,
   playwright and playwright-core 1.65.2 (every importer but `packages/website`,
@@ -87,6 +89,7 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
 | `nokogiri-gumbo-tokenizer-hooks-on-parse5-8-1`                 | runtime-libs | 20 failing tests; range narrowed to `~8.0.0`                         |
 | `actioncable-client-socket-on-websocket-driver-0-8`            | runtime-libs | 2 failing tests and a decision; range narrowed to `^0.7.4`           |
 | `image-processing-vips-option-table-on-wasm-vips-0-0-20`       | runtime-libs | 1 failing test; exact peer pin                                       |
+| `mysql2-gem-port-on-npm-mysql2-3-26`                           | runtime-libs | 2 failing MariaDB tests; range narrowed to `>=3.18.2 <3.20.0`        |
 | `activestorage-gcs-service-on-google-cloud-storage-9`          | runtime-libs | a major on a published peer range                                    |
 | `rails-npm-companions-move-to-8-1-with-the-flip`               | rails-line   | `@rails/*` pins follow the vendored Rails ref                        |
 | `plan-upgrade-automation-for-npm-and-upstream-ruby`            | automation   | the plan this RFC commissions; it files its own stories              |
@@ -204,3 +207,4 @@ reports no issue (today: `vite` 6.4.6 against actionpack's `>=7.0.0`, and
   from the review of trails#11286
 - 2026-12-08: added `website-playground-webkit-smoke-on-playwright-1-65`; the
   website's playwright is held at 1.60.0
+- 2026-12-08: added `mysql2-gem-port-on-npm-mysql2-3-26`; mysql2 is held below 3.20
