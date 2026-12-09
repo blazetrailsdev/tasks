@@ -23,6 +23,11 @@ rememberable (56), scoped_views (19), responder (35)}.rb`. `Responder`
 subclasses `ActionController::Responder` (responders). Test
 `test/controllers/url_helpers_test.rb` (67).
 
+`test/controllers/url_helpers_test.rb` moved to
+`devise-controllers-helpers-and-url-helpers-tests`: it is a
+`Devise::ControllerTestCase` test, which sits on `Devise::Test::ControllerHelpers`
+(`devise-test-helpers`), and that story depends on this one.
+
 ## Acceptance criteria
 
-- Five files ported; test passes.
+- Five files ported, covered by `*.trails.test.ts` files beside them.

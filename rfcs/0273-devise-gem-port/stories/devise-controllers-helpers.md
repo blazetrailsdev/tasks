@@ -23,9 +23,14 @@ generates `authenticate_user!`, `current_user`, `user_signed_in?`,
 `user_session`), `sign_in_out.rb` (106). Test
 `test/controllers/helpers_test.rb` (338).
 
+`test/controllers/helpers_test.rb` moved to
+`devise-controllers-helpers-and-url-helpers-tests`: it is a
+`Devise::ControllerTestCase` test, which sits on `Devise::Test::ControllerHelpers`
+(`devise-test-helpers`), and that story depends on this one.
+
 ## Acceptance criteria
 
 - Both modules ported; generated helpers use Node casing
   (follow `docs/ruby-ts-conventions.md` for `!`
   and `?`).
-- Test passes.
+- The modules are covered by `packages/devise/test/controllers/helpers.trails.test.ts`.
