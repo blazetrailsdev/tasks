@@ -2,7 +2,7 @@
 title: "Loader#importer and setLoadImporter are deleted once trailmap loads through the plugin"
 status: draft
 updated: 2026-12-08
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: graph
 packages: ["zeitwerk", "ruby-compat", "trailties"]
 deps: ["environment-template-drops-the-importer-boilerplate"]

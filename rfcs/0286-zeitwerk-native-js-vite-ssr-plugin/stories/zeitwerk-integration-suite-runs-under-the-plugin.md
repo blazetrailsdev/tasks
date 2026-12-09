@@ -2,7 +2,7 @@
 title: "The Rails-facing autoloader API is held under the plugin by the zeitwerk-integration suite"
 status: draft
 updated: 2026-12-08
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
 packages: ["trailties"]
 deps: ["vite-hot-update-drives-the-reloader"]

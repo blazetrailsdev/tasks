@@ -1,5 +1,5 @@
 ---
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 title: "Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload"
 status: draft
 created: 2026-12-08
@@ -34,10 +34,7 @@ related-rfcs:
   - "0142-trailties-surfaced-deviations"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number at merge. -->
-
-# RFC — Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload
+# RFC 0286 — Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload
 
 ## Summary
 

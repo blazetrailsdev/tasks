@@ -2,7 +2,7 @@
 title: "Reload only the constants whose modules Vite invalidated"
 status: draft
 updated: 2026-12-08
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: reload
 packages: ["trailties", "zeitwerk", "activerecord", "actionpack"]
 deps: ["vite-hot-update-drives-the-reloader"]

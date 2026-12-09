@@ -2,7 +2,7 @@
 title: "vite build emits client assets and a Node server entry that runs without Vite"
 status: draft
 updated: 2026-12-08
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
 packages: ["trails-tsc", "trailties", "vite-assets"]
 deps: ["import-meta-glob-supplies-the-autoload-imports"]

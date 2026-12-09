@@ -2,7 +2,7 @@
 title: "A generated app type-checks against a constant table that follows the file tree"
 status: draft
 updated: 2026-12-08
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
 packages: ["trailties", "zeitwerk", "trails-tsc"]
 deps: []

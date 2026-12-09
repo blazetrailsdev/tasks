@@ -2,7 +2,7 @@
 title: "A Vite hot update drives the reloader, and module invalidation replaces the ?zeitwerk=N re-import"
 status: draft
 updated: 2026-12-08
-rfc: "0000-zeitwerk-native-js-vite-ssr-plugin"
+rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: reload
 packages: ["trailties", "zeitwerk", "activesupport"]
 deps: ["plugin-loads-app-code-through-the-module-runner"]
