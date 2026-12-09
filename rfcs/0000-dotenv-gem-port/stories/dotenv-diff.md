@@ -48,13 +48,13 @@ changed", five `it { … }` each over `added`, `removed`, `changed`, `any?` and
       it), and `pnpm parity:api:predicates` is green.
 - [ ] The spec's states use integer values (`{"A" => 1}`); the port accepts
       them without a cast in the test.
-- [ ] All 20 examples are in `test/diff.test.ts` and `pnpm parity:test`
+- [ ] All 20 examples are in `test/dotenv/diff-spec.test.ts` and `pnpm parity:test`
       credits them under the names `extract-ruby-tests.rb:851` gives a
       description-less example.
 
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/diff.test.ts
+pnpm vitest run packages/dotenv/test/dotenv/diff-spec.test.ts
 pnpm parity:changed
 ```

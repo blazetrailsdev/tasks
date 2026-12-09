@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC open question 6, which must be answered before this story is claimed.
+RFC open question 4, which must be answered before this story is claimed.
 `Dotenv::FormatError < SyntaxError`
 (`vendor/dotenv/v3.2.0/lib/dotenv/parser.rb:6`). In Ruby `SyntaxError` is a
 `ScriptError`, which is an `Exception` and not a `StandardError`

@@ -24,7 +24,7 @@ RFC §5. `vendor/dotenv/v3.2.0/lib/dotenv/parser.rb:1-109` and
 The class:
 
 - `FormatError < SyntaxError` (`:6`), over the class
-  `ruby-compat-script-error-and-syntax-error` adds (open question 6).
+  `ruby-compat-script-error-and-syntax-error` adds (open question 4).
 - `@substitutions` and its `attr_reader`, and `Parser.call(...)`, which is
   `new(...).call` (`:11-14`, `:38-44`).
 - `LINE` (`:16-34`) and `QUOTED_STRING` (`:36`, `/m`).
@@ -96,7 +96,7 @@ existing value for redefined variable.
       spec's three line-break examples.
 - [ ] `existing?` exempts `DOTENV_LINEBREAK_MODE` and reads `ENV` with
       `Object.hasOwn`.
-- [ ] All 58 examples are ported to `test/parser.test.ts` with their names
+- [ ] All 58 examples are ported to `test/dotenv/parser-spec.test.ts` with their names
       unchanged, including both examples named "parses empty values", and
       `pnpm parity:test` credits them.
 - [ ] The shell examples run real commands through `sh`; none is skipped on
@@ -105,6 +105,6 @@ existing value for redefined variable.
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/parser.test.ts
+pnpm vitest run packages/dotenv/test/dotenv/parser-spec.test.ts
 pnpm parity:changed
 ```

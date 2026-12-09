@@ -3,7 +3,7 @@ title: "Write the @blazetrails/dotenv README: install, cascade, and when node --
 status: draft
 updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
-cluster: dotenv-tooling
+cluster: dotenv-trails
 packages: ["dotenv"]
 deps: ["dotenv-load-entry-and-bundler-require-boot"]
 deps-rfc: []
@@ -31,10 +31,13 @@ source for behaviour; the boot mechanics are trails' own
       precedence, with `.env.local` skipped in test; `Dotenv.Trails.overwrite`
       and `files`; `import "@blazetrails/dotenv/load"` for scripts and for
       loading before other dependencies; `Dotenv.requireKeys`; `autorestore`
-      in tests; and the `dotenv` binary if open question 5 keeps it.
+      in tests.
 - [ ] It states that an app needing none of the gem's semantics (`${VAR}` and
       `$(cmd)` substitution, overwrite mode, the per-environment cascade) can
       use `node --env-file=.env` with no package at all.
+- [ ] It states that the package requires trailties and has no `dotenv`
+      command-line tool, and names `node --env-file` and npm `dotenv-cli` as
+      the tools for running a command under a `.env` file.
 - [ ] It states that this is a port of the Ruby gem and not a wrapper over npm
       `dotenv`, and that the two parse some files differently.
 - [ ] It warns that `$(cmd)` runs a shell command at boot, as the gem does, so

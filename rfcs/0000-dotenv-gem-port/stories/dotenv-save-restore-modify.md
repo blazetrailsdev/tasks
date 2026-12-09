@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC §3, open question 4. The three methods that snapshot and roll back `ENV`,
+RFC §3, open question 3. The three methods that snapshot and roll back `ENV`,
 `vendor/dotenv/v3.2.0/lib/dotenv.rb`:
 
 - `SEMAPHORE = Monitor.new`, a private constant (`:12-13`).
@@ -63,12 +63,12 @@ ruby-compat has `Monitor` (`packages/ruby-compat/lib/monitor.ts:241`),
 - [ ] "is a noop if no previously saved state" reads and clears the module's
       `@diff` mirror (`_diff`, `@internal`) as the spec reads the ivar.
 - [ ] "can save and restore stubbed ENV" is ported per the answer to open
-      question 4. It is not parked without an operator ruling.
-- [ ] The six examples are in `test/dotenv.test.ts`.
+      question 3. It is not parked without an operator ruling.
+- [ ] The six examples are in `test/dotenv-spec.test.ts`.
 
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/dotenv.test.ts
+pnpm vitest run packages/dotenv/test/dotenv-spec.test.ts
 pnpm parity:promises
 ```

@@ -1,6 +1,6 @@
 ---
 rfc: "0000-dotenv-gem-port"
-title: "@blazetrails/dotenv: port the dotenv gem so .env files load at boot"
+title: "@blazetrails/dotenv: port dotenv-rails so .env files load at boot"
 status: draft
 created: 2026-12-09
 updated: 2026-12-09
@@ -10,7 +10,6 @@ packages:
   - ruby-compat
   - trailties
   - rake
-  - thor
   - scripts
 clusters:
   - dotenv-foundation
@@ -18,7 +17,6 @@ clusters:
   - dotenv-parser
   - dotenv-core
   - dotenv-trails
-  - dotenv-tooling
 ---
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
@@ -26,17 +24,23 @@ clusters:
      swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
      `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
-# RFC — @blazetrails/dotenv: port the dotenv gem so .env files load at boot
+# RFC — @blazetrails/dotenv: port dotenv-rails so .env files load at boot
 
 ## Summary
 
-A Rails developer adds `gem "dotenv"` and `.env` files load at boot with no
-other change. This RFC ports the dotenv gem (3.2.0, the latest 3.x) as
-`@blazetrails/dotenv` so a trails developer runs `pnpm add @blazetrails/dotenv`
-and gets the same thing: the same file format, the same
+A Rails developer adds `gem "dotenv-rails"` (or `gem "dotenv"`, which is the
+same thing in a Rails app) and `.env` files load at boot with no other change.
+This RFC ports dotenv-rails 3.2.0, the latest 3.x, as `@blazetrails/dotenv`,
+so a trails developer runs `pnpm add @blazetrails/dotenv` and gets the same
+thing: the same file format, the same
 `.env.<env>.local` / `.env.local` / `.env.<env>` / `.env` cascade, the same
 `Dotenv.load` / `overwrite` / `parse` / `require_keys` API, and the same
 railtie that loads the files in `before_configuration`.
+
+The target is the Rails integration. dotenv-rails is the dotenv gem plus a
+hard dependency on railties, so the port is the part of the dotenv gem a
+Rails app runs, with trailties required. The gem's command-line tool,
+template writer and rake task are not ported.
 
 ## Motivation
 
@@ -65,7 +69,8 @@ Verified on 2026-12-09:
   overwrite mode, and know nothing of the per-environment cascade.
 
 The gem is small: 780 lines under `lib/` in 17 files and 1,273 lines of specs
-in 7 files plus one Minitest file. Citations of the form
+in 7 files plus one Minitest file. Less the unported command-line files and
+their spec, the port covers 670 and 1,135. Citations of the form
 `vendor/dotenv/v3.2.0/...` in this RFC and its stories name the path the tree
 will have once `dotenv-vendor-gem` lands; line numbers were read from the
 `v3.2.0` tag of `https://github.com/bkeepers/dotenv`.
@@ -84,31 +89,35 @@ will have once `dotenv-vendor-gem` lands; line numbers were read from the
   gems that front an external service. dotenv is pure Ruby with no service
   behind it, and npm `dotenv`'s parsing rules differ from the gem's.
 
-`dotenv-rails` is a second gemspec over the same repository whose only file is
-`lib/dotenv-rails.rb`, one line: `require "dotenv"`. The railtie itself ships
-in the `dotenv` gem (`lib/dotenv/rails.rb`), loaded by
-`require "dotenv/rails" if defined?(Rails::Railtie)` (`lib/dotenv.rb:151`). So
-there is one trails package, with `@blazetrails/trailties` and
-`@blazetrails/activesupport` as optional peer dependencies, as
-`packages/rack-attack/package.json` declares trailties.
+`dotenv-rails` is a second gemspec over the same repository. Its only file is
+`lib/dotenv-rails.rb`, one line, `require "dotenv"`, and its gemspec adds two
+dependencies: `dotenv` at the same version and `railties >= 6.1`
+(`dotenv-rails.gemspec:12-13`). The railtie itself ships in the `dotenv` gem
+(`lib/dotenv/rails.rb`), loaded by
+`require "dotenv/rails" if defined?(Rails::Railtie)` (`lib/dotenv.rb:151`).
+
+So, by operator ruling on 2026-12-09, there is one trails package,
+`@blazetrails/dotenv`, and it is the dotenv-rails port:
+`@blazetrails/trailties` and `@blazetrails/activesupport` are regular
+dependencies, as railties is of dotenv-rails. Using the package outside a
+trails app is not a goal.
 
 ### 2. Names
 
 Names follow `docs/ruby-ts-conventions.md`. The ones worth stating up front:
 
-| Ruby                                         | trails                                      |
-| -------------------------------------------- | ------------------------------------------- |
-| `Dotenv.load!` / `overwrite!`                | `Dotenv.loadBang` / `overwriteBang`         |
-| `Dotenv.overload` / `overload!`              | aliases of `overwrite` / `overwriteBang`    |
-| `Dotenv.require_keys`                        | `Dotenv.requireKeys`                        |
-| `Dotenv::Rails` (`lib/dotenv/rails.rb`)      | `Dotenv.Trails` (`lib/trails.ts`)           |
-| `Dotenv::Railtie` (`rails.rb:110`)           | `Dotenv.Trailtie`                           |
-| `defined?(Rails::Railtie)` (`dotenv.rb:151`) | `TopLevel.Trails?.Trailtie != null`         |
-| `lib/dotenv/rails-now.rb`                    | `lib/trails-now.ts`                         |
-| `ENV["RAILS_ROOT"]` (`rails.rb:58`)          | `ENV["TRAILS_ROOT"]`                        |
-| `config.dotenv`                              | `config.dotenv`, an `OrderedOptions`        |
-| `overwrite: :warn` (`dotenv.rb:104`)         | `overwrite: "warn"`                         |
-| `load(*filenames, overwrite:, ignore:)`      | `load(...filenames, { overwrite, ignore })` |
+| Ruby                                    | trails                                      |
+| --------------------------------------- | ------------------------------------------- |
+| `Dotenv.load!` / `overwrite!`           | `Dotenv.loadBang` / `overwriteBang`         |
+| `Dotenv.overload` / `overload!`         | aliases of `overwrite` / `overwriteBang`    |
+| `Dotenv.require_keys`                   | `Dotenv.requireKeys`                        |
+| `Dotenv::Rails` (`lib/dotenv/rails.rb`) | `Dotenv.Trails` (`lib/trails.ts`)           |
+| `Dotenv::Railtie` (`rails.rb:110`)      | `Dotenv.Trailtie`                           |
+| `lib/dotenv/rails-now.rb`               | `lib/trails-now.ts`                         |
+| `ENV["RAILS_ROOT"]` (`rails.rb:58`)     | `ENV["TRAILS_ROOT"]`                        |
+| `config.dotenv`                         | `config.dotenv`, an `OrderedOptions`        |
+| `overwrite: :warn` (`dotenv.rb:104`)    | `overwrite: "warn"`                         |
+| `load(*filenames, overwrite:, ignore:)` | `load(...filenames, { overwrite, ignore })` |
 
 The splat and the trailing keywords are told apart by type (strings against a
 plain object), which is the "optional positional before trailing options" rule
@@ -171,20 +180,17 @@ Three patterns need care, and each is an acceptance criterion in its story:
 (`rails.rb:13-18`) is guarded by `defined?(Spring)` and is ported with that
 guard as a `TopLevel.Spring` read; Spring itself is not ported.
 
-How the entry reaches the railtie is already a story in the
-`trailties-surfaced-deviations` RFC,
-`gem-main-file-requires-its-railtie-when-rails-is-defined`, written for
-rack-attack, jbuilder and geared-pagination, whose main files make the same
-guarded `require` and whose ports do not. It rules out both obvious shapes: a
-static import makes trailties a hard dependency, and a top-level `await
-import()` is barred from every package's root import graph
-(`scripts/test-deps/yaml-optional-dependency.test.ts`). Its shape is an
-awaited boot step over a `loadPath` entry the gem seats.
-`dotenv-load-entry-and-bundler-require-boot` depends on that story and adds
-one requirement to it, which this RFC's PR writes into that story: dotenv's
-hook is `before_configuration`, so the railtie must be loaded before
-`Application.register` runs, which is earlier than an initializer-only
-railtie such as rack-attack's needs. See open question 2.
+Because trailties is a regular dependency, `Rails::Railtie` is always defined
+where `lib/dotenv.rb:151` asks, and the guarded `require` is a static
+`import "./trails.js"` at the end of `lib/dotenv.ts`. `Bundler.require`
+imports the entry, the entry imports the railtie, the railtie registers its
+`before_configuration` hook, and `Application.register` runs it. No top-level
+`await` and no boot step is involved.
+
+That is not the shape `gem-main-file-requires-its-railtie-when-rails-is-defined`
+(in the `trailties-surfaced-deviations` RFC) needs for rack-attack, jbuilder
+and geared-pagination, whose gems treat Rails as optional. This RFC does not
+depend on that story.
 
 ### 7. Tests
 
@@ -203,8 +209,17 @@ the gem ships no generator (`lib/` has no `generators/` directory). The
 
 ## Non-goals
 
-- **A separate `@blazetrails/dotenv-rails` package:** the `dotenv-rails` gem is
-  a one-line alias kept for old Gemfiles; trails has no old Gemfiles.
+- **`Dotenv::CLI`, `Dotenv::EnvTemplate`, `bin/dotenv` and `dotenv/tasks`:**
+  not ported, by operator ruling on 2026-12-09. A Rails app never runs them
+  (`cli.rb`, `template.rb` and `tasks.rb` are required only by `bin/dotenv` or
+  by a Rakefile that asks for them), and `cli_spec.rb` goes with them. Their
+  unported-files rows are permanent;
+  `dotenv-package-scaffold-and-parity-enrollment` records them.
+- **Use without trailties:** the package depends on trailties, as dotenv-rails
+  depends on railties. A script that only wants `Dotenv.load` still works, but
+  loading trailties with it is accepted.
+- **A second package for the bare `dotenv` gem:** decided against by the
+  operator; see Design §1.
 - **Wrapping npm `dotenv` or `util.parseEnv`:** decided by the operator; see
   Design §1.
 - **Porting Spring, ClimateControl or IceAge:** the gem only checks whether
@@ -224,6 +239,14 @@ the gem ships no generator (`lib/` has no `generators/` directory). The
   a second parser layered over the first.
 - **Wrap npm `dotenv`:** rejected by the operator. Different parsing rules, and
   nothing of the railtie.
+- **Two packages, as the two gemspecs:** rejected by the operator. A
+  `@blazetrails/dotenv` with no trailties plus a thin trails package is more
+  scaffolding for the same behaviour in a trails app.
+- **One package with trailties optional:** the first draft of this RFC.
+  Rejected by the operator: it made the railtie a conditional load, which
+  cannot be a static import or a top-level `await`
+  (`scripts/test-deps/yaml-optional-dependency.test.ts`), and tied the goal to
+  a story in another RFC.
 - **An async `Dotenv.load`:** rejected. `rbFBackquote` being async would make
   `Parser#call`, `Environment`'s constructor, `Dotenv.load` and the railtie's
   `load` async, and `before_configuration` is not awaited
@@ -246,31 +269,28 @@ the gem ships no generator (`lib/` has no `generators/` directory). The
    `dotenv-save-restore-modify`.
 5. Railtie — `dotenv-trails-railtie`, `dotenv-log-subscriber`,
    `dotenv-autorestore`, `dotenv-load-entry-and-bundler-require-boot`.
-6. Tooling and docs — `dotenv-rake-task`, `dotenv-cli-and-template`,
-   `dotenv-readme-and-env-file-guide`.
+6. Docs — `dotenv-readme-and-env-file-guide`.
 
 Phase 5's last story is the one that delivers the goal; phases 1–4 are its
-dependency chain, together with one story outside this RFC,
-`gem-main-file-requires-its-railtie-when-rails-is-defined`.
+dependency chain, and every story in the chain is in this RFC.
 
-Four stories wait on an open question and say so in their Context:
-`ruby-compat-synchronous-backquote` (question 1),
-`dotenv-load-entry-and-bundler-require-boot` (question 2),
-`dotenv-autorestore` (question 3) and
-`ruby-compat-script-error-and-syntax-error` (question 6). Question 4 decides
-one acceptance criterion of `dotenv-save-restore-modify`, and question 5
-decides whether phase 6's first two stories are claimed or closed.
+Three stories wait on an open question and say so in their Context:
+`ruby-compat-synchronous-backquote` (question 1), `dotenv-autorestore`
+(question 2) and `ruby-compat-script-error-and-syntax-error` (question 4).
+Question 3 decides one acceptance criterion of `dotenv-save-restore-modify`.
 
-Estimates total about 5,600 lines for about 2,050 lines of
-Ruby, the 2–3× ratio recent gem ports have measured.
+Estimates total about 5,000 lines for about 1,800 lines of Ruby (670 under
+`lib/`, 1,135 of specs and tests), the 2–3× ratio recent gem ports have
+measured.
 
 ## Verification
 
-- `pnpm parity:api` reports `dotenv` at 100% with no unported-files rows, and
-  `pnpm parity:test` reports every example in the 7 spec files and
-  `test/autorestore_test.rb` matched (169 examples: 58 parser, 43 `Dotenv`,
-  22 railtie, 15 CLI, 20 diff, 9 log subscriber, 2 environment, less any
-  parked under an operator ruling, plus the 2 autorestore tests).
+- `pnpm parity:api` reports `dotenv` at 100% of its ported files, with
+  permanent unported-files rows for `cli.rb`, `template.rb` and `tasks.rb`
+  and no other, and `pnpm parity:test` reports every example in the six
+  ported spec files and `test/autorestore_test.rb` matched (154 examples: 58
+  parser, 43 `Dotenv`, 22 railtie, 20 diff, 9 log subscriber, 2 environment,
+  less any parked under an operator ruling, plus the 2 autorestore tests).
 - The boot test in `dotenv-load-entry-and-bundler-require-boot` passes: a
   generated app with `@blazetrails/dotenv` in `dependencies` and a `.env` file
   sees the value in `ENV` and in `process.env` inside its `Application` class
@@ -284,23 +304,15 @@ Ruby, the 2–3× ratio recent gem ports have measured.
    backtick. Options: (a) add a synchronous form to ruby-compat beside
    `rbFBackquote`, sharing `rbExecargNew` and setting `$?`; (b) have
    `Substitutions::Command` call `getChildProcess().spawnSync("sh", ["-c", …])`
-   directly, as rake and thor do; (c) make the API async. Recommendation: (a).
-   It is what Ruby's backtick does, (c) breaks the boot path (Design §3), and an existing story already asks for it:
+   directly, as rake does; (c) make the API async. Recommendation: (a). It is
+   what Ruby's backtick does, (c) breaks the boot path (Design §3), and an
+   existing story already asks for it:
    `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin`, whose
-   two callers are synchronous. (The async `rbFBackquote` came from
-   `ruby-compat-kernel-system-and-backtick-for-database-tasks`.) The name of the synchronous form is
-   part of the question.
-2. **When the railtie's awaited load runs.** The shape is settled by
-   `gem-main-file-requires-its-railtie-when-rails-is-defined` (Design §6): no
-   static import, no top-level await, an awaited step over a seated
-   `loadPath` entry. That story does not yet say where the step runs. dotenv
-   needs it before `Application.register`. Options: (a) `Bundler.require`
-   awaits each imported gem's seated railtie entry when `TopLevel.Trails` is
-   seated, which is the moment Ruby's `require "dotenv"` runs the guarded
-   `require`; (b) a later boot step, with the generated
-   `config/application.ts` awaiting it before the class body. Recommendation:
-   (a). It needs no change to generated apps, and it matches Ruby's order.
-3. **`autorestore`'s RSpec arm.** `autorestore.rb:3-11` hooks RSpec when it is
+   two callers are synchronous. This RFC's PR rewrites that story to depend
+   on `ruby-compat-synchronous-backquote` and to hold thor's call-site change
+   only, so the port has one owner. The name of the synchronous form is part
+   of the question.
+2. **`autorestore`'s RSpec arm.** `autorestore.rb:3-11` hooks RSpec when it is
    defined; `:13-29` hooks `ActiveSupport::TestCase`. trails tests run on
    Vitest. Options: (a) port the `ActiveSupport` arm as written and translate
    the RSpec arm onto Vitest's `beforeAll` / `afterEach` when Vitest is the
@@ -308,18 +320,13 @@ Ruby, the 2–3× ratio recent gem ports have measured.
    one. Recommendation: (a), since the RSpec arm is the gem's "the app's test
    framework" arm and without it `autorestore: true` does nothing in a trails
    app's Vitest suite.
-4. **Stubbing `ENV`.** `dotenv_spec.rb:377` ("can save and restore stubbed
+3. **Stubbing `ENV`.** `dotenv_spec.rb:377` ("can save and restore stubbed
    ENV") replaces the `ENV` constant with a Hash through `stub_const`. `ENV` in
    trails is an imported binding. Options: (a) port it with `vi.mock` of the
    process-adapter module; (b) park it as `it.skip` under a `PERMANENT-SKIP:`
    line. Recommendation: try (a) in `dotenv-save-restore-modify`; (b) needs an
    operator ruling.
-5. **CLI, template and rake task.** `cli.rb`, `template.rb`, `tasks.rb` and
-   `bin/dotenv` (110 lines) are not needed for the boot goal. Options: (a) port
-   them, as the last phase; (b) leave permanent unported-files rows.
-   Recommendation: (a). They are small, `parity:api` counts them, and
-   `dotenv -f .env.staging -- <command>` is useful outside a trails app.
-6. **`FormatError`'s superclass.** `Dotenv::FormatError < SyntaxError`
+4. **`FormatError`'s superclass.** `Dotenv::FormatError < SyntaxError`
    (`parser.rb:6`), and Ruby's `SyntaxError` is a `ScriptError`, not a
    `StandardError`. ruby-compat has no `SyntaxError` or `ScriptError` class
    (`NotImplementedError` and `LoadError`, both `ScriptError`s in Ruby, extend
@@ -328,6 +335,13 @@ Ruby, the 2–3× ratio recent gem ports have measured.
    (b) extend the native JS `SyntaxError`. Recommendation: (a), so a bare
    `rescue` does not catch it, as in Ruby.
 
+Resolved by the operator on 2026-12-09: the package is the dotenv-rails port
+with trailties required (Design §1, §6), it is named `@blazetrails/dotenv`,
+and the CLI, template writer and rake task are not ported (Non-goals).
+
 ## Changelog
 
 - 2026-12-09: initial RFC
+- 2026-12-09: retargeted at dotenv-rails by operator ruling: trailties is a
+  required dependency, and the CLI, template writer and rake task are not
+  ported

@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
 cluster: dotenv-trails
-packages: ["dotenv", "trailties", "ruby-compat"]
-deps: ["dotenv-trails-railtie", "gem-main-file-requires-its-railtie-when-rails-is-defined"]
+packages: ["dotenv", "trailties"]
+deps: ["dotenv-trails-railtie"]
 deps-rfc: []
 est-loc: 320
 priority: null
@@ -18,8 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC Summary, §6 and open question 2, which must be answered before this story
-is claimed. This is the story that delivers the goal: `pnpm add
+RFC Summary, §1 and §6. This is the story that delivers the goal: `pnpm add
 @blazetrails/dotenv`, and `.env` files load at boot.
 
 The gem's entry points:
@@ -32,7 +31,8 @@ The gem's entry points:
   `gem "dotenv", require: "dotenv/load"` and for scripts.
 - `vendor/dotenv/v3.2.0/lib/dotenv/rails-now.rb:1-10` — requires
   `dotenv/load` and warns that `dotenv/rails-now` is deprecated.
-- `vendor/dotenv/v3.2.0/lib/dotenv-rails.rb:1` — `require "dotenv"`.
+- `vendor/dotenv/v3.2.0/lib/dotenv-rails.rb:1` — `require "dotenv"`, the
+  dotenv-rails gem's whole `lib/`.
 
 The trails boot path: a generated `config/application.ts` imports trailties,
 then runs `await Bundler.require(...Trails.groups())`
@@ -42,31 +42,28 @@ which imports the `.` export of each `@blazetrails/*` dependency
 `Trails.Application.register(this, import.meta.dirname)` (`:18-19`), which
 runs `before_configuration` (`packages/trailties/lib/application.ts:133`).
 
-The conditional require is not this story's to design.
-`gem-main-file-requires-its-railtie-when-rails-is-defined`, in the
-`trailties-surfaced-deviations` RFC, settles it for rack-attack, jbuilder and
-geared-pagination: no static import of the railtie (trailties is an optional
-peer), no top-level `await` anywhere in a package's root import graph
-(`scripts/test-deps/yaml-optional-dependency.test.ts`), and an awaited boot
-step over a `loadPath` entry the gem seats. This story applies that shape to
-dotenv and depends on it. dotenv is the strictest user: its railtie must be
-loaded before `register` runs, not merely before initializers do.
+trailties is a regular dependency of this package (RFC §1), so
+`Rails::Railtie` is always defined where `dotenv.rb:151` asks. The guarded
+`require` is therefore a static `import "./trails.js"` at the end of
+`lib/dotenv.ts`: no top-level `await`
+(`scripts/test-deps/yaml-optional-dependency.test.ts` forbids one in a
+package's root import graph) and no boot step. This is not the shape
+`gem-main-file-requires-its-railtie-when-rails-is-defined` needs for gems
+that treat Rails as optional, and this story does not depend on it.
 
 ## Acceptance criteria
 
-- [ ] `lib/dotenv.ts` seats its railtie's `loadPath` entry in the shape
-      `gem-main-file-requires-its-railtie-when-rails-is-defined` lands, in
-      place of `dotenv.rb:151`'s guarded `require`, and the entry is awaited
-      before `Application.register` when `TopLevel.Trails?.Trailtie` is
-      defined. No file reachable from `lib/index.ts` holds a top-level `await`
-      or a static import of trailties. Importing
-      `@blazetrails/dotenv` in a process that never loaded trailties does not
-      load trailties, and `Dotenv.load()` works there.
+- [ ] `lib/dotenv.ts` ends with a static `import "./trails.js"`, in place of
+      `dotenv.rb:151`. No file reachable from `lib/dotenv.ts` holds a
+      top-level `await`.
+- [ ] Importing the entry and `./trails.js` in either order, as entry
+      modules of the built `dist/`, raises no TDZ error (`node -e` on each;
+      a Vitest run does not prove this).
 - [ ] `lib/load.ts` ports `load.rb`, and `import "@blazetrails/dotenv/load"`
       loads `.env` from the working directory in a plain Node script.
 - [ ] `lib/trails-now.ts` ports `rails-now.rb` with its deprecation warning.
-      `lib/dotenv-rails.rb` has no port (no second package, RFC Non-goals); its
-      `parity:api` row is settled without an allowlist entry for new code.
+      `lib/dotenv-rails.rb` is `require "dotenv"`, which the package entry
+      already is; it has no file of its own.
 - [ ] A boot test builds an app the way trailties' application tests do, with
       `@blazetrails/dotenv` in its `package.json` `dependencies`, a `.env`
       holding `DOTENV_BOOT=1`, `.env.development` and `.env.test`, and no line
@@ -77,14 +74,13 @@ loaded before `register` runs, not merely before initializers do.
 - [ ] The same test shows a variable already set in the process environment is
       not overwritten, and is overwritten with `config.dotenv.overwrite = true`
       set before `load` is called again.
-- [ ] A test covers dependency order: with dotenv listed first in
+- [ ] A test covers dependency order. With dotenv listed first in
       `dependencies`, a later `@blazetrails/*` entry's module body does not yet
       see the values (they load at `before_configuration`), and
       `"@blazetrails/dotenv/load"` is the documented way to load earlier, as
       the gem's README says of `require: "dotenv/load"`.
-- [ ] `Bundler.require` needs no change. If it does, the change is made in
-      `packages/ruby-compat/lib/bundler.ts` with its MRI citation, not worked
-      around in dotenv.
+- [ ] `packages/ruby-compat/lib/bundler.ts` and the generated
+      `config/application.ts` are not edited.
 
 ## Definition of done
 
@@ -95,8 +91,13 @@ load must happen because the package is a dependency.
 
 ```sh
 pnpm vitest run packages/dotenv/test/boot.trails.test.ts
-node -e 'await import("@blazetrails/dotenv/load"); console.log(process.env.DOTENV)'
+pnpm --filter @blazetrails/dotenv... build
+cd packages/dotenv/test/fixtures
+node --input-type=module -e 'await import("@blazetrails/dotenv/load"); console.log(process.env.DOTENV)'
 ```
 
-The second command runs in `packages/dotenv/test/fixtures` against the built
-`dist/`, and prints `true`.
+The last command prints `true`: `packages/dotenv/test/fixtures/.env` is the
+gem's `spec/fixtures/.env`, whose one line is `DOTENV=true`. Node resolves
+`@blazetrails/dotenv/load` from that directory by package self-reference,
+through the `./*` export, onto the `dist/load.js` the build step wrote. Run it
+with `DOTENV` unset in the shell.

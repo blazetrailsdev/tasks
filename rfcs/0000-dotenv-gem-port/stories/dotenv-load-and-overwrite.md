@@ -57,8 +57,8 @@ defined variables).
 
 - [ ] `lib/dotenv.ts` holds `Dotenv` as a plain-object module with the methods
       above under their convention names (`loadBang`, `overwriteBang`,
-      `overload`, `overloadBang`), and `lib/index.ts` re-exports the package's
-      public names.
+      `overload`, `overloadBang`). `lib/dotenv.ts` is the package entry; there
+      is no `lib/index.ts`.
 - [ ] `load` and `parse` take `...filenames` then an options object, moved
       across at the top of the method whose Ruby signature does the split.
 - [ ] `filenames.reverse if overwrite` and `raise unless ignore` are ported
@@ -72,7 +72,7 @@ defined variables).
       error when `ignore` is false.
 - [ ] `File.expand_path` expands `~` (the "with a tilde path" examples).
 - [ ] `instrument` calls the instrumenter's `instrument` with `"#{name}.dotenv"`, the payload and the block when one is set and the block alone otherwise.
-- [ ] Every example listed above is ported to `test/dotenv.test.ts`. The
+- [ ] Every example listed above is ported to `test/dotenv-spec.test.ts`. The
       shared examples are credited once per including block; if `parity:test`
       does not expand `it_behaves_like` for this file, the fix goes to
       test-compare (the useragent RFC's
@@ -86,6 +86,6 @@ defined variables).
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/dotenv.test.ts
+pnpm vitest run packages/dotenv/test/dotenv-spec.test.ts
 pnpm parity:changed
 ```

@@ -43,12 +43,12 @@ module state, and the one method it covers that
       `env:` payload.
 - [ ] "fixture file has UTF-8 BOM" reads `test/fixtures/bom.env` as bytes and
       finds `EF BB BF`; it fails if the fixture was copied without its BOM.
-- [ ] All 12 examples are ported to `test/dotenv.test.ts` with their names
+- [ ] All 12 examples are ported to `test/dotenv-spec.test.ts` with their names
       unchanged ("mandator" included).
 
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/dotenv.test.ts
+pnpm vitest run packages/dotenv/test/dotenv-spec.test.ts
 pnpm parity:changed
 ```

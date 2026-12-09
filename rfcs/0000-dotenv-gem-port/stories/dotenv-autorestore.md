@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-RFC open question 3, which must be answered before this story is claimed.
+RFC open question 2, which must be answered before this story is claimed.
 `vendor/dotenv/v3.2.0/lib/dotenv/autorestore.rb:1-29` restores `ENV` between
 tests, and has two arms:
 
@@ -49,7 +49,7 @@ activesupport has `TestCase.setup` / `teardown`
 
 - [ ] `lib/autorestore.ts` ports the ActiveSupport arm as written, including
       the `ThreadError` rescue and both `warn` lines.
-- [ ] The RSpec arm is ported per the answer to open question 3. If it is
+- [ ] The RSpec arm is ported per the answer to open question 2. If it is
       translated onto Vitest, it registers `beforeAll` / `afterEach` only when
       Vitest is the running framework, and importing the file outside a test
       run does nothing and does not load Vitest.
@@ -60,7 +60,7 @@ activesupport has `TestCase.setup` / `teardown`
 - [ ] The two Minitest tests are ported, in the test path
       `dotenv-vendor-gem` recorded for `test/autorestore_test.rb`, and
       `parity:test` credits them.
-- [ ] The five railtie examples are added to `test/trails.test.ts`. Where the
+- [ ] The five railtie examples are added to `test/dotenv/trails-spec.test.ts`. Where the
       spec expects `require` to be received with `"dotenv/autorestore"`, the
       port observes the initializer's `import()` of that module.
 - [ ] The `rails` → `trails` token rename applies to the test names

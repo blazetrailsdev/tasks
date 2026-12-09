@@ -49,11 +49,11 @@ keys; does not log if no keys unset or restored.
 - [ ] `color_filename` uses `Pathname#relative_path_from`, so a file outside
       the root renders with `../` segments as in Ruby.
 - [ ] `lib/trails.ts` imports it where `rails.rb:8` requires it.
-- [ ] The 9 examples are ported to `test/log-subscriber.test.ts`, asserting on
+- [ ] The 9 examples are ported to `test/dotenv/log-subscriber-spec.test.ts`, asserting on
       the logged text including colour escapes where the spec does.
 
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/log-subscriber.test.ts
+pnpm vitest run packages/dotenv/test/dotenv/log-subscriber-spec.test.ts
 ```

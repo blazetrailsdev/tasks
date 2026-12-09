@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
 cluster: dotenv-ruby-compat
-packages: ["ruby-compat", "rake", "thor"]
+packages: ["ruby-compat", "rake"]
 deps: []
 deps-rfc: []
-est-loc: 180
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -37,9 +37,16 @@ already exists, and rake and thor call it directly for their backticks
 Prior art in the `ruby-compat-surfaced-deviations` RFC:
 `ruby-compat-kernel-system-and-backtick-for-database-tasks` landed the async
 `rbFBackquote`, and `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin`
-asks for a backtick whose child inherits the caller's stdin, for the two thor
-call sites above, which are synchronous. This story is the port that one needs;
-it does not converge thor's call sites, which stay with that story.
+asked for a backtick port whose child inherits the caller's stdin, for the two
+thor call sites above.
+
+Ownership is split once, here. This story owns the synchronous backtick and
+converges rake's two call sites, which already pass `inheritStdin: true` and
+run through `sh -c`, so the change there is a rename. The thor story is
+rewritten by this RFC's PR to depend on this story and to hold thor's
+call-site change only: thor's two sites exec `stty` and `tput` with no shell
+and piped stdin (`terminal.ts:36`, `:41`), so converging them changes what a
+terminal reports and needs that story's TTY criterion.
 
 ## Acceptance criteria
 
@@ -55,10 +62,10 @@ it does not converge thor's call sites, which stay with that story.
       (`kernel-system.ts:106-113`).
 - [ ] It raises `NotImplementedError` on a host whose adapter has no
       `spawnSync`.
-- [ ] rake's two call sites converge onto it, or a story is filed for them if
-      the diff does not fit.
-- [ ] `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin` gains a
-      `deps` edge on this story (`tasks set-deps --add`).
+- [ ] rake's `dynamicWidthStty` and `dynamicWidthTput`
+      (`packages/rake/lib/application.ts:410-422`) call it with Rake's two
+      command strings and no longer name `getChildProcess` or `sh`.
+- [ ] thor's call sites are not touched.
 - [ ] Tests cover output, exit status, a missing command and a command with
       shell metacharacters.
 

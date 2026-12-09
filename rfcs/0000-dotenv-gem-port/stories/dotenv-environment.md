@@ -43,10 +43,10 @@ named `filename` or `overwrite`, so it cannot be a plain object.
 - [ ] A missing file raises `Errno::ENOENT` and a directory raises
       `Errno::EISDIR`, the two classes `Dotenv.parse` rescues
       (`vendor/dotenv/v3.2.0/lib/dotenv.rb:58`).
-- [ ] Both examples are ported to `test/environment.test.ts`.
+- [ ] Both examples are ported to `test/dotenv/environment-spec.test.ts`.
 
 ## Verification
 
 ```sh
-pnpm vitest run packages/dotenv/test/environment.test.ts
+pnpm vitest run packages/dotenv/test/dotenv/environment-spec.test.ts
 ```

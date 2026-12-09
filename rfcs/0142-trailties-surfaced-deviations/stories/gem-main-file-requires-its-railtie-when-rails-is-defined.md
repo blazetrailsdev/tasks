@@ -35,5 +35,4 @@ The railtie cannot be a static import of the main file: `@blazetrails/trailties`
 - A booted trails app with `@blazetrails/rack-attack` in `dependencies` has `Rack::Attack` in `app.middleware` with no import of the trailtie subpath in app code; the same holds for jbuilder's railtie and geared-pagination's engine initializers.
 - With `TopLevel.Trails` unseated (the package used outside an app, trailties not installed), importing each package's root loads no trailtie and raises nothing.
 - No top-level `await` is added to any package's root import graph.
-- The awaited step finishes before `Application.register` runs `before_configuration` (`packages/trailties/lib/application.ts:133`). The `dotenv-gem-port` RFC's `dotenv-load-entry-and-bundler-require-boot` depends on this story: dotenv's railtie registers a `before_configuration` hook, so loading it later than `register` is too late for it.
 - `packages/rack-attack/test/acceptance/trails-middleware-spec.test.ts` drops its explicit `../../lib/attack/trailtie.js` import and still passes.
