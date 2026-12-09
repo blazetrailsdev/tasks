@@ -1,7 +1,7 @@
 ---
 title: "devise: mirror test/rails_app, test_helper and test/support"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
 packages: ["devise"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T01:26:38Z"
+assignee: "devise-encryptor-token-generator-and-sanitizers"
 blocked-by: null
 closed-reason: null
 ---

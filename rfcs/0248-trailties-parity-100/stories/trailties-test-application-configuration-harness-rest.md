@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-application-configuration-harness-rest"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

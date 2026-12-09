@@ -1,7 +1,7 @@
 ---
 title: "libxml-ruby Attr#next follows the attribute's next pointer, as rxml_attr_next_get does"
-status: in-progress
-updated: 2026-12-08
+status: done
+updated: 2026-12-09
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []

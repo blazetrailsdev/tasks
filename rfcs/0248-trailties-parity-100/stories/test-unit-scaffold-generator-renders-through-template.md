@@ -1,7 +1,7 @@
 ---
 title: "test-unit-scaffold-generator-renders-through-template"
-status: ready
-updated: 2026-12-08
+status: claimed
+updated: 2026-12-09
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T01:20:51Z"
+assignee: "test-unit-scaffold-generator-renders-through-template"
 blocked-by: null
 closed-reason: null
 ---
