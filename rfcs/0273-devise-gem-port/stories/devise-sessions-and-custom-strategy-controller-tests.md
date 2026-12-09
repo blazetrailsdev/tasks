@@ -5,7 +5,9 @@ updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - devise-test-helpers
+  - devise-controller-base-and-sessions
 deps-rfc: []
 est-loc: null
 priority: null
