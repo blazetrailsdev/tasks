@@ -127,8 +127,10 @@ on.
 
    Options: (a) yes, as proposed; (b) yes for build only, leaving development
    on the two-process model, which keeps the importer lines needed under
-   vitest only and drops the reload work; (c) no. **Recommendation:** (a),
-   after `vite-ssr-runner-spike` returns a go. The costs are in § "Risks".
+   vitest only and drops the reload work; (c) no. **Recommendation:** rule after
+   Phase 0, as § "Recommendation: decide after Phase 0" sets out: (a) on a
+   go from `vite-ssr-runner-spike`, otherwise (c) with the vitest-only
+   plugin. The costs are in § "Risks".
 
 2. **`config.eager_load`.** `packages/trailties/CLAUDE.md` § "The application
    loader is Zeitwerk" rules that `setup_main_autoloader` and
@@ -181,6 +183,62 @@ on.
    or parity mark changes. The RFC reads "untouched" as that. If it means no
    edit under `packages/zeitwerk` at all, the table seat moves to ruby-compat
    and the two stories grow.
+
+## Recommendation: decide after Phase 0
+
+Do not commit to the plugin, or against it, yet. Run the two Phase 0 stories
+first: `vite-ssr-runner-spike` and `boot-eager-load-cost-measured`. Together
+they are about 250 lines and change no behaviour.
+
+- **If the spike shows clean externalization and an acceptable boot time,**
+  take the plugin. Its value is mainly the build targets and reload; the
+  boilerplate alone does not justify it.
+- **If it does not,** leave the development server as it is and take the
+  parts that stand alone: a vitest-only plugin that injects the importer
+  (about 40 lines, § "Alternatives considered"), which removes the boilerplate,
+  and the three typed-index stories.
+
+The case for staying as is, which the spike has to outweigh:
+
+- **It is the faithful port.** RFC 0235 moved `trails server` out of Vite on
+  2026-11-13 because a server plus a separate asset process is the vite_rails
+  topology. A Rails developer finds `bin/dev`, `Procfile.dev` and
+  `DevServerProxy` where they expect them.
+- **Development and production load code the same way.** Both import
+  application files through Node today. Under the plugin, development goes
+  through Vite's transform and production runs a bundle or compiled tree, so
+  an order-dependent or cycle bug can appear in one only.
+- **No dependency on Vite's Environment API.** Today a Vite major can break
+  assets. Under the plugin it can break booting the application in
+  development.
+- **Reload already works.** The `?zeitwerk=N` resolve hook passed its spike
+  under real Node and has tests. It keeps module records per reload, in
+  development only.
+- **The pain is narrower than it looks.** The importer lines do something
+  under vitest only; under `trails server` they change nothing.
+
+The case against the plugin, beyond those:
+
+- **Bundling makes cycle bugs routine.** A Rollup SSR bundle of the framework
+  has thrown TDZ once (trails#10324). A bundle as the default build path moves
+  that class of bug from a nightly check to an everyday one.
+- **The second-instance risk moves; it does not go.** A framework package the
+  runner fails to externalize is evaluated twice, and a workspace-linked
+  package is not external by default.
+- **Console, runner and rake stay on Node.** Development keeps two hosts, and
+  the file-system walk and the generation reload are kept for them.
+- **Package-shipped engine models cannot be hot reloaded.** They are external
+  to the runner (`package-engine-models-reload`, RFC 0142).
+- **Boot cost is unmeasured.** Vite transforms each application file on first
+  import.
+- **It is about 6,000 lines** for something that changes nothing a user of a
+  production app sees.
+
+What the plugin buys: one import graph where there are five host-specific
+ones; one build path for Node, Worker, Lambda and Electron where each example
+has a script; a reload that can be tested in process and keeps no old module
+records; one development process; and a constant table that follows the file
+tree.
 
 ## Corrections to the brief
 
@@ -646,3 +704,5 @@ None is moved or edited by this PR.
 - 2026-12-08: initial RFC. Restructured before filing, on operator direction,
   from "generate the manifest in every environment" to "trails as a Vite SSR
   plugin"; the first shape is under § "Alternatives considered".
+- 2026-12-08: added § "Recommendation: decide after Phase 0", with the case
+  for staying on the current topology.
