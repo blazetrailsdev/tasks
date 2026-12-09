@@ -1,7 +1,7 @@
 ---
 title: "A single playground boot never hits the overlapping async context scopes error"
-status: ready
-updated: 2026-12-08
+status: claimed
+updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null
 packages: [browser-runtime, ruby-compat]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T14:41:28Z"
+assignee: "playground-cable-upgrade-runs-outside-a-turn"
 blocked-by: null
 closed-reason: null
 ---

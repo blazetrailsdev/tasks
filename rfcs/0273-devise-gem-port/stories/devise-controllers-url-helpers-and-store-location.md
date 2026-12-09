@@ -1,6 +1,6 @@
 ---
 title: "devise: port Controllers::UrlHelpers, StoreLocation, Rememberable, ScopedViews and Responder"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
@@ -9,7 +9,7 @@ deps: [devise-controllers-helpers]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11292
 claim: "2026-12-09T13:51:36Z"
 assignee: "devise-routes"
 blocked-by: null

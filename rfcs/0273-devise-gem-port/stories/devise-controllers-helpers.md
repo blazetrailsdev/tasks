@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Controllers::Helpers and SignInOut"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
@@ -9,7 +9,7 @@ deps: [devise-railtie-and-warden-mount]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11292
 claim: "2026-12-09T13:51:28Z"
 assignee: "devise-routes"
 blocked-by: null

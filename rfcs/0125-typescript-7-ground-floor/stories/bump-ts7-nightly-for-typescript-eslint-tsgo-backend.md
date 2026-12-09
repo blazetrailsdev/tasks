@@ -1,7 +1,7 @@
 ---
 title: "bump-ts7-nightly-for-typescript-eslint-tsgo-backend"
-status: ready
-updated: 2026-12-02
+status: blocked
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-09T14:38:11Z"
+assignee: "bump-ts7-nightly-for-typescript-eslint-tsgo-backend"
+blocked-by: "upstream: the tsgo project service (typescript 7.1.1-rc and 7.2.0-dev.20261209.1) panics for any file whose nearest tsconfig.json does not include it, which is 5067 of 10090 .ts files here (every packages/*/test); see the story's Findings. The eslint bump and the default-project tsconfig coverage landed ahead of it."
 closed-reason: null
 ---
 

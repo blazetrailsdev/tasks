@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Engine (lib/devise/rails.rb) and mount Warden::Manager"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -9,7 +9,7 @@ deps: [devise-strategies-and-hooks, mount-warden-manager-in-trails-middleware]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11292
 claim: "2026-12-09T13:41:28Z"
 assignee: "devise-routes"
 blocked-by: null

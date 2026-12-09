@@ -1,6 +1,6 @@
 ---
 title: "Port the remaining addressable uri_spec describes (to_hash, Marshal round-trip)"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

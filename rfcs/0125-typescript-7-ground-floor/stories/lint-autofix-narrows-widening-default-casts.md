@@ -1,7 +1,7 @@
 ---
 title: "no-unnecessary-type-assertion autofix narrows widening casts in destructured defaults"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11293
+claim: "2026-12-09T14:38:11Z"
+assignee: "bump-ts7-nightly-for-typescript-eslint-tsgo-backend"
 blocked-by: null
 closed-reason: null
 ---

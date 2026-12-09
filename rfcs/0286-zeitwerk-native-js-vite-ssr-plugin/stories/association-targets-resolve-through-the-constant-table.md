@@ -1,7 +1,7 @@
 ---
 title: "The type virtualizer resolves association class names through the constant table"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
 packages: ["activerecord-cli", "trails-tsc"]

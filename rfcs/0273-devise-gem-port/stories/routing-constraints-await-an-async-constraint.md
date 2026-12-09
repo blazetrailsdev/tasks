@@ -1,6 +1,6 @@
 ---
 title: "routing-constraints-await-an-async-constraint"
-status: draft
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11292
+claim: "2026-12-09T14:42:31Z"
+assignee: "routing-constraints-await-an-async-constraint"
 blocked-by: null
 closed-reason: null
 ---

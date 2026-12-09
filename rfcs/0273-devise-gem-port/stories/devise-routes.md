@@ -1,6 +1,6 @@
 ---
 title: "devise: port lib/devise/rails/routes.rb (devise_for, devise_scope, authenticate)"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -9,7 +9,7 @@ deps: [devise-mapping-and-models-dsl]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11292
 claim: "2026-12-09T13:41:28Z"
 assignee: "devise-routes"
 blocked-by: null

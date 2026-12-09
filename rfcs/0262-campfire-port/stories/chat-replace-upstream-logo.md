@@ -1,6 +1,6 @@
 ---
 title: "chat: replace upstream's Campfire logo artwork"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "A new app develops on trails server alone: no Procfile.dev, no bin/dev"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["trailties", "vite-trails", "trails-tsc"]

@@ -1,7 +1,7 @@
 ---
 title: "Move the TypeScript pin from 7.1.1-rc to the 7.1 final release"
-status: ready
-updated: 2026-12-08
+status: blocked
+updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-09T14:38:11Z"
+assignee: "bump-ts7-nightly-for-typescript-eslint-tsgo-backend"
+blocked-by: "upstream: typescript 7.1 final is not on npm as of 2026-12-09 (dist-tags: latest 7.0.2, rc 7.1.1-rc, beta 7.1.0-beta; no 7.1.x release). typescript-eslint 8.75.0 peers typescript >=4.8.4 <6.1.0 and typedoc 0.28.20 peers <=6.0.x, so the typescript-6 alias stays too."
 closed-reason: null
 ---
 

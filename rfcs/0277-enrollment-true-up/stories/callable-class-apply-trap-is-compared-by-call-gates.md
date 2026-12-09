@@ -1,6 +1,6 @@
 ---
 title: "callable-class-apply-trap-is-compared-by-call-gates"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0277-enrollment-true-up"
 cluster: null

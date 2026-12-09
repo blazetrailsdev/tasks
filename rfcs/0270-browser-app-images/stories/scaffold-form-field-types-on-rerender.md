@@ -1,7 +1,7 @@
 ---
 title: "Scaffold form keeps its field types on re-render after a failed submit"
-status: ready
-updated: 2026-12-08
+status: claimed
+updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null
 packages: [website, actionview]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T14:41:28Z"
+assignee: "playground-cable-upgrade-runs-outside-a-turn"
 blocked-by: null
 closed-reason: null
 ---

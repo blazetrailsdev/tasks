@@ -1,7 +1,7 @@
 ---
 title: "CLAUDE.md records the reversal: trails server runs Vite, and the import boundary is redrawn"
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
 packages: ["scripts"]

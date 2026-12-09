@@ -1,7 +1,7 @@
 ---
 title: 'constGet(TopLevel, "Post") is typed by ConstantTable'
 status: draft
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
 packages: ["ruby-compat"]
