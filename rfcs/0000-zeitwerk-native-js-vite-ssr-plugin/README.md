@@ -596,8 +596,10 @@ with no Vite.
 keeps `vite-plugin-ruby` and `config/vite.json`, so `ViteTrails::TagHelpers`
 and `ViteAssets::Manifest` are unchanged. Story
 `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (RFC 0142) is the
-known conflict, `vite-plugin-ruby` taking the port and base; it is a
-dependency here, not a duplicate.
+known conflict, `vite-plugin-ruby` taking the port and base.
+`plugin-serves-client-assets-from-the-trails-server` does that work for
+server mode and does not depend on the 0142 story, whose criteria ask for
+the proxy shape (§ "Existing stories this RFC touches").
 
 **The vite_rails path stays.** `DevServerProxy`, `vite_trails.proxy` and
 `ViteAssets.isRunProxy()`

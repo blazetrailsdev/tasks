@@ -18,7 +18,13 @@ closed-reason: null
 
 ## Context
 
-Not to be started before RFC open questions 1 and 4 are ruled on.
+Not to be started before RFC open question 4 is ruled on. Open question 1
+decides this story's scope, not whether it starts: creating the package
+(the first criterion) stands under every answer, and the import graph
+depends on it. Moving `trailsPlugin` and `DevServer` (the remaining
+criteria) is done only once question 1 is ruled (a) or (b); while it is
+unruled, or under (c), the story is the first criterion alone, about 100
+lines, and those two stay in trailties.
 
 `trailsPlugin` (`packages/trailties/lib/server/vite-plugin.ts:14`) and
 `DevServer` (`packages/trailties/lib/server/dev-server.ts:19`, registered as
