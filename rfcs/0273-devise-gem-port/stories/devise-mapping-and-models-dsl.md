@@ -27,5 +27,6 @@ Tests: `test/mapping_test.rb` (136), `test/models_test.rb` (155).
 
 - Both files ported; `Models.config` defines per-option class accessors
   under the Rails names without `class_eval` strings.
-- Both tests ported and passing (they need the fixture models from
-  `devise-test-rails-app`; add to `deps` if that lands first).
+- `test/models_test.rb` ported and passing against the fixture models.
+  `test/mapping_test.rb` is owned by `devise-routes-test`: it reads mappings
+  only `devise_for` creates, and `devise-routes` depends on this story.
