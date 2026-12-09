@@ -1,6 +1,6 @@
 ---
 title: "devise: routes and controller helpers call typed members without double casts"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null

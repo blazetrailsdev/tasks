@@ -1,7 +1,7 @@
 ---
 title: "Flip the rails ref to v8.1.4.1: lockfile, seeded ledger, recite, regenerated artifacts, gem versions"
-status: blocked
-updated: 2026-12-08
+status: done
+updated: 2026-12-09
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: flip
 packages:
@@ -30,7 +30,7 @@ priority: null
 pr: trails#11259
 claim: "2026-12-08T12:24:26Z"
 assignee: "bump-dry-run-candidate-arms-tested"
-blocked-by: "waits on bump-ledger-skips-removed-units-in-surface-gates and querying-with-takes-object-with-block; flip work is on trails#11259"
+blocked-by: null
 closed-reason: null
 ---
 

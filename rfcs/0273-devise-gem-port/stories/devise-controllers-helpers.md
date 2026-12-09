@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Controllers::Helpers and SignInOut"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers

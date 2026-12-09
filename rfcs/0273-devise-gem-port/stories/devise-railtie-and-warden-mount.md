@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Engine (lib/devise/rails.rb) and mount Warden::Manager"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-core

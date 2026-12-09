@@ -1,6 +1,6 @@
 ---
 title: "Pre-commit eslint --fix strips casts the TS 7 compiler needs (no-unnecessary-type-assertion at warn)"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null

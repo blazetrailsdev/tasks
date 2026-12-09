@@ -1,6 +1,6 @@
 ---
 title: "devise tests: routes load as Rails loads them, without an explicit reload in test-helper"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Empty allowDefaultProject: website tsconfig parses without svelte-kit sync"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 20
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null
