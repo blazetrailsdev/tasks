@@ -18,7 +18,9 @@ closed-reason: null
 
 ## Context
 
-RFC §2. Once `report` can answer a promise, a call site that drops the result
+RFC §2. Gated on open question 1 through its dependency: it assumes `report`
+answers `null | Promise<null>`, and is rewritten if the operator rules for
+another option. Once `report` can answer a promise, a call site that drops the result
 drops the subscriber's write. Read from `main` on 2026-12-09
 (`grep -rn 'rrorReporter()\?\.report(\|\.error\.report(' packages/*/lib`),
 the framework call sites are:

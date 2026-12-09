@@ -368,7 +368,7 @@ exercises several files at once. Two files have no upstream test and get a
    `solid-errors-notifications-test`,
    `solid-errors-occurrence-clears-resolved-errors`.
 4. Dashboard — `solid-errors-application-controller-and-page`,
-   `solid-errors-routes-and-errors-controller`, then the two core stories
+   `solid-errors-routes-and-errors-controller`, then the two stories
    that need the mounted routes, `solid-errors-error-to-markdown` and
    `solid-errors-migrated-and-url-detection`; then
    `solid-errors-layout-and-style-partial`, `solid-errors-locale-file`,
@@ -381,18 +381,41 @@ exercises several files at once. Two files have no upstream test and get a
    `solid-errors-end-to-end-in-a-generated-app`,
    `solid-errors-readme-and-guide`.
 
-Three stories wait on an open question and say so in their Context:
-`error-reporter-report-awaits-an-async-subscriber` (question 1),
-`solid-errors-backtrace-line` (question 2) and
-`solid-errors-package-scaffold-and-parity-enrollment` (question 3). Question 4
-decides one acceptance criterion of `solid-errors-error-to-markdown`.
+Open questions gate these stories, and each says so in its Context:
+
+- Question 1: `error-reporter-report-awaits-an-async-subscriber`. Its two
+  dependants, `error-reporter-callers-await-report` and
+  `error-reporter-handle-and-record-rescue-an-async-block`, inherit the gate
+  through `deps`, as does everything downstream of the engine story.
+- Question 2: `solid-errors-backtrace-line`.
+- Question 3: `solid-errors-vendor-gem` and
+  `solid-errors-package-scaffold-and-parity-enrollment`, which between them
+  set `extraLibPaths` and the on-disk layout.
+- Question 4: one acceptance criterion of `solid-errors-error-to-markdown`.
+
+Phase 5 also needs one phase-4 story: `solid-errors-error-mailer` depends on
+`solid-errors-migrated-and-url-detection`, whose URL detection the mailer's
+`occurrence_url` calls. Both stories that need the mounted routes are in the
+`solid-errors-dashboard` cluster for that reason, so cluster burndown and
+phase order agree.
 
 Estimates total about 11,300 lines across 34 stories for about 3,800 lines
 of gem source. Less the stylesheet on both sides and the three reporter
-stories (820 lines, in other packages), that is about 9,100 for 2,450, above
-the 2–3× recent gem ports have measured. The stories are seeded per file and
-per test file, and each file with no upstream test of its own
-gets a trails test.
+stories (820 lines, in other packages), that is about 9,100 for 2,450, or
+3.7×. The `dotenv-gem-port` RFC, filed the same day, estimates about 5,000
+lines for about 1,800 lines of Ruby, 2.8×. The overshoot here is intended and
+has two causes:
+
+- This gem's upstream tests cover it through the booted app, and six files
+  have no test of their own or none that runs without the dummy (the
+  sanitizer, `BacktraceLine`, the subscriber, both models, the generator).
+  Each gets a trails test, which dotenv's spec-per-file layout did not need.
+- Stories are seeded one per gem file and one per test file on purpose.
+  Earlier port RFCs were seeded coarsely and grew by review-surfaced follow-up
+  stories (`rack-session-gem-port` went from 5 stories to 45 and
+  `actiondispatch-journey-parity` from 12 to 74), so the fidelity traps are written into acceptance criteria up
+  front here. Merging stories to bring the estimate down would lose those
+  criteria; do not refine it that way.
 
 ## Verification
 

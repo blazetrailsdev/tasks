@@ -3,7 +3,7 @@ title: "Port SolidErrors.migrated? and the dashboard URL detection"
 status: draft
 updated: 2026-12-09
 rfc: "0000-solid-errors-gem-port"
-cluster: solid-errors-core
+cluster: solid-errors-dashboard
 packages: ["solid-errors"]
 deps: ["solid-errors-routes-and-errors-controller"]
 deps-rfc: []

@@ -18,7 +18,9 @@ closed-reason: null
 
 ## Context
 
-RFC §2. `ErrorReporter#handle`
+RFC §2. Gated on open question 1 through its dependency: it assumes `report`
+answers `null | Promise<null>`, and is rewritten if the operator rules for
+another option. `ErrorReporter#handle`
 (`vendor/rails/v8.0.5.2/activesupport/lib/active_support/error_reporter.rb:78-84`)
 yields, rescues the listed error classes, reports with `handled: true` and
 answers the fallback. `#record` (`:114-120`) does the same with

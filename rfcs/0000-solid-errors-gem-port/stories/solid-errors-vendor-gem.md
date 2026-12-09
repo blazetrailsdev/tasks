@@ -32,6 +32,10 @@ dummy app at `test/dummy/`. The neighbouring entries to copy are
 `solid_cable` (`vendor/sources.ts:1178-1195`) and `devise`, which lists
 `app/controllers` and `app/mailers` in `extraLibPaths`.
 
+This story waits on RFC open question 3: the `extraLibPaths` it writes record
+where the gem's `app/` files port to, which is the layout that question
+decides.
+
 This story lands before `packages/solid-errors` exists, so the entry cannot
 be compared yet.
 
