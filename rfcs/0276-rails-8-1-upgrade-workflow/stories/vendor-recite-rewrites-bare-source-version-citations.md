@@ -1,6 +1,6 @@
 ---
 title: "vendor:recite rewrites bare <source>/<version>/ citations"
-status: ready
+status: done
 updated: 2026-12-09
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11302
+claim: "2026-12-09T19:01:35Z"
+assignee: "body-pins-pins-one-method"
 blocked-by: null
 closed-reason: null
 ---

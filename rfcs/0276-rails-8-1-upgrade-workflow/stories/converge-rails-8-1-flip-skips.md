@@ -1,7 +1,7 @@
 ---
 title: "Converge the gate rows the rails 8.1 flip skipped"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []

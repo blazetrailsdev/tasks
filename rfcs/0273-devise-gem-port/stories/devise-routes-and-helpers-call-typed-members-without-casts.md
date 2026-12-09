@@ -1,6 +1,6 @@
 ---
 title: "devise: routes and controller helpers call typed members without double casts"
-status: ready
+status: claimed
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T19:52:51Z"
+assignee: "devise-module-eval-reads-and-trailing-requires"
 blocked-by: null
 closed-reason: null
 ---

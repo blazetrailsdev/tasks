@@ -1,7 +1,7 @@
 ---
 title: "Generate and file the Rails 8.1.4.1 burn-down stories"
 status: ready
-updated: 2026-12-06
+updated: 2026-12-09
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: post-flip
 packages: [parity]
