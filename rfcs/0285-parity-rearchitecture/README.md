@@ -1,7 +1,7 @@
 ---
 rfc: "0285-parity-rearchitecture"
 title: "@blazetrails/parity re-architecture: one fact index, declarative gates, one CLI"
-status: active
+status: draft
 created: 2026-12-08
 updated: 2026-12-09
 owner: "@deanmarano"
