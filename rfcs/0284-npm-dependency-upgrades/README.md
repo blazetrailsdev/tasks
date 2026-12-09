@@ -18,6 +18,7 @@ packages:
   - actionpack
   - trailties
   - vitest-matchers
+  - activerecord-cli
 clusters:
   - toolchain
   - website
@@ -32,7 +33,7 @@ clusters:
 
 On 2026-12-08 `pnpm outdated -r` listed 67 outdated npm dependencies across the
 trails workspace. One sweep PR (trails#11286) moved everything that was safe to move
-together. This RFC holds the eight upgrades that were not: each needs code
+together. This RFC holds the upgrades that were not: each needs code
 changes, a decision, or a tree-wide mechanical commit of its own. It also
 commissions a plan for automating upgrades on both sides of the port: the npm
 dependencies, and the upstream Ruby sources trails mirrors.
@@ -76,17 +77,18 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
 
 ### What is left, one story each
 
-| Story                                                    | Cluster      | Why it was held                                             |
-| -------------------------------------------------------- | ------------ | ----------------------------------------------------------- |
-| `toolchain-moves-to-vitest-5-and-vite-8`                 | toolchain    | two majors each, a `vite-node` patch, published peer ranges |
-| `prettier-3-10-reformats-the-tree`                       | toolchain    | reformats 212 files                                         |
-| `website-moves-to-sveltekit-3-and-shiki-4`               | website      | four majors with migrations                                 |
-| `nokogiri-gumbo-tokenizer-hooks-on-parse5-8-1`           | runtime-libs | 20 failing tests; range narrowed to `~8.0.0`                |
-| `actioncable-client-socket-on-websocket-driver-0-8`      | runtime-libs | 2 failing tests and a decision; range narrowed to `^0.7.4`  |
-| `image-processing-vips-option-table-on-wasm-vips-0-0-20` | runtime-libs | 1 failing test; exact peer pin                              |
-| `activestorage-gcs-service-on-google-cloud-storage-9`    | runtime-libs | a major on a published peer range                           |
-| `rails-npm-companions-move-to-8-1-with-the-flip`         | rails-line   | `@rails/*` pins follow the vendored Rails ref               |
-| `plan-upgrade-automation-for-npm-and-upstream-ruby`      | automation   | the plan this RFC commissions; it files its own stories     |
+| Story                                                          | Cluster      | Why it was held                                                      |
+| -------------------------------------------------------------- | ------------ | -------------------------------------------------------------------- |
+| `toolchain-moves-to-vitest-5-and-vite-8`                       | toolchain    | two majors each, a `vite-node` patch, published peer ranges          |
+| `prettier-3-10-reformats-the-tree`                             | toolchain    | reformats 212 files                                                  |
+| `website-moves-to-sveltekit-3-and-shiki-4`                     | website      | four majors with migrations                                          |
+| `nokogiri-gumbo-tokenizer-hooks-on-parse5-8-1`                 | runtime-libs | 20 failing tests; range narrowed to `~8.0.0`                         |
+| `actioncable-client-socket-on-websocket-driver-0-8`            | runtime-libs | 2 failing tests and a decision; range narrowed to `^0.7.4`           |
+| `image-processing-vips-option-table-on-wasm-vips-0-0-20`       | runtime-libs | 1 failing test; exact peer pin                                       |
+| `activestorage-gcs-service-on-google-cloud-storage-9`          | runtime-libs | a major on a published peer range                                    |
+| `rails-npm-companions-move-to-8-1-with-the-flip`               | rails-line   | `@rails/*` pins follow the vendored Rails ref                        |
+| `plan-upgrade-automation-for-npm-and-upstream-ruby`            | automation   | the plan this RFC commissions; it files its own stories              |
+| `generator-templates-follow-the-workspace-dependency-versions` | toolchain    | ranges written by generators are literals `pnpm outdated` cannot see |
 
 ### Rules for an upgrade PR
 
@@ -196,3 +198,5 @@ reports no issue (today: `vite` 6.4.6 against actionpack's `>=7.0.0`, and
 - 2026-12-08: initial RFC, filed from the dependency sweep
 - 2026-12-08: added the automation plan for npm and upstream Ruby upgrades;
   typedoc 0.28.20 joined the website story (its plugin guards 0.28.18)
+- 2026-12-08: added `generator-templates-follow-the-workspace-dependency-versions`
+  from the review of trails#11286
