@@ -1,6 +1,6 @@
 ---
 title: "devise-model-module-initialize-bodies"
-status: ready
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11287
+claim: "2026-12-09T04:08:02Z"
+assignee: "devise-model-module-initialize-bodies"
 blocked-by: null
 closed-reason: null
 ---

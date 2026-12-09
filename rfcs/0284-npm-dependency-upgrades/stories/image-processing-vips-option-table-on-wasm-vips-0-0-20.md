@@ -1,7 +1,7 @@
 ---
 title: "Update image-processing's vips option table for wasm-vips 0.0.20"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["image-processing", "activestorage"]

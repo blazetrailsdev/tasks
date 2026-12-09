@@ -1,7 +1,7 @@
 ---
 title: "Move the website to playwright 1.65 with the WebKit playground smoke green"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
 packages: ["website", "browser-runtime"]

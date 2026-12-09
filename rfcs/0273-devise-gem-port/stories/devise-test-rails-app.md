@@ -1,6 +1,6 @@
 ---
 title: "devise: mirror test/rails_app, test_helper and test/support"
-status: ready
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
@@ -9,9 +9,9 @@ deps: [devise-module-config-and-orm]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11287
+claim: "2026-12-09T04:08:02Z"
+assignee: "devise-model-module-initialize-bodies"
 blocked-by: null
 closed-reason: null
 ---

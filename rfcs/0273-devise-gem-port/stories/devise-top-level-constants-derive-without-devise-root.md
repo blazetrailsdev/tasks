@@ -1,7 +1,7 @@
 ---
 title: "DeviseController and DeviseHelper derive top-level constant names"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11287
+claim: "2026-12-09T04:08:02Z"
+assignee: "devise-model-module-initialize-bodies"
 blocked-by: null
 closed-reason: null
 ---
