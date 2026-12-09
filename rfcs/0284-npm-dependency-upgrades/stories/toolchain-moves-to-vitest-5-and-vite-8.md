@@ -2,7 +2,7 @@
 title: "Move the test toolchain to vitest 5 and vite 8"
 status: ready
 updated: 2026-12-08
-rfc: "0000-npm-dependency-upgrades"
+rfc: "0284-npm-dependency-upgrades"
 cluster: toolchain
 packages: ["scripts", "actionpack", "trailties", "vitest-matchers", "browser-runtime", "website"]
 deps: []

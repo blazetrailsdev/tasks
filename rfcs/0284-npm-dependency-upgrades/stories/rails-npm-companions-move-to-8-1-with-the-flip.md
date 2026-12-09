@@ -2,7 +2,7 @@
 title: "Move the @rails/* npm pins to 8.1 with the Rails flip"
 status: ready
 updated: 2026-12-08
-rfc: "0000-npm-dependency-upgrades"
+rfc: "0284-npm-dependency-upgrades"
 cluster: rails-line
 packages: ["actioncable", "actiontext", "lexxy", "browser-runtime"]
 deps: ["flip-the-rails-ref-to-v8-1-4-1"]

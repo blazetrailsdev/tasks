@@ -1,5 +1,5 @@
 ---
-rfc: "0000-npm-dependency-upgrades"
+rfc: "0284-npm-dependency-upgrades"
 title: "npm dependency upgrades: the majors and held-back bumps the 2026-12-08 sweep left"
 status: draft
 created: 2026-12-08
@@ -25,12 +25,7 @@ clusters:
   - rails-line
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — npm dependency upgrades
+# RFC 0284 — npm dependency upgrades
 
 ## Summary
 

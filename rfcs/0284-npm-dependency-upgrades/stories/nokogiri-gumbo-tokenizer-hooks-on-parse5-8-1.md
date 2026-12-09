@@ -2,7 +2,7 @@
 title: "Make nokogiri's gumbo tokenizer hooks work on parse5 8.1"
 status: ready
 updated: 2026-12-08
-rfc: "0000-npm-dependency-upgrades"
+rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["nokogiri"]
 deps: []
