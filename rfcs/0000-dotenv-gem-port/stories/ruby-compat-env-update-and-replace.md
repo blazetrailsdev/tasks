@@ -45,10 +45,11 @@ packages/ruby-compat/lib` is empty) and no native JS form:
 - [ ] `ENV.replace` removes names absent from the argument and returns `ENV`.
 - [ ] A non-String value raises `TypeError` as `env_aset` does, if `setEnv`
       does not already (read `hash.c:4975-4985` before deciding).
-- [ ] Tests are ported from ruby/spec's `core/env/update_spec.rb` and
-      `core/env/replace_spec.rb` if that tree is vendored (see
-      `packages/parity/lib/test-compare/compare.ts:135-141` for how ruby-compat
-      maps ruby/spec files), else written in a `.trails.test.ts`.
+- [ ] Tests are ported from `vendor/ruby/v3.3.11/spec/ruby/core/env/update_spec.rb`
+      and `replace_spec.rb`, mapped as `packages/parity/lib/test-compare/compare.ts:135-141`
+      maps ruby-compat's other ruby/spec files. `merge_spec.rb` beside them
+      covers `ENV.merge!`, the same C function; port the alias with it if the
+      spec file is shared, else leave it.
 - [ ] `ENV.to_h`, `ENV.keys` and `ENV.key?` get no helper: they are
       `{ ...ENV }`, `Object.keys(ENV)` and `Object.hasOwn(ENV, key)`.
 

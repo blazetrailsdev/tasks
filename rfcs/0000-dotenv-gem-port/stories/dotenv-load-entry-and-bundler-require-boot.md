@@ -5,7 +5,7 @@ updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv", "trailties", "ruby-compat"]
-deps: ["dotenv-trails-railtie"]
+deps: ["dotenv-trails-railtie", "gem-main-file-requires-its-railtie-when-rails-is-defined"]
 deps-rfc: []
 est-loc: 320
 priority: null
@@ -42,13 +42,24 @@ which imports the `.` export of each `@blazetrails/*` dependency
 `Trails.Application.register(this, import.meta.dirname)` (`:18-19`), which
 runs `before_configuration` (`packages/trailties/lib/application.ts:133`).
 
-`packages/rack-attack/lib/attack/trailtie.ts` is a railtie no entry file
-imports, so there is no settled shape to copy for the conditional require.
+The conditional require is not this story's to design.
+`gem-main-file-requires-its-railtie-when-rails-is-defined`, in the
+`trailties-surfaced-deviations` RFC, settles it for rack-attack, jbuilder and
+geared-pagination: no static import of the railtie (trailties is an optional
+peer), no top-level `await` anywhere in a package's root import graph
+(`scripts/test-deps/yaml-optional-dependency.test.ts`), and an awaited boot
+step over a `loadPath` entry the gem seats. This story applies that shape to
+dotenv and depends on it. dotenv is the strictest user: its railtie must be
+loaded before `register` runs, not merely before initializers do.
 
 ## Acceptance criteria
 
-- [ ] The end of `lib/dotenv.ts` loads `./trails.js` when `Trails.Railtie` is
-      defined, in the shape open question 2 settles. Importing
+- [ ] `lib/dotenv.ts` seats its railtie's `loadPath` entry in the shape
+      `gem-main-file-requires-its-railtie-when-rails-is-defined` lands, in
+      place of `dotenv.rb:151`'s guarded `require`, and the entry is awaited
+      before `Application.register` when `TopLevel.Trails?.Trailtie` is
+      defined. No file reachable from `lib/index.ts` holds a top-level `await`
+      or a static import of trailties. Importing
       `@blazetrails/dotenv` in a process that never loaded trailties does not
       load trailties, and `Dotenv.load()` works there.
 - [ ] `lib/load.ts` ports `load.rb`, and `import "@blazetrails/dotenv/load"`

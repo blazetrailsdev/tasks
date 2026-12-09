@@ -68,7 +68,7 @@ Spring.watch is not defined (`:85`); `before_configuration` (`:93-98`: "calls
 .env; loads configured files; loads file relative to Rails.root; returns
 absolute paths unchanged; with overwrite = true — overwrites .env with
 .env.test; overwrites any existing ENV variables); `root` (`:147-162`: returns
-Rails.root; falls back to RAILS_ROOT); `logger` (`:197-214`: replays to
+Rails.root; falls back to RAILS_ROOT); `logger` (`:197-215`: replays to
 Rails.logger; does not replace custom logger). 17 examples.
 
 ## Acceptance criteria
@@ -102,7 +102,9 @@ Rails.logger; does not replace custom logger). 17 examples.
 - [ ] `before_configuration` calls `load` synchronously: after
       `Trails.Application.register(App)` returns, `ENV` holds the fixture
       values. A test asserts this without awaiting anything.
-- [ ] `Dotenv.Railtie` is the deprecated-constant proxy.
+- [ ] `Dotenv.Trailtie` is the deprecated-constant proxy for `Dotenv::Railtie`
+      (`railtie` is `trailtie` in `docs/ruby-ts-conventions.md:183`), naming
+      `Dotenv.Trails` as its replacement.
 - [ ] The 17 examples are ported to `test/trails.test.ts` (per the scaffold
       story's file mapping and the `rails` → `trails` token rename), with a
       setup that builds a fresh application class per test and clears the

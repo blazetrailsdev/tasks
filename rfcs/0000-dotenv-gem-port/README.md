@@ -10,6 +10,8 @@ packages:
   - ruby-compat
   - trailties
   - rake
+  - thor
+  - scripts
 clusters:
   - dotenv-foundation
   - dotenv-ruby-compat
@@ -52,7 +54,7 @@ Verified on 2026-12-09:
   `config/application.ts` runs `await Bundler.require(...Trails.groups())`
   (`packages/trailties/lib/generators/trails/app/templates/config/application.ts.tt:12`)
   before it defines the application class, and `Bundler.require`
-  (`packages/ruby-compat/lib/bundler.ts:40-82`) imports the `.` entry of every
+  (`packages/ruby-compat/lib/bundler.ts:39-82`) imports the `.` entry of every
   `@blazetrails/*` package in the app's `dependencies`.
   `Trails.Application.register` then runs the `before_configuration` load
   hooks (`packages/trailties/lib/application.ts:126-135`), which is where
@@ -94,17 +96,19 @@ there is one trails package, with `@blazetrails/trailties` and
 
 Names follow `docs/ruby-ts-conventions.md`. The ones worth stating up front:
 
-| Ruby                                    | trails                                      |
-| --------------------------------------- | ------------------------------------------- |
-| `Dotenv.load!` / `overwrite!`           | `Dotenv.loadBang` / `overwriteBang`         |
-| `Dotenv.overload` / `overload!`         | aliases of `overwrite` / `overwriteBang`    |
-| `Dotenv.require_keys`                   | `Dotenv.requireKeys`                        |
-| `Dotenv::Rails` (`lib/dotenv/rails.rb`) | `Dotenv.Trails` (`lib/trails.ts`)           |
-| `lib/dotenv/rails-now.rb`               | `lib/trails-now.ts`                         |
-| `ENV["RAILS_ROOT"]` (`rails.rb:58`)     | `ENV["TRAILS_ROOT"]`                        |
-| `config.dotenv`                         | `config.dotenv`, an `OrderedOptions`        |
-| `overwrite: :warn` (`dotenv.rb:104`)    | `overwrite: "warn"`                         |
-| `load(*filenames, overwrite:, ignore:)` | `load(...filenames, { overwrite, ignore })` |
+| Ruby                                         | trails                                      |
+| -------------------------------------------- | ------------------------------------------- |
+| `Dotenv.load!` / `overwrite!`                | `Dotenv.loadBang` / `overwriteBang`         |
+| `Dotenv.overload` / `overload!`              | aliases of `overwrite` / `overwriteBang`    |
+| `Dotenv.require_keys`                        | `Dotenv.requireKeys`                        |
+| `Dotenv::Rails` (`lib/dotenv/rails.rb`)      | `Dotenv.Trails` (`lib/trails.ts`)           |
+| `Dotenv::Railtie` (`rails.rb:110`)           | `Dotenv.Trailtie`                           |
+| `defined?(Rails::Railtie)` (`dotenv.rb:151`) | `TopLevel.Trails?.Trailtie != null`         |
+| `lib/dotenv/rails-now.rb`                    | `lib/trails-now.ts`                         |
+| `ENV["RAILS_ROOT"]` (`rails.rb:58`)          | `ENV["TRAILS_ROOT"]`                        |
+| `config.dotenv`                              | `config.dotenv`, an `OrderedOptions`        |
+| `overwrite: :warn` (`dotenv.rb:104`)         | `overwrite: "warn"`                         |
+| `load(*filenames, overwrite:, ignore:)`      | `load(...filenames, { overwrite, ignore })` |
 
 The splat and the trailing keywords are told apart by type (strings against a
 plain object), which is the "optional positional before trailing options" rule
@@ -124,8 +128,9 @@ configuration. The port keeps the whole API synchronous:
   backtick blocks, and ruby-compat's `rbFBackquote`
   (`packages/ruby-compat/lib/kernel-system.ts:101`) is async, so
   `ruby-compat-synchronous-backquote` adds the synchronous form over
-  `ChildProcessAdapter#spawnSync`, which rake already calls for its backticks
-  (`packages/rake/lib/application.ts:411`). See open question 1.
+  `ChildProcessAdapter#spawnSync`, which rake and thor already call for
+  their backticks (`packages/rake/lib/application.ts:411`,
+  `packages/thor/lib/shell/terminal.ts:36`). See open question 1.
 - `Dotenv.modify` takes a block that may be async in a test. It returns what
   `Monitor#synchronize` returns (`packages/ruby-compat/lib/monitor.ts:231`,
   `T | Promise<T>`), and restores `ENV` after the block settles.
@@ -166,9 +171,20 @@ Three patterns need care, and each is an acceptance criterion in its story:
 (`rails.rb:13-18`) is guarded by `defined?(Spring)` and is ported with that
 guard as a `TopLevel.Spring` read; Spring itself is not ported.
 
-How the entry reaches the railtie is open question 2: the gem's
-`require "dotenv/rails" if defined?(Rails::Railtie)` needs trailties to stay an
-optional dependency.
+How the entry reaches the railtie is already a story in the
+`trailties-surfaced-deviations` RFC,
+`gem-main-file-requires-its-railtie-when-rails-is-defined`, written for
+rack-attack, jbuilder and geared-pagination, whose main files make the same
+guarded `require` and whose ports do not. It rules out both obvious shapes: a
+static import makes trailties a hard dependency, and a top-level `await
+import()` is barred from every package's root import graph
+(`scripts/test-deps/yaml-optional-dependency.test.ts`). Its shape is an
+awaited boot step over a `loadPath` entry the gem seats.
+`dotenv-load-entry-and-bundler-require-boot` depends on that story and adds
+one requirement to it, which this RFC's PR writes into that story: dotenv's
+hook is `before_configuration`, so the railtie must be loaded before
+`Application.register` runs, which is earlier than an initializer-only
+railtie such as rack-attack's needs. See open question 2.
 
 ### 7. Tests
 
@@ -221,7 +237,8 @@ the gem ships no generator (`lib/` has no `generators/` directory). The
 1. Foundation — `dotenv-vendor-gem`,
    `dotenv-package-scaffold-and-parity-enrollment`.
 2. ruby-compat prerequisites — `ruby-compat-env-update-and-replace`,
-   `ruby-compat-synchronous-backquote`.
+   `ruby-compat-synchronous-backquote`,
+   `ruby-compat-script-error-and-syntax-error`.
 3. Parser — `dotenv-substitutions-variable-and-command`,
    `dotenv-parser-and-parser-spec`.
 4. Core — `dotenv-diff`, `dotenv-environment`, `dotenv-load-and-overwrite`,
@@ -233,7 +250,18 @@ the gem ships no generator (`lib/` has no `generators/` directory). The
    `dotenv-readme-and-env-file-guide`.
 
 Phase 5's last story is the one that delivers the goal; phases 1–4 are its
-dependency chain. Estimates total about 5,500 lines for about 2,050 lines of
+dependency chain, together with one story outside this RFC,
+`gem-main-file-requires-its-railtie-when-rails-is-defined`.
+
+Four stories wait on an open question and say so in their Context:
+`ruby-compat-synchronous-backquote` (question 1),
+`dotenv-load-entry-and-bundler-require-boot` (question 2),
+`dotenv-autorestore` (question 3) and
+`ruby-compat-script-error-and-syntax-error` (question 6). Question 4 decides
+one acceptance criterion of `dotenv-save-restore-modify`, and question 5
+decides whether phase 6's first two stories are claimed or closed.
+
+Estimates total about 5,600 lines for about 2,050 lines of
 Ruby, the 2–3× ratio recent gem ports have measured.
 
 ## Verification
@@ -256,19 +284,22 @@ Ruby, the 2–3× ratio recent gem ports have measured.
    backtick. Options: (a) add a synchronous form to ruby-compat beside
    `rbFBackquote`, sharing `rbExecargNew` and setting `$?`; (b) have
    `Substitutions::Command` call `getChildProcess().spawnSync("sh", ["-c", …])`
-   directly, as rake does; (c) make the API async. Recommendation: (a). It is
-   what Ruby's backtick does, rake's two call sites can converge onto it, and
-   (c) breaks the boot path (Design §3). The name of the synchronous form is
+   directly, as rake and thor do; (c) make the API async. Recommendation: (a).
+   It is what Ruby's backtick does, (c) breaks the boot path (Design §3), and an existing story already asks for it:
+   `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin`, whose
+   two callers are synchronous. (The async `rbFBackquote` came from
+   `ruby-compat-kernel-system-and-backtick-for-database-tasks`.) The name of the synchronous form is
    part of the question.
-2. **How the entry loads the railtie.** `lib/dotenv.rb:151` is
-   `require "dotenv/rails" if defined?(Rails::Railtie)`. Options: (a) a guarded
-   top-level `if (TopLevel.Trails?.Railtie != null) await import("./trails.js")`
-   at the end of `lib/dotenv.ts`, so trailties stays optional and a script
-   using only `Dotenv.load` never loads it; (b) a static
-   `import "./trails.js"`, which makes trailties and activesupport hard
-   dependencies. Recommendation: (a). `Bundler.require` already awaits the
-   entry's `import()`, the package is Node-only, and its module graph has no
-   cycle for a top-level await to stall.
+2. **When the railtie's awaited load runs.** The shape is settled by
+   `gem-main-file-requires-its-railtie-when-rails-is-defined` (Design §6): no
+   static import, no top-level await, an awaited step over a seated
+   `loadPath` entry. That story does not yet say where the step runs. dotenv
+   needs it before `Application.register`. Options: (a) `Bundler.require`
+   awaits each imported gem's seated railtie entry when `TopLevel.Trails` is
+   seated, which is the moment Ruby's `require "dotenv"` runs the guarded
+   `require`; (b) a later boot step, with the generated
+   `config/application.ts` awaiting it before the class body. Recommendation:
+   (a). It needs no change to generated apps, and it matches Ruby's order.
 3. **`autorestore`'s RSpec arm.** `autorestore.rb:3-11` hooks RSpec when it is
    defined; `:13-29` hooks `ActiveSupport::TestCase`. trails tests run on
    Vitest. Options: (a) port the `ActiveSupport` arm as written and translate
@@ -290,10 +321,12 @@ Ruby, the 2–3× ratio recent gem ports have measured.
    `dotenv -f .env.staging -- <command>` is useful outside a trails app.
 6. **`FormatError`'s superclass.** `Dotenv::FormatError < SyntaxError`
    (`parser.rb:6`), and Ruby's `SyntaxError` is a `ScriptError`, not a
-   `StandardError`. ruby-compat has no `SyntaxError` or `ScriptError` class,
-   and JS has a native `SyntaxError`. Options: (a) add both classes to
-   ruby-compat; (b) extend the native JS `SyntaxError`. Recommendation: (a), so
-   a bare `rescue` does not catch it, as in Ruby.
+   `StandardError`. ruby-compat has no `SyntaxError` or `ScriptError` class
+   (`NotImplementedError` and `LoadError`, both `ScriptError`s in Ruby, extend
+   `Exception` directly), and JS has a native `SyntaxError`. Options: (a) add
+   both classes to ruby-compat (`ruby-compat-script-error-and-syntax-error`);
+   (b) extend the native JS `SyntaxError`. Recommendation: (a), so a bare
+   `rescue` does not catch it, as in Ruby.
 
 ## Changelog
 

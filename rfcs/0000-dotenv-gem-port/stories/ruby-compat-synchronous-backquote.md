@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
 cluster: dotenv-ruby-compat
-packages: ["ruby-compat", "rake"]
+packages: ["ruby-compat", "rake", "thor"]
 deps: []
 deps-rfc: []
 est-loc: 180
@@ -30,8 +30,16 @@ railtie reaches from `before_configuration`, and that hook is not awaited
 
 `ChildProcessAdapter#spawnSync`
 (`packages/ruby-compat/lib/child-process-adapter.ts:54`, Node arm `:308`)
-already exists, and rake calls it directly for its two backticks
-(`packages/rake/lib/application.ts:411`, `:419`).
+already exists, and rake and thor call it directly for their backticks
+(`packages/rake/lib/application.ts:411`, `:419`;
+`packages/thor/lib/shell/terminal.ts:36`, `:41`).
+
+Prior art in the `ruby-compat-surfaced-deviations` RFC:
+`ruby-compat-kernel-system-and-backtick-for-database-tasks` landed the async
+`rbFBackquote`, and `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin`
+asks for a backtick whose child inherits the caller's stdin, for the two thor
+call sites above, which are synchronous. This story is the port that one needs;
+it does not converge thor's call sites, which stay with that story.
 
 ## Acceptance criteria
 
@@ -39,6 +47,8 @@ already exists, and rake calls it directly for its two backticks
       operator settles in open question 1. It shares `rbExecargNew` with the
       async form, so a command line with no shell metacharacter is exec'd
       directly and any other goes through `/bin/sh -c`.
+- [ ] The child inherits the caller's stdin, as Ruby's backtick does (`pipe_open`,
+      `vendor/ruby/v3.3.11/io.c:7513`), so `stty size` reads the terminal.
 - [ ] It returns the child's standard output, sets `$?`
       (`rbLastStatusSet`), lets the child's stderr reach `$stderr`, and raises
       `Errno::ENOENT` for a missing command, as the async form does
@@ -47,6 +57,8 @@ already exists, and rake calls it directly for its two backticks
       `spawnSync`.
 - [ ] rake's two call sites converge onto it, or a story is filed for them if
       the diff does not fit.
+- [ ] `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin` gains a
+      `deps` edge on this story (`tasks set-deps --add`).
 - [ ] Tests cover output, exit status, a missing command and a command with
       shell metacharacters.
 

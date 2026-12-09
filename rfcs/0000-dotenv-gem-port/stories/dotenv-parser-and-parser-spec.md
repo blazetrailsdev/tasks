@@ -5,7 +5,7 @@ updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
 cluster: dotenv-parser
 packages: ["dotenv"]
-deps: ["dotenv-substitutions-variable-and-command"]
+deps: ["dotenv-substitutions-variable-and-command", "ruby-compat-script-error-and-syntax-error"]
 deps-rfc: []
 est-loc: 580
 priority: null
@@ -23,7 +23,8 @@ RFC §5. `vendor/dotenv/v3.2.0/lib/dotenv/parser.rb:1-109` and
 
 The class:
 
-- `FormatError < SyntaxError` (`:6`). See open question 6.
+- `FormatError < SyntaxError` (`:6`), over the class
+  `ruby-compat-script-error-and-syntax-error` adds (open question 6).
 - `@substitutions` and its `attr_reader`, and `Parser.call(...)`, which is
   `new(...).call` (`:11-14`, `:38-44`).
 - `LINE` (`:16-34`) and `QUOTED_STRING` (`:36`, `/m`).

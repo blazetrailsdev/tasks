@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-09
 rfc: "0000-dotenv-gem-port"
 cluster: dotenv-foundation
-packages: ["dotenv"]
+packages: ["dotenv", "scripts"]
 deps: ["dotenv-vendor-gem"]
 deps-rfc: []
 est-loc: 320

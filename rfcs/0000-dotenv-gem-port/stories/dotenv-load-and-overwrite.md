@@ -49,7 +49,7 @@ include them — `load` (`:87-140`: initializes the Environment with overwrite:
 false; warns about not overwriting when requested; fails silently; does not
 change ENV; fails silently with ignore: true (default); raises error with
 ignore: false), `load!` (`:142-161`), `overwrite` (`:163-198`), `overwrite!`
-(`:200-229`) and `update` (`:401-430`: sets new variables; does not overwrite
+(`:200-229`) and `update` (`:401-429`: sets new variables; does not overwrite
 defined variables; with overwrite: true — sets new variables; overwrites
 defined variables).
 
