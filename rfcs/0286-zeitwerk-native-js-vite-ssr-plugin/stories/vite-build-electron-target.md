@@ -1,6 +1,6 @@
 ---
 title: "vite build targets Electron; electron-writebook builds through the plugin"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build

@@ -1,6 +1,6 @@
 ---
 title: "Client assets and their tags come from the trails server's own Vite; the proxy path stays selectable"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin

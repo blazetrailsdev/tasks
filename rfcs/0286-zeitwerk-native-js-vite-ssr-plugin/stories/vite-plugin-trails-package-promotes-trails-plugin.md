@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/vite-plugin-trails and move trailsPlugin and DevServer into it"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin

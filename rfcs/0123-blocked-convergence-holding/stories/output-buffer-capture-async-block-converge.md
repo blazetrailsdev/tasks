@@ -1,6 +1,6 @@
 ---
 title: "Converge OutputBuffer#capture's async-block arm to Rails' ensure shape"
-status: ready
+status: claimed
 updated: 2026-12-09
 rfc: "0123-blocked-convergence-holding"
 cluster: null
@@ -8,10 +8,10 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
+priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T22:00:45Z"
+assignee: "output-buffer-capture-async-block-converge"
 blocked-by: null
 closed-reason: null
 ---

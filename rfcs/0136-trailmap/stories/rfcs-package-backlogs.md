@@ -1,6 +1,6 @@
 ---
 title: "Package backlog RFCs: a backlogs tab, never closed, spawned by hand"
-status: draft
+status: in-progress
 updated: 2026-12-09
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#264
+claim: "2026-12-09T21:47:26Z"
+assignee: "rfcs-package-backlogs"
 blocked-by: null
 closed-reason: null
 ---

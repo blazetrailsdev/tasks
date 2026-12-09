@@ -1,6 +1,6 @@
 ---
 title: "The type virtualizer resolves association class names through the constant table"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index

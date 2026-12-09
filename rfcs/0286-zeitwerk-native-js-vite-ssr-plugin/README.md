@@ -32,6 +32,7 @@ related-rfcs:
   - "0224-aot-boot-files"
   - "0258-ship-compiled-javascript"
   - "0142-trailties-surfaced-deviations"
+priority: 3
 ---
 
 # RFC 0286 — Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload

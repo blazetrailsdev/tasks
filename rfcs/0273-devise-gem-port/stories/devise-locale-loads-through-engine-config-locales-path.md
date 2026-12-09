@@ -1,6 +1,6 @@
 ---
 title: "devise: load the locale through the engine's config/locales path"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
