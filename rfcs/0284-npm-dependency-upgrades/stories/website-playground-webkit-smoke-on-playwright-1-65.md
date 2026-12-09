@@ -33,9 +33,17 @@ The first line is logged by `packages/website/playground/src/host/main.ts:1281`
 when the app-list read rejects. The message is WebKit's `UnknownError`
 `DOMException`, which its storage back ends (IndexedDB, OPFS) raise. The
 workflow installs the browser build that the website's playwright version
-ships, so 1.65.2 brought a newer WebKit. The cause is not explained:
-monaco-editor moved to 0.58 in the same sweep and was not separately ruled out,
-and the same WebKit change may reach real Safari users of the playground.
+ships, so 1.65.2 brought a newer WebKit. With the website back on 1.60.0 and monaco-editor still on 0.58 (run
+48232607179, commit 79171cb), `playground:smoke` passed on WebKit, so the
+playwright 1.65 WebKit build is the trigger and monaco is ruled out. Why that
+build rejects the read is not explained, and the same WebKit change may reach
+real Safari users of the playground.
+
+`examples/browser-sqlite` is held at `1.60.0` with the website: `playground.yml`
+installs the browsers of the website's playwright version (`:53`, `:83`) and
+then runs that example's smoke against them (`:112`), so the two pins must
+match. With the example on 1.65.2 its smoke failed on all three browsers with
+`Executable doesn't exist`.
 
 ## Acceptance criteria
 
@@ -45,9 +53,11 @@ and the same WebKit change may reach real Safari users of the playground.
 - [ ] Whether a current Safari release shows the same error is checked and
       recorded; if it does, the playground handles it for users, not only in the
       smoke test.
-- [ ] `packages/website` is on the same playwright version as the rest of the
+- [ ] `packages/website` and `examples/browser-sqlite` are on the same playwright version as the rest of the
       workspace, and all three `Playground smoke` jobs are green on it.
-- [ ] monaco-editor 0.58 is confirmed unrelated, or held and filed if it is not.
+- [ ] `examples/browser-sqlite` moves with the website, and `playground.yml` no
+      longer depends on two manifests agreeing by hand (one resolves the version
+      from the other, or a check fails when they differ).
 
 ## Definition of done
 
