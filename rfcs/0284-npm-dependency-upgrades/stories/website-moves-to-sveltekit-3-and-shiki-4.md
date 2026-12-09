@@ -20,7 +20,8 @@ closed-reason: null
 
 `packages/website/package.json` is behind on its whole build stack, and the
 2026-12-08 dependency sweep moved only its minors and patches (svelte 5.60,
-tailwind 4.3, monaco 0.58, playwright 1.65):
+tailwind 4.3, monaco 0.58; its playwright is held at 1.60.0, story
+`website-playground-webkit-smoke-on-playwright-1-65`):
 
 - `:30` `@sveltejs/kit ^2.0.0` (locked 2.55.0; latest 3.5.1)
 - `:29` `@sveltejs/adapter-static ^3.0.0` (latest 4.0.1)

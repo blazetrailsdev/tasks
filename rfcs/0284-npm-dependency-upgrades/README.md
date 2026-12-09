@@ -64,7 +64,8 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
   mysql2 3.26, ioredis 6.1, nodemailer 10.6, smtp-server, yaml 2.9,
   `@noble/hashes` 2.5, tinyglobby 0.2.17, eslint 10.16, typescript-eslint 8.75,
   `@vitest/eslint-plugin`, eslint-config-prettier, ajv, `@sinonjs/fake-timers`,
-  playwright and playwright-core 1.65.2, esbuild 0.28.2 in two examples, svelte,
+  playwright and playwright-core 1.65.2 (every importer but `packages/website`,
+  held at 1.60.0: see `website-playground-webkit-smoke-on-playwright-1-65`), esbuild 0.28.2 in two examples, svelte,
   tailwind, monaco-editor, the fontsource fonts, trix 2.1.20 in
   actiontext, electron, wrangler, and the expo 58.0.x and react patch releases.
 - Majors that needed no code change: `@types/node` 26 (the engine floor is
@@ -82,6 +83,7 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
 | `toolchain-moves-to-vitest-5-and-vite-8`                       | toolchain    | two majors each, a `vite-node` patch, published peer ranges          |
 | `prettier-3-10-reformats-the-tree`                             | toolchain    | reformats 212 files                                                  |
 | `website-moves-to-sveltekit-3-and-shiki-4`                     | website      | four majors with migrations                                          |
+| `website-playground-webkit-smoke-on-playwright-1-65`           | website      | WebKit playground smoke fails on playwright 1.65's build             |
 | `nokogiri-gumbo-tokenizer-hooks-on-parse5-8-1`                 | runtime-libs | 20 failing tests; range narrowed to `~8.0.0`                         |
 | `actioncable-client-socket-on-websocket-driver-0-8`            | runtime-libs | 2 failing tests and a decision; range narrowed to `^0.7.4`           |
 | `image-processing-vips-option-table-on-wasm-vips-0-0-20`       | runtime-libs | 1 failing test; exact peer pin                                       |
@@ -200,3 +202,5 @@ reports no issue (today: `vite` 6.4.6 against actionpack's `>=7.0.0`, and
   typedoc 0.28.20 joined the website story (its plugin guards 0.28.18)
 - 2026-12-08: added `generator-templates-follow-the-workspace-dependency-versions`
   from the review of trails#11286
+- 2026-12-08: added `website-playground-webkit-smoke-on-playwright-1-65`; the
+  website's playwright is held at 1.60.0
