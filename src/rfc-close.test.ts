@@ -77,6 +77,12 @@ describe("rfc auto-close", () => {
     expect(await rfcStatus()).toBe("draft");
   });
 
+  it("never closes a backlog RFC, however many of its stories land", async () => {
+    await Rfc.where({ id: "0001-r" }).updateAll({ status: "backlog" });
+    await markTracking(["s1", "s2"], "done", "trails#10");
+    expect(await rfcStatus()).toBe("backlog");
+  });
+
   it("closes once: a repeat of the landing verb does not re-fire the event", async () => {
     await markTracking(["s1", "s2"], "done", "trails#10");
     await markTracking(["s1"], "done", "trails#10");

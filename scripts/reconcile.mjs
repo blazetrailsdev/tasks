@@ -40,7 +40,7 @@ import { loadAll } from "./lib.mjs";
 
 const JSON_OUT = process.argv.includes("--json");
 const RFC_ARG = argValue("--rfc"); // restrict to one RFC (dir name or bare slug)
-const NON_TERMINAL = new Set(["draft", "active", "postponed"]);
+const NON_TERMINAL = new Set(["draft", "active", "postponed", "backlog"]);
 const TRAILS_REPO = process.env.TRAILS_REPO ?? "blazetrailsdev/trails";
 const MEMORY_DIR =
   process.env.MEMORY_DIR ??

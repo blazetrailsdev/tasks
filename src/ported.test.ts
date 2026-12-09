@@ -87,6 +87,15 @@ function index(stories: StoryEntry[]): Index {
 }
 
 describe("claimable", () => {
+  it("never offers a story under a backlog RFC, ready or not", () => {
+    const idx = index([
+      story({ id: "a", status: "ready" }),
+      story({ id: "q", status: "ready", rfc: "0009-backlog" }),
+    ]);
+    idx.rfcs.push({ ...idx.rfcs[0]!, id: "0009-backlog", status: "backlog" });
+    expect(claimable(idx).map((s) => s.id)).toEqual(["a"]);
+  });
+
   it("filters out non-ready, unmet story deps, and unmet rfc deps", () => {
     const idx = index([
       story({ id: "a", status: "ready" }),

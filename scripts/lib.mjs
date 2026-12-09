@@ -24,7 +24,7 @@ export const RFCS_ROOT = join(REPO_ROOT, "rfcs");
 export const RFC_DIR_RE = /^(?!0000-template$)(?:\d{4}|draft)-[a-z0-9][a-z0-9-]*$/;
 const STORY_FILE_RE = /^[a-z0-9][a-z0-9-]*\.md$/;
 
-export const RFC_STATUSES = ["draft", "active", "closed", "postponed", "superseded"];
+export const RFC_STATUSES = ["draft", "active", "closed", "postponed", "superseded", "backlog"];
 export const STORY_STATUSES = [
   "draft",
   "ready",

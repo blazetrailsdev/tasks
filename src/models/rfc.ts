@@ -3,7 +3,14 @@ import { pinTimestampColumns } from "./timestamps.js";
 import type { AssociationProxy, Relation } from "@blazetrails/activerecord";
 import type { Story } from "./story.js";
 
-export const RFC_STATUSES = ["draft", "active", "closed", "postponed", "superseded"] as const;
+export const RFC_STATUSES = [
+  "draft",
+  "active",
+  "closed",
+  "postponed",
+  "superseded",
+  "backlog",
+] as const;
 export type RfcStatus = (typeof RFC_STATUSES)[number];
 
 export class Rfc extends Base {
@@ -45,6 +52,7 @@ export class Rfc extends Base {
       closed: "closed",
       postponed: "postponed",
       superseded: "superseded",
+      backlog: "backlog",
     });
   }
 }
