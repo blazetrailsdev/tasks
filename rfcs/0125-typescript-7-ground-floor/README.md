@@ -16,6 +16,7 @@ packages:
   - "activemodel"
 clusters:
   - "build-infra"
+priority: 7
 ---
 
 # RFC 0125 — Make TypeScript 7 the ground-floor version for trails

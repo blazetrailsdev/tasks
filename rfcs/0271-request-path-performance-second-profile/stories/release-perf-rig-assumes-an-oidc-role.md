@@ -1,6 +1,6 @@
 ---
 title: "Release perf rig assumes an OIDC role instead of static AWS keys"
-status: draft
+status: blocked
 updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-09T20:50:32Z"
+assignee: "query-cache-store-clear-spells-map-clear"
+blocked-by: "operator: create IAM role trusting perf-rig OIDC subject and set vars.PERF_RIG_ROLE_ARN"
 closed-reason: null
 ---
 

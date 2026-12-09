@@ -1,6 +1,6 @@
 ---
 title: "devise-failure-app-boot-load"
-status: draft
+status: closed
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the awaited load step shipped in trails#11303 (devise.failure_app initializer), so this follow-up has no work left"
 ---
 
 ## Context

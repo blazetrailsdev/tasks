@@ -1,7 +1,7 @@
 ---
 title: "autorun-seats-before-each-raise-as-the-raised-object"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11306
+claim: "2026-12-09T20:00:52Z"
+assignee: "active-support-rb-remaining-singletons"
 blocked-by: null
 closed-reason: null
 ---

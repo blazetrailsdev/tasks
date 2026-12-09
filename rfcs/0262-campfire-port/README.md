@@ -37,6 +37,7 @@ packages:
 clusters:
   - campfire-deps
   - campfire-app
+priority: 5
 ---
 
 # RFC 0262 — Port Campfire, with the gems it needs

@@ -1,6 +1,6 @@
 ---
 title: "Release perf runs on tags pushed by release-tag.yml"
-status: draft
+status: in-progress
 updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11307
+claim: "2026-12-09T20:50:32Z"
+assignee: "query-cache-store-clear-spells-map-clear"
 blocked-by: null
 closed-reason: null
 ---

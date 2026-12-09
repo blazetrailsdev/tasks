@@ -25,6 +25,7 @@ related-rfcs:
   - "0222"
   - "0272"
   - "0280"
+priority: 4
 ---
 
 # RFC 0285 — @blazetrails/parity re-architecture: one fact index, declarative gates, one CLI

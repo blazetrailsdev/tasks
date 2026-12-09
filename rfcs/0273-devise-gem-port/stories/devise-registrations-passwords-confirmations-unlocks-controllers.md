@@ -1,6 +1,6 @@
 ---
 title: "devise: port the Registrations, Passwords, Confirmations and Unlocks controllers"
-status: claimed
+status: done
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
@@ -9,7 +9,7 @@ deps: [devise-controller-base-and-sessions]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11304
 claim: "2026-12-09T19:52:51Z"
 assignee: "devise-module-eval-reads-and-trailing-requires"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "QueryCache::Store#clear and #check_version spell Rails' @map.clear"
-status: ready
+status: blocked
 updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-09T20:50:32Z"
+assignee: "query-cache-store-clear-spells-map-clear"
+blocked-by: "operator ruling: no Map#clear shape keeps O(1) size/shift without old-space promotion; challenge k6 mix unavailable locally"
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Drop CI svelte-kit sync steps made redundant by the website prepare script"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0125-typescript-7-ground-floor"
 cluster: null

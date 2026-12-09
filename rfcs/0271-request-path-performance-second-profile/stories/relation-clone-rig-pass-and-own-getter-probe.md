@@ -1,6 +1,6 @@
 ---
 title: "Relation#clone at or under 1% of busy CPU: rig pass, then the own-getter probe"
-status: ready
+status: blocked
 updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-09T20:50:32Z"
+assignee: "query-cache-store-clear-spells-map-clear"
+blocked-by: "needs operator-dispatched paired rig CPU pass on main (AWS)"
 closed-reason: null
 ---
 
