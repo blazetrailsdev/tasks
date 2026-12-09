@@ -1,6 +1,6 @@
 ---
 title: "lexxy-sandbox-system-tests"
-status: claimed
+status: done
 updated: 2026-12-08
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["lexxy-turbo-stimulus-system-tests", "lexxy-attachments-system-tests"]
 deps-rfc: []
 est-loc: 1000
 priority: null
-pr: null
+pr: trails#11266
 claim: "2026-12-08T18:37:07Z"
 assignee: "lexxy-remaining-system-tests"
 blocked-by: null

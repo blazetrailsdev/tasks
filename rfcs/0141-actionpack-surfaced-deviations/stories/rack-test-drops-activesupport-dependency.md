@@ -1,6 +1,6 @@
 ---
 title: "rack-test-drops-activesupport-dependency"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null

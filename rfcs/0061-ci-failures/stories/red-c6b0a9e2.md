@@ -1,6 +1,6 @@
 ---
 title: "Deploy to GitHub Pages failing on main @c6b0a9e2"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0061-ci-failures"
 cluster: null

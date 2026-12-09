@@ -1,6 +1,6 @@
 ---
 title: "Singular reader types AssociationNotLoaded / Preloaded converge or are ratified"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null

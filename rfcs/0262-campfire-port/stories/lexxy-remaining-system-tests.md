@@ -1,6 +1,6 @@
 ---
 title: "lexxy-remaining-system-tests"
-status: in-progress
+status: done
 updated: 2026-12-08
 rfc: "0262-campfire-port"
 cluster: null
