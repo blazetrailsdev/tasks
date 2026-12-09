@@ -229,8 +229,9 @@ The case against the plugin, beyond those:
   the file-system walk and the generation reload are kept for them.
 - **Package-shipped engine models cannot be hot reloaded.** They are external
   to the runner (`package-engine-models-reload`, RFC 0142).
-- **Boot cost is unmeasured.** Vite transforms each application file on first
-  import.
+- **Boot cost is measured at one size only.** Vite transforms each
+  application file on first import; an 11-file application boots about 0.3 s
+  slower (§ "Phase 0 findings", point 7).
 - **It is about 6,000 lines** for something that changes nothing a user of a
   production app sees.
 
@@ -239,6 +240,165 @@ ones; one build path for Node, Worker, Lambda and Electron where each example
 has a script; a reload that can be tested in process and keeps no old module
 records; one development process; and a constant table that follows the file
 tree.
+
+## Phase 0 findings: `vite-ssr-runner-spike`
+
+Run on 2026-12-08 against Vite 7.3.1 and Node 26.13, under real Node against
+the built `dist` of each package. The test is
+`packages/trailties/test/server/vite-runner-spike.trails.test.ts`; its driver
+and fixture entry are under `packages/trailties/test/fixtures/vite-runner-spike/`.
+The application is a copy of `test/fixtures/boot-app`.
+
+**None of the four gating points is a "no".** Each holds under a condition,
+listed with it.
+
+| #   | Question                                          | Answer                                                                      |
+| --- | ------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1   | Boots through `runner.import`, request answers    | Yes: `/setting` answers 200 "set at boot"                                   |
+| 2   | `Trails`, `TopLevel`, `Registry` are one object   | Yes with `resolve.external: true`; no with Vite's default                   |
+| 3   | A changed model does not re-run the entry         | Not by default; yes with `hotUpdate` returning `[]`, or runner `hmr: false` |
+| 4   | Invalidate, reload, new classes, old ones freed   | Yes, with `Loader#importer` routed through the glob table                   |
+| 5   | A `?N` URL evaluates again through the runner     | Yes                                                                         |
+| 6   | The same plugin serves a virtual module to vitest | Yes                                                                         |
+| 7   | Cold boot, runner against plain Node              | About 0.3 s slower on `examples/twitter-clone`                              |
+
+### 1. Boot
+
+`environment.runner.import("/config/environment.ts")` on a
+`createRunnableDevEnvironment` boots the application, and a request through
+rackup's Node handler, mounted on `server.middlewares`, answers 200.
+
+The request did not go through `trailsPlugin` itself. `trailsPlugin({ app })`
+takes an application that has already booted, and `DevServer` creates the Vite
+server after boot (`packages/trailties/lib/server/dev-server.ts`). Under this
+RFC Vite exists first and boots the application, so the plugin has to build
+its handler after the runner import. The spike mounts the same
+`handler.service(req, res)` middleware by hand.
+`vite-plugin-trails-package-promotes-trails-plugin` owns that change.
+
+### 2. Identity and `external`
+
+With `resolve: { external: true }` on the server environment, `Trails`,
+`TopLevel` and `Registry` inside the runner are the objects the host process
+imported, and so is an installed package (`yaml`). Application files under the
+root are still transformed by Vite.
+
+Without it the boot fails. Every `@blazetrails/*` package in this repository is
+workspace-linked, Vite inlines a linked package by default, and the framework
+is evaluated a second time from `lib/*.ts`: the run died in
+`packages/trailties/lib/trails.ts` with `Trails.application` null. A plugin
+`resolveId` that answered `{ id, external: true }` for `@blazetrails/*` was
+also tried and did not externalize them (the three identities were false, the
+request answered 500, and boot took 14 s). Why was not investigated.
+
+Not tested: a `@blazetrails/*` package installed from the registry, since the
+repository has none, and an `external` list narrower than `true`. `true` also
+externalizes an application dependency that needs a Vite transform; whether a
+generated application has one is for
+`plugin-loads-app-code-through-the-module-runner` to settle.
+
+### 3. The entry on a changed file
+
+Left alone, Vite answers a changed `app/models/application-record.ts` with a
+full reload: the runner imports the entry again, and
+`Trails.application.initializeBang()` raises "Application has been already
+initialized". Either of these stops it, and the entry stays evaluated:
+
+- the plugin's `hotUpdate` returns `[]` for the server environment;
+- the runner is created with `hmr: false`.
+
+Use the first. The plugin needs `hotUpdate` anyway to feed the file watcher
+(§ "Reload"), and it is scoped to one environment.
+
+The watcher needs an ignore list. Without one, `hotUpdate` fired for
+`log/development.log` and `tmp/local_secret.txt` during boot. The patterns
+have to be anchored at the application root: `**/tmp/**` matched the whole
+application when its root sat under a directory named `tmp`, and silenced
+every event.
+
+### 4. Invalidation and reload
+
+After the edit, the spike invalidates each module under `app/` in the
+environment's module graph and in `runner.evaluatedModules`, then calls
+`Trails.application.reloader.reloadBang()`. The result:
+
+- `TopLevel.Post` is a new class, and it is the class the runner's module
+  exports.
+- Its superclass is a new `ApplicationRecord` carrying the edit, so a static
+  importer binds the new module.
+- No module id contains `zeitwerk=`.
+- The entry ran once.
+- The old `Post` and the old `ApplicationRecord` are collected (a `WeakRef`
+  each, read after `gc()`).
+
+Zeitwerk needed no change. The fixture entry sets the existing
+`Loader#importer` to look the path up in the glob table.
+
+Two conditions:
+
+- **The loader must import through the runner.** With the importer left
+  unset, Node loads each `.ts` file itself, and the class the loader seats is
+  not the class the runner's module exports. The application still answers
+  200, so nothing reports the second copy.
+- **A path the table misses must go to the host's `import`.** Engine files
+  shipped in a package (`ActionMailbox::InboundEmail`) are not under the
+  application root. Sending them through the runner's own dynamic `import`
+  failed the eager load with `NameError: uninitialized constant
+ActionMailbox::InboundEmail`. The fixture passes the host's `import` in for
+  them. This is the same boundary `package-engine-models-reload` (RFC 0142)
+  describes.
+
+Observed and not explained: one `reloadBang()` ran `on_unload` and `on_load`
+for `Post` twice each. It was not checked whether the same happens outside the
+runner. Not tested: whether invalidating on the server side alone is enough.
+
+### 5. A fresh-URL load
+
+`runner.import("/config/counter.ts?1")`, then `?2`, then `?2` again evaluates
+the file twice: a new query string is a new evaluation and a repeated one is
+cached. That is the behaviour `rbFLoad` needs (`packages/ruby-compat/lib/load.ts:207-209`).
+The spike called the runner directly with a root-relative URL; it did not
+call `rbFLoad` with `setLoadImporter` pointed at the runner.
+
+A file added after boot (`app/models/tag.ts`) appears in the glob table on the
+next import of `virtual:trails/autoload`, without the entry running again.
+
+### 6. Vitest
+
+A `vitest.config.mjs` listing the same plugin makes `virtual:trails/autoload`
+importable from a test file, with the glob resolved against the vitest root.
+
+### 7. Reported, not gated
+
+Cold boot of `examples/twitter-clone` (11 application files) in development,
+on a host at load average 25:
+
+| Host                          | Runs | Boot             |
+| ----------------------------- | ---- | ---------------- |
+| Plain Node, warm file cache   | 4    | 2.15 s to 2.29 s |
+| Runner, `external: true`      | 3    | 2.44 s to 2.55 s |
+| `createServer`, added to that | 3    | about 0.04 s     |
+
+The sample is small and the host was busy. It does not show how the cost grows
+with the number of application files.
+
+HTTP ownership: the spike ran Vite in middleware mode with a `node:http`
+server it created, which is the shape of rackup's Node handler owning the
+socket. That keeps `trails server` on `Rackup::Server` and `config.ts`, so
+server blocks are still awaited before the handler binds. It ran with
+`ws: false` and served no client asset, so it says nothing about the client
+HMR socket, which is what the RFC 0142 vite-plugin-ruby story needs.
+
+### What this changes in the RFC
+
+- § "Recommendation": the spike's half of the condition is met. Boot cost at
+  this size is small, and externalization is clean with `external: true`.
+  `boot-eager-load-cost-measured` is still to run.
+- § "Risks", second instance: confirmed as real and silent. The default
+  configuration produces it, and so does a loader that imports outside the
+  runner. The plugin story needs a boot-time identity check.
+- § "The import graph": the table needs a fallback to the host's `import` for
+  paths outside the application root.
 
 ## Corrections to the brief
 
@@ -448,8 +608,8 @@ Under the plugin two pieces change, and both are outside the ported bodies:
 `on_unload` / `on_load`" is this chain: hot update → reloader → `reload`.
 
 The plugin must stop Vite's default for a server environment, a full reload
-that re-runs the entry: that would call `Trails.initialize()` twice.
-`vite-ssr-runner-spike` confirms how.
+that re-runs the entry: that would call `Trails.initialize()` twice. Its `hotUpdate` returns an empty
+list for the server environment (§ "Phase 0 findings", point 3).
 
 A changed file outside the autoload roots (an initializer,
 `config/application.ts`) needs a restart in Rails and needs one here.
@@ -706,3 +866,5 @@ None is moved or edited by this PR.
   plugin"; the first shape is under § "Alternatives considered".
 - 2026-12-08: added § "Recommendation: decide after Phase 0", with the case
   for staying on the current topology.
+- 2026-12-08: ran `vite-ssr-runner-spike`; added § "Phase 0 findings". No
+  gating point failed.
