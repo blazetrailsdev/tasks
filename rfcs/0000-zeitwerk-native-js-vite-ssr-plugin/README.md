@@ -252,15 +252,15 @@ The application is a copy of `test/fixtures/boot-app`.
 **None of the four gating points is a "no".** Each holds under a condition,
 listed with it.
 
-| #   | Question                                          | Answer                                                                      |
-| --- | ------------------------------------------------- | --------------------------------------------------------------------------- |
-| 1   | Boots through `runner.import`, request answers    | Yes: `/setting` answers 200 "set at boot"                                   |
-| 2   | `Trails`, `TopLevel`, `Registry` are one object   | Yes with `resolve.external: true`; no with Vite's default                   |
-| 3   | A changed model does not re-run the entry         | Not by default; yes with `hotUpdate` returning `[]`, or runner `hmr: false` |
-| 4   | Invalidate, reload, new classes, old ones freed   | Yes, with `Loader#importer` routed through the glob table                   |
-| 5   | A `?N` URL evaluates again through the runner     | Yes                                                                         |
-| 6   | The same plugin serves a virtual module to vitest | Yes                                                                         |
-| 7   | Cold boot, runner against plain Node              | About 0.3 s slower on `examples/twitter-clone`                              |
+| #   | Question                                          | Answer                                                                                     |
+| --- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| 1   | Boots through `runner.import`, request answers    | Yes: `/setting` answers 200 "set at boot"                                                  |
+| 2   | `Trails`, `TopLevel`, `Registry` are one object   | Yes for installed packages by default; workspace-linked ones need `resolve.external: true` |
+| 3   | A changed model does not re-run the entry         | Not by default; yes with `hotUpdate` returning `[]`, or runner `hmr: false`                |
+| 4   | Invalidate, reload, new classes, old ones freed   | Yes, with `Loader#importer` routed through the glob table                                  |
+| 5   | A `?N` URL evaluates again through the runner     | Yes                                                                                        |
+| 6   | The same plugin serves a virtual module to vitest | Yes                                                                                        |
+| 7   | Cold boot, runner against plain Node              | About 0.3 s slower on `examples/twitter-clone`                                             |
 
 ### 1. Boot
 
@@ -291,11 +291,19 @@ is evaluated a second time from `lib/*.ts`: the run died in
 also tried and did not externalize them (the three identities were false, the
 request answered 500, and boot took 14 s). Why was not investigated.
 
-Not tested: a `@blazetrails/*` package installed from the registry, since the
-repository has none, and an `external` list narrower than `true`. `true` also
-externalizes an application dependency that needs a Vite transform; whether a
-generated application has one is for
-`plugin-loads-app-code-through-the-module-runner` to settle.
+**Installed from the registry, Vite's default is enough.** The same driver
+was run in a standalone directory outside the workspace, against the published
+`0.1.0-alpha0.8` packages (the `alpha` dist-tag) and Vite 7.3.8. With no
+`external` setting at all, the three singletons and `yaml` are shared, the
+request answers 200, and points 3 to 5 give the same results as in the
+workspace. So a generated application needs no `external` setting; the
+workspace does, for `examples/` and the framework's own tests. `external:
+true` also passes there. This run is by hand and is not in the test, which
+would otherwise need the network.
+
+Not tested: an `external` list narrower than `true` for the workspace case.
+`true` also externalizes an application dependency that needs a Vite
+transform, which matters only where the setting is used.
 
 ### 3. The entry on a changed file
 
@@ -392,11 +400,12 @@ HMR socket, which is what the RFC 0142 vite-plugin-ruby story needs.
 ### What this changes in the RFC
 
 - § "Recommendation": the spike's half of the condition is met. Boot cost at
-  this size is small, and externalization is clean with `external: true`.
+  this size is small, and externalization is clean: by default for installed
+  packages, with `external: true` for workspace-linked ones.
   `boot-eager-load-cost-measured` is still to run.
-- § "Risks", second instance: confirmed as real and silent. The default
-  configuration produces it, and so does a loader that imports outside the
-  runner. The plugin story needs a boot-time identity check.
+- § "Risks", second instance: confirmed as real and silent. A
+  workspace-linked framework under the default configuration produces it, and
+  so does a loader that imports outside the runner, installed or linked. The plugin story needs a boot-time identity check.
 - § "The import graph": the table needs a fallback to the host's `import` for
   paths outside the application root.
 
@@ -868,3 +877,5 @@ None is moved or edited by this PR.
   for staying on the current topology.
 - 2026-12-08: ran `vite-ssr-runner-spike`; added § "Phase 0 findings". No
   gating point failed.
+- 2026-12-08: reran the spike against the published alpha packages; Vite's
+  default externalizes an installed framework.
