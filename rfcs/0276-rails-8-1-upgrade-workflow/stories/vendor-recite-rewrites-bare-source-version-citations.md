@@ -1,6 +1,6 @@
 ---
 title: "vendor:recite rewrites bare <source>/<version>/ citations"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Fact index: typed schema and query API, populated from the existing manifests"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: index

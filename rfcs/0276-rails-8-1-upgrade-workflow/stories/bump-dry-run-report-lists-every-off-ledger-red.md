@@ -1,7 +1,7 @@
 ---
 title: "bump-dry-run-report-lists-every-off-ledger-red"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []

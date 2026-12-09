@@ -1,6 +1,6 @@
 ---
 title: "devise: port DeviseController and Devise::SessionsController"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
@@ -9,7 +9,7 @@ deps: [devise-controllers-url-helpers-and-store-location, responders-respond-wit
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11297
 claim: "2026-12-09T16:48:13Z"
 assignee: "devise-controller-base-and-sessions"
 blocked-by: null

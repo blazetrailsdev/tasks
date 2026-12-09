@@ -1,6 +1,6 @@
 ---
 title: "Baseline: per-gate wall time and peak memory for scoped and full runs of today's gate stack"
-status: in-progress
+status: done
 updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: measure

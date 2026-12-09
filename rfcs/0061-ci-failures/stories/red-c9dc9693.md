@@ -1,6 +1,6 @@
 ---
 title: "Rails API/Test Comparison failing on main @c9dc9693"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#11298
 claim: "2026-12-09T16:53:15Z"
 assignee: "red-c9dc9693"
 blocked-by: null
