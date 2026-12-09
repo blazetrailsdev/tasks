@@ -5,7 +5,8 @@ updated: 2026-12-06
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []
-deps: []
+deps:
+  - output-buffer-capture-async-block-converge
 deps-rfc: []
 est-loc: null
 priority: null
