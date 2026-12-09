@@ -21,6 +21,7 @@ packages:
   - "globalid"
   - "rack-test"
   - "arel"
+  - "solid-queue"
 clusters:
   - "surfaced-bugs"
 related-rfcs:
