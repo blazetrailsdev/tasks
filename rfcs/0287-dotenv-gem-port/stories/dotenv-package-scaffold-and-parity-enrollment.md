@@ -2,7 +2,7 @@
 title: "Scaffold @blazetrails/dotenv with version and MissingKeys, and enroll it in parity"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-foundation
 packages: ["dotenv", "scripts"]
 deps: ["dotenv-vendor-gem"]

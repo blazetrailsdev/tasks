@@ -2,7 +2,7 @@
 title: "Port Dotenv::LogSubscriber and log_subscriber_spec.rb"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv"]
 deps: ["dotenv-trails-railtie", "dotenv-save-restore-modify"]

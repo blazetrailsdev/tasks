@@ -2,7 +2,7 @@
 title: "Port Dotenv::Diff and diff_spec.rb"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core
 packages: ["dotenv"]
 deps: ["dotenv-package-scaffold-and-parity-enrollment"]

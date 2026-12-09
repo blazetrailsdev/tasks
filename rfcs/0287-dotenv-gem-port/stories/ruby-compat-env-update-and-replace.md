@@ -2,7 +2,7 @@
 title: "ruby-compat: port ENV.update (with its conflict block) and ENV.replace"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-ruby-compat
 packages: ["ruby-compat"]
 deps: []

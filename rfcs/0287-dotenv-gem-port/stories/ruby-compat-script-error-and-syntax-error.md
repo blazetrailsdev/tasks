@@ -2,7 +2,7 @@
 title: "ruby-compat: add ScriptError and SyntaxError, and reparent NotImplementedError and LoadError"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-ruby-compat
 packages: ["ruby-compat"]
 deps: []

@@ -2,7 +2,7 @@
 title: "Vendor the dotenv gem at v3.2.0"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-foundation
 packages: ["dotenv"]
 deps: []

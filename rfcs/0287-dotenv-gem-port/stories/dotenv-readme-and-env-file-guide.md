@@ -2,7 +2,7 @@
 title: "Write the @blazetrails/dotenv README: install, cascade, and when node --env-file is enough"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv"]
 deps: ["dotenv-load-entry-and-bundler-require-boot"]

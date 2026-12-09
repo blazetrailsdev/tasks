@@ -2,7 +2,7 @@
 title: "Port Dotenv.load, load!, overwrite, overwrite!, parse and update, with their specs"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core
 packages: ["dotenv"]
 deps: ["dotenv-environment", "dotenv-diff", "ruby-compat-env-update-and-replace"]

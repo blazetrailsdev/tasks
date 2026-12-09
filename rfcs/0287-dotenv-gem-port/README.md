@@ -1,5 +1,5 @@
 ---
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 title: "@blazetrails/dotenv: port dotenv-rails so .env files load at boot"
 status: draft
 created: 2026-12-09
@@ -19,12 +19,7 @@ clusters:
   - dotenv-trails
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — @blazetrails/dotenv: port dotenv-rails so .env files load at boot
+# RFC 0287 — @blazetrails/dotenv: port dotenv-rails so .env files load at boot
 
 ## Summary
 

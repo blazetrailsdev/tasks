@@ -2,7 +2,7 @@
 title: "Port Dotenv::Parser and parser_spec.rb"
 status: draft
 updated: 2026-12-09
-rfc: "0000-dotenv-gem-port"
+rfc: "0287-dotenv-gem-port"
 cluster: dotenv-parser
 packages: ["dotenv"]
 deps: ["dotenv-substitutions-variable-and-command", "ruby-compat-script-error-and-syntax-error"]
