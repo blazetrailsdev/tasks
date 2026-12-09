@@ -5,7 +5,10 @@ updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - devise-controllers-helpers
+  - devise-controllers-url-helpers-and-store-location
+  - devise-railtie-and-warden-mount
 deps-rfc: []
 est-loc: null
 priority: null
