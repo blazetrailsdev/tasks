@@ -1,7 +1,7 @@
 ---
 title: "Invented leading-underscore names converge or are receipted"
-status: in-progress
-updated: 2026-12-08
+status: done
+updated: 2026-12-09
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Mapping and the Devise::Models DSL"
-status: claimed
+status: ready
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-core
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: "2026-12-09T01:26:38Z"
-assignee: "devise-encryptor-token-generator-and-sanitizers"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "relation-clone-cost-below-one-percent"
-status: in-progress
-updated: 2026-12-08
+status: done
+updated: 2026-12-09
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
