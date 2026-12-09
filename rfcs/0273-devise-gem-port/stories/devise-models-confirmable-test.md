@@ -5,7 +5,9 @@ updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
 packages: ["devise"]
-deps: [devise-models-confirmable]
+deps:
+  - devise-models-confirmable
+  - devise-model-tests-on-the-real-mailer
 deps-rfc: []
 est-loc: 650
 priority: null
