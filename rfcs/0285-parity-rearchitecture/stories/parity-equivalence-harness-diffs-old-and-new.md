@@ -1,7 +1,7 @@
 ---
 title: "Equivalence harness: run old and new on one tree and diff findings, verdicts, exit codes and stats"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: harness
 packages: [parity]

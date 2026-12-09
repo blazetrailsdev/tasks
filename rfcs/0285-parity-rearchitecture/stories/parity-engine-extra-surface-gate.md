@@ -1,7 +1,7 @@
 ---
 title: "New engine: extra surface and its ratchet (`parity:api:extra`, `:extra:gate`) over the index"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: gates
 packages: [parity]

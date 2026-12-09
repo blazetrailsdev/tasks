@@ -1,7 +1,7 @@
 ---
 title: "action-text-content-load-hook-fires-before-to-prepare"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11290
+claim: "2026-12-09T13:03:44Z"
+assignee: "action-text-content-load-hook-fires-before-to-prepare"
 blocked-by: null
 closed-reason: null
 ---

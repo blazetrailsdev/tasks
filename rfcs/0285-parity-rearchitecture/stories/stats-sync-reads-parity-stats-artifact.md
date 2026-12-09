@@ -1,7 +1,7 @@
 ---
 title: "The stats sync reads `parity-stats.v1.json` first, records coverage, and keeps the log parsers as the historic fallback"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: stats
 packages: [parity]

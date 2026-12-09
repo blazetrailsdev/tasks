@@ -1,6 +1,6 @@
 ---
 title: "callable-class-apply-trap-is-compared-by-call-gates"
-status: ready
+status: in-progress
 updated: 2026-12-09
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11291
+claim: "2026-12-09T13:07:56Z"
+assignee: "callable-class-apply-trap-is-compared-by-call-gates"
 blocked-by: null
 closed-reason: null
 ---

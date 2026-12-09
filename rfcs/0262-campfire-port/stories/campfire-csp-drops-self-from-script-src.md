@@ -1,6 +1,6 @@
 ---
 title: "Campfire: CSP script-src without 'self', as InlineScriptHashes has it"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

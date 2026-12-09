@@ -1,7 +1,7 @@
 ---
 title: "Fact index: per-file content-hash shards, with SQLite and sharded JSON measured at true grain"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: index
 packages: [parity]

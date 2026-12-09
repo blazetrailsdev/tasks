@@ -1,6 +1,6 @@
 ---
 title: "Campfire: port script/admin/reset-password and the performance tests"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

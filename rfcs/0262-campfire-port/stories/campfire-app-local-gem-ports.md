@@ -1,7 +1,7 @@
 ---
 title: "campfire: move useragent, surfguard and platform-agent into the app's lib"
-status: draft
-updated: 2026-12-03
+status: done
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: campfire-deps
 packages: ["useragent", "surfguard", "platform-agent"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10888
+claim: "2026-12-09T13:03:44Z"
+assignee: "action-text-content-load-hook-fires-before-to-prepare"
 blocked-by: null
 closed-reason: null
 ---

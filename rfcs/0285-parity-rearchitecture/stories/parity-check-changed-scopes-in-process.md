@@ -1,7 +1,7 @@
 ---
 title: "`parity-next check --changed` computes the closure from the index and runs in one process"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: runner
 packages: [parity, scripts]

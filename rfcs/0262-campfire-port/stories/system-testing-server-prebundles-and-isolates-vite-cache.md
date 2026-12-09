@@ -1,7 +1,7 @@
 ---
 title: "system-testing-server-prebundles-and-isolates-vite-cache"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

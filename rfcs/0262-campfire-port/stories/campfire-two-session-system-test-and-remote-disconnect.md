@@ -1,6 +1,6 @@
 ---
 title: "Campfire: two-session system test and a live remote-connections disconnect test"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

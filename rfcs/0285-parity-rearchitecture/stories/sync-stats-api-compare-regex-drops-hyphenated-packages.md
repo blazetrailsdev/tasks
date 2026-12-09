@@ -1,7 +1,7 @@
 ---
 title: "sync-stats: the api-compare log regex drops every hyphenated package"
-status: draft
-updated: 2026-12-08
+status: done
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: contract
 packages: [parity]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11288
+claim: "2026-12-09T13:14:39Z"
+assignee: "sync-stats-api-compare-regex-drops-hyphenated-packages"
 blocked-by: null
 closed-reason: null
 ---

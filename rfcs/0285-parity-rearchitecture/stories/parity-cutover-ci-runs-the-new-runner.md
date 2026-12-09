@@ -1,7 +1,7 @@
 ---
 title: "Cutover: CI and the `parity:*` scripts run the new runner for the signed-off gates"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: cutover
 packages: [parity, scripts]

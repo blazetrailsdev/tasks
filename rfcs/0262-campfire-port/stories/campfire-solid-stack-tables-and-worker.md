@@ -1,6 +1,6 @@
 ---
 title: "Campfire: Solid Cable, Cache and Queue schemas and the queue worker"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

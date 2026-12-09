@@ -1,7 +1,7 @@
 ---
 title: "Baseline: per-gate wall time and peak memory for scoped and full runs of today's gate stack"
-status: draft
-updated: 2026-12-08
+status: claimed
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: measure
 packages: [parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-09T13:59:29Z"
+assignee: "parity-baseline-wall-time-and-memory"
 blocked-by: null
 closed-reason: null
 ---

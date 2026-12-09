@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks failing on main @0a126e2c"
-status: claimed
+status: closed
 updated: 2026-12-09
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-09T12:46:57Z"
 assignee: "red-0a126e2c"
 blocked-by: null
-closed-reason: null
+closed-reason: "Not a code failure: story naming-shape-invented-leading-underscore was marked done against trails#11251, which is only 'Part of' it, so stale-story-references reds on the 26 CONVERGEABLE receipts still citing it. Reopened it with tasks status-set ready; after the 13:00 UTC export, reruns of Repo Checks on 0a126e2c and 13c683b are green."
 ---
 
 ## Context

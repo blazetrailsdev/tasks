@@ -1,7 +1,7 @@
 ---
 title: "campfire-upload-needs-sec-fetch-site-forgery-protection"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

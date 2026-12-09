@@ -1,7 +1,7 @@
 ---
 title: "New engine: arm-throws, ambiguous-parents, unexported and void-returns gates"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
 cluster: gates
 packages: [parity]

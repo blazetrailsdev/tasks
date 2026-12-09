@@ -1,6 +1,6 @@
 ---
 title: "Campfire: converge matched-test assertion debt to zero and enroll in parity:test"
-status: draft
+status: ready
 updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null

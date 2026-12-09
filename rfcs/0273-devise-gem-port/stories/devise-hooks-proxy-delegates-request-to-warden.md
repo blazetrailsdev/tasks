@@ -1,6 +1,6 @@
 ---
 title: "Devise::Hooks::Proxy delegates request to warden (hooks/proxy.rb:12) instead of a hand-written getter"
-status: draft
+status: in-progress
 updated: 2026-12-09
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11289
+claim: "2026-12-09T13:09:06Z"
+assignee: "devise-hooks-proxy-delegates-request-to-warden"
 blocked-by: null
 closed-reason: null
 ---

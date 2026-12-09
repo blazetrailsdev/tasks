@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: rename the port to Watercooler"
-status: draft
-updated: 2026-12-06
+status: closed
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: ["examples"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "named chat instead"
 ---
 
 ## Context

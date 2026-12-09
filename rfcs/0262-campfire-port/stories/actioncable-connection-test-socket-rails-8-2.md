@@ -1,7 +1,7 @@
 ---
 title: "actioncable-connection-test-socket-rails-8-2"
-status: draft
-updated: 2026-12-06
+status: blocked
+updated: 2026-12-09
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-09T13:03:44Z"
+assignee: "action-text-content-load-hook-fires-before-to-prepare"
+blocked-by: "Waits on an upstream release and a vendor bump: the four tests drive Rails 8.2's ActionCable (Connection.new(server, socket), TestSocket, TestServer, socket.perform_work; rails/rails@8b06b0eb, actioncable/lib/action_cable/connection/test_case.rb), and trails ports the vendored Rails 8.0.5.2, whose Connection::Base#initialize(server, env) and TestCase#connect have no socket. Unblocks when vendor/rails moves to a release with the 8.2 connection/socket split."
 closed-reason: null
 ---
 
