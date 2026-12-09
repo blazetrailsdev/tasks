@@ -1,6 +1,6 @@
 ---
 title: "playground-cable-upgrade-runs-outside-a-turn"
-status: claimed
+status: done
 updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11294
 claim: "2026-12-09T14:41:28Z"
 assignee: "playground-cable-upgrade-runs-outside-a-turn"
 blocked-by: null

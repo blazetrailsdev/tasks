@@ -1,6 +1,6 @@
 ---
 title: "Scaffold form keeps its field types on re-render after a failed submit"
-status: claimed
+status: closed
 updated: 2026-12-09
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,11 +9,11 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11294
 claim: "2026-12-09T14:41:28Z"
 assignee: "playground-cable-upgrade-runs-outside-a-turn"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the first-render vs re-render difference does not reproduce. With a presence validation on Note, /notes/new renders note[body]=text note[stars]=number note[pinned]=checkbox on first render and again after a blank submit re-renders it (chromium and firefox, playground smoke). trails#11294 adds that comparison to the smoke as a regression guard."
 ---
 
 ## Context
