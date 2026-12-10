@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy's Bootstrap and Bulma nav helpers"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy"]

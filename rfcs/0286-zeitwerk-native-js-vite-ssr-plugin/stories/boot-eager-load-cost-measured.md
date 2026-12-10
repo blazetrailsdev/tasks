@@ -1,7 +1,7 @@
 ---
 title: "Measure what the forced boot eager load costs under vitest and in development"
-status: ready
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: eager-load
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-10T00:10:04Z"
+assignee: "boot-eager-load-cost-measured"
 blocked-by: null
 closed-reason: null
 ---

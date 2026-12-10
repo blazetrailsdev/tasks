@@ -1,7 +1,7 @@
 ---
 title: "playground-webkit-smoke-reboot-flake"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-10
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

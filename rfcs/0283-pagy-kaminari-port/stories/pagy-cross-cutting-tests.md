@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy's cross-cutting tests (api, configurable, method)"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-core
 packages: ["pagy"]

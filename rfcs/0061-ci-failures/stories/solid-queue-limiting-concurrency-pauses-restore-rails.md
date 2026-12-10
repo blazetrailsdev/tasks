@@ -1,7 +1,7 @@
 ---
 title: "solid-queue-limiting-concurrency-pauses-restore-rails"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-10
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

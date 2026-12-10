@@ -1,7 +1,7 @@
 ---
 title: "A non-eager boot loads constants on demand, if the operator rules for it"
-status: ready
-updated: 2026-12-09
+status: blocked
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: eager-load
 packages: ["trailties", "zeitwerk", "activerecord", "actionpack"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-10T00:10:04Z"
+assignee: "boot-eager-load-cost-measured"
+blocked-by: "operator ruling on RFC 0286 open question 2 (options a/b/c); measurement now in RFC § config.eager_load (tasks dcc0d5276)"
 closed-reason: null
 ---
 

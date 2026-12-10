@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::Keyset::Keynav and the keynav_js paginator"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-paginators
 packages: ["pagy"]

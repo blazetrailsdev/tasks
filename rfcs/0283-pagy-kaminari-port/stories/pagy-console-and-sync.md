@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::Console and the sync task"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-tooling
 packages: ["pagy", "trailties"]

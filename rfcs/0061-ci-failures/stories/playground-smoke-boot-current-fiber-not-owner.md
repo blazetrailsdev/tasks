@@ -1,7 +1,7 @@
 ---
 title: "playground-smoke-boot-current-fiber-not-owner"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-10
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11315
+claim: "2026-12-10T00:00:46Z"
+assignee: "playground-smoke-boot-current-fiber-not-owner"
 blocked-by: null
 closed-reason: null
 ---

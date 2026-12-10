@@ -1,7 +1,7 @@
 ---
 title: "Vendor Pagy 43.8.9 and scaffold @blazetrails/pagy"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-core
 packages: ["pagy"]

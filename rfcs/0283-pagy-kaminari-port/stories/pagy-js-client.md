@@ -1,7 +1,7 @@
 ---
 title: "Ship Pagy's browser client as @blazetrails/pagy/client"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-tooling
 packages: ["pagy", "vite-trails"]

@@ -1,7 +1,7 @@
 ---
 title: "Port Pagy::I18n, plural rules and locales"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-helpers
 packages: ["pagy", "i18n"]
