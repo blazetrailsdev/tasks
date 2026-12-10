@@ -22,7 +22,7 @@ const RFCS = join(REPO_ROOT, "rfcs");
 export function backlogReadme(id, number, pkg, today) {
   return `---
 rfc: "${id}"
-title: "${pkg} backlog"
+title: "${pkg}"
 status: backlog
 created: ${today}
 updated: ${today}
@@ -30,10 +30,10 @@ owner: "@deanmarano"
 packages:
   - "${pkg}"
 clusters:
-  - "backlog"
+  - "packages"
 ---
 
-# RFC ${number} — ${pkg} backlog
+# RFC ${number} — ${pkg}
 
 The standing backlog for \`${pkg}\`: work worth doing that no RFC has taken up yet.
 
@@ -76,7 +76,7 @@ export function createMissingBacklogs({ trailsDir, rfcsDir = RFCS, dryRun = fals
   for (const pkg of trailsPackages(trailsDir)) {
     if (covered.has(pkg)) continue;
     const number = String(next++).padStart(4, "0");
-    const id = `${number}-${pkg}-backlog`;
+    const id = `${number}-${pkg}`;
     created.push(id);
     if (dryRun) continue;
     mkdirSync(join(rfcsDir, id), { recursive: true });

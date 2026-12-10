@@ -29,10 +29,10 @@ function scratch() {
     mkdirSync(join(trails, "packages", pkg), { recursive: true });
   writeFileSync(join(trails, "packages", "README.md"), "not a package");
   mkdirSync(join(rfcs, "0000-template"), { recursive: true });
-  mkdirSync(join(rfcs, "0007-rack-backlog"), { recursive: true });
+  mkdirSync(join(rfcs, "0007-rack"), { recursive: true });
   writeFileSync(
-    join(rfcs, "0007-rack-backlog", "README.md"),
-    backlogReadme("0007-rack-backlog", "0007", "rack", "2026-12-09"),
+    join(rfcs, "0007-rack", "README.md"),
+    backlogReadme("0007-rack", "0007", "rack", "2026-12-09"),
   );
   mkdirSync(join(rfcs, "0012-arel-port"), { recursive: true });
   writeFileSync(
@@ -44,15 +44,12 @@ function scratch() {
 
 test("backlogReadme writes a backlog-status RFC for one package", () => {
   const dir = mkdtempSync(join(tmpdir(), "package-backlogs-readme-"));
-  writeFileSync(
-    join(dir, "README.md"),
-    backlogReadme("0042-pg-backlog", "0042", "pg", "2026-12-09"),
-  );
+  writeFileSync(join(dir, "README.md"), backlogReadme("0042-pg", "0042", "pg", "2026-12-09"));
   const { frontmatter, body } = parseFrontmatter(join(dir, "README.md"));
-  assert.equal(frontmatter.rfc, "0042-pg-backlog");
+  assert.equal(frontmatter.rfc, "0042-pg");
   assert.equal(frontmatter.status, "backlog");
   assert.deepEqual(frontmatter.packages, ["pg"]);
-  assert.match(body, /^# RFC 0042 — pg backlog$/m);
+  assert.match(body, /^# RFC 0042 — pg$/m);
 });
 
 test("trailsPackages lists the package directories, sorted, and skips files", () => {
@@ -68,11 +65,8 @@ test("existingBacklogs counts only backlog RFCs, and the highest number in use",
 test("createMissingBacklogs files the missing ones after the highest number, then nothing", () => {
   const { trails, rfcs } = scratch();
   const created = createMissingBacklogs({ trailsDir: trails, rfcsDir: rfcs, today: "2026-12-09" });
-  assert.deepEqual(created, ["0013-arel-backlog", "0014-zeitwerk-backlog"]);
-  assert.match(
-    readFileSync(join(rfcs, "0013-arel-backlog", "README.md"), "utf8"),
-    /status: backlog/,
-  );
+  assert.deepEqual(created, ["0013-arel", "0014-zeitwerk"]);
+  assert.match(readFileSync(join(rfcs, "0013-arel", "README.md"), "utf8"), /status: backlog/);
   assert.deepEqual(
     createMissingBacklogs({ trailsDir: trails, rfcsDir: rfcs, today: "2026-12-09" }),
     [],
