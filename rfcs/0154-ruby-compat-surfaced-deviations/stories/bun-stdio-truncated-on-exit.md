@@ -1,6 +1,6 @@
 ---
 title: "bun-stdio-truncated-on-exit"
-status: claimed
+status: in-progress
 updated: 2026-12-09
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11313
 claim: "2026-12-09T22:40:52Z"
 assignee: "bcrypt-calibrate-equal-costs-under-load"
 blocked-by: null

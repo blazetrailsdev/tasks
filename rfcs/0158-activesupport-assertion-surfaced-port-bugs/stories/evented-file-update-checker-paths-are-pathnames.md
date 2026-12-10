@@ -1,7 +1,7 @@
 ---
 title: "EventedFileUpdateChecker::Core holds paths as Pathnames, as Rails does"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-09
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11314
+claim: "2026-12-09T23:20:48Z"
+assignee: "evented-file-update-checker-paths-are-pathnames"
 blocked-by: null
 closed-reason: null
 ---

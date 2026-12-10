@@ -1,7 +1,7 @@
 ---
 title: "redis-cache-store-distributed-client"
 status: ready
-updated: 2026-12-08
+updated: 2026-12-09
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
