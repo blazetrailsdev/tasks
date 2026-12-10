@@ -5,7 +5,9 @@ updated: 2026-12-10
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
 packages: []
-deps: []
+deps:
+  - fallback-adapter-thread-kill-loses-its-target
+  - reaper-pool-maintenance-calls
 deps-rfc: []
 est-loc: null
 priority: null
