@@ -1,7 +1,7 @@
 ---
 title: "ringo: batch-spawn a backlog RFC's drafts, then offer Spawn batch on it"
-status: draft
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#268
+claim: "2026-12-10T19:06:15Z"
+assignee: "ringo-batch-spawns-backlog-drafts"
 blocked-by: null
 closed-reason: null
 ---

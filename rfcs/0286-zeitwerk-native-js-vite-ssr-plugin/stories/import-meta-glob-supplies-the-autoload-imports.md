@@ -9,7 +9,7 @@ deps: ["vite-plugin-trails-package-promotes-trails-plugin"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11337
 claim: "2026-12-10T18:13:10Z"
 assignee: "vite-plugin-trails-package-promotes-trails-plugin"
 blocked-by: null

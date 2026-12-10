@@ -1,6 +1,6 @@
 ---
 title: "package-parity-config-owns-marks-and-source"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0280-package-owned-parity-config"
 cluster: config

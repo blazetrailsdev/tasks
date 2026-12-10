@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html5-node-split-parse5-backend"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
