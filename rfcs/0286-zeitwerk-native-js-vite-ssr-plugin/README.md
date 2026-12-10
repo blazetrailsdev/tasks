@@ -285,16 +285,14 @@ the built `dist` of each package. The test is
 `packages/trailties/test/server/vite-runner-spike.trails.test.ts`, five cases,
 all passing; its driver and fixture entry are under
 `packages/trailties/test/fixtures/vite-runner-spike/`. The application is a
-copy of `test/fixtures/boot-app`. The test is written and not yet merged: it
-lands in the trails PR that closes the story, which cannot be claimed until
-this RFC is ingested.
+copy of `test/fixtures/boot-app`. The test lands in trails#11319.
 
 **None of the four gating points is a "no".** Each holds under a condition,
 listed with it.
 
 | #   | Question                                          | Answer                                                                                     |
 | --- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 1   | Boots through `runner.import`, request answers    | Yes: `/setting` answers 200 "set at boot"                                                  |
+| 1   | Boots through `runner.import`, request answers    | Yes, through a substitute entry: `/setting` answers 200 "set at boot"                      |
 | 2   | `Trails`, `TopLevel`, `Registry` are one object   | Yes for installed packages by default; workspace-linked ones need `resolve.external: true` |
 | 3   | A changed model does not re-run the entry         | Not by default; yes with `hotUpdate` returning `[]`, or runner `hmr: false`                |
 | 4   | Invalidate, reload, new classes, old ones freed   | Yes, with `Loader#importer` routed through the glob table                                  |
@@ -304,9 +302,18 @@ listed with it.
 
 ### 1. Boot
 
-`environment.runner.import("/config/environment.ts")` on a
-`createRunnableDevEnvironment` boots the application, and a request through
-rackup's Node handler, mounted on `server.middlewares`, answers 200.
+`environment.runner.import("/config/spike-entry.js")` on the server
+environment boots the application, and a request through rackup's Node
+handler, mounted on `server.middlewares`, answers 200.
+
+The entry is not `config/environment.ts` as it stands. A generated
+`environment.ts` sets each loader's `importer` to the host's `import`, so the
+loader would seat classes Node loaded rather than the runner's copies (point
+4's first condition). The spike's entry is `environment.ts` with that
+`importer` pointed at the glob table: it imports `application.ts` and calls
+`initializeBang()`. `config/environment.ts` cannot be booted through the
+runner unchanged; `environment-template-…` and
+`plugin-loads-app-code-through-the-module-runner` own that change.
 
 The request did not go through `trailsPlugin` itself. `trailsPlugin({ app })`
 takes an application that has already booted, and `DevServer` creates the Vite

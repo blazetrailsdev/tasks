@@ -1,13 +1,13 @@
 ---
-title: "editor-and-virtualize-dump-read-the-constant-table"
+title: "The editor plugin and the virtualize dump read the constant table"
 status: draft
 updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
-cluster: null
-packages: []
+cluster: typed-index
+packages: ["activerecord-cli"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
