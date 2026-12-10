@@ -1,6 +1,6 @@
 ---
 title: "The editor plugin and the virtualize dump read the constant table"
-status: ready
+status: in-progress
 updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11322
+claim: "2026-12-10T13:51:57Z"
+assignee: "editor-and-virtualize-dump-read-the-constant-table"
 blocked-by: null
 closed-reason: null
 ---

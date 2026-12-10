@@ -1,7 +1,7 @@
 ---
 title: "Port the five it.skip arms in json/encoding.test.ts (Data, JSON gem dump/generate, IO)"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []

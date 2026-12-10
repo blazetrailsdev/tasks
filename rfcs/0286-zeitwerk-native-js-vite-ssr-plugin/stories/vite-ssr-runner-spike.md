@@ -1,6 +1,6 @@
 ---
 title: "Spike: a trails app loaded through Vite's module runner, go or no-go"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
