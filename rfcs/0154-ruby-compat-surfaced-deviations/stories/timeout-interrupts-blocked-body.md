@@ -5,7 +5,8 @@ updated: 2026-12-10
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
-deps: []
+deps:
+  - thread-kill-unwinds-awaiting-body
 deps-rfc: []
 est-loc: null
 priority: null
