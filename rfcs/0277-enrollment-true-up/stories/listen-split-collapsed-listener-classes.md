@@ -22,12 +22,12 @@ closed-reason: null
 
 - `_safeRelativeFromCwd`: `vendor/listen/v3.9.0/lib/listen/event/queue.rb:47` (`Event::Queue#_safe_relative_from_cwd`)
 - `_squashChanges`, `_logicalActionFor`, `_calculateAddRemoveDifference`: `vendor/listen/v3.9.0/lib/listen/queue_optimizer.rb:42,61,69`
-- `_processChanges`: `vendor/listen/v3.9.0/lib/listen/event/loop.rb:80`
+- `_processChanges`: `vendor/listen/v3.9.0/lib/listen/event/processor.rb:102` (`Event::Processor#_process_changes`)
 - `_reconfigureSilencer`: `vendor/listen/v3.9.0/lib/listen/silencer/controller.rb:34`
 - `_isIgnore` / `_isOnly`: `vendor/listen/v3.9.0/lib/listen/silencer.rb:85,89`
 
 ## Acceptance criteria
 
-- Split `Event::Queue`, `QueueOptimizer`, `Event::Loop`, `Silencer::Controller` and `Silencer` into their own files, matching the gem's layout. Each method lives at its Rails name in the file that mirrors its `.rb`, with `@internal`.
+- Split `Event::Queue`, `QueueOptimizer`, `Event::Processor`, `Silencer::Controller` and `Silencer` into their own files, matching the gem's layout. Each method lives at its Rails name in the file that mirrors its `.rb`, with `@internal`.
 - The `as unknown as` spy casts in `packages/listen/test/listen/listener.test.ts` are gone, and the specs spy on the split classes as `listener_spec.rb` does.
 - `pnpm parity:changed` is green for listen.
