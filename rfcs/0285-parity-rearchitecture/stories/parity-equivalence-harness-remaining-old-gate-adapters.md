@@ -1,13 +1,14 @@
 ---
-title: "parity-equivalence-harness-remaining-old-gate-adapters"
+title: "Equivalence harness: old-gate adapters for every remaining gate, and findings for the stats gates"
 status: draft
 updated: 2026-12-10
 rfc: "0285-parity-rearchitecture"
-cluster: null
-packages: []
-deps: []
+cluster: harness
+packages: [parity]
+deps:
+  - parity-equivalence-harness-diffs-old-and-new
 deps-rfc: []
-est-loc: null
+est-loc: 500
 priority: null
 pr: null
 claim: null
