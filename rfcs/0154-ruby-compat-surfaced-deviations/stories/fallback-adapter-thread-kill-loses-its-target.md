@@ -31,6 +31,8 @@ This was reproduced in review of trails#11331, with `asyncContextAdapterConfig.a
 
 If a pool re-registers at that frequency first, the old reaper would read the new array and run beside the new reaper. That case was found by reading the code only; it has not been run.
 
+The operator ruled on 2026-12-10 to defer this out of trails#11331, which converged the reaper tick, rather than fix it there.
+
 ## Acceptance criteria
 
 - A `Thread`'s body keeps its seat across awaits on the `fallback` adapter, or `kill` / `raise` reach the target `Thread` by a path that does not depend on `Thread.current()`. Either way, `Thread#kill` interrupts a later `rbFSleep` in the killed body.
