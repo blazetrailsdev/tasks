@@ -1,6 +1,6 @@
 ---
 title: "naming-shape pairs module-body ivars and class variables as ivar mirrors"
-status: draft
+status: ready
 updated: 2026-12-10
 rfc: "0277-enrollment-true-up"
 cluster: null

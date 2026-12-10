@@ -1,6 +1,6 @@
 ---
 title: "listen-split-collapsed-listener-classes"
-status: draft
+status: ready
 updated: 2026-12-10
 rfc: "0277-enrollment-true-up"
 cluster: null
