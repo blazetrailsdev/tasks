@@ -1,7 +1,7 @@
 ---
 title: "Package backlog RFCs: a Packages tab, never closed, spawned by hand"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0136-trailmap"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/vite-plugin-trails and move trailsPlugin and DevServer into it"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["trailties", "rackup", "scripts"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-10T18:13:10Z"
+assignee: "vite-plugin-trails-package-promotes-trails-plugin"
 blocked-by: null
 closed-reason: null
 ---

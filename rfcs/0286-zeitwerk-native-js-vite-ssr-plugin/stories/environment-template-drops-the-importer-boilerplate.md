@@ -1,7 +1,7 @@
 ---
 title: "config/environment.ts loses the importer lines, in the template and the examples"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: graph
 packages: ["trailties", "zeitwerk", "ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-10T18:13:10Z"
+assignee: "vite-plugin-trails-package-promotes-trails-plugin"
 blocked-by: null
 closed-reason: null
 ---
