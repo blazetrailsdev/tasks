@@ -29,6 +29,6 @@ There is a related gap on the browser `fallback` async-context adapter (review q
 ## Acceptance criteria
 
 - The tick body mirrors reaper.rb:91-124 line by line: refs are pruned under `@mutex`, then `pools(refs).each` runs `reaper_lock { reap; flush; prepopulate; retire_old_connections; keep_alive; preconnect }`. Any ConnectionPool method that is missing is ported at its Rails name.
-- `Reaper` ports `discard_pool` (reaper.rb:56-70), which removes the pool's ref and, once a frequency has no refs left, deletes its thread and runs `t.kill; t.join`, and `pools(refs = nil)` (reaper.rb:72-84). Both keep their Rails names, and the pool's discard path calls `discard_pool`.
+- `Reaper` ports `discard_pool` (reaper.rb:56-70), which removes the pool's ref and, once a frequency has no refs left, deletes its thread and runs `t.kill; t.join`, and `pools(refs = nil)` (reaper.rb:72-80). Both keep their Rails names, and the pool's discard path calls `discard_pool`.
 - `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin activerecord/lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb` removes the ledger row.
 - A test on the `fallback` adapter shows that `Thread#kill` stops a reaper past its first tick, or a ruby-compat story is filed for the adapter's seat.
