@@ -22,6 +22,7 @@ packages:
   - "rack-test"
   - "arel"
   - "solid-queue"
+  - "parity"
 clusters:
   - "surfaced-bugs"
 related-rfcs:
