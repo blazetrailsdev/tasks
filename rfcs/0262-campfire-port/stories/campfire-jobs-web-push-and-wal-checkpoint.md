@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: jobs on Solid Queue, the web push pool and the SQLite WAL checkpoint"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-10
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, activejob, solid-queue, ruby-compat]

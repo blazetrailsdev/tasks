@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: lib/rails_ext and RestrictedHTTP with their tests"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-10
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actiontext, activestorage]

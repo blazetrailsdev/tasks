@@ -1,7 +1,7 @@
 ---
 title: "Campfire example: system, integration and middleware tests, and a two-session system test"
-status: in-progress
-updated: 2026-11-29
+status: done
+updated: 2026-12-10
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, actionpack]
