@@ -1,6 +1,6 @@
 ---
 title: "non-eager-boot-defers-autoload-to-first-reference"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
