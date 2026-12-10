@@ -1,7 +1,7 @@
 ---
 title: "Clear the 94 stale @noRailsEquivalent tags failing api:extra on main"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "activesupport", "image-processing", "trailties", "nokogiri"]

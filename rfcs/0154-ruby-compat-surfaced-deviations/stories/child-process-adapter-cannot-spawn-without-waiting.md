@@ -1,7 +1,7 @@
 ---
 title: "ChildProcessAdapter cannot start a child without waiting for it: no Process.spawn / kill / wait"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat"]

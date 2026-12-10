@@ -1,6 +1,6 @@
 ---
 title: "trailties-rack-logger-info-call-args-red"
-status: draft
+status: in-progress
 updated: 2026-12-10
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11317
+claim: "2026-12-10T21:58:29Z"
+assignee: "trailties-rack-logger-info-call-args-red"
 blocked-by: null
 closed-reason: null
 ---

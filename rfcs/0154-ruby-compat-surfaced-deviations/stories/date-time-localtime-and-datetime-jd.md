@@ -1,7 +1,7 @@
 ---
 title: "date-time-localtime-and-datetime-jd"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
