@@ -1,6 +1,6 @@
 ---
 title: "The editor plugin and the virtualize dump read the constant table"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index

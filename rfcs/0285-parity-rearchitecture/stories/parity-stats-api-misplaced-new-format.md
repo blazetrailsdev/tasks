@@ -1,7 +1,7 @@
 ---
 title: "parity-stats-api-misplaced-new-format"
-status: draft
-updated: 2026-12-09
+status: ready
+updated: 2026-12-10
 rfc: "0285-parity-rearchitecture"
 cluster: null
 packages: []

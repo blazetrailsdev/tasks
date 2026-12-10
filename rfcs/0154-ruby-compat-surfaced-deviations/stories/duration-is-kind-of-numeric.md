@@ -1,6 +1,6 @@
 ---
 title: "duration-is-kind-of-numeric"
-status: draft
+status: closed
 updated: 2026-12-10
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: Duration already registers a Symbol.hasInstance hook on rbCNumeric (packages/activesupport/lib/duration.ts:836); the reap guard reads it with instanceof, trails#11327."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "parity:api pairs a class override with its own def, not an included module's"
-status: draft
+status: in-progress
 updated: 2026-12-10
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11328
+claim: "2026-12-10T16:09:33Z"
+assignee: "parity-api-pairs-class-override-not-included-module-def"
 blocked-by: null
 closed-reason: null
 ---

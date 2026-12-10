@@ -1,7 +1,7 @@
 ---
 title: "package-parity-config-owns-marks-and-source"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-10
 rfc: "0280-package-owned-parity-config"
 cluster: config
 packages:
@@ -10,9 +10,9 @@ deps: ["per-package-parity-config"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11332
+claim: "2026-12-10T16:47:09Z"
+assignee: "package-parity-config-owns-marks-and-source"
 blocked-by: null
 closed-reason: null
 ---
