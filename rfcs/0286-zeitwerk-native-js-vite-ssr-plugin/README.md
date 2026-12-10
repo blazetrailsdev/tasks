@@ -148,7 +148,8 @@ phase names (§ "Rollout").
    awaited name lookups; (c) (b) plus load-on-demand of string-named
    dependencies recorded in the graph. **Recommendation:** measure first
    (`boot-eager-load-cost-measured`), and choose (a) unless the cost under
-   vitest is material. Not decided here.
+   vitest is material. **Ruled (a) by the operator on 2026-12-09**, after the
+   measurement in § "`config.eager_load`".
 
 3. **Reload scope.** RFC 0213 open question 1 recommended a whole-loader
    reload and recorded "Needs the owner's confirmation"; § "Reload" there
