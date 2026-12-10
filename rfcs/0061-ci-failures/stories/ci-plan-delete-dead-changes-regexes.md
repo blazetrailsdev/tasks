@@ -5,7 +5,13 @@ updated: 2026-12-10
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
-deps: []
+deps:
+  - ci-plan-actionpack-actionview-lanes
+  - ci-plan-trailties-lanes
+  - ci-plan-actioncable-lanes
+  - ci-plan-rack-lanes
+  - ci-plan-lint-shards
+  - ci-plan-remaining-lanes
 deps-rfc: []
 est-loc: null
 priority: null
