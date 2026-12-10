@@ -7,8 +7,9 @@
 //   node scripts/package-backlogs.mjs --trails <trails checkout> [--dry-run]
 //
 // A package is a directory under `<trails>/packages`. A package has its
-// backlog when some RFC has `status: backlog` and `packages: [<package>]`,
-// whatever its number or slug. New RFCs take the next free numbers, as
+// backlog when some RFC has `status: backlog` and the dir `<number>-<package>`.
+// The dir is the key, not `packages:`: `tasks new --packages` and `tasks
+// rehome` widen that list, and a widened backlog must still count. New RFCs take the next free numbers, as
 // finalize-rfc.mjs assigns them. Prints each RFC it creates.
 //
 // Run by .github/workflows/package-backlogs.yml, so a package added to trails
@@ -56,15 +57,13 @@ export function existingBacklogs(rfcsDir = RFCS) {
   const covered = new Set();
   let max = 0;
   for (const name of readdirSync(rfcsDir)) {
-    const m = name.match(/^(\d{4})-/);
+    const m = name.match(/^(\d{4})-(.+)$/);
     if (!m) continue;
     max = Math.max(max, Number(m[1]));
     const readme = join(rfcsDir, name, "README.md");
     if (!existsSync(readme)) continue;
     const { frontmatter: data } = parseFrontmatter(readme);
-    if (data?.status === "backlog" && Array.isArray(data.packages) && data.packages.length === 1) {
-      covered.add(data.packages[0]);
-    }
+    if (data?.status === "backlog") covered.add(m[2]);
   }
   return { covered, max };
 }

@@ -91,7 +91,9 @@ Packages tab of `/rfcs`, and their open stories under the Packages filter of
   RFC of its own (`tasks rehome <id> --to <rfc>`).
 - **New packages get one automatically.** `scripts/package-backlogs.mjs
 --trails <checkout>` files one for each package without one, with the next
-  free number. `.github/workflows/package-backlogs.yml` runs it hourly against
+  free number. A package is covered when a `backlog` RFC's dir is
+  `<number>-<package>`; `packages:` is not the key, because `tasks new
+  --packages` and `tasks rehome` widen it. `.github/workflows/package-backlogs.yml` runs it hourly against
   trails `main`, so these README files skip the 0000-placeholder and
   `finalize-rfc` step and do not follow `rfcs/0000-template`: they hold no
   design, only stories.

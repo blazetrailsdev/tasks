@@ -42,6 +42,28 @@ function scratch() {
   return { trails, rfcs };
 }
 
+test("a backlog whose packages list was widened still covers its package", () => {
+  const { trails, rfcs } = scratch();
+  const readme = join(rfcs, "0007-rack", "README.md");
+  writeFileSync(
+    readme,
+    readFileSync(readme, "utf8").replace(
+      '  - "rack"\n',
+      '  - "rack"\n  - "activerecord"\n  - "scripts"\n',
+    ),
+  );
+  assert.ok(existingBacklogs(rfcs).covered.has("rack"));
+  assert.ok(
+    !createMissingBacklogs({ trailsDir: trails, rfcsDir: rfcs, dryRun: true }).includes(
+      "0013-rack",
+    ),
+  );
+  assert.deepEqual(createMissingBacklogs({ trailsDir: trails, rfcsDir: rfcs, dryRun: true }), [
+    "0013-arel",
+    "0014-zeitwerk",
+  ]);
+});
+
 test("backlogReadme writes a backlog-status RFC for one package", () => {
   const dir = mkdtempSync(join(tmpdir(), "package-backlogs-readme-"));
   writeFileSync(join(dir, "README.md"), backlogReadme("0042-pg", "0042", "pg", "2026-12-09"));
