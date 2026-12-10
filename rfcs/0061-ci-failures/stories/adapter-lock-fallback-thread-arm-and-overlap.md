@@ -25,6 +25,6 @@ Two remaining lock-ownership hazards on the browser's `fallback` async-context a
 
 ## Acceptance criteria
 
-- [ ] Port `ActiveSupport::Concurrency::ThreadMonitor` and use it in the Thread arm of `setLockThread`, as `abstract_adapter.rb:197` does, retiring `ThreadLoadInterlockAwareMonitor`.
+- [ ] Keep the operator ruling in `packages/activesupport/CLAUDE.md`, "A thread-owned lock is owned by the Fiber" (trails#9706): `mon_enter` / `mon_exit` record `Fiber.current`, so do not port `thread_monitor.rb`'s `@owner = Thread.current` literally. Instead, make the Thread arm's release independent of the `Fiber.current()` lookup after an await, for example by releasing with the owner recorded on entry, as `Monitor#synchronize` does. Converge onto Rails' `ThreadMonitor` name (`abstract_adapter.rb:197`) only where that keeps Fiber ownership.
 - [ ] A trails test on the `fallback` adapter covers a Thread-locked adapter whose awaited block runs inside a Fiber. It fails on the current code and passes after the fix.
 - [ ] A trails test on the `fallback` adapter runs two overlapping `synchronize` calls from unrelated flows. Either it passes, or the overlap failure is fixed in ruby-compat's monitor.
