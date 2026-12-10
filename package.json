@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "lint": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/validate-lib.test.mjs && node scripts/lib.test.mjs && tsc --noEmit && vitest run",
+    "test": "node scripts/validate-lib.test.mjs && node scripts/lib.test.mjs && node scripts/package-backlogs.test.mjs && tsc --noEmit && vitest run",
     "smoke": "tsx scripts/smoke-cli.ts",
     "trails:track": "scripts/track-trails.sh",
     "trails:status": "tsx scripts/trails-status.ts",

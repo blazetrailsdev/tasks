@@ -1,0 +1,62 @@
+name: package-backlogs
+
+# Every trails package has a backlog RFC (`status: backlog`): stories there
+# never feed the ready queue and are spawned by hand. trails adds packages
+# often, so this files the backlog RFC for any package that has none, from
+# trails main's `packages/` dir, and pushes it to main. Numbers are assigned
+# against main's tip; a rejected push resets and recomputes, as
+# auto-finalize-rfc.yml does.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backlogs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v5
+        with:
+          repository: blazetrailsdev/trails
+          path: trails-src
+          sparse-checkout: packages
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: File a backlog RFC for each package that lacks one
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --hard origin/main
+            created="$(node scripts/package-backlogs.mjs --trails trails-src)"
+            if [ -z "$created" ]; then
+              echo "every package has a backlog RFC"
+              exit 0
+            fi
+            echo "$created" | sed 's/^/::notice::created /'
+            pnpm validate
+            git add rfcs
+            git commit -m "backlogs: file backlog RFCs for new packages" -m "$created"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push rejected (main advanced); re-scanning the new tip"
+            sleep 3
+          done
+          echo "::error::could not push package backlogs after retries" >&2
+          exit 1

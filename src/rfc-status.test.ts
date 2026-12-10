@@ -77,4 +77,11 @@ describe("rfc-status", () => {
     expect(rfcTransitionAllowed("active", "superseded")).toBe(false);
     expect(rfcTransitionAllowed("postponed", "active")).toBe(true);
   });
+
+  it("never moves a backlog RFC, nor anything into one", () => {
+    for (const other of ["draft", "active", "postponed", "closed"] as const) {
+      expect(rfcTransitionAllowed("backlog", other)).toBe(false);
+      expect(rfcTransitionAllowed(other, "backlog")).toBe(false);
+    }
+  });
 });

@@ -23,7 +23,8 @@ import { ingest } from "./ingest.js";
 /**
  * The transitions this verb makes. `superseded` is deliberately absent: it
  * needs a `superseded-by` target, which is an authoring decision, not a click.
- * Reopening a closed RFC is likewise a PR, not a button.
+ * Reopening a closed RFC is likewise a PR, not a button. A `backlog` RFC is a
+ * package's standing backlog: it never moves or closes, and nothing moves in.
  */
 const ALLOWED: Record<RfcStatus, readonly RfcStatus[]> = {
   draft: ["active", "closed", "postponed"],
@@ -31,6 +32,7 @@ const ALLOWED: Record<RfcStatus, readonly RfcStatus[]> = {
   postponed: ["draft", "active", "closed"],
   closed: [],
   superseded: [],
+  backlog: [],
 };
 
 export function rfcTransitionAllowed(from: RfcStatus, to: RfcStatus): boolean {

@@ -21,7 +21,7 @@ export type StoryStatus =
   | "done"
   | "blocked"
   | "closed";
-export type RfcStatus = "draft" | "active" | "closed" | "postponed" | "superseded";
+export type RfcStatus = "draft" | "active" | "closed" | "postponed" | "superseded" | "backlog";
 export const STORY_STATUSES: readonly StoryStatus[] = [
   "draft",
   "ready",
@@ -37,6 +37,7 @@ export const RFC_STATUSES: readonly RfcStatus[] = [
   "closed",
   "postponed",
   "superseded",
+  "backlog",
 ];
 
 export interface RfcEntry {
