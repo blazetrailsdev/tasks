@@ -1,6 +1,6 @@
 ---
 title: "redis-cache-store-distributed-client"
-status: claimed
+status: in-progress
 updated: 2026-12-10
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11328
 claim: "2026-12-10T14:34:38Z"
 assignee: "redis-cache-store-distributed-client"
 blocked-by: null

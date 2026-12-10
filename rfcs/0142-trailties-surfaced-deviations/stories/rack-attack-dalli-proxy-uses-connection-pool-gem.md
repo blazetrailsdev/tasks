@@ -1,6 +1,6 @@
 ---
 title: "rack-attack-dalli-proxy-uses-connection-pool-gem"
-status: draft
+status: ready
 updated: 2026-12-10
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
