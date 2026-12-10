@@ -72,6 +72,30 @@ UPDATE stories SET status='claimed', assignee=?, claim_at=?
 
 Zero rows affected means another agent won; the CLI exits 2.
 
+## Package RFCs: the `backlog` status
+
+Every trails package has one RFC with `status: backlog`, named for the package
+alone (`rfcs/0301-arel`, title `arel`, cluster `packages`). It holds work on
+that package that no RFC has taken up yet. trailmap lists them under the
+Packages tab of `/rfcs`, and their open stories under the Packages filter of
+`/backlog`.
+
+- **It never closes.** Auto-close acts only on an `active` RFC. A standing
+  backlog kept as `active` closes itself as soon as its last story lands:
+  RFC 0023 went `active` → `closed` in a state sync (be8d4cbb0).
+- **It never feeds the ready queue.** `claimable` requires an `active` RFC, so
+  its stories are spawned by hand, one at a time, with "Spawn worker" on
+  trailmap's story page.
+- **It has no lifecycle moves.** `rfc-status` won't move one, or move any RFC
+  into `backlog`. A story that grows into a body of work is rehomed into an
+  RFC of its own (`tasks rehome <id> --to <rfc>`).
+- **New packages get one automatically.** `scripts/package-backlogs.mjs
+--trails <checkout>` files one for each package without one, with the next
+  free number. `.github/workflows/package-backlogs.yml` runs it hourly against
+  trails `main`, so these README files skip the 0000-placeholder and
+  `finalize-rfc` step and do not follow `rfcs/0000-template`: they hold no
+  design, only stories.
+
 ## trails is tracked from main, continuously
 
 This CLI depends on trails, and the agents it dispatches are the ones editing
