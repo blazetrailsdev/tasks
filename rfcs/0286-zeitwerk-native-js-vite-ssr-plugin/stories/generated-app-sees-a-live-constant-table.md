@@ -1,7 +1,7 @@
 ---
 title: "A generated app type-checks against a constant table that follows the file tree"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
 packages: ["trailties", "zeitwerk", "trails-tsc"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11319
+claim: "2026-12-10T01:12:32Z"
+assignee: "generated-app-sees-a-live-constant-table"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "A non-eager boot loads constants on demand, if the operator rules for it"
-status: blocked
+status: closed
 updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: eager-load
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-10T00:10:04Z"
 assignee: "boot-eager-load-cost-measured"
-blocked-by: "operator ruling on RFC 0286 open question 2 (options a/b/c); measurement now in RFC § config.eager_load (tasks dcc0d5276)"
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: RFC 0286 open question 2 ruled (a) by the operator on 2026-12-09; the forced boot eager load stays, so there is no non-eager boot to load on demand"
 ---
 
 ## Context

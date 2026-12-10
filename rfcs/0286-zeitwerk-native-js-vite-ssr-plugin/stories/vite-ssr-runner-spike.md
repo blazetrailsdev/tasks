@@ -1,7 +1,7 @@
 ---
 title: "Spike: a trails app loaded through Vite's module runner, go or no-go"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["trailties", "zeitwerk"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11319
+claim: "2026-12-10T01:12:32Z"
+assignee: "generated-app-sees-a-live-constant-table"
 blocked-by: null
 closed-reason: null
 ---

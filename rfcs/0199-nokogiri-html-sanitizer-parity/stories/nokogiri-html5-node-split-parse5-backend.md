@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html5-node-split-parse5-backend"
-status: ready
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-10
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 900
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11321
+claim: "2026-12-10T01:20:48Z"
+assignee: "nokogiri-html5-node-split-parse5-backend"
 blocked-by: null
 closed-reason: null
 ---

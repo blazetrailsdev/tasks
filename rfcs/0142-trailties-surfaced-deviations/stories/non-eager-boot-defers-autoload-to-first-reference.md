@@ -1,7 +1,7 @@
 ---
 title: "non-eager-boot-defers-autoload-to-first-reference"
-status: draft
-updated: 2026-11-27
+status: in-progress
+updated: 2026-12-10
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11317
+claim: "2026-12-10T01:05:16Z"
+assignee: "non-eager-boot-defers-autoload-to-first-reference"
 blocked-by: null
 closed-reason: null
 ---

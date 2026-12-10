@@ -1,7 +1,7 @@
 ---
 title: 'constGet(TopLevel, "Post") is typed by ConstantTable'
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-10
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: typed-index
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11318
+claim: "2026-12-10T01:06:59Z"
+assignee: "const-get-on-top-level-is-typed-by-the-constant-table"
 blocked-by: null
 closed-reason: null
 ---

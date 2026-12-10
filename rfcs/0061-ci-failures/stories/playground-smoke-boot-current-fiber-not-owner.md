@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-boot-current-fiber-not-owner"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0061-ci-failures"
 cluster: null
