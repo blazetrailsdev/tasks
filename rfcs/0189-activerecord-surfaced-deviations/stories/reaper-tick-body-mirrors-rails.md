@@ -18,17 +18,12 @@ closed-reason: null
 
 ## Context
 
-`Reaper.spawnThread` (`packages/activerecord/lib/connection-adapters/abstract/connection-pool/reaper.ts`) diverges from Rails' tick body, `vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb:91-124`:
+trails#11331 converged most of the reaper tick on Rails (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb:56-124`). Refs are pruned under `@mutex`, the per-pool work runs outside it under `reaper_lock`, and `discard_pool` and `pools` are ported. Two items remain:
 
-- Rails' `@mutex.synchronize` only prunes refs and handles the empty-refs teardown. It then runs the per-pool work outside the mutex, through `pools(refs)` and `pool.reaper_lock do ... end`. trails runs `reap` / `flush` inside `Reaper.mutex.synchronize`.
-- The tick calls only `reap` and `flush`. Rails' tick also calls `prepopulate`, `retire_old_connections`, `keep_alive` and `preconnect`.
-- `spawn_thread` has a row in the bump ledger (`body-pins`). trails#11323 converged `sleep t` (`rbFSleep`) but did not re-pin, because the rest of the tick body still diverges.
-
-There is a related gap on the browser `fallback` async-context adapter (review question on trails#11323). `fork` restores the thread seat once the body has returned its promise. From the second `rbFSleep(t)` onward, `Thread.current()` may therefore read `Thread.main`. `Thread#kill` then cannot interrupt the reaper's sleep, because the unblocking function is registered on main. This was found by reading the code only and has not been run.
+- **The `spawn_thread` body pin.** The tick still lacks `prepopulate`, `retire_old_connections`, `keep_alive` and `preconnect` (receipted `CONVERGEABLE reaper-pool-maintenance-calls`). So `reaper.rb:spawn_thread` keeps its bump-ledger row until that story lands.
+- **`Thread#kill` on the browser `fallback` async-context adapter.** `fork` restores the thread seat once the body has returned its promise (`packages/ruby-compat/lib/async-context-adapter.ts`, around lines 115-125). From the reaper's second `rbFSleep(t)` onward, `Thread.current()` may therefore read `Thread.main`, so `kill` cannot interrupt the sleep. That matters now: `Reaper.discardPool` deletes `_pools[frequency]` from outside the thread, so a reaper that survives its kill would read `undefined` at its next tick. On Node, a kill landing outside a sleep is raised at the next `rbFSleep`, before the tick. This is unrun on the fallback adapter.
 
 ## Acceptance criteria
 
-- The tick body mirrors reaper.rb:91-124 line by line: refs are pruned under `@mutex`, then `pools(refs).each` runs `reaper_lock { reap; flush; prepopulate; retire_old_connections; keep_alive; preconnect }`. Any ConnectionPool method that is missing is ported at its Rails name.
-- `Reaper` ports `discard_pool` (reaper.rb:56-70), which removes the pool's ref and, once a frequency has no refs left, deletes its thread and runs `t.kill; t.join`, and `pools(refs = nil)` (reaper.rb:72-80). Both keep their Rails names, and the pool's discard path calls `discard_pool`.
-- `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin activerecord/lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb` removes the ledger row.
-- A test on the `fallback` adapter shows that `Thread#kill` stops a reaper past its first tick, or a ruby-compat story is filed for the adapter's seat.
+- Once `reaper-pool-maintenance-calls` lands, `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin connection_adapters/abstract/connection_pool/reaper.rb --method spawn_thread` clears the ledger row.
+- A test on the `fallback` adapter shows that `Thread#kill` stops a reaper past its first tick, or a ruby-compat story is filed for the adapter's seat restore.

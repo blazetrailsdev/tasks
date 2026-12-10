@@ -20,7 +20,7 @@ closed-reason: null
 
 In the `AR_SPLIT=cases` shared-fork pass on SQLite shard 2, two tests in `packages/activerecord/test/cases/reaper.test.ts` time out: "connection pool starts reaper" (`:119`) and "reaper works after pool discard" (`:137`). An example is run 48582898758, job "Active Record SQLite Tests (2)". The test checks out a connection inside a `newConnInThread` child (`reaper.test.ts:48`), calls `child.exit()`, and waits for the 0.0001 s reaper to return it. The reaper never does, so `waitForConnIdle` runs out the 5 s test timeout. The file passes in isolation. trails#11331 contains this by listing the file in `AR_ISOLATED_CASES` (`vitest.config.ts`).
 
-Unproven lead: `Reaper.spawnThread` (`packages/activerecord/lib/connection-adapters/abstract/connection-pool/reaper.ts`) holds the class-wide `Reaper.mutex` across `reap()` / `flush()` of every pool. Rails releases `@mutex` once it has pruned the refs, and runs the per-pool work outside it (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb:95-124`). So one reap that hangs, on a pool another file leaked, would stall every tick at every frequency.
+trails#11331 removed one candidate cause by converging the tick on Rails: `Reaper.mutex` is no longer held across every pool's `reap` / `flush`. Whether that ends the timeouts is not yet known, because the file is isolated on that branch.
 
 A single-fork local run of shard 2's first 431 files does not reproduce the timeout. Earlier files' leftovers (an open transaction, a `null` reading pool config) fail 94 suites, `reaper.test.ts` included, before any test runs.
 
