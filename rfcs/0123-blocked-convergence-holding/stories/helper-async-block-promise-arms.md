@@ -18,26 +18,32 @@ closed-reason: null
 
 ## Context
 
-`OutputBuffer#capture` (`packages/actionview/lib/buffers.ts`) now has Rails' one-arm shape
-(`vendor/rails/v8.1.4.1/actionview/lib/action_view/buffers.rb:72-79`): a compiled TSE async
-block captures into its own `OutputBuffer` and resolves to it (`emitSteps`' `blockBufval`,
-`packages/tse-compiler/lib/emit-js.ts`). An async block still makes the block's caller see a
-promise, so every helper that hands a block to `CaptureHelper#capture` keeps an arm that awaits it:
+`OutputBuffer#capture` (`packages/actionview/lib/buffers.ts`) is async, with Rails' one-arm
+begin/yield/ensure body (`vendor/rails/v8.1.4.1/actionview/lib/action_view/buffers.rb:72-79`)
+run inside `IsolatedExecutionState.fork` keyed on the buffer (trails#11311). So
+`CaptureHelper#capture`, `#content_for` and `#provide`, along with `field_set_tag`,
+`javascript_tag`, `picture_tag`, `FormBuilder#button` and nested `fields_for`, are async and
+have no invented arm.
 
-- `CaptureHelper#capture` / `#content_for` / `#provide` (`lib/helpers/capture-helper.ts`;
-  `capture_helper.rb:47-63`)
-- `TagHelper#content_tag` and `TagBuilder#content_tag_string` callers (`lib/helpers/tag-helper.ts`)
-- `AssetTagHelper` (`lib/helpers/asset-tag-helper.ts:315`), `FormTagHelper` (`form-tag-helper.ts:242`),
-  `JavaScriptHelper` (`javascript-helper.ts:42`), `FormHelper` (`form-helper.ts:910,996,1051`),
-  `Tags::Label`, `Tags::Select`, `Tags::CollectionHelpers`
-- `CacheHelper#cache` (its `yield` concatenates the block's own buffer) and `#write_fragment_for`
-  (awaits the block's buffer after `output_buffer.capture`, `cache_helper.rb:292-295`)
+These helpers are still synchronous when called without a block, with blockless call sites
+throughout the repo, so their block arm still hands back `capture`'s promise through a `.then`:
 
-Each carries `@inventedArm if` / `then — CONVERGEABLE helper-async-block-promise-arms`.
+- `TagHelper#content_tag` (`packages/actionview/lib/helpers/tag-helper.ts`, overloads typed
+  `SafeBuffer | Promise<SafeBuffer>` when given a block; `tag_helper.rb:268-280`)
+- `TagBuilder#tag_string` (`tag-helper.ts`; `tag_helper.rb:236-245`)
+- `Tags::Label#render` (`lib/helpers/tags/label.ts`; `tags/label.rb`)
+- `Tags::Select` (`lib/helpers/tags/select.ts`; `tags/select.rb:7-23`)
+- `Tags::CollectionHelpers#render_collection` / `#render_collection_for`
+  (`lib/helpers/tags/collection-helpers.ts`; `tags/collection_helpers.rb:85-110`), which now
+  renders items one at a time, as Rails' `map` does
+
+Callers that pass a block on to them (`link_to`, `mail_to`, `phone_to`, `sms_to`, `button_tag`)
+have a return type that includes a promise. Each arm carries
+`@inventedArm if` / `then — CONVERGEABLE helper-async-block-promise-arms`.
 
 ## Acceptance criteria
 
-- Each helper above answers an async block in Rails' shape (one arm), e.g. by an operator-ruled
-  async signature for block-taking helpers, and every receipt naming this story is deleted.
+- Each helper above answers a block in Rails' one-arm shape. One way is an operator-ruled split
+  between a sync blockless call and an async block call. Every receipt naming this story is deleted.
 - `render cached outer partial with cached inner partial` (`log_subscriber_test.rb:216-235`)
   keeps passing.
