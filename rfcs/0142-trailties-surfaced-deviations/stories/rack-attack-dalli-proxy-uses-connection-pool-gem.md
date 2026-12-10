@@ -2,7 +2,7 @@
 title: "rack-attack-dalli-proxy-uses-connection-pool-gem"
 status: draft
 updated: 2026-12-10
-rfc: "0284-npm-dependency-upgrades"
+rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
 deps: []
