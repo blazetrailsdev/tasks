@@ -1,0 +1,26 @@
+---
+title: "A synchronous block helper's TSE block renders in order"
+status: draft
+updated: 2026-12-10
+rfc: "0123-blocked-convergence-holding"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+trails#11306 made `isLoneCallWithBlock` in `packages/tse-compiler/lib/emit-js.ts` rewrite any bare helper call with a `<% %>` block to `await helper(..., async () => {`. A synchronous helper that yields, such as `times(2, (i) => { %><li><%= i %></li><% })`, calls the now-async block without awaiting it. The output renders out of order: `<li><li>0</li>1</li>` instead of `<li>0</li><li>1</li>`. In Rails a yielded ERB block runs to completion before `yield` returns (`actionview/lib/action_view/template/handlers/erb/erubi.rb`, block emit). trails#11311 had a test for this case and dropped it in its main merge.
+
+## Acceptance criteria
+
+- A synchronous block helper renders its yielded output in order. Either keep the block synchronous where the callee does not await it, or restrict the rewrite to helpers known to await their block.
+- A test in `packages/tse-compiler/test/emit-js.trails.test.ts` renders `times(2, ...)` as `<li>0</li><li>1</li>END`.
