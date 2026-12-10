@@ -42,17 +42,19 @@ trails, `packages/trailties/lib/rack/logger.ts` (`callApp`):
 this.logger!.info(null, () => this.startedRequestMessage(request));
 ```
 
-Rails passes only a block; the port passes a positional `null` ahead of it,
-so the argument list differs. The row is not in
-`packages/trailties/parity/call-mismatches-exclude/rack/logger.json`. Why
-main does not report it is unexplained: most likely the scoped gate runs
-trailties only when a PR changes trailties, so the row is latent on main.
+Cause: `stripBlockTailPadding` (`packages/parity/lib/api-compare/call-args.ts`)
+drops the `null` only when the callee's TS signature shows that position is
+optional. `Logger#info` lives in ruby-compat, and a scoped run's
+`extract-ts-api.ts --package trailties` extracted trailties alone, so
+`compare.ts`'s dependency pool (`ts.packages[depKey]`) had no ruby-compat
+signatures and the padding read as an argument. The call itself is the
+sanctioned shape. Reproduced locally only with a cold `ts-api-cache`; a warm
+cache holding every package hides it.
 
 ## Acceptance criteria
 
-- [ ] `callApp` calls `info` the way Rails does: the message block only, using
-      the settled block idiom for `Logger#info`, with no positional `null`.
-      No baseline row is added.
-- [ ] `pnpm parity:api:calls:args` passes for trailties.
-- [ ] Why main's CI did not report the row is identified, and fixed if a gate
-      skips a package it should check.
+- [ ] A scoped TS extraction carries its package's `@blazetrails/*`
+      dependencies' signatures, under `depPackages` so the gates that read
+      `packages` stay scoped, and `compare.ts`'s dependency pool reads them.
+- [ ] `bash scripts/ci/scoped-comparison.sh trailties` passes from a cold
+      `ts-api-cache`, with `rack/logger.ts` unchanged and no baseline row added.
