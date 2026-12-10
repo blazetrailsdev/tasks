@@ -1,6 +1,6 @@
 ---
 title: "Contract tests: a scoped or partial run cannot write into the full-run stats series"
-status: claimed
+status: done
 updated: 2026-12-10
 rfc: "0285-parity-rearchitecture"
 cluster: contract
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11333
 claim: "2026-12-10T16:47:54Z"
 assignee: "parity-equivalence-harness-diffs-old-and-new"
 blocked-by: null

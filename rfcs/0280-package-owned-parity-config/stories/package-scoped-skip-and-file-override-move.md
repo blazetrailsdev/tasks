@@ -1,6 +1,6 @@
 ---
 title: "package-scoped-skip-and-file-override-move"
-status: draft
+status: closed
 updated: 2026-12-10
 rfc: "0280-package-owned-parity-config"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: duplicate of package-scoped-parity-conventions-move, which stays open for the SCOPED_SKIP_GROUPS and RUBY_FILE_TS_OVERRIDE_GROUPS moves (trails#11332 is not closing it)."
 ---
 
 ## Context
