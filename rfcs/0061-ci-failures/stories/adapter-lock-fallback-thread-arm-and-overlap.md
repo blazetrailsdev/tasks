@@ -1,0 +1,30 @@
+---
+title: "adapter-lock-fallback-thread-arm-and-overlap"
+status: draft
+updated: 2026-12-10
+rfc: "0061-ci-failures"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Two remaining lock-ownership hazards on the browser's `fallback` async-context adapter, raised in review on trails#11315.
+
+- `ThreadLoadInterlockAwareMonitor` (`packages/activesupport/lib/concurrency/load-interlock-aware-monitor.ts:~101`) looks up `Fiber.current()` again after an awaited block. On the fallback adapter the Fiber slot is restored as soon as the Fiber body returns synchronously, so a pinned connection (`setLockThread(Thread)`) can raise `ThreadError` on release, the same failure class trails#11315 fixed for the Fiber arm. Rails 8.1 builds `ActiveSupport::Concurrency::ThreadMonitor` here (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract_adapter.rb:193-203`), and `LoadInterlockAwareMonitor` is a deprecated alias of `::Monitor` (`vendor/rails/v8.1.4.1/activesupport/lib/active_support/concurrency/load_interlock_aware_monitor.rb:9-16`).
+- Without `AsyncLocalStorage`, `Monitor`'s `currentOwner` (`packages/ruby-compat/lib/monitor.ts:46-51`) answers whatever token is currently seated. An unrelated concurrent flow can then enter as "nested", and the fallback `restore` in `packages/ruby-compat/lib/async-context-adapter.ts` throws "Overlapping async context scopes are not supported…".
+
+## Acceptance criteria
+
+- [ ] Port `ActiveSupport::Concurrency::ThreadMonitor` and use it in the Thread arm of `setLockThread`, as `abstract_adapter.rb:197` does, retiring `ThreadLoadInterlockAwareMonitor`.
+- [ ] A trails test on the `fallback` adapter covers a Thread-locked adapter whose awaited block runs inside a Fiber. It fails on the current code and passes after the fix.
+- [ ] A trails test on the `fallback` adapter runs two overlapping `synchronize` calls from unrelated flows. Either it passes, or the overlap failure is fixed in ruby-compat's monitor.
