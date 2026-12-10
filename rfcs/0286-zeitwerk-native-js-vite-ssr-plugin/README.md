@@ -802,6 +802,54 @@ Open question 2. What a graph changes and what it does not:
   loading `Post` also loads `Comment`. A name built at run time (a
   polymorphic type column) would still miss.
 
+#### Measured cost (`boot-eager-load-cost-measured`, 2026-12-09)
+
+Wall time of `Loader#eagerLoad` (the once loader's, ~0.2 ms, plus the main
+loader's) against the whole boot, `await import("config/environment.ts")`,
+with `TRAILS_ENV=test`. trails at `2553bb7e58` (built `dist`), Node 26.13;
+trailmap at `e09d1c0` on its pinned `@blazetrails/*` 0.1.0-alpha0.4.
+
+| App                      | Host                  | Boot                     | Eager load                       | Share |
+| ------------------------ | --------------------- | ------------------------ | -------------------------------- | ----- |
+| twitter-clone (11 files) | plain Node, 5 runs    | 2.1–2.8s                 | 52–78 ms                         | ~2.5% |
+| twitter-clone            | vitest, per test file | setup+collect ≈ 2.7–2.9s | 49–51 ms (global setup 89–96 ms) | ~2%   |
+| trailmap (138 files)     | plain Node, 5 runs    | 3.5–4.9s                 | 281–401 ms                       | ~8%   |
+| trailmap                 | vitest, per test file | setup 4.3–4.5s           | 394–476 ms                       | ~10%  |
+
+With the eager load skipped (`Loader#eagerLoad` patched to return; it is
+what `config.deferBootEagerLoad`, `finisher.ts:121`, does for the main
+loader), twitter-clone boots in the same 2.1–2.6s, inside the noise, and both
+of its test files fail: they read models the eager load put on `TopLevel`.
+trailmap does not boot at all: `config/environment.ts`'s
+`loadModelSchemas` raises `NameError: uninitialized constant StatsSync`, and
+every test file fails in setup. So the bound on what a non-eager boot saves is
+the eager-load column, about 50 ms per test file for a small app and about
+0.4 s for trailmap, and getting it needs the application's own boot code to
+stop assuming every constant is loaded.
+
+Commands (scratch scripts, not committed). Plain Node, a preload that wraps
+`Loader.prototype.eagerLoad` from the app's resolved `@blazetrails/zeitwerk`
+`dist/loader.js` and returns early when `SKIP_EAGER` is set:
+
+```sh
+node --import ./measure-preload.mjs ./measure-boot.mjs <app-dir>
+SKIP_EAGER=1 node --import ./measure-preload.mjs ./measure-boot.mjs <app-dir>
+```
+
+Vitest: twitter-clone externalizes `packages/`, so the same preload runs in
+each worker (`NODE_OPTIONS="--import ./measure-preload.mjs" npx vitest run
+test/models/smoke.test.ts`, and `test/integration/api.test.ts`). trailmap's
+vitest transforms the framework, so the wrapper is a setup file placed before
+`test/test-helper.ts` in a copy of its `vitest.config.ts`
+(`npx vitest run --config <copy> test/routes.test.ts`, and
+`test/models/backlog.test.ts`). The eager-load figure is `performance.now()`
+around the call, outside vitest's transform; Boot and setup are vitest's own
+`Duration` breakdown.
+
+Reading against open question 2's recommendation: the cost is a few percent
+of a boot for a small app and about a tenth for trailmap, and the rest of the
+per-file boot (framework import, initializers, schema) dominates either way.
+
 ### Rails-facing API
 
 Unchanged, and held by a test rather than by intention: trailties'
