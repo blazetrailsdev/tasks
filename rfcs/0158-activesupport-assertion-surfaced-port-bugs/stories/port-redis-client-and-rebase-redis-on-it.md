@@ -1,6 +1,6 @@
 ---
 title: "Port redis-client and rebase @blazetrails/redis on it"
-status: draft
+status: blocked
 updated: 2026-12-10
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "operator decision: port redis-client only if Sidekiq is approved (2026-12-10)"
 closed-reason: null
 ---
 

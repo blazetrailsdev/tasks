@@ -1,7 +1,7 @@
 ---
 title: "Date#noon, #since, #ago and duration +/- take a PlainDate instead of a Ruby Date receiver"
-status: in-progress
-updated: 2026-12-09
+status: done
+updated: 2026-12-10
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
