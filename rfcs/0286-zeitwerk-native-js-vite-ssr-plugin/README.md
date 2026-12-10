@@ -131,7 +131,7 @@ phase names (§ "Rollout").
    `vite-ssr-runner-spike` has run with no gating point failed
    (§ "Phase 0 findings"), with open question 7 answered (c) so that a
    deployed Node application keeps loading as it does today. The costs are in
-   § "Risks".
+   § "Risks". **Ruled (a) by the operator on 2026-12-10** (trails#11337).
 
 2. **`config.eager_load`.** `packages/trailties/CLAUDE.md` § "The application
    loader is Zeitwerk" rules that `setup_main_autoloader` and
@@ -169,7 +169,9 @@ phase names (§ "Rollout").
    surface; (c) a `@blazetrails/trailties/vite` subpath, where `trailsPlugin`
    lives today, which puts `vite` one import away from a production boot
    (`packages/trailties/test/production-boot.trails.test.ts` forbids it).
-   **Recommendation:** (a).
+   **Recommendation:** (a). **Ruled by the operator on 2026-12-10:** a new
+   package, named `@blazetrails/vite-server-trails` rather than
+   `vite-plugin-trails` (trails#11337).
 
 5. **`Loader#importer` and `setLoadImporter`.** Once no template sets them,
    keep them as a documented seam for a host this plugin does not cover, or

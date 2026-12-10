@@ -43,7 +43,10 @@ Vite re-evaluates it when a matching file is added or removed.
       (`build-autoload.ts:123-132`), read from the configured application.
 - [ ] One path-keyed table holds both. `loadIseqEval` reads it as it reads
       `registerCompiledFiles` now, and Zeitwerk's `_evaluation` reads the same
-      table for a file a loader owns, at any generation.
+      table for a file a loader owns, at generation 1. A later generation and a
+      repeated `Kernel#load` import through `loadImport`, which the virtual module
+      sets to an `import()` in the application's graph, so the `?zeitwerk=N` and
+      fresh-load URLs re-evaluate (shipped in trails#11337).
 - [ ] The plugin's `transform` adds the import of the virtual module to the
       application's `config/environment`; no application file names it.
 - [ ] A custom root (`config.autoload_paths << "extras"`, a `push_dir` in an
@@ -67,6 +70,17 @@ Vite re-evaluates it when a matching file is added or removed.
 - [ ] Zeitwerk's ported bodies and tests are not edited; the change in
       `packages/zeitwerk` is confined to `@noRailsEquivalent` members, and
       `parity:api` / `parity:test` deltas for `zeitwerk` are zero.
+
+- [ ] Tests: under the plugin, a reload of an edited file and a repeated
+      `Kernel#load` re-evaluate the file in Vite's graph.
+
+trails#11337 shipped the virtual module, the transform, the shared table and
+the `loadImport` seam. What is left is the end-to-end tests named above (the
+`TopLevel.Post` identity, the `.js`-specifier initializer, the
+`ActionMailbox::InboundEmail` eager load, reload and repeated load), and
+importing a path outside the root with the host's own `import`. The logging
+and raising criteria moved to
+`autoload-table-fallback-logs-and-unconsulted-table-raises`.
 
 ## Notes
 
