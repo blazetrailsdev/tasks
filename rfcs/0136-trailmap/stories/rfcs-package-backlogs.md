@@ -1,5 +1,5 @@
 ---
-title: "Package backlog RFCs: a backlogs tab, never closed, spawned by hand"
+title: "Package backlog RFCs: a Packages tab, never closed, spawned by hand"
 status: in-progress
 updated: 2026-12-09
 rfc: "0136-trailmap"
@@ -18,7 +18,7 @@ closed-reason: null
 
 A `backlog` RFC status and one backlog RFC per trails package.
 
-- `/rfcs` has a "backlogs" tab listing them; `/backlog` has a "Backlogs" filter of their unfinished stories.
+- `/rfcs` has a "Packages" tab (`?status=backlog`) listing them; `/backlog` has a "Packages" filter (`?filter=packages`) of their unfinished stories. The RFCs are named for the package alone (`0301-arel`).
 - Stories under a backlog RFC never reach the ready queue; they are spawned by hand with "Spawn worker" on the story page. RFC "Spawn batch" waits on ringo (`ringo-batch-spawns-backlog-drafts`).
 - A backlog RFC never auto-closes and has no lifecycle moves.
 - Its page lists every open story and only the 10 most recently finished.
