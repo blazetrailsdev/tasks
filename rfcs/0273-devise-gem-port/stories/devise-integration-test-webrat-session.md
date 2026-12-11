@@ -18,20 +18,39 @@ closed-reason: null
 
 ## Context
 
-devise's integration tests drive pages through webrat (`vendor/devise/v5.0.4/test/test_helper.rb:17-21`,
-`Webrat.configure { |c| c.mode = :rails }`, plus the overrides in `test/support/webrat/`): `visit`,
-`fill_in 'password', with: …`, `click_button 'Sign up'`, `assert_have_selector`, `assert_contain`.
-trails has no webrat port. `packages/devise/test/helpers/devise-helper.test.ts` (from
-`vendor/devise/v5.0.4/test/helpers/devise_helper_test.rb`) therefore posts the form's params directly
-with `IntegrationTest#post` and asserts on `response.body`, where Rails fills the rendered form by label
-and clicks its submit button. Every `test/integration/*_test.rb` story in this RFC
-(`devise-integration-authenticatable-test`, `devise-integration-confirmable-recoverable-registerable-test`,
-`devise-integration-remaining-tests`) needs the same surface.
+devise's integration tests drive pages through webrat
+(`vendor/devise/v5.0.4/test/test_helper.rb:17-21`, `Webrat.configure { |c| c.mode = :rails }`,
+overrides in `test/support/webrat/`). By operator ruling (2026-12-11) webrat is not ported or
+vendored: like Capybara (`packages/actionpack/CLAUDE.md`, "System testing runs on Vitest"), each
+webrat call is written as the Playwright `page` locator and `expect.element` assertion that holds
+the same fact. No `visit` / `fillIn` / `assertContain` DSL is added under any name.
+
+Calls used by `vendor/devise/v5.0.4/test/integration/**`: `assert_contain` 108, `fill_in` 90,
+`visit` 39, `click_button` 37, `assert_have_selector` 14, `click_link` 13, `assert_not_contain` 13,
+`within` 2. Mapping (CONTRIBUTING.md, "Porting a webrat call"):
+
+| webrat                     | Playwright                                                          |
+| -------------------------- | ------------------------------------------------------------------- |
+| `visit path`               | `await page.goto(path)`                                             |
+| `fill_in 'x', with: v`     | `await page.getByLabel("x").fill(v)`                                |
+| `check 'x'`                | `await page.getByLabel("x").check()`                                |
+| `click_button 'x'`         | `await page.getByRole("button", { name: "x" }).click()`             |
+| `click_link 'x'`           | `await page.getByRole("link", { name: "x" }).click()`               |
+| `assert_contain 'x'`       | `await expect.element(page.getByText("x")).toBeVisible()`           |
+| `assert_not_contain 'x'`   | `await expect.element(page.getByText("x")).not.toBeInTheDocument()` |
+| `assert_have_selector sel` | `await expect.element(page.locator(sel)).toBeInTheDocument()`       |
+| `within sel do … end`      | a locator scoped to `page.locator(sel)`                             |
+
+`packages/devise/test/helpers/devise-helper.test.ts` currently posts form params with
+`IntegrationTest#post` and asserts on `response.body`, where Rails fills the rendered form by label
+and clicks submit.
 
 ## Acceptance criteria
 
-- A webrat-equivalent session for `Devise::IntegrationTest` (`packages/devise/test/support/http-method-compatibility.ts`):
-  `visit`, `fillIn(label, { with })`, `check`, `clickButton`, `clickLink`, `assertHaveSelector`,
-  `assertContain`, reading the rendered page (rails-dom-testing / Nokogiri port) and submitting the form
-  it finds, as webrat's rails mode does.
-- `devise-helper.test.ts` is rewritten onto it, line for line against `devise_helper_test.rb`.
+- `Devise::IntegrationTest` runs on the `SystemTestCase` carrier (Rack app in an in-process Vite dev
+  server, Playwright page, fixture transaction shared with the server, Node Vitest worker).
+- `devise-helper.test.ts` is rewritten onto Playwright per the table, line for line against
+  `devise_helper_test.rb`; no webrat-named helper exists in the diff.
+- test-compare credits each `assert_contain` / `assert_not_contain` / `assert_have_selector` against
+  the matching `expect.element` assertion, so ported integration tests keep their assertion count.
+- The devise integration tests run in a CI lane that already installs the browser.
