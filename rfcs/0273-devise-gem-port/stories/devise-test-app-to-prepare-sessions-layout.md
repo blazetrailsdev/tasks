@@ -1,6 +1,6 @@
 ---
 title: "devise test app: port config.to_prepare's SessionsController.layout"
-status: draft
+status: ready
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null

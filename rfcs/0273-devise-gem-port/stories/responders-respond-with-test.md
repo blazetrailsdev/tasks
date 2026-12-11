@@ -1,6 +1,6 @@
 ---
 title: "responders: port respond_with_test.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: responders
@@ -9,7 +9,7 @@ deps: [responders-respond-with]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11361
 claim: "2026-12-11T17:12:30Z"
 assignee: "devise-generators"
 blocked-by: null

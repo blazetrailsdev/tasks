@@ -1,6 +1,6 @@
 ---
 title: "devise: port Devise::Mailer, Mailers::Helpers and the mailer tests"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-views-mailers
@@ -9,7 +9,7 @@ deps: [devise-views-and-helper]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11361
 claim: "2026-12-11T16:13:58Z"
 assignee: "devise-generators"
 blocked-by: null

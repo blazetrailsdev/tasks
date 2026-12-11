@@ -1,6 +1,6 @@
 ---
 title: "ObjectSerializer converges to 8.1 (deserialize message, @template)"
-status: draft
+status: claimed
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T18:19:34Z"
+assignee: "activejob-object-serializer-converge-to-8-1"
 blocked-by: null
 closed-reason: null
 ---

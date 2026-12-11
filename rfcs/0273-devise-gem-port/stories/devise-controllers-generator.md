@@ -1,6 +1,6 @@
 ---
 title: "devise-controllers-generator"
-status: draft
+status: in-progress
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11361
+claim: "2026-12-11T18:25:22Z"
+assignee: "devise-controllers-generator"
 blocked-by: null
 closed-reason: null
 ---

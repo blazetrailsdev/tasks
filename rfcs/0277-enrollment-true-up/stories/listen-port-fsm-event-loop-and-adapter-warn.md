@@ -1,6 +1,6 @@
 ---
 title: "listen-port-fsm-event-loop-and-adapter-warn"
-status: ready
+status: claimed
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T18:19:34Z"
+assignee: "activejob-object-serializer-converge-to-8-1"
 blocked-by: null
 closed-reason: null
 ---

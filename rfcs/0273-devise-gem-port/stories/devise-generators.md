@@ -1,6 +1,6 @@
 ---
 title: "devise: port the devise generators and their tests"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-generators
@@ -9,7 +9,7 @@ deps: [devise-views-and-helper]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11361
 claim: "2026-12-11T14:44:27Z"
 assignee: "devise-generators"
 blocked-by: null

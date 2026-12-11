@@ -1,6 +1,6 @@
 ---
 title: "devise: port routes_test.rb and the fixture app's routes"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
@@ -9,7 +9,7 @@ deps: [devise-routes, devise-test-rails-app]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11361
 claim: "2026-12-11T16:18:53Z"
 assignee: "devise-generators"
 blocked-by: null

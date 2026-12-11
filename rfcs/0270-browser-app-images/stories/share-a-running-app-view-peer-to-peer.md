@@ -1,6 +1,6 @@
 ---
 title: "Share a running app's view peer to peer over WebRTC"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0270-browser-app-images"
 cluster: null
