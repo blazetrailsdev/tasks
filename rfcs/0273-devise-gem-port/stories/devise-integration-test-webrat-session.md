@@ -29,17 +29,17 @@ Calls used by `vendor/devise/v5.0.4/test/integration/**`: `assert_contain` 108, 
 `visit` 39, `click_button` 37, `assert_have_selector` 14, `click_link` 13, `assert_not_contain` 13,
 `within` 2. Mapping (CONTRIBUTING.md, "Porting a webrat call"):
 
-| webrat                     | Playwright                                                          |
-| -------------------------- | ------------------------------------------------------------------- |
-| `visit path`               | `await page.goto(path)`                                             |
-| `fill_in 'x', with: v`     | `await page.getByLabel("x").fill(v)`                                |
-| `check 'x'`                | `await page.getByLabel("x").check()`                                |
-| `click_button 'x'`         | `await page.getByRole("button", { name: "x" }).click()`             |
-| `click_link 'x'`           | `await page.getByRole("link", { name: "x" }).click()`               |
-| `assert_contain 'x'`       | `await expect.element(page.getByText("x")).toBeVisible()`           |
-| `assert_not_contain 'x'`   | `await expect.element(page.getByText("x")).not.toBeInTheDocument()` |
-| `assert_have_selector sel` | `await expect.element(page.locator(sel)).toBeInTheDocument()`       |
-| `within sel do … end`      | a locator scoped to `page.locator(sel)`                             |
+| webrat                     | Playwright                                                              |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `visit path`               | `await page.goto(path)`                                                 |
+| `fill_in 'x', with: v`     | `await page.getByLabel("x").fill(v)`                                    |
+| `check 'x'`                | `await page.getByLabel("x").check()`                                    |
+| `click_button 'x'`         | `await page.getByRole("button", { name: "x" }).click()`                 |
+| `click_link 'x'`           | `await page.getByRole("link", { name: "x" }).click()`                   |
+| `assert_contain 'x'`       | `await expect.element(page.locator("body")).toHaveTextContent("x")`     |
+| `assert_not_contain 'x'`   | `await expect.element(page.locator("body")).not.toHaveTextContent("x")` |
+| `assert_have_selector sel` | `await expect.element(page.locator(sel)).toBeInTheDocument()`           |
+| `within sel do … end`      | a locator scoped to `page.locator(sel)`                                 |
 
 `packages/devise/test/helpers/devise-helper.test.ts` currently posts form params with
 `IntegrationTest#post` and asserts on `response.body`, where Rails fills the rendered form by label
