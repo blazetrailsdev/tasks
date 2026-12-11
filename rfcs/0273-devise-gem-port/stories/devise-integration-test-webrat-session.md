@@ -5,7 +5,8 @@ updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - vendor-webrat-source
 deps-rfc: []
 est-loc: null
 priority: null
