@@ -1,7 +1,7 @@
 ---
 title: "devise: FailureApp#http_auth_body dispatches Hash#to_<format> as Rails does"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11341
+claim: "2026-12-11T01:02:31Z"
+assignee: "devise-engine-autoloads-app-controllers"
 blocked-by: null
 closed-reason: null
 ---

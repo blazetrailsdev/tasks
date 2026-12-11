@@ -1,7 +1,7 @@
 ---
 title: "Invented leading-underscore names converge or are receipted"
-status: in-progress
-updated: 2026-12-10
+status: ready
+updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: trails#11316
-claim: "2026-12-10T00:40:49Z"
-assignee: "naming-shape-invented-leading-underscore"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

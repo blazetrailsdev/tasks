@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-boot-steps-regressed-to-ten-minutes"
-status: draft
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -8,10 +8,10 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
-pr: null
-claim: null
-assignee: null
+priority: 0
+pr: trails#11340
+claim: "2026-12-11T01:21:11Z"
+assignee: "playground-smoke-boot-steps-regressed-to-ten-minutes"
 blocked-by: null
 closed-reason: null
 ---

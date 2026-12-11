@@ -1,7 +1,7 @@
 ---
 title: "call-args-naming-actionview-helpers-leftovers"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null
 packages: []
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T01:02:54Z"
+assignee: "call-args-naming-actionview-helpers-leftovers"
 blocked-by: null
 closed-reason: null
 ---

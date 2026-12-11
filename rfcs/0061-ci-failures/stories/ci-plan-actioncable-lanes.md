@@ -1,6 +1,6 @@
 ---
 title: "ci-plan-actioncable-lanes"
-status: ready
+status: claimed
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T01:00:46Z"
+assignee: "ci-plan-actioncable-lanes"
 blocked-by: null
 closed-reason: null
 ---

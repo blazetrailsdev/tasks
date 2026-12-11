@@ -1,7 +1,7 @@
 ---
 title: "devise: port app/views/devise templates, DeviseHelper and config/locales/en.yml"
-status: ready
-updated: 2026-12-03
+status: in-progress
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-views-mailers
 packages: ["devise"]
@@ -9,9 +9,9 @@ deps: [devise-controller-base-and-sessions]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11341
+claim: "2026-12-11T01:02:31Z"
+assignee: "devise-engine-autoloads-app-controllers"
 blocked-by: null
 closed-reason: null
 ---
