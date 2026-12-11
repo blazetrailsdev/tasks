@@ -1,6 +1,6 @@
 ---
 title: "activejob-object-serializer-template-at-initialize"
-status: draft
+status: closed
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the premise (an unavoidable import cycle) was wrong; @template landed in trails#11362 by seating activejob's class paths per module."
 ---
 
 ## Context
