@@ -18,14 +18,38 @@ closed-reason: null
 
 ## Context
 
-`System Tests (chromium)` on main went from a 1.0 min weekly median (week of 2026-11-16) to 12.2 min (week of 2026-12-07); the tests themselves (`pnpm vitest run --project system`) take ~0.8 min. Per-step daily medians on main pushes (trailmap stats DB, `workflow_steps`):
+`System Tests (chromium)` on main went from a 1.0 min weekly median (week of 2026-11-16) to 12.2 min (week of 2026-12-07). The system tests themselves (`pnpm vitest run --project system`) take ~1.4 min of that.
 
-- `Boot the browser playground (packages/website/playground)`: 1.9 min (11-26) → 3.4 (11-29) → 3.9 (12-02) → 5.6 (12-03) → 7.4 (12-05) → 9.5 (12-07) → 6.2 (12-10). A steady climb, not one commit: playground smoke checks were added across #11198, #11227, #11240, #11255, #11262, #11268 (Firefox joins the smoke), #11283, #11294, #11308.
-- `Boot the browser playground without regex modifier groups`: new on 2026-12-09, adds ~4.3 min; it boots the whole playground a second time.
+Research on run 48671672440 (main, 2026-12-10, job 149599317716, 12.2 min):
+
+| Phase                                                                | Time                                          |
+| -------------------------------------------------------------------- | --------------------------------------------- |
+| setup (checkout, install, media binaries)                            | 1.3 min                                       |
+| `pnpm vitest run --project system`                                   | 1.4 min                                       |
+| `tsc --build` + `playwright install chromium` before the first smoke | 1.5 min                                       |
+| `playground:smoke` (chromium)                                        | 3.9 min, 131 checks                           |
+| `REGEXP_MODIFIERS=off playground:smoke`                              | 4.0 min, 146 lines, **the same checks again** |
+
+The second run (ci.yml:1368, added 2026-12-09) re-runs the whole smoke script with regexp modifier groups rejected, to imitate Safari before 26 (`packages/website/playground/scripts/smoke.mjs:38-66`). What that guards is that the bundle parses and boots without modifier groups. That is decided at boot, not by the ~130 behavioural checks after it.
+
+The smoke grew one check at a time across #11198, #11227, #11240, #11255, #11262, #11268, #11283, #11294 and #11308. Its slowest checks (seconds, run 1 / run 2):
+
+- 18.4 / 18.7: "a type error in a view is a warning on the view's own line, and the app keeps running"
+- 15.4 / 15.1: "a type error is a warning in the editor, and the app keeps running"
+- 14.8 / 14.7: "a fork of a new app keeps its edit and its rows"
+- 12.0 / 12.1: "a turboStreamFrom page appended a note created in a second tab, over Action Cable"
+- 11.3 / 16.1: "Reset files brings back the starter's original sources"
+- 10.7 / 10.7: "an extensionless app import reloads after its file is edited"
+- 10.5 / 10.7: "a syntax error in a view names its line in the editor and on the error page"
+- 9.9 / 10.0: "a code-only fork keeps the edit and holds a new app's seed rows, ids included"
+- 9.8 / 10.4: "old localStorage files and an old sql.js database move into the image once"
+- 8.0 / 7.6: "after generate scaffold the preview opens the route it added"
+
+Check durations are the gap between consecutive `console.log` lines; each check logs when it finishes.
 
 ## Acceptance criteria
 
-- The two playground boot steps together take at most 3 min median on main (from ~10.6 min now), measured over a week of main pushes.
-- The second boot reuses the first one's built bundle (no second full build), or runs only on main/schedule, not on every PR.
-- Smoke checks that need no fresh boot share one booted page; any check that stays slow is listed in the PR body with its timing.
-- The PR body has a before/after table of the step durations.
+- The `REGEXP_MODIFIERS=off` run stops after boot plus the few checks that load code paths a modifier group could reach (first page render, console, editor). It does not repeat the full script. Alternatively it runs only on main/schedule. The PR says which, and why.
+- The two type-error checks share one page state, not two restarts, if they test the same mechanism. List any check that duplicates another's coverage with its time, and drop or merge it.
+- The ten checks above are each reviewed. One that waits on a fixed timeout rather than a condition is converted. One that restarts the app where a reload would do is changed.
+- Combined smoke time is at most 5 min median on main (from ~8 min), measured over a week of main pushes. The PR body has a before/after per-check table.
