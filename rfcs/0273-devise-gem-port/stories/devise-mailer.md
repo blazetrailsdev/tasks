@@ -1,7 +1,7 @@
 ---
 title: "devise: port Devise::Mailer, Mailers::Helpers and the mailer tests"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-views-mailers
 packages: ["devise", "actionmailer"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T16:13:58Z"
+assignee: "devise-generators"
 blocked-by: null
 closed-reason: null
 ---

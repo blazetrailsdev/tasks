@@ -1,6 +1,6 @@
 ---
 title: "lexxy-gallery-system-test-update-post-navigation-timeout"
-status: claimed
+status: ready
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-11T15:58:01Z"
-assignee: "ar-shard2-oom-reconnect-recursion-burst"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

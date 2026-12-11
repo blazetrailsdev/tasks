@@ -1,6 +1,6 @@
 ---
 title: "listen-port-queue-optimizer-and-silencer-specs"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null

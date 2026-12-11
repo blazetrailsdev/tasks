@@ -1,6 +1,6 @@
 ---
 title: "activejob-serializers-converge-to-8-1-module-state"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null

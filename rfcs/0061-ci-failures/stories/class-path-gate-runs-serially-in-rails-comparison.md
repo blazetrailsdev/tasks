@@ -1,6 +1,6 @@
 ---
 title: "The class-path gate runs beside the comparison, not after it"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null

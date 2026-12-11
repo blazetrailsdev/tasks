@@ -1,6 +1,6 @@
 ---
 title: "Share a running app's view peer to peer over WebRTC"
-status: ready
+status: in-progress
 updated: 2026-12-11
 rfc: "0270-browser-app-images"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11357
+claim: "2026-12-11T16:04:04Z"
+assignee: "share-signaling-endpoint-and-turn"
 blocked-by: null
 closed-reason: null
 ---

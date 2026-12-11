@@ -1,6 +1,6 @@
 ---
 title: "Pages build fails when the site exceeds a size budget, before the deploy times out"
-status: claimed
+status: done
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#11355
 claim: "2026-12-11T15:58:01Z"
 assignee: "ar-shard2-oom-reconnect-recursion-burst"
 blocked-by: null

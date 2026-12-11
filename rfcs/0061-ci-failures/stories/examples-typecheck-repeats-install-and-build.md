@@ -1,6 +1,6 @@
 ---
 title: "Examples Type Check stops repeating Build & Type Check's install and build"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
