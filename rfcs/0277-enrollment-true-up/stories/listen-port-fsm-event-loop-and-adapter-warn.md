@@ -23,5 +23,5 @@ closed-reason: null
 ## Acceptance criteria
 
 - Port `Listen::FSM` to `packages/listen/lib/fsm.ts` and include it into `Listener`, and port `Event::Loop` to `event/loop.ts` and drive it from `Listener`'s state callbacks, as `listener.rb:59-75` does.
-- Port `adapter_warn` / `adapter_warn_behavior` in `logger.ts`.
+- Port `adapter_warn` / `adapter_warn_behavior` in `logger.ts`, and `listen.rb:11-12`'s load-time `Listen.logger.info` lines ("Listen loglevel set to", "Listen version", which needs `Listen::VERSION`) in `listen.ts`.
 - Port `fsm_spec.rb` and `event/loop_spec.rb`, and replace their unported rows. The `@noRailsEquivalent CONVERGEABLE` receipts on `Listener.states` / `waitForState` are removed.
