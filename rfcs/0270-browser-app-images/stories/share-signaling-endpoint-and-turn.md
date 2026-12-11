@@ -1,7 +1,7 @@
 ---
 title: "A Cloudflare Worker signals shares and mints Cloudflare TURN credentials"
-status: blocked
-updated: 2026-12-04
+status: ready
+updated: 2026-12-11
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-04T16:17:15Z"
-assignee: "playground-loads-action-cable-and-turbo"
-blocked-by: "operator decision: signaling host and TURN provider not yet named"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

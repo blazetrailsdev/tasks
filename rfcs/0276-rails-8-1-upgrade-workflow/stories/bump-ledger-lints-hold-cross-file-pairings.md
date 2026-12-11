@@ -1,6 +1,6 @@
 ---
 title: "bump-ledger-lints-hold-cross-file-pairings"
-status: ready
+status: done
 updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11352
+claim: "2026-12-11T15:11:04Z"
+assignee: "bump-ledger-lints-hold-cross-file-pairings"
 blocked-by: null
 closed-reason: null
 ---

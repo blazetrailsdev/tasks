@@ -1,6 +1,6 @@
 ---
 title: "Converge the gate rows the rails 8.1 flip skipped"
-status: ready
+status: claimed
 updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 500
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T15:44:03Z"
+assignee: "converge-rails-8-1-flip-skips"
 blocked-by: null
 closed-reason: null
 ---

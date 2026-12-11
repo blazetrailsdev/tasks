@@ -1,7 +1,7 @@
 ---
 title: "Share a running app's view peer to peer over WebRTC"
-status: blocked
-updated: 2026-12-04
+status: ready
+updated: 2026-12-11
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["browser-runtime", "website"]
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-04T11:16:26Z"
-assignee: "share-a-running-app-view-peer-to-peer"
-blocked-by: "needs share-signaling-endpoint-and-turn: GitHub Pages has no server for signaling; signaling host and TURN provider are an operator decision"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

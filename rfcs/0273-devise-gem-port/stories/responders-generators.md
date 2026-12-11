@@ -1,7 +1,7 @@
 ---
 title: "responders: port the responders:install and responders_controller generators"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: responders
 packages: ["responders", "trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 220
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T15:36:51Z"
+assignee: "devise-generators"
 blocked-by: null
 closed-reason: null
 ---

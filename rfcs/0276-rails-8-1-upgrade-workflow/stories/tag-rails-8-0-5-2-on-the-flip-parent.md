@@ -1,7 +1,7 @@
 ---
 title: "Tag the last commit on main whose source of truth is Rails v8.0.5.2"
-status: ready
-updated: 2026-12-09
+status: done
+updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: flip
 packages: [parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 0
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T15:11:04Z"
+assignee: "bump-ledger-lints-hold-cross-file-pairings"
 blocked-by: null
 closed-reason: null
 ---

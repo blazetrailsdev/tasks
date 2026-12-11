@@ -1,7 +1,7 @@
 ---
 title: "solid-queue-plugin-fork-supervisor-dies-missing-supervisor"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

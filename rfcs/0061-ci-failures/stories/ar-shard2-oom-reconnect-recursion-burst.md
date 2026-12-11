@@ -1,7 +1,7 @@
 ---
 title: "AR SQLite shard 2 OOM: leaked pools re-enter connect via checkVersion and vitest serializes pool graphs"
-status: draft
-updated: 2026-12-10
+status: claimed
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T15:58:01Z"
+assignee: "ar-shard2-oom-reconnect-recursion-burst"
 blocked-by: null
 closed-reason: null
 ---

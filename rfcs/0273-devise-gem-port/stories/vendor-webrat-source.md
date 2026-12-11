@@ -1,6 +1,6 @@
 ---
 title: "vendor-webrat-source"
-status: draft
+status: closed
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: webrat is not ported or vendored. Tests written against it run no browser: they stay IntegrationTests and query the session's last response with @testing-library/dom over jsdom (operator ruling 2026-12-11; trails CONTRIBUTING.md, 'Porting a webrat call')."
 ---
 
 ## Context

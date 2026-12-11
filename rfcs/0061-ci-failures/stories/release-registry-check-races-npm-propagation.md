@@ -1,7 +1,7 @@
 ---
 title: "release.yml's registry check runs before npm serves the new version, and fails a good release"
-status: draft
-updated: 2026-12-08
+status: done
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#10950
+claim: "2026-12-11T15:58:01Z"
+assignee: "ar-shard2-oom-reconnect-recursion-burst"
 blocked-by: null
 closed-reason: null
 ---

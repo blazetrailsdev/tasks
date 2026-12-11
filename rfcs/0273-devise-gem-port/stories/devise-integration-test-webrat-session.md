@@ -1,6 +1,6 @@
 ---
 title: "devise-integration-test-webrat-session"
-status: blocked
+status: ready
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-11T13:11:35Z"
-assignee: "devise-failure-app-recall-tests"
-blocked-by: "needs webrat vendored: vendor-webrat-source"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

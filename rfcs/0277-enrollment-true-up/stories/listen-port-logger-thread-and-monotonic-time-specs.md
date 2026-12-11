@@ -1,6 +1,6 @@
 ---
 title: "listen-port-logger-thread-and-monotonic-time-specs"
-status: draft
+status: ready
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null

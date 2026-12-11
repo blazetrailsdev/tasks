@@ -1,7 +1,7 @@
 ---
 title: "lexxy system test fails at load: secret_key_base must be a type of String"
-status: draft
-updated: 2026-12-09
+status: done
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11320
+claim: "2026-12-11T15:30:12Z"
+assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null
 closed-reason: null
 ---

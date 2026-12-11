@@ -1,7 +1,7 @@
 ---
 title: "Close out: the Rails ledger is empty and deleted, v8.0.5.2 is pruned, the retrospective is written"
 status: ready
-updated: 2026-12-06
+updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: close
 packages: [parity]

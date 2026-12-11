@@ -1,7 +1,7 @@
 ---
 title: "adapter-lock-fallback-thread-arm-and-overlap"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Repo Checks runs only its tree-reading suites on a package-only PR"
-status: draft
-updated: 2026-12-09
+status: ready
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
