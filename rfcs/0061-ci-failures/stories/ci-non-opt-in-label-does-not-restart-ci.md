@@ -1,6 +1,6 @@
 ---
 title: "A non-opt-in PR label does not restart or cancel CI"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: 1
-pr: null
+pr: trails#11345
 claim: "2026-12-11T01:00:57Z"
 assignee: "ci-non-opt-in-label-does-not-restart-ci"
 blocked-by: null

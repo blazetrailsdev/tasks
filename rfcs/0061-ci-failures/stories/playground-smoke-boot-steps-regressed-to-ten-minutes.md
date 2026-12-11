@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-boot-steps-regressed-to-ten-minutes"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null

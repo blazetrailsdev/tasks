@@ -1,6 +1,6 @@
 ---
 title: "ci-plan-trailties-lanes"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
+pr: trails#11345
 claim: "2026-12-11T01:00:43Z"
 assignee: "ci-plan-trailties-lanes"
 blocked-by: null

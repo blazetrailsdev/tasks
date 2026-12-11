@@ -1,6 +1,6 @@
 ---
 title: "website-docs-build-doubled-after-every-package-api-reference"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
