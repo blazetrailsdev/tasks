@@ -1,6 +1,6 @@
 ---
 title: "devise: port the devise generators and their tests"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-generators

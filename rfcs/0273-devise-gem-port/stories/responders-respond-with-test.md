@@ -1,6 +1,6 @@
 ---
 title: "responders: port respond_with_test.rb"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: responders
