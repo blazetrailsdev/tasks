@@ -2,7 +2,7 @@
 title: "request-graph-outlives-a-scavenge-interval"
 status: blocked
 updated: 2026-12-07
-rfc: "0271-request-path-performance-second-profile"
+rfc: "0000-request-path-tail-latency-and-gc-promotion"
 cluster: null
 packages: []
 deps: []

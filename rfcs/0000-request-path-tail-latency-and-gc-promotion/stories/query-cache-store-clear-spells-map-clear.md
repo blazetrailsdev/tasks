@@ -2,7 +2,7 @@
 title: "QueryCache::Store#clear and #check_version spell Rails' @map.clear"
 status: blocked
 updated: 2026-12-09
-rfc: "0271-request-path-performance-second-profile"
+rfc: "0000-request-path-tail-latency-and-gc-promotion"
 cluster: null
 packages: []
 deps: []

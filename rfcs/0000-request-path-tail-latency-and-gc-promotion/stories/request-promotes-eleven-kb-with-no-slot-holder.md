@@ -2,11 +2,10 @@
 title: "Name what promotes 11.7 KB per request with no old-to-new holder"
 status: ready
 updated: 2026-12-07
-rfc: "0271-request-path-performance-second-profile"
+rfc: "0000-request-path-tail-latency-and-gc-promotion"
 cluster: null
 packages: []
-deps:
-  - conduit-cpu-per-request-below-rails
+deps: []
 deps-rfc: []
 est-loc: null
 priority: 3
