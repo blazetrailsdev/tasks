@@ -1,7 +1,7 @@
 ---
 title: "addressable-uri-setters-call-to-str"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-11
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11347
+claim: "2026-12-11T13:12:32Z"
+assignee: "action-text-content-load-hook-fires-at-first-reference"
 blocked-by: null
 closed-reason: null
 ---

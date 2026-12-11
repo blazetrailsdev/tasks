@@ -1,7 +1,7 @@
 ---
 title: "conduit-cpu-per-request-below-rails"
-status: blocked
-updated: 2026-12-07
+status: done
+updated: 2026-12-11
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11232
 claim: "2026-12-06T14:24:17Z"
 assignee: "conduit-cpu-per-request-below-rails"
-blocked-by: "awaiting the shipped-code rig pass (0e8c999018) and per-fix paired.sh runs"
+blocked-by: null
 closed-reason: null
 ---
 

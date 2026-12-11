@@ -1,6 +1,6 @@
 ---
 title: "devise: port app/views/devise templates, DeviseHelper and config/locales/en.yml"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-views-mailers

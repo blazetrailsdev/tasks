@@ -1,7 +1,7 @@
 ---
 title: "devise-failure-app-recall-tests"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11348
+claim: "2026-12-11T13:11:35Z"
+assignee: "devise-failure-app-recall-tests"
 blocked-by: null
 closed-reason: null
 ---

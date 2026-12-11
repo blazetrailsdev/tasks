@@ -1,9 +1,9 @@
 ---
 rfc: "0271-request-path-performance-second-profile"
 title: "Request-path performance: hot spots from the 2026-12-02 profile"
-status: active
+status: closed
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-11
 owner: "@deanmarano"
 packages:
   - "sqlite3"

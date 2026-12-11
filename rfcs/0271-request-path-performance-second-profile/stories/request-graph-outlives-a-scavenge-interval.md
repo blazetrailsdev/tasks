@@ -1,7 +1,7 @@
 ---
 title: "request-graph-outlives-a-scavenge-interval"
-status: blocked
-updated: 2026-12-07
+status: done
+updated: 2026-12-11
 rfc: "0271-request-path-performance-second-profile"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11232
 claim: "2026-12-07T16:16:10Z"
 assignee: "request-graph-outlives-a-scavenge-interval"
-blocked-by: "waits on request-promotes-eleven-kb-with-no-slot-holder"
+blocked-by: null
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Campfire: port generate.rake and boot the app with db:prepare and server"
 status: ready
-updated: 2026-12-09
+updated: 2026-12-11
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

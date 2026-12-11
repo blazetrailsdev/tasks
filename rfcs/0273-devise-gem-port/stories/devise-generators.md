@@ -1,7 +1,7 @@
 ---
 title: "devise: port the devise generators and their tests"
 status: ready
-updated: 2026-12-03
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-generators
 packages: ["devise", "trailties"]

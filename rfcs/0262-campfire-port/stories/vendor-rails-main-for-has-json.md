@@ -1,6 +1,6 @@
 ---
 title: "vendor-rails-main-for-has-json"
-status: draft
+status: ready
 updated: 2026-12-11
 rfc: "0262-campfire-port"
 cluster: null

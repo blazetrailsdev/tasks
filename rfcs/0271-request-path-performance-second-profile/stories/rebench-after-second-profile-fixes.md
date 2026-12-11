@@ -1,7 +1,7 @@
 ---
 title: "Re-bench trails against Rails after the second-profile fixes land"
-status: blocked
-updated: 2026-12-07
+status: done
+updated: 2026-12-11
 rfc: "0271-request-path-performance-second-profile"
 cluster: harness
 packages: [examples]
@@ -19,7 +19,7 @@ priority: null
 pr: trails#11232
 claim: "2026-12-07T16:16:07Z"
 assignee: "rebench-after-second-profile-fixes"
-blocked-by: "awaiting the --trace-gc and one-boot f8fb864232 rig pass (0e8c999018)"
+blocked-by: null
 closed-reason: null
 ---
 

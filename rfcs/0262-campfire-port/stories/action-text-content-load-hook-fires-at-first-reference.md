@@ -1,7 +1,7 @@
 ---
 title: "action-text-content-load-hook-fires-at-first-reference"
-status: ready
-updated: 2026-12-09
+status: blocked
+updated: 2026-12-11
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-11T13:12:32Z"
+assignee: "action-text-content-load-hook-fires-at-first-reference"
+blocked-by: "operator decision: ESM imports are eager, so a module-eval run_load_hooks in content.ts fires before to_prepare (breaks lexxy ordering); needs a ruling on first-reference semantics or on ratifying the afterInitialize arm in packages/actiontext/CLAUDE.md"
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "bump-ledger-holds-a-row-at-one-set-of-ts-files"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11346
+claim: "2026-12-11T13:10:14Z"
+assignee: "bump-dry-run-report-lists-every-off-ledger-red"
 blocked-by: null
 closed-reason: null
 ---

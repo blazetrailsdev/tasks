@@ -1,6 +1,6 @@
 ---
 title: "devise: FailureApp#http_auth_body dispatches Hash#to_<format> as Rails does"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null

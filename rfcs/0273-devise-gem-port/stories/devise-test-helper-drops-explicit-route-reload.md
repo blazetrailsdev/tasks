@@ -1,6 +1,6 @@
 ---
 title: "devise tests: routes load as Rails loads them, without an explicit reload in test-helper"
-status: ready
+status: in-progress
 updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11348
+claim: "2026-12-11T13:11:35Z"
+assignee: "devise-failure-app-recall-tests"
 blocked-by: null
 closed-reason: null
 ---
