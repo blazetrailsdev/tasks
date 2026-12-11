@@ -2,11 +2,10 @@
 title: "Request path settles synchronous work without a promise"
 status: ready
 updated: 2026-12-07
-rfc: "0271-request-path-performance-second-profile"
-cluster: null
+rfc: "0000-request-path-tail-latency-and-gc-promotion"
+cluster: request-path-cpu
 packages: []
-deps:
-  - conduit-cpu-per-request-below-rails
+deps: []
 deps-rfc: []
 est-loc: null
 priority: 2

@@ -213,3 +213,20 @@ None. The statement-reuse ruling is out of scope here by Non-goals.
   (native, as in Rails), `_plainDataClone` (about 2%, `plain-data-clone-under-one-percent`), and
   `runMicrotasks`, filed as
   `request-path-settles-synchronous-work-without-a-promise`.
+
+- 2026-12-11: sunset. Both Verification targets were met on main
+  `6f858b2608` on 2026-12-06 (1,229–1,246 µs of CPU per request against
+  Rails' 1,270–1,291; 236 KB allocated per request).
+  `rebench-after-second-profile-fixes` is done on those figures and on the
+  trails#11247 promotion pass. `request-graph-outlives-a-scavenge-interval` is
+  done by trails#11232, which named and released the four holders.
+  `conduit-cpu-per-request-below-rails` is closed short of its bar. Its "10%
+  below Rails" was reached only by the `3969b3dc67` branch (16–19% below), which
+  held a `_plainDataClone` change that was reverted before merge. Shipped main
+  measured 3–4% below, and two added sites over 1% remain (`Relation#clone`,
+  `runMicrotasks`). Those sites move to the
+  `request-path-tail-latency-and-gc-promotion` RFC.
+  `callbacks-catch-frame-request-profile-measurement` is closed as a duplicate of
+  `callbacks-catch-frame-per-run-callbacks-measurement` (trails#11177). Five open
+  stories (promotion, promises, `Relation#clone`, the query cache clear, and the
+  rig's OIDC role) move to the new RFC.
