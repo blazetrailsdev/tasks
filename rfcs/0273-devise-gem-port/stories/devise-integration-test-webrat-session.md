@@ -27,19 +27,9 @@ the same fact. No `visit` / `fillIn` / `assertContain` DSL is added under any na
 
 Calls used by `vendor/devise/v5.0.4/test/integration/**`: `assert_contain` 108, `fill_in` 90,
 `visit` 39, `click_button` 37, `assert_have_selector` 14, `click_link` 13, `assert_not_contain` 13,
-`within` 2. Mapping (CONTRIBUTING.md, "Porting a webrat call"):
-
-| webrat                     | Playwright                                                              |
-| -------------------------- | ----------------------------------------------------------------------- |
-| `visit path`               | `await page.goto(path)`                                                 |
-| `fill_in 'x', with: v`     | `await page.getByLabel("x").fill(v)`                                    |
-| `check 'x'`                | `await page.getByLabel("x").check()`                                    |
-| `click_button 'x'`         | `await page.getByRole("button", { name: "x" }).click()`                 |
-| `click_link 'x'`           | `await page.getByRole("link", { name: "x" }).click()`                   |
-| `assert_contain 'x'`       | `await expect.element(page.locator("body")).toHaveTextContent("x")`     |
-| `assert_not_contain 'x'`   | `await expect.element(page.locator("body")).not.toHaveTextContent("x")` |
-| `assert_have_selector sel` | `await expect.element(page.locator(sel)).toBeInTheDocument()`           |
-| `within sel do … end`      | a locator scoped to `page.locator(sel)`                                 |
+`within` 2, plus `assert_raise Webrat::NotFoundError` 3. The mapping is trails `CONTRIBUTING.md`,
+"Porting a webrat call" (trails#11351). The same tests read `warden.authenticated?`,
+`assert_response`, `response.body`, `assert_template` and `current_url` after browser steps.
 
 `packages/devise/test/helpers/devise-helper.test.ts` currently posts form params with
 `IntegrationTest#post` and asserts on `response.body`, where Rails fills the rendered form by label
@@ -47,10 +37,12 @@ and clicks submit.
 
 ## Acceptance criteria
 
-- `Devise::IntegrationTest` runs on the `SystemTestCase` carrier (Rack app in an in-process Vite dev
-  server, Playwright page, fixture transaction shared with the server, Node Vitest worker).
-- `devise-helper.test.ts` is rewritten onto Playwright per the table, line for line against
+- `Devise::IntegrationTest` stays an `IntegrationTest`. Its Playwright context routes every request
+  through the integration session's `process` and fulfils it with the session's response, so
+  `response`, `assert_response`, `assert_template` and `request.env["warden"]` read the browser's last
+  request. No Vite server.
+- `devise-helper.test.ts` is rewritten onto Playwright per the CONTRIBUTING table, line for line against
   `devise_helper_test.rb`; no webrat-named helper exists in the diff.
 - test-compare credits each `assert_contain` / `assert_not_contain` / `assert_have_selector` against
-  the matching `expect.element` assertion, so ported integration tests keep their assertion count.
-- The devise integration tests run in a CI lane that already installs the browser.
+  its mapped assertion, so ported integration tests keep their assertion count.
+- The devise integration tests run in a CI lane that installs the browser.
