@@ -133,6 +133,31 @@ phase names (§ "Rollout").
    deployed Node application keeps loading as it does today. The costs are in
    § "Risks". **Ruled (a) by the operator on 2026-12-10** (trails#11337).
 
+   **Amended by the operator on 2026-12-11: server mode is a second supported
+   way to run, not the default.** The vite_rails two-process topology stays
+   the generated default: `trails server` never starts Vite unless the app
+   turns the plugin's server mode on, and `trails new` still writes `bin/dev`
+   and `Procfile.dev`. Server mode is opt-in through a `trails new` flag, and
+   both topologies are tested. Replacement wording for the first and third
+   bullets (the boundary bullet stands as proposed above, with the package
+   name from open question 4):
+
+   > In development, `trails server` serves the Rack app through rackup's Node
+   > handler and does not start Vite; the generated `bin/dev` runs
+   > `Procfile.dev` (`web:` plus `vite: bin/vite dev`) and
+   > `vite_trails.proxy` inserts `DevServerProxy`, as vite_rails does. This
+   > is the default. An application may instead turn on the server mode of
+   > `@blazetrails/vite-plugin-trails`: `trails server` then runs Vite in
+   > process, loads the application through Vite's module runner and mounts
+   > it as dev-server middleware, so one process serves the Rack app and its
+   > assets. Both topologies are supported and tested. A built application
+   > never loads Vite.
+
+   and
+
+   > `trailsPlugin` and `DevServer` live in `@blazetrails/vite-plugin-trails`
+   > as supported API, not test infrastructure.
+
 2. **`config.eager_load`.** `packages/trailties/CLAUDE.md` § "The application
    loader is Zeitwerk" rules that `setup_main_autoloader` and
    `setup_once_autoloader` "each end with an awaited `eagerLoad`, whatever
@@ -171,7 +196,16 @@ phase names (§ "Rollout").
    (`packages/trailties/test/production-boot.trails.test.ts` forbids it).
    **Recommendation:** (a). **Ruled by the operator on 2026-12-10:** a new
    package, named `@blazetrails/vite-server-trails` rather than
-   `vite-plugin-trails` (trails#11337).
+   `vite-plugin-trails` (trails#11337). **Name re-ruled by the operator on
+   2026-12-11: `@blazetrails/vite-plugin-trails`**, following Vite's
+   convention for Vite-only plugins (<https://vite.dev/guide/api-plugin>: a
+   `vite-plugin-` prefix, the `vite-plugin` keyword, and a docs section on
+   why it is Vite-only). The plugin uses Vite-only hooks (`configureServer`,
+   the module runner, `hotUpdate`, environments), and with server mode
+   opt-in (open question 1, amended) its always-on part is the import graph,
+   so "server" no longer names it. The package shipped as
+   `vite-server-trails` in trails#11337; story
+   `vite-server-trails-is-renamed-vite-plugin-trails` renames it.
 
 5. **`Loader#importer` and `setLoadImporter`.** Once no template sets them,
    keep them as a documented seam for a host this plugin does not cover, or
@@ -926,9 +960,10 @@ glob and the walk alike.
   package, behind the spike's findings, and a Vite major is taken as a
   deliberate bump with the integration tests as its gate.
 - **A move away from Rails' model.** Rails runs a server and, separately, an
-  asset process. This puts both in one process by default, the opposite of
-  what RFC 0235 ratified four weeks ago as the faithful port. A Rails
-  developer reading `bin/dev` will not find it.
+  asset process. Server mode puts both in one process. Under the amended
+  ruling on open question 1 it is opt-in, and the default stays the
+  two-process port RFC 0235 ratified; the cost is two topologies to keep
+  tested.
 - **Development and production load differently.** Development evaluates
   through Vite's transform; production runs a bundle or a compiled tree. An
   order-dependent bug can appear in one only. The plain-node entry check
@@ -959,9 +994,10 @@ The plugin has two parts, and the order follows from that. The **import
 graph** (the virtual module and the injected import) needs no dev server and
 no ruling on open question 1: it is what removes the boilerplate, under
 vitest. **Server mode** (the application loaded through the module runner by
-`trails server`) is the reversal open question 1 asks about. It is opt-in
-from the story that adds it until the story that makes it the default, and
-that story depends on reload and client assets both working under it.
+`trails server`) is what open question 1 asks about. Under its amended
+ruling (2026-12-11) server mode stays opt-in: the generated default remains
+the vite_rails two-process topology, and Phase 3 adds a `trails new` flag
+that selects server mode once reload and client assets both work under it.
 
 Stories are hand-written under `stories/` because `tasks new` refuses an
 un-ingested RFC. Every story is under the 700 ceiling. No story is promoted
@@ -997,14 +1033,16 @@ reloading off and says so.
 | `plugin-serves-client-assets-from-the-trails-server` | plugin  | 400     | `plugin-loads-app-code-through-the-module-runner`      |
 | `hot-update-reloads-only-the-invalidated-constants`  | reload  | 500     | `vite-hot-update-drives-the-reloader`; open question 3 |
 
-**Phase 3, server mode by default.** `trails-new-app-…` is the one story that
-turns server mode on in the template, and the root `CLAUDE.md` bullets are
-rewritten after it, when they are true.
+**Phase 3, server mode as a generator option.** `trails-new-app-…` adds the
+`trails new` flag that turns server mode on; the default template is
+unchanged. The root `CLAUDE.md` bullets are rewritten after it, when they are
+true. The package rename can land any time after Phase 1.
 
-| Story                                        | Cluster   | est-loc | Deps                                                                                        |
-| -------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------- |
-| `trails-new-app-runs-on-trails-server-alone` | plugin    | 400     | `vite-hot-update-drives-the-reloader`, `plugin-serves-client-assets-from-the-trails-server` |
-| `claude-md-records-trails-as-a-vite-plugin`  | rails-api | 60      | `trails-new-app-runs-on-trails-server-alone`                                                |
+| Story                                              | Cluster   | est-loc | Deps                                                                                             |
+| -------------------------------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `trails-new-app-runs-on-trails-server-alone`       | plugin    | 400     | `vite-hot-update-drives-the-reloader`, `plugin-serves-client-assets-from-the-trails-server`      |
+| `claude-md-records-trails-as-a-vite-plugin`        | rails-api | 80      | `trails-new-app-runs-on-trails-server-alone`, `vite-server-trails-is-renamed-vite-plugin-trails` |
+| `vite-server-trails-is-renamed-vite-plugin-trails` | plugin    | 250     | `vite-plugin-trails-package-promotes-trails-plugin`                                              |
 
 **Phase 4, build.** Depends on the import graph, not on server mode. Open
 question 7 decides whether the `node` target reaches the generated
@@ -1035,7 +1073,10 @@ Total: about 6,400 lines over 20 stories.
 
 ### What each ruling changes
 
-Open question 1 has three answers, and the story graph is written for (a).
+Open question 1 has three answers, and the story graph was written for (a);
+it is now ruled (a) as amended on 2026-12-11 (server mode opt-in, not the
+default), which keeps every (a) story and changes only what
+`trails-new-app-…` and `claude-md-records-…` deliver.
 Under the others:
 
 | Story                                                                                                                   | (a) yes                 | (b) build only                                                                                 | (c) no                                            |
@@ -1065,7 +1106,7 @@ another story's status.
 | `non-eager-boot-defers-autoload-to-first-reference` (0142)                                                                    | draft  | Holds open question 2 and the parked tests; superseded by `non-eager-boot-loads-on-demand-…` under (b)/(c); not a dependency |
 | `trailmap-boots-in-process-under-vitest` (0142)                                                                               | draft  | Its `setLoadImporter` criterion is replaced by `importer-seams-are-deleted-…`                                                |
 | `package-engine-models-reload` (0142)                                                                                         | draft  | Unchanged; external files are outside the runner                                                                             |
-| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0142)                                                        | draft  | Moot if the default app has no `Procfile.dev`                                                                                |
+| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0142)                                                        | draft  | Not moot under the amended ruling: the default app keeps `Procfile.dev`                                                      |
 | `chatter-example-typechecks-clean` (0142)                                                                                     | draft  | Edits a `Procfile` this RFC removes                                                                                          |
 | `zeitwerk-push-dir-inside-configure-block` (0248)                                                                             | ready  | Unrelated mechanism; same test file as the integration-suite story                                                           |
 | `vite-trails-dev-server-topology` (0235), `vite-dev-server-is-a-rackup-handler` (0217)                                        | done   | The topology this reverses, and the handler it reuses                                                                        |

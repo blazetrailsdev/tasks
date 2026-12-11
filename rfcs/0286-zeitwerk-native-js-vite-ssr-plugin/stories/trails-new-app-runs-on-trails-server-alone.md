@@ -1,5 +1,5 @@
 ---
-title: "A new app develops on trails server alone: no Procfile.dev, no bin/dev"
+title: "trails new can generate a server-mode app; the two-process default is unchanged"
 status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
@@ -27,18 +27,22 @@ views (`watchViews`, `packages/trailties/lib/commands/build.ts:57-74`) and
 re-runs the type check; it writes the autoload artifacts once, at start
 (`build.ts:74`).
 
-Rails 8 with jsbundling runs `bin/dev` over foreman. This is the deliberate
-deviation RFC open question 1 asks about.
+RFC open question 1 was amended on 2026-12-11: server mode is a second
+supported way to run, not the default. Rails 8 with jsbundling runs `bin/dev`
+over foreman, and the default generated app keeps doing so. The slug predates
+the amendment; the story is the opt-in generator path.
 
 ## Acceptance criteria
 
-- [ ] `vite.config.ts.tt` turns the plugin's server mode on. This is the
-      story that makes it the default, and it depends on reload and client
-      assets both working under it.
-- [ ] The default generated app has no `Procfile.dev` and no `bin/dev`, and
-      its README's development instruction is `bin/trails server`.
-- [ ] Under the plugin, a changed view is precompiled and served on the next
-      request with no second process, by the plugin calling the same
+- [ ] The default `trails new` output is unchanged: `bin/dev`,
+      `Procfile.dev`, and `vite.config.ts.tt` with the plugin's server mode
+      off.
+- [ ] An opt-in `trails new` flag (name settled in review, e.g.
+      `--dev-server=in-process`) turns server mode on in `vite.config.ts`,
+      omits `bin/dev` and `Procfile.dev`, and makes the README's development
+      instruction `bin/trails server`.
+- [ ] Under server mode, a changed view is precompiled and served on the
+      next request with no second process, by the plugin calling the same
       `watchViews` step.
 - [ ] A rebuilt template module is loaded by the host's `import` under a
       fresh URL, as now. A test asserts that no emitted view module has a
@@ -46,11 +50,9 @@ deviation RFC open question 1 asks about.
 - [ ] The type check in watch mode remains available as
       `bin/trails build --watch`, run by hand or by the editor. The plugin
       does not run `tsc` unless RFC open question 8 is ruled (b) or (c).
-- [ ] `vite:install` still writes its `Procfile.dev` line and `bin/vite` for
-      an app that selects the separate-process mode. `AppGenerator#bin` no
-      longer templates `Procfile.dev`.
-- [ ] Generator tests assert the new file set. RFC 0142 stories
-      `procfile-dev-written-by-an-install-step-not-app-generator-bin` and
-      `chatter-example-typechecks-clean` are reported to the operator as moot
-      or rewritten; this story does not change their status.
-- [ ] `examples/twitter-clone` and `examples/chatter` follow.
+- [ ] An existing app can switch either way by editing `vite.config.ts` and
+      adding or removing `bin/dev`/`Procfile.dev`; the guide documents both.
+- [ ] Generator tests assert both file sets. A boot test starts a generated
+      app in each topology and gets a 200 with its assets.
+- [ ] `examples/twitter-clone` and `examples/chatter` stay on the default;
+      one example (or a test fixture app) runs in server mode in CI.

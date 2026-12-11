@@ -37,9 +37,9 @@ carry the same lines; `examples/browser-sqlite` does not.
 - [ ] The template is the `Trails` import, the `application` import and
       `export default await Trails.initialize()`. `vite.config.ts.tt` adds the
       plugin with its server mode off, so it supplies the import graph under
-      vitest and changes nothing about how `trails server` runs. Turning
-      server mode on by default is
-      `trails-new-app-runs-on-trails-server-alone`.
+      vitest and changes nothing about how `trails server` runs. Server
+      mode stays off in the default template; the opt-in `trails new` flag
+      is `trails-new-app-runs-on-trails-server-alone`.
 - [ ] The three examples drop the lines and their suites pass.
 - [ ] `packages/trailties/test/generators/app-generator.test.ts` asserts the
       new template and no longer asserts the lambdas.

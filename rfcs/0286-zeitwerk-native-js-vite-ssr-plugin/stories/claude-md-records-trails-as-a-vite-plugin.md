@@ -1,13 +1,14 @@
 ---
-title: "CLAUDE.md records the reversal: trails server runs Vite, and the import boundary is redrawn"
+title: "CLAUDE.md records server mode as a second supported topology and redraws the import boundary"
 status: ready
 updated: 2026-12-09
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
 packages: ["scripts"]
-deps: ["trails-new-app-runs-on-trails-server-alone"]
+deps:
+  ["trails-new-app-runs-on-trails-server-alone", "vite-server-trails-is-renamed-vite-plugin-trails"]
 deps-rfc: []
-est-loc: 60
+est-loc: 80
 priority: null
 pr: null
 claim: null
@@ -18,33 +19,38 @@ closed-reason: null
 
 ## Context
 
-Not to be started before RFC open question 1 is ruled on. The ruling's date
-and reference go into the text.
+RFC open question 1 was ruled (a) on 2026-12-10 and amended on 2026-12-11
+(trails#11337): server mode is opt-in, and the vite_rails two-process topology
+stays the default. Open question 4's package name was re-ruled on 2026-12-11
+to `@blazetrails/vite-plugin-trails`.
 
 Root `CLAUDE.md` § "importmap-rails and propshaft are out of scope; JavaScript
-is served by Vite (`vite_rails`)" holds three bullets the RFC reverses: the
-`trails server` "never starts Vite" bullet, the "Both packages handle only the
-app's browser assets" boundary bullet, and "`trailsPlugin` (Rack-inside-Vite)
-and `server/dev-server.ts` remain only as `@internal` test infrastructure".
-`packages/zeitwerk/CLAUDE.md` § "`Module#autoload` is a build step" documents
-`Loader#importer`, and `packages/trailties/CLAUDE.md` § "The application loader
-is Zeitwerk" documents the boot.
+is served by Vite (`vite_rails`)" holds three bullets this changes: the
+`trails server` "never starts Vite" bullet (narrowed, not removed), the "Both
+packages handle only the app's browser assets" boundary bullet, and
+"`trailsPlugin` (Rack-inside-Vite) and `server/dev-server.ts` remain only as
+`@internal` test infrastructure" (replaced). `packages/trailties/CLAUDE.md`
+§ "The application loader is Zeitwerk" documents the boot.
 
 ## Acceptance criteria
 
-- [ ] The three root bullets are replaced with the wording the operator
-      ratifies (the RFC's open question 1 proposes it), naming the deviation
-      from vite_rails' two-process model and the ruling's date.
+- [ ] The "never starts Vite" bullet is replaced with the amended wording in
+      RFC open question 1: two-process is the default, server mode is an
+      opt-in second supported topology, both are tested.
+- [ ] The `@internal` bullet is replaced: `trailsPlugin` and `DevServer` are
+      supported API in `@blazetrails/vite-plugin-trails`.
+- [ ] The boundary bullet takes the RFC's proposed wording with the package
+      named `@blazetrails/vite-plugin-trails`.
 - [ ] `docs/claude-md-decision-history.md` gains an entry: the 2026-11-13
-      ruling, this reversal, and why.
-- [ ] `VITE_APP_ASSETS_MESSAGE` (`eslint.config.mjs:149-150`) matches the new
+      ruling, the 2026-12-10 ruling, its 2026-12-11 amendment, and why.
+- [ ] `VITE_APP_ASSETS_MESSAGE` in `eslint.config.mjs` matches the new
       section text.
 - [ ] `packages/trailties/CLAUDE.md` § "The development host may be Vite's
       module runner", written by
-      `plugin-loads-app-code-through-the-module-runner`, is updated to say
-      server mode is the default.
+      `plugin-loads-app-code-through-the-module-runner`, says server mode is
+      opt-in and how an app selects it.
 
 ## Definition of done
 
 Docs only. A section rewritten ahead of the code that makes it true does not
-close this story: it lands with, or after, its dependency.
+close this story: it lands with, or after, its dependencies.
