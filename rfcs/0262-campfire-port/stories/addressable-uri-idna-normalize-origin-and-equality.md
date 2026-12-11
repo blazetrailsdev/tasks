@@ -23,7 +23,7 @@ Split from `addressable-uri-request-uri-origin-normalize-and-equality`, whose `r
 - `origin` (`vendor/addressable/addressable-2.10.0/lib/addressable/uri.rb:1440-1453`), `normalize` (`:2339-2360`), `===` (`:2392-2404`), `==` (`:2414-2417`) all read `normalized_host` (`:1229-1250`), which calls `Addressable::IDNA.to_ascii`. `idna.rb` and `idna/` are unported-files rows in `packages/addressable/parity.config.ts`.
 - `tld` (`:1333-1335`) calls `PublicSuffix.parse`; public_suffix is neither vendored nor ported.
 - Their rows in `UNPORTED_URI_SPEC_EXAMPLES`: `'HTTP://www.w3.org/pub/WWW/TheProject.html'` (`uri_spec.rb:2785-2787`), `'http://example.com/'` (`:3020-3135`), `'http://example.com?#'` (`:3160-3166`), `'http://@example.com/'` (`:3169-3199`), `'http://:@example.com/'` (`:3224-3254`), `'HTTP://EXAMPLE.COM/'` (`:3256-3290`).
-- Also still rows: the `request_uri` / `hash` examples of the `"when frozen"` describes (`uri_spec.rb:909-1020`) and of `'ldap://[2001:db8::7]/c=GB?objectClass?one'` (`:1605-1640`), whose describes have no TS counterpart yet.
+- Also still rows: the `#hash` and `#request_uri` examples of the `"when frozen"` describes (`uri_spec.rb:784-1020`), which have no TS describe yet. Port that describe here.
 
 ## Acceptance criteria
 
