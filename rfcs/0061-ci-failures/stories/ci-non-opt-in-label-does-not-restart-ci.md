@@ -1,14 +1,14 @@
 ---
 title: "A non-opt-in PR label does not restart or cancel CI"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

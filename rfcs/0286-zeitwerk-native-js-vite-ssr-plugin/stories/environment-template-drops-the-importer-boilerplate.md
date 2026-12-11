@@ -1,7 +1,7 @@
 ---
 title: "config/environment.ts loses the importer lines, in the template and the examples"
-status: in-progress
-updated: 2026-12-10
+status: done
+updated: 2026-12-11
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: graph
 packages: ["trailties", "zeitwerk", "ruby-compat"]

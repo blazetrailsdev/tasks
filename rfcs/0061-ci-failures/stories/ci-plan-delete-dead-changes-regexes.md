@@ -1,7 +1,7 @@
 ---
 title: "ci-plan-delete-dead-changes-regexes"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -14,7 +14,7 @@ deps:
   - ci-plan-remaining-lanes
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null
