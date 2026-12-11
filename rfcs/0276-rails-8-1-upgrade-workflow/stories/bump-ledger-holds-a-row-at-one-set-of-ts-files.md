@@ -1,6 +1,6 @@
 ---
 title: "bump-ledger-holds-a-row-at-one-set-of-ts-files"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

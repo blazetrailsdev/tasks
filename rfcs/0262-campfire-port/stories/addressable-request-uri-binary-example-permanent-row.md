@@ -1,6 +1,6 @@
 ---
 title: "addressable-request-uri-binary-example-permanent-row"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0262-campfire-port"
 cluster: null

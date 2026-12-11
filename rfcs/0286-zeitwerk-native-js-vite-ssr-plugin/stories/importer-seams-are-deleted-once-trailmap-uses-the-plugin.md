@@ -1,7 +1,7 @@
 ---
 title: "Loader#importer and setLoadImporter are deleted once trailmap loads through the plugin"
-status: ready
-updated: 2026-12-09
+status: blocked
+updated: 2026-12-11
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: graph
 packages: ["zeitwerk", "ruby-compat", "trailties"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-11T14:43:43Z"
+assignee: "autoload-table-fallback-logs-and-unconsulted-table-raises"
+blocked-by: "waiting on a trailmap PR that lists the vite-server-trails plugin and drops setLoadImporter (criterion 1), and on the operator ruling RFC 0286 open question 5"
 closed-reason: null
 ---
 

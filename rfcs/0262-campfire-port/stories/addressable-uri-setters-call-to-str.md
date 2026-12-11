@@ -1,6 +1,6 @@
 ---
 title: "addressable-uri-setters-call-to-str"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0262-campfire-port"
 cluster: null

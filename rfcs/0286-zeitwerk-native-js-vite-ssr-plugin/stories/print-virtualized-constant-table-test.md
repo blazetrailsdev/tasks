@@ -1,7 +1,7 @@
 ---
 title: "Test the --print-virtualized dump's constant-table targets"
-status: draft
-updated: 2026-12-10
+status: in-progress
+updated: 2026-12-11
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11350
+claim: "2026-12-11T14:43:43Z"
+assignee: "autoload-table-fallback-logs-and-unconsulted-table-raises"
 blocked-by: null
 closed-reason: null
 ---
