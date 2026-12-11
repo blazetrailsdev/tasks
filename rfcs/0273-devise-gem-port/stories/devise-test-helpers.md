@@ -1,7 +1,7 @@
 ---
 title: "devise: port Devise::Test::ControllerHelpers and IntegrationHelpers"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-11
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
 packages: ["devise"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-11T17:00:19Z"
+assignee: "devise-generators"
 blocked-by: null
 closed-reason: null
 ---
