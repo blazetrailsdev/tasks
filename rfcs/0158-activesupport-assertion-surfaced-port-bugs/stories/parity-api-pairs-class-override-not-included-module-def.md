@@ -1,6 +1,6 @@
 ---
 title: "parity:api pairs a class override with its own def, not an included module's"
-status: in-progress
+status: done
 updated: 2026-12-10
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
