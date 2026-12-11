@@ -1,6 +1,6 @@
 ---
 title: "trailties-shard-3-doubled-after-shard-table-refresh"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#11343
 claim: "2026-12-11T01:21:16Z"
 assignee: "trailties-shard-3-doubled-after-shard-table-refresh"
 blocked-by: null

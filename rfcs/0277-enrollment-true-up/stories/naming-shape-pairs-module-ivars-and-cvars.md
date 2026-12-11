@@ -1,6 +1,6 @@
 ---
 title: "naming-shape pairs module-body ivars and class variables as ivar mirrors"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11344
 claim: "2026-12-11T01:02:54Z"
 assignee: "call-args-naming-actionview-helpers-leftovers"
 blocked-by: null

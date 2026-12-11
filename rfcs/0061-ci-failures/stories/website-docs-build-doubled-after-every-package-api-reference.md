@@ -1,6 +1,6 @@
 ---
 title: "website-docs-build-doubled-after-every-package-api-reference"
-status: claimed
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#11342
 claim: "2026-12-11T01:21:22Z"
 assignee: "website-docs-build-doubled-after-every-package-api-reference"
 blocked-by: null

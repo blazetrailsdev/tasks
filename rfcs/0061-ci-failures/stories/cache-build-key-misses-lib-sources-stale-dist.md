@@ -1,6 +1,6 @@
 ---
 title: "cache-build-key-misses-lib-sources-stale-dist"
-status: draft
+status: ready
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null
