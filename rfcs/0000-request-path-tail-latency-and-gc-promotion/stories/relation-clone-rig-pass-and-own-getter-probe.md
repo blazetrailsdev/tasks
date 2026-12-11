@@ -3,7 +3,7 @@ title: "Relation#clone at or under 1% of busy CPU: rig pass, then the own-getter
 status: blocked
 updated: 2026-12-09
 rfc: "0000-request-path-tail-latency-and-gc-promotion"
-cluster: null
+cluster: request-path-cpu
 packages: []
 deps: []
 deps-rfc: []

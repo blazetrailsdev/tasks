@@ -3,7 +3,7 @@ title: "Release perf rig assumes an OIDC role instead of static AWS keys"
 status: blocked
 updated: 2026-12-09
 rfc: "0000-request-path-tail-latency-and-gc-promotion"
-cluster: null
+cluster: harness
 packages: []
 deps: []
 deps-rfc: []

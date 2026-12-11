@@ -3,7 +3,7 @@ title: "Request path settles synchronous work without a promise"
 status: ready
 updated: 2026-12-07
 rfc: "0000-request-path-tail-latency-and-gc-promotion"
-cluster: null
+cluster: request-path-cpu
 packages: []
 deps: []
 deps-rfc: []
