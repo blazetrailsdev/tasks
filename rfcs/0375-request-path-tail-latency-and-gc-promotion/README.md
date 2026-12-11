@@ -1,5 +1,5 @@
 ---
-rfc: "0000-request-path-tail-latency-and-gc-promotion"
+rfc: "0375-request-path-tail-latency-and-gc-promotion"
 title: "Request-path tail latency, GC promotion and the CPU sites RFC 0271 left"
 status: active
 created: 2026-12-11
@@ -18,7 +18,7 @@ clusters:
   - harness
 ---
 
-# RFC — Request-path tail latency, GC promotion and the CPU sites RFC 0271 left
+# RFC 0375 — Request-path tail latency, GC promotion and the CPU sites RFC 0271 left
 
 ## Summary
 

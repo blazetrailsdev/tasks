@@ -2,7 +2,7 @@
 title: "Re-bench p99, promotion and CPU against Rails on one rig boot"
 status: ready
 updated: 2026-12-11
-rfc: "0000-request-path-tail-latency-and-gc-promotion"
+rfc: "0375-request-path-tail-latency-and-gc-promotion"
 cluster: harness
 packages: [examples]
 deps:
