@@ -1,10 +1,10 @@
 ---
-title: "share-a-running-app-view-peer-to-peer"
+title: "Share a running app's view peer to peer over WebRTC"
 status: blocked
 updated: 2026-12-04
 rfc: "0270-browser-app-images"
 cluster: null
-packages: []
+packages: ["browser-runtime", "website"]
 deps:
   - share-signaling-endpoint-and-turn
 deps-rfc: []
@@ -31,10 +31,13 @@ no server ever holds or relays the app's content. A hosted relay URL
 (ngrok-style) was rejected because the site's domain would host whatever a
 visitor builds.
 
-Out of scope: Action Cable and Turbo Streams. The playground deliberately
-loads neither (`@blazetrails/actioncable` needs `websocket-driver`, and
-service workers cannot intercept a WebSocket). A guest sees changes on its
-next request; live push is a later story, if ever.
+Signaling and TURN come from `share-signaling-endpoint-and-turn` (a
+Cloudflare Worker and Cloudflare Calls TURN, decided 2026-12-11).
+
+Out of scope: Action Cable over the share. Action Cable and Turbo Streams now
+run inside the host's own tab (trails#11087), but carrying a guest's socket
+over the data channel is a later story. A guest sees changes on its next
+request.
 
 ## Acceptance criteria
 
