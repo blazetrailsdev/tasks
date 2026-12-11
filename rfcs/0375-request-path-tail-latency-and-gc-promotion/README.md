@@ -1,7 +1,7 @@
 ---
 rfc: "0375-request-path-tail-latency-and-gc-promotion"
 title: "Request-path tail latency, GC promotion and the CPU sites RFC 0271 left"
-status: active
+status: draft
 created: 2026-12-11
 updated: 2026-12-11
 owner: "@deanmarano"
