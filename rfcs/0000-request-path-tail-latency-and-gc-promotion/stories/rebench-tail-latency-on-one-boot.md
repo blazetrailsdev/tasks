@@ -9,8 +9,6 @@ deps:
   [
     request-promotes-eleven-kb-with-no-slot-holder,
     request-path-settles-synchronous-work-without-a-promise,
-    query-cache-store-clear-spells-map-clear,
-    relation-clone-rig-pass-and-own-getter-probe,
   ]
 deps-rfc: []
 est-loc: 40

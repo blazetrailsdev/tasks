@@ -87,7 +87,7 @@ dispatched through `release-perf.yml`, and no story waits on it.
    `query-cache-store-clear-spells-map-clear`,
    `relation-clone-rig-pass-and-own-getter-probe`,
    `release-perf-rig-assumes-an-oidc-role`.
-2. `rebench-tail-latency-on-one-boot`.
+2. `rebench-tail-latency-on-one-boot`, after the promotion and promise stories. It does not wait on the two operator-blocked stories (`query-cache-store-clear-spells-map-clear`, `relation-clone-rig-pass-and-own-getter-probe`): no target depends on them.
 
 ## Verification
 
