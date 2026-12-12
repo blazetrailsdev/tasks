@@ -1,6 +1,6 @@
 ---
 title: "ApplicationController.render has no route helpers when the renderer runs first"
-status: draft
+status: ready
 updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null

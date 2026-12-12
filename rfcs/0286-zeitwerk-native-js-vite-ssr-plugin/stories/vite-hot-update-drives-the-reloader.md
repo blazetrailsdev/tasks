@@ -1,6 +1,6 @@
 ---
 title: "A Vite hot update drives the reloader, and module invalidation replaces the ?zeitwerk=N re-import"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: reload
@@ -9,7 +9,7 @@ deps: ["plugin-loads-app-code-through-the-module-runner"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11380
 claim: "2026-12-12T13:35:49Z"
 assignee: "node-target-honors-a-partial-no-external"
 blocked-by: null

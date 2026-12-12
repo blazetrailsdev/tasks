@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-hash-answers-to-s"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null

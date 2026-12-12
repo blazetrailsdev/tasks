@@ -1,6 +1,6 @@
 ---
 title: "Red checks on a release PR spawn an agent and the run keeps watching"
-status: ready
+status: claimed
 updated: 2026-12-12
 rfc: "0378-release-experience"
 cluster: ringo-runner
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T15:07:25Z"
+assignee: "release-dialog-shows-what-ships"
 blocked-by: null
 closed-reason: null
 ---

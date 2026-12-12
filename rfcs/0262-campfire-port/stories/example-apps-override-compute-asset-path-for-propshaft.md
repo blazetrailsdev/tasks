@@ -1,6 +1,6 @@
 ---
 title: "The example apps override computeAssetPath in place of Propshaft"
-status: draft
+status: ready
 updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null

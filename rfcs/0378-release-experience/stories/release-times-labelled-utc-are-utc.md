@@ -1,6 +1,6 @@
 ---
 title: "Release pages print UTC when they say UTC"
-status: ready
+status: done
 updated: 2026-12-12
 rfc: "0378-release-experience"
 cluster: run-page
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#271
+claim: "2026-12-12T15:07:25Z"
+assignee: "release-dialog-shows-what-ships"
 blocked-by: null
 closed-reason: null
 ---

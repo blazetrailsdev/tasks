@@ -1,6 +1,6 @@
 ---
 title: "Each share runs on its own origin, so one host's app cannot poison another's cache"
-status: ready
+status: claimed
 updated: 2026-12-12
 rfc: "0270-browser-app-images"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T15:53:03Z"
+assignee: "playground-docs-share-section-matches-merged-share"
 blocked-by: null
 closed-reason: null
 ---

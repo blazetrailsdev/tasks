@@ -1,6 +1,6 @@
 ---
 title: "vite build targets cloudflare-worker and serverless-lambda; the examples drop their bundle scripts"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
@@ -9,7 +9,7 @@ deps: ["vite-build-emits-a-node-server-entry"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11380
 claim: "2026-12-12T13:35:49Z"
 assignee: "node-target-honors-a-partial-no-external"
 blocked-by: null

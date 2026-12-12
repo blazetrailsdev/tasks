@@ -1,6 +1,6 @@
 ---
 title: "The node build target honors a noExternal list or RegExp"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11380
 claim: "2026-12-12T13:35:49Z"
 assignee: "node-target-honors-a-partial-no-external"
 blocked-by: null
