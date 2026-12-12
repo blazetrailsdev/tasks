@@ -1,6 +1,6 @@
 ---
 title: "Campfire: converge RichTextHelper's call-mismatch baseline row"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#11378
 claim: "2026-12-12T13:37:56Z"
 assignee: "addressable-uri-idna-normalize-origin-and-equality"
 blocked-by: null

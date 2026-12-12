@@ -1,6 +1,6 @@
 ---
 title: "trailties-all-engines-reach-a-one-bundle-target"
-status: draft
+status: ready
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

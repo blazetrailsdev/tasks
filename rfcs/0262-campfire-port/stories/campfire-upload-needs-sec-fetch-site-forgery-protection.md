@@ -1,6 +1,6 @@
 ---
 title: "campfire-upload-needs-sec-fetch-site-forgery-protection"
-status: claimed
+status: ready
 updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-12T13:37:56Z"
-assignee: "addressable-uri-idna-normalize-origin-and-equality"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
