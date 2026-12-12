@@ -1,0 +1,27 @@
+---
+title: "ringo starts a trails release every day at 18:00"
+status: ready
+updated: 2026-12-12
+rfc: "0000-release-experience"
+cluster: ringo-runner
+packages: []
+deps: [ringo-release-red-checks-spawn-an-agent, ringo-release-posts-operator-events]
+deps-rfc: []
+est-loc: 120
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Decided 2026-12-11 by the operator: a daily release at 18:00 local, which skips when there are no commits since the last tag, when `main` CI is red, or when a release run is in flight.
+
+## Acceptance criteria
+
+- A cron in `webhook/crons.go` shows on ringo's crons page with its last outcome, including the skip reason.
+- The version is the next `alpha` after the last published one.
+- Run now / dry run buttons, like the other crons.

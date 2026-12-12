@@ -1,0 +1,27 @@
+---
+title: "The operator subscribes to release pushes, and ringo's events reach them"
+status: ready
+updated: 2026-12-12
+rfc: "0000-release-experience"
+cluster: release-push
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 250
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+trailmap has a VAPID pair and `/push-test`, which stores no subscriptions. A release needs the operator at two moments: an npm approval (whose link expires in minutes; alpha0.11's first run failed on one) and the merge.
+
+## Acceptance criteria
+
+- A Hub model stores push subscriptions; `/releases` has a "Notify me" control that subscribes this browser and can unsubscribe.
+- A loopback-only `POST` takes `{ kind: "npm-auth" | "ready-to-merge", version, url }` and pushes to every subscription; tapping opens `url`. Expired subscriptions are deleted.
+- Lands in both apps, with tests on each side.
