@@ -1,6 +1,6 @@
 ---
 title: "devise: port test/integration/authenticatable_test.rb"
-status: claimed
+status: done
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
@@ -14,7 +14,7 @@ deps:
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
+pr: trails#11368
 claim: "2026-12-12T00:30:04Z"
 assignee: "devise-controllers-helpers-and-url-helpers-tests"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "devise test app: port config.to_prepare's SessionsController.layout"
-status: claimed
+status: done
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
+pr: trails#11368
 claim: "2026-12-12T00:30:04Z"
 assignee: "devise-controllers-helpers-and-url-helpers-tests"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "devise-integration-authenticatable-remaining-tests"
-status: draft
+status: ready
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null

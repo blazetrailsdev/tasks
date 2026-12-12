@@ -1,7 +1,7 @@
 ---
 title: "devise: port the confirmable, recoverable and registerable integration tests"
-status: ready
-updated: 2026-12-03
+status: claimed
+updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: devise-tests
 packages: ["devise"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 700
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T01:59:14Z"
+assignee: "devise-integration-confirmable-recoverable-registerable-test"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "import.meta.glob supplies the loader's imports and the boot's by-path loads"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: graph
@@ -9,7 +9,7 @@ deps: ["vite-plugin-trails-package-promotes-trails-plugin"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11369
 claim: "2026-12-12T00:28:35Z"
 assignee: "import-meta-glob-supplies-the-autoload-imports"
 blocked-by: null
