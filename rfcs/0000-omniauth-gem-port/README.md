@@ -27,7 +27,7 @@ related-rfcs:
 ## Summary
 
 Port the `omniauth` gem (2.4.2) to a new published package,
-`@blazetrails/omniauth`, and the part of the `hashie` gem (6.0.0) that
+`@blazetrails/omniauth`, and the part of the `hashie` gem (5.2.0) that
 `Hashie::Mash` needs to `@blazetrails/hashie`. OmniAuth is the Rack framework
 for signing in through another provider. It uses hashie only as
 `Hashie::Mash`, the base class of `AuthHash`, `AuthHash::InfoHash` and
@@ -56,33 +56,40 @@ a draft trails PR alongside this RFC.
 
 ### 1. Pins and measurements
 
-Both pins are the newest release on rubygems.org as of 2026-12-11. Neither gem
-is in Rails' `Gemfile.lock`, so this RFC is the pins' authority, as RFC 0220 is
+omniauth is pinned at its newest release as of 2026-12-11, and hashie at its
+last 5.x. Neither gem is in Rails' `Gemfile.lock`, so this RFC is the pins' authority, as RFC 0220 is
 warden's.
 
 | Gem      | Tag      | Commit                                     | Dependency it satisfies               |
 | -------- | -------- | ------------------------------------------ | ------------------------------------- |
 | omniauth | `v2.4.2` | `2045f32693592360488c833b1505658dceddcd03` | devise's `gem "omniauth", ">= 1.0.0"` |
-| hashie   | `v6.0.0` | `5d5d5161da6e3512e01cf71202a4223aa9910582` | omniauth's `hashie >= 3.5.2`          |
+| hashie   | `v5.2.0` | `dc2e9d8d05aad81ed8cee484b1701003ddbe4d53` | omniauth's `hashie >= 3.5.2`          |
 
 Line counts are `wc -l` at the tags. Example counts are from running the suites
 on ruby 3.3.11, not from grepping for `it`.
 
-| Scope                      | Lib files | Lib lines | Spec lines | Examples |
-| -------------------------- | --------: | --------: | ---------: | -------: |
-| omniauth, whole gem        |        20 |     1,716 |      4,978 |      579 |
-| hashie, `Mash` closure     |         9 |     1,136 |      1,792 |      218 |
-| hashie, `version.rb`       |         1 |         5 |         24 |        2 |
-| **Total, without option**  |    **30** | **2,857** |  **6,794** |  **799** |
-| hashie `YamlParser` option |         1 |        81 |         31 |        — |
+| Scope                  | Lib files | Lib lines | Spec lines | Examples |
+| ---------------------- | --------: | --------: | ---------: | -------: |
+| omniauth, whole gem    |        20 |     1,716 |      4,978 |      579 |
+| hashie, `Mash` closure |         9 |     1,130 |      1,674 |      206 |
+| hashie, `version.rb`   |         1 |         5 |         24 |        2 |
+| **Total**              |    **30** | **2,851** |  **6,676** |  **787** |
 
 The `hashie` rows' spec lines are `mash`, `hash`, `array`, `utils` and
 `stringify_keys`, then `hashie_spec.rb` and `version_spec.rb`. Much of each
 `lib` file is YARD comment.
 
-**The pair works together.** hashie 6.0.0 has breaking changes to `Mash`, and
-devise's own lockfile resolves an older omniauth. omniauth 2.4.2's full suite
-was run against hashie 6.0.0: 579 examples, 0 failures.
+**The pins are compatible with our Devise.** devise 5.0.4 declares only
+`omniauth >= 1.0.0`, and its lockfile resolves omniauth 2.1.4 and hashie 5.1.0.
+Its full suite was run with omniauth 2.4.2 and hashie 5.2.0: 878 runs, 0
+failures. omniauth's own suite also passes on hashie 5.2.0 (579 examples).
+
+**Why not hashie 6.0.0.** Both suites pass on it too, but the strategies Devise's
+Gemfile uses do not resolve cleanly with it. omniauth-oauth2 needs oauth2, which
+needs snaky*hash, and snaky_hash's newest release (2.0.9) requires `hashie < 6`.
+With hashie 6, Bundler moves oauth2 and snaky_hash back to older releases. The
+bump to 6.x waits for that cap to lift; its changes to `Mash` are small (nested
+custom `Hash` classes keep their identity, and private helpers gain a `*`).
 
 ### 2. What `Hashie::Mash` needs
 
@@ -92,13 +99,13 @@ files, and converting, merging, inspecting, digging and logging load no others:
 
 | Ruby file (`lib/hashie/`)            | Lines | Role                                                       |
 | ------------------------------------ | ----: | ---------------------------------------------------------- |
-| `mash.rb`                            |   654 | `Mash`                                                     |
+| `mash.rb`                            |   650 | `Mash`                                                     |
 | `hash.rb`                            |    78 | `Hashie::Hash`, `Mash`'s superclass (`to_hash`, `to_json`) |
 | `array.rb`                           |    24 | `Hashie::Array`, what `convert_value` builds               |
-| `utils.rb`                           |    56 | `method_information`, for the conflict warning             |
+| `utils.rb`                           |    55 | `method_information`, for the conflict warning             |
 | `logger.rb`                          |    35 | `Hashie.logger`                                            |
 | `extensions/key_conflict_warning.rb` |    90 | `disable_warnings`                                         |
-| `extensions/stringify_keys.rb`       |   127 | `stringify_keys`                                           |
+| `extensions/stringify_keys.rb`       |   126 | `stringify_keys`                                           |
 | `extensions/pretty_inspect.rb`       |    33 | `inspect`                                                  |
 | `extensions/array/pretty_inspect.rb` |    39 | `inspect`                                                  |
 
@@ -106,16 +113,14 @@ Two `Mash` methods reach past those nine, through autoloads that only
 `lib/hashie.rb` declares:
 
 - **`Mash.load`** (`mash.rb:92-101`) defaults to
-  `Extensions::Parsers::YamlParser`.
+  `Extensions::Parsers::YamlErbParser`.
 - **`Mash#with_accessors!`** (`mash.rb:121`) extends
-  `Extensions::Mash::DefineAccessors` (155 lines).
+  `Extensions::Mash::DefineAccessors` (153 lines).
 
 OmniAuth calls neither, and under OmniAuth alone both raise `NameError` in
 Ruby, because it never loads `hashie.rb`. Open question 1 decides them.
 
-`mash_spec.rb` itself reaches outside the nine files in two more places: one
-example builds a `Hashie::Dash` (`:570`) and one selects `YamlErbParser`
-(`:1058`). § 7 covers both.
+Nothing else in `mash_spec.rb` reaches outside the nine files.
 
 ### 3. Packages and enrollment
 
@@ -153,7 +158,7 @@ not already answer.
 
 `Hashie.Hash` extends ruby-compat's `Hash`, not a plain object. `Mash` needs the
 `default` and `default_proc` seats, a freeze that raises, and keys that are not
-strings (`convert_key` leaves `1` alone, `mash.rb:604-608`).
+strings (`convert_key` leaves `1` alone, `mash.rb:602-606`).
 
 `mash.get(key)` is Ruby's `mash[key]`. A property read is Ruby's
 `mash.name`:
@@ -188,9 +193,9 @@ Rules every `Mash` story follows:
   default, updates, and then calls `setDefault` / `setDefaultProc`, so a
   raising default block does not run during construction
   (`mash_spec.rb:344-351`).
-- **Conversion tests the exact class.** `convert_value` (`mash.rb:610-626`)
-  wraps a plain object or an exact ruby-compat `Hash`, and keeps any other
-  `Hash` subclass by identity.
+- **Conversion goes by class.** `convert_value` (`mash.rb:608-623`)
+  keeps a `Hashie::Hash` as it is and wraps every other hash, a plain object or
+  any other ruby-compat `Hash`, in the receiver's class.
 - **`inherited`** in `KeyConflictWarning` is an own-property memo guard
   (CLAUDE.md, "`inherited` is deferred to own-property memo guards").
 - **The conflict warning checks JS members.** `_log_collision?` asks
@@ -256,16 +261,12 @@ CLAUDE.md section named. Each story rechecks its own.
 | Examples                                                                                                                         | Section                             |
 | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | `strategy_spec.rb`: URIs tagged Windows-1252, Shift_JIS, ISO-8859-1, UTF-16, UTF-32, ISO-2022-JP, and strings with invalid bytes | A String has no encoding tag either |
-| `mash_spec.rb:806` and `:838`, which count allocations                                                                           | Runtime facts Node does not expose  |
-| `mash_spec.rb:1058`, ERB evaluated by `YamlErbParser`                                                                            | Runtime facts Node does not expose  |
-
-`mash_spec.rb:570` needs `Hashie::Dash`, which is out of scope. It is skipped
-with whatever reason Open question 2 settles for the rest of hashie.
+| `mash_spec.rb:703` and `:735`, which count allocations                                                                           | Runtime facts Node does not expose  |
 
 ## Non-goals
 
 - **The rest of hashie:** `Dash`, `Trash`, `Clash`, `Rash`, coercion, the
-  `deep_*` extensions, `Persistable`, the ERB parser, the railtie and the nine
+  `deep_*` extensions, `Persistable`, the YAML parsers, the railtie and the nine
   optional `Mash` extensions. OmniAuth reaches none of them.
 - **Provider strategies:** `omniauth-oauth2`, `omniauth-facebook`,
   `omniauth-openid` and the rest are separate gems. Only the bundled
@@ -283,12 +284,12 @@ with whatever reason Open question 2 settles for the rest of hashie.
   access, `?` predicates, string-keyed indifferent access and nested
   conversion together. It would also change the superclass under three classes,
   and `auth.is_a?(Hashie::Mash)` would stop holding.
-- **Port all of hashie.** Rejected: 5,896 lib lines, of which OmniAuth loads
-  1,136.
+- **Port all of hashie.** Rejected: 5,880 lib lines, of which OmniAuth loads
+  1,130.
 - **Put `Mash` inside `packages/omniauth`.** Rejected. It is a different gem
   with its own suite, and strategy gems use `Hashie::Mash` directly.
-- **Pin hashie 5.x.** Rejected. omniauth's suite passes on 6.0.0, and a port
-  starting on an old major would need the bump procedure at once.
+- **Pin hashie 6.0.0.** Rejected for now, because the OAuth2 strategy gems cap
+  hashie below 6 (§ 1).
 - **Wrap an npm library such as Passport.** Rejected: a different API with no
   Ruby counterpart.
 
@@ -305,10 +306,9 @@ Ruby line count.
 |     2 | `hashie-package-setup`                    | Package, enrollment, unported-files rows, `version.rb`, `logger.rb`, their 2 examples                                                                           |     300 | 1                                |
 |     2 | `hashie-hash-array-utils`                 | `hash`, `array`, `utils`, `stringify_keys`, both `pretty_inspect`; 46 examples, less the `hash_spec.rb` ones that build a `Mash`, which land with `hashie-mash` |     600 | setup                            |
 |     2 | `hashie-mash`                             | `mash.rb`, `key_conflict_warning.rb`, the Proxy and its table row; `mash_spec.rb:1-138`                                                                         |     650 | previous                         |
-|     2 | `hashie-mash-spec-warnings-and-updating`  | `mash_spec.rb:139-588`                                                                                                                                          |     500 | `hashie-mash`                    |
-|     2 | `hashie-mash-spec-access-and-conversion`  | `mash_spec.rb:589-951`, 48 examples                                                                                                                             |     400 | `hashie-mash`                    |
-|     2 | `hashie-mash-spec-derived-and-serialized` | `mash_spec.rb:1109-1408`, 39 examples                                                                                                                           |     350 | `hashie-mash`                    |
-|     2 | `hashie-mash-load` (Open question 1)      | `Mash.load`, `YamlParser`; `mash_spec.rb:952-1108`                                                                                                              |     330 | `hashie-mash`                    |
+|     2 | `hashie-mash-spec-warnings-and-updating`  | `mash_spec.rb:139-485`                                                                                                                                          |     500 | `hashie-mash`                    |
+|     2 | `hashie-mash-spec-access-and-conversion`  | `mash_spec.rb:486-848`, 48 examples                                                                                                                             |     400 | `hashie-mash`                    |
+|     2 | `hashie-mash-spec-derived-and-serialized` | `mash_spec.rb:991-1290`, 39 examples                                                                                                                            |     350 | `hashie-mash`                    |
 |     3 | `omniauth-package-setup`                  | Package, enrollment, `version.rb`, `key_store.rb` and its 3 examples                                                                                            |     250 | `hashie-mash`                    |
 |     3 | `omniauth-auth-hash`                      | `auth_hash.rb`; 34 examples                                                                                                                                     |     350 | setup                            |
 |     3 | `omniauth-configuration`                  | `omniauth.rb`, `form.rb`, `failure_endpoint.rb`, `authenticity_token_protection.rb`; `utils_spec.rb`                                                            |     650 | `omniauth-auth-hash`             |
@@ -347,22 +347,21 @@ Three notes on the cuts:
 - `parity:api`: 100% of omniauth's methods, and 100% of hashie's outside its
   unported-files rows. `parity:api:extra` reports no untagged extra in either
   package.
-- `parity:test`: all 579 omniauth examples and the 218 closure examples are
-  matched, or skipped under a cited `PERMANENT-SKIP:`. No other skips, apart
-  from `mash_spec.rb:570`.
+- `parity:test`: all 579 omniauth examples and the 206 closure examples are
+  matched, or skipped under a cited `PERMANENT-SKIP:`. The 13 `Mash.load`
+  examples follow Open question 1.
 - A trails app signs in through `Developer` from form to callback, with the
   token check on.
 - `devise-omniauth` is unblocked.
 
 ## Open questions
 
-1. **`Mash.load` and `with_accessors!`.** The scope set for this work leaves
-   the parsers and `DefineAccessors` out, but both methods are on `Mash`
-   itself. Recommendation: port `Mash.load` with `YamlParser` (81 lines, and
-   ruby-compat already has `Psych.safeLoad`), because 15 of `mash_spec.rb`'s
-   examples cover it. Leave `with_accessors!` out with `DefineAccessors`, whose
-   own spec file is the only thing that tests it. If the answer is no, the
-   `hashie-mash-load` story is dropped and those 15 examples are skipped.
+1. **`Mash.load` and `with_accessors!`.** Both are on `Mash` itself, but they need
+   the parsers and `DefineAccessors`, which are out of scope. Recommendation:
+   leave both out. `Mash.load` evaluates ERB by default, Node has no Ruby
+   evaluator, and OmniAuth never calls it. Its 13 examples
+   (`mash_spec.rb:849-990`) are skipped for that reason. `with_accessors!` is
+   tested only by `DefineAccessors`' own spec file.
 2. **Is the rest of hashie permanent or backlog?** An unported-files row is
    either `PERMANENT` or names a story. Recommendation: permanent by operator
    ruling, recorded in `packages/hashie/CLAUDE.md`, as pagy's search classes
