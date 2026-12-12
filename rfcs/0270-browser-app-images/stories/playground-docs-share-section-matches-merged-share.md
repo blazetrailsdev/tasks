@@ -1,6 +1,6 @@
 ---
 title: "Playground docs: re-check the Share section against merged #11357"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#11382
 claim: "2026-12-12T15:53:03Z"
 assignee: "playground-docs-share-section-matches-merged-share"
 blocked-by: null

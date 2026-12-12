@@ -1,6 +1,6 @@
 ---
 title: "addressable-uri-idna-normalize-origin-and-equality"
-status: ready
+status: closed
 updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Operator ruling 2026-12-12: not wanted. Nothing in Campfire calls Addressable::URI normalization, equality, origin or freeze; RFC 0262 lists them as a non-goal. IDNA.to_ascii landed through trails#11378."
 ---
 
 ## Context
