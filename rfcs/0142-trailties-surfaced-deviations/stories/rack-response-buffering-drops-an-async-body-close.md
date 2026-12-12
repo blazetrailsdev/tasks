@@ -1,6 +1,6 @@
 ---
 title: "rack-response-buffering-drops-an-async-body-close"
-status: draft
+status: in-progress
 updated: 2026-12-12
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11380
+claim: "2026-12-12T20:22:24Z"
+assignee: "rack-response-buffering-drops-an-async-body-close"
 blocked-by: null
 closed-reason: null
 ---
