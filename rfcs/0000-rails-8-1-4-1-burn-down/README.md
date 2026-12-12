@@ -42,7 +42,7 @@ holds the 38 stories that empty that ledger, one per package or subsystem.
 A ledger row is a body the port has not re-verified against the new Rails.
 Until each is re-read, re-ported where it changed, and re-pinned, the gates
 skip it, and the tests upstream added in the bump are unported. At filing the
-ledger holds 924 pair rows and 185 test rows, and 1,225 tests upstream added
+ledger holds 923 pair rows and 185 test rows, and 1,225 tests upstream added
 are missing from trails.
 
 ## Design
@@ -73,6 +73,27 @@ calculations, persistence, attributes, schema, shared adapter code and the
 rest), activesupport into five, actiondispatch and trailties into four,
 actionview into three.
 
+### Entries with no TS file
+
+Ten entries read "(no TS file)" or "(no TS test file)". None is a missing port
+to write by default:
+
+- **Files Rails 8.1 deleted** (`explain_subscriber.rb`,
+  `core_ext/range/each.rb`, `azure_storage_service.rb` and its two test files,
+  `test_unit/plugin/plugin_generator.rb`), and the bodies of
+  `load_interlock_aware_monitor.rb`, which 8.1 reduces to a deprecated constant
+  for `Monitor`. Check that trails keeps no copy of the body, then clear the row.
+- **Trilogy test files** (`dbconsole_test.rb`, `trilogy_rake_test.rb`): out of
+  scope by trails' `CLAUDE.md`, "Trilogy is out of scope". Record as not ported.
+- **`integration/queuing_test.rb`**: runs against external queue adapters and
+  already has an unported-files row in `packages/activejob/parity.config.ts`.
+
+### Stories whose blocker is outside this RFC
+
+A listed test that needs a newer gem than trails vendors waits on that gem's
+bump story in RFC 0276. Add the edge with `tasks set-deps` when the story meets
+it, rather than holding the whole package back from the start.
+
 ### The LOC ceiling
 
 `max-est-loc` is 3,000. A story's estimate is 15 lines per ledger row and 25
@@ -96,6 +117,12 @@ the PR LOC ceiling is waived for these stories, as RFC 0256 did for 8.0.5.2.
 
 ## Rollout
 
+Before phase 1, trails#11372 must merge: it writes these story ids onto the
+ledger rows and clears the rows this list already omits. The stories land
+`draft` and are promoted with `tasks status-set <id> ready` once it has. RFC
+0276's `close-out-the-rails-v8-1-4-1-bump` follows phase 15 through
+`tasks set-deps-rfc`.
+
 Each phase is one package and depends on every story of the phase before it;
 stories inside a phase run in parallel.
 
@@ -117,9 +144,10 @@ stories inside a phase run in parallel.
 
 ## Verification
 
-- `vendor/rails/bump-ledger/rails.json` and `rails.tests.json` hold zero rows.
+- `vendor/rails/bump-ledger/rails.json` goes from 923 rows to 0, and
+  `rails.tests.json` from 185 to 0.
 - The body-pin gate passes with no ledger skips.
-- Every upstream test added in the bump is ported or recorded as not ported
+- Each of the 1,225 missing upstream tests is ported or recorded as not ported
   with its reason.
 
 ## Open questions
