@@ -1,6 +1,6 @@
 ---
 title: "The plugin loads the application through Vite's module runner, and trails server picks it in development"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin

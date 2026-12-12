@@ -1,6 +1,6 @@
 ---
 title: "The awaited forEach queue is not an implicit any"
-status: draft
+status: in-progress
 updated: 2026-12-12
 rfc: "0359-tse-compiler"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11373
+claim: "2026-12-12T02:50:00Z"
+assignee: "tse-foreach-queue-implicit-any"
 blocked-by: null
 closed-reason: null
 ---

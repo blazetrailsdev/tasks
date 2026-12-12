@@ -1,6 +1,6 @@
 ---
 title: "Re-read every recited Rails citation against the v8.1.4.1 tree"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: post-flip
@@ -9,7 +9,7 @@ deps: [flip-the-rails-ref-to-v8-1-4-1]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11372
 claim: "2026-12-12T00:29:11Z"
 assignee: "converge-8-1-test-fixtures-and-models"
 blocked-by: null

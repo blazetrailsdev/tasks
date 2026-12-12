@@ -1,7 +1,7 @@
 ---
 title: "human-attribute-name-humanizes-camelcase-attributes"
-status: ready
-updated: 2026-12-11
+status: in-progress
+updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11371
+claim: "2026-12-12T02:07:26Z"
+assignee: "devise-integration-confirmable-recoverable-registerable-test"
 blocked-by: null
 closed-reason: null
 ---
