@@ -1,6 +1,6 @@
 ---
 title: "Client assets and their tags come from the trails server's own Vite; the proxy path stays selectable"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
@@ -9,7 +9,7 @@ deps: ["plugin-loads-app-code-through-the-module-runner"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11374
 claim: "2026-12-12T02:56:00Z"
 assignee: "plugin-serves-client-assets-from-the-trails-server"
 blocked-by: null
