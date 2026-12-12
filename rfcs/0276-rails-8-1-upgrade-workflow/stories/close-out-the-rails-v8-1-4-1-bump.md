@@ -11,7 +11,8 @@ deps:
     reread-the-recited-rails-citations-against-v8-1-4-1,
     tag-rails-8-0-5-2-on-the-flip-parent,
   ]
-deps-rfc: []
+deps-rfc:
+  - 0377-rails-8-1-4-1-burn-down
 est-loc: 50
 priority: null
 pr: null
