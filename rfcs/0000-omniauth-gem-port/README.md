@@ -86,10 +86,10 @@ failures. omniauth's own suite also passes on hashie 5.2.0 (579 examples).
 
 **Why not hashie 6.0.0.** Both suites pass on it too, but the strategies Devise's
 Gemfile uses do not resolve cleanly with it. omniauth-oauth2 needs oauth2, which
-needs snaky*hash, and snaky_hash's newest release (2.0.9) requires `hashie < 6`.
-With hashie 6, Bundler moves oauth2 and snaky_hash back to older releases. The
+needs `snaky_hash`, and `snaky_hash`'s newest release (2.0.9) requires `hashie < 6`.
+With hashie 6, Bundler moves oauth2 and `snaky_hash` back to older releases. The
 bump to 6.x waits for that cap to lift; its changes to `Mash` are small (nested
-custom `Hash` classes keep their identity, and private helpers gain a `*`).
+custom `Hash` classes keep their identity, and private helpers gain a `_`).
 
 ### 2. What `Hashie::Mash` needs
 
