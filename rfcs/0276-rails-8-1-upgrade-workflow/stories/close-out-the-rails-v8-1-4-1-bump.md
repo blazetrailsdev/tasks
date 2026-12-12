@@ -1,6 +1,6 @@
 ---
 title: "Close out: the Rails ledger is empty and deleted, v8.0.5.2 is pruned, the retrospective is written"
-status: claimed
+status: ready
 updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: close
@@ -16,8 +16,8 @@ deps-rfc:
 est-loc: 50
 priority: null
 pr: null
-claim: "2026-12-12T00:29:11Z"
-assignee: "converge-8-1-test-fixtures-and-models"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

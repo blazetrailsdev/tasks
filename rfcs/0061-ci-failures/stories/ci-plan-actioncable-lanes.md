@@ -1,7 +1,7 @@
 ---
 title: "ci-plan-actioncable-lanes"
-status: in-progress
-updated: 2026-12-11
+status: done
+updated: 2026-12-12
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
