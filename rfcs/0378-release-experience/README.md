@@ -1,7 +1,7 @@
 ---
 rfc: "0378-release-experience"
 title: "A daily trails release that tells its operator what it needs, and when"
-status: draft
+status: active
 created: 2026-12-12
 updated: 2026-12-12
 owner: "@deanmarano"
