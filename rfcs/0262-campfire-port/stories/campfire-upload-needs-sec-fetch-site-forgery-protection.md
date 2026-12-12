@@ -5,7 +5,8 @@ updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - vendor-rails-main-for-has-json
 deps-rfc: []
 est-loc: null
 priority: null
