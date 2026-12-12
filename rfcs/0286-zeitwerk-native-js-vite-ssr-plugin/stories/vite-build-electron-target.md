@@ -1,6 +1,6 @@
 ---
 title: "vite build targets Electron; electron-writebook builds through the plugin"
-status: claimed
+status: closed
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-12T11:14:37Z"
 assignee: "unconsulted-autoload-table-raises-for-every-entry"
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: the Electron main process needs nothing the node target lacks. It imports config/environment, and electron and native modules are external by default, so examples/electron-writebook builds with trailsPlugin({ target: "node", entry: "electron/main.ts" }) and no electron target is added (trails#11376).'
 ---
 
 ## Context

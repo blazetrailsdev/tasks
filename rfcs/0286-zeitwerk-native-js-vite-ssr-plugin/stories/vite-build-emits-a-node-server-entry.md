@@ -1,6 +1,6 @@
 ---
 title: "vite build emits client assets and a Node server entry that runs without Vite"
-status: claimed
+status: in-progress
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
@@ -9,7 +9,7 @@ deps: ["import-meta-glob-supplies-the-autoload-imports"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11376
 claim: "2026-12-12T11:14:37Z"
 assignee: "unconsulted-autoload-table-raises-for-every-entry"
 blocked-by: null
