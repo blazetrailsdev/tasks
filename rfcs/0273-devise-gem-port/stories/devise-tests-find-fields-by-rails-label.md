@@ -1,6 +1,6 @@
 ---
 title: "devise tests: find the confirmation and remember-me fields by their Rails label"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null

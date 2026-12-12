@@ -1,6 +1,6 @@
 ---
 title: "human-attribute-name-humanizes-camelcase-attributes"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null

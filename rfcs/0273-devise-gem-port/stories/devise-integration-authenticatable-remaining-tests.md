@@ -1,6 +1,6 @@
 ---
 title: "devise-integration-authenticatable-remaining-tests"
-status: ready
+status: in-progress
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11375
+claim: "2026-12-12T11:17:49Z"
+assignee: "devise-integration-authenticatable-remaining-tests"
 blocked-by: null
 closed-reason: null
 ---

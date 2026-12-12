@@ -1,7 +1,7 @@
 ---
 title: "vite build targets Electron; electron-writebook builds through the plugin"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T11:14:37Z"
+assignee: "unconsulted-autoload-table-raises-for-every-entry"
 blocked-by: null
 closed-reason: null
 ---

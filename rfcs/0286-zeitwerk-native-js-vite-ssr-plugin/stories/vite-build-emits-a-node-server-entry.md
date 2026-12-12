@@ -1,7 +1,7 @@
 ---
 title: "vite build emits client assets and a Node server entry that runs without Vite"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
 packages: ["trails-tsc", "trailties", "vite-assets"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T11:14:37Z"
+assignee: "unconsulted-autoload-table-raises-for-every-entry"
 blocked-by: null
 closed-reason: null
 ---

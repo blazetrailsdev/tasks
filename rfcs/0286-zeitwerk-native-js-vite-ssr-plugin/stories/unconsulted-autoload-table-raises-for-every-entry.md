@@ -1,6 +1,6 @@
 ---
 title: "An unconsulted autoload table raises for every boot entry, not only config/environment"
-status: ready
+status: claimed
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T11:14:37Z"
+assignee: "unconsulted-autoload-table-raises-for-every-entry"
 blocked-by: null
 closed-reason: null
 ---

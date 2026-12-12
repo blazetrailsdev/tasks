@@ -1,6 +1,6 @@
 ---
 title: "converge-8-1-test-fixtures-and-models"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
