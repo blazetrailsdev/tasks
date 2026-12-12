@@ -1,6 +1,6 @@
 ---
 title: "share-app-on-pr-previews"
-status: blocked
+status: in-progress
 updated: 2026-12-12
 rfc: "0270-browser-app-images"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11382
 claim: "2026-12-12T15:53:03Z"
 assignee: "playground-docs-share-section-matches-merged-share"
-blocked-by: "Operator setup: code ships in trails#11382; the last criterion (a guest connects on a live PR preview) needs CLOUDFLARE_API_TOKEN with Workers edit access, vars.SHARE_SIGNALING_URL set, and the Share signaling workflow run"
+blocked-by: null
 closed-reason: null
 ---
 
