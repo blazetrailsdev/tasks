@@ -205,6 +205,7 @@ those RFCs were granted. Open question 5 asks the operator to confirm the lift.
 - **`thruster`:** an HTTP/2 proxy binary in front of Puma, not Ruby code.
 - **`importmap-rails`, `propshaft`:** out of scope repo-wide; Vite serves assets.
 - **All of `addressable`:** templates, IDN and normalization wait for a caller.
+  `IDNA.to_ascii` is the exception: trails#11378 ports it ahead of one.
 - **All of `jwt`:** decode, verification and non-ES256 algorithms wait for a caller.
 
 ## Alternatives considered
@@ -291,3 +292,5 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
 - 2026-11-27: app split into 15 stories that each carry their tests, with the
   LOC ceiling lifted for them; useragent tied to the blocked `AllowBrowser`
   story; Lexxy's ruling scope, gem versions and test paths corrected
+- 2026-12-12: the `addressable` normalization story is closed by operator ruling;
+  the non-goal stands, with `IDNA.to_ascii` noted as already ported
