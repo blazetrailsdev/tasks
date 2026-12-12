@@ -5,7 +5,8 @@ updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - human-attribute-name-humanizes-camelcase-attributes
 deps-rfc: []
 est-loc: 10
 priority: null
