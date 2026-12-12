@@ -5,7 +5,8 @@ updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - campfire-solid-stack-tables-and-worker
 deps-rfc: []
 est-loc: 200
 priority: null
