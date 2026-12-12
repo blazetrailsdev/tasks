@@ -598,8 +598,8 @@ needs two processes and a `Procfile.dev` (`web: bin/trails server`,
 `@blazetrails/vite-plugin-trails` (open question 4) exports `trails()`, added
 to the generated `vite.config.ts`. It has two parts. The import graph, item 4
 below, is always on and is all the plugin does under vitest. **Server mode**,
-items 1 to 3, is an option: off until `trails-new-app-…` makes it the
-generated default (§ "Rollout"). The four things:
+items 1 to 3, is an option, off by default; `trails-new-app-…` adds the
+`trails new` flag that turns it on (§ "Rollout"). The four things:
 
 1. **Defines a server environment** (Vite's Environment API,
    `createRunnableDevEnvironment`), whose module runner evaluates application
@@ -924,6 +924,15 @@ glob and the walk alike.
 
 ## Alternatives considered
 
+- **A general Rack plugin** (`@blazetrails/vite-plugin-rack`) instead of a
+  trails one. Only the `configureServer` bridge is generic: mounting a Rack
+  app and forwarding upgrades. The autoload import graph, the `Trails`
+  identity check, the reload and most of the `node` build are specific to
+  trails, and the import graph is the part every application gets. A Rack
+  plugin would not remove the boilerplate, and no consumer without trails is
+  known. `vite-server-trails-is-renamed-vite-plugin-trails` puts the bridge
+  in its own unexported module with no trailties import, so it can be
+  extracted if one appears.
 - **Keep the two-process model and generate `imports.generated.js` in
   development.** The first draft of this RFC. It needs the application booted
   once to learn its configuration and again to run, a writer that races

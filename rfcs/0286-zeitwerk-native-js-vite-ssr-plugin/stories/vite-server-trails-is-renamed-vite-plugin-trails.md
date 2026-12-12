@@ -45,5 +45,11 @@ and the examples' `package.json`/`vite.config.ts`.
 - [ ] The published `@blazetrails/vite-server-trails` is deprecated on npm
       with a message pointing at the new name (operator runs `npm deprecate`
       if CI cannot).
+- [ ] The Rack bridge in `lib/plugin.ts`' `configureServer` (mounting the app
+      as middleware and forwarding upgrades past `vite-hmr`/`vite-ping`)
+      moves to `lib/rack.ts`, which imports nothing from trailties,
+      trails-tsc or `./autoload.js` and is not exported from the package.
+      Behaviour is unchanged and the existing tests pass (RFC § "Alternatives
+      considered", the general Rack plugin).
 - [ ] The guard fixture, vitest project, CI matrix and ESLint boundary pass
       under the new name.
