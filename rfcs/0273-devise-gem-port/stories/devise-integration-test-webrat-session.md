@@ -1,7 +1,7 @@
 ---
 title: "devise-integration-test-webrat-session"
-status: ready
-updated: 2026-12-11
+status: claimed
+updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T00:30:04Z"
+assignee: "devise-controllers-helpers-and-url-helpers-tests"
 blocked-by: null
 closed-reason: null
 ---

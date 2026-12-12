@@ -1,7 +1,7 @@
 ---
 title: "devise: current_<scope> memo lives at the field rbObjIvarSet maps @current_<scope> to"
-status: draft
-updated: 2026-12-11
+status: claimed
+updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T00:30:04Z"
+assignee: "devise-controllers-helpers-and-url-helpers-tests"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,9 +1,9 @@
 ---
 rfc: "0277-enrollment-true-up"
 title: "Enrollment true-up: every package in every parity enrollment list"
-status: active
+status: closed
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-12
 owner: "@deanmarano"
 packages:
   - "actionmailer"

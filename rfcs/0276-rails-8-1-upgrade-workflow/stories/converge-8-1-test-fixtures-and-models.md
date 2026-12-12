@@ -1,7 +1,7 @@
 ---
 title: "converge-8-1-test-fixtures-and-models"
-status: ready
-updated: 2026-12-11
+status: claimed
+updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T00:29:11Z"
+assignee: "converge-8-1-test-fixtures-and-models"
 blocked-by: null
 closed-reason: null
 ---

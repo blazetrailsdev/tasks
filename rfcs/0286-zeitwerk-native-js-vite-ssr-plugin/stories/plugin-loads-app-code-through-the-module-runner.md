@@ -1,7 +1,7 @@
 ---
 title: "The plugin loads the application through Vite's module runner, and trails server picks it in development"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["trailties", "rackup"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T00:28:35Z"
+assignee: "import-meta-glob-supplies-the-autoload-imports"
 blocked-by: null
 closed-reason: null
 ---
