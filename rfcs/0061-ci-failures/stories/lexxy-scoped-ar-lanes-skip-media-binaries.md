@@ -1,6 +1,6 @@
 ---
 title: "lexxy-scoped-ar-lanes-skip-media-binaries"
-status: draft
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11364
+claim: "2026-12-11T23:57:03Z"
+assignee: "lexxy-scoped-ar-lanes-skip-media-binaries"
 blocked-by: null
 closed-reason: null
 ---

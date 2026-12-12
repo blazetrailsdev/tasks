@@ -1,6 +1,6 @@
 ---
 title: "Converge the rails 8.1 flip skips the first convergence PR left"
-status: ready
+status: done
 updated: 2026-12-11
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11356
 claim: null
 assignee: null
 blocked-by: null

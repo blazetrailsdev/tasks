@@ -1,6 +1,6 @@
 ---
 title: "ObjectSerializer converges to 8.1 (deserialize message, @template)"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null

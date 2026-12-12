@@ -1,6 +1,6 @@
 ---
 title: "listen-port-fsm-event-loop-and-adapter-warn"
-status: in-progress
+status: done
 updated: 2026-12-11
 rfc: "0277-enrollment-true-up"
 cluster: null

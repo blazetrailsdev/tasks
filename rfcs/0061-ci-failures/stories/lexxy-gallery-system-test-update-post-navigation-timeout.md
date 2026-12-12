@@ -1,6 +1,6 @@
 ---
 title: "lexxy-gallery-system-test-update-post-navigation-timeout"
-status: ready
+status: in-progress
 updated: 2026-12-11
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11364
+claim: "2026-12-11T23:12:37Z"
+assignee: "lexxy-gallery-system-test-update-post-navigation-timeout"
 blocked-by: null
 closed-reason: null
 ---
