@@ -1,5 +1,5 @@
 ---
-rfc: "0000-omniauth-gem-port"
+rfc: "0376-omniauth-gem-port"
 title: "@blazetrails/omniauth: port the OmniAuth core gem, and the part of Hashie its Mash needs"
 status: draft
 created: 2026-12-11
@@ -20,9 +20,7 @@ related-rfcs:
   - "0273-devise-gem-port"
 ---
 
-<!-- Unnumbered until merge. -->
-
-# RFC — Port the OmniAuth core gem and `Hashie::Mash`
+# RFC 0376 — Port the OmniAuth core gem and `Hashie::Mash`
 
 ## Summary
 
