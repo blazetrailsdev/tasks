@@ -65,3 +65,18 @@ which the spike used for Rack requests only (RFC § "Phase 0 findings", point
       (trails#10406) passes unedited.
 - [ ] `pnpm parity:api` and `pnpm parity:test` deltas for `vite-assets` and
       `vite-trails` are zero.
+
+## HTTP embedding chosen (trails#11374)
+
+Vite runs in middleware mode on an HTTP server `DevServer` owns, with the
+client HMR socket on that same server. A server Vite owns binds where
+`vite-plugin-ruby` says and answers every path outside `base` with "did you
+mean /vite-dev/…"; middleware mode does neither, so `-p` and `-b` hold and
+server blocks settle before the bind. The rules are in trails'
+`packages/trailties/CLAUDE.md`, "The development host may be Vite's module
+runner".
+
+For the operator: RFC 0142's
+`dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` is covered for
+server mode and is to be narrowed to the two-process mode or closed as
+superseded.
