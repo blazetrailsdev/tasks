@@ -1,6 +1,6 @@
 ---
 title: "The node build target honors a noExternal list or RegExp"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

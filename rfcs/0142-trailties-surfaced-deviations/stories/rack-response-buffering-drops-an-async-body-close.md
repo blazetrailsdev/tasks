@@ -1,6 +1,6 @@
 ---
 title: "rack-response-buffering-drops-an-async-body-close"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null

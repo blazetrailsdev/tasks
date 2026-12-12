@@ -1,6 +1,6 @@
 ---
 title: "devise-recoverable-case-sensitive-email-test-fails-on-mariadb"
-status: draft
+status: done
 updated: 2026-12-12
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11381
 claim: null
 assignee: null
 blocked-by: null

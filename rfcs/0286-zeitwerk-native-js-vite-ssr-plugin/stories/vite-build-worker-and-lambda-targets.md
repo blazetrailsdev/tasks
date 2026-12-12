@@ -1,6 +1,6 @@
 ---
 title: "vite build targets cloudflare-worker and serverless-lambda; the examples drop their bundle scripts"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: build
