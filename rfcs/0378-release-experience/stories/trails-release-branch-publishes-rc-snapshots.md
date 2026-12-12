@@ -2,7 +2,7 @@
 title: "A release branch publishes rc snapshots that trailmap can install"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: rc-consumer
 packages: [scripts]
 deps: [bootstrap-publishes-without-interactive-2fa]

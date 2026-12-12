@@ -2,7 +2,7 @@
 title: "ringo opens trailmap's bump PR with the release PR, pinned to the rc"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: rc-consumer
 packages: [scripts]
 deps: [trails-release-branch-publishes-rc-snapshots]

@@ -2,7 +2,7 @@
 title: "The release run page draws ringo's steps, in the order the log gives them"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: run-page
 packages: [scripts]
 deps: []

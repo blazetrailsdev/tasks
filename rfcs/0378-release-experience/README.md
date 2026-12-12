@@ -1,5 +1,5 @@
 ---
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 title: "A daily trails release that tells its operator what it needs, and when"
 status: draft
 created: 2026-12-12
@@ -18,7 +18,7 @@ related-rfcs:
   - "0061-ci-failures"
 ---
 
-# RFC — A daily trails release that tells its operator what it needs
+# RFC 0378 — A daily trails release that tells its operator what it needs
 
 ## Summary
 

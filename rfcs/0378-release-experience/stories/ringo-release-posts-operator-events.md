@@ -2,7 +2,7 @@
 title: "ringo posts npm auth links and ready-to-merge to trailmap as they happen"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: release-push
 packages: [scripts]
 deps: [release-push-subscriptions]

@@ -2,7 +2,7 @@
 title: "After the merge, the run page reads Tag and Publish from GitHub"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: run-page
 packages: [scripts]
 deps: [release-run-page-follows-ringo-markers]

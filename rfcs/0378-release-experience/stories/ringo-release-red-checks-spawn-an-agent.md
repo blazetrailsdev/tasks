@@ -2,7 +2,7 @@
 title: "Red checks on a release PR spawn an agent and the run keeps watching"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: ringo-runner
 packages: [scripts]
 deps: []

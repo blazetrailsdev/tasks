@@ -2,7 +2,7 @@
 title: "ringo starts a trails release every day at 18:00 America/New_York"
 status: ready
 updated: 2026-12-12
-rfc: "0000-release-experience"
+rfc: "0378-release-experience"
 cluster: ringo-runner
 packages: [scripts]
 deps: [ringo-release-red-checks-spawn-an-agent, ringo-release-posts-operator-events]
