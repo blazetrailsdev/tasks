@@ -94,12 +94,25 @@ A listed test that needs a newer gem than trails vendors waits on that gem's
 bump story in RFC 0276. Add the edge with `tasks set-deps` when the story meets
 it, rather than holding the whole package back from the start.
 
+### Parallel stories and the shared ledger
+
+Stories in one phase edit the same `rails.json` and `rails.tests.json`, but each
+removes only the rows carrying its own story id, one row per line. When a
+sibling merges first, rebase and keep both sides' deletions, or take main's copy
+and rerun the story's `body-pins.ts --pin` commands, which remove its rows
+again. The bump-ledger gate reds if a resolution brings a cleared row back.
+
 ### The LOC ceiling
 
 `max-est-loc` is 3,000. A story's estimate is 15 lines per ledger row and 25
 per test, and the largest is 2615. Splitting further would put one package's
 ledger edits and gates through many PRs that each re-run the same checks, so
 the PR LOC ceiling is waived for these stories, as RFC 0256 did for 8.0.5.2.
+
+Estimates are rough and the largest sit close to the ceiling. A story that
+passes 3,000 lines is split, not stretched: its PR ships whole Ruby files, and
+the files left over become a new story here, cut along a subsystem prefix in
+`rails.stories.json`, with their ledger rows moved to the new story id.
 
 ## Non-goals
 
@@ -112,14 +125,18 @@ the PR LOC ceiling is waived for these stories, as RFC 0256 did for 8.0.5.2.
 - **One story per Ruby file:** hundreds of small PRs, each re-running the same
   package gates.
 - **Parallel stories with no package chain:** the generator emits one linear
-  package queue, which keeps one package's ledger edits merging at a time. The
+  package queue, which keeps two packages from being ported at once, so a
+  story ports against packages already at 8.1. It serializes packages only; the
   order is a convention, not the gemspec dependency graph.
 
 ## Rollout
 
 Before phase 1, trails#11372 must merge: it writes these story ids onto the
-ledger rows and clears the rows this list already omits. The stories land
-`draft` and are promoted with `tasks status-set <id> ready` once it has. RFC
+ledger rows and clears the rows this list already omits. The graph records it:
+`rails-8-1-4-1-arel` depends on RFC 0276's
+`generate-the-rails-8-1-burn-down-stories`, which is done when that PR merges,
+and every later phase depends on arel. That story also owns promoting these 38
+from `draft` to `ready` (`tasks status-set <id> ready`). RFC
 0276's `close-out-the-rails-v8-1-4-1-bump` follows phase 15 through
 `tasks set-deps-rfc`.
 
