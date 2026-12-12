@@ -2,7 +2,7 @@
 title: "libxml-node-copy-and-dup"
 status: blocked
 updated: 2026-12-08
-rfc: "0277-enrollment-true-up"
+rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
 deps:

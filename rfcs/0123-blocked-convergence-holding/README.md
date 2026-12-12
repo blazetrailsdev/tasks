@@ -21,6 +21,8 @@ packages:
   - "trails-tsc"
   - "html-sanitizer"
   - "zeitwerk"
+  - "nokogiri"
+  - "parity"
 clusters:
   - "schema"
   - "api-compare"
@@ -44,6 +46,7 @@ clusters:
   - "constructor-returned"
   - "gate"
   - "measurement"
+  - "protocol"
 related-rfcs:
   - "0078-sti-schema-reflection-fidelity"
   - "0096-naming-identifier-burndown"
