@@ -1,5 +1,5 @@
 ---
-title: "Addressable::URI: normalize, the normalized_* readers, == and ==="
+title: "addressable-uri-idna-normalize-origin-and-equality"
 status: ready
 updated: 2026-12-12
 rfc: "0262-campfire-port"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 700
+est-loc: null
 priority: null
 pr: null
 claim: null
@@ -18,20 +18,16 @@ closed-reason: null
 
 ## Context
 
-`Addressable::IDNA.to_ascii` (`packages/addressable/lib/idna/pure.ts`) lands with trails#11378. Do not start this story before that PR has merged.
+Split from `addressable-uri-request-uri-origin-normalize-and-equality`, whose `request_uri` / `hash` examples landed without a new method. What is left needs `Addressable::IDNA.to_ascii`:
 
-The branch `addressable-uri-normalize-wip` on the trails remote holds a draft with no specs: one commit on top of trails#11378 that changes only `packages/addressable/lib/uri.ts` (411 lines). Take that file's hunks and nothing else. Over about 4,000 generated URIs it gave the gem's answer for every reader, except for a host that decodes to bytes that are not UTF-8.
-
-Paths are under `vendor/addressable/addressable-2.10.0/`.
-
-- `lib/addressable/uri.rb`: `normalize` (`:2339-2360`), `===` (`:2392-2404`), `==` (`:2414-2417`), `normalized_host` (`:1229`) and the other `normalized_*` readers, with `default_port`, `replace_self` and `normalize_path`, which they call.
-- A host such as `m%FCn` decodes to invalid UTF-8. The gem keeps `%FC`; `URI.normalizeComponent` answers `%EF%BF%BD`, because `unencode` decodes through `TextDecoder`. The examples are in `"when parsed with a host whose pct-encoded bytes aren't valid UTF-8"` (`spec/addressable/uri_spec.rb:1313`).
-- `equals` / `caseEquals` need an `Addressable::URI` entry in `packages/parity/lib/api-compare/operator-order-spelling.ts`.
-
-About 370 of the 857 examples in `UNPORTED_URI_SPEC_EXAMPLES` in `packages/addressable/parity.config.ts` name normalization, equality, origin or freezing, counted by title. They do not fit in one PR under the RFC's 700-line ceiling for gem stories, so this story takes the methods and the describes below. `addressable-uri-normalize-spec-rows` takes the other normalization and equality rows, and `addressable-uri-origin-and-freeze` takes origin and freezing.
+- `origin` (`vendor/addressable/addressable-2.10.0/lib/addressable/uri.rb:1440-1453`), `normalize` (`:2339-2360`), `===` (`:2392-2404`), `==` (`:2414-2417`) all read `normalized_host` (`:1229-1250`), which calls `Addressable::IDNA.to_ascii`. `idna.rb` and `idna/` are unported-files rows in `packages/addressable/parity.config.ts`.
+- `tld` (`:1333-1335`) calls `PublicSuffix.parse`; public_suffix is neither vendored nor ported.
+- Their rows in `UNPORTED_URI_SPEC_EXAMPLES`: `'HTTP://www.w3.org/pub/WWW/TheProject.html'` (`uri_spec.rb:2785-2787`), `'http://example.com/'` (`:3020-3135`), `'http://example.com?#'` (`:3160-3166`), `'http://@example.com/'` (`:3169-3199`), `'http://:@example.com/'` (`:3224-3254`), `'HTTP://EXAMPLE.COM/'` (`:3256-3290`).
+- Also still rows: the `#hash` and `#request_uri` examples of the `"when frozen"` describes (`uri_spec.rb:784-1020`), which have no TS describe yet. Port that describe here, on a ported `URI#freeze` (`uri.rb:976-979`).
+- `origin=` (`uri.rb:1465`) is unported; it needs no IDNA. Its example `'http://example.com'` `should have the same hash as http://EXAMPLE.com after assignment` (`uri_spec.rb:2083-2086`) is still a row.
 
 ## Acceptance criteria
 
-- `normalize`, `normalize!`, the `normalized_*` readers, `==` and `===` are ported line for line.
-- A host that decodes to invalid UTF-8 keeps its pct-encoded bytes.
-- These describes run with their spec names verbatim, and every row of theirs that the methods above unblock is deleted: the invalid UTF-8 one, `'HTTP://www.w3.org/pub/WWW/TheProject.html'` (`:2722`), `'http://example.com?#'` (`:3137`), `'http://@example.com/'` (`:3169`), `'http://:@example.com/'` (`:3224`) and `'HTTP://EXAMPLE.COM/'` (`:3256`).
+- `Addressable::IDNA.to_ascii` is ported (pure-Ruby `idna/pure.rb` path) and `normalized_host` and the other `normalized_*` readers `normalize` needs are ported line for line.
+- `normalize`, `==`, `===`, `origin`, `origin=` and `freeze` are ported; the examples above run with their spec names verbatim and their rows are deleted.
+- `tld` is ported on a public_suffix port, or its row keeps a reason naming that gem.

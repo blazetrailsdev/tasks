@@ -102,13 +102,8 @@ kebab-case.
 | `rqrcode`           | —       | —              | `QrCodeController`                                                | existing story `rqrcode-port`  |
 | `jbuilder`          | —       | —              | eight `.jbuilder` views                                           | existing story `jbuilder-port` |
 
-`addressable` started as the four methods geared_pagination calls, not the
-whole gem. The examples of `uri_spec.rb` that those methods do not cover are
-parked in its parity config, and follow-up stories retire them by porting
-`URI` normalization, equality and `origin`, and the pure-Ruby `IDNA`. No
-Campfire code calls these.
-
-`query_values=` sorts a Hash's pairs (`addressable/uri.rb:1888`) and
+`addressable` is ported to the four methods geared_pagination calls, not
+whole: `query_values=` sorts a Hash's pairs (`addressable/uri.rb:1888`) and
 percent-encodes with the RFC 3986 unreserved set, so `URLSearchParams` alone
 gives a different URL. Parsing delegates to Node's `URL`.
 
@@ -209,7 +204,8 @@ those RFCs were granted. Open question 5 asks the operator to confirm the lift.
 - **`sentry-ruby`, `sentry-rails`:** error reporting to a hosted service; the initializer is omitted.
 - **`thruster`:** an HTTP/2 proxy binary in front of Puma, not Ruby code.
 - **`importmap-rails`, `propshaft`:** out of scope repo-wide; Vite serves assets.
-- **All of `addressable`:** templates, the native IDN binding and `tld` (which needs public_suffix) wait for a caller.
+- **All of `addressable`:** templates, IDN and normalization wait for a caller.
+  `IDNA.to_ascii` is the exception: trails#11378 ports it ahead of one.
 - **All of `jwt`:** decode, verification and non-ES256 algorithms wait for a caller.
 
 ## Alternatives considered
@@ -296,5 +292,5 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
 - 2026-11-27: app split into 15 stories that each carry their tests, with the
   LOC ceiling lifted for them; useragent tied to the blocked `AllowBrowser`
   story; Lexxy's ruling scope, gem versions and test paths corrected
-- 2026-12-12: `addressable` normalization and pure-Ruby IDNA are no longer a
-  non-goal; four gem-sized stories port them and retire the parked spec rows
+- 2026-12-12: the `addressable` normalization story is closed by operator ruling;
+  the non-goal stands, with `IDNA.to_ascii` noted as already ported
