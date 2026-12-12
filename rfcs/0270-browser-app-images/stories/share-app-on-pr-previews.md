@@ -1,7 +1,7 @@
 ---
 title: "share-app-on-pr-previews"
-status: draft
-updated: 2026-12-11
+status: ready
+updated: 2026-12-12
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []

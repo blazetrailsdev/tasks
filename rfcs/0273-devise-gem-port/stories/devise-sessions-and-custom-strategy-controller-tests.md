@@ -1,7 +1,7 @@
 ---
 title: "devise-sessions-and-custom-strategy-controller-tests"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11377
+claim: "2026-12-12T13:36:46Z"
+assignee: "devise-integration-lockable-and-rememberable-tests"
 blocked-by: null
 closed-reason: null
 ---

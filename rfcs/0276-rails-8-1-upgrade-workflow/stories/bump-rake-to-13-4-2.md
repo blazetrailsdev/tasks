@@ -1,6 +1,6 @@
 ---
 title: "bump-rake-to-13-4-2"
-status: draft
+status: ready
 updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

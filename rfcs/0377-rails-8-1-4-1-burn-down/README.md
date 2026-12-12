@@ -22,7 +22,7 @@ packages:
 max-est-loc: 3000 # each story owns a whole package or subsystem of the bump; see "The LOC ceiling"
 clusters:
   - burn-down
-priority: 4
+priority: 2
 ---
 
 # RFC 0377 — Rails 8.1.4.1 burn-down

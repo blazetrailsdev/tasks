@@ -1,6 +1,6 @@
 ---
 title: "bump-mail-to-2-9-0"
-status: draft
+status: ready
 updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

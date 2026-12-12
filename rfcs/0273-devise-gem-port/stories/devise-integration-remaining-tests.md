@@ -1,6 +1,6 @@
 ---
 title: "devise: port the lockable, rememberable, timeoutable, trackable, http and database auth integration tests"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0273-devise-gem-port"
 cluster: devise-tests

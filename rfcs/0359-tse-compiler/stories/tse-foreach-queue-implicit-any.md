@@ -1,6 +1,6 @@
 ---
 title: "The awaited forEach queue is not an implicit any"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0359-tse-compiler"
 cluster: null

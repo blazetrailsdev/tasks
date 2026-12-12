@@ -1,6 +1,6 @@
 ---
 title: "An unconsulted autoload table raises for every boot entry, not only config/environment"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

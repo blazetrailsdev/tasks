@@ -1,7 +1,7 @@
 ---
 title: "Campfire's involvements broadcast test expects turbo-rails' pre-2.0.17 cumulative capture"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-12
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: ["turbo"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-12T13:37:56Z"
+assignee: "addressable-uri-idna-normalize-origin-and-equality"
 blocked-by: null
 closed-reason: null
 ---
