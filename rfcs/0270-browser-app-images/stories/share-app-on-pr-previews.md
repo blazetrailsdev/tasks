@@ -1,6 +1,6 @@
 ---
 title: "share-app-on-pr-previews"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0270-browser-app-images"
 cluster: null

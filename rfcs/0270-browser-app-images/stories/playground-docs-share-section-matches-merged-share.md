@@ -1,6 +1,6 @@
 ---
 title: "Playground docs: re-check the Share section against merged #11357"
-status: in-progress
+status: done
 updated: 2026-12-12
 rfc: "0270-browser-app-images"
 cluster: null
