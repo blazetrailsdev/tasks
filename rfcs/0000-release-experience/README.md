@@ -12,6 +12,7 @@ clusters:
   - run-page
   - ringo-runner
   - release-push
+  - rc-consumer
 related-rfcs:
   - "0136-trailmap"
   - "0061-ci-failures"
@@ -52,75 +53,96 @@ operator watched the log and stepped in at each wall:
 - **The New release dialog shows nothing about what will ship.** It does not
   show the commit count, the new packages, or `main`'s CI. alpha0.11 was nearly
   started on a red `main` that a central fixer already owned.
-- **Nothing bumps trailmap afterwards.** The first consumer of a release is
-  still bumped by hand.
+- **trailmap learns of a release only after it is immutable.** Bumping
+  trailmap to alpha0.11 by hand failed its typecheck: the new tse compiler
+  emits `let _tseQ0;`, which is an implicit `any` under `noImplicitAny`. trails'
+  own tests did not catch it. The version was already on npm, so the fix needs
+  another release.
 
 ## Prior work
 
-This builds on 0136-trailmap's `trailmap-releases-dashboard` (the `/releases`
-pages) and `ringo-release-runner` (btwebooks `webhook/releases.go`, the
-runner script), both done. It also builds on `/push-test` and the VAPID pair
-that `bump-trailmap-to-the-alpha-that-publishes-web-push` brought.
-0061-ci-failures' `release-bootstrap-npm-trust-asks-yes-no` and
-`release-registry-check-races-npm-propagation` are the CI-side release fixes.
-This RFC does not repeat them.
+This builds on two done stories in 0136-trailmap: `trailmap-releases-dashboard`
+(the `/releases` pages) and `ringo-release-runner` (btwebooks
+`webhook/releases.go`, the runner script). It also builds on `/push-test` and
+the VAPID pair that `bump-trailmap-to-the-alpha-that-publishes-web-push`
+brought. 0061-ci-failures' `release-bootstrap-npm-trust-asks-yes-no` and
+`release-registry-check-races-npm-propagation` are the CI-side release fixes,
+and this RFC does not repeat them.
 
-**Where each story lands.** `release-*` stories are trailmap (and its `rails/`
-twin). `ringo-*` and `bootstrap-*` stories are ringo, in btwebooks. The
-`trailmap-pr-*` story spans trails CI, ringo and trailmap.
+**trailmap's `rails/` twin.** trailmap carries the same site written in Rails
+8.0.2 under `rails/`. Its CLAUDE.md requires every page, verb or model change
+to land in both apps in the same PR, with differences recorded in
+`rails/DEVIATIONS.md`. That is why the trailmap stories say "both apps".
+
+**Where each story lands.**
+
+- `release-*` stories: trailmap and its twin.
+- `ringo-*` and `bootstrap-*` stories: ringo, in btwebooks.
+- `trails-release-branch-publishes-rc-snapshots`: trails' release workflows.
 
 ## Design
 
-**Run page (trailmap).** ringo's marker names become the vocabulary, and
-trailmap draws steps in the order their start markers appear in the log, so
-the two cannot drift. A failed step fails the run. The PR, tag and release.yml
-links appear once they exist. The clock ticks. Times are UTC. Once the runner
-has stopped watching, Tag and Publish fall back to GitHub's own state for the
-merge commit.
+**Run page (trailmap), cluster `run-page`.** ringo's marker names become the
+vocabulary, and trailmap draws steps in the order their start markers appear in
+the log, so the two cannot drift. A failed step fails the run. The PR, tag and
+release.yml links appear once they exist, the clock ticks, and times are UTC.
+Once the runner has stopped watching, Tag and Publish fall back to GitHub's own
+state for the merge commit.
 
-**Runner (ringo).** Red checks spawn an agent on `release/v<v>` and the run
-keeps watching, unless `main` is already red and the central fixer owns it.
-The runner also scans its own log for npm auth links and for the move from
-checks to merge, and posts each event to trailmap immediately.
+**Runner (ringo), cluster `ringo-runner`.** Red checks spawn an agent on
+`release/v<v>`, and the run keeps watching. The exception is a failure `main`
+shares, matched by check name against `main`'s latest completed run. That one
+belongs to the central CI fixer, and the run waits for `main` for up to 4
+hours, then fails and frees the next day's run.
 
-**Daily release (ringo).** A cron runs at 18:00 local. It skips the day when
-there are no commits since the last tag, when `main` CI is red, or when a run
-is in flight. The version is the next alpha.
+**Daily release (ringo).** A cron runs at 18:00 America/New_York. It skips the
+day, with a recorded reason, when there are no commits since the last tag, when
+`main` CI is red, or when a run is in flight. The version is the next alpha.
 
-**Push (trailmap, both apps).** The operator subscribes from `/releases`. A
-loopback-only endpoint takes ringo's events and pushes "Approve npm publish"
-(tapping opens the link) and "Ready to merge" (tapping opens the PR).
+**Push, cluster `release-push`.** ringo and trailmap share a dokku host. The
+runner scans its log and posts `npm-auth` and `ready-to-merge` events to a
+trailmap endpoint reachable only from that host. The operator subscribes from
+`/releases`. "Approve npm publish" opens the link, and "Ready to merge" opens
+the PR. Bootstrap asks for one approval per new package by push, retries an
+expired one once, and configures trusted publishing right after, so each
+package needs an approval only on its first release.
 
-**Bump PR (ringo).** After Publish, ringo opens trailmap's version-only bump
-PR. The bump PR is opened **with the release PR, not after publish**, so the
-two CIs run side by side. trails' CI on the release branch publishes a
-`<v>-rc.<sha7>` snapshot under the `rc` dist-tag (trusted publishing,
-`--provenance`). ringo opens trailmap's bump PR pinned to it, and trailmap's
-CI tells the operator, before the merge, whether the release breaks its first
-consumer. After Publish, ringo moves the pins to `<v>` and the PR merges. It
-regenerates `tmp/openapi.json` and runs
-`scripts/openapi-schema-loss.mjs`, and a loss blocks the bump in favour of a
-trails fix. Red CI spawns an agent there too.
+**trailmap as the release's smoke test, cluster `rc-consumer`.** trailmap is
+the first real trails app, so it is part of verifying every release:
+
+1. Once Bootstrap has run, CI on the release branch publishes every package as
+   `<v>-rc.<sha7>` under the `rc` dist-tag. This uses trusted publishing, which
+   Bootstrap has just made possible for the new packages.
+2. ringo opens trailmap's version-only bump PR pinned to that rc. The PR
+   includes the OpenAPI regen, and a schema loss blocks the release as a trails
+   fix.
+3. The trails and trailmap CIs run side by side. Ready-to-merge waits for both.
+   A red trailmap check spawns an agent, whose prompt says to fix trails on the
+   release branch.
+4. After Publish, ringo re-pins the bump PR to `<v>` and marks it ready. A
+   re-push re-pins it to the new rc. A release PR that closes unmerged, or a
+   failed run, closes the bump PR. A skipped day opens nothing.
 
 ## Non-goals
 
 - **Auto-merging the release PR:** the merge stays the operator's daily act,
   for now.
 - **The remote-firefox driver losing its session mid-release:** that was a
-  tool of the observation, not of the release, so it belongs to the driver's
-  own repo.
-- **A trailmap canary workflow on every prerelease:** rejected before. The rc
-  bump PR exists only while a release is in flight.
+  tool used for the observation, not part of the release, so it belongs to the
+  driver's own repo.
+- **A standing trailmap canary workflow:** the operator has declined a canary
+  workflow in trailmap. The rc bump PR is not one. It exists only while a
+  release is in flight, and closes or merges with it.
 
 ## Alternatives considered
 
 - **Keep trailmap's fixed step list and rename ringo's markers to match:**
-  this keeps two lists that drift again. Rendering from the log does not.
-- **Bump trailmap only after publish:** a consumer break is then found after
-  the version is immutable on npm. The rc pin finds it while the release PR
-  can still change.
+  this keeps two lists that will drift again. Rendering from the log does not.
+- **Bump trailmap only after publish:** a consumer break is then found once
+  the version is immutable on npm, which is exactly what happened with
+  alpha0.11.
 - **Install trailmap from release-PR tarballs (CI artifacts):** artifacts need
-  a GitHub token to download, and pnpm's lockfile then pins expiring URLs.
+  a GitHub token to download, and pnpm's lockfile would then pin expiring URLs.
 - **Push from ringo directly:** trailmap already holds the VAPID pair and a
   working `/push-test`. A second sender would need its own pair and its own
   subscriptions.
@@ -131,29 +153,37 @@ trails fix. Red CI spawns an agent there too.
    `release-times-labelled-utc-are-utc`, `release-run-fails-with-its-step`
 2. `ringo-release-red-checks-spawn-an-agent`,
    `release-run-page-reads-github-after-merge`
-3. `release-push-subscriptions`, `ringo-release-posts-operator-events`
-4. `ringo-daily-release`, `release-dialog-shows-what-ships`
-5. `trailmap-pr-opens-with-the-release-pr`, `ringo-release-opens-trailmap-bump`,
+3. `release-push-subscriptions`, `ringo-release-posts-operator-events`,
    `bootstrap-publishes-without-interactive-2fa`
+4. `trails-release-branch-publishes-rc-snapshots`,
+   `ringo-release-opens-trailmap-rc-bump`, `ringo-release-repins-trailmap-bump`
+5. `ringo-daily-release`, `release-dialog-shows-what-ships`
 
 ## Verification
 
-Seven consecutive daily releases. In each, the operator's only actions are the
-pushes they received and the merge, and the run page's final state matches
-GitHub and npm in every step.
+Seven consecutive scheduled runs. Each is either skipped, with its reason
+recorded on ringo's crons page, or completed with the operator acting only on
+the pushes they received and on the merge. The operator checks each completed
+run's page against `gh run list` and `npm view @blazetrails/<pkg> dist-tags`.
+Every step's state, and the trailmap bump PR's state, must match.
 
 ## Open questions
 
-1. **How does Bootstrap authenticate a new package's first publish?** npm is
-   restricting 2FA-bypass tokens. The options are one push-approved approval per
-   new package, or a granular token scoped to first publishes. Recommendation:
-   push-approved approvals, since new packages arrive a few times a week.
-   Deferred to `bootstrap-publishes-without-interactive-2fa`.
-2. **Do `rc` snapshots need cleaning up on npm?** They are immutable but
-   harmless behind a dist-tag nobody installs by default. Recommendation:
-   leave them. Deferred to `trailmap-pr-opens-with-the-release-pr`.
+1. **How does Bootstrap authenticate a new package's first publish?**
+   Resolved: one approval per new package, sent as a push. npm is restricting
+   2FA-bypass tokens, and new packages arrive a few times a week. Trusted
+   publishing takes over from then on. Implemented by
+   `bootstrap-publishes-without-interactive-2fa`.
+2. **Do `rc` snapshots need cleaning up on npm?** Deferred. They are immutable
+   but harmless behind a dist-tag nobody installs by default. Revisit if the
+   package pages get noisy. `ringo-release-opens-trailmap-rc-bump` records each
+   superseded one.
 
 ## Changelog
 
-- 2026-12-12: initial RFC, from observing the v0.1.0-alpha0.11 release
-  (trails#11360) end to end.
+- 2026-12-12: initial RFC, written after observing the v0.1.0-alpha0.11
+  release (trails#11360) end to end on 2026-12-11.
+- 2026-12-12: review. Added trailmap as the release's smoke test (`rc-consumer`
+  cluster, split into three stories), resolved the Bootstrap approval
+  question, bounded the red-`main` wait, named the cron's zone, and restated
+  Verification over scheduled runs.

@@ -25,5 +25,5 @@ trailmap has a VAPID pair and `/push-test`, which stores no subscriptions. A rel
 ## Acceptance criteria
 
 - A Hub model stores push subscriptions; `/releases` has a "Notify me" control that subscribes this browser and can unsubscribe.
-- A loopback-only `POST` takes `{ kind: "npm-auth" | "ready-to-merge", version, url }` and pushes to every subscription; tapping opens `url`. Expired subscriptions are deleted.
+- ringo and trailmap run on the same dokku host, so the endpoint is reached over the host's internal network and refuses any other origin (`LoopbackOnly`, as the fleet relay endpoints do). A `POST` takes `{ kind: "npm-auth" | "ready-to-merge", version, url }` and pushes to every subscription; tapping opens `url`. Expired subscriptions are deleted.
 - Lands in both apps, with tests on each side.

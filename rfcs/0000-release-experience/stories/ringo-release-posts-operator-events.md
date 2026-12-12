@@ -3,7 +3,7 @@ title: "ringo posts npm auth links and ready-to-merge to trailmap as they happen
 status: ready
 updated: 2026-12-12
 rfc: "0000-release-experience"
-cluster: ringo-runner
+cluster: release-push
 packages: [scripts]
 deps: [release-push-subscriptions]
 deps-rfc: []
@@ -24,5 +24,5 @@ The npm approval link (`https://www.npmjs.com/auth/cli/<id>` or `/login/cli/<id>
 
 ## Acceptance criteria
 
-- The runner's watch loop posts each new npm link once, within seconds of it appearing, and posts ready-to-merge when checks go green.
+- The runner's watch loop posts each new npm link once, within seconds of it appearing, and posts ready-to-merge when the release PR's checks and the trailmap rc bump PR's checks are both green.
 - A failed post is logged and does not stop the run.

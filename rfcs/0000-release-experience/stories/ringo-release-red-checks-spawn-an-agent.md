@@ -24,6 +24,7 @@ btwebooks `webhook/releases.go`: `gh pr checks "$pr" --watch … || { step check
 
 ## Acceptance criteria
 
-- Red checks spawn one agent on `release/v<v>` (as ringo does for other PRs) unless `main` is red with the same failure and the central fixer owns it, in which case the run waits for `main`.
+- Red checks spawn one agent on `release/v<v>`, unless every failing check also fails on `main`'s latest completed CI run (matched by check name). In that case the failure is `main`'s, the central CI fixer owns it, and the run waits.
+- The wait polls `main` every 5 minutes for at most 4 hours. If `main` goes green, the release branch is rebased on it and checks re-run. If the wait expires, the run fails with "main stayed red", which frees the next daily run.
 - The run keeps watching through the merge, tag and publish, and prints `::release-agent <pane>` for the page to link.
 - A test of the script path with a stubbed `gh`.
