@@ -5,11 +5,16 @@ status: draft
 created: 2026-12-12
 updated: 2026-12-12
 owner: "@deanmarano"
-packages: []
+packages:
+  - scripts
+  - web-push
 clusters:
   - run-page
   - ringo-runner
   - release-push
+related-rfcs:
+  - "0136-trailmap"
+  - "0061-ci-failures"
 ---
 
 # RFC — A daily trails release that tells its operator what it needs
@@ -50,6 +55,20 @@ operator watched the log and stepped in at each wall:
 - **Nothing bumps trailmap afterwards.** The first consumer of a release is
   still bumped by hand.
 
+## Prior work
+
+This builds on 0136-trailmap's `trailmap-releases-dashboard` (the `/releases`
+pages) and `ringo-release-runner` (btwebooks `webhook/releases.go`, the
+runner script), both done. It also builds on `/push-test` and the VAPID pair
+that `bump-trailmap-to-the-alpha-that-publishes-web-push` brought.
+0061-ci-failures' `release-bootstrap-npm-trust-asks-yes-no` and
+`release-registry-check-races-npm-propagation` are the CI-side release fixes.
+This RFC does not repeat them.
+
+**Where each story lands.** `release-*` stories are trailmap (and its `rails/`
+twin). `ringo-*` and `bootstrap-*` stories are ringo, in btwebooks. The
+`trailmap-pr-*` story spans trails CI, ringo and trailmap.
+
 ## Design
 
 **Run page (trailmap).** ringo's marker names become the vocabulary, and
@@ -73,7 +92,13 @@ loopback-only endpoint takes ringo's events and pushes "Approve npm publish"
 (tapping opens the link) and "Ready to merge" (tapping opens the PR).
 
 **Bump PR (ringo).** After Publish, ringo opens trailmap's version-only bump
-PR. It regenerates `tmp/openapi.json` and runs
+PR. The bump PR is opened **with the release PR, not after publish**, so the
+two CIs run side by side. trails' CI on the release branch publishes a
+`<v>-rc.<sha7>` snapshot under the `rc` dist-tag (trusted publishing,
+`--provenance`). ringo opens trailmap's bump PR pinned to it, and trailmap's
+CI tells the operator, before the merge, whether the release breaks its first
+consumer. After Publish, ringo moves the pins to `<v>` and the PR merges. It
+regenerates `tmp/openapi.json` and runs
 `scripts/openapi-schema-loss.mjs`, and a loss blocks the bump in favour of a
 trails fix. Red CI spawns an agent there too.
 
@@ -81,13 +106,21 @@ trails fix. Red CI spawns an agent there too.
 
 - **Auto-merging the release PR:** the merge stays the operator's daily act,
   for now.
-- **The remote-firefox driver losing its session mid-release:** this is a tool
-  of the observation, not of the release. It is tracked in that repo.
+- **The remote-firefox driver losing its session mid-release:** that was a
+  tool of the observation, not of the release, so it belongs to the driver's
+  own repo.
+- **A trailmap canary workflow on every prerelease:** rejected before. The rc
+  bump PR exists only while a release is in flight.
 
 ## Alternatives considered
 
 - **Keep trailmap's fixed step list and rename ringo's markers to match:**
   this keeps two lists that drift again. Rendering from the log does not.
+- **Bump trailmap only after publish:** a consumer break is then found after
+  the version is immutable on npm. The rc pin finds it while the release PR
+  can still change.
+- **Install trailmap from release-PR tarballs (CI artifacts):** artifacts need
+  a GitHub token to download, and pnpm's lockfile then pins expiring URLs.
 - **Push from ringo directly:** trailmap already holds the VAPID pair and a
   working `/push-test`. A second sender would need its own pair and its own
   subscriptions.
@@ -100,7 +133,7 @@ trails fix. Red CI spawns an agent there too.
    `release-run-page-reads-github-after-merge`
 3. `release-push-subscriptions`, `ringo-release-posts-operator-events`
 4. `ringo-daily-release`, `release-dialog-shows-what-ships`
-5. `ringo-release-opens-trailmap-bump`,
+5. `trailmap-pr-opens-with-the-release-pr`, `ringo-release-opens-trailmap-bump`,
    `bootstrap-publishes-without-interactive-2fa`
 
 ## Verification
@@ -111,6 +144,16 @@ GitHub and npm in every step.
 
 ## Open questions
 
-- Can Bootstrap's first publish of a new package use a granular token, given
-  that npm is restricting 2FA-bypass tokens? Or does each new package keep one
-  push-approved approval?
+1. **How does Bootstrap authenticate a new package's first publish?** npm is
+   restricting 2FA-bypass tokens. The options are one push-approved approval per
+   new package, or a granular token scoped to first publishes. Recommendation:
+   push-approved approvals, since new packages arrive a few times a week.
+   Deferred to `bootstrap-publishes-without-interactive-2fa`.
+2. **Do `rc` snapshots need cleaning up on npm?** They are immutable but
+   harmless behind a dist-tag nobody installs by default. Recommendation:
+   leave them. Deferred to `trailmap-pr-opens-with-the-release-pr`.
+
+## Changelog
+
+- 2026-12-12: initial RFC, from observing the v0.1.0-alpha0.11 release
+  (trails#11360) end to end.

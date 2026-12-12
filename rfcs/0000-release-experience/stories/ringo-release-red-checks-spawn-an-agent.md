@@ -4,7 +4,7 @@ status: ready
 updated: 2026-12-12
 rfc: "0000-release-experience"
 cluster: ringo-runner
-packages: []
+packages: [scripts]
 deps: []
 deps-rfc: []
 est-loc: 120
@@ -15,6 +15,8 @@ assignee: null
 blocked-by: null
 closed-reason: null
 ---
+
+**Repo:** ringo (btwebooks `webhook/releases.go`, `webhook/crons.go`).
 
 ## Context
 

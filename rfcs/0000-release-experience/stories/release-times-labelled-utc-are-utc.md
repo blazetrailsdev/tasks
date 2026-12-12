@@ -4,7 +4,7 @@ status: ready
 updated: 2026-12-12
 rfc: "0000-release-experience"
 cluster: run-page
-packages: []
+packages: [scripts]
 deps: []
 deps-rfc: []
 est-loc: 30
@@ -15,6 +15,8 @@ assignee: null
 blocked-by: null
 closed-reason: null
 ---
+
+**Repo:** trailmap, and its `rails/` twin where the page is shared.
 
 ## Context
 
