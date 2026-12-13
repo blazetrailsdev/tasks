@@ -1,6 +1,6 @@
 ---
 title: "chat-reveal-message-actions-menu-not-open-under-slow-frames"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

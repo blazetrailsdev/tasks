@@ -1,6 +1,6 @@
 ---
 title: "a-shard-sibling-leaves-base-configurations-empty"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null

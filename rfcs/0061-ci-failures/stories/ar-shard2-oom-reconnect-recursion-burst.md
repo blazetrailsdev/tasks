@@ -1,6 +1,6 @@
 ---
 title: "AR SQLite shard 2 OOM: leaked pools re-enter connect via checkVersion and vitest serializes pool graphs"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "bump-ledger-gate-blames-pr-for-rows-main-deleted"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

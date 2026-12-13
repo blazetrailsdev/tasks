@@ -1,6 +1,6 @@
 ---
 title: "pickMention accepts any visible matching item, as campfire's pick_mention does"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

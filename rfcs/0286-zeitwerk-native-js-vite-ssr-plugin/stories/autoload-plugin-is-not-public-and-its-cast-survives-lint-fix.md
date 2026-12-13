@@ -1,6 +1,6 @@
 ---
 title: "autoloadPlugin leaves the public exports and its config cast survives lint --fix"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

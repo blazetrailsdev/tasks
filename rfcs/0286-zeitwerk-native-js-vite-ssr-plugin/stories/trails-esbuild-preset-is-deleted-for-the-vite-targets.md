@@ -1,6 +1,6 @@
 ---
 title: "trailsEsbuildPreset is deleted now the Vite targets replace it"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

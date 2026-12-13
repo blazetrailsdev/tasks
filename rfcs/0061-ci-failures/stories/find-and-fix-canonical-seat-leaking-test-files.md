@@ -1,6 +1,6 @@
 ---
 title: "Find the AR test files that leak canonical TopLevel seats and drop the restore hook"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
