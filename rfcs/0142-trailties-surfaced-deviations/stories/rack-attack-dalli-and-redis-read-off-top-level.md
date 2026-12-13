@@ -34,7 +34,7 @@ statics of the same shape remain, though both gems already seat themselves:
   exist to write those statics.
 
 Rails reads the top-level constants
-(`vendor/rack-attack/v6.8.0/lib/rack/attack/store_proxy/dalli_proxy.rb:10,16,18,72`,
+(`vendor/rack-attack/v6.8.0/lib/rack/attack/store_proxy/dalli_proxy.rb:10,15,17,72`,
 `redis_proxy.rb:10,18,64`, `mem_cache_store_proxy.rb:10-12`). A client the
 application has loaded without going through `loadPath` is defined in Ruby
 and reads as undefined here.
