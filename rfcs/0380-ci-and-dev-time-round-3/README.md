@@ -1,7 +1,7 @@
 ---
 rfc: "0380-ci-and-dev-time-round-3"
 title: "CI and development time, round 3"
-status: draft
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 owner: "@deanmarano"
