@@ -1,7 +1,7 @@
 ---
 title: "The operator subscribes to release pushes, and ringo's events reach them"
-status: ready
-updated: 2026-12-12
+status: in-progress
+updated: 2026-12-13
 rfc: "0378-release-experience"
 cluster: release-push
 packages: [web-push]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#272
+claim: "2026-12-13T15:31:02Z"
+assignee: "release-push-subscriptions"
 blocked-by: null
 closed-reason: null
 ---

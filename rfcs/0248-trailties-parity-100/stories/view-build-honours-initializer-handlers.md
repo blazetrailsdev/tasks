@@ -1,6 +1,6 @@
 ---
 title: "View build pipeline ignores template handlers registered in initializers"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null

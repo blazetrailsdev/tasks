@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-application-unstarted-files-rest"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null

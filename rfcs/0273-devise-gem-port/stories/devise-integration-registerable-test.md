@@ -1,6 +1,6 @@
 ---
 title: "devise-integration-registerable-test"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null

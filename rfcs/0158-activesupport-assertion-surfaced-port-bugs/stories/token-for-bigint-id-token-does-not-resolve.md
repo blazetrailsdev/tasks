@@ -1,7 +1,7 @@
 ---
 title: "token-for-bigint-id-token-does-not-resolve"
-status: ready
-updated: 2026-12-08
+status: claimed
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T15:06:04Z"
+assignee: "index-by-integer-like-string-keys-keep-order"
 blocked-by: null
 closed-reason: null
 ---
