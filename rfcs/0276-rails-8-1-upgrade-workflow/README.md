@@ -199,10 +199,15 @@ pg, zeitwerk and others to the 8.0.5.2 lock). This RFC follows that
 precedent: `size-and-sequence-the-8-1-dependent-source-bumps` dry-runs each
 source above, asks the owner whether any stops short of the 8.1 lock, and
 files one story per source that moves, smallest first. The gemspec-forced
-three are decided there too: `json` needs no source (ruby-compat's JSON);
-`benchmark`'s removal is a ledger row the burn-down retires; and whether
-`action_text-trix` is a vendored source or the npm `trix` package is its
-question for the owner. The RFC closes only when those stories are done or
+three are decided: `json` needs no source (ruby-compat's JSON);
+`benchmark`'s removal is a ledger row the burn-down retires; and
+`action_text-trix` is not vendored, because RFC 0219's owner decision already
+takes Trix from npm.
+
+The owner ruled on 2026-12-12, with the dry-run reports in hand, that no source
+stops short of the 8.1 lock. All seventeen target tags match the lock, solid_cache
+1.0.10 (v1.0.9) included. One `bump-*` story per source is filed, mail's split
+into a pin floor, a ledgered flip and a burn-down. The RFC closes only when those stories are done or
 closed with a reason.
 
 ### 4. Version numbers and the first release
@@ -249,9 +254,8 @@ closed with a reason.
 
 ## Open questions
 
-1. **Dependent sources.** Whether each lock-moved gem moves to the 8.1 lock's
-   version, and trix's form, are asked by
-   `size-and-sequence-the-8-1-dependent-source-bumps`.
+1. **Dependent sources.** Settled: every lock-moved gem moves to the 8.1
+   lock's version (owner, 2026-12-12), and Trix comes from npm (RFC 0219).
 2. **Version scheme.** (b), per § 4. Owner to rule.
 3. **Release timing.** First public release after this bump closes. Owner to
    rule.
@@ -261,3 +265,5 @@ closed with a reason.
 - 2026-12-04: initial RFC, from RFC 0191's closing story
   (`write-the-retrospective-and-scope-the-rails-8-1-upgrade`), with the
   `v8.0.5.2` → `v8.1.4.1` dry run.
+- 2026-12-13: § 3 and open question 1 record the dependent-source ruling and
+  Trix's form.
