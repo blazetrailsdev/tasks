@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 Follow-up to `main-lint-drift-redundant-casts-and-unused-disables`, which cleared its 20 named
-files and the framework packages. A per-package `pnpm exec eslint` run at `dacef3922d` still
+files. A per-package `pnpm exec eslint` run at `dacef3922d` still
 reports `@typescript-eslint/no-unnecessary-type-assertion` in these files. They were left out for
 PR size: `redis/lib/distributed.ts` alone is about 200 changed lines.
 
@@ -30,6 +30,12 @@ PR size: `redis/lib/distributed.ts` alone is about 200 changed lines.
 - `packages/listen/lib/event/{processor,queue}.ts`, `lib/monotonic-time.ts`
 - `packages/parity/lib/api-compare/baseline-json.ts`, `lib/config.ts`, `test/api-compare/{baseline-json,scoped-dep-packages}.test.ts`, `test/package-summary.test.ts`
 - `packages/solid-queue/lib/processes/supervised.ts`
+
+- `packages/activesupport/lib/core-ext/range/compare-range.ts` (2), `lib/cache/{redis-cache-store,serializer-with-fallback}.ts`, `lib/messages/serializer-with-fallback.ts`
+- `packages/activerecord/lib/connection-adapters/abstract-mysql-adapter.ts`, `lib/relation/predicate-builder/association-query-value.ts`, `test/cases/associations/deprecation.test.ts`, `test/models/bulb.ts`
+- `packages/actionpack/lib/action-controller/{api,base}.ts`, `packages/actionview/lib/base.ts`, `packages/activejob/lib/base.ts`, `packages/actionmailer/lib/rescuable.ts`
+- `packages/actionpack/test/action-controller/controller/parameters/parameters-permit.test.ts`, `test/action-dispatch/dispatch/routing/custom-url-helpers.test.ts` (unused `eslint-disable`)
+- `packages/actioncable/lib/subscription-adapter/redis.ts`, `test/subscription-adapter/redis.test.ts`, `packages/browser-runtime/lib/expo-sqlite-sqljs.ts`
 
 `eslint --fix` on all of them was tried and typechecks, with one exception:
 `connection-pool.test.ts:31` needs its destructuring annotated
