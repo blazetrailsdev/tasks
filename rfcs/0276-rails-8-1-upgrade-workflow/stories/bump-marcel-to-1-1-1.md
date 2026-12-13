@@ -1,6 +1,6 @@
 ---
 title: "bump-marcel-to-1-1-1"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11402
 claim: "2026-12-13T16:21:23Z"
 assignee: "bump-marcel-to-1-1-1"
 blocked-by: null

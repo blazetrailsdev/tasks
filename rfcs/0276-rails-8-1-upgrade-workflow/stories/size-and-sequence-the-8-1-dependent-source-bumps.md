@@ -1,6 +1,6 @@
 ---
 title: "Size and sequence the dependent-source bumps the Rails 8.1.4.1 lock and gemspecs move"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: post-flip
@@ -9,7 +9,7 @@ deps: [flip-the-rails-ref-to-v8-1-4-1]
 deps-rfc: []
 est-loc: 0
 priority: null
-pr: null
+pr: trails#11402
 claim: "2026-12-13T16:21:23Z"
 assignee: "bump-marcel-to-1-1-1"
 blocked-by: null
