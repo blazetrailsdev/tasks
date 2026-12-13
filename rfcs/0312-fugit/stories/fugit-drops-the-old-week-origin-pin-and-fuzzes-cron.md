@@ -5,7 +5,8 @@ updated: 2026-12-13
 rfc: "0312-fugit"
 cluster: null
 packages: []
-deps: []
+deps:
+  - bump-fugit-to-1-12-1
 deps-rfc: []
 est-loc: 30
 priority: null
