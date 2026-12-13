@@ -1,6 +1,6 @@
 ---
 title: "main carries redundant type assertions and unused eslint-disable lines that full-tree lint --fix rewrites"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

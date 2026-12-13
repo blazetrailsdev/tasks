@@ -1,6 +1,6 @@
 ---
 title: "bump-solid-cache-to-1-0-10"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11400
 claim: "2026-12-13T15:30:18Z"
 assignee: "bump-date-to-3-5-1"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "fileutils-sync-ln-sr-and-ln-s-relative"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

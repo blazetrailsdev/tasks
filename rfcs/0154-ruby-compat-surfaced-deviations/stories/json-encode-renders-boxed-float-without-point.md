@@ -1,6 +1,6 @@
 ---
 title: "ActiveSupport::JSON renders a whole-valued Float as 1, not 1.0"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "FileUtils.cp_r and ln_s are unported; thor specs use copyEntry / File.symlink"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null

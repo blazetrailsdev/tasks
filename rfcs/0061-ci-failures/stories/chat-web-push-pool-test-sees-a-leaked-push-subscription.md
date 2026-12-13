@@ -1,6 +1,6 @@
 ---
 title: "Chat Tests: WebPush::PoolTest sees one push subscription too many"
-status: draft
+status: in-progress
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11401
+claim: "2026-12-13T18:20:52Z"
+assignee: "chat-web-push-pool-test-sees-a-leaked-push-subscription"
 blocked-by: null
 closed-reason: null
 ---

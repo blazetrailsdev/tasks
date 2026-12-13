@@ -1,6 +1,6 @@
 ---
 title: "secure-random-no-host-random-source-outside-node"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
