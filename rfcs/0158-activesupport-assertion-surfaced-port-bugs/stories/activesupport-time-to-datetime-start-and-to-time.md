@@ -5,8 +5,7 @@ updated: 2026-09-24
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
-deps:
-  - date-parse-returns-temporal-not-the-owned-date-class
+deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
