@@ -1,6 +1,6 @@
 ---
 title: "AR SQLite shard 2 OOM: leaked pools re-enter connect via checkVersion and vitest serializes pool graphs"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11392
 claim: "2026-12-13T02:19:58Z"
 assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null

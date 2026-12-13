@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-add-comment-errors-timeout-flake"
-status: claimed
+status: ready
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-13T02:19:58Z"
-assignee: "adapter-lock-fallback-thread-arm-and-overlap"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

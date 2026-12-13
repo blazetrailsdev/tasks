@@ -1,7 +1,7 @@
 ---
 title: "a-shard-sibling-leaves-base-configurations-empty"
-status: draft
-updated: 2026-12-12
+status: in-progress
+updated: 2026-12-13
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11392
+claim: "2026-12-13T04:25:49Z"
+assignee: "a-shard-sibling-leaves-base-configurations-empty"
 blocked-by: null
 closed-reason: null
 ---

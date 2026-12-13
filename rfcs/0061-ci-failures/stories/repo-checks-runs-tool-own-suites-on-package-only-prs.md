@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks runs only its tree-reading suites on a package-only PR"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11391
 claim: "2026-12-13T03:00:37Z"
 assignee: "repo-checks-runs-tool-own-suites-on-package-only-prs"
 blocked-by: null

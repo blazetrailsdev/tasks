@@ -1,6 +1,6 @@
 ---
 title: "cache-build-key-misses-lib-sources-stale-dist"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
+pr: trails#11391
 claim: "2026-12-13T03:00:37Z"
 assignee: "repo-checks-runs-tool-own-suites-on-package-only-prs"
 blocked-by: null
