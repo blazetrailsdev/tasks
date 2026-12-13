@@ -991,8 +991,10 @@ glob and the walk alike.
   to externalize is evaluated twice, and so is application code the loader
   imports outside the runner. Both happened in the spike, and the second
   still answered 200. The plugin's boot-time identity check is the guard.
-- **No type check runs by default in development.** The `types:` process
-  did. See open question 8.
+- **No type check runs in server mode.** The default app keeps its `types:`
+  process in `Procfile.dev`; a server-mode app has none, and runs
+  `bin/trails build --watch` by hand or relies on the editor. See open
+  question 8.
 - **Reversal churn.** `procfile-dev-written-by-an-install-step-not-app-generator-bin`
   and `chatter-example-typechecks-clean` (RFC 0142, draft) edit files this
   RFC deletes. A ruling on open question 1 should settle them first.
