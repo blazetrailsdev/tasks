@@ -5,7 +5,8 @@ updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
-deps: []
+deps:
+  - pin-mail-2-8-1-floor-before-the-bump
 deps-rfc: []
 est-loc: 900
 priority: null
