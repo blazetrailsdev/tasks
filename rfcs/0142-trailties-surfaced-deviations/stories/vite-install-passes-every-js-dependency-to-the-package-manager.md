@@ -5,7 +5,8 @@ updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
-deps: []
+deps:
+  - toolchain-moves-to-vitest-5-and-vite-8
 deps-rfc: []
 est-loc: 40
 priority: null
