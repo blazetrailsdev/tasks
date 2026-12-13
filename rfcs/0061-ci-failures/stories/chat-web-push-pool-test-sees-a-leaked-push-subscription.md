@@ -25,10 +25,10 @@ The Chat Tests lane fails in `examples/chat/test/lib/web-push/pool.test.ts`, ide
 
 Both see exactly one `push_subscriptions` row more than `examples/chat/test/fixtures/push/subscriptions.yml` holds, for a user with no unread rooms. The lane was skipped on the `main` runs checked (49125459272, 49125420768, 49117466406), so `main` being green does not show it passing. #11396 edits a workflow file, which makes every lane run.
 
-Suspected cause, not reproduced: `Users::PushSubscriptionsControllerForeignWriteTest` (`examples/chat/test/controllers/users/push-subscriptions-controller.test.ts:271-330`) sets `useTransactionalTests = false`, inserts a subscription for `david` through a second SQLite connection, and its `afterEach` only restores mocks. The committed row (`https://fcm.googleapis.com/fcm/send/foreign`) fits the extra one. That file runs before `pool.test.ts` in the same job. Still to explain: why the next file's fixture load does not clear the row.
+Cause, reproduced: `packages/trailties/lib/test-help.ts` loaded `active_job/test_case` before it included `TestFixtures` into `ActiveSupport::TestCase` (since trails#11389). `ActiveJob::TestHelper#before_setup`'s `super` was seated on `ActionCable::TestHelper`, which turbo had already included, so chat's `ActiveJob::TestCase` subclasses loaded no fixtures and read the rows earlier files had committed. `user.test.ts:112` fails the same way, with one `sessions` row too many. The extra subscription is the one `Users::PushSubscriptionsControllerForeignWriteTest` commits (`push-subscriptions-controller.test.ts:271-330`).
 
 ## Acceptance criteria
 
 - The extra row's origin is confirmed by running the two files in the job's order.
-- No row written by a non-transactional chat test is visible to a later test file.
+- Every chat test case loads its fixtures, so a row an earlier file committed to a fixture table is cleared first. Tables with no fixtures (`bans`, `active_storage_*`) keep such rows, as they do in Rails.
 - `pnpm test` in `examples/chat` passes, with `pool.test.ts` unchanged.
