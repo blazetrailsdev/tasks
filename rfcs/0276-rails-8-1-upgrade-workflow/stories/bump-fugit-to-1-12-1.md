@@ -5,7 +5,8 @@ updated: 2026-12-12
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
-deps: []
+deps:
+  - bump-et-orbi-to-1-4-0
 deps-rfc: []
 est-loc: 250
 priority: null
