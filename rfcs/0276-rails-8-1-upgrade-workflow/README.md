@@ -255,7 +255,7 @@ closed with a reason.
 ## Open questions
 
 1. **Dependent sources.** Settled: every lock-moved gem moves to the 8.1
-   lock's version (owner, 2026-12-12), and Trix comes from npm (RFC 0219).
+   lock's version (owner, 2026-12-12), and Trix comes from npm (RFC 0219; confirmed by the owner, 2026-12-13).
 2. **Version scheme.** (b), per § 4. Owner to rule.
 3. **Release timing.** First public release after this bump closes. Owner to
    rule.
