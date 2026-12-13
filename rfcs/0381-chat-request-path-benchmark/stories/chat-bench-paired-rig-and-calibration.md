@@ -2,7 +2,7 @@
 title: "Chat bench: paired runs, the AWS rig and an A/A calibration"
 status: draft
 updated: 2026-12-13
-rfc: "0000-chat-request-path-benchmark"
+rfc: "0381-chat-request-path-benchmark"
 cluster: baseline
 packages: [examples, scripts]
 deps: [chat-bench-cable-pass, chat-bench-rails-solid-baseline]

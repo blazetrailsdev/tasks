@@ -1,5 +1,5 @@
 ---
-rfc: "0000-chat-request-path-benchmark"
+rfc: "0381-chat-request-path-benchmark"
 title: "Benchmark the chat app in place of conduit"
 status: draft
 created: 2026-12-13
@@ -14,7 +14,7 @@ clusters:
   - cutover
 ---
 
-# RFC — Benchmark the chat app in place of conduit
+# RFC 0381 — Benchmark the chat app in place of conduit
 
 ## Summary
 

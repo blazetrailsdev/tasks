@@ -2,7 +2,7 @@
 title: "Chat bench: run beside conduit in the daily and release workflows"
 status: draft
 updated: 2026-12-13
-rfc: "0000-chat-request-path-benchmark"
+rfc: "0381-chat-request-path-benchmark"
 cluster: cutover
 packages: [examples, scripts]
 deps: [chat-bench-paired-rig-and-calibration]

@@ -2,7 +2,7 @@
 title: "Chat bench: the Action Cable fan-out pass"
 status: draft
 updated: 2026-12-13
-rfc: "0000-chat-request-path-benchmark"
+rfc: "0381-chat-request-path-benchmark"
 cluster: workload
 packages: [examples, scripts]
 deps: [chat-bench-http-harness]

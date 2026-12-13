@@ -2,7 +2,7 @@
 title: "Move the release gate to chat and delete the conduit harness"
 status: draft
 updated: 2026-12-13
-rfc: "0000-chat-request-path-benchmark"
+rfc: "0381-chat-request-path-benchmark"
 cluster: cutover
 packages: [examples, scripts]
 deps: [chat-bench-daily-and-release-workflows, rebench-tail-latency-on-one-boot]
