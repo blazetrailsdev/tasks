@@ -46,3 +46,8 @@ Not started, all under `vendor/rails/v8.0.5.2/railties/test/application/`:
       `PERMANENT-SKIP:` naming a CLAUDE.md section.
 - [ ] `validating-service.test.ts`'s test is un-skipped once
       `engine-models-seated-without-invented-initializers` lands.
+
+## Where the rest went (trails#11389)
+
+`active_storage/uploads_integration_test.rb`, `bin_setup_test.rb` "bin setup output" and the
+`validating-service.test.ts` un-skip are owned by `trailties-test-application-uploads-and-bin-setup`.

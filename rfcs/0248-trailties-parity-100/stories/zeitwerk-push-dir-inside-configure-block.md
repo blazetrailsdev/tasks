@@ -26,3 +26,9 @@ In trails `Loader#pushDir` (`packages/zeitwerk/lib/loader/config.ts:24`) is asyn
 
 - [ ] Decide (operator) whether `configure` awaits an async block, or `pushDir`'s directory check becomes synchronous.
 - [ ] Port "root directories manually set by the user are honored (once)" into `packages/trailties/test/application/zeitwerk-integration.test.ts` under its Rails name.
+
+## Ruling
+
+The operator ruled on 2026-12-13 that `configure` answers its block's value and the caller awaits it;
+`pushDir` stays async. Recorded in trails `packages/trailties/CLAUDE.md`, "An async `configure` block
+is awaited by its caller (`Railtie#configure`)".

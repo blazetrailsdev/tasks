@@ -34,3 +34,11 @@ trails#10837 ported `configuration_test.rb:308`, `:321`, `:332`, `:342` (applica
 
 - [ ] Each test above ported under its Rails name in `packages/trailties/test/application/configuration.test.ts`, with lib fixes, or parked `PERMANENT-SKIP:` citing a ratified CLAUDE.md section.
 - [ ] No Miss left for those lines in `pnpm parity:test -- --package trailties`.
+
+## Where the rest went (trails#11389)
+
+- `:162` and `:203` (renders an exception on pending migration, single and multiple DBs) stay
+  skipped. `pending-migration-error-run-pending-migrations-action` (RFC 0189) owns them: its
+  acceptance criteria un-skip both.
+- "ActiveJob::Base.retry_jitter can be set by config" is `PERMANENT-SKIP`, citing CLAUDE.md,
+  "A framework's load hooks have run by the end of boot (`ActiveSupport.on_load`)".

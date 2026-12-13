@@ -34,3 +34,10 @@ A second problem sits next to it: `lib/bukkits.ts` imports `./bukkits/engine.js`
 - [ ] A single erasable shape for a generated Ruby module is decided and recorded: a namespace object that each file seats on (CLAUDE.md § "Call-time constant resolution"), or directory-as-namespace.
 - [ ] `wrapInModules` and `wrapWithNamespace` emit that shape, and the tests that pin `export namespace` text are converged to the new shape. Test names stay the same.
 - [ ] A generated `--mountable` plugin's `lib/` loads under plain `node` both through `bin/trails` (`ENGINE_PATH`) and through `test/dummy/config/boot.ts`.
+- [ ] The engine template seats `Engine` on its namespace, so `constGet(Object, "<Ns>::Engine")` resolves:
+      the scaffold test templates
+      (`packages/trailties/lib/generators/test-unit/scaffold/templates/functional_test.ts.tt`,
+      `api_functional_test.ts.tt`) read it there since trails#11389, and `engine.ts.tt` emits only
+      `export namespace`.
+- [ ] A scaffold generated inside a mountable engine type-checks and its generated tests run (moved from
+      `test-unit-scaffold-templates-use-module-namespacing`).

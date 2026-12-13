@@ -37,3 +37,9 @@ block's references to the class need the namespace too.
 - [ ] Each of the three templates wraps its class in `this.moduleNamespacing`, as the Rails template does,
       and the hand-computed namespace locals that only stood in for it are gone.
 - [ ] A scaffold generated inside a mountable engine still type-checks and its generated tests run.
+
+## Where the rest went (trails#11389)
+
+The second criterion (the generated tests run inside a mountable engine) is owned by
+`generated-module-wrap-is-not-erasable-syntax` (RFC 0142): the engine's `lib/` does not load under
+Node until that lands.
