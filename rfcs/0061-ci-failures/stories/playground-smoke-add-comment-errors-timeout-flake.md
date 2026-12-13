@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11398
 claim: "2026-12-13T15:56:06Z"
 assignee: "playground-smoke-add-comment-errors-timeout-flake"
 blocked-by: null
