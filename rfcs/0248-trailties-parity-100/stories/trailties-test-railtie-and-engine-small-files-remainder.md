@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-railtie-and-engine-small-files-remainder"
-status: claimed
+status: ready
 updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-13T02:10:15Z"
-assignee: "test-unit-scaffold-templates-use-module-namespacing"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

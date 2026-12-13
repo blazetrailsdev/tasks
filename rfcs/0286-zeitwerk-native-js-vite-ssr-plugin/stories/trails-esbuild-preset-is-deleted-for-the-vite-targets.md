@@ -1,17 +1,17 @@
 ---
 title: "trailsEsbuildPreset is deleted now the Vite targets replace it"
-status: draft
-updated: 2026-12-12
+status: in-progress
+updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
-pr: null
-claim: null
-assignee: null
+priority: 0
+pr: trails#11388
+claim: "2026-12-13T03:02:39Z"
+assignee: "trails-esbuild-preset-is-deleted-for-the-vite-targets"
 blocked-by: null
 closed-reason: null
 ---

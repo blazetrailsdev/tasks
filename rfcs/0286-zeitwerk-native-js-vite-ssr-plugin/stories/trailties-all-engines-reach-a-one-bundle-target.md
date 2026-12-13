@@ -1,7 +1,7 @@
 ---
 title: "trailties-all-engines-reach-a-one-bundle-target"
-status: ready
-updated: 2026-12-12
+status: in-progress
+updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11388
+claim: "2026-12-13T03:02:39Z"
+assignee: "trails-esbuild-preset-is-deleted-for-the-vite-targets"
 blocked-by: null
 closed-reason: null
 ---

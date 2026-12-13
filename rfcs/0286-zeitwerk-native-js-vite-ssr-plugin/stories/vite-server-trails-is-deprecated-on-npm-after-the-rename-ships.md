@@ -1,6 +1,6 @@
 ---
 title: "Publish @blazetrails/vite-plugin-trails, then deprecate @blazetrails/vite-server-trails on npm"
-status: draft
+status: blocked
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 5
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-13T03:02:39Z"
+assignee: "trails-esbuild-preset-is-deleted-for-the-vite-targets"
+blocked-by: "Waiting on the operator: pnpm release:bootstrap, then a release that publishes @blazetrails/vite-plugin-trails, then npm deprecate. The new name is 404 on npm on 2026-12-12"
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "test-unit-scaffold-templates-use-module-namespacing"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11389
 claim: "2026-12-13T02:10:15Z"
 assignee: "test-unit-scaffold-templates-use-module-namespacing"
 blocked-by: null

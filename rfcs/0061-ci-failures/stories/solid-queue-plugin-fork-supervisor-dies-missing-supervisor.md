@@ -1,7 +1,7 @@
 ---
 title: "solid-queue-plugin-fork-supervisor-dies-missing-supervisor"
-status: ready
-updated: 2026-12-11
+status: claimed
+updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T03:00:37Z"
+assignee: "repo-checks-runs-tool-own-suites-on-package-only-prs"
 blocked-by: null
 closed-reason: null
 ---

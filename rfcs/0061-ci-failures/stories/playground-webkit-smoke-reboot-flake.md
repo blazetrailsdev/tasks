@@ -1,6 +1,6 @@
 ---
 title: "playground-webkit-smoke-reboot-flake"
-status: claimed
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11169
 claim: "2026-12-13T02:19:58Z"
 assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null
