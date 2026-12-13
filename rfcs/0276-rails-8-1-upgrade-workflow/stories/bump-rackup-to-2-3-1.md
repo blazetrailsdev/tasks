@@ -1,7 +1,7 @@
 ---
 title: "bump-rackup-to-2-3-1"
-status: ready
-updated: 2026-12-12
+status: claimed
+updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T16:21:23Z"
+assignee: "bump-marcel-to-1-1-1"
 blocked-by: null
 closed-reason: null
 ---

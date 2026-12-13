@@ -1,6 +1,6 @@
 ---
 title: "indexBy keeps insertion order for integer-like string keys"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11397
 claim: "2026-12-13T15:06:04Z"
 assignee: "index-by-integer-like-string-keys-keep-order"
 blocked-by: null
