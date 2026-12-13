@@ -1,6 +1,6 @@
 ---
 title: "Split AR's web-integration tests out of the core SQL lanes so web-stack changes stop running full AR"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

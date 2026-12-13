@@ -1,7 +1,7 @@
 ---
 title: "rack-attack-dalli-proxy-uses-connection-pool-gem"
-status: ready
-updated: 2026-12-10
+status: claimed
+updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T13:50:04Z"
+assignee: "rack-attack-dalli-proxy-uses-connection-pool-gem"
 blocked-by: null
 closed-reason: null
 ---

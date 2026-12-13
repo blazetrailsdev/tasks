@@ -1,6 +1,6 @@
 ---
 title: "cache-build-key-misses-lib-sources-stale-dist"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

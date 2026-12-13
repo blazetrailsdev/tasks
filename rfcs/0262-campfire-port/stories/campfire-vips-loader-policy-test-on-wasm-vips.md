@@ -1,6 +1,6 @@
 ---
 title: "campfire-vips-loader-policy-test-on-wasm-vips"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null

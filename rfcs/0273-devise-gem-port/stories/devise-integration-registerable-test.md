@@ -1,7 +1,7 @@
 ---
 title: "devise-integration-registerable-test"
-status: ready
-updated: 2026-12-12
+status: claimed
+updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T13:46:24Z"
+assignee: "devise-integration-registerable-test"
 blocked-by: null
 closed-reason: null
 ---

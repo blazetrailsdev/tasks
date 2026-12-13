@@ -1,6 +1,6 @@
 ---
 title: "sqlite-database-tasks.trails.test leaves trails-relative-*.sqlite3 files and live connections"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
