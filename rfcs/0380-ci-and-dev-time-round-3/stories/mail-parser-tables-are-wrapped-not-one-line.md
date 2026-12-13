@@ -2,7 +2,7 @@
 title: "The generated mail parser tables are wrapped, not one line"
 status: done
 updated: 2026-12-13
-rfc: "0000-ci-and-dev-time-round-3"
+rfc: "0380-ci-and-dev-time-round-3"
 cluster: build-time
 packages: [mail, scripts]
 deps: []

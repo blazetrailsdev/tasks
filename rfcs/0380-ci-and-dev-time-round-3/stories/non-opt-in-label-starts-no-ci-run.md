@@ -2,7 +2,7 @@
 title: "A label that changes nothing in CI starts no CI run"
 status: draft
 updated: 2026-12-13
-rfc: "0000-ci-and-dev-time-round-3"
+rfc: "0380-ci-and-dev-time-round-3"
 cluster: duplicate-runs
 packages: [scripts]
 deps: []

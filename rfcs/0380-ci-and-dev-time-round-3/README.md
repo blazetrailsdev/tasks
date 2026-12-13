@@ -1,5 +1,5 @@
 ---
-rfc: "0000-ci-and-dev-time-round-3"
+rfc: "0380-ci-and-dev-time-round-3"
 title: "CI and development time, round 3"
 status: draft
 created: 2026-12-13
@@ -22,9 +22,7 @@ related-rfcs:
   - "0285-parity-rearchitecture"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` assigns the number. -->
-
-# RFC — CI and development time, round 3
+# RFC 0380 — CI and development time, round 3
 
 ## Summary
 
