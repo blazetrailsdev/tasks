@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-13
 rfc: "0000-ci-and-dev-time-round-3"
 cluster: build-time
-packages: []
+packages: [scripts]
 deps: []
 deps-rfc: []
 est-loc: 80
@@ -18,8 +18,9 @@ closed-reason: null
 
 ## Context
 
-`package.json:8` (`build`) runs `tsc --build`, then 14 `build:templates` steps
-and two data steps (`mail build:values`, `mini-mime build:db`), joined by `&&`.
+`package.json:8` (`build`) runs tzinfo's `build:data`, `tsc --build`, 14
+`build:templates` steps and two data steps (`mail build:values`,
+`mini-mime build:db`), in that order, joined by `&&`.
 In sampled PR build logs the template steps add a median 31–37s, and they run
 even when the build cache hits. `main` averaged about 31 `pnpm build` steps per
 run in the week of Dec 7.

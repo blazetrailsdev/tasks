@@ -53,7 +53,7 @@ Options:
 
 - [ ] Adding `init-review`, `reviewed` or `finished` starts no CI lane.
 - [ ] Adding each opt-in label (`OPT_IN_LABELS` in
-      `scripts/ci-suite-coverage.test.ts`) still runs its suite on the current
+      `scripts/ci/plan.mjs`) still runs its suite on the current
       commit and still gates the merge where it does today.
 - [ ] No path posts a passing `CI` check without its lanes having run. The PR
       shows this on a real PR for both kinds of label.

@@ -1,6 +1,6 @@
 ---
 title: "The generated mail parser tables are wrapped, not one line"
-status: draft
+status: done
 updated: 2026-12-13
 rfc: "0000-ci-and-dev-time-round-3"
 cluster: build-time
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
+pr: trails#11403
 claim: null
 assignee: null
 blocked-by: null
@@ -25,12 +25,12 @@ machine). Wrapping the lines, or turning source maps off, removes nearly all of
 it, so the cost is in emitting source maps for very long lines. It reaches every
 CI job that misses the build cache and every new worktree.
 
-Implemented by trails#11403, open as a draft when this story was filed. There,
+Shipped in trails#11403, merged 2026-12-13 while this RFC was in review. There,
 compiling the package alone went from 109.7s to 3.5s.
 
 ## Acceptance criteria
 
-- [ ] The generator breaks a table over several lines, and
+- [x] The generator breaks a table over several lines, and
       `pnpm mail:parsers --check` is green.
-- [ ] The tables hold the same values as before.
-- [ ] `tsc` emits `packages/mail` in under 5s from cold.
+- [x] The tables hold the same values as before.
+- [x] `tsc` emits `packages/mail` in under 5s from cold.

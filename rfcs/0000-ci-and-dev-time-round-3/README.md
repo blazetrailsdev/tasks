@@ -95,7 +95,7 @@ Four clusters. The first two and the last cut minutes per run. Only
 
 ## Rollout
 
-1. `mail-parser-tables-are-wrapped-not-one-line`,
+1. `mail-parser-tables-are-wrapped-not-one-line` (done, trails#11403),
    `non-opt-in-label-starts-no-ci-run` and
    `root-build-runs-template-steps-concurrently`. Independent of each other.
 2. `trace-ci-runs-where-several-lanes-fail` and
