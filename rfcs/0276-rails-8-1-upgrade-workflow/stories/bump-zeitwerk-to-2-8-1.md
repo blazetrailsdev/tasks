@@ -1,5 +1,5 @@
 ---
-title: "bump-zeitwerk-to-2-8-1"
+title: "Bump zeitwerk to 2.8.1"
 status: draft
 updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 900
 priority: null
 pr: null
 claim: null
