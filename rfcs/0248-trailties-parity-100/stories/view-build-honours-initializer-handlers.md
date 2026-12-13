@@ -1,7 +1,7 @@
 ---
 title: "View build pipeline ignores template handlers registered in initializers"
-status: ready
-updated: 2026-12-04
+status: claimed
+updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T02:10:15Z"
+assignee: "test-unit-scaffold-templates-use-module-namespacing"
 blocked-by: null
 closed-reason: null
 ---

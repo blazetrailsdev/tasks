@@ -1,7 +1,7 @@
 ---
 title: "pickMention accepts any visible matching item, as campfire's pick_mention does"
-status: draft
-updated: 2026-12-12
+status: claimed
+updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 15
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T02:19:58Z"
+assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null
 closed-reason: null
 ---

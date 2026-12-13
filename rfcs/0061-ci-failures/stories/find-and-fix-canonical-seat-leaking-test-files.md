@@ -1,7 +1,7 @@
 ---
 title: "Find the AR test files that leak canonical TopLevel seats and drop the restore hook"
-status: ready
-updated: 2026-12-11
+status: claimed
+updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T02:19:58Z"
+assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "multi-dbs: db:prepare missing-database test flakes on db:drop:primary (PG 'accessed by other users')"
-status: draft
-updated: 2026-12-12
+status: claimed
+updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T02:19:58Z"
+assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null
 closed-reason: null
 ---

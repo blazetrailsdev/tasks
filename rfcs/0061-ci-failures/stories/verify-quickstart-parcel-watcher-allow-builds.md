@@ -1,7 +1,7 @@
 ---
 title: "Verify nightly Quickstart is green after the @parcel/watcher allowBuilds fix"
-status: draft
-updated: 2026-12-12
+status: done
+updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11366
+claim: "2026-12-13T02:19:58Z"
+assignee: "adapter-lock-fallback-thread-arm-and-overlap"
 blocked-by: null
 closed-reason: null
 ---
