@@ -33,6 +33,12 @@ that include it do this:
   `initializers`, `middleware`, `rake`, `restart`, `routes`, `stats`,
   `unused-routes`
 
+`test/application/action-controller-test-case-integration.test.ts:139` registers
+`WithExecutorIntegrationTest` and `WithoutExecutorIntegrationTest`, but nests
+both under an unregistered outer `describe`. `autorun.ts`'s `describe` takes the
+parent's class over the registered one (`stackLast || specType(suite.name)`), so
+both tests also run with `ISOLATION_TEST` unset.
+
 `watcher.test.ts` fails once registered, because it then boots in development:
 see `file-watcher-readers-cannot-build-evented-checker`, which must land before
 that one file is registered. Found in review of trails#11386.
