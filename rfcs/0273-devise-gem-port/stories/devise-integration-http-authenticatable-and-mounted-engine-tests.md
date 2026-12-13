@@ -1,6 +1,6 @@
 ---
 title: "devise-integration-http-authenticatable-and-mounted-engine-tests"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null

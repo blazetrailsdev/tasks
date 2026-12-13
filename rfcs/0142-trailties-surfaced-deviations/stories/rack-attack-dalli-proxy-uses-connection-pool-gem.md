@@ -1,6 +1,6 @@
 ---
 title: "rack-attack-dalli-proxy-uses-connection-pool-gem"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11393
 claim: "2026-12-13T13:50:04Z"
 assignee: "rack-attack-dalli-proxy-uses-connection-pool-gem"
 blocked-by: null

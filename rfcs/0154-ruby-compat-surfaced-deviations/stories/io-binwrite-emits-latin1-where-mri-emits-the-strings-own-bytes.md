@@ -1,7 +1,7 @@
 ---
 title: "io-binwrite-emits-latin1-where-mri-emits-the-strings-own-bytes"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T14:30:11Z"
+assignee: "fileutils-cp-r-and-ln-s-unported"
 blocked-by: null
 closed-reason: null
 ---

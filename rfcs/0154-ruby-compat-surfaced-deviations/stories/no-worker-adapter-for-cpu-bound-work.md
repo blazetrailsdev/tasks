@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat has no worker adapter, so synchronous CPU work blocks every request"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: [ruby-compat]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T14:30:11Z"
+assignee: "fileutils-cp-r-and-ln-s-unported"
 blocked-by: null
 closed-reason: null
 ---
