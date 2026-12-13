@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-rake-multi-dbs-part-5"
-status: ready
+status: claimed
 updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T21:21:00Z"
+assignee: "trailties-test-railtie-and-engine-small-files-remainder"
 blocked-by: null
 closed-reason: null
 ---

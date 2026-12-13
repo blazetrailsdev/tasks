@@ -1,6 +1,6 @@
 ---
 title: "generated-layout-type-checks-with-vite-tag-helpers"
-status: draft
+status: in-progress
 updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11404
+claim: "2026-12-13T21:55:57Z"
+assignee: "generated-layout-type-checks-with-vite-tag-helpers"
 blocked-by: null
 closed-reason: null
 ---

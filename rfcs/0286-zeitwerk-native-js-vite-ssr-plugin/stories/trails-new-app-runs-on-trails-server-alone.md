@@ -1,6 +1,6 @@
 ---
 title: "trails new can generate a server-mode app; the two-process default is unchanged"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
@@ -9,7 +9,7 @@ deps: ["vite-hot-update-drives-the-reloader", "plugin-serves-client-assets-from-
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11404
 claim: "2026-12-13T20:35:59Z"
 assignee: "trails-new-app-runs-on-trails-server-alone"
 blocked-by: null

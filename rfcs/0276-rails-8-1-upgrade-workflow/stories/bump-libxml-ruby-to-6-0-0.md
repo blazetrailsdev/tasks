@@ -1,6 +1,6 @@
 ---
 title: "bump-libxml-ruby-to-6-0-0"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

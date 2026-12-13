@@ -1,6 +1,6 @@
 ---
 title: "Retake mail's pin floor on 2.8.1 before the 2.9.0 bump"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null

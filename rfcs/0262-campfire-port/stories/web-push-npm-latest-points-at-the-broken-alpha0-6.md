@@ -1,6 +1,6 @@
 ---
 title: "@blazetrails/web-push: npm latest points at alpha0.6, which cannot encrypt; the release neither moves latest nor smoke-tests a first publish"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
