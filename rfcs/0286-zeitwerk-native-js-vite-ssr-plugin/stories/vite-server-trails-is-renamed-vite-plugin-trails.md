@@ -1,7 +1,7 @@
 ---
 title: "Rename @blazetrails/vite-server-trails to @blazetrails/vite-plugin-trails, per Vite's plugin convention"
-status: in-progress
-updated: 2026-12-12
+status: done
+updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin
 packages: ["vite-trails", "trailties", "scripts"]
