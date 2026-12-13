@@ -34,3 +34,6 @@ no call to make, and most "denies X" tests have no operation to block.
 - Either `@blazetrails/image-processing`'s vips binding gains `foreignFindLoad` (and the test ports with the
   loaders wasm-vips ships, the others parked as permanent with an operator ruling), or the operator rules the
   file permanently unportable on wasm-vips.
+
+**Operator ruling, 2026-12-13.** The five tests for loaders wasm-vips lacks keep upstream's run-time skip and
+are not parked as permanent. Recorded in `packages/image-processing/CLAUDE.md`.
