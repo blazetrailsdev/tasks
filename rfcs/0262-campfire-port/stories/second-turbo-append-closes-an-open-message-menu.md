@@ -1,6 +1,6 @@
 ---
 title: "second-turbo-append-closes-an-open-message-menu"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null

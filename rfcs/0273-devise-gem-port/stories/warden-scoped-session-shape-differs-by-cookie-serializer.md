@@ -1,6 +1,6 @@
 ---
 title: "warden-scoped-session-shape-differs-by-cookie-serializer"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null

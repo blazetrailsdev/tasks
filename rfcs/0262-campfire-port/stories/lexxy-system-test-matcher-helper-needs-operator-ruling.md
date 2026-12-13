@@ -1,6 +1,6 @@
 ---
 title: "lexxy-system-test-matcher-helper-needs-operator-ruling"
-status: claimed
+status: ready
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-13T21:46:04Z"
-assignee: "campfire-script-and-performance-tests"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

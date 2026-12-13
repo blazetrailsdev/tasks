@@ -1,6 +1,6 @@
 ---
 title: "mariadb-schema-test-reads-test-db-in-a-shared-fork"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

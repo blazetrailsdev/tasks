@@ -1,6 +1,6 @@
 ---
 title: "one-bundle-targets-carry-locale-files"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

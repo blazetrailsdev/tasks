@@ -1,7 +1,7 @@
 ---
 title: "Share app on the main site: a share domain on Cloudflare"
-status: draft
-updated: 2026-12-12
+status: blocked
+updated: 2026-12-13
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-13T22:36:05Z"
+assignee: "playground-popout-button-says-this-browser-only"
+blocked-by: "Operator action: pick a SHARE_DOMAIN that hosts nothing else, put its zone on Cloudflare with a proxied wildcard DNS record and certificate, give CLOUDFLARE_API_TOKEN Workers Routes edit on it, set vars.SHARE_DOMAIN and submit it to the Public Suffix List (steps in packages/website/playground/README.md). No code is left; a live share check follows."
 closed-reason: null
 ---
 

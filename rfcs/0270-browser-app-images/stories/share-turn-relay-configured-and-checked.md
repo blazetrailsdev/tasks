@@ -1,7 +1,7 @@
 ---
 title: "Configure Cloudflare TURN for shares and check a relayed connection"
-status: draft
-updated: 2026-12-12
+status: blocked
+updated: 2026-12-13
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["website"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-13T22:36:05Z"
+assignee: "playground-popout-button-says-this-browser-only"
+blocked-by: "Operator action: create a Cloudflare TURN key and add TURN_KEY_ID and TURN_KEY_API_TOKEN as repo secrets (neither exists on 2026-12-13), then run the Share signaling workflow. The live /ice and iceTransportPolicy relay checks need them."
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "devise-integration-http-authenticatable-and-mounted-engine-tests"
-status: ready
+status: done
 updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11405
+claim: "2026-12-13T22:11:06Z"
+assignee: "devise-integration-http-authenticatable-and-mounted-engine-tests"
 blocked-by: null
 closed-reason: null
 ---

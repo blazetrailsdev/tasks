@@ -1,6 +1,6 @@
 ---
 title: "solid-queue: install templates match the gem's queue.yml and recurring.yml"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "wasm-vips-loads-in-a-one-bundle-target"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

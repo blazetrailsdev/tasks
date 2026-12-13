@@ -1,7 +1,7 @@
 ---
 title: "Load trailties test-help before the orm file, as devise's test_helper.rb does"
-status: draft
-updated: 2026-12-12
+status: ready
+updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []

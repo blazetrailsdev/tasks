@@ -1,6 +1,6 @@
 ---
 title: "Playground: a tree re-render can lose a file click, so Delete removes the previously open file"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "npm owner: allow dist-tag on every Trusted Publisher, and deprecate web-push alpha0.6"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null

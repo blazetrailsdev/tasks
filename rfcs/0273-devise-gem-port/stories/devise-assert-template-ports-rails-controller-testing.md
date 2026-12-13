@@ -1,7 +1,7 @@
 ---
 title: "Port rails-controller-testing's assert_template and drop devise's two template recorders"
-status: draft
-updated: 2026-12-12
+status: ready
+updated: 2026-12-13
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []

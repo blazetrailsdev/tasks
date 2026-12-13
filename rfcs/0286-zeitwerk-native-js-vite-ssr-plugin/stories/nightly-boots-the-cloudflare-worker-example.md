@@ -1,7 +1,7 @@
 ---
 title: "The nightly boots the cloudflare-worker example in workerd"
-status: draft
-updated: 2026-12-12
+status: ready
+updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
 packages: []

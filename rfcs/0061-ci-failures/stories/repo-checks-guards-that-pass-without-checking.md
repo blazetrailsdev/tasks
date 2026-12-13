@@ -1,6 +1,6 @@
 ---
 title: "repo-checks-guards-that-pass-without-checking"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

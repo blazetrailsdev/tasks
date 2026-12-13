@@ -1,7 +1,7 @@
 ---
 title: "bin/vite deadlocks: vite-assets and vite-trails cli.js import each other under top-level await"
-status: draft
-updated: 2026-11-17
+status: in-progress
+updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: ["vite-assets", "vite-trails"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11404
+claim: "2026-12-13T22:54:49Z"
+assignee: "vite-assets-cli-import-cycle-deadlocks-bin-vite"
 blocked-by: null
 closed-reason: null
 ---
