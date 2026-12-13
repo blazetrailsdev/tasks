@@ -5,7 +5,8 @@ updated: 2026-12-13
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - generated-plugin-bin-trails-cannot-boot
 deps-rfc: []
 est-loc: null
 priority: null
