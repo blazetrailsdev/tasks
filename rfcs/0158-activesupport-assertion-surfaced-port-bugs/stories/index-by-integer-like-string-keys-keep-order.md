@@ -1,6 +1,6 @@
 ---
 title: "indexBy keeps insertion order for integer-like string keys"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null

@@ -1,14 +1,14 @@
 ---
 title: "Redis::Distributed#initialize calls add_node with Rails' names"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 30
-priority: null
+priority: 110
 pr: null
 claim: null
 assignee: null

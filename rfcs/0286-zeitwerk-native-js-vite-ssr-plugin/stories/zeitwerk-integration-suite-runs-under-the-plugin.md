@@ -1,7 +1,7 @@
 ---
 title: "The Rails-facing autoloader API is held under the plugin by the zeitwerk-integration suite"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T20:35:59Z"
+assignee: "trails-new-app-runs-on-trails-server-alone"
 blocked-by: null
 closed-reason: null
 ---

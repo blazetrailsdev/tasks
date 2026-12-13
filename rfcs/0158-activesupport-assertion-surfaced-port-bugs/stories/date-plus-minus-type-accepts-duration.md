@@ -1,14 +1,14 @@
 ---
 title: "Date#plus/minus declare the Duration arm (TS2394 against @blazetrails/date)"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 40
-priority: null
+priority: 60
 pr: null
 claim: null
 assignee: null

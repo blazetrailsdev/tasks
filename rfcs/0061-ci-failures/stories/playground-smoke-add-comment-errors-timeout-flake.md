@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-add-comment-errors-timeout-flake"
-status: claimed
+status: blocked
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11398
 claim: "2026-12-13T15:56:06Z"
 assignee: "playground-smoke-add-comment-errors-timeout-flake"
-blocked-by: null
+blocked-by: "Waiting on the next CI occurrence of the hang. trails#11398 makes a hung chromium smoke print its main-thread stack ('its main thread was running') and keep the trace; cause still unknown. Not reproduced in 905 CI loops of the failing window, 60 full CI passes (30 of each mode) or ~490 local boots: do not repeat the soak, start from that stack. Numbers are in the trails#11398 body."
 closed-reason: null
 ---
 

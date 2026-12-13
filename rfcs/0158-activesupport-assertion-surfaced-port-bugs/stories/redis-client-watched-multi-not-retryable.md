@@ -1,14 +1,14 @@
 ---
 title: "redis: run Client#multi's watched arm without reconnecting, and unwatch on early return"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: ["activesupport"]
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 120
 pr: null
 claim: null
 assignee: null

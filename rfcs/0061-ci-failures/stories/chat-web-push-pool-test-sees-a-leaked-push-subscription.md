@@ -1,6 +1,6 @@
 ---
 title: "Chat Tests: WebPush::PoolTest sees one push subscription too many"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,14 +1,14 @@
 ---
 title: "dalli: enroll in the parity gates redis is enrolled in"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
+priority: 100
 pr: null
 claim: null
 assignee: null

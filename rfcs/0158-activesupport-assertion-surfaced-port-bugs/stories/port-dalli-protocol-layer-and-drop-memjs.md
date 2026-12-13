@@ -1,7 +1,7 @@
 ---
 title: "Port dalli's protocol layer and drop memjs"
-status: draft
-updated: 2026-12-10
+status: blocked
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Operator decision: the 2026-12-10 ruling quoted in the body kept dalli's protocol layer out of the port, as it did redis-client. Unblock when the operator approves porting Protocol::Meta and the socket layer. Still live on origin/main: packages/dalli/package.json depends on memjs, and unix-socket servers raise NotImplementedError. Needs splitting before claiming (est-loc null)."
 closed-reason: null
 ---
 

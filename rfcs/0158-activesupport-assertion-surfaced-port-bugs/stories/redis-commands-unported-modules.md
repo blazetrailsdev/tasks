@@ -1,14 +1,14 @@
 ---
 title: "redis: port the unported command modules (bitmaps, geo, streams, json and others)"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: ["activesupport"]
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 160
 pr: null
 claim: null
 assignee: null

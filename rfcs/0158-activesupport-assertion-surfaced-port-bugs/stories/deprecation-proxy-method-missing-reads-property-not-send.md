@@ -1,14 +1,14 @@
 ---
 title: "DeprecationProxy#method_missing reads a property instead of __send__"
-status: draft
-updated: 2026-12-11
+status: ready
+updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 40
-priority: null
+priority: 50
 pr: null
 claim: null
 assignee: null

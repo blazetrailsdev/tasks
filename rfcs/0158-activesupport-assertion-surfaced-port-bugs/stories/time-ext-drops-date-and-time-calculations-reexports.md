@@ -1,6 +1,6 @@
 ---
 title: "time-ext.ts re-exports DateAndTime::Calculations as JS-Date boundary helpers they no longer are"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
