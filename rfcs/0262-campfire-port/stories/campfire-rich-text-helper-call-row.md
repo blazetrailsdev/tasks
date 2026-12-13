@@ -1,7 +1,7 @@
 ---
 title: "Campfire: converge RichTextHelper's call-mismatch baseline row"
-status: in-progress
-updated: 2026-12-12
+status: done
+updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

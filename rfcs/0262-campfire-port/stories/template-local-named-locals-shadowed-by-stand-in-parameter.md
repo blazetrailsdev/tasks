@@ -1,7 +1,7 @@
 ---
 title: "template-local-named-locals-shadowed-by-stand-in-parameter"
-status: in-progress
-updated: 2026-12-12
+status: done
+updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
 packages: ["actionview", "trails-tsc"]
