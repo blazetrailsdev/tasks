@@ -1,13 +1,13 @@
 ---
-title: "lazy-url-helpers-trap-through-an-including-module"
+title: "trailties: lazy url helpers reload routes for a class that includes them through another module"
 status: draft
 updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["trailties", "ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

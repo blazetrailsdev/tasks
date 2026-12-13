@@ -1,13 +1,13 @@
 ---
-title: "solid-queue-install-templates-match-v1-7-2"
+title: "solid-queue: install templates match the gem's queue.yml and recurring.yml"
 status: draft
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
-packages: []
+packages: ["solid-queue"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null

@@ -1,13 +1,13 @@
 ---
-title: "include-reseats-a-method-already-in-the-ancestry-and-super-cycles"
+title: "ruby-compat: include() skips a module already in the ancestry, so super cannot cycle"
 status: draft
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
