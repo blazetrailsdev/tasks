@@ -1,0 +1,118 @@
+---
+rfc: "0000-chat-request-path-benchmark"
+title: "Benchmark the chat app in place of conduit"
+status: draft
+created: 2026-12-13
+updated: 2026-12-13
+owner: "@deanmarano"
+packages:
+  - "examples"
+  - "scripts"
+clusters:
+  - workload
+  - baseline
+  - cutover
+---
+
+# RFC — Benchmark the chat app in place of conduit
+
+## Summary
+
+Make `examples/chat`, the Campfire port from RFC 0262, the app trails' performance
+is measured on, and retire the conduit harness. The chat benchmark has two
+passes, an HTTP mix and an Action Cable fan-out, and compares trails with
+upstream Campfire running on the Solid stack. Both benchmarks run side by side
+for two weeks before the conduit harness is deleted.
+
+## Motivation
+
+`examples/conduit` is an API app: JSON over HTTP, three models, one SQLite file.
+RFCs 0241 and 0271 brought its CPU per request to Rails' level (1,185 µs against
+1,193 µs, `scripts/bench/conduit/README.md`). It never renders a view and never
+opens a WebSocket, so it cannot show what those cost, and RFC 0375 lists rendered
+views as needing a separate RFC.
+
+The chat app exercises Action View, Action Text, fragment caching, Turbo Streams,
+Action Cable, Active Job and Active Storage, and upstream is a real Rails app to
+compare with.
+
+Today conduit drives:
+
+- `.github/workflows/perf.yml`: the daily run, appended to `perf/history.jsonl` on the `perf-data` branch.
+- `.github/workflows/release-perf.yml`: on each `v*` tag, an allocation gate on a hosted runner and paired rounds on an AWS rig.
+- `scripts/bench/conduit/`: the harness, profilers, paired runner and rig scripts.
+
+## Design
+
+### Two passes
+
+- **HTTP mix.** k6 drives the room page, message paging, posting a message and
+  search. It reports what conduit reports: CPU, allocated bytes and promoted bytes
+  per request, p95, p99 and RSS.
+- **Cable.** Based on Campfire's `test/performance/chatter.js`: many `/cable`
+  sockets subscribe, then messages are posted. It reports delivery latency,
+  delivered against expected messages, CPU per delivery and memory per socket.
+
+They are separate runs, so a regression can be placed. Posting appears in both:
+the HTTP mix measures the request, the cable pass the fan-out.
+
+### Process layout
+
+The web process runs alone on its pinned core, as in the conduit harness. The
+Solid Queue worker runs in its own unit on another core, with its CPU reported
+separately. Both sides use one web process and the same seed.
+
+### Rails baseline on the Solid stack
+
+Upstream Campfire v1.5.13 uses Redis and Resque; the port uses Solid Cable, Solid
+Cache and Solid Queue. The baseline is upstream with a small checked-in patch
+that moves it to the same three gems, so the comparison measures the frameworks
+and not Redis against SQLite. Reports call it "Campfire on the Solid stack",
+never stock Campfire. Upstream runs Rails `main` and trails targets Rails
+8.0.5.2, so each report also names the Rails commit.
+
+### Cutover
+
+Chat runs beside conduit in the daily and release workflows for two weeks. Its
+release gate starts as report-only, and gates once an A/A calibration has set its
+threshold. Then the conduit harness is deleted. Records carry the app's name, and
+conduit's history on `perf-data` is kept. `examples/conduit` stays as an example app.
+
+## Non-goals
+
+- **Changing RFC 0375.** Its targets are conduit figures and it finishes on conduit. The harness is not deleted before `rebench-tail-latency-on-one-boot` is done.
+- **Fixing what the benchmark finds.** `chat-bench-first-profile` files the stories.
+- **Stock Campfire on Redis and Resque.** It would mix the backend difference into every figure.
+- **Upload, video and push delivery load.** They measure libvips, ffmpeg and remote services.
+- **Cluster mode and Postgres.** One process on SQLite, as conduit is measured.
+
+## Alternatives considered
+
+- **HTTP mix only:** leaves Action Cable, the center of a chat app, unmeasured.
+- **One combined run:** realistic, but noisy, and a regression cannot be placed.
+- **Hard cutover:** no period where both series cover the same commits.
+- **Stories in RFC 0262 or 0375:** 0262 is the port, and 0375 is fixes with targets of their own.
+
+## Rollout
+
+1. Workload: `chat-bench-seed-and-boot`, then `chat-bench-http-workload`, `chat-bench-http-harness`, `chat-bench-cable-pass`.
+2. Baseline, alongside phase 1 once the seed exists: `chat-bench-rails-solid-baseline`; then `chat-bench-paired-rig-and-calibration` and `chat-bench-first-profile`.
+3. Cutover: `chat-bench-daily-and-release-workflows`, then after two weeks `retire-conduit-bench-harness`.
+
+## Verification
+
+- Both passes run with one command each, for trails and for Campfire on the Solid stack, on one rig boot.
+- An A/A calibration of at least 10 rounds is recorded, and the release gate's threshold comes from it.
+- 14 consecutive days hold both a conduit and a chat record in `perf/history.jsonl`.
+- `scripts/bench/conduit` is gone, and no workflow refers to conduit.
+- The first profile's trails and Rails figures are in this RFC's Changelog, with a story for every framework site over 1% of busy CPU.
+
+## Open questions
+
+None open. The operator ruled on 2026-12-13 on the workload, the baseline, the
+overlap and the RFC boundary. Performance targets for chat are deferred to the
+RFC that follows `chat-bench-first-profile`, since no figure exists yet.
+
+## Changelog
+
+- 2026-12-13: initial RFC
