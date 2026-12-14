@@ -4,7 +4,7 @@ status: ready
 updated: 2026-11-27
 rfc: "0295-activemodel"
 cluster: null
-packages: []
+packages: ["activemodel"]
 deps:
   - base-includes-api-not-extends-model
   - model-test-extenders-include-model

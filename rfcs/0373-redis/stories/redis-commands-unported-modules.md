@@ -4,7 +4,7 @@ status: ready
 updated: 2026-12-14
 rfc: "0373-redis"
 cluster: null
-packages: ["activesupport"]
+packages: ["redis"]
 deps:
   - redis-commands-small-modules
   - redis-commands-arrays-module

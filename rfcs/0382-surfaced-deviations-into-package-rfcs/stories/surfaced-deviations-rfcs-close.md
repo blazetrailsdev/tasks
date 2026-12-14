@@ -1,5 +1,5 @@
 ---
-title: "The five surfaced-deviations RFCs reach closed"
+title: "The five surfaced-deviations RFCs and 0123 reach closed"
 status: ready
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
@@ -10,6 +10,7 @@ deps:
     triage-ruby-compat-remaining-drafts,
     triage-trailties-remaining-drafts,
     triage-activerecord-actionpack-activesupport-remaining-drafts,
+    rehome-holding-stories,
   ]
 deps-rfc: []
 est-loc: 0
@@ -23,10 +24,10 @@ closed-reason: null
 
 ## Context
 
-With the drafts gone, 0141, 0142, 0154, 0158 and 0189 hold only ready and blocked stories. An RFC closes itself when its last story is done or closed, or when `rehome` empties it.
+With the drafts and blocked stories gone, 0141, 0142, 0154, 0158 and 0189 hold only ready and in-flight stories, and 0123 holds at most a ready story that was claimable when the rest moved. An RFC closes itself when its last story is done or closed, or when `rehome` empties it.
 
 ## Acceptance criteria
 
-- [ ] Blocked stories left when a bucket has nothing else are handled as open question 3 decides.
-- [ ] All five RFCs are `closed`, in the database and in their READMEs.
-- [ ] No open story elsewhere has a `deps-rfc` on one of the five that its closing would satisfy too early.
+- [ ] Any story still blocked in one of the five, whenever it became blocked, is tagged with the package whose code changes and moved to that package RFC.
+- [ ] All five RFCs and `0123-blocked-convergence-holding` are `closed`, in the database and in their READMEs.
+- [ ] No open story elsewhere has a `deps-rfc` on one of the six that its closing would satisfy too early.

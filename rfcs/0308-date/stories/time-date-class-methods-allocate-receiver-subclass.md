@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-09-25
 rfc: "0308-date"
 cluster: null
-packages: []
+packages: ["date"]
 deps:
   - date-parse-returns-temporal-not-the-owned-date-class
 deps-rfc: []

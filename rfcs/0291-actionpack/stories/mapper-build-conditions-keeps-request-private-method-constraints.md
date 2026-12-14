@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-13
 rfc: "0291-actionpack"
 cluster: null
-packages: []
+packages: ["actionpack"]
 deps: []
 deps-rfc: []
 est-loc: null

@@ -1,0 +1,30 @@
+---
+title: "Check the blockers of the activerecord stories moved from 0123"
+status: draft
+updated: 2026-12-14
+rfc: "0382-surfaced-deviations-into-package-rfcs"
+cluster: migration
+packages: []
+deps: [rehome-holding-stories]
+deps-rfc: []
+est-loc: 60
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+About 52 of the 130 blocked stories in 0123 on 2026-12-14 are activerecord work. They are the blocked stories that `rehome-holding-stories` moved to `0296-activerecord`.
+
+## Acceptance criteria
+
+- [ ] The list is read from the live database first, and every story on it is accounted for in the PR.
+- [ ] Each `blocked-by` is checked against current code, pull requests and rulings.
+- [ ] A finished or obsolete story is closed with a reason.
+- [ ] A story whose blocker has cleared is marked `ready` only where it now lives. If it should enter the queue, it is moved to a best-fit active RFC first. Otherwise it is listed for a hand spawn.
+- [ ] A blocker that still holds but is described wrongly gets a corrected note, through the CLI.
+- [ ] Stories that wait on an owner or operator decision are added to `rulings.md` in this RFC, grouped by the decision they need.

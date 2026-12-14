@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-26
 rfc: "0299-activesupport"
 cluster: null
-packages: []
+packages: ["activesupport"]
 deps: []
 deps-rfc: []
 est-loc: 150

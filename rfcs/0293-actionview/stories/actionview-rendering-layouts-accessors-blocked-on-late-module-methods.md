@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-16
 rfc: "0293-actionview"
 cluster: null
-packages: []
+packages: ["actionview"]
 deps: []
 deps-rfc: []
 est-loc: null
