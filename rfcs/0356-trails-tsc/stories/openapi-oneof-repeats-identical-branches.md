@@ -2,7 +2,7 @@
 title: "Generated OpenAPI oneOf repeats identical branches, so every body of that shape drifts"
 status: draft
 updated: 2026-12-02
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
 deps: []

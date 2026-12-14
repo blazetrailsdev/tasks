@@ -2,7 +2,7 @@
 title: "trails-tsc: a template local named like a global (global) types as globalThis"
 status: draft
 updated: 2026-11-17
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
 deps: []

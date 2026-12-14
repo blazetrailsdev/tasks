@@ -2,7 +2,7 @@
 title: "A view assign named like a helper (tag) types as an infinitely circular Bare"
 status: draft
 updated: 2026-12-08
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
 deps: []

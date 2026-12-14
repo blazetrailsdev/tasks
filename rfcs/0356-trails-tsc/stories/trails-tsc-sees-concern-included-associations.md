@@ -2,7 +2,7 @@
 title: "trails-tsc types associations declared in a concern included hook"
 status: draft
 updated: 2026-11-24
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
 deps: []

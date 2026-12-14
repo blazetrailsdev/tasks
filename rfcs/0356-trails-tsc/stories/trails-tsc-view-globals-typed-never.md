@@ -2,7 +2,7 @@
 title: "trails-tsc-view-globals-typed-never"
 status: draft
 updated: 2026-11-22
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
 deps: []

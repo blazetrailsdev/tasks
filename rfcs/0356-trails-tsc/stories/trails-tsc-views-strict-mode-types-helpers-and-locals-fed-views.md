@@ -2,7 +2,7 @@
 title: "trails-tsc-views-strict-mode-types-helpers-and-locals-fed-views"
 status: draft
 updated: 2026-11-19
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
 deps: []
