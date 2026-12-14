@@ -1,9 +1,9 @@
 ---
 rfc: "0273-devise-gem-port"
 title: "@blazetrails/devise: port devise and its mandatory dependencies to 100% parity"
-status: active
+status: draft
 created: 2026-12-02
-updated: 2026-12-08
+updated: 2026-12-14
 owner: "@deanmarano"
 packages:
   - devise
