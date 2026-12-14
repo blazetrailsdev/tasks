@@ -2,7 +2,7 @@
 title: "Date.parse / DateTime.parse answer Temporal values instead of the package's own Date / DateTime"
 status: blocked
 updated: 2026-11-19
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0308-date"
 cluster: null
 packages:
   - "date"

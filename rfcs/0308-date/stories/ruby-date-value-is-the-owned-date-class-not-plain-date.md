@@ -2,7 +2,7 @@
 title: "ruby-date-value-is-the-owned-date-class-not-plain-date"
 status: blocked
 updated: 2026-12-08
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0308-date"
 cluster: null
 packages: []
 deps: []

@@ -2,7 +2,7 @@
 title: "Kernel#Integer bignum callers narrow with Number() where Ruby keeps an Integer"
 status: blocked
 updated: 2026-11-26
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0308-date"
 cluster: null
 packages: []
 deps: []
