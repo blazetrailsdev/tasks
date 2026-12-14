@@ -5,6 +5,7 @@ updated: 2026-11-23
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages:
+  - "activejob"
   - "solid-queue"
 deps:
   - rails-8-1-4-1-activejob

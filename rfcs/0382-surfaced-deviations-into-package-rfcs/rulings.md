@@ -82,7 +82,7 @@ Is the port's `::Date` value the owned `Date` class, instead of `Temporal.PlainD
 
 ## Returned Proxies
 
-`no-returned-proxy-lint-gate` waits on these and on `database-configuration-without-a-returned-proxy`, which needs no ruling.
+`no-returned-proxy-lint-gate` waits on these. It also waits on `database-configuration-without-a-returned-proxy`, which needs no ruling: ActiveRecord's `DatabaseConfigurations` first has to accept a ruby-compat `Hash` with a default, and no story covers that yet.
 
 - `errors-empty-array-without-a-proxy`: how a frozen native array raises `FrozenError`
 - `strip-thenable-without-a-returned-proxy`: how long a hidden `then` stays hidden. `strip-thenable-lifetime-of-hidden-then` waits on a draft and may answer it.

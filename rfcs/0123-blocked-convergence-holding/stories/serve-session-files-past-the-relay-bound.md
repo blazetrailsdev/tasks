@@ -32,4 +32,4 @@ trailmap#82 bounds two session reads because of the framework gaps filed alongsi
 
 ## Re-checked 2026-12-14
 
-Both framework gaps are closed: `controller-cannot-respond-with-a-readable-stream-body` and `no-worker-adapter-for-cpu-bound-work` are done (trails#10229, trails#11395). The bounds are still in `app/controllers/sessions-controller.ts:21,30`. trailmap first needs a trails release that holds both.
+Both framework gaps are closed: `controller-cannot-respond-with-a-readable-stream-body` and `no-worker-adapter-for-cpu-bound-work` are done (trails#10229, trails#11395). The bounds are still in `app/controllers/sessions-controller.ts:21,30`. trails `0.1.0-alpha0.13` (2026-12-14) holds both, and trailmap is on `0.1.0-alpha0.8`, so bump the trails packages first.

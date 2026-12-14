@@ -77,58 +77,19 @@ closed-reason: null
 
 ## Context
 
-Assertion mismatches are report-only today: `scripts/test-compare/compare.ts:606-663`
-records them, nothing fails on them, and RFC 0025's ratchet
-(`scripts/test-compare/assertion-mismatch-mark.json`, PR #5790,
-`pnpm parity:test:assertions`) only guarantees the debt never grows. A number
-that only counts when someone reads the report is the same problem as an
-exclusion nobody revisits — which is why the RFC's "Done means" requires the
-flip, not just the burn.
+Assertion mismatches only ratchet today: `packages/parity/lib/test-compare/assertion-ratchet.ts` fails a package whose count, kind or value mismatches grow past main's, so debt can come back as fast as it was burned and then sit there. Gate mismatches already went the rest of the way: `enforceGateZero` (`packages/parity/lib/test-compare/compare.ts:109`, over `GATE_ENFORCED_PACKAGES` at `:101`) exits non-zero with no baseline. This story does the same for the three assertion axes.
 
-The precedent is in the same file: gate-mismatch went advisory → ratchet → hard
-zero, and now `enforceGateZero` (`compare.ts:150-181`, `GATE_ENFORCED_PACKAGES`
-at `:82`) exits non-zero with no baseline at all. This story does the same for
-the three assertion axes, once every in-scope package reads 0/0/0 — it is the
-last story in the RFC and is gated on all the `assertions-*` stories plus the
-widened packages' burndown.
+Read on 2026-12-14 from main's CI artifact for trails#11443 (`convention-comparison.json`): every compared package is at 0 count / 0 kind / 0 value except two, with one test each.
 
-Its `deps` list is **maintained, not fixed**: the widened-package burndown
-stories do not exist yet — `size-and-file-assertion-work-for-widened-packages`
-files them once the measurement is in — so that story carries an acceptance
-criterion to append each one it files to this story's `deps` (`pnpm tasks
-set-deps`) before it closes. Do not close the sizing story with this list
-unchanged, and do not claim this one on the strength of the current list alone.
+- `actiondispatch` 1 / 1 / 0: "logs exception causes" in `DebugExceptionsTest`, 13 assertions against Rails' 8.
+- `rack` 1 / 1 / 0: "notice environment errors", 78 assertions against Rack's 88.
+
+The value mismatches the old blocker note listed are gone. This story does the flip. `price-assertion-ratchet-hard-gate-promotion` (RFC 0127) only asks whether a flip is affordable, and the numbers above answer it.
 
 ## Acceptance criteria
 
-- `pnpm parity:test -- --check` fails when any package in the in-scope closure
-  reports a non-zero assertion-count, assertion-kind or assertion-value
-  mismatch, with no baseline or mark to absorb it.
-- The mark file is FROZEN for this RFC by
-  `scripts/test-compare/assertion-mismatch-mark.freeze`: do NOT run
-  `pnpm parity:test:assertions:reseed` and do NOT hand-edit
-  `assertion-mismatch-mark.json`. The gate stays green while the mark carries
-  slack; `tighten-assertion-mark-after-0132` lowers it once at the end.
-- The enforced package set is explicit and named in code the way
-  `GATE_ENFORCED_PACKAGES` is, with the out-of-scope packages (actionview,
-  trailties, actioncontroller, actiondispatch) still report-only.
-- Before claiming: this story's `deps` include every widened-package assertion
-  story that `size-and-file-assertion-work-for-widened-packages` filed, and all
-  of them are `done`. A short `deps` list here means the sizing story's own
-  acceptance criterion was skipped, not that the work is finished.
-- CI is green on the flip, which is only true if every burndown story has
-  landed — do not claim this story before then.
-
-## LOC limit
-
-**The per-PR LOC limit is LIFTED for RFC 0132.** Stories here may ship as large
-a PR as the work honestly needs; do not split a file's burndown, restructure a
-test, or leave a remainder unconverged merely to fit a line budget. Every other
-constraint (no test renames, mark file only-shrink, no name-gate regression)
-still applies.
-
-## Re-checked 2026-12-14
-
-Every dep is done. At trails#11442 the enrolled packages read 0 count and 0 kind mismatches (`test_compare_stats` in `stats-job.db`, which does not hold the value axis; read that from `pnpm parity:test:assertions`). actiondispatch and rack each have one of both.
-
-The paths in Context are old. There is no mark file or freeze file any more: since trails#9141 the gate compares against main's CI artifact, in `packages/parity/lib/test-compare/assertion-ratchet.ts`. Read `price-assertion-ratchet-hard-gate-promotion` first, which is about the same flip.
+- `pnpm parity:test --check` fails when an enforced package reports a non-zero assertion-count, assertion-kind or assertion-value mismatch, with no base artifact to absorb it.
+- The enforced package set is explicit and named in code, as `GATE_ENFORCED_PACKAGES` is. It holds every compared package that reads 0/0/0 when the PR is written.
+- A package left out of the set stays under the ratchet in `assertion-ratchet.ts`. `actiondispatch` and `rack` are left out only if their one test is still open, and each then has a story for it.
+- A test shows a single new mismatch in an enforced package failing the check.
+- CONTRIBUTING.md § "Assertion-mismatch ratchet" says which packages are at hard zero.
