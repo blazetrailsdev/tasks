@@ -37,7 +37,7 @@ hand-written cast:
 - `packages/trailties/lib/generators/test-unit/authentication/templates/test/mailers/previews/passwords-mailer-preview.ts.tt`
 - `packages/trailties/lib/generators/test-unit/mailer/templates/preview.ts.tt`
 
-`actionmailer-action-class-methods-are-typed` (RFC 0189) is the story that
+`actionmailer-action-class-methods-are-typed` (RFC 0290) is the story that
 gives the class-level action call a static type. This story is the template
 half, and depends on it.
 

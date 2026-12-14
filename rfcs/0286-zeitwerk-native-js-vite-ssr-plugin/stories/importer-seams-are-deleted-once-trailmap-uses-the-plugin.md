@@ -29,7 +29,7 @@ After `environment-template-drops-the-importer-boilerplate`, no template or
 example in trails sets either.
 
 trailmap, a `trails new` application in its own repository, still does: RFC
-0142 story `trailmap-boots-in-process-under-vitest` has its
+0136 story `trailmap-boots-in-process-under-vitest` has its
 `config/environment.ts` call `setLoadImporter((url) => import(url))`. Deleting
 the seams before trailmap has the plugin breaks it at its next trails bump.
 
@@ -46,7 +46,7 @@ the seams before trailmap has the plugin breaks it at its next trails bump.
 - [ ] The plugin reaches the loader and `loadIseqEval` through the path-keyed
       table only. `pnpm parity:api:extra` for `zeitwerk` and `ruby-compat`
       does not grow.
-- [ ] RFC 0142 story `trailmap-boots-in-process-under-vitest` is edited by PR
+- [ ] RFC 0136 story `trailmap-boots-in-process-under-vitest` is edited by PR
       in the tasks repo: its `setLoadImporter` criterion is replaced by "lists
       the plugin". Its status is not touched.
 

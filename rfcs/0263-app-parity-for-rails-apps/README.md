@@ -49,7 +49,7 @@ Writebook is the first adopter and the acceptance case.
   package at a time (RFC 0193, 0227, 0228, and Campfire's in 0262). The first
   thing a prospective user asks is "which of my `Gemfile.lock` entries block
   me?", and that answer currently comes from reading `vendor/sources.ts` by hand.
-- Writebook today: API 296/307, tests 312/315 (`0142…/writebook-parity-app-in-ci`).
+- Writebook today: API 296/307, tests 312/315 (`0332-parity/writebook-parity-app-in-ci`).
   Those numbers say nothing about models, schema or gems.
 
 ## Design
@@ -120,10 +120,10 @@ scoring and scaffolding are one loop: scaffold, port bodies, re-score.
 ### Writebook as first adopter
 
 `examples/electron-writebook/parity.config.ts` replaces the `APPS` constant, and
-`pnpm parity:app writebook` becomes an alias for it. The 0142 story
+`pnpm parity:app writebook` becomes an alias for it. The 0332 story
 `writebook-parity-app-in-ci` adds the CI step, which uses this package's floors.
 `writebook-enroll-in-parity-api` (the full `parity:api` call/arg stack through
-`APP_PACKAGE_ROOTS`, trails#10888) stays in 0142. That stack is trails-internal
+`APP_PACKAGE_ROOTS`, trails#10888) is in 0332. That stack is trails-internal
 and goes deeper than this package does. Campfire (RFC 0262) becomes the second
 adopter once its port has models.
 
@@ -140,7 +140,7 @@ adopter once its port has models.
 - **RSpec:** `spec/` is detected and the `tests` surface is turned off. Mapping
   RSpec onto Vitest titles is a follow-up (Open question 2).
 - **Call-set / argument parity for app code:** that is `parity:api`'s job, and
-  it stays repo-internal (0142 `writebook-enroll-in-parity-api`).
+  it stays repo-internal (0332 `writebook-enroll-in-parity-api`).
 - **Publishing a Ruby gem:** the Rails side needs only `ruby` + `prism`, so
   there is no gem to install in the Rails app.
 
@@ -202,7 +202,7 @@ adopter once its port has models.
 | `gem-dependency-map`          | 350      | `app-parity-package`                                                                 |
 | `report-and-floors`           | 250      | `app-parity-package`, `models-macro-surface`, `schema-compare`, `gem-dependency-map` |
 | `app-parity-init`             | 200      | `app-parity-package`                                                                 |
-| `writebook-adopts-app-parity` | 120      | `report-and-floors`; RFC 0142                                                        |
+| `writebook-adopts-app-parity` | 120      | `report-and-floors`, `writebook-enroll-in-parity-api`, `writebook-parity-app-in-ci`  |
 | `app-parity-guide`            | 200      | `writebook-adopts-app-parity`, `app-parity-init`, `port-scaffold`                    |
 | `port-scaffold`               | 500      | `models-macro-surface`, `schema-compare`, `app-parity-init`                          |
 

@@ -33,4 +33,4 @@ MRI: `rb_f_send`, `vendor/ruby/v3.3.11/vm_eval.c:1330`.
 
 ## Notes
 
-`rb-f-send-cost-on-arel-visit-hot-path` (`0154-ruby-compat-surfaced-deviations`) asked for the method fast path, which has landed. Close it against this story's PR.
+`rb-f-send-cost-on-arel-visit-hot-path` (`0348-ruby-compat`) asked for the method fast path, which has landed. Close it against this story's PR.

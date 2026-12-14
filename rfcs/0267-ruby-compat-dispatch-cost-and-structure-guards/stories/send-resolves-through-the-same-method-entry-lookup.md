@@ -20,7 +20,7 @@ closed-reason: null
 
 `methodBoundp` (about 110 lines) and `sendInternal` (about 130 lines) in `packages/ruby-compat/lib/object.ts` each ask the same questions as a separate if-chain: temporal, String table, binary table, Proc, prototype chain, class seat, `CLASS_METHOD_TABLE`, `include?`, `each`, Hash verbs, Array table, Enumerable, `OBJECT_METHOD_TABLE`, reopened seat, `methodMissing`. MRI answers both from one lookup (`rb_method_entry`; `basic_obj_respond_to`, `vendor/ruby/v3.3.11/vm_method.c:2864`; `rb_f_send`, `vm_eval.c:1330`).
 
-The two chains disagree. Open stories in `0154-ruby-compat-surfaced-deviations` that are instances of it: `core-method-tables-answer-respond-to-and-send-alike`, `rb-f-send-dispatches-the-names-respond-to-binds-for-core-receivers`, `string-instance-answers-the-string-method-table`, `data-field-answers-reader-send-but-not-writer`, `respond-to-to-str-on-string-primitive-has-no-callable`, `range-each-is-not-ported-so-respond-to-and-send-miss-it`.
+The two chains disagree. Six stories are instances of it. Two are still open, in `0348-ruby-compat`: `string-instance-answers-the-string-method-table` and `data-field-answers-reader-send-but-not-writer`. Four are done, in `0154-ruby-compat-surfaced-deviations`: `core-method-tables-answer-respond-to-and-send-alike`, `rb-f-send-dispatches-the-names-respond-to-binds-for-core-receivers`, `respond-to-to-str-on-string-primitive-has-no-callable` and `range-each-is-not-ported-so-respond-to-and-send-miss-it`.
 
 `respond-to-resolves-through-one-method-entry-lookup` adds the shared lookup. This story moves `sendInternal` onto it, so a name `respond_to?` answers is a name `send` reaches, by construction.
 

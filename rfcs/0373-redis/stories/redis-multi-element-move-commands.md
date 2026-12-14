@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-14
 rfc: "0373-redis"
 cluster: null
-packages: []
+packages: ["redis"]
 deps: []
 deps-rfc: []
 est-loc: null
