@@ -2,7 +2,7 @@
 title: "pubsub-adapter-load-messages-say-package-not-gem"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0288-actioncable"
 cluster: null
 packages: ["actioncable"]
 deps: []
