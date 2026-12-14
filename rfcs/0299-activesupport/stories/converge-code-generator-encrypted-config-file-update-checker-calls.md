@@ -2,7 +2,7 @@
 title: "converge-code-generator-encrypted-config-file-update-checker-calls"
 status: blocked
 updated: 2026-11-20
-rfc: "0123-blocked-convergence-holding"
+rfc: "0299-activesupport"
 cluster: null
 packages:
   - "activesupport"

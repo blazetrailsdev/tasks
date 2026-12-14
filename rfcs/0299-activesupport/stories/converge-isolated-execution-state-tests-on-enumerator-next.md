@@ -2,7 +2,7 @@
 title: "Converge IsolatedExecutionState tests on Enumerator#next"
 status: blocked
 updated: 2026-09-29
-rfc: "0123-blocked-convergence-holding"
+rfc: "0299-activesupport"
 cluster: null
 packages:
   - "activesupport"

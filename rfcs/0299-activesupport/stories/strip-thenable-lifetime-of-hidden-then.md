@@ -2,7 +2,7 @@
 title: "Decide the lifetime of stripThenable's hidden then"
 status: blocked
 updated: 2026-11-09
-rfc: "0123-blocked-convergence-holding"
+rfc: "0299-activesupport"
 cluster: null
 packages:
   - "activesupport"

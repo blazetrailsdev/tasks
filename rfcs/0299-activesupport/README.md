@@ -16,6 +16,7 @@ packages:
   - "rack"
 clusters:
   - "packages"
+  - "factory-returned"
 ---
 
 # RFC 0299 — activesupport
