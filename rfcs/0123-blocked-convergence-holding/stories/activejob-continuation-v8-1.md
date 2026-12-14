@@ -5,7 +5,8 @@ updated: 2026-11-23
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
-deps: []
+deps:
+  - rails-8-1-4-1-activejob
 deps-rfc: []
 est-loc: null
 priority: null
