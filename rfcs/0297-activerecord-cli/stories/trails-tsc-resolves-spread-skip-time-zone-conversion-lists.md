@@ -2,7 +2,7 @@
 title: "trails-tsc resolves spread/computed skipTimeZoneConversionForAttributes lists"
 status: draft
 updated: 2026-11-21
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0297-activerecord-cli"
 cluster: null
 packages: ["activerecord-cli"]
 deps: []

@@ -2,7 +2,7 @@
 title: "trails-tsc: key modelRegistry by class identity, not bare name"
 status: draft
 updated: 2026-11-04
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0297-activerecord-cli"
 cluster: null
 packages: ["activerecord-cli"]
 deps: []
