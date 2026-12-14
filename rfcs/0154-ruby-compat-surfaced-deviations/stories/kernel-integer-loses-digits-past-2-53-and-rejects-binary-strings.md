@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat", "msgpack"]
 deps: []
 deps-rfc: []
 est-loc: 120
@@ -31,6 +31,12 @@ Found porting `vendor/msgpack/v1.8.0/spec/factory_spec.rb:355-359` ("invokes
 the packer if registered with `oversized_integer_extension: true`"), whose
 unpacker is `method(:Integer)`. `packages/msgpack/src/factory.test.ts` stands
 in with `BigInt(new TextDecoder().decode(data))`.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `kernelInteger` answers an exact `bigint` past 2^53. A `Uint8Array` still raises `TypeError`.
 
 ## Acceptance criteria
 

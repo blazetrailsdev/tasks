@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["rack", "actionview"]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -43,6 +43,13 @@ its call site with `Buffer.from(x, "latin1")` or a `charCodeAt` loop:
   string, and `Template#encode!` reads the byte form.
 - `ActiveSupport::Cache::SerializerWithFallback`'s marshal serializers still
   dump JSON text through the `coder` stand-in rather than `Marshal.dump`.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- The `Base64` decoders answer bytes, and `rack-session` has no `latin1` bridge.
+- `Rack::Multipart::Generator` (`packages/rack/lib/multipart/generator.ts:83`) and `Template::Sources::File` (`packages/actionview/lib/template/sources/file.ts:17`) still bridge.
 
 ## Acceptance criteria
 

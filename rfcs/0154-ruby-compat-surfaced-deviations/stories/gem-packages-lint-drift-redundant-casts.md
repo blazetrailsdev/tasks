@@ -4,7 +4,24 @@ status: draft
 updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages:
+  - "redis"
+  - "nokogiri"
+  - "connection-pool"
+  - "dalli"
+  - "devise"
+  - "pagy"
+  - "listen"
+  - "parity"
+  - "solid-queue"
+  - "activesupport"
+  - "activerecord"
+  - "actionpack"
+  - "actionview"
+  - "activejob"
+  - "actionmailer"
+  - "actioncable"
+  - "browser-runtime"
 deps: []
 deps-rfc: []
 est-loc: null

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activestorage"]
 deps: []
 deps-rfc: []
 est-loc: 20
@@ -24,6 +24,13 @@ closed-reason: null
 `createPlaylistBlob` port in `packages/activestorage/test/support/test-helper.ts`
 (Rails `activestorage/test/test_helper.rb:59`, `file_fixture(referencing).realpath`)
 spells `File.realpath(fileFixture(referencing).toString())`.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- ruby-compat has `Pathname#realpath` (`packages/ruby-compat/lib/pathname.ts:78`).
+- `createPlaylistBlob` still calls `File.realpath` (`packages/activestorage/test/support/test-helper.ts:266`).
 
 ## Acceptance criteria
 

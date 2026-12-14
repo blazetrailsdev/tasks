@@ -36,7 +36,7 @@ let key = name.includes("/") ? strUminus(name.replaceAll("/", "_")) : fsName;
 
 because ruby-compat has no `to_s` that answers a colon-Symbol's name and a
 String unchanged. `symbol-to-s-interpolation-has-one-ruby-compat-spelling`
-(RFC 0154) owns that spelling.
+(RFC 0348) owns that spelling.
 
 ## Acceptance criteria
 

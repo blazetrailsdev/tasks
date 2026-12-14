@@ -76,8 +76,8 @@ parity counts.
 ## Non-goals
 
 - **Skips already carrying `PERMANENT-SKIP`** with a cited CLAUDE.md section.
-- **thor-adjacent stories in RFCs `0142-trailties-surfaced-deviations` and
-  `0154-ruby-compat-surfaced-deviations`** (`thor-directory-compiled-sibling-test`,
+- **thor-adjacent stories in RFCs `0142-trailties-surfaced-deviations`,
+  `0348-ruby-compat` and `0354-thor`** (`thor-directory-compiled-sibling-test`,
   `generator-base-tags-thor-actions-initialize`,
   `ruby-compat-generic-include-for-thor-enum-check`,
   `thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin`): they fix

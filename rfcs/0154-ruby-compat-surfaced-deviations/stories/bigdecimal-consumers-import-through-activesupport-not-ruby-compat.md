@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: [activesupport, ruby-compat]
+packages: ["activerecord", "activemodel"]
 deps: []
 deps-rfc: []
 est-loc: 80

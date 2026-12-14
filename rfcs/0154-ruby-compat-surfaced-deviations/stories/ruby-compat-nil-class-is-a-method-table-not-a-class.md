@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat", "actionpack"]
 deps:
   - core-classes-have-no-class-object-visitor-keys-by-name
 deps-rfc: []

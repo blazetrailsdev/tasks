@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activemodel"]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -38,6 +38,13 @@ first job was already due at enqueue and went straight to
 `ReadyExecution` (14 scheduled instead of 15). `packages/solid-queue/test/dispatcher.test.ts`'s
 `beforeAll` now pre-generates the three models' attribute methods; that warm-up
 goes once this is fixed.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `relinkIncluders` went with the `Module` carrier (trails#11215), and the warm-up loop is gone from `dispatcher.test.ts`.
+- The cold generation time was not measured again. Measure it first: under 20ms closes this story.
 
 ## Acceptance criteria
 

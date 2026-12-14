@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["date"]
 deps: []
 deps-rfc: []
 est-loc: 150
@@ -32,6 +32,12 @@ PR's probe: `Marshal.load(Marshal.dump(plainDate))` answers a `Date` with
 `Date#===` (`caseEquals`, `d_lite_equal`, `date_core.c:6798-6820`), `Date#eql?` and `Date#hash`
 (`date_core.c:6824-6853`) take the same `k_date_p(other)` test and still answer a
 `Temporal.PlainDate` operand through `equal_gen` / as not a Date.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `rbEqual` is `true` in both directions. `rbHash` of the two still differs.
 
 ## Acceptance criteria
 

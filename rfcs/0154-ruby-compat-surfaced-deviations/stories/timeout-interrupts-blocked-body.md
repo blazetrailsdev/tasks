@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-10
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat", "connection-pool"]
 deps:
   - thread-kill-unwinds-awaiting-body
 deps-rfc: []

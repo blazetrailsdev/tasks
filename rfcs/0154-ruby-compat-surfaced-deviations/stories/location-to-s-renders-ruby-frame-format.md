@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 20
 priority: null
 pr: null
 claim: null
@@ -31,6 +31,13 @@ returns the raw V8 frame (`at fn (file:///path:1:2)`, indented), so `excBacktrac
 start with a path. Under the faithful pattern every frame, app frames included, is
 suppressed, and `packages/trailties/test/application/rake.test.ts` "task backtrace is
 silenced" is parked `BLOCKED:` this story.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `Location#toString` and `excBacktrace` render MRI's form, and `RakeCommand.nonAppFilePattern` is Rails' `^(?!root)` (trails#11219).
+- What is left is the parked test. Run without its skip, "task backtrace is silenced" still fails: no line of the output starts with the app path (`appLines` is empty).
 
 ## Acceptance criteria
 

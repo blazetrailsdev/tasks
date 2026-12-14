@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activerecord", "activemodel", "actionpack", "actionview", "activesupport", "arel"]
 deps: []
 deps-rfc: []
 est-loc: 120
@@ -36,9 +36,16 @@ hand-roll it, and each answers `Number` / `Object` / `Date` where Ruby answers `
   `packages/activesupport/src/duration.ts:481`,
   `packages/activesupport/src/core-ext/hash/conversions.ts:57`.
 
+`unify-ruby-class-name-message-helpers` is closed into this story. It adds one site, and one rule:
+
+- `builtinClassName` at `packages/activemodel/lib/naming.ts:261` prints MRI's `rb_builtin_class_name`
+  spelling (`nil` / `true` / `false`), not `value.class` (`NilClass`). Ruby uses both, so check each
+  site's message against what Ruby raises before choosing one.
+
 ## Acceptance criteria
 
 - [ ] Each site calls `rbObjClassname` (or `rbModName(rbObjClass(x))` where Rails writes
       `.class.name`); `constructorName` and `rubyClassNameOf` are deleted.
 - [ ] No new row in `eslint/no-ruby-compat-reimplementation-exclude.json`.
 - [ ] `pnpm parity:api:calls:args` stays green.
+- [ ] `builtinClassName` is replaced by one ruby-compat port of `rb_builtin_class_name`.
