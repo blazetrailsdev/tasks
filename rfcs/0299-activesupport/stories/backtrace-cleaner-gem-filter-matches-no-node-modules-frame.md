@@ -24,10 +24,15 @@ closed-reason: null
 
 `BacktraceCleanerCleanLocationsTest` in `packages/activesupport/test/backtrace-cleaner.test.ts` adds a silencer for `Gem.defaultDir` in `beforeEach`, which Rails' setup (`vendor/rails/v8.1.4.1/activesupport/test/backtrace_cleaner_test.rb:238-241`) does not have, to stand in for the missing default.
 
+The same setup silences `<anonymous>` frames, V8's path for a builtin such as `new Promise`. That is the JS counterpart of the `<internal:` frames `add_core_silencer` drops (`backtrace_cleaner.rb:199`), and `addCoreSilencer` matches only the literal `<internal:`.
+
+Its third silencer, for `lib/testing/autorun.ts`, is test-harness only and stays: that wrapper stands where Minitest's lifecycle does, which in Ruby is an installed gem.
+
 Found in review of trails#11446.
 
 ## Acceptance criteria
 
 - [ ] A frame under `node_modules` is filtered and silenced by a default `BacktraceCleaner`, for the pnpm layout and the npm flat layout.
 - [ ] The `gems/<name>-<version>` tests in `BacktraceCleanerDefaultFilterAndSilencerTest` keep passing.
-- [ ] The `Gem.defaultDir` silencer is removed from `BacktraceCleanerCleanLocationsTest`.
+- [ ] A V8 builtin (`<anonymous>`) frame is silenced by the default core silencer.
+- [ ] The `Gem.defaultDir` and `<anonymous>` silencers are removed from `BacktraceCleanerCleanLocationsTest`.
