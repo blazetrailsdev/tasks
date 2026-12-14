@@ -118,7 +118,7 @@ The earlier plan marked them `superseded`. That does not fit: `superseded-by` ta
 
 1. Filing — `trails-docs-name-package-rfcs`, `agent-prompts-name-package-rfcs`, then `tasks-cli-refuses-retired-buckets`.
 2. Readers — `trailmap-deviations-page-reads-package-rfcs`. Can run alongside phase 1.
-3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then the three triage stories in any order: `triage-ruby-compat-remaining-drafts` (126 drafts), `triage-trailties-remaining-drafts` (66) and `triage-activerecord-actionpack-activesupport-remaining-drafts` (50).
+3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then the three triage stories in any order: `triage-ruby-compat-remaining-drafts` (124 drafts), `triage-trailties-remaining-drafts` (5) and `triage-activerecord-actionpack-activesupport-remaining-drafts` (5).
 4. Close — `surfaced-deviations-rfcs-close`.
 
 Each phase is safe to stop after.
@@ -140,4 +140,4 @@ Each phase is safe to stop after.
 ## Changelog
 
 - 2026-12-14: initial RFC
-- 2026-12-14: tags applied to 475 drafts from a list regenerated that day, and six drafts closed as already fixed or superseded. The other 124, all in 0154, wait for `triage-ruby-compat-remaining-drafts`. The tags replace the proposals in `destinations.md`, which stays as the snapshot it was.
+- 2026-12-14: tags applied to 475 drafts from a list regenerated that day, and six drafts closed as already fixed or superseded (their files stay untagged and say `draft` until the next export, since `status` is database-owned). The other 124, all in 0154, wait for `triage-ruby-compat-remaining-drafts`. The tags replace the proposals in `destinations.md`, which stays as the snapshot it was.

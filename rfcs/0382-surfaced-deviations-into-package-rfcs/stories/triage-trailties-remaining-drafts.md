@@ -7,7 +7,7 @@ cluster: migration
 packages: []
 deps: [rehome-single-package-drafts]
 deps-rfc: []
-est-loc: 150
+est-loc: 0
 priority: null
 pr: null
 claim: null
@@ -18,14 +18,13 @@ closed-reason: null
 
 ## Context
 
-66 drafts in 0142 have no single package. Two of them are `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`. `writebook-adopts-app-parity` waits for those two through a `deps-rfc` on 0142. They are listed under "Undecided" in this RFC's `destinations.md`; regenerate the list first.
+Five drafts in 0142 have several `packages:` tags, and none is untagged; the other undecided ones were tagged with one package along with `tag-single-package-drafts`. The first tag is the destination. Read the list from the live database, not `destinations.md`, which is the snapshot from before tagging.
 
 ## Acceptance criteria
 
 - [ ] Every remaining draft is tagged by PR with the package whose code changes listed first, or closed with a reason. The estimate covers this PR.
 - [ ] The tagged drafts then move with `pnpm tasks rehome <ids…> --to <rfc>`, one batch per package RFC.
 - [ ] `scripts` stories follow the answer to open question 2.
-- [ ] First, before any of these drafts move: `writebook-adopts-app-parity` has both writebook stories in `deps` and no longer has 0142 in `deps-rfc`, so 0142 cannot satisfy it by closing early.
 - [ ] Links to moved files are updated: `rfcs/<bucket>/stories/<id>` paths and `<bucket>/<id>` mentions in trails, trailmap and the tasks repo. Test fixtures are left alone.
 - [ ] No `ready`, `blocked`, `claimed` or `in-progress` story moves.
 - [ ] No draft is left in the buckets this story covers.
