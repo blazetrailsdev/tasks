@@ -1,6 +1,6 @@
 ---
 title: "bin/vite deadlocks: vite-assets and vite-trails cli.js import each other under top-level await"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null

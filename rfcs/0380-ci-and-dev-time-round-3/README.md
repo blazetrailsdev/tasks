@@ -20,6 +20,7 @@ related-rfcs:
   - "0157-ci-cost-round-2"
   - "0061-ci-failures"
   - "0285-parity-rearchitecture"
+priority: 3
 ---
 
 # RFC 0380 — CI and development time, round 3

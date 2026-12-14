@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-plain-object-hash-shift"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-13
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T23:01:13Z"
+assignee: "rbfsend-raises-for-undef-method-shadow"
 blocked-by: null
 closed-reason: null
 ---

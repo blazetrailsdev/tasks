@@ -1,6 +1,6 @@
 ---
 title: "generated-layout-type-checks-with-vite-tag-helpers"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null

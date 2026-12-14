@@ -1,6 +1,6 @@
 ---
 title: "The preview's open-in-new-tab button says it works in this browser only"
-status: claimed
+status: done
 updated: 2026-12-13
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11406
 claim: "2026-12-13T22:36:05Z"
 assignee: "playground-popout-button-says-this-browser-only"
 blocked-by: null

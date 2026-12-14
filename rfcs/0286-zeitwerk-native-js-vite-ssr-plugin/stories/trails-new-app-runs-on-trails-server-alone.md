@@ -1,6 +1,6 @@
 ---
 title: "trails new can generate a server-mode app; the two-process default is unchanged"
-status: in-progress
+status: done
 updated: 2026-12-13
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: plugin

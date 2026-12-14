@@ -1,6 +1,6 @@
 ---
 title: "chat-replace-upstream-screenshots"
-status: claimed
+status: in-progress
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11410
 claim: "2026-12-13T21:46:04Z"
 assignee: "campfire-script-and-performance-tests"
 blocked-by: null

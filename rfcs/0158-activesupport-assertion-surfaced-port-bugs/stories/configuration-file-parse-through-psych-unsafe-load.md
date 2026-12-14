@@ -1,6 +1,6 @@
 ---
 title: "ConfigurationFile#parse reads YAML through Psych.unsafe_load_file / unsafe_load"
-status: ready
+status: claimed
 updated: 2026-12-13
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -17,8 +17,8 @@ deps-rfc: []
 est-loc: 40
 priority: 20
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-13T23:26:08Z"
+assignee: "activesupport-time-to-datetime-start-and-to-time"
 blocked-by: null
 closed-reason: null
 ---

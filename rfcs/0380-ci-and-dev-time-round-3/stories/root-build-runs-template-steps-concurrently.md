@@ -1,7 +1,7 @@
 ---
 title: "The root build runs its template steps concurrently"
-status: draft
-updated: 2026-12-13
+status: in-progress
+updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: build-time
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11411
+claim: "2026-12-13T23:33:14Z"
+assignee: "non-opt-in-label-starts-no-ci-run"
 blocked-by: null
 closed-reason: null
 ---

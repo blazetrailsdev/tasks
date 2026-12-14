@@ -1,6 +1,6 @@
 ---
 title: "A smoke.mjs change never runs the REGEXP_MODIFIERS=off playground pass in its own CI"
-status: claimed
+status: done
 updated: 2026-12-13
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
+pr: trails#11406
 claim: "2026-12-13T22:36:05Z"
 assignee: "playground-popout-button-says-this-browser-only"
 blocked-by: null

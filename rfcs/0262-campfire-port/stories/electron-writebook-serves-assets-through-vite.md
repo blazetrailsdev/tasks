@@ -1,6 +1,6 @@
 ---
 title: "electron-writebook-serves-assets-through-vite"
-status: draft
+status: ready
 updated: 2026-12-13
 rfc: "0262-campfire-port"
 cluster: null
