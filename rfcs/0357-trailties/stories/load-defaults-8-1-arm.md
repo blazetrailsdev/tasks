@@ -7,6 +7,7 @@ cluster: null
 packages: ["trailties"]
 deps:
   - write-the-retrospective-and-scope-the-rails-8-1-upgrade
+  - rails-8-1-4-1-trailties-application
 deps-rfc: []
 est-loc: 300
 priority: null
