@@ -7,6 +7,7 @@ cluster: null
 packages: []
 deps:
   - sync-collection-mass-assignment-refuses-rails-replace
+  - recut-0087-era-stories-against-the-assignment-io-amendment
 deps-rfc: []
 est-loc: 90
 priority: null
