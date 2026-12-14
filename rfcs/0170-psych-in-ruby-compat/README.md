@@ -411,6 +411,8 @@ avoids with `SECRET_KEY_BASE`.
    `database.yml`. Recommended: `.yml` (Rails' path) first, then `.ts`, `.js`,
    `.json`. The generator only writes one, so the order matters only in a
    hand-assembled app.
+   **Ruled by the operator on 2026-12-14:** `.ts` / `.js` first, then `.yml`
+   (trails#11442).
 
 ## Changelog
 

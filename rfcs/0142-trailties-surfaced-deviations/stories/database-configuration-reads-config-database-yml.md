@@ -34,6 +34,9 @@ generates `config/database.ts`
 (`packages/trailties/src/generators/app-generator.ts:1377-1379`). The TS/JSON
 arms are the YAML-free alternative (RFC matrix) and stay.
 
+**Operator ruling, 2026-12-14:** "prefer ts/js first, then yml". This replaces
+RFC 0170 Q4's recommended order. The `.json` arm no longer exists in trails.
+
 ## Acceptance criteria
 
 - [ ] `config/database.yml`, when present, is read through
