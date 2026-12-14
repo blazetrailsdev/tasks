@@ -2,7 +2,7 @@
 title: "electron-writebook-suite-and-first-seed-fail-on-main"
 status: draft
 updated: 2026-12-12
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

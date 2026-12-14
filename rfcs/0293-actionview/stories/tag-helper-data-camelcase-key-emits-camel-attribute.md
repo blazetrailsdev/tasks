@@ -2,7 +2,7 @@
 title: "Tag helper data: { sortMenu } emits data-sortMenu, not data-sort-menu"
 status: draft
 updated: 2026-11-19
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

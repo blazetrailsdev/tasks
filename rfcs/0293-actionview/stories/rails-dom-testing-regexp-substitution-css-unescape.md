@@ -2,7 +2,7 @@
 title: "rails-dom-testing matcher_for regexp arm vs nokogiri 1.19 CSS string unescape"
 status: draft
 updated: 2026-11-26
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

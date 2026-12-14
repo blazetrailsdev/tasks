@@ -2,7 +2,7 @@
 title: "actionview-view-controller-one-structural-type"
 status: draft
 updated: 2026-12-04
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

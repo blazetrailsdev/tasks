@@ -2,7 +2,7 @@
 title: "Generated _layout/_layoutFromProc leak into action_methods once the _ filter is dropped"
 status: draft
 updated: 2026-11-16
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

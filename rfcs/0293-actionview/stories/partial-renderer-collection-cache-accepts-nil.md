@@ -2,7 +2,7 @@
 title: "PartialRenderer.collection_cache accepts nil, as its cattr_accessor does"
 status: draft
 updated: 2026-11-16
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

@@ -2,7 +2,7 @@
 title: "A view stays stale when a request lands between its edit and its rebuild"
 status: draft
 updated: 2026-12-14
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

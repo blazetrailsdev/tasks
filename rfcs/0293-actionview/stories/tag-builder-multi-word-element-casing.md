@@ -2,7 +2,7 @@
 title: "TagBuilder multi-word element names follow the Node-casing rule"
 status: draft
 updated: 2026-11-19
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

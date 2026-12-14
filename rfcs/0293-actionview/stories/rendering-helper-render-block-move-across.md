@@ -2,7 +2,7 @@
 title: "rendering-helper-render-block-move-across"
 status: draft
 updated: 2026-12-06
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

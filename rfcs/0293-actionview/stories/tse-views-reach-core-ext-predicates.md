@@ -2,7 +2,7 @@
 title: "TSE views can call ActiveSupport core-ext predicates"
 status: draft
 updated: 2026-11-24
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []

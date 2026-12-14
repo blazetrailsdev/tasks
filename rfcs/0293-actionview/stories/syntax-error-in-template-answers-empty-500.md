@@ -2,7 +2,7 @@
 title: "SyntaxErrorInTemplate answers an empty 500 instead of the DebugExceptions page"
 status: draft
 updated: 2026-11-25
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
 deps: []
