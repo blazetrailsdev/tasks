@@ -2,7 +2,7 @@
 title: "activemodel: Error.generate_message's value is a promise for an unloaded singular association"
 status: blocked
 updated: 2026-10-09
-rfc: "0123-blocked-convergence-holding"
+rfc: "0295-activemodel"
 cluster: null
 packages:
   - "activemodel"

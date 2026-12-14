@@ -2,7 +2,7 @@
 title: "activemodel: AttributeMethodPattern holds Rails' @regex / @method_name with no camelJoined re-casing"
 status: blocked
 updated: 2026-10-03
-rfc: "0123-blocked-convergence-holding"
+rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel"]
 deps:

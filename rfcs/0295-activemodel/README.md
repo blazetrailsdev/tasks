@@ -14,8 +14,11 @@ packages:
   - "responders"
   - "turbo"
   - "globalid"
+  - "activerecord"
 clusters:
   - "packages"
+  - "conversion"
+  - "factory-returned"
 ---
 
 # RFC 0295 — activemodel

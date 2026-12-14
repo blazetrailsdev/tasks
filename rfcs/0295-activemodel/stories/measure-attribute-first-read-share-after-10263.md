@@ -2,7 +2,7 @@
 title: "Measure the attribute first-read allocation share after trails#10263 on the slim harness"
 status: blocked
 updated: 2026-11-18
-rfc: "0123-blocked-convergence-holding"
+rfc: "0295-activemodel"
 cluster: null
 packages:
   - "activemodel"
