@@ -13,6 +13,7 @@ packages:
   - "activesupport"
 clusters:
   - "packages"
+  - "close"
 ---
 
 # RFC 0332 — parity
