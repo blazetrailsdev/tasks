@@ -2,7 +2,7 @@
 title: "Enroll writebook in parity:api via APP_PACKAGE_ROOTS"
 status: draft
 updated: 2026-11-29
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []

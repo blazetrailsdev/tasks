@@ -2,7 +2,7 @@
 title: "extend-module-function-leak-lint"
 status: draft
 updated: 2026-11-15
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []

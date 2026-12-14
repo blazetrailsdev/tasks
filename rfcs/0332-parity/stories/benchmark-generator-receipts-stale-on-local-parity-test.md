@@ -2,7 +2,7 @@
 title: "Two benchmark generator receipts are stale on a local parity:test but not in CI"
 status: draft
 updated: 2026-12-14
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []

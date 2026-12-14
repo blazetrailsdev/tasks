@@ -2,7 +2,7 @@
 title: "Bare-raise scan throws on a raise inside a class-level block (json/encoding.rb:175)"
 status: draft
 updated: 2026-12-10
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []

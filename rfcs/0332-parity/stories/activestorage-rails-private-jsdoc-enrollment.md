@@ -2,7 +2,7 @@
 title: "activestorage: enroll lib in rails-private-jsdoc so the scoped gate does not exit 2"
 status: draft
 updated: 2026-11-24
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []

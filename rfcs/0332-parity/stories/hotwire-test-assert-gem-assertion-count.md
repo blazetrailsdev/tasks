@@ -2,7 +2,7 @@
 title: "trailties: restore test_hotwire assert_gem lines; fold assert_gem in the assertion comparer"
 status: draft
 updated: 2026-11-24
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []

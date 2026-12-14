@@ -2,7 +2,7 @@
 title: "scoped-comparison.sh compares actionpack under its four lib-path keys"
 status: draft
 updated: 2026-11-18
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
 deps: []
