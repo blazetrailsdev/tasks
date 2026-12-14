@@ -1,7 +1,7 @@
 ---
 title: "The playground smoke passes on Firefox, OPFS path included"
-status: blocked
-updated: 2026-12-05
+status: done
+updated: 2026-12-14
 rfc: "0270-browser-app-images"
 cluster: null
 packages: ["browser-runtime", "website"]
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#11151
+pr: trails#11268
 claim: "2026-12-05T11:39:18Z"
 assignee: "playground-smoke-passes-on-firefox"
-blocked-by: "Playwright Firefox (Juggler) bypasses the service worker for later navigations (trails#10828); filing it upstream on microsoft/playwright awaits the operator's OK. trails#11151 lands the playground-side Firefox fixes."
+blocked-by: null
 closed-reason: null
 ---
 

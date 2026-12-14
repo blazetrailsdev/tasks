@@ -1,6 +1,6 @@
 ---
 title: "Playground type checking stays broken after one failed virtualizer load"
-status: ready
+status: claimed
 updated: 2026-12-14
 rfc: "0270-browser-app-images"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T19:15:28Z"
+assignee: "playground-type-check-recovers-from-failed-virtualizer-load"
 blocked-by: null
 closed-reason: null
 ---

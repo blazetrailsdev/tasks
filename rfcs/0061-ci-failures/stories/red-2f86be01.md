@@ -1,6 +1,6 @@
 ---
 title: "Trailties Tests (2) failing on main @2f86be01"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
