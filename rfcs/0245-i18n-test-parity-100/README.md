@@ -113,7 +113,7 @@ against `i18n_test.rb` that are now stale (see
   is the awaited load step that § "A translation lookup is synchronous" puts
   the asynchrony in. See Open question 1. `i18n-port-backend-cache-file` is
   filed as its replacement if the operator agrees.
-- **RFC 0154** `i18n-rfc4646-inherits-struct-from-ruby-compat` and **RFC 0082**'s
+- **RFC 0316** `i18n-rfc4646-inherits-struct-from-ruby-compat` and **RFC 0082**'s
   `i18n-*` stories are fidelity work, not test parity. They are left where they are.
 
 ## Design

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["thor"]
 deps:
   - ruby-compat-kernel-system-and-backtick-for-database-tasks
   - ruby-compat-synchronous-backquote

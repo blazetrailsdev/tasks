@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["rack", "actionview"]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -44,12 +44,15 @@ its call site with `Buffer.from(x, "latin1")` or a `charCodeAt` loop:
 - `ActiveSupport::Cache::SerializerWithFallback`'s marshal serializers still
   dump JSON text through the `coder` stand-in rather than `Marshal.dump`.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- The `Base64` decoders answer bytes, and `rack-session` has no `latin1` bridge.
+- `Rack::Multipart::Generator` (`packages/rack/lib/multipart/generator.ts:83`) and `Template::Sources::File` (`packages/actionview/lib/template/sources/file.ts:17`) still bridge.
+
 ## Acceptance criteria
 
-- `Base64.decode64`, `strict_decode64` and `urlsafe_decode64` answer a
-  `Uint8Array`, and every caller is converged.
-- `Rack::Multipart::Generator#dump` answers a `Uint8Array` built the way Rack
-  builds its binary String.
-- `Template#encode!` takes the `Uint8Array` source and decodes it, so
-  `Sources::File` no longer bridges.
-- No `Buffer.from(…, "latin1")` bridge remains at the sites listed above.
+- [ ] `Rack::Multipart::Generator#dump` answers a `Uint8Array` built the way Rack builds its binary String.
+- [ ] `Template#encode!` takes the `Uint8Array` source and decodes it, so `Sources::File` no longer bridges.
+- [ ] No `Buffer.from(…, "latin1")` or `fromCharCode` bridge remains at those two sites.

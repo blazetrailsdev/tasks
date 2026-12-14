@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: ["actionpack", "rack"]
+packages: ["rack"]
 deps: []
 deps-rfc: []
 est-loc: 150
@@ -40,16 +40,12 @@ story's: it escapes glob metacharacters, a different character class.
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- strong-parameters.ts:488-489 now calls parameters.valuesAt.
-- rack/lib/headers.ts:224-225 still maps this.get.
+- `Parameters#valuesAt` and `Journey::Nodes::Node` are converged. Rack's `Headers#valuesAt` (`packages/rack/lib/headers.ts:233`) and `Files` iterator (`packages/rack/lib/files.ts:41`) remain.
 
 ## Acceptance criteria
 
-- [ ] `Parameters#valuesAt` calls ruby-compat's `valuesAt` on `_parameters` and
-      `convertValueToParameters`, as `strong_parameters.rb:1005-1007` does.
 - [ ] `Rack::Headers#valuesAt` takes `headers.rb:198-200`'s body.
-- [ ] `Journey::Nodes::Node` gets its iterator from ruby-compat's `Enumerable` include, and
-      `Rack::Files::Iterator`'s hand-written bridge is removed or converged onto the primitive.
-- [ ] The four rows leave `pnpm parity:structural-duplicates:report`.
+- [ ] `Rack::Files::Iterator`'s hand-written iterator bridge is removed or converged onto ruby-compat's.
+- [ ] Both rows leave `pnpm parity:structural-duplicates:report`.

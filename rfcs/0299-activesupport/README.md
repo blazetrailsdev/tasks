@@ -10,6 +10,10 @@ packages:
   - "activerecord"
   - "actionpack"
   - "solid-queue"
+  - "ruby-compat"
+  - "actionview"
+  - "trailties"
+  - "rack"
 clusters:
   - "packages"
 ---

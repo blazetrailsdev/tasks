@@ -11,6 +11,11 @@ packages:
   - "activerecord-cli"
   - "ruby-compat"
   - "activesupport"
+  - "activemodel"
+  - "actionpack"
+  - "actionview"
+  - "thor"
+  - "arel"
 clusters:
   - "packages"
   - "findings"

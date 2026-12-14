@@ -35,4 +35,4 @@ Four helpers run their rare arms before their common one. Figures are best of 5 
 
 ## Notes
 
-`method-owner-lookup-cost-on-scope-attributes` (`0154-ruby-compat-surfaced-deviations`) measures the `rbObjIsKindOf` cost at one call site; check it against this story's result.
+`method-owner-lookup-cost-on-scope-attributes` (`0348-ruby-compat`) measures the `rbObjIsKindOf` cost at one call site; check it against this story's result.
