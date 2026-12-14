@@ -2,7 +2,7 @@
 title: "Port mem_cache_store_test.rb once MemCacheStore descends from Rack::Session::Dalli"
 status: blocked
 updated: 2026-10-15
-rfc: "0123-blocked-convergence-holding"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps:

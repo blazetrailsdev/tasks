@@ -2,7 +2,7 @@
 title: "Type actionpack class-modules against their including host"
 status: blocked
 updated: 2026-11-18
-rfc: "0123-blocked-convergence-holding"
+rfc: "0291-actionpack"
 cluster: null
 packages:
   - "actionpack"
