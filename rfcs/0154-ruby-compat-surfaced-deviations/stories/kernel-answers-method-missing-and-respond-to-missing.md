@@ -1,7 +1,7 @@
 ---
 title: "Kernel lacks method_missing / respond_to_missing?, so ports hand-build the terminal super arm"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FIXED by trails#11199: Kernel answers methodMissing and respondToMissing, and the integration and routing sites call rbCallSuper. The NoMethodError in collector.ts is Rails' own message"
 ---
 
 ## Context

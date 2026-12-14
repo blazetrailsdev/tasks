@@ -1,6 +1,6 @@
 ---
 title: "Redis::Distributed#initialize calls add_node with Rails' names"
-status: blocked
+status: ready
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: 110
-pr: trails#11433
-claim: "2026-12-14T15:56:05Z"
-assignee: "redis-distributed-constructor-calls-add-node"
-blocked-by: "Operator decision: Distributed#addNode is typed void | Promise<void> (himport_prepare replay is async), so constructor-creates-no-promise reports the Rails call in the constructor even though the registry is empty there. Choose: allow a cast/receipt at that call, or keep it inlined and teach the call-args gate the pairing. See trails#11433 review, finding 5."
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

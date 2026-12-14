@@ -1,6 +1,6 @@
 ---
 title: "FixtureSet::File#validate: accept YAML::Omap as Rails does"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: fidelity

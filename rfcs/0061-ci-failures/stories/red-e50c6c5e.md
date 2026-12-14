@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc Tests failing on main @e50c6c5e"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null

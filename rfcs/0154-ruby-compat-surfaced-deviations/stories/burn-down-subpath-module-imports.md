@@ -1,7 +1,7 @@
 ---
 title: "burn-down-subpath-module-imports"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#11215 deleted the Module class and trails#11223 retired the parity:modules gate, so no moduleImport mark is left to burn down"
 ---
 
 ## Context

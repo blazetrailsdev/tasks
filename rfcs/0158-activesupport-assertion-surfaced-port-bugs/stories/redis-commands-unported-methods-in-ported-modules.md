@@ -1,6 +1,6 @@
 ---
 title: "redis: port the remaining methods of the ported command modules"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "date: a value derived from a zoned DateTime seat reads as Time again"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#10321 retired the rubyClass brand. DateTime#toDatetime answers self, a real DateTime, and arithmetic on it answers a DateTime"
 ---
 
 ## Context

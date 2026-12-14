@@ -1,6 +1,6 @@
 ---
 title: "Internal-count gate credits ruby-compat ports of Ruby protected methods; restore setUser"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null

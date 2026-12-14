@@ -1,6 +1,6 @@
 ---
 title: "Remove the npm parse/stringify pass-through from the Psych seam's public surface"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: fidelity

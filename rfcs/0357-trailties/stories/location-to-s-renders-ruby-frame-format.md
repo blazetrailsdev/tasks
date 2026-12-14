@@ -1,7 +1,7 @@
 ---
 title: "rake: app frames of a failing task survive backtrace suppression"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-14
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]

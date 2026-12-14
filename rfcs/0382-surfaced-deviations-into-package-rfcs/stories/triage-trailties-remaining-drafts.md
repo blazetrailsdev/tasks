@@ -1,6 +1,6 @@
 ---
 title: "Decide a package for the other trailties drafts and move them"
-status: claimed
+status: done
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
@@ -9,7 +9,7 @@ deps: [rehome-single-package-drafts]
 deps-rfc: []
 est-loc: 0
 priority: null
-pr: null
+pr: tasks#430
 claim: "2026-12-14T15:59:35Z"
 assignee: "agent-prompts-name-package-rfcs"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "model-test-extenders-include-model"
 status: draft
-updated: 2026-12-07
+updated: 2026-12-14
 rfc: "0295-activemodel"
 cluster: null
 packages:

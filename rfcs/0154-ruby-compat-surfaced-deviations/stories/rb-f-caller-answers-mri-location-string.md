@@ -1,7 +1,7 @@
 ---
 title: "rb-f-caller-answers-mri-location-string"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FIXED by trails#11219: rbFCaller answers path:lineno:in 'label', and the --help test is ported and runs"
 ---
 
 ## Context

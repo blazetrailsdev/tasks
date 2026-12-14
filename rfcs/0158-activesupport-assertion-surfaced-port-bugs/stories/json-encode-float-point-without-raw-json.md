@@ -1,6 +1,6 @@
 ---
 title: "JSON.encode drops a whole Float's point on engines without JSON.rawJSON"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null

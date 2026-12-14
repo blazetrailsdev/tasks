@@ -1,6 +1,6 @@
 ---
 title: "Decide a package for the other ruby-compat drafts and move them"
-status: ready
+status: done
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
@@ -9,9 +9,9 @@ deps: [rehome-single-package-drafts]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#431
+claim: "2026-12-14T17:10:37Z"
+assignee: "triage-ruby-compat-remaining-drafts"
 blocked-by: null
 closed-reason: null
 ---

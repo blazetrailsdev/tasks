@@ -1,7 +1,7 @@
 ---
 title: "Unify the eight divergent Ruby class-name message helpers onto one ActiveSupport pair"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages:
@@ -17,7 +17,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: folded into hand-rolled-class-name-helpers-onto-rb-obj-classname, which now also covers builtinClassName in activemodel naming.ts"
 ---
 
 ## Context
