@@ -2,7 +2,7 @@
 title: "pg-conndefaults-reads-libpq-environment-variables"
 status: draft
 updated: 2026-12-13
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0333-pg"
 cluster: null
 packages: ["pg"]
 deps: []
