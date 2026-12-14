@@ -8,6 +8,9 @@ owner: "@deanmarano"
 packages:
   - "parity"
   - "scripts"
+  - "ruby-compat"
+  - "activerecord"
+  - "activesupport"
 clusters:
   - "packages"
 ---

@@ -2,7 +2,7 @@
 title: "Credit Hash#each_key / Hash#reject native forms, then sweep eachKey on plain objects"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: ["parity", "ruby-compat"]
 deps: []
