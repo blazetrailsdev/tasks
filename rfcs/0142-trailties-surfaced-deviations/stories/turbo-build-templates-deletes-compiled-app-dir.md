@@ -1,7 +1,7 @@
 ---
 title: "turbo build:templates deletes the compiled dist/app tree"
-status: draft
-updated: 2026-11-22
+status: closed
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#10605: packages/turbo/package.json build:templates runs rm -rf dist/app/views only, so the compiled dist/app stays."
 ---
 
 ## Context

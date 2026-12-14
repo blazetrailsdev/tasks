@@ -1,6 +1,6 @@
 ---
 title: "The package deviations page lists stories from the package RFC"
-status: draft
+status: in-progress
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#273
+claim: "2026-12-14T15:28:55Z"
+assignee: "agent-prompts-name-package-rfcs"
 blocked-by: null
 closed-reason: null
 ---

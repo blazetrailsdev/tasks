@@ -1,7 +1,7 @@
 ---
 title: "time-s-at-keeps-receiver-class"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11313: Time.at passes the receiving class (packages/date/lib/time.ts #timeNewTimew(this, …)), and date/test/time.trails.test.ts 'Time.at and getlocal answer the receiving subclass' pins it."
 ---
 
 ## Context

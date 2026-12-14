@@ -1,6 +1,6 @@
 ---
 title: "Decide a package for the other ruby-compat drafts and move them"
-status: draft
+status: ready
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration

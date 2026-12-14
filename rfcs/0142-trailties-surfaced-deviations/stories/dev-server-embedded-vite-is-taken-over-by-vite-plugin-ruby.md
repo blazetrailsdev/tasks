@@ -1,7 +1,7 @@
 ---
 title: "The development server embeds the app's Vite config, so vite-plugin-ruby takes over its port and base"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: ["trailties", "vite-trails"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11337 and trails#11404: trailties no longer embeds Vite by default (bin/vite dev is its own process behind DevServerProxy), and the opt-in in-process mode is covered by vite-plugin-trails' 'trails server with vite-plugin-ruby' tests."
 ---
 
 ## Context

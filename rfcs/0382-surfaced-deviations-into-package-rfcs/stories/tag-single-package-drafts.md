@@ -1,6 +1,6 @@
 ---
 title: "Tag the untagged drafts whose paths name one package"
-status: draft
+status: in-progress
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
@@ -9,9 +9,9 @@ deps: [tasks-cli-refuses-retired-buckets]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#429
+claim: "2026-12-14T15:28:55Z"
+assignee: "agent-prompts-name-package-rfcs"
 blocked-by: null
 closed-reason: null
 ---

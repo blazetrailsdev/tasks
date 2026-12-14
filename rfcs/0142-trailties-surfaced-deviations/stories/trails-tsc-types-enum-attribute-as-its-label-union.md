@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc types an enum attribute's reader as its label union | null"
-status: draft
-updated: 2026-11-29
+status: closed
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed: activerecord-cli's enumAttributeLine (lib/type-virtualization/synthesize.ts) types the enum reader as its label union plus null and the writer as labels plus values; virtualize.trails.test.ts covers the hyphenated in-progress label."
 ---
 
 ## Context

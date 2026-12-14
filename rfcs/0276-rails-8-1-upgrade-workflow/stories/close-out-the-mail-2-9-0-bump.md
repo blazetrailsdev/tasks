@@ -1,7 +1,7 @@
 ---
 title: "Close out the mail 2.9.0 bump: delete the ledger and prune 2.8.1"
-status: ready
-updated: 2026-12-13
+status: claimed
+updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -15,8 +15,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T15:43:39Z"
+assignee: "converge-mail-2-9-0-fields-and-parsers"
 blocked-by: null
 closed-reason: null
 ---

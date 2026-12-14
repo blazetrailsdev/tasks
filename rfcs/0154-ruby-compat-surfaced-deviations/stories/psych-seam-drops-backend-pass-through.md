@@ -1,7 +1,7 @@
 ---
 title: "Remove the npm parse/stringify pass-through from the Psych seam's public surface"
-status: ready
-updated: 2026-10-14
+status: in-progress
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: fidelity
 packages: ["ruby-compat"]
@@ -20,9 +20,9 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11431
+claim: "2026-12-14T15:11:02Z"
+assignee: "psych-seam-drops-backend-pass-through"
 blocked-by: null
 closed-reason: null
 ---

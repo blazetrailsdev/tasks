@@ -1,6 +1,6 @@
 ---
 title: "redis: run Client#multi's watched arm without reconnecting, and unwatch on early return"
-status: ready
+status: claimed
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: 120
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T15:56:05Z"
+assignee: "redis-distributed-constructor-calls-add-node"
 blocked-by: null
 closed-reason: null
 ---

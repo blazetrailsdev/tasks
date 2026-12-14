@@ -1,6 +1,6 @@
 ---
 title: "tasks new and tasks rehome refuse the retired surfaced-deviations RFCs"
-status: draft
+status: in-progress
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: filing
@@ -9,9 +9,9 @@ deps: [trails-docs-name-package-rfcs, agent-prompts-name-package-rfcs]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#429
+claim: "2026-12-14T15:28:55Z"
+assignee: "agent-prompts-name-package-rfcs"
 blocked-by: null
 closed-reason: null
 ---

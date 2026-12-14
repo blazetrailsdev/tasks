@@ -1,7 +1,7 @@
 ---
 title: "app-generator-javascript-gemfile-entry-loads-vite-trails"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed: AppBase#javascriptPackageEntry lists @blazetrails/vite-trails (trails#10688), and scripts/generated-app-smoke.sh runs vite:install and assets:precompile in a freshly generated app in CI (trails#11404)."
 ---
 
 ## Context

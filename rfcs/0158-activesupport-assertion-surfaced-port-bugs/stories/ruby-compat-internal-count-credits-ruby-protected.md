@@ -1,7 +1,7 @@
 ---
 title: "Internal-count gate credits ruby-compat ports of Ruby protected methods; restore setUser"
-status: ready
-updated: 2026-12-13
+status: claimed
+updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: 130
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T15:56:05Z"
+assignee: "redis-distributed-constructor-calls-add-node"
 blocked-by: null
 closed-reason: null
 ---

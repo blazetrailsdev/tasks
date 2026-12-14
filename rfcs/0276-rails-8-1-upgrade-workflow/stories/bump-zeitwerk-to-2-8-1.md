@@ -1,6 +1,6 @@
 ---
 title: "Bump zeitwerk to 2.8.1"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 900
 priority: null
-pr: null
+pr: trails#11429
 claim: "2026-12-14T13:51:25Z"
 assignee: "bump-zeitwerk-to-2-8-1"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "parity:changed covers directories compared under other names"
-status: claimed
+status: done
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11428
 claim: "2026-12-14T14:27:47Z"
 assignee: "convention-changes-name-the-constant-tables-they-may-stale"
 blocked-by: null

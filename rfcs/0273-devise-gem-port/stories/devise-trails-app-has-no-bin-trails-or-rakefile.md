@@ -1,6 +1,6 @@
 ---
 title: "devise-trails-app-has-no-bin-trails-or-rakefile"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11430
 claim: "2026-12-14T14:31:24Z"
 assignee: "controller-testing-ports-the-gems-remaining-suites"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "trails docs send findings to the package RFC"
-status: draft
+status: in-progress
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: filing
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11432
+claim: "2026-12-14T15:28:55Z"
+assignee: "agent-prompts-name-package-rfcs"
 blocked-by: null
 closed-reason: null
 ---
