@@ -2,7 +2,7 @@
 title: "Rack::Response#has_header? / get_header / set_header / delete_header raise ArgumentError unless String and act on a Rack::Headers"
 status: ready
 updated: 2026-11-07
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: []
 deps:

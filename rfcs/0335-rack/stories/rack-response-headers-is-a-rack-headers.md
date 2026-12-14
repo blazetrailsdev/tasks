@@ -2,7 +2,7 @@
 title: "rack-response-headers-is-a-rack-headers"
 status: ready
 updated: 2026-11-17
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: []
 deps:
