@@ -2,7 +2,7 @@
 title: "Run TestRequireInteraction through the ported Kernel#require and compare core_ext/kernel.rb"
 status: draft
 updated: 2026-12-02
-rfc: "0123-blocked-convergence-holding"
+rfc: "0369-zeitwerk"
 cluster: null
 packages: ["zeitwerk"]
 deps: []
