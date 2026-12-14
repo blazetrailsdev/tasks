@@ -2,7 +2,7 @@
 title: "Port dalli's protocol layer and drop memjs"
 status: blocked
 updated: 2026-12-13
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0371-dalli"
 cluster: null
 packages: []
 deps: []
