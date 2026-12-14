@@ -2,7 +2,7 @@
 title: "recurring-task-arguments-load-deserializes"
 status: blocked
 updated: 2026-10-26
-rfc: "0123-blocked-convergence-holding"
+rfc: "0351-solid-queue"
 cluster: null
 packages:
   - "solid-queue"

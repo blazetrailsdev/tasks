@@ -2,7 +2,7 @@
 title: "solid-queue-fork-supervisor-boot-fits-rails-timeouts"
 status: blocked
 updated: 2026-11-23
-rfc: "0123-blocked-convergence-holding"
+rfc: "0351-solid-queue"
 cluster: null
 packages:
   - "solid-queue"

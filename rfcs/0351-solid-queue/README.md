@@ -7,6 +7,7 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "solid-queue"
+  - "activejob"
 clusters:
   - "packages"
 ---

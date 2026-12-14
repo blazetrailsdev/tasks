@@ -2,7 +2,7 @@
 title: "solid-queue: unskip RecurringTasksTest (unknown attribute 'key')"
 status: blocked
 updated: 2026-11-23
-rfc: "0123-blocked-convergence-holding"
+rfc: "0351-solid-queue"
 cluster: null
 packages:
   - "solid-queue"

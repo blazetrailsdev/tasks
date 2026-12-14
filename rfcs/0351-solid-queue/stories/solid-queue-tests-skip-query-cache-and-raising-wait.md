@@ -2,7 +2,7 @@
 title: "solid-queue-tests-skip-query-cache-and-raising-wait"
 status: draft
 updated: 2026-12-14
-rfc: "0123-blocked-convergence-holding"
+rfc: "0351-solid-queue"
 cluster: null
 packages:
   - "solid-queue"
