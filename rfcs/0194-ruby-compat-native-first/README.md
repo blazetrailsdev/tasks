@@ -148,7 +148,7 @@ each sweep PR lists those sites.
   those checks behind a receiver-kind test so a class instance goes straight
   to the walk. Every probe stays, in MRI order, for the receivers it can
   match.
-- `rb-f-send-cost-on-arel-visit-hot-path` (RFC 0154) already covers the
+- `rb-f-send-cost-on-arel-visit-hot-path` (RFC 0348) already covers the
   `sendInternal` preamble and is not edited here. This RFC only orders it
   next to `basic-obj-respond-to-instance-fast-path`, which shares the cache
   below.
@@ -548,7 +548,7 @@ No new gate is needed; four existing ones tighten:
 | no new `new Module(` / `superMethod(`        | `module-count-ratchet-blocks-new-ruby-compat-modules`                               | shipped (trails#9190) |
 | no new literal-name send                     | `pnpm parity:api:sends` (merge-base is the mark)                                    | live                  |
 | no helper where the native form is identical | `ruby-compat-native-required-lint`                                                  | draft                 |
-| no export without a caller                   | 0154 `ruby-compat-rule-1-call-site-gate` (only-shrink register of uncalled exports) | draft                 |
+| no export without a caller                   | 0348 `ruby-compat-rule-1-call-site-gate` (only-shrink register of uncalled exports) | draft                 |
 
 **The `parity:api:extra` regime for ruby-compat.** The mark is
 `{ novel: 0, total: 52, noCounterpartFiles: 14 }`. `novel` is pinned at 0, and
@@ -617,7 +617,7 @@ compare stories (phase 1) and on `converge-four-divergent-public-send-ports`
 2. Phase 2, dispatch cost and visibility: `writer-spelling-camelize-memo`,
    `basic-obj-respond-to-instance-fast-path`,
    `collapse-visibility-variants-of-send-and-respond-to`, plus the existing
-   `rb-f-send-cost-on-arel-visit-hot-path` (RFC 0154).
+   `rb-f-send-cost-on-arel-visit-hot-path` (RFC 0348).
 3. Phase 3, substitution and inlining: `native-is-empty-sites-activerecord-arel`,
    `native-is-empty-sites-remaining-packages`,
    `native-fetch-two-arg-literal-key-sites`,
@@ -689,7 +689,7 @@ None open. All three questions raised in drafting are resolved or deferred:
    files, or object-model state / adapter seam" by `native-first-policy-docs`.
 3. **Should the rule-1 gate also record the export count as an only-shrink
    mark?** The recommendation is yes. It is deferred to the design of RFC
-   0154's `ruby-compat-rule-1-call-site-gate`.
+   0348's `ruby-compat-rule-1-call-site-gate`.
 
 ## Changelog
 

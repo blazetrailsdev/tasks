@@ -21,7 +21,7 @@ closed-reason: null
 
 ## Context
 
-Writebook already has `parity:app` (trails#10907) and two pending 0142 stories: `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`. It is the acceptance case for this RFC.
+Writebook already has `parity:app` (trails#10907) and two pending 0332 stories: `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`. It is the acceptance case for this RFC.
 
 ## Acceptance criteria
 

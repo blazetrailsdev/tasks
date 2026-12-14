@@ -25,7 +25,7 @@ closed-reason: null
 
 The comment in hub.ts gives the reason: `connectsTo` raised `AdapterNotSpecified` because only the `trails db` commands registered `Base.configurations`. On trails main that is no longer true. `packages/trailties/src/trailties/active-record.ts:248-256` (`active_record.initialize_database`) sets `Base.configurations(await databaseConfiguration())` at boot, as Rails' `activerecord/lib/active_record/railtie.rb:256-262` does.
 
-The remaining blocker is framework-side and already filed: `connectsTo` is async in trails, so a class body cannot call it (`connects-to-is-synchronous-and-callable-from-a-class-body`, 0189).
+The remaining blocker is framework-side and already filed: `connectsTo` is async in trails, so a class body cannot call it (`connects-to-is-synchronous-and-callable-from-a-class-body`, 0296).
 
 ## Acceptance criteria
 

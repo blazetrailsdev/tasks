@@ -41,5 +41,5 @@ block's references to the class need the namespace too.
 ## Where the rest went (trails#11389)
 
 The second criterion (the generated tests run inside a mountable engine) is owned by
-`generated-module-wrap-is-not-erasable-syntax` (RFC 0142): the engine's `lib/` does not load under
+`generated-module-wrap-is-not-erasable-syntax` (RFC 0357): the engine's `lib/` does not load under
 Node until that lands.

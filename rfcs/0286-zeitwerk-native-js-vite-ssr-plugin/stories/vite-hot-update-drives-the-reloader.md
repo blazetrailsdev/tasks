@@ -74,4 +74,4 @@ records are never evicted (RFC 0213 § "Reload").
 ## Notes
 
 A package-shipped engine's models are external to the runner and are not
-invalidated. RFC 0142 story `package-engine-models-reload` owns that.
+invalidated. RFC 0357 story `package-engine-models-reload` owns that.

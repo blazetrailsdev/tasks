@@ -301,7 +301,7 @@ The case against the plugin, beyond those:
 - **Console, runner and rake stay on Node.** Development keeps two hosts, and
   the file-system walk and the generation reload are kept for them.
 - **Package-shipped engine models cannot be hot reloaded.** They are external
-  to the runner (`package-engine-models-reload`, RFC 0142).
+  to the runner (`package-engine-models-reload`, RFC 0357).
 - **Boot cost is measured at one size only.** Vite transforms each
   application file on first import; an 11-file application boots about 0.3 s
   slower (§ "Phase 0 findings", point 7).
@@ -436,7 +436,7 @@ Two conditions:
   application root. Sending them through the runner's own dynamic `import`
   failed the eager load with `NameError: uninitialized constant
 ActionMailbox::InboundEmail`. The fixture passes the host's `import` in for
-  them. This is the same boundary `package-engine-models-reload` (RFC 0142)
+  them. This is the same boundary `package-engine-models-reload` (RFC 0357)
   describes.
 
 The run shows two reloads, and both are accounted for. The first is the
@@ -996,7 +996,7 @@ glob and the walk alike.
   `bin/trails build --watch` by hand or relies on the editor. See open
   question 8.
 - **Reversal churn.** `procfile-dev-written-by-an-install-step-not-app-generator-bin`
-  and `chatter-example-typechecks-clean` (RFC 0142, draft) edit files this
+  and `chatter-example-typechecks-clean` (RFC 0357, draft) edit files this
   RFC deletes. A ruling on open question 1 should settle them first.
 
 ## Rollout
@@ -1115,10 +1115,10 @@ another story's status.
 | ----------------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | `dev-server-embedded-vite-is-taken-over-by-vite-plugin-ruby` (0142)                                                           | draft  | Its server-mode case is absorbed by `plugin-serves-client-assets-…`; not a dependency                                        |
 | `non-eager-boot-defers-autoload-to-first-reference` (0142)                                                                    | draft  | Holds open question 2 and the parked tests; superseded by `non-eager-boot-loads-on-demand-…` under (b)/(c); not a dependency |
-| `trailmap-boots-in-process-under-vitest` (0142)                                                                               | draft  | Its `setLoadImporter` criterion is replaced by `importer-seams-are-deleted-…`                                                |
-| `package-engine-models-reload` (0142)                                                                                         | draft  | Unchanged; external files are outside the runner                                                                             |
-| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0142)                                                        | draft  | Not moot under the amended ruling: the default app keeps `Procfile.dev`                                                      |
-| `chatter-example-typechecks-clean` (0142)                                                                                     | draft  | Edits a `Procfile` this RFC removes                                                                                          |
+| `trailmap-boots-in-process-under-vitest` (0136)                                                                               | draft  | Its `setLoadImporter` criterion is replaced by `importer-seams-are-deleted-…`                                                |
+| `package-engine-models-reload` (0357)                                                                                         | draft  | Unchanged; external files are outside the runner                                                                             |
+| `procfile-dev-written-by-an-install-step-not-app-generator-bin` (0357)                                                        | draft  | Not moot under the amended ruling: the default app keeps `Procfile.dev`                                                      |
+| `chatter-example-typechecks-clean` (0357)                                                                                     | draft  | Edits a `Procfile` this RFC removes                                                                                          |
 | `zeitwerk-push-dir-inside-configure-block` (0248)                                                                             | ready  | Unrelated mechanism; same test file as the integration-suite story                                                           |
 | `vite-trails-dev-server-topology` (0235), `vite-dev-server-is-a-rackup-handler` (0217)                                        | done   | The topology this reverses, and the handler it reuses                                                                        |
 | `zeitwerk-seats-a-second-module-instance-under-vitest` (0142), `rfc-0213-records-loader-importer` (0213)                      | done   | Introduced `Loader#importer`; this retires its use                                                                           |

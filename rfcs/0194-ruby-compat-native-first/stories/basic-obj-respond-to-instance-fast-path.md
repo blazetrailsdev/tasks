@@ -34,5 +34,5 @@ in 143 files.
 
 ## Notes
 
-`rb-f-send-cost-on-arel-visit-hot-path` (RFC 0154) covers the twin preamble in
+`rb-f-send-cost-on-arel-visit-hot-path` (RFC 0348) covers the twin preamble in
 `sendInternal`. Do the two in the same shape.
