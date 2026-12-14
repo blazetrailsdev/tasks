@@ -2,7 +2,7 @@
 title: "dalli-routing-token-and-tombstone-upstream-tests-remainder"
 status: draft
 updated: 2026-12-14
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0371-dalli"
 cluster: null
 packages: ["dalli"]
 deps: []
