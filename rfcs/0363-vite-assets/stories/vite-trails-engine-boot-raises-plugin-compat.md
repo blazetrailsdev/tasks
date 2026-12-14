@@ -2,7 +2,7 @@
 title: "vite-trails engine boot raises the vite-plugin-ruby compatibility check"
 status: draft
 updated: 2026-11-23
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0363-vite-assets"
 cluster: null
 packages: ["vite-assets"]
 deps: []

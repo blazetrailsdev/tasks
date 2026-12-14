@@ -2,7 +2,7 @@
 title: "vite-assets-default-config-loads-without-top-level-await"
 status: draft
 updated: 2026-12-14
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0363-vite-assets"
 cluster: null
 packages: ["vite-assets"]
 deps: []
