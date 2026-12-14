@@ -5,7 +5,8 @@ updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
 packages: ["scripts"]
-deps: []
+deps:
+  - remaining-guard-lists-are-read-from-the-tree
 deps-rfc: []
 est-loc: 150
 priority: null
