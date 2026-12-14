@@ -2,7 +2,7 @@
 title: "CI: shrink the 24-job Trailties matrix now that isolated tests run in a plain-node child"
 status: draft
 updated: 2026-12-13
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
 packages: ["scripts"]
 deps: []
