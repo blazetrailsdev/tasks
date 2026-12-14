@@ -2,7 +2,7 @@
 title: "Buffer#body's raise-while-streaming arm converges or is ratified"
 status: blocked
 updated: 2026-11-16
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: []
 deps: []

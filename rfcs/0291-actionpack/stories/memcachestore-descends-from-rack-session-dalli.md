@@ -2,7 +2,7 @@
 title: "MemCacheStore descends from CacheStore; converge onto a ported Rack::Session::Dalli"
 status: blocked
 updated: 2026-09-26
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: []
 deps: []

@@ -2,7 +2,7 @@
 title: "TestRequest DEFAULT_ENV seats .b binary strings as Rails does"
 status: blocked
 updated: 2026-11-07
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: []
 deps: []

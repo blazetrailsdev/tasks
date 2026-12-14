@@ -2,7 +2,7 @@
 title: 'Mapping#build_conditions keeps a constraint named after a private Request method (public_method_defined? reads "defined")'
 status: blocked
 updated: 2026-11-13
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: []
 deps: []

@@ -2,7 +2,7 @@
 title: "UploadedFile#initialize drops the encode!/force_encoding UTF-8 arm for filename and head"
 status: blocked
 updated: 2026-11-07
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: []
 deps: []
