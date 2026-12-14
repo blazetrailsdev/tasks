@@ -2,7 +2,7 @@
 title: "Export String#delete_suffix from ruby-compat and retire the open-coded copies"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport", "actionview"]
 deps: []

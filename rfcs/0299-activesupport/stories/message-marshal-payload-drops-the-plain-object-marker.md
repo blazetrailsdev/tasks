@@ -2,7 +2,7 @@
 title: "Message payloads marshal without the @__trails_object marker"
 status: draft
 updated: 2026-12-14
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport", "ruby-compat", "actionpack"]
 deps: []

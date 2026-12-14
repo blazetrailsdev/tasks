@@ -2,7 +2,7 @@
 title: "activesupport: Cache.lookup_store passes **options through keywordSplat"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []

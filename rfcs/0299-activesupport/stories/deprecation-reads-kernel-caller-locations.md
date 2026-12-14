@@ -2,7 +2,7 @@
 title: "deprecation-reads-kernel-caller-locations"
 status: draft
 updated: 2026-12-12
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport", "ruby-compat", "actionpack"]
 deps: []
