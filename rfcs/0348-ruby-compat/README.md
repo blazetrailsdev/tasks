@@ -9,6 +9,7 @@ packages:
   - "ruby-compat"
 clusters:
   - "packages"
+  - "fidelity"
 ---
 
 # RFC 0348 — ruby-compat
