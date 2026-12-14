@@ -5,7 +5,13 @@ updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: ["activesupport"]
-deps: []
+deps:
+  - redis-commands-small-modules
+  - redis-commands-arrays-module
+  - redis-commands-streams-module
+  - redis-commands-json-module
+  - redis-commands-vector-sets-module
+  - redis-commands-search-module
 deps-rfc: []
 est-loc: null
 priority: 160
