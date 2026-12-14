@@ -2,7 +2,7 @@
 title: "sqlite3-expo-engine-honors-strict"
 status: blocked
 updated: 2026-11-22
-rfc: "0123-blocked-convergence-holding"
+rfc: "0352-sqlite3"
 cluster: null
 packages:
   - "sqlite3"

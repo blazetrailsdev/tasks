@@ -2,7 +2,7 @@
 title: "sqlite3-libsql-replica-sync-reaches-the-engine"
 status: blocked
 updated: 2026-11-25
-rfc: "0123-blocked-convergence-holding"
+rfc: "0352-sqlite3"
 cluster: null
 packages:
   - "sqlite3"
