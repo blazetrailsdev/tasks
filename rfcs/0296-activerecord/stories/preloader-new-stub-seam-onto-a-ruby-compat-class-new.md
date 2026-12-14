@@ -2,7 +2,7 @@
 title: "activerecord: Preloader.new's stub seam is one ruby-compat Class#new, not a per-class static"
 status: blocked
 updated: 2026-10-08
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: findings
 packages: ["activerecord", "ruby-compat", "activesupport"]
 deps: []

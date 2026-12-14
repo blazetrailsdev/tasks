@@ -2,7 +2,7 @@
 title: "Customer's composed_of declarations spell out mappings Rails infers (gpsLocation)"
 status: blocked
 updated: 2026-11-16
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages:
   - "activerecord"

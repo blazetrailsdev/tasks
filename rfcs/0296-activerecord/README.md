@@ -9,8 +9,11 @@ packages:
   - "activerecord"
   - "trails-tsc"
   - "activerecord-cli"
+  - "ruby-compat"
+  - "activesupport"
 clusters:
   - "packages"
+  - "findings"
 ---
 
 # RFC 0296 — activerecord

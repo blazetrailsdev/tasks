@@ -2,7 +2,7 @@
 title: "lease-holds-count-overlapping-blocks"
 status: blocked
 updated: 2026-11-26
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: []
 deps:

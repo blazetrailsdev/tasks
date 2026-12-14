@@ -2,7 +2,7 @@
 title: "activerecord: WeakThreadKeyMap#[]= prunes dead threads through Hash#select!"
 status: blocked
 updated: 2026-10-08
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: findings
 packages: ["activerecord", "ruby-compat"]
 deps: []

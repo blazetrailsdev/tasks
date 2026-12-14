@@ -2,7 +2,7 @@
 title: "activerecord: Result's iterator comes from ruby-compat Enumerable, and cast_values asks columns.one?"
 status: blocked
 updated: 2026-10-08
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: findings
 packages: ["activerecord", "ruby-compat"]
 deps: ["errors-symbol-iterator-comes-from-ruby-compat-enumerable"]
