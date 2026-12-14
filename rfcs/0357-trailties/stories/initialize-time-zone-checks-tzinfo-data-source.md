@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-19
 rfc: "0357-trailties"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps:
   - tzinfo-zoneinfo-data-source
 deps-rfc: []

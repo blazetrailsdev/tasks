@@ -4,7 +4,7 @@ status: ready
 updated: 2026-11-07
 rfc: "0335-rack"
 cluster: null
-packages: []
+packages: ["rack"]
 deps:
   - rack-response-headers-is-a-rack-headers
 deps-rfc: []

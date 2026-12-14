@@ -16,7 +16,7 @@ clusters:
 
 ## Summary
 
-Every trails package now has a standing RFC with `status: backlog` (tasks#419, trailmap#264, trailmap#268). The older `*-surfaced-deviations` RFCs do the same job and still receive new stories every day. This RFC sends new filing to the package RFCs, moves the 604 drafts in the five old RFCs that are still active, lets their `ready` and `blocked` stories finish where they are, and closes the five.
+Every trails package now has a standing RFC with `status: backlog` (tasks#419, trailmap#264, trailmap#268). The older `*-surfaced-deviations` RFCs do the same job and still receive new stories every day. This RFC sends new filing to the package RFCs, moves the 604 drafts in the five old RFCs that are still active, then their `blocked` stories and the `ready` stories that wait on unfinished deps, lets their claimable stories finish where they are, and closes the five. It also empties and closes `0123-blocked-convergence-holding`, which parks blocked work from every package in one RFC.
 
 ## Motivation
 
@@ -46,14 +46,16 @@ An earlier design, [Package Backlogs Plan](https://claude.ai/artifact/XaayTCsYm4
 `claimable()` (`src/ranking.ts`) takes `ready` stories from `active` RFCs only. A story in a package RFC never reaches the queue; it is spawned by hand, singly or with "Spawn batch". That was the request behind tasks#419, and it decides what can move:
 
 - **`draft` moves.** A draft is not claimable in either home, so nothing is lost.
-- **`ready` stays** until it lands. Moving the 20 ready stories would show them as `draft` (`effectiveStoryStatus`, `scripts/validate-lib.mjs`) and drop them from the queue without an error.
-- **`blocked` stays.** When its blocker clears it can become `ready` and be claimed, which a package RFC would prevent.
+- **Claimable `ready` stories stay** until they land. In a package RFC they would show as `draft` (`effectiveStoryStatus`, `scripts/validate-lib.mjs`) and drop out of the queue without an error.
+- **`ready` stories that wait on an unfinished dep move.** They are not in the queue today. Most wait on drafts that now sit in package RFCs, so they would hold a bucket open indefinitely. Once their deps clear they are spawned by hand.
+- **`blocked` moves**, after the drafts. Most of these stories wait on an owner or operator decision, so a person is already involved when the blocker clears. That person spawns the story by hand, or moves it to an active RFC to put it in the queue. The move keeps the status and the `blocked-by` note.
+- **0123's `ready` stories move too.** See [The blocked holding RFC](#the-blocked-holding-rfc).
 
 ### Filing changes first
 
 Until filing changes, each moved story is replaced by a new one. Every place that names the old buckets as a filing target changes to the package RFC: the RFC with `status: backlog` whose directory is `<number>-<package>`. A best-fit active RFC is still preferred, as now. The sunset prompt changes too: it only lets a draft move to another active RFC.
 
-`tasks new` and `tasks rehome` then refuse the five retired RFCs. This guard is needed because the five stay `active` while their ready and blocked stories finish, so the existing terminal-RFC check does not apply. The refusal names the package RFC to use. The current refusal message (`src/authoring.ts:359`) still suggests `0023-surfaced-deviations`, which is closed.
+`tasks new` and `tasks rehome` then refuse the five retired RFCs. This guard is needed because the five stay `active` while their last stories finish, so the existing terminal-RFC check does not apply. The refusal names the package RFC to use. The current refusal message (`src/authoring.ts:359`) still suggests `0023-surfaced-deviations`, which is closed.
 
 ### Trailmap reads both homes
 
@@ -93,23 +95,46 @@ A move changes a story's path, so a link to the file breaks. On 2026-12-14 one p
 
 Twelve drafts in the five RFCs are a dep of a `ready` story, so that ready story cannot be claimed today. Moving the draft does not change this, but it does remove the option of readying it into the queue. They are marked "held" in `destinations.md`. Each is either marked `ready` where it is, or moved and spawned by hand.
 
+### The blocked holding RFC
+
+`0123-blocked-convergence-holding` collects blocked stories from RFCs that closed around them. Counts are from `tasks.db` on 2026-12-14:
+
+| Status   | Stories |
+| -------- | ------: |
+| blocked  |     130 |
+| ready    |      25 |
+| draft    |       7 |
+| **Open** | **162** |
+
+It has the same flaw as the buckets: a package's blocked work is not listed with the package. It also still takes new stories, seven of them between 2026-12-06 and 2026-12-14. The btwebooks sunset prompt is one source: it sends blocked stories to 0123 by name (`holdingRFCID`, `webhook/spawnloop.go:2179`). That prompt changes first, because a sunset would fail once the CLI refuses 0123. Then `tasks new` and `tasks rehome` refuse it, and all 162 move:
+
+- **Package work** goes to the package RFC.
+- **trailmap and ringo work** goes to `0136-trailmap`, which is active. Its ready stories stay claimable there once their deps clear.
+- **`scripts` work** follows open question 2.
+
+All 25 ready stories wait on an unfinished dep, so moving them takes nothing out of the queue on the day. Afterwards, one in a package RFC shows as `draft` and does not enter the queue when its deps clear. Each therefore goes to a best-fit active RFC where there is one, and otherwise to the package RFC for a hand spawn. One that has become claimable by then stays until it lands.
+
+Tags need more care here than in the buckets. Some name the trails package a trailmap story uses, not the code it changes: `move-the-work-queues-into-the-database` is tagged `activerecord`. Blocker notes also go stale, so each is checked before its story moves, and a story whose blocker has cleared is closed or marked `ready` instead of carried along as blocked.
+
+No story has a `deps-rfc` on 0123, so closing it satisfies nothing early.
+
 ### Closing the old RFCs
 
-An RFC closes itself when its last story is done or closed, and `rehome` runs the same check on the RFC it emptied. So each bucket reaches `closed` with no extra step.
+An RFC closes itself when its last story is done or closed, and `rehome` runs the same check on the RFC it emptied. So each bucket, and 0123, reaches `closed` with no extra step.
 
 The earlier plan marked them `superseded`. That does not fit: `superseded-by` takes one target and a bucket splits across many packages. A `deps-rfc` is also satisfied only by `closed`, and `writebook-adopts-app-parity` has one on 0142. That edge stands for two 0142 stories, `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`, both still drafts. Once they move, 0142 could close without them landing, so `triage-trailties-remaining-drafts` first replaces the edge with `deps` on those two.
 
 ## Non-goals
 
 - **Changing the queue rule:** see open question 1.
-- **0123, 0127 and 0025:** the earlier plan also split these three by package (344 open stories). They are not surfaced-deviations buckets, and most of 0123 is blocked work that stays put under the rule above. A separate RFC if wanted.
+- **0127 and 0025:** the earlier plan also split these two by package. They are tooling backlogs, not surfaced-deviations buckets or a holding RFC. A separate RFC if wanted.
 - **Archiving finished stories:** the 1,671 finished stories stay in their RFCs as their record. The earlier plan's `tasks archive` is independent of this move.
 - **Requiring a package on every new story:** useful, but this migration only tags what it moves.
 - **Working the moved stories:** moving a draft does not approve it.
 
 ## Alternatives considered
 
-- **Move every open story at once:** one step, but takes 20 ready stories out of the queue and strands 38 blocked ones.
+- **Move every open story at once:** one step, but takes the buckets' claimable stories out of the queue.
 - **Move each bucket whole into its namesake package RFC:** no judgement needed, but misfiles up to 89 stories that name one other package, plus some of the 242 undecided and keeps the buckets' main flaw.
 - **Change the buckets to `status: backlog` in place:** leaves two standing RFCs per package, and the hourly `package-backlogs` job recognises only `<number>-<package>` directories.
 - **Stop filing and let the buckets drain:** 604 drafts do not drain on their own; nothing marks them ready.
@@ -119,25 +144,31 @@ The earlier plan marked them `superseded`. That does not fit: `superseded-by` ta
 1. Filing — `trails-docs-name-package-rfcs`, `agent-prompts-name-package-rfcs`, then `tasks-cli-refuses-retired-buckets`.
 2. Readers — `trailmap-deviations-page-reads-package-rfcs`. Can run alongside phase 1.
 3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then the three triage stories in any order: `triage-ruby-compat-remaining-drafts` (124 drafts), `triage-trailties-remaining-drafts` (5) and `triage-activerecord-actionpack-activesupport-remaining-drafts` (5).
-4. Close — `surfaced-deviations-rfcs-close`.
+4. Blocked work — `sunset-prompt-sends-blocked-stories-to-package-rfcs`, `tasks-cli-refuses-blocked-holding-rfc`, `triage-holding-stories`, then `rehome-holding-stories`.
+5. Close — `surfaced-deviations-rfcs-close`.
 
 Each phase is safe to stop after.
 
 ## Verification
 
 - `draft` stories in 0141, 0142, 0154, 0158 and 0189: 604 → 0. A held draft readied in place counts as `ready`.
+- `blocked` stories in those five: 38 → 0.
+- Open stories in 0123: 162 → 0, and none filed there after phase 4 starts.
 - Moved stories without their own `packages:`: 0.
 - Stories filed into those five after phase 1: 0.
-- `ready` stories lost from the queue by a move: 0.
-- All five RFCs `closed`.
+- Claimable stories lost from the queue by a move: 0.
+- All five RFCs and 0123 `closed`.
 
 ## Open questions
 
-1. **Should `ready` stories in a package RFC be claimable?** The earlier plan said yes, ranked by the RFC's priority. The later request, and what shipped, says no. Recommendation: keep it as shipped. The cost is that 604 drafts are then only ever spawned by hand or pulled into an active RFC. If the answer changes to yes, the ready and blocked stories can move too and phase 4 finishes at once.
+1. **Should `ready` stories in a package RFC be claimable?** The earlier plan said yes, ranked by the RFC's priority. The later request, and what shipped, says no. Recommendation: keep it as shipped. The cost is that 604 drafts are then only ever spawned by hand or pulled into an active RFC. If the answer changes to yes, the buckets' ready stories can move too and phase 5 finishes at once.
 2. **Where do `scripts` stories go?** `scripts` is a valid tag but not a package, so it has no package RFC. Recommendation: `0332-parity` for parity tooling, and the best-fit active RFC for the rest.
-3. **What happens to blocked stories that never unblock?** 38 remain, and one is enough to hold a bucket open. Recommendation: once only blocked stories are left in a bucket, move them to their package RFCs and let it close.
+3. **What happens to blocked stories that never unblock?** Answered 2026-12-14: they move to their package RFCs in phase 4, so none holds a bucket open.
 
 ## Changelog
 
 - 2026-12-14: initial RFC
 - 2026-12-14: tags applied to 475 drafts from a list regenerated that day, and six drafts closed as already fixed or superseded (their files stay untagged and say `draft` until the next export, since `status` is database-owned). The other 124, all in 0154, wait for `triage-ruby-compat-remaining-drafts`. The tags replace the proposals in `destinations.md`, which stays as the snapshot it was.
+- 2026-12-14: blocked stories now move to the package RFCs instead of staying, which answers open question 3. `0123-blocked-convergence-holding` comes into scope, with four stories for it.
+- 2026-12-14: the 38 blocked stories in the five buckets moved to eleven package RFCs, with their status and blocker notes unchanged. Their blockers were not re-checked.
+- 2026-12-14: the 10 ready stories in the buckets that waited on an unfinished dep moved too, and 0141 closed. 0142, 0158 and 0189 each wait on one story to land; 0154 waits on two and on its drafts.

@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-26
 rfc: "0348-ruby-compat"
 cluster: null
-packages: []
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: null

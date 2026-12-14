@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-12-13
 rfc: "0371-dalli"
 cluster: null
-packages: []
+packages: ["dalli"]
 deps: []
 deps-rfc: []
 est-loc: null

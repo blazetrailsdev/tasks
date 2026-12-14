@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-12-08
 rfc: "0308-date"
 cluster: null
-packages: []
+packages: ["date"]
 deps: []
 deps-rfc: []
 est-loc: null

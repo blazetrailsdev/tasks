@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-12-08
 rfc: "0308-date"
 cluster: null
-packages: []
+packages: ["date"]
 deps:
   - ruby-date-value-is-the-owned-date-class-not-plain-date
 deps-rfc: []

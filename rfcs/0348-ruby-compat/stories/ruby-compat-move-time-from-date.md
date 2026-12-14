@@ -4,7 +4,7 @@ status: ready
 updated: 2026-10-27
 rfc: "0348-ruby-compat"
 cluster: null
-packages: []
+packages: ["ruby-compat"]
 deps:
   - time-core-imports-nothing-from-date
 deps-rfc: []

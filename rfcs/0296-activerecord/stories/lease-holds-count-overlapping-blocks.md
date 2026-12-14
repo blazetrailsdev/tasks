@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-26
 rfc: "0296-activerecord"
 cluster: null
-packages: []
+packages: ["activerecord"]
 deps:
   - lease-shape-for-overlapping-async-blocks
 deps-rfc: []

@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-25
 rfc: "0357-trailties"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps:
   - package-engine-models-reload
 deps-rfc: []

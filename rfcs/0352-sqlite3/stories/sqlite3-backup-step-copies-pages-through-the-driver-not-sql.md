@@ -5,7 +5,7 @@ updated: 2026-11-16
 rfc: "0352-sqlite3"
 cluster: null
 packages:
-  - "activerecord"
+  - "sqlite3"
 deps: []
 deps-rfc: []
 est-loc: 250

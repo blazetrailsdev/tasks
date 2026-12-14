@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-21
 rfc: "0357-trailties"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps: []
 deps-rfc: []
 est-loc: 80

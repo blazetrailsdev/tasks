@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-12-10
 rfc: "0373-redis"
 cluster: null
-packages: ["activesupport"]
+packages: ["redis"]
 deps: []
 deps-rfc: []
 est-loc: null

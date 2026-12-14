@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-07
 rfc: "0335-rack"
 cluster: null
-packages: []
+packages: ["rack"]
 deps: []
 deps-rfc: []
 est-loc: 200

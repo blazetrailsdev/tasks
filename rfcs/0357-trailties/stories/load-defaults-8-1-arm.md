@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-20
 rfc: "0357-trailties"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps:
   - write-the-retrospective-and-scope-the-rails-8-1-upgrade
 deps-rfc: []

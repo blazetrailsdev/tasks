@@ -4,7 +4,7 @@ status: ready
 updated: 2026-11-17
 rfc: "0335-rack"
 cluster: null
-packages: []
+packages: ["rack"]
 deps:
   - rack-middleware-reads-triple-headers-through-hash-accessors
 deps-rfc: []

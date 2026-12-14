@@ -4,7 +4,7 @@ status: ready
 updated: 2026-11-19
 rfc: "0357-trailties"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps:
   - generated-module-wrap-is-not-erasable-syntax
 deps-rfc: []
