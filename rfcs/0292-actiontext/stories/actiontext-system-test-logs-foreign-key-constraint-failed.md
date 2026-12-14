@@ -2,7 +2,7 @@
 title: "actiontext-system-test-logs-foreign-key-constraint-failed"
 status: draft
 updated: 2026-12-11
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0292-actiontext"
 cluster: null
 packages: ["actiontext"]
 deps: []
