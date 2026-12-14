@@ -7,6 +7,8 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "activerecord"
+  - "trails-tsc"
+  - "activerecord-cli"
 clusters:
   - "packages"
 ---

@@ -2,7 +2,7 @@
 title: "order/where hash keys are not type-checked against the model's columns"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord", "activerecord-cli"]
 deps: []

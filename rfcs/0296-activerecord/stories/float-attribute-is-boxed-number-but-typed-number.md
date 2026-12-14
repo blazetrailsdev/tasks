@@ -2,7 +2,7 @@
 title: "A float column's value is a boxed Number at runtime but trails-tsc types it number"
 status: draft
 updated: 2026-11-17
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord", "trails-tsc"]
 deps: []
