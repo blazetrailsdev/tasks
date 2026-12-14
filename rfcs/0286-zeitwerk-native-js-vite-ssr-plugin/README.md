@@ -10,6 +10,7 @@ packages:
   - zeitwerk
   - ruby-compat
   - vite-trails
+  - vite-plugin-trails
   - vite-assets
   - trails-tsc
   - activerecord-cli
