@@ -5,7 +5,10 @@ updated: 2026-11-29
 rfc: "0263-app-parity-for-rails-apps"
 cluster: adopters
 packages: [app-parity]
-deps: [report-and-floors]
+deps:
+  - report-and-floors
+  - writebook-enroll-in-parity-api
+  - writebook-parity-app-in-ci
 deps-rfc: [0142-trailties-surfaced-deviations]
 est-loc: 120
 priority: null
