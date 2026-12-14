@@ -2,7 +2,7 @@
 title: "Convert arel's 278 deferred namespace reads to ES imports"
 status: blocked
 updated: 2026-11-15
-rfc: "0123-blocked-convergence-holding"
+rfc: "0301-arel"
 cluster: null
 packages: [arel]
 deps:
