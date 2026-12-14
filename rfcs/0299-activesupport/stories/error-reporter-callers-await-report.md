@@ -2,7 +2,7 @@
 title: "Callers of ErrorReporter#report await it"
 status: draft
 updated: 2026-12-09
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport", "activerecord", "actionpack", "solid-queue"]
 deps: ["error-reporter-report-awaits-an-async-subscriber"]
