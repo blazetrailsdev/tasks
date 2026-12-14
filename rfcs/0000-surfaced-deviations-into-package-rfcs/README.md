@@ -36,7 +36,7 @@ The package RFCs were created on 2026-12-10 without a plan for the old ones. Cou
 The other surfaced-deviations RFCs (0023, 0124, 0134, 0155, 0214, 0257) are already `closed`.
 
 - **Two homes for the same work.** A reader looking for a package's open work has to check its package RFC and a bucket.
-- **Filing still goes to the old home.** trails' `CLAUDE.md`, the worker prompt, three live webhook messages and the post-merge-findings skill all name `<package>-surfaced-deviations`. At least eight stories were filed there on 2026-12-14 alone.
+- **Filing still goes to the old home.** trails' `CLAUDE.md`, both worker prompts, three live webhook messages and the post-merge-findings skill all name `<package>-surfaced-deviations`. At least eight stories were filed there on 2026-12-14 alone.
 - **The buckets hold other packages' work.** Of the 362 drafts that name one package, 89 name one other than their bucket's: 11 by tag, 78 only by the paths they cite. The 362 spread over 37 package RFCs.
 
 An earlier design, [Package Backlogs Plan](https://claude.ai/artifact/XaayTCsYm4i83Nn87dpFqD) (2026-12-09, private to the owner), covered this migration. The package RFCs shipped in a simpler form than it proposed, so this RFC keeps the parts that still apply and records where it differs.
@@ -60,6 +60,8 @@ Until filing changes, each moved story is replaced by a new one. Every place tha
 ### Trailmap reads both homes
 
 `/packages/:name/deviations` finds open stories by matching `%-surfaced-deviations` (`app/controllers/packages-controller.ts:506`). A moved story would disappear from that page, so the page reads the package RFC as well before anything moves. The Rails twin changes with it.
+
+0158 is the exception in naming: its id is `0158-activesupport-assertion-surfaced-port-bugs`, so that page has never listed its stories, and a search for `surfaced-deviations` misses it. Its ready and blocked stories stay off the page, as today, and remain on the package's Work tab. Its drafts appear once they move. Every list in this RFC names the five by number for this reason.
 
 ### Choosing a destination
 
@@ -85,6 +87,10 @@ An untagged story inherits its RFC's `packages:` list, and `rehome` widens the d
 
 `pnpm tasks rehome <ids…> --to <rfc>` does the move. It keeps ids, deps, claims and history, widens the destination README's `packages:` and `clusters:`, validates before touching a file, and pushes one commit per call. It accepts one destination per call, so each package is one batch. No new tooling is needed. The calls go through the main checkout and push to `main`, so they run one at a time.
 
+### Links to moved stories
+
+A move changes a story's path, so a link to the file breaks. On 2026-12-14 one published link points at a draft that moves: `packages/website/docs/guides/error-reporting.md:143` in trails, to `bootstrap-initialize-error-reporter`. trailmap's `rails/DEVIATIONS.md:295` names another by its bucket. Each moving story searches again and updates what it finds. trailmap's captured fixtures also hold these paths and stay as they are.
+
 ### Drafts a ready story waits on
 
 Twelve drafts in the five RFCs are a dep of a `ready` story, so that ready story cannot be claimed today. Moving the draft does not change this, but it does remove the option of readying it into the queue. They are marked "held" in `destinations.md`. Each is either marked `ready` where it is, or moved and spawned by hand.
@@ -93,7 +99,7 @@ Twelve drafts in the five RFCs are a dep of a `ready` story, so that ready story
 
 An RFC closes itself when its last story is done or closed, and `rehome` runs the same check on the RFC it emptied. So each bucket reaches `closed` with no extra step.
 
-The earlier plan marked them `superseded`. That does not fit: `superseded-by` takes one target and a bucket splits across many packages. A `deps-rfc` is also satisfied only by `closed`, and `writebook-adopts-app-parity` has one on 0142. That edge stands for two 0142 stories, `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`, both still drafts. Once they move, 0142 could close without them landing, so the edge is replaced with `deps` on those two first.
+The earlier plan marked them `superseded`. That does not fit: `superseded-by` takes one target and a bucket splits across many packages. A `deps-rfc` is also satisfied only by `closed`, and `writebook-adopts-app-parity` has one on 0142. That edge stands for two 0142 stories, `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`, both still drafts. Once they move, 0142 could close without them landing, so `triage-trailties-remaining-drafts` first replaces the edge with `deps` on those two.
 
 ## Non-goals
 
@@ -114,7 +120,7 @@ The earlier plan marked them `superseded`. That does not fit: `superseded-by` ta
 
 1. Filing — `trails-docs-name-package-rfcs`, `agent-prompts-name-package-rfcs`, then `tasks-cli-refuses-retired-buckets`.
 2. Readers — `trailmap-deviations-page-reads-package-rfcs`. Can run alongside phase 1.
-3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then `triage-and-rehome-remaining-drafts`.
+3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then the three triage stories in any order: `triage-ruby-compat-remaining-drafts` (126 drafts), `triage-trailties-remaining-drafts` (66) and `triage-activerecord-actionpack-activesupport-remaining-drafts` (50).
 4. Close — `surfaced-deviations-rfcs-close`.
 
 Each phase is safe to stop after.

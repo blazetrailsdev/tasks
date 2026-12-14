@@ -26,7 +26,7 @@ After `tag-single-package-drafts`, about 362 of the 604 drafts carry one package
 - [ ] Moves use `pnpm tasks rehome <ids…> --to <rfc>`, one batch per package RFC.
 - [ ] No `ready`, `blocked`, `claimed` or `in-progress` story moves.
 - [ ] Each held draft is marked `ready` in place, or moved and noted for a hand spawn.
-- [ ] Before the two writebook stories move, `writebook-adopts-app-parity` depends on them in `deps` and no longer has 0142 in `deps-rfc`.
+- [ ] Links to moved files are updated: `rfcs/<bucket>/stories/<id>` paths and `<bucket>/<id>` mentions in trails, trailmap and the tasks repo. Test fixtures are left alone.
 - [ ] Main passes `pnpm validate` after the last batch.
 
 ## Notes

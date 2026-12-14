@@ -5,7 +5,12 @@ updated: 2026-12-14
 rfc: "0000-surfaced-deviations-into-package-rfcs"
 cluster: migration
 packages: []
-deps: [triage-and-rehome-remaining-drafts]
+deps:
+  [
+    triage-ruby-compat-remaining-drafts,
+    triage-trailties-remaining-drafts,
+    triage-activerecord-actionpack-activesupport-remaining-drafts,
+  ]
 deps-rfc: []
 est-loc: 0
 priority: null

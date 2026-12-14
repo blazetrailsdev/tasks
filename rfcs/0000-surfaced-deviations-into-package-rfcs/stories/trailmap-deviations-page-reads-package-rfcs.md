@@ -23,5 +23,5 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] The page also lists open stories from the RFC with `status: backlog` whose directory is `<number>-<name>`.
-- [ ] Stories still in an old bucket keep showing until it is empty.
+- [ ] Stories still in 0141, 0142, 0154 or 0189 keep showing until they finish or move. 0158 is not listed today, because its id does not end in `-surfaced-deviations`, and stays unlisted.
 - [ ] The trails app and the Rails twin agree, and both have a test with a story in each home.
