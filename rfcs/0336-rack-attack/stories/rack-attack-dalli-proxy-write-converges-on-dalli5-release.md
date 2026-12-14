@@ -2,7 +2,7 @@
 title: "rack-attack-dalli-proxy-write-converges-on-dalli5-release"
 status: draft
 updated: 2026-12-10
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0336-rack-attack"
 cluster: null
 packages: ["rack-attack"]
 deps: []

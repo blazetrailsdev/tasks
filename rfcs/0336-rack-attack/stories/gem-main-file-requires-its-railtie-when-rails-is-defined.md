@@ -2,7 +2,7 @@
 title: "A gem's main file loads its railtie when Trails is defined (rack-attack, jbuilder, geared-pagination)"
 status: draft
 updated: 2026-12-08
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0336-rack-attack"
 cluster: null
 packages: ["rack-attack"]
 deps: []
