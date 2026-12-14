@@ -2,7 +2,7 @@
 title: "date: Time spells <=> as compare where Date and TimeWithZone spell it compareTo"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0308-date"
 cluster: null
 packages: ["date", "ruby-compat"]
 deps: []
