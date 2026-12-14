@@ -1,6 +1,6 @@
 ---
 title: "variation-transformer-reads-an-unloaded-autoload"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null

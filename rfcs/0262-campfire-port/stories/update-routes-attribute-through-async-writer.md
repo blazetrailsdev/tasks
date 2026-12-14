@@ -1,6 +1,6 @@
 ---
 title: "update! assigns through a class's own async writer before the generated setter"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null

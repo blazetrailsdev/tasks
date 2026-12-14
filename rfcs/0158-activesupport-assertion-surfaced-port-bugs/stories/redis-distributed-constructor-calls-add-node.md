@@ -1,6 +1,6 @@
 ---
 title: "Redis::Distributed#initialize calls add_node with Rails' names"
-status: claimed
+status: done
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: 110
-pr: null
+pr: trails#11443
 claim: "2026-12-14T21:55:15Z"
 assignee: "redis-distributed-constructor-calls-add-node"
 blocked-by: null

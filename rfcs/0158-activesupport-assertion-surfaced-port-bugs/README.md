@@ -1,9 +1,9 @@
 ---
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 title: "ActiveSupport port bugs surfaced by assertion convergence — split from RFC 0155"
-status: active
+status: closed
 created: 2026-09-24
-updated: 2026-09-24
+updated: 2026-12-14
 owner: "@deanmarano"
 packages:
   - scripts

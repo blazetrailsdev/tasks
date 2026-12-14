@@ -1,7 +1,7 @@
 ---
 title: "ringo posts npm auth links and ready-to-merge to trailmap as they happen"
-status: ready
-updated: 2026-12-12
+status: blocked
+updated: 2026-12-14
 rfc: "0378-release-experience"
 cluster: release-push
 packages: [scripts]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-14T22:45:32Z"
+assignee: "ringo-release-posts-operator-events"
+blocked-by: "Code is written and tested (btwebooks branch release-operator-events, 73a72b4); waiting on the operator's go-ahead to merge it to btwebooks main and deploy ringo while no release is running. btwebooks has no GitHub remote, so there is no PR. Merges cleanly with release-red-checks (deploy-ringo-release-red-checks)."
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Move the stories in 0123"
-status: draft
+status: claimed
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 0
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T22:51:14Z"
+assignee: "check-blockers-moved-from-buckets"
 blocked-by: null
 closed-reason: null
 ---

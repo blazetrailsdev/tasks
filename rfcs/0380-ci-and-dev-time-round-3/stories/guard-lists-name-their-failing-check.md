@@ -1,6 +1,6 @@
 ---
 title: "One command checks every hand-kept package list"
-status: blocked
+status: done
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: trails#11418
 claim: "2026-12-14T01:13:21Z"
 assignee: "changed-code-runs-the-tests-of-its-dependents"
-blocked-by: "Waiting on remaining-guard-lists-are-read-from-the-tree, which derives the last four lists. trails#11418 ships the one command and the list of lists that cannot be derived."
+blocked-by: null
 closed-reason: null
 ---
 
