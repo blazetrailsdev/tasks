@@ -2,7 +2,7 @@
 title: "rack-middleware-reads-triple-headers-through-hash-accessors"
 status: draft
 updated: 2026-11-17
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: ["rack"]
 deps: []

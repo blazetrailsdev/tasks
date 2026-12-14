@@ -2,7 +2,7 @@
 title: "RackHeaders union: bracket access on the Headers arm silently yields undefined"
 status: draft
 updated: 2026-12-05
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: ["rack"]
 deps: []

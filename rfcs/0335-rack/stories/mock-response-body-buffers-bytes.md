@@ -2,7 +2,7 @@
 title: "mock-response-body-buffers-bytes"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: ["rack"]
 deps: []
