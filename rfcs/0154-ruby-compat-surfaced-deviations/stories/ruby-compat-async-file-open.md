@@ -1,13 +1,13 @@
 ---
-title: "ruby-compat-async-file-open"
+title: "ruby-compat: IO.binreadAsync reads only the bytes asked for"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 40
 priority: null
 pr: null
 claim: null
@@ -32,16 +32,11 @@ carries `@missingRailsCall open|seek|copy_stream — CONVERGEABLE` receipts.
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- File.openAsync exists (ruby-compat/lib/file.ts:648) and DiskService calls it (activestorage/lib/service/disk-service.ts:72,187,286).
-- the adapter-level criteria were not re-checked.
+- The fs adapter has async handles, `File.openAsync` has its block form, and `DiskService#downloadChunk`, `#stream` and `#compose` use it with no receipt left.
+- `IO.binreadAsync(name, length, offset)` still reads the whole file and slices it (`packages/ruby-compat/lib/io.ts:959`).
 
 ## Acceptance criteria
 
-- The fs adapter gains an async file-handle (`open` / positional `read` /
-  `write` / `close`), and ruby-compat an async `File.open` block form whose
-  `read(length)`, `seek` and `IO.copy_stream` are awaited.
-- `DiskService#download_chunk`, `#stream` and `#compose` are rewritten in
-  Rails' shape over it, and their receipts removed.
-- `IO.binreadAsync` reads only `length` bytes from `offset`.
+- [ ] `IO.binreadAsync` reads only `length` bytes from `offset`, through the async file handle, with its existing nil-at-EOF answer unchanged.

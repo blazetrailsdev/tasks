@@ -1,13 +1,13 @@
 ---
-title: "Serialized and NullPool inspect tests assert the Rails constant path"
+title: "Serialized and NullPool inspect tests assert the full class path through rbInspect"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: 40
+est-loc: 10
 priority: null
 pr: null
 claim: null
@@ -42,15 +42,17 @@ and the seats they need:
   `#<ActiveRecord::ConnectionAdapters::NullPool:0x…`, and reads `rbObjInspect`
   where the test means `rbInspect`.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- The `NullPool` test asserts the full `ActiveRecord::ConnectionAdapters::NullPool` path, but still through `rbObjInspect` (`packages/activerecord/test/cases/connection-pool.trails.test.ts:1347`).
+- The `Serialized` test still accepts the bare name (`packages/activerecord/test/cases/type/serialized.trails.test.ts:112`).
+
 ## Acceptance criteria
 
-- [ ] `Type::Serialized` and `ConnectionAdapters::NullPool` answer their Rails
-      constant path from `rbModToS` (seated through `rbModConstSet` on their
-      namespace, CLAUDE.md § "Call-time constant resolution", if they are not).
-- [ ] The Serialized test asserts `#<ActiveRecord::Type::Serialized:0x` only,
-      with no `[object Object]` in the output.
-- [ ] The NullPool test asserts `rbInspect(pool)` matches
-      `/^#<ActiveRecord::ConnectionAdapters::NullPool:0x/`.
+- [ ] The `Serialized` test asserts `#<ActiveRecord::Type::Serialized:0x` only.
+- [ ] The `NullPool` test calls `rbInspect(pool)`.
 
 ## RFC 0205 note
 

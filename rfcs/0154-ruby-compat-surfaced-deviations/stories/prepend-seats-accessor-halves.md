@@ -1,13 +1,13 @@
 ---
-title: "prepend-seats-accessor-halves"
+title: "addressable: RestoreOnFailure is a module prepended with prepend()"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["addressable", "ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null
@@ -25,8 +25,15 @@ closed-reason: null
 
 `extend()` already resolves accessor halves independently (its JSDoc in the same file: "Accessor halves are resolved independently, since Ruby reads a getter (`key`) and a setter (`key=`) as two methods").
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `prepend()` seats a module's `get` and `set` halves. A prepended setter-only module reaches the class's own setter through `rbCallSuper`, and the class's getter still answers.
+- `packages/ruby-compat/test/include.test.ts:67` covers a getter only.
+- `packages/addressable/lib/uri.ts:1246-1290` still rewrites each setter's descriptor by hand.
+
 ## Acceptance criteria
 
-- `prepend()` seats a module's `get` / `set` half over the class's own half independently: a module defining only `set x` keeps the class's `get x`, and `rbCallSuper(this, setHalf, value)` reaches the class's own setter.
-- `packages/ruby-compat/test/include.test.ts` covers a prepended setter that calls super, and a getter-only and setter-only module.
-- `packages/addressable/lib/uri.ts` writes `RestoreOnFailure` as a plain-object module and `prepend(URI, RestoreOnFailure)`, with each setter's `super` as `rbCallSuper`; the hand-written descriptor loop is deleted.
+- [ ] `RestoreOnFailure` is a plain-object module and `prepend(URI, RestoreOnFailure)`, with each setter's `super` as `rbCallSuper`. The descriptor loop and its `CONVERGEABLE` receipt are deleted.
+- [ ] `include.test.ts` covers a prepended setter-only module that calls `super`.

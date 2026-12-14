@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-12
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activesupport", "ruby-compat", "actionpack"]
 deps: []
 deps-rfc: []
 est-loc: null

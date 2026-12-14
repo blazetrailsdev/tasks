@@ -4,7 +4,8 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages:
+  ["activesupport", "activerecord", "actionpack", "actionview", "trailties", "rack", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 250

@@ -1,10 +1,10 @@
 ---
-title: "ruby-compat: detect/find take ifnone and the block in separate slots"
+title: "ruby-compat: Enumerable.find takes ifnone and the block in separate slots"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 60
@@ -37,17 +37,12 @@ always passes the block alone.
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- ARRAY_METHOD_TABLE.detect takes (self, ifNone, block) in separate slots (ruby-compat/lib/array.ts).
-- Enumerable find (enumerable.ts:361) is still variadic.
+- `ARRAY_METHOD_TABLE.detect` takes `(self, ifNone, block)`, `Relation#detect` passes `undefined` for `ifNone`, and `rbFSend([1, 2], "detect", lambda)` answers the elements.
+- `Enumerable.find` is still variadic and pops its block off the argument list (`packages/ruby-compat/lib/enumerable.ts:373`).
 
 ## Acceptance criteria
 
-- [ ] `detect` / `find` take `ifnone` and the block in separate parameter slots
-      (`detect: (self, ifNone, block)` with the caller passing `undefined` for a
-      skipped `ifnone`, per CLAUDE.md "An optional positional before trailing
-      options or a block"), in the table entry and in `Enumerable.find`.
-- [ ] `rbFSend(ary, "detect", lambda)` with no block answers the elements its
-      enumerator would yield, as the other block-less entries do.
-- [ ] `Relation#detect` is updated to the new slots.
+- [ ] `find` takes `ifNone` and the block in separate slots, with the caller passing `undefined` for a skipped `ifNone` (CLAUDE.md, "An optional positional before trailing options or a block").
+- [ ] Its callers, `ARRAY_METHOD_TABLE.detect` included, use the new slots.

@@ -1,10 +1,10 @@
 ---
-title: "Time spells <=> as compare, so ruby-compat Comparable operators throw on it"
+title: "date: Time spells <=> as compare where Date and TimeWithZone spell it compareTo"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["date", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 120
@@ -22,8 +22,14 @@ Ruby `Time` includes `Comparable` and defines `<=>` (`time_cmp`, `vendor/ruby/v3
 
 This surfaced in trails#9218: `TestAdapter#filtered_time?` (`vendor/rails/v8.0.2/activejob/lib/active_job/queue_adapters/test_adapter.rb:61-63`, `job.scheduled_at > at`) crashed. The call site was switched to `rbCmpint(cmp(a, b), a, b) > 0`, which works because `cmp` special-cases a `compare`-spelled Time.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `greaterThan.call(time, other)` answers, and the `rbObjClassname(a) === "Time"` arm is gone from `cmp`.
+- `Time` still spells `<=>` as `compare` (`packages/date/lib/time.ts:1780`), where `Date` (`date.ts:4214`) and `TimeWithZone` spell it `compareTo`.
+
 ## Acceptance criteria
 
-- [ ] `Time` answers ruby-compat's `Comparable` protocol: one `<=>` spelling across `Time`, `Date` and `TimeWithZone`, chosen by `docs/ruby-ts-conventions.md`, so `greaterThan.call(time, other)` works.
-- [ ] The `Time` special case in `cmp` (`comparable.ts`, the `rbObjClassname(a) === "Time"` arm) is removed if it becomes redundant.
-- [ ] A regression test calls `Comparable#>` on a `@blazetrails/date` `Time`.
+- [ ] `Time`, `Date` and `TimeWithZone` share one `<=>` spelling, chosen by `docs/ruby-ts-conventions.md`.
+- [ ] A test calls `Comparable#>` on a `@blazetrails/date` `Time`.

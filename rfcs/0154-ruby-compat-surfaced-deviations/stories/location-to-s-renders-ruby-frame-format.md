@@ -1,13 +1,13 @@
 ---
-title: "location-to-s-renders-ruby-frame-format"
+title: "rake: app frames of a failing task survive backtrace suppression"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 20
 priority: null
 pr: null
 claim: null
@@ -26,14 +26,23 @@ Ruby's `Thread::Backtrace::Location#to_s` renders `path:lineno:in 'label'`
 `rake_test.rb`'s "task backtrace is silenced" (`railties/test/application/rake_test.rb:55-68`)
 greps `/:\d+:in /` and partitions on `line.start_with?(app_path)`.
 
-ruby-compat's `Location#toString` (`packages/ruby-compat/lib/backtrace-location.ts:69-71`)
-returns the raw V8 frame (`at fn (file:///path:1:2)`, indented), so `excBacktrace` lines never
-start with a path. Under the faithful pattern every frame, app frames included, is
-suppressed, and `packages/trailties/test/application/rake.test.ts` "task backtrace is
-silenced" is parked `BLOCKED:` this story.
+When this was filed, ruby-compat's `Location#toString` returned the raw V8 frame, so no line
+started with a path and the faithful pattern suppressed every frame. That is fixed, but `packages/trailties/test/application/rake.test.ts` "task backtrace is
+silenced" is still parked `BLOCKED:` this story.
+
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `Location#toString` and `excBacktrace` render MRI's form, and `RakeCommand.nonAppFilePattern` is Rails' `^(?!root)` (trails#11219).
+- What is left is the parked test. Run without its skip, "task backtrace is silenced" still fails: no line of the output starts with the app path (`appLines` is empty).
 
 ## Acceptance criteria
 
-- [ ] `Location#toString` renders Ruby's `path:lineno:in 'label'` form from the V8 frame (path without `file://`), and `excBacktrace` returns those strings.
-- [ ] `RakeCommand.nonAppFilePattern` stays Rails' `^(?!root)` and the app frames of a failing rake task survive suppression.
-- [ ] The `BLOCKED:` skip on "task backtrace is silenced" is removed; its test greps `/:\d+:in /` as Rails does.
+- [ ] The cause of the empty `appLines` is named in the PR: the app frames of a failing rake task are either missing from the printed backtrace or printed with a path that does not start with the app root.
+- [ ] Those frames are printed, with `RakeCommand.nonAppFilePattern` still Rails' `^(?!root)`.
+- [ ] The `BLOCKED:` skip on "task backtrace is silenced" (`packages/trailties/test/application/rake.test.ts:75`) is removed and the test passes with its body unchanged.
+
+## Verification
+
+`pnpm vitest run packages/trailties/test/application/rake.test.ts -t "task backtrace is silenced"`

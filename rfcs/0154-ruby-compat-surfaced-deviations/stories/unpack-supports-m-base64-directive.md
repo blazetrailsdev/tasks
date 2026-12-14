@@ -1,13 +1,13 @@
 ---
-title: "String#unpack supports the m / m0 Base64 directive"
+title: "rack-session: cookie.test.ts decodes with unpack, as the spec does"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["rack-session"]
 deps: []
 deps-rfc: []
-est-loc: 80
+est-loc: 30
 priority: null
 pr: null
 claim: null
@@ -24,12 +24,11 @@ closed-reason: null
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- probe: unpack("YWI=", "m") answers the bytes of "ab" (ruby-compat/lib/array.ts:234).
-- the m0 strict arm and the cookie test call sites were not re-checked.
+- `unpack` supports `m` and `m0`. `unpack("YWI", "m0")` raises `ArgumentError: invalid base64`.
+- `packages/rack-session/test/cookie.test.ts` encodes with `pack(…, "m0")` but never calls `unpack`.
 
 ## Acceptance criteria
 
-- [ ] `unpack` supports `m` (lenient) and `m0` (strict, raising `ArgumentError` on invalid input), following `pack.c`.
-- [ ] cookie.test.ts uses `unpack(str, "m0")[0]` / `unpack(str, "m")[0]` as the spec does.
+- [ ] `cookie.test.ts` uses `unpack(str, "m0")[0]` / `unpack(str, "m")[0]` where `spec_session_cookie.rb` does.

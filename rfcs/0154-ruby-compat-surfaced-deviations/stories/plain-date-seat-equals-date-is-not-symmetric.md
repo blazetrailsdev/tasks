@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["date"]
 deps: []
 deps-rfc: []
 est-loc: 150
@@ -33,9 +33,14 @@ PR's probe: `Marshal.load(Marshal.dump(plainDate))` answers a `Date` with
 (`date_core.c:6824-6853`) take the same `k_date_p(other)` test and still answer a
 `Temporal.PlainDate` operand through `equal_gen` / as not a Date.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `rbEqual` is `true` and `cmp` is `0` in both directions. `rbHash` of the two still differs.
+
 ## Acceptance criteria
 
-- [ ] `rbEqual(plainDate, date)` and `rbEqual(date, plainDate)` agree for a `Temporal.PlainDate`
-      and the `Date` it seats, as do `cmp` in both directions.
 - [ ] `Date#===`, `Date#eql?` and `Date#hash` read a `Temporal.PlainDate` operand as the Date it
       seats, so the two are one `Hash` key (`rbHash` / `rbEql`).
+- [ ] A test pins `rbEqual` and `cmp` in both directions.

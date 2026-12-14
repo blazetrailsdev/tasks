@@ -38,7 +38,7 @@ Where each load stops today:
   `TYPE_USERDEF` (`u:\tTime`, `vendor/ruby/v3.3.11/marshal.c:2185-2215`) and
   read by `Time._load` (`vendor/ruby/v3.3.11/time.c:5345-5720`).
   `packages/ruby-compat/src/marshal.ts` ports neither;
-  `marshal-cannot-dump-a-plain-date-time-or-time-seat` (RFC 0154) owns that
+  `marshal-cannot-dump-a-plain-date-time-or-time-seat` (RFC 0308) owns that
   half. The payload also holds an `ActiveRecord::Type::Time::Value`
   (`U:` with a `[:__v2__, [], [], time]` body, the `DelegateClass`
   `marshal_dump`) and a `Date`.

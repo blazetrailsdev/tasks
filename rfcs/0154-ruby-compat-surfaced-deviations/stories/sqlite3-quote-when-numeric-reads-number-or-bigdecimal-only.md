@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activerecord", "ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 60
+est-loc: 30
 priority: null
 pr: null
 claim: null
@@ -29,10 +29,15 @@ as `typeof value === "number" || value instanceof BigDecimal`, so a `bigint` or 
 ruby-compat has no `Numeric === x` predicate. `rbFloatTypeP` and `rbIntegerTypeP` exist in
 `numeric.ts`; `Rational`, `Complex` and `BigDecimal` are separate classes.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `rbObjIsKindOf(x, rbCNumeric)` is true for a number, a bigint and a `BigDecimal`, and `Rational` and `Complex` extend `rbCNumeric`.
+- sqlite3's `quote` still tests `typeof value === "number" || value instanceof BigDecimal` (`packages/activerecord/lib/connection-adapters/sqlite3/quoting.ts:30`).
+
 ## Acceptance criteria
 
-- [ ] ruby-compat answers `Numeric === x` in one call, cited to MRI, covering number, bigint,
-      `Rational`, `Complex` and `BigDecimal`.
-- [ ] `quote` tests `when Numeric` through it, and `isFinite` answers `Rational#finite?`
-      (`Numeric#finite?`, `vendor/ruby/v3.3.11/numeric.rb:38`).
-- [ ] `adapters/sqlite3/quoting.test.ts` green.
+- [ ] `quote`'s `when Numeric` is `rbObjIsKindOf(value, rbCNumeric)`.
+- [ ] `isFinite` (`packages/ruby-compat/lib/numeric.ts:236`) answers `Numeric#finite?` (`vendor/ruby/v3.3.11/numeric.rb:38`) for a `Rational`, where it raises `NoMethodError` today.
+- [ ] `adapters/sqlite3/quoting.test.ts` stays green.

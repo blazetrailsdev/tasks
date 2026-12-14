@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activemodel", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 120
@@ -68,10 +68,14 @@ by giving `Validations` an `appendFeatures` that returns false when the class
 already has it, or by making the `[included]` fall-through in `include()`
 respect the same condition for Concern-shaped modules.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- A plain module fires `included` on every `include()` call, as Ruby does.
+- `Validations` still carries its body on the `[included]` hook (`packages/activemodel/lib/validations.ts:87`), not on `Concern`'s `appendFeatures`, which has the `base < self` guard (`packages/activesupport/lib/concern.ts:53`).
+
 ## Acceptance criteria
 
-- [ ] Re-including `Validations` into a class that already has it does not
-      re-run its included body, matching `concern.rb:134`.
-- [ ] A plain (non-Concern) Ruby module still fires `included` on every
-      `include()` call, matching `vendor/ruby/eval.c:1156-1160`.
-- [ ] A regression test covers both arms and fails on the current baseline.
+- [ ] Re-including `Validations` into a class that already has it does not re-run its included body, matching `concern.rb:134`.
+- [ ] A regression test covers that and fails on the current baseline, beside one pinning that a plain module still fires each time.

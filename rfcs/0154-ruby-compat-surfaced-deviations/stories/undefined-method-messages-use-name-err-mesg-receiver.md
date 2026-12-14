@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["ruby-compat", "activesupport"]
 deps: []
 deps-rfc: []
 est-loc: 40
@@ -27,7 +27,14 @@ trails#9718 added `nameErrMesgReceiver` (`packages/ruby-compat/src/object.ts`), 
 - `packages/ruby-compat/src/include.ts:1680` (`super: no superclass method`)
 - `packages/activesupport/src/delegation.ts` `generateMethodMissing` (`for an instance of ${obj.constructor.name}`)
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `generateMethodMissing`'s helpers in `packages/activesupport/lib/delegation.ts:205`, `:228` use `nameErrMesgReceiver`; `:448` does not.
+- Still hand-rolled in ruby-compat: `array.ts:1339`, `:1371`, `method.ts:156`, `numeric.ts`, `include.ts:1372`, `:2240` and `delegate.ts:261`.
+
 ## Acceptance criteria
 
-- [ ] Each site above builds its receiver phrase with `nameErrMesgReceiver`.
+- [ ] Each site still hand-rolled builds its receiver phrase with `nameErrMesgReceiver`.
 - [ ] A test pins a class receiver's message at one converted site.
