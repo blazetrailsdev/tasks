@@ -2,7 +2,7 @@
 title: "Measure the respond_to family's busy-CPU share after trails#10283"
 status: blocked
 updated: 2026-11-18
-rfc: "0123-blocked-convergence-holding"
+rfc: "0348-ruby-compat"
 cluster: null
 packages:
   - "ruby-compat"
