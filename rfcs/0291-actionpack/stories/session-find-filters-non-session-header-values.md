@@ -2,7 +2,7 @@
 title: "Session.find filters non-Session values where Rails returns the header as-is"
 status: draft
 updated: 2026-11-17
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

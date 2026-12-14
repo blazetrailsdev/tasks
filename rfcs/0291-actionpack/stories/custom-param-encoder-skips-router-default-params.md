@@ -2,7 +2,7 @@
 title: "CustomParamEncoder re-encodes router-default params that Rails skips as frozen (~40 LOC)"
 status: draft
 updated: 2026-11-17
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

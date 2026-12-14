@@ -2,7 +2,7 @@
 title: "controller-default-url-options-overridable-as-a-method"
 status: draft
 updated: 2026-12-09
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

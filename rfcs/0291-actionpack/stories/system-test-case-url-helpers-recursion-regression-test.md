@@ -2,7 +2,7 @@
 title: "Pin SystemTestCase#urlHelpers against the TestFixtures proxy recursion"
 status: draft
 updated: 2026-11-23
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

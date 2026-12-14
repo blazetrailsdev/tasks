@@ -2,7 +2,7 @@
 title: "direct route blocks can read belongs to associations"
 status: draft
 updated: 2026-11-24
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

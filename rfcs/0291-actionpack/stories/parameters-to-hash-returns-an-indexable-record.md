@@ -2,7 +2,7 @@
 title: "Parameters#toHash returns a type you can index without a cast"
 status: draft
 updated: 2026-11-17
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

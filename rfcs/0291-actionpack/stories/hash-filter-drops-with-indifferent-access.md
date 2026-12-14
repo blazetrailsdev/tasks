@@ -2,7 +2,7 @@
 title: "Parameters#hashFilter omits filter.with_indifferent_access (strong_parameters.rb:1350)"
 status: draft
 updated: 2026-11-16
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

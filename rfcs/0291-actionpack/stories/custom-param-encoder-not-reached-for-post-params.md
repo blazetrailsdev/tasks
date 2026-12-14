@@ -2,7 +2,7 @@
 title: "CustomParamEncoder is not reached for POST params (Mailgun body-mime)"
 status: draft
 updated: 2026-11-16
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

@@ -2,7 +2,7 @@
 title: "actionpack: the xml renderer renders a plain-object Hash through Hash#to_xml"
 status: draft
 updated: 2026-12-08
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

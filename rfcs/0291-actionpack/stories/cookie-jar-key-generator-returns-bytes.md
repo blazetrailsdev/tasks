@@ -2,7 +2,7 @@
 title: "Cookie jar key generator types generateKey as Bytes; drop the cookie-store test cast"
 status: draft
 updated: 2026-11-23
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

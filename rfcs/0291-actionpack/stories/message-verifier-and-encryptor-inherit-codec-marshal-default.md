@@ -2,7 +2,7 @@
 title: "message-verifier-and-encryptor-inherit-codec-marshal-default"
 status: draft
 updated: 2026-12-01
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

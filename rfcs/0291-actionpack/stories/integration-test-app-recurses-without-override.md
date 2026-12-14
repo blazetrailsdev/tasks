@@ -2,7 +2,7 @@
 title: "integration-test-app-recurses-without-override"
 status: draft
 updated: 2026-11-22
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

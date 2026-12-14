@@ -2,7 +2,7 @@
 title: "SystemTestCase answers route helpers by name (method_missing)"
 status: draft
 updated: 2026-12-07
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

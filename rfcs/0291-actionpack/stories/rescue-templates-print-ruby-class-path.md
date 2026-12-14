@@ -2,7 +2,7 @@
 title: "Rescue templates print the Ruby class path, not constructor.name"
 status: draft
 updated: 2026-11-23
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

@@ -2,7 +2,7 @@
 title: "An un-awaited redirectTo falls through to the implicit render; Rails' redirect_to marks performed? synchronously"
 status: draft
 updated: 2026-11-19
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

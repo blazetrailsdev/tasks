@@ -2,7 +2,7 @@
 title: "Response#body= tests respond_to?(:to_str), not typeof string"
 status: draft
 updated: 2026-11-25
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []

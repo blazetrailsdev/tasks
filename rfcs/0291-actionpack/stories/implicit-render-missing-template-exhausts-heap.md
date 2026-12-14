@@ -2,7 +2,7 @@
 title: "implicit-render-missing-template-exhausts-heap"
 status: draft
 updated: 2026-11-21
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps: []
