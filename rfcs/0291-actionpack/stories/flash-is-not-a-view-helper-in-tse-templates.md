@@ -2,7 +2,7 @@
 title: "flash is not a view helper in a .tse template"
 status: draft
 updated: 2026-11-19
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack", "actionview"]
 deps: []
