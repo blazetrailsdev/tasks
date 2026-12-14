@@ -33,6 +33,7 @@ packages:
   - "solid-queue"
   - "solid-cable"
   - "web-push"
+  - "activejob"
 clusters:
   - "website-docs"
 priority: 7
