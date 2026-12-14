@@ -25,16 +25,23 @@ package: `SCOPED_SKIP_GROUPS`, `RUBY_FILE_TS_OVERRIDE_GROUPS`,
 the root config's `conventions` (`ParityConventions`,
 `packages/parity/lib/config.ts`).
 
-trails#11263 added `PackageParityConfig.conventions` and
-`mergePackageConventions` (`packages/parity/lib/config.ts`) and moved arel's
-arity rows and `I18n::JSON`. Still in root: `SCOPED_SKIP_GROUPS`,
-`RUBY_FILE_TS_OVERRIDE_GROUPS`, and the activemodel/activerecord
-`ARITY_OVERRIDE_GROUPS` rows. `TS_CLASS_RENAMES` stays in root: it is keyed
-globally by Ruby short name (`api-compare/compare.ts`), and the validator
-refuses it in a package config. Package rows append after root rows in
-directory order, and `docs/ruby-ts-conventions.md` renders the tables in
-order, so moves must keep `pnpm parity:api:conventions --check` green (or the
-renderer sorts, in the same PR).
+`PackageParityConfig.conventions` and `mergePackageConventions`
+(`packages/parity/lib/config.ts`) merge package rows after the root's. The
+arity, Ruby-only-class and `RUBY_FILE_TS_OVERRIDE_GROUPS` rows have moved.
+`TS_CLASS_RENAMES` stays in root: it is keyed globally by Ruby short name
+(`api-compare/compare.ts`), and the validator refuses it in a package config.
+
+Still in root: `SCOPED_SKIP_GROUPS` (`parity/conventions.ts`, 81 groups, about
+1,270 lines to delete and 750 to add at the package configs' print width), so
+it takes more than one PR under a 1,000 LOC ceiling. 53 groups name one package
+in `packages`. The 28 that name none belong to activesupport (19), thor (4),
+activerecord (4, one of them its test support) and rack (1). They apply in every package today, so leave
+`packages` unset when moving one or check that setting it changes nothing. The
+`PG_*`, `NOKOGIRI_*` and `ADDRESSABLE_*` reason constants move with their rows.
+
+`explainConventions` (`packages/parity/lib/conventions.ts`) renders the scoped
+skips in table order, so a move reorders `docs/ruby-ts-conventions.md` unless
+the renderer sorts them.
 
 ## Acceptance criteria
 
