@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-17
 rfc: "0123-blocked-convergence-holding"
 cluster: gate
-packages: []
+packages:
+  - "parity"
 deps:
   [
     async-initialize-becomes-static-new,

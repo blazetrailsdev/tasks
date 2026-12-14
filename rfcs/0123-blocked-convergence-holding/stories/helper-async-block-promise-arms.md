@@ -4,7 +4,8 @@ status: draft
 updated: 2026-12-09
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "actionview"
 deps: []
 deps-rfc: []
 est-loc: null

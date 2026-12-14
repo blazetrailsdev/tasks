@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-09-29
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activesupport"
 deps:
   - port-a-minimal-enumerator-for-to-enum-arms
 deps-rfc: []
@@ -35,3 +36,7 @@ Depends on `port-a-minimal-enumerator-for-to-enum-arms` (0023) landing an
 
 - [ ] Both tests build `new Enumerator((yielder) => yielder.yield(IsolatedExecutionState.get("test")))` and assert on `enumerator.next()` exactly as Rails does (`nil` under `:fiber`, `42` under `:thread`).
 - [ ] `Enumerator#next` runs its block on a `Fiber` (`vendor/ruby/enumerator.c` `next_i` via `rb_fiber_new`), so `Fiber.current()` differs inside it.
+
+## Re-checked 2026-12-14
+
+ruby-compat's `Enumerator` now has the block form with a yielder and `next` (trails#10343). `next` answers a promise, so the tests await it.

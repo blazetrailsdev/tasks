@@ -4,7 +4,9 @@ status: blocked
 updated: 2026-11-09
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activesupport"
+  - "activerecord"
 deps:
   - in-batches-block-sites-drop-strip-thenable
 deps-rfc: []

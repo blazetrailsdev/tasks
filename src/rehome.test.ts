@@ -129,8 +129,7 @@ describe("rehome", () => {
     expect(existsSync(join(dir, storyPath("0001-from", "s1")))).toBe(true);
   });
 
-  it("leaves status verbs working on a story still in a retired bucket", async () => {
-    const bucket = "0154-ruby-compat-surfaced-deviations";
+  it.each([...RETIRED_BUCKETS])("leaves status verbs working on a story in %s", async (bucket) => {
     await Rfc.create({ id: bucket, status: "active", title: "Bucket" });
     await Story.create({ id: "s-left", rfc_id: bucket, status: "ready" });
     await block("s-left", "waits");

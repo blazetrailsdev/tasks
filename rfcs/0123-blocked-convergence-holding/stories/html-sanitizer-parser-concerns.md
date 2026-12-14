@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-10-17
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "html-sanitizer"
 deps:
   - nokogiri-html4-document-and-fragment
 deps-rfc: []

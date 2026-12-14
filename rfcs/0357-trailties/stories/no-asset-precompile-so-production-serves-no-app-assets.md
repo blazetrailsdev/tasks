@@ -45,3 +45,9 @@ through the manifest in production.
 
 - [ ] A freshly generated application, built from its generated Dockerfile and run with `NODE_ENV=production`, serves its stylesheet with a 200.
 - [ ] `stylesheetLinkTag("application")` emits the precompiled path in production and the Vite path in development.
+
+## Re-checked 2026-12-14
+
+The last blocker is gone: generated apps depend on `@blazetrails/vite-trails` (trails#10688), the generated Dockerfile runs `assets:precompile`, and `scripts/generated-app-smoke.sh` runs it in CI (trails#11404).
+
+The first criterion is not asserted yet. That script requests `/up` and `/posts` in production mode, but not the stylesheet. Add that request and the development-path check, then close this.

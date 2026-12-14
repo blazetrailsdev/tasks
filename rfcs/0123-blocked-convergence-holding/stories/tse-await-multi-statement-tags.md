@@ -4,7 +4,8 @@ status: draft
 updated: 2026-12-10
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "tse-compiler"
 deps: []
 deps-rfc: []
 est-loc: 60

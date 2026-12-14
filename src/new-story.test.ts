@@ -12,6 +12,7 @@ import { Base } from "@blazetrails/activerecord";
 import { migrate } from "./migrator.js";
 import { Rfc } from "./models/index.js";
 import { newStory } from "./authoring.js";
+import { RETIRED_BUCKETS } from "./retired-buckets.js";
 
 const README_B = `---
 rfc: "0002-b"
@@ -126,13 +127,12 @@ describe("newStory", () => {
     expect(git(dir, ["worktree", "list"]).split("\n")).toHaveLength(1);
   });
 
-  it("refuses a retired bucket, naming the package RFC", async () => {
-    await Rfc.create({ id: "0142-trailties-surfaced-deviations", status: "active", title: "T" });
+  it.each([...RETIRED_BUCKETS])("refuses %s, naming the package RFC", async (bucket) => {
+    await Rfc.create({ id: bucket, status: "active", title: "T" });
     await Rfc.create({ id: "0357-trailties", status: "backlog", title: "trailties" });
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
-      const file = (packages: string[]) =>
-        newStory("0142-trailties-surfaced-deviations", "story-one", { body, packages });
+      const file = (packages: string[]) => newStory(bucket, "story-one", { body, packages });
       await expect(file(["trailties"])).rejects.toMatchObject({ code: 1 });
       expect(error.mock.lastCall?.[0]).toContain("the package RFC: 0357-trailties.");
       await expect(file([])).rejects.toMatchObject({ code: 1 });

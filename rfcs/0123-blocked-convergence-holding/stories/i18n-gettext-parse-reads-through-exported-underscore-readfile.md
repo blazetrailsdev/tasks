@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-19
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "i18n"
 deps: []
 deps-rfc: []
 est-loc: 60

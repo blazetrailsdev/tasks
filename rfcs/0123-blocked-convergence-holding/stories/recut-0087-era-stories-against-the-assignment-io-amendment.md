@@ -4,7 +4,8 @@ status: draft
 updated: 2026-12-01
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps: []
 deps-rfc: []
 est-loc: 120
@@ -35,3 +36,7 @@ Six blocked stories in this RFC still describe the pre-amendment world. Their bl
 - [ ] For the last two, each receipt is classified: an arm that exists only because a synchronous caller refuses becomes `PERMANENT` under the CLAUDE.md section; an arm that Rails' body does not need under a capture stays `CONVERGEABLE` and its story is rewritten around it.
 - [ ] Stale block reasons are replaced or the stories are set ready; no story is closed by moving it to another register.
 - [ ] Markdown PRs and `tasks` verbs only; receipt flips ship in a trails PR with `stale-story-references` green.
+
+## A seventh story
+
+`assign-attributes-pending-promise-chain-arms` needs the same verdict. `attribute-assignment.ts` now sequences through `resumingAssignment`, but its receipts are still `CONVERGEABLE` against that story.

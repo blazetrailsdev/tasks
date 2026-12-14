@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-30
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "msgpack"
 deps: []
 deps-rfc: []
 est-loc: 450

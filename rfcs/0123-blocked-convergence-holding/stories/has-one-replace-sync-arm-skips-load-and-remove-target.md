@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-10-08
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps:
   - reopen-rfc-0087-constructor-arm-for-association-io-at-assignment
   - recut-0087-era-stories-against-the-assignment-io-amendment

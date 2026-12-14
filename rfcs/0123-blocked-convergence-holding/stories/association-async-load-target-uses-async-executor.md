@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-10-08
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps: []
 deps-rfc: []
 est-loc: 150
@@ -49,3 +50,7 @@ Not investigated beyond reading `asyncLoadTarget`.
 - `Association#asyncLoadTarget` mirrors Rails' `async_load_target` (find_target with async), publishing an `async: true` `sql.active_record` event when consumed.
 - A `waitForAsyncQuery` test helper mirrors Rails' `wait_for_async_query`, and the parked bodies call it.
 - Both parked tests un-skipped (keep the `unless in_memory_db?` gate as `it.skipIf(inMemoryDb())`) and green.
+
+## Re-checked 2026-12-14
+
+No decision or story is in the way; the next step is an attempt. Try to publish the buffered `sql.active_record` event when the association reader is read, with `payload[:async] == true` (`belongs_to_associations_test.rb:1851-1872`), for example by not consuming the `FutureResult` until then. If that fails, record what was tried here and ask the owner to ratify the limit.

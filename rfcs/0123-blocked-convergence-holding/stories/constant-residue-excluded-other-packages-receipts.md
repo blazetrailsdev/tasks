@@ -4,7 +4,9 @@ status: blocked
 updated: 2026-11-03
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: [scripts]
+packages:
+  - "parity"
+  - "scripts"
 deps:
   - constant-residue-excluded-receipts-burndown
 deps-rfc: []

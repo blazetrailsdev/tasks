@@ -4,7 +4,9 @@ status: ready
 updated: 2026-09-30
 rfc: "0123-blocked-convergence-holding"
 cluster: placement
-packages: ["activerecord"]
+packages:
+  - "parity"
+  - "activerecord"
 deps:
   [
     "activerecord-core-initialize-body-inlined-in-base-constructor",
