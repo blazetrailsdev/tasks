@@ -1,13 +1,14 @@
 ---
 title: "call-args-naming-enroll-zero-row-units"
-status: draft
+status: ready
 updated: 2026-12-14
 rfc: "0280-package-owned-parity-config"
 cluster: null
-packages: []
+packages:
+  - "parity"
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -18,9 +19,9 @@ closed-reason: null
 
 ## Context
 
-`packages/parity/lib/api-compare/lint-call-args.ts` (`NAMING_ENROLLED_PACKAGES`) holds the `naming` call-argument rows of every unit a package's `parity.config.ts` does not exempt from `callArgsNaming` (RFC 0280). Running `namingFindings` over a full `pnpm parity:api --calls` artifact at trails `3a5bca9e95` with every unit enrolled reports no rows for these 19 exempted units, so they only need the exemption deleted:
+`packages/parity/lib/api-compare/lint-call-args.ts` (`NAMING_ENROLLED_PACKAGES`) holds the `naming` call-argument rows of every unit a package's `parity.config.ts` does not exempt from `callArgsNaming` (RFC 0280). Running `namingFindings` over a full `pnpm parity:api --calls` artifact at trails `3a5bca9e95` with every unit enrolled reports no rows for these 18 exempted units, so they only need the exemption deleted:
 
-actionmailbox, actionpackversion (in `packages/actionpack`), autolink, date, geared-pagination, rails-html-sanitizer and loofah (in `packages/html-sanitizer`), image-processing, libxml-ruby, mini-mime, msgpack, mysql2, pg, rack-cors, rackup, rqrcode, stimulus-rails (in `packages/stimulus`), erubi (in `packages/tse-compiler`), vite-trails.
+actionmailbox, actionpackversion (in `packages/actionpack`), autolink, geared-pagination, rails-html-sanitizer and loofah (in `packages/html-sanitizer`), image-processing, libxml-ruby, mini-mime, msgpack, mysql2, pg, rack-cors, rackup, rqrcode, stimulus-rails (in `packages/stimulus`), erubi (in `packages/tse-compiler`), vite-trails.
 
 ## Acceptance criteria
 

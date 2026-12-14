@@ -1,13 +1,14 @@
 ---
 title: "campfire-example-units-join-parity-gates"
-status: draft
+status: ready
 updated: 2026-12-14
 rfc: "0280-package-owned-parity-config"
 cluster: null
-packages: []
+packages:
+  - "parity"
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: null
