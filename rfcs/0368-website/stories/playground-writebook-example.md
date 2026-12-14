@@ -2,7 +2,7 @@
 title: "Offer the Writebook port as a playground example"
 status: draft
 updated: 2026-11-29
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0368-website"
 cluster: null
 packages: ["website"]
 deps:

@@ -2,7 +2,7 @@
 title: "Playground view type-check uses build-views' per-view scope"
 status: draft
 updated: 2026-11-29
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0368-website"
 cluster: null
 packages: ["website"]
 deps: []
