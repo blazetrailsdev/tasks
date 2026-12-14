@@ -1,11 +1,11 @@
 ---
-title: "Move the drafts with one clear package"
+title: "Move the drafts with one package tag"
 status: draft
 updated: 2026-12-14
 rfc: "0000-surfaced-deviations-into-package-rfcs"
 cluster: migration
 packages: []
-deps: [tasks-cli-refuses-retired-buckets, trailmap-deviations-page-reads-package-rfcs]
+deps: [tag-single-package-drafts, trailmap-deviations-page-reads-package-rfcs]
 deps-rfc: []
 est-loc: 0
 priority: null
@@ -18,12 +18,11 @@ closed-reason: null
 
 ## Context
 
-362 of the 604 drafts have one package by tag (67) or by cited paths (295), across 37 package RFCs. The snapshot is in this RFC's `destinations.md`.
+After `tag-single-package-drafts`, about 362 of the 604 drafts carry one package tag, across 37 package RFCs. The snapshot is in this RFC's `destinations.md`.
 
 ## Acceptance criteria
 
-- [ ] The list is regenerated from the live database first; the snapshot is out of date by then.
-- [ ] Each story placed by path is read before it moves. One that is really about another package goes there, and one that is already fixed is closed with a reason.
+- [ ] The list is every draft in the five RFCs with exactly one `packages:` tag, read from the live database.
 - [ ] Moves use `pnpm tasks rehome <ids…> --to <rfc>`, one batch per package RFC.
 - [ ] No `ready`, `blocked`, `claimed` or `in-progress` story moves.
 - [ ] Each held draft is marked `ready` in place, or moved and noted for a hand spawn.

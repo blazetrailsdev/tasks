@@ -1,6 +1,6 @@
 # Draft destinations, snapshot of 2026-12-14
 
-Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:` tag goes to that package ("tag"). A draft with no tag goes to the one package its cited `packages/<name>/` paths name ("path"). Everything else is listed as undecided. A cited path is not always the subject of a story, so read each "path" row before moving it. Regenerate before moving: the buckets still take new stories daily.
+Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:` tag goes to that package ("tag"). A draft with no tag goes to the one package its cited `packages/<name>/` paths name ("path"). Everything else is listed as undecided. "check" marks a path that names a package other than the bucket's own; about a quarter of those are wrong in a sample, so read each one. Regenerate before moving: the buckets still take new stories daily.
 
 604 drafts: 362 with one destination across 37 package RFCs, 242 undecided. "held" marks the 12 drafts a `ready` story depends on.
 
@@ -35,7 +35,7 @@ Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:
 - `exception-detailed-message-is-assigned-from-outside-the-class` (from 0154, path)
 - `exception-full-message` (from 0154, tag)
 - `exception-to-s-converts-message-with-rb-obj-as-string` (from 0154, path)
-- `extend-module-function-leak-lint` (from 0189, path)
+- `extend-module-function-leak-lint` (from 0189, path, check)
 - `extend-plain-object-module-onto-singleton-link` (from 0154, path)
 - `fallback-adapter-thread-kill-loses-its-target` (from 0154, path)
 - `file-expand-path-reads-cwd-for-an-absolute-path` (from 0154, tag)
@@ -154,7 +154,7 @@ Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:
 - `abstract-class-receiver-for-remaining-base-statics` (from 0189, path)
 - `activerecord-connection-handling-rails-env-reads-rack-env` (from 0189, path)
 - `activerecord-exposes-arel-to-applications` (from 0189, path, held)
-- `activerecord-test-case-leak-check-and-assert-operator-without-casts` (from 0154, path)
+- `activerecord-test-case-leak-check-and-assert-operator-without-casts` (from 0154, path, check)
 - `activerecord-test-support-helper-stand-ins-remainder-2` (from 0189, path)
 - `adapter-autoload-map-computed-import-unbundleable` (from 0189, tag)
 - `adapter-not-found-message-says-package-not-gem` (from 0189, path)
@@ -183,7 +183,7 @@ Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:
 - `find-or-create-by-bang-typed-as-never-undefined` (from 0189, tag)
 - `has-many-through-delete-records-no-pk-destroy-order-test` (from 0189, path)
 - `in-batches-block-sites-drop-strip-thenable` (from 0189, path)
-- `install-migrations-copies-ts-source-not-dist` (from 0142, path)
+- `install-migrations-copies-ts-source-not-dist` (from 0142, path, check)
 - `lease-connection-omitted-at-four-call-sites` (from 0189, path)
 - `lease-shape-for-overlapping-async-blocks` (from 0189, path)
 - `libsql-remote-adapter-native-addon-not-worker-capable` (from 0189, tag, held)
@@ -267,7 +267,7 @@ Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:
 - `quickstart-check-compares-the-server-banner` (from 0142, path)
 - `rebalance-trailties-lane-after-isolation-dist` (from 0142, tag)
 - `redcarpet-port` (from 0142, tag)
-- `ruby-compat-array-join-port-and-thor-call-sites` (from 0154, path)
+- `ruby-compat-array-join-port-and-thor-call-sites` (from 0154, path, check)
 - `schema-cache-warm-reaches-unmerged-database-config-under-database-url` (from 0142, tag)
 - `show-exceptions-app-uses-trails-public-path` (from 0142, path)
 - `source-annotation-default-extensions-mirror-rails` (from 0142, path)
@@ -280,7 +280,7 @@ Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:
 ### 0291-actionpack (14)
 
 - `actionpack-testing-entry-leaves-actioncontroller-testcase-undefined` (from 0141, tag)
-- `authentication-generator-templates-fail-at-runtime` (from 0142, path)
+- `authentication-generator-templates-fail-at-runtime` (from 0142, path, check)
 - `custom-param-encoder-skips-router-default-params` (from 0141, path)
 - `direct-route-blocks-read-async-associations` (from 0141, tag)
 - `hash-filter-drops-with-indifferent-access` (from 0141, path)
@@ -290,194 +290,194 @@ Proposed, not decided. Read from `tasks.db`. A draft with exactly one `packages:
 - `parameters-to-hash-returns-an-indexable-record` (from 0141, path)
 - `representation-url-loses-variation-key-under-path-params` (from 0141, tag)
 - `response-body-setter-tests-to-str-not-typeof-string` (from 0141, path)
-- `ruby-compat-timeout-timeout` (from 0154, path)
+- `ruby-compat-timeout-timeout` (from 0154, path, check)
 - `session-find-filters-non-session-header-values` (from 0141, path)
 - `unawaited-redirect-to-falls-through-to-implicit-render` (from 0141, tag)
 
 ### 0299-activesupport (13)
 
 - `assertion-messages-render-values-through-mu-pp` (from 0158, path)
-- `autorun-import-outside-vitest-throws` (from 0142, path)
-- `autorun-test-context-augments-vitest-runner` (from 0142, path, held)
-- `call-gate-credits-a-ruby-compat-parse-import-as-unsafe-load` (from 0154, path)
+- `autorun-import-outside-vitest-throws` (from 0142, path, check)
+- `autorun-test-context-augments-vitest-runner` (from 0142, path, check, held)
+- `call-gate-credits-a-ruby-compat-parse-import-as-unsafe-load` (from 0154, path, check)
 - `caller-locations-requires-v8-call-site-to-string` (from 0189, tag)
-- `deep-dup-tests-respond-to-dup-where-rails-sends-dup-once` (from 0154, path)
+- `deep-dup-tests-respond-to-dup-where-rails-sends-dup-once` (from 0154, path, check)
 - `error-reporter-handle-and-record-rescue-an-async-block` (from 0158, tag)
-- `isolated-tests-setup-teardown-run-in-child` (from 0142, path)
-- `isolation-includes-without-spec-type-run-unisolated` (from 0142, path)
+- `isolated-tests-setup-teardown-run-in-child` (from 0142, path, check)
+- `isolation-includes-without-spec-type-run-unisolated` (from 0142, path, check)
 - `ordered-hash-from-raises-argument-error-for-pair-size` (from 0158, path)
-- `retire-time-travel-current-time-helpers` (from 0154, path)
-- `seat-current-attributes-and-execution-context-test-helper-class-paths` (from 0154, path)
-- `trailties-isolation-child-startup-cost` (from 0142, path)
+- `retire-time-travel-current-time-helpers` (from 0154, path, check)
+- `seat-current-attributes-and-execution-context-test-helper-class-paths` (from 0154, path, check)
+- `trailties-isolation-child-startup-cost` (from 0142, path, check)
 
 ### 0293-actionview (8)
 
-- `actionview-view-controller-one-structural-type` (from 0141, path)
-- `electron-writebook-suite-and-first-seed-fail-on-main` (from 0142, path)
+- `actionview-view-controller-one-structural-type` (from 0141, path, check)
+- `electron-writebook-suite-and-first-seed-fail-on-main` (from 0142, path, check)
 - `embed-provider-sync-account-read` (from 0141, tag)
-- `engine-views-resolve-source-not-dist` (from 0142, path)
-- `rails-dom-testing-regexp-substitution-css-unescape` (from 0141, path)
-- `syntax-error-in-template-answers-empty-500` (from 0141, path)
+- `engine-views-resolve-source-not-dist` (from 0142, path, check)
+- `rails-dom-testing-regexp-substitution-css-unescape` (from 0141, path, check)
+- `syntax-error-in-template-answers-empty-500` (from 0141, path, check)
 - `tse-views-reach-core-ext-predicates` (from 0141, tag)
-- `view-stays-stale-when-a-request-lands-before-its-rebuild` (from 0142, path)
+- `view-stays-stale-when-a-request-lands-before-its-rebuild` (from 0142, path, check)
 
 ### 0308-date (8)
 
-- `date-allocators-switch-on-argc-for-given-nil` (from 0154, path)
+- `date-allocators-switch-on-argc-for-given-nil` (from 0154, path, check)
 - `date-requires-native-temporal-global` (from 0189, tag)
-- `date-sf-store-is-not-canonicalized` (from 0154, path)
-- `date-zone-timelocal-reads-extract-time` (from 0154, path)
-- `time-core-imports-nothing-from-date` (from 0154, path, held)
+- `date-sf-store-is-not-canonicalized` (from 0154, path, check)
+- `date-zone-timelocal-reads-extract-time` (from 0154, path, check)
+- `time-core-imports-nothing-from-date` (from 0154, path, check, held)
 - `time-new-rational-utc-offset-rounds-through-a-float` (from 0154, tag)
-- `time-obj2vint-keeps-a-bignum-year` (from 0154, path)
-- `time-s-at-keeps-receiver-class` (from 0154, path)
+- `time-obj2vint-keeps-a-bignum-year` (from 0154, path, check)
+- `time-s-at-keeps-receiver-class` (from 0154, path, check)
 
 ### 0356-trails-tsc (7)
 
-- `build-views-wipes-its-output-under-running-readers` (from 0142, path)
+- `build-views-wipes-its-output-under-running-readers` (from 0142, path, check)
 - `trails-tsc-sees-concern-included-associations` (from 0142, tag)
-- `trails-tsc-template-local-not-shadowed-by-a-global` (from 0142, path)
-- `trails-tsc-views-build-fails-location-not-defined-on-playground` (from 0142, path)
-- `tse-types-block-can-name-a-model` (from 0142, path)
-- `tse-view-diagnostics-map-to-tse-source` (from 0142, path)
-- `view-assign-named-like-a-helper-types-circular` (from 0142, path)
+- `trails-tsc-template-local-not-shadowed-by-a-global` (from 0142, path, check)
+- `trails-tsc-views-build-fails-location-not-defined-on-playground` (from 0142, path, check)
+- `tse-types-block-can-name-a-model` (from 0142, path, check)
+- `tse-view-diagnostics-map-to-tse-source` (from 0142, path, check)
+- `view-assign-named-like-a-helper-types-circular` (from 0142, path, check)
 
 ### 0343-rackup (6)
 
-- `cluster-restart-honours-stop-during-reboot` (from 0142, path)
-- `rack-node-thread-pool-trim-shutdown-and-thread-options` (from 0142, path)
-- `rackup-cluster-spawn-workers-tops-up` (from 0142, path)
-- `rackup-cluster-worker-ping-stats` (from 0142, path)
-- `rackup-cluster-worker-shutdown-timeout` (from 0142, path)
-- `vendor-puma-for-rackup-cluster-citations` (from 0142, path)
+- `cluster-restart-honours-stop-during-reboot` (from 0142, path, check)
+- `rack-node-thread-pool-trim-shutdown-and-thread-options` (from 0142, path, check)
+- `rackup-cluster-spawn-workers-tops-up` (from 0142, path, check)
+- `rackup-cluster-worker-ping-stats` (from 0142, path, check)
+- `rackup-cluster-worker-shutdown-timeout` (from 0142, path, check)
+- `vendor-puma-for-rackup-cluster-citations` (from 0142, path, check)
 
 ### 0295-activemodel (4)
 
-- `attribute-type-is-never-nil` (from 0189, path)
-- `boolean-cast-of-a-binary-string-misses-false-values` (from 0154, path)
+- `attribute-type-is-never-nil` (from 0189, path, check)
+- `boolean-cast-of-a-binary-string-misses-false-values` (from 0154, path, check)
 - `errors-full-messages-typed-nullable` (from 0189, tag)
-- `resolve-attribute-name-fetch-block-is-an-arrow-not-itself` (from 0154, path)
+- `resolve-attribute-name-fetch-block-is-an-arrow-not-itself` (from 0154, path, check)
 
 ### 0330-nokogiri (4)
 
-- `nokogiri-css-tokenizer-seats-plain-assignment` (from 0154, path)
+- `nokogiri-css-tokenizer-seats-plain-assignment` (from 0154, path, check)
 - `nokogiri-html5-module-mirrors-html5-rb` (from 0154, tag)
-- `nokogiri-html5-node-is-a-prepended-module-over-a-tree-agnostic-xml-node` (from 0141, path, held)
+- `nokogiri-html5-node-is-a-prepended-module-over-a-tree-agnostic-xml-node` (from 0141, path, check, held)
 - `nokogiri-html5-reencode` (from 0154, tag)
 
 ### 0335-rack (3)
 
-- `mock-response-body-buffers-bytes` (from 0154, path)
-- `rack-headers-bracket-access-undefined` (from 0141, path)
-- `rack-middleware-reads-triple-headers-through-hash-accessors` (from 0141, path, held)
+- `mock-response-body-buffers-bytes` (from 0154, path, check)
+- `rack-headers-bracket-access-undefined` (from 0141, path, check)
+- `rack-middleware-reads-triple-headers-through-hash-accessors` (from 0141, path, check, held)
 
 ### 0352-sqlite3 (3)
 
 - `expo-sqlite-driver-binds-bigint-android-bridge-rejects` (from 0189, tag)
-- `sqlite3-backup-drives-the-online-backup-api` (from 0189, path)
-- `sqlite3-engine-deadlock-from-txn-state` (from 0189, path)
+- `sqlite3-backup-drives-the-online-backup-api` (from 0189, path, check)
+- `sqlite3-engine-deadlock-from-txn-state` (from 0189, path, check)
 
 ### 0297-activerecord-cli (2)
 
-- `trails-tsc-model-registry-by-class-identity` (from 0189, path)
-- `trails-tsc-resolves-spread-skip-time-zone-conversion-lists` (from 0142, path)
+- `trails-tsc-model-registry-by-class-identity` (from 0189, path, check)
+- `trails-tsc-resolves-spread-skip-time-zone-conversion-lists` (from 0142, path, check)
 
 ### 0310-did-you-mean (2)
 
-- `name-error-local-variables-ruling` (from 0154, path)
-- `ruby-compat-class-variables` (from 0154, path)
+- `name-error-local-variables-ruling` (from 0154, path, check)
+- `ruby-compat-class-variables` (from 0154, path, check)
 
 ### 0341-rack-session (2)
 
-- `rack-session-cookie-marshal-class-path-truncated` (from 0154, path)
-- `type-request-session-options-as-session-options` (from 0141, path)
+- `rack-session-cookie-marshal-class-path-truncated` (from 0154, path, check)
+- `type-request-session-options-as-session-options` (from 0141, path, check)
 
 ### 0359-tse-compiler (2)
 
 - `tse-compiler-marks-template-blocks` (from 0141, tag)
-- `tse-views-cannot-reference-app-constants` (from 0141, path)
+- `tse-views-cannot-reference-app-constants` (from 0141, path, check)
 
 ### 0360-turbo (2)
 
-- `trails-tsc-view-globals-typed-never` (from 0142, path)
-- `turbo-package-entry-requires-engine` (from 0142, path)
+- `trails-tsc-view-globals-typed-never` (from 0142, path, check)
+- `turbo-package-entry-requires-engine` (from 0142, path, check)
 
 ### 0363-vite-assets (2)
 
-- `stdout-is-an-io-with-puts` (from 0154, path)
-- `vite-assets-default-config-loads-without-top-level-await` (from 0142, path)
+- `stdout-is-an-io-with-puts` (from 0154, path, check)
+- `vite-assets-default-config-loads-without-top-level-await` (from 0142, path, check)
 
 ### 0288-actioncable (1)
 
-- `pubsub-adapter-load-messages-say-package-not-gem` (from 0189, path)
+- `pubsub-adapter-load-messages-say-package-not-gem` (from 0189, path, check)
 
 ### 0289-actionmailbox (1)
 
-- `actionmailbox-implicit-controller-namespaces` (from 0142, path)
+- `actionmailbox-implicit-controller-namespaces` (from 0142, path, check)
 
 ### 0294-activejob (1)
 
-- `port-ruby-singleton-for-object-serializer` (from 0154, path)
+- `port-ruby-singleton-for-object-serializer` (from 0154, path, check)
 
 ### 0298-activestorage (1)
 
-- `ruby-compat-string-tr-and-str-cmp-for-filename` (from 0154, path)
+- `ruby-compat-string-tr-and-str-cmp-for-filename` (from 0154, path, check)
 
 ### 0307-chunky-png (1)
 
-- `chunky-png-encoding-palette-on-png-encoding` (from 0142, path)
+- `chunky-png-encoding-palette-on-png-encoding` (from 0142, path, check)
 
 ### 0371-dalli (1)
 
-- `dalli-routing-token-and-tombstone-upstream-tests-remainder` (from 0158, path)
+- `dalli-routing-token-and-tombstone-upstream-tests-remainder` (from 0158, path, check)
 
 ### 0316-i18n (1)
 
-- `psych-scalar-colon-name-loads-as-symbol` (from 0154, path)
+- `psych-scalar-colon-name-loads-as-symbol` (from 0154, path, check)
 
 ### 0318-jbuilder (1)
 
-- `jbuilder-api-rendering-includes-action-view-rendering` (from 0142, path)
+- `jbuilder-api-rendering-includes-action-view-rendering` (from 0142, path, check)
 
 ### 0325-mini-magick (1)
 
-- `const-redefinition-warns-already-initialized` (from 0154, path)
+- `const-redefinition-warns-already-initialized` (from 0154, path, check)
 
 ### 0328-mysql2 (1)
 
-- `mysql2-client-errors-pinned-to-connector-c-errmsg` (from 0189, path)
+- `mysql2-client-errors-pinned-to-connector-c-errmsg` (from 0189, path, check)
 
 ### 0332-parity (1)
 
-- `reaper-tick-body-mirrors-rails` (from 0189, path)
+- `reaper-tick-body-mirrors-rails` (from 0189, path, check)
 
 ### 0333-pg (1)
 
-- `pg-conndefaults-reads-libpq-environment-variables` (from 0189, path)
+- `pg-conndefaults-reads-libpq-environment-variables` (from 0189, path, check)
 
 ### 0336-rack-attack (1)
 
-- `rack-attack-dalli-proxy-write-converges-on-dalli5-release` (from 0142, path)
+- `rack-attack-dalli-proxy-write-converges-on-dalli5-release` (from 0142, path, check)
 
 ### 0351-solid-queue (1)
 
-- `solid-queue-blocked-execution-unblock-orders-by-concurrency-key` (from 0189, path)
+- `solid-queue-blocked-execution-unblock-orders-by-concurrency-key` (from 0189, path, check)
 
 ### 0354-thor (1)
 
-- `ruby-compat-kernel-p` (from 0154, path)
+- `ruby-compat-kernel-p` (from 0154, path, check)
 
 ### 0364-vite-trails (1)
 
-- `vite-install-passes-every-js-dependency-to-the-package-manager` (from 0142, path)
+- `vite-install-passes-every-js-dependency-to-the-package-manager` (from 0142, path, check)
 
 ### 0367-web-push (1)
 
-- `ruby-compat-random-new-bytes` (from 0154, path)
+- `ruby-compat-random-new-bytes` (from 0154, path, check)
 
 ### 0368-website (1)
 
-- `playground-writebook-example` (from 0142, path)
+- `playground-writebook-example` (from 0142, path, check)
 
 ## Undecided
 

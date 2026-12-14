@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`/packages/:name/deviations` collects open stories from RFCs whose id is `<number>-<name>-surfaced-deviations`, plus 0023 (trailmap `app/controllers/packages-controller.ts:506-525`; Rails twin `rails/app/controllers/packages_controller.rb`). A story moved to the package RFC would drop off the page.
+`/packages/:name/deviations` collects open stories from RFCs whose id is `<number>-<name>-surfaced-deviations`, plus 0023 (trailmap `app/controllers/packages-controller.ts:506-525`; Rails twin `rails/app/controllers/packages_controller.rb:191-193`). A story moved to the package RFC would drop off the page.
 
 ## Acceptance criteria
 

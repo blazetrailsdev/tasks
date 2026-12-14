@@ -22,9 +22,9 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- [ ] Every remaining draft in 0141, 0142, 0154, 0158 and 0189 is moved to the RFC of the package whose code changes, or closed with a reason.
+- [ ] Every remaining draft in 0141, 0142, 0154, 0158 and 0189 is tagged by PR with the package whose code changes listed first, then moved to that package RFC, or closed with a reason.
 - [ ] `scripts` stories follow the answer to open question 2.
-- [ ] No draft is left in the five RFCs, apart from a held draft readied in place.
+- [ ] No draft is left in the five RFCs.
 
 ## Notes
 

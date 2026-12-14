@@ -18,12 +18,13 @@ closed-reason: null
 
 ## Context
 
-Three agent-facing texts still name the old buckets: the spawner constraints in btwebooks `webhook/agent_constraints.go:16`, `skills-post-merge-findings/SKILL.md:76`, and the `pr_merged` message in `~/.btwhooks/messages.json`. The last is operator state on the host, not a repo file.
+Agent-facing texts still name the old buckets: the spawner constraints in btwebooks `webhook/agent_constraints.go:16`, `skills-post-merge-findings/SKILL.md:76`, and three messages in `~/.btwhooks/messages.json` (`pr_merged` and `cycles_exhausted` for trails, `pr_merged` for trailmap). That last file is operator state on the host, not a repo file. Separately, the sunset prompt (`webhook/spawnloop.go:2217-2219`) only lets a draft move to a different active RFC.
 
 ## Acceptance criteria
 
-- [ ] All three name the package RFC, in the same words as trails `CLAUDE.md`.
-- [ ] The btwebooks change is merged and deployed, and the live `messages.json` is reloaded.
+- [ ] All five texts name the package RFC, in the same words as trails `CLAUDE.md`.
+- [ ] The sunset prompt offers the package RFC as a home for a draft no active RFC covers.
+- [ ] The btwebooks change is merged and deployed, and the live `messages.json` is reloaded. `grep surfaced-deviations` finds nothing in it.
 - [ ] A worker spawned afterwards shows the new text in its prompt.
 
 ## Notes
