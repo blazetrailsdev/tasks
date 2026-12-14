@@ -2,7 +2,7 @@
 title: "time-obj2vint-keeps-a-bignum-year"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0308-date"
 cluster: null
 packages: ["date"]
 deps: []

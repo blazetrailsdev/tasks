@@ -2,7 +2,7 @@
 title: "date-requires-native-temporal-global"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0308-date"
 cluster: null
 packages: ["date"]
 deps: []

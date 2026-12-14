@@ -2,7 +2,7 @@
 title: "Date's #sf is stored as a Rational always, where set_to_complex stores it through canon"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0308-date"
 cluster: null
 packages: ["date"]
 deps: []

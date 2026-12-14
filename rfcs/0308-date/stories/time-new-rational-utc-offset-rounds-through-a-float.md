@@ -2,7 +2,7 @@
 title: "Time.new rounds a Rational utc_offset through toF where MRI keeps it exact (num_exact)"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0308-date"
 cluster: null
 packages: ["date"]
 deps: []
