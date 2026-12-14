@@ -2,7 +2,7 @@
 title: "ruby-compat-kernel-at-exit"
 status: blocked
 updated: 2026-11-26
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0348-ruby-compat"
 cluster: null
 packages: []
 deps: []

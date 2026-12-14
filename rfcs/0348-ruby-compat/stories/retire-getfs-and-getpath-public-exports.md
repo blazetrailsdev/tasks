@@ -2,7 +2,7 @@
 title: "Retire getFs/getPath from ruby-compat's public exports onto File/Dir"
 status: blocked
 updated: 2026-11-25
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
 deps: []

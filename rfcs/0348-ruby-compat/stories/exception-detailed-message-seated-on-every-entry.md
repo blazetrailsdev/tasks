@@ -2,7 +2,7 @@
 title: "Install Exception#detailed_message on every ruby-compat entry point"
 status: blocked
 updated: 2026-12-04
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0348-ruby-compat"
 cluster: null
 packages: [ruby-compat]
 deps:
