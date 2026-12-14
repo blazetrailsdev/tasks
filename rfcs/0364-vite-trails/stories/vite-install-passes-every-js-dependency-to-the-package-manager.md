@@ -2,7 +2,7 @@
 title: "vite:install installs every js_dependencies entry, as the gem does"
 status: draft
 updated: 2026-12-13
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0364-vite-trails"
 cluster: null
 packages: ["vite-trails"]
 deps:

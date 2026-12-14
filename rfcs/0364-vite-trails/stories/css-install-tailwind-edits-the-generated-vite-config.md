@@ -2,7 +2,7 @@
 title: "css-install-tailwind-edits-the-generated-vite-config"
 status: draft
 updated: 2026-12-13
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0364-vite-trails"
 cluster: null
 packages: ["vite-trails"]
 deps: []
