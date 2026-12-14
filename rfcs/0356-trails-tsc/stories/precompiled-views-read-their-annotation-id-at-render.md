@@ -2,7 +2,7 @@
 title: "Precompiled views read their annotation id at render, not from the build machine"
 status: draft
 updated: 2026-12-14
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc", "actionview"]
 deps: []

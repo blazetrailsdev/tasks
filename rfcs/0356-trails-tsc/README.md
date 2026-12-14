@@ -7,6 +7,9 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "trails-tsc"
+  - "actionview"
+  - "trailties"
+  - "activerecord"
 clusters:
   - "packages"
 ---
