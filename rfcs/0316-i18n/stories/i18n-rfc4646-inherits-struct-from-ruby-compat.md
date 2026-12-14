@@ -2,7 +2,7 @@
 title: "i18n: Rfc4646 gets Struct ==/eql?/hash from ruby-compat's Struct.new"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0316-i18n"
 cluster: null
 packages: ["i18n", "ruby-compat"]
 deps: []

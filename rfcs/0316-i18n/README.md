@@ -7,6 +7,8 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "i18n"
+  - "activemodel"
+  - "ruby-compat"
 clusters:
   - "packages"
 ---

@@ -2,7 +2,7 @@
 title: "I18n interpolation keeps a leading colon in a String value"
 status: draft
 updated: 2026-12-14
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0316-i18n"
 cluster: null
 packages: ["i18n", "activemodel"]
 deps: []
