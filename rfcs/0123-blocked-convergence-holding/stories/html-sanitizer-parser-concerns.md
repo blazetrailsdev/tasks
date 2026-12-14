@@ -5,7 +5,8 @@ updated: 2026-10-17
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
-deps: []
+deps:
+  - nokogiri-html4-document-and-fragment
 deps-rfc: []
 est-loc: 300
 priority: null
