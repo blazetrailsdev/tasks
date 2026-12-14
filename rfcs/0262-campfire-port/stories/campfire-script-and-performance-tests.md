@@ -1,7 +1,7 @@
 ---
 title: "Campfire: port the performance tests and the performance environment"
-status: in-progress
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

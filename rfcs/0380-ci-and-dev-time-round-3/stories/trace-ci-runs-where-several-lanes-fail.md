@@ -1,6 +1,6 @@
 ---
 title: "Trace the CI runs where several lanes fail at once"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: failure-rate

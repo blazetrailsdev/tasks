@@ -1,6 +1,6 @@
 ---
 title: "A label that changes nothing in CI starts no CI run"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: duplicate-runs

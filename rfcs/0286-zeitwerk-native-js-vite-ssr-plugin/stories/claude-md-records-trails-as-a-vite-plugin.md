@@ -1,7 +1,7 @@
 ---
 title: "CLAUDE.md records server mode as a second supported topology and redraws the import boundary"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-14
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api
 packages: ["scripts"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11413
+claim: "2026-12-14T00:11:12Z"
+assignee: "ringo-release-red-checks-spawn-an-agent"
 blocked-by: null
 closed-reason: null
 ---

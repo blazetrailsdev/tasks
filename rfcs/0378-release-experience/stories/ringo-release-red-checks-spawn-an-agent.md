@@ -1,7 +1,7 @@
 ---
 title: "Red checks on a release PR spawn an agent and the run keeps watching"
-status: ready
-updated: 2026-12-13
+status: blocked
+updated: 2026-12-14
 rfc: "0378-release-experience"
 cluster: ringo-runner
 packages: [scripts]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-14T00:11:12Z"
+assignee: "ringo-release-red-checks-spawn-an-agent"
+blocked-by: "Code is written and tested (btwebooks branch release-red-checks, 8f9bc63); waiting on the operator's go-ahead to merge and deploy it, tracked by deploy-ringo-release-red-checks. btwebooks has no GitHub remote, so there is no PR."
 closed-reason: null
 ---
 
