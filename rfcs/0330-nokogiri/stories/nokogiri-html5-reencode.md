@@ -2,7 +2,7 @@
 title: "Port Nokogiri HTML5 reencode for binary input"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0330-nokogiri"
 cluster: null
 packages: ["nokogiri"]
 deps:

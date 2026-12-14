@@ -2,7 +2,7 @@
 title: "Seat Nokogiri::CSS::Tokenizer and Tokenizer::ScanError by plain assignment"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0330-nokogiri"
 cluster: null
 packages: ["nokogiri"]
 deps: []
