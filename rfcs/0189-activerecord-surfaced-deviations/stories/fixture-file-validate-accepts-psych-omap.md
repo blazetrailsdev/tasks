@@ -1,7 +1,7 @@
 ---
 title: "FixtureSet::File#validate: accept YAML::Omap as Rails does"
-status: ready
-updated: 2026-10-18
+status: in-progress
+updated: 2026-12-14
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: fidelity
 packages:
@@ -10,9 +10,9 @@ deps: ["psych-omap", "configuration-file-parse-through-psych-unsafe-load"]
 deps-rfc: []
 est-loc: 40
 priority: 55
-pr: null
-claim: null
-assignee: null
+pr: trails#11435
+claim: "2026-12-14T16:41:07Z"
+assignee: "fixture-file-validate-accepts-psych-omap"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "controller-testing-ports-the-gems-remaining-suites"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0273-devise-gem-port"
 cluster: null

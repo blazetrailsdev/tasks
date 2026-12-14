@@ -1,6 +1,6 @@
 ---
 title: "devise-trails-app-has-no-bin-trails-or-rakefile"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0273-devise-gem-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "wasm-vips-needs-threads-workerd-does-not-have"
-status: ready
+status: done
 updated: 2026-12-14
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11421
+claim: "2026-12-14T16:24:16Z"
+assignee: "wasm-vips-needs-threads-workerd-does-not-have"
 blocked-by: null
 closed-reason: null
 ---

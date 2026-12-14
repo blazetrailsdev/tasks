@@ -1,6 +1,6 @@
 ---
 title: "redis: port the unported command modules (bitmaps, geo, streams, json and others)"
-status: claimed
+status: ready
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -16,8 +16,8 @@ deps-rfc: []
 est-loc: null
 priority: 160
 pr: null
-claim: "2026-12-14T15:56:05Z"
-assignee: "redis-distributed-constructor-calls-add-node"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

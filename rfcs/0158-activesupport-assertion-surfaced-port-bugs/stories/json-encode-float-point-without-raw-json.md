@@ -1,6 +1,6 @@
 ---
 title: "JSON.encode drops a whole Float's point on engines without JSON.rawJSON"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: 140
-pr: null
+pr: trails#11433
 claim: "2026-12-14T15:56:05Z"
 assignee: "redis-distributed-constructor-calls-add-node"
 blocked-by: null

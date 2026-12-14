@@ -1,6 +1,6 @@
 ---
 title: "The package deviations page lists stories from the package RFC"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration

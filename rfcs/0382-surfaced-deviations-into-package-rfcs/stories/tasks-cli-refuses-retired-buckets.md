@@ -1,6 +1,6 @@
 ---
 title: "tasks new and tasks rehome refuse the retired surfaced-deviations RFCs"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: filing

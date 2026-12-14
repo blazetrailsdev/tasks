@@ -1,6 +1,6 @@
 ---
 title: "parity-test-wrapper-drops-the-bump-ledger"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11436
 claim: "2026-12-14T15:43:39Z"
 assignee: "converge-mail-2-9-0-fields-and-parsers"
 blocked-by: null

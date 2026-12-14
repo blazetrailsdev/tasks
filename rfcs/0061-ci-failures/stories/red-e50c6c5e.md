@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc Tests failing on main @e50c6c5e"
-status: ready
+status: in-progress
 updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11434
+claim: "2026-12-14T16:27:15Z"
+assignee: "red-e50c6c5e"
 blocked-by: null
 closed-reason: null
 ---

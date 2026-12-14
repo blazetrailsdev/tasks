@@ -1,6 +1,6 @@
 ---
 title: "Converge mail's delivery and retriever methods on 2.9.0"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["bump-mail-to-2-9-0"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11436
 claim: "2026-12-14T15:43:39Z"
 assignee: "converge-mail-2-9-0-fields-and-parsers"
 blocked-by: null
