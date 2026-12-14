@@ -2,7 +2,7 @@
 title: "nokogiri-extension-loads-on-first-parse-not-at-boot"
 status: blocked
 updated: 2026-11-20
-rfc: "0123-blocked-convergence-holding"
+rfc: "0330-nokogiri"
 cluster: null
 packages:
   - "nokogiri"
