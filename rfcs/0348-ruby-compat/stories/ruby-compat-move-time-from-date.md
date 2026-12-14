@@ -2,7 +2,7 @@
 title: "ruby-compat-move-time-from-date"
 status: ready
 updated: 2026-10-27
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0348-ruby-compat"
 cluster: null
 packages: []
 deps:
