@@ -2,7 +2,7 @@
 title: "trails-tsc maps columns past the forEach queue rewrite"
 status: draft
 updated: 2026-12-10
-rfc: "0123-blocked-convergence-holding"
+rfc: "0356-trails-tsc"
 cluster: null
 packages:
   - "trails-tsc"
