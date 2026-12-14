@@ -5,7 +5,8 @@ updated: 2026-10-22
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
-deps: []
+deps:
+  - recut-0087-era-stories-against-the-assignment-io-amendment
 deps-rfc: []
 est-loc: null
 priority: 2
