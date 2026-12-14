@@ -2,7 +2,7 @@
 title: "redis-multi-element-move-commands"
 status: draft
 updated: 2026-12-14
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0373-redis"
 cluster: null
 packages: []
 deps: []

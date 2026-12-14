@@ -1,8 +1,8 @@
 ---
-title: "redis-commands-streams-module"
+title: "redis-commands-arrays-module"
 status: draft
 updated: 2026-12-14
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0373-redis"
 cluster: null
 packages: []
 deps: []
@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-`Redis::Commands` (`vendor/redis/v6.1.1/lib/redis/commands.rb:27-47`) includes `Streams`, which `@blazetrails/redis` does not port. Split out of `redis-commands-unported-modules`, which is several PRs of work.
+`Redis::Commands` (`vendor/redis/v6.1.1/lib/redis/commands.rb:27-47`) includes `Arrays`, which `@blazetrails/redis` does not port. Split out of `redis-commands-unported-modules`, which is several PRs of work.
 
-- Ruby: `vendor/redis/v6.1.1/lib/redis/commands/streams.rb`; `HashifyStreams`, `HashifyStreamEntries`, `HashifyStreamAutoclaim`, `HashifyStreamAutoclaimJustId`, `HashifyStreamPendings` and `HashifyStreamPendingDetails` in `commands.rb`.
-- `Distributed` defines no stream command.
-- Tests: `test/redis/commands_on_streams_test.rb`, `test/lint/streams.rb` (large: split the tests into a second story if the port fills a PR).
+- Ruby: `vendor/redis/v6.1.1/lib/redis/commands/arrays.rb`; `HashifyArrayInfo` in `commands.rb`.
+- `Distributed`: `arset` to `arinfo` (`distributed.rb:1652-1739`).
+- Tests: `test/{redis,distributed}/commands_on_arrays_test.rb`, `test/lint/arrays.rb`.
 
 The ported siblings show the shape: an object of `this: CommandHost` functions in `packages/redis/lib/commands/*.ts`, included in `packages/redis/lib/commands.ts`, with reply lambdas read off `TopLevel.Redis!.Commands`. ioredis answers a RESP3 map as a flat Array.
 

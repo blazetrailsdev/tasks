@@ -1,8 +1,8 @@
 ---
-title: "redis-commands-search-module"
+title: "redis-commands-streams-module"
 status: draft
 updated: 2026-12-14
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0373-redis"
 cluster: null
 packages: []
 deps: []
@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-`Redis::Commands` (`vendor/redis/v6.1.1/lib/redis/commands.rb:27-47`) includes `Search`, which `@blazetrails/redis` does not port. Split out of `redis-commands-unported-modules`, which is several PRs of work.
+`Redis::Commands` (`vendor/redis/v6.1.1/lib/redis/commands.rb:27-47`) includes `Streams`, which `@blazetrails/redis` does not port. Split out of `redis-commands-unported-modules`, which is several PRs of work.
 
-- Ruby: `vendor/redis/v6.1.1/lib/redis/commands/modules/search.rb` and the ten files under `modules/search/`, about 3,000 lines. More than one PR: plan the split by file (`field` / `schema` / `index_definition`, `query`, `index` / `result`, `miscellaneous`, `hybrid`, `aggregation`) first.
-- `Distributed` defines no search command.
-- Tests: `test/modules/commands_on_search_test.rb`, `test/modules/search_offline_test.rb`, `test/lint/search.rb`.
+- Ruby: `vendor/redis/v6.1.1/lib/redis/commands/streams.rb`; `HashifyStreams`, `HashifyStreamEntries`, `HashifyStreamAutoclaim`, `HashifyStreamAutoclaimJustId`, `HashifyStreamPendings` and `HashifyStreamPendingDetails` in `commands.rb`.
+- `Distributed` defines no stream command.
+- Tests: `test/redis/commands_on_streams_test.rb`, `test/lint/streams.rb` (large: split the tests into a second story if the port fills a PR).
 
 The ported siblings show the shape: an object of `this: CommandHost` functions in `packages/redis/lib/commands/*.ts`, included in `packages/redis/lib/commands.ts`, with reply lambdas read off `TopLevel.Redis!.Commands`. ioredis answers a RESP3 map as a flat Array.
 

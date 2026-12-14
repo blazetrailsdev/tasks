@@ -1,8 +1,8 @@
 ---
-title: "redis-commands-small-modules"
+title: "redis-commands-vector-sets-module"
 status: draft
 updated: 2026-12-14
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0373-redis"
 cluster: null
 packages: []
 deps: []
@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-`Redis::Commands` (`vendor/redis/v6.1.1/lib/redis/commands.rb:27-47`) includes `Bitmaps`, `Bless`, `Cluster`, `Geo` and `HyperLogLog`, which `@blazetrails/redis` does not port. Split out of `redis-commands-unported-modules`, which is several PRs of work.
+`Redis::Commands` (`vendor/redis/v6.1.1/lib/redis/commands.rb:27-47`) includes `VectorSets`, which `@blazetrails/redis` does not port. Split out of `redis-commands-unported-modules`, which is several PRs of work.
 
-- Ruby: `vendor/redis/v6.1.1/lib/redis/commands/{bitmaps,bless,cluster,geo,hyper_log_log}.rb`; `HashifyCluster*` in `commands.rb`.
-- `Distributed`: `setbit` to `bitrangeintarray` (`distributed.rb:543-578`), `geoadd` to `geosearchstore` (`:1377-1419`), `bless_*` (`:1742-1769`), `pfadd` / `pfcount` / `pfmerge` (`:1772-1789`).
-- Tests: `test/redis/bitpos_test.rb`, `test/{redis,distributed}/commands_on_{bless,geo,hyper_log_log}_test.rb`, `test/lint/{bless,hyper_log_log}.rb`.
+- Ruby: `vendor/redis/v6.1.1/lib/redis/commands/vector_sets.rb`; `BoolifyBoolean`, `FloatifyArray` and `HashifyVector*` in `commands.rb`.
+- `Distributed`: `vadd` to `vrange` (`distributed.rb:1587-1649`).
+- Tests: `test/{redis,distributed}/commands_on_vector_sets_test.rb`, `test/lint/vector_sets.rb`.
 
 The ported siblings show the shape: an object of `this: CommandHost` functions in `packages/redis/lib/commands/*.ts`, included in `packages/redis/lib/commands.ts`, with reply lambdas read off `TopLevel.Redis!.Commands`. ioredis answers a RESP3 map as a flat Array.
 
