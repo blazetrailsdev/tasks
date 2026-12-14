@@ -7,6 +7,7 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "addressable"
+  - "ruby-compat"
 clusters:
   - "packages"
 ---
