@@ -2,7 +2,7 @@
 title: "Response#to_a's @headers.to_hash answers a plain object from a JS-class Rack::Headers"
 status: blocked
 updated: 2026-11-07
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: []
 deps: []
