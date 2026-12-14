@@ -7,6 +7,7 @@ cluster: null
 packages: []
 deps:
   - reopen-rfc-0087-constructor-arm-for-association-io-at-assignment
+  - recut-0087-era-stories-against-the-assignment-io-amendment
 deps-rfc: []
 est-loc: 350
 priority: null
