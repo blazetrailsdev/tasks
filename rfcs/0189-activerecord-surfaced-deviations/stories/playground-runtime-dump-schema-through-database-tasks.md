@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-30
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["browser-runtime"]
 deps: []
 deps-rfc: []
 est-loc: null

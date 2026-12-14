@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activesupport"]
 deps:
   - rbfsend-does-not-dispatch-kernel-dup-or-clone
 deps-rfc: []

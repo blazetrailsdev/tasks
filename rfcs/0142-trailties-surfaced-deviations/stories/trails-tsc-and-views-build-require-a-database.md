@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-17
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: ["trailties", "trails-tsc", "activerecord"]
+packages: ["trails-tsc", "trailties", "activerecord"]
 deps: []
 deps-rfc: []
 est-loc: 80

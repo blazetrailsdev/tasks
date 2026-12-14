@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-14
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["vitest-matchers"]
 deps: []
 deps-rfc: []
 est-loc: 120

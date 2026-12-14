@@ -16,6 +16,9 @@ packages:
   - "activerecord"
   - "activesupport"
   - "tse-compiler"
+  - "actionmailer"
+  - "nokogiri"
+  - "parity"
 clusters:
   - "action-controller"
   - "test-harness"

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-20
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["rack"]
 deps: []
 deps-rfc: []
 est-loc: null

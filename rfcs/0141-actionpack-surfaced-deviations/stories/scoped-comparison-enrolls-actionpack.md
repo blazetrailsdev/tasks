@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-18
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["parity"]
 deps: []
 deps-rfc: []
 est-loc: 60

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-20
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["actionmailer"]
 deps: []
 deps-rfc: []
 est-loc: 40

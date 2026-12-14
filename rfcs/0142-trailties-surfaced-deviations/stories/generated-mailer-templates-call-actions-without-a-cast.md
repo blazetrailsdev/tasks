@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-01
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["trailties"]
 deps:
   - actionmailer-action-class-methods-are-typed
 deps-rfc: []

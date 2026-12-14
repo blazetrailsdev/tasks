@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-01
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activerecord"]
 deps:
   - configuration-file-parse-through-psych-unsafe-load
 deps-rfc: []

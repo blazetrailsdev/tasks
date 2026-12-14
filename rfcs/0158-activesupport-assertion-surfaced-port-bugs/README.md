@@ -23,6 +23,7 @@ packages:
   - "arel"
   - "solid-queue"
   - "parity"
+  - "dalli"
 clusters:
   - "surfaced-bugs"
 related-rfcs:
