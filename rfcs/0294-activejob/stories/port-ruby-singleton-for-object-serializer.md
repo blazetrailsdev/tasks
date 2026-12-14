@@ -2,7 +2,7 @@
 title: "Port Ruby Singleton and converge ObjectSerializer's hand-written instance()"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0294-activejob"
 cluster: null
 packages: ["activejob"]
 deps: []
