@@ -1,5 +1,5 @@
 ---
-title: "Hash#include? has no ruby-compat spelling; Thor's script fixture calls Map#has"
+title: "Thor's script fixture calls Hash#include? in place of Map#has"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["thor"]
 deps: []
 deps-rfc: []
-est-loc: 40
+est-loc: 5
 priority: null
 pr: null
 claim: null
@@ -31,14 +31,12 @@ trails' `Hash` (`packages/ruby-compat/lib/hash.ts:929`) has no `isInclude`, and 
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- probe: Hash#isInclude is defined (ruby-compat/lib/hash.ts).
-- the Thor script fixture is not ported, so its call site remains.
+- `Hash#isInclude` is ported (`packages/ruby-compat/lib/hash.ts:1285`).
+- The script fixture is ported, and `MyScript#baz` still calls `this.options.has("all")` (`packages/thor/test/fixtures/script.ts:151`).
 
 ## Acceptance criteria
 
-- [ ] `Hash` answers `include?` at its Ruby name (`isInclude`), unconverted as
-      `rb_hash_has_key` is, with its MRI citation and receipt.
-- [ ] `MyScript#baz` calls it, and `thor_spec.rb`'s `baz` examples pass against the fixture
-      once ported.
+- [ ] `MyScript#baz` calls `this.options.isInclude("all")`.
+- [ ] The tests that run the fixture pass.

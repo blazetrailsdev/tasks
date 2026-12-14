@@ -1,14 +1,14 @@
 ---
-title: "ruby-compat's NilClass is a method table, so nil.class has no class object to pass"
+title: "A missing controller builds its TestRequest with NilClass"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
-packages: ["ruby-compat", "actionpack"]
+packages: ["actionpack"]
 deps:
   - core-classes-have-no-class-object-visitor-keys-by-name
 deps-rfc: []
-est-loc: 90
+est-loc: 20
 priority: null
 pr: null
 claim: null
@@ -46,14 +46,15 @@ A class with static methods does not work as is: a class function owns `name`,
 `length` and `prototype`, so `Object.hasOwn(NilClass, "name")` would make
 `delegate :name, allow_nil: true` dispatch to it.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `rbObjClass(null)` answers `rbCNilClass` (`packages/ruby-compat/lib/object.ts:397`), a class that `rbModToS` names `NilClass`.
+- The method table that `delegation.ts` probes is separate and can stay as it is.
+- `test-case.trails.test.ts:267` still asserts `request.controllerClass()` is `null`.
+
 ## Acceptance criteria
 
-- ruby-compat exports a `NilClass` that is a class: `rbModToS` names it
-  `NilClass`, and it carries the methods `nil` answers
-  (`vendor/ruby/v3.3.11/object.c:4415-4425`) in a shape `delegation.ts` can
-  still probe without answering `name` / `length` / `prototype`.
-- `setupControllerRequestAndResponse`
-  (`packages/actionpack/src/action-controller/test-case.ts`) passes that class
-  for a missing controller, and the test in `test-case.trails.test.ts` asserts
-  `request.controllerClass()` answers it.
-- `parity:api:extra:gate` stays green for ruby-compat.
+- [ ] `setupControllerRequestAndResponse` passes the controller's class as `test_case.rb:582` does, so a missing controller gives `rbCNilClass`.
+- [ ] The test in `test-case.trails.test.ts` asserts `request.controllerClass()` answers it.

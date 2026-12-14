@@ -36,10 +36,9 @@ Rails calls `Thread.each_caller_location`:
 - `packages/activerecord/src/query-logs.ts:125` — `query_source_location`,
   `vendor/rails/v8.0.2/activerecord/lib/active_record/query_logs.rb:156`
 
-They wait on `location-to-s-is-mri-location-format`: each block hands the
-location to a backtrace cleaner whose `clean_frame` calls `to_s`
-(`activesupport/lib/active_support/backtrace_cleaner.rb:62`), and
-`Location#toString` still answers the raw V8 frame.
+Each block hands the location to a backtrace cleaner whose `clean_frame` calls `to_s`
+(`activesupport/lib/active_support/backtrace_cleaner.rb:62`). `Location#toString` answers MRI's
+`path:lineno:in 'label'` since trails#11219, so nothing blocks this story.
 
 ## Acceptance criteria
 

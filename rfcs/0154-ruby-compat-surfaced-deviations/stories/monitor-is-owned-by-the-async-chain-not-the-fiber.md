@@ -42,13 +42,15 @@ MRI would block. The test cannot fail the way Rails' can.
 different ruby-compat `Fiber` of the same thread waits for the holder, and one entered from
 the owning Fiber re-enters. `ThreadLoadInterlockAwareMonitor` keeps its Thread owner.
 
+## Converged so far
+
+Checked against trails `5cb66df290` on 2026-12-14.
+
+- `monitor.ts` records `Fiber.current()` as the owner, cites `monitor.c`, and its JSDoc says so.
+- `currentOwner` (`packages/ruby-compat/lib/monitor.ts:50-52`) still prefers the async chain's owner. A second `Fiber` started inside a held `synchronize` enters at once where MRI blocks.
+
 ## Acceptance criteria
 
-- [ ] `packages/ruby-compat/src/monitor.ts` decides ownership by `Fiber.current()`, cites
-      `monitor.c:54-56,76-81`, and its JSDoc no longer says the monitor is thread-owned.
-- [ ] A ruby-compat test shows a second `Fiber` waiting on a held `Monitor` and the owner
-      re-entering.
-- [ ] `lock thread allow fiber reentrency` fails (times out) when its `setLockThread` argument
-      is changed to `Fiber.current()`, verified once by hand, and passes as written.
-- [ ] The pool, transaction-manager and adapter-lock tests stay green
-      (`connection-pool*.test.ts`, `transactions*.test.ts`).
+- [ ] A second `Fiber` of the same thread waits on a held `Monitor` and the owner re-enters, shown by a ruby-compat test.
+- [ ] `lock thread allow fiber reentrency` fails (times out) when its `setLockThread` argument is changed to `Fiber.current()`, verified once by hand, and passes as written.
+- [ ] The pool, transaction-manager and adapter-lock tests stay green.

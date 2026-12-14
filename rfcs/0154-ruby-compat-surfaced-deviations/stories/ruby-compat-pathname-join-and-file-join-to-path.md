@@ -1,5 +1,5 @@
 ---
-title: "File.join takes a to_path component; port LoadAllFixturesWithPathnameTest"
+title: "Port LoadAllFixturesWithPathnameTest now that File.join takes a Pathname"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: 60
+est-loc: 40
 priority: null
 pr: null
 claim: null
@@ -40,14 +40,12 @@ with the `Pathname` from `fixture_paths`. MRI's `rb_file_join`
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- probe: File.join(new Pathname("/a"), "b") is "/a/b".
-- LoadAllFixturesWithPathnameTest is still excluded at scripts/parity/unported-files/unscoped.ts:79.
+- `File.join` takes anything answering `toPath`: `FileJoinArg` includes `PathLike` and `rbFileJoin` calls `rbGetPath` (`packages/ruby-compat/lib/file.ts:58`, `:86`). `File.join(new Pathname("/a"), "b")` is `"/a/b"`.
+- `LoadAllFixturesWithPathnameTest` is still excluded, now at `parity/unscoped.ts:39`. Its `reason` says `Pathname` has no `#join` and `File.join` takes no `Pathname`; both are out of date.
 
 ## Acceptance criteria
 
-- [ ] `File.join` accepts a component answering `toPath` (MRI `rb_get_path`),
-      with a `.trails.test.ts` case joining a `Pathname`.
-- [ ] `LoadAllFixturesWithPathnameTest` "all there" is ported in
-      `fixtures.test.ts` with Rails' body, and its `unscoped.ts` entry deleted.
+- [ ] `LoadAllFixturesWithPathnameTest` "all there" is ported in `packages/activerecord/test/cases/fixtures.test.ts`, beside the String and Array variants, with Rails' body.
+- [ ] Its entry in `parity/unscoped.ts` is deleted.

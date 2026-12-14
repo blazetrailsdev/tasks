@@ -28,24 +28,26 @@ hand-roll it, and each answers `Number` / `Object` / `Date` where Ruby answers `
   `"Unsupported argument type: #{object.class.name}"`).
 - `packages/activerecord/lib/relation/query-methods.ts:835` `rubyClassNameOf`, used at `:857`
   and `:1981`.
-- Inline `value === null ? "NilClass" : value.constructor.name` at
-  `packages/actionpack/lib/action-dispatch/http/param-builder.ts:284`,
-  `packages/actionpack/lib/action-dispatch/request/session.ts:75`,
-  `packages/actionview/lib/template/renderable.ts:13`,
-  `packages/activerecord/lib/nested-attributes.ts:233`,
-  `packages/activesupport/lib/duration.ts:540`,
+- Three more named helpers: `classNameOf`
+  (`packages/actionpack/lib/action-dispatch/http/param-builder.ts:283`), `classNameOf`
+  (`packages/actionpack/lib/action-dispatch/request/session.ts:74`) and `nestedTypeName`
+  (`packages/activerecord/lib/nested-attributes.ts:232`).
+- Inline `value === null ? "NilClass" : …` at `packages/actionview/lib/template/renderable.ts:13`,
+  `packages/activesupport/lib/duration.ts:540` and
   `packages/activesupport/lib/core-ext/hash/conversions.ts:113`.
 
 `unify-ruby-class-name-message-helpers` is closed into this story. It adds one site, and one rule:
 
 - `builtinClassName` at `packages/activemodel/lib/naming.ts:261` prints MRI's `rb_builtin_class_name`
-  spelling (`nil` / `true` / `false`), not `value.class` (`NilClass`). Ruby uses both, so check each
+  spelling (`nil` / `true` / `false`), not `value.class` (`NilClass`). That port already exists:
+  `rbBuiltinClassName` (`packages/ruby-compat/lib/object.ts:2055`). Ruby uses both, so check each
   site's message against what Ruby raises before choosing one.
 
 ## Acceptance criteria
 
 - [ ] Each site calls `rbObjClassname` (or `rbModName(rbObjClass(x))` where Rails writes
-      `.class.name`); `constructorName` and `rubyClassNameOf` are deleted.
+      `.class.name`).
+- [ ] `constructorName`, `rubyClassNameOf`, both `classNameOf` helpers and `nestedTypeName` are deleted.
+- [ ] `builtinClassName` is deleted and its callers use the existing `rbBuiltinClassName`. No second port is added.
 - [ ] No new row in `eslint/no-ruby-compat-reimplementation-exclude.json`.
 - [ ] `pnpm parity:api:calls:args` stays green.
-- [ ] `builtinClassName` is replaced by one ruby-compat port of `rb_builtin_class_name`.

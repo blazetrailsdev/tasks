@@ -58,21 +58,14 @@ test, and two of them are the weak version.
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- validatesWith no longer tests the source regex (activemodel/lib/validations/with.ts:42-48).
-- activerecord/lib/reflection.ts:372 still does.
+- `validatesWith` no longer tests the source regex (`packages/activemodel/lib/validations/with.ts`).
+- `packages/activerecord/lib/reflection.ts:372` and `CallTemplate.build` (`packages/activesupport/lib/callbacks.ts:299`) still do.
 
 ## Acceptance criteria
 
-- A single ruby-compat port of the `Class === x` test, named per
-  `docs/ruby-ts-conventions.md`, with the two-arm body above and its `object.c`
-  cite. Check first for an existing `rbObjIsKindOf`-style export. All three
-  sites use it: `callbacks.ts` `CallTemplate.build` (Rails `when ::Proc`,
-  `activesupport/lib/active_support/callbacks.rb:500`), `with.ts:66` and
-  `reflection.ts:434`. The inline copies are deleted.
-- `ensure_option_not_given_as_class!` raises for `class/**/{}` and for a Proxy
-  of a class. `validatesWith` treats both as validator classes, not as the
-  block. Add a regression for each, and check it fails on the old regex.
-- `parity:api:calls`, `parity:api:calls:args` and `parity:api:extra:gate` stay
-  green.
+- [ ] A single ruby-compat port of the `Class === x` test, named per `docs/ruby-ts-conventions.md`, with the two-arm body above and its `object.c` cite. Check first for an existing `rbObjIsKindOf`-style export.
+- [ ] `CallTemplate.build` (Rails `when ::Proc`, `activesupport/lib/active_support/callbacks.rb:500`) and `reflection.ts:372` use it, and their inline regexes are deleted.
+- [ ] `ensure_option_not_given_as_class!` raises for `class/**/{}` and for a Proxy of a class, each with a regression test that fails on the old regex.
+- [ ] `parity:api:calls`, `parity:api:calls:args` and `parity:api:extra:gate` stay green.

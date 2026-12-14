@@ -1,5 +1,5 @@
 ---
-title: "ruby-compat: one Module#=== that honours Symbol.hasInstance, primitives and Object"
+title: "ruby-compat: rbObjIsKindOf answers true for a primitive of the class"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -39,13 +39,13 @@ One Ruby clause is two JS clauses. Each alternative fails a real case (found on 
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- ColumnSerializer#assertValidValue is one rbObjIsKindOf clause (activerecord/lib/coders/column-serializer.ts:61).
-- probe: rbObjIsKindOf ignores Symbol.hasInstance and answers false for ("s", String).
+- `rbObjIsKindOf` honours `Symbol.hasInstance` and answers true for a null-prototype object against `Object`.
+- `ColumnSerializer#assertValidValue` is one `rbObjIsKindOf` clause.
+- `rbObjIsKindOf("s", String)` is still false.
 
 ## Acceptance criteria
 
-- [ ] ruby-compat has one `Module#===` / `kind_of?` entry point that honours `Symbol.hasInstance`, answers true for a primitive of the class (`String === "x"`, `Integer === 1`) and answers true for every value against `Object`, including a null-prototype object. Either `rbObjIsKindOf` gains those arms or a sibling is added with its MRI citation and receipt.
-- [ ] `ColumnSerializer#assertValidValue` is `object == null || <that call>(object, this._objectClass)`, one clause, with no `=== Object` test.
+- [ ] `rbObjIsKindOf` answers true for a primitive of the class (`String === "x"`, `Integer === 1`), with tests.
 - [ ] `column-serializer.trails.test.ts`, `serialized-attribute.test.ts` and `yaml-serialization.test.ts` stay green.

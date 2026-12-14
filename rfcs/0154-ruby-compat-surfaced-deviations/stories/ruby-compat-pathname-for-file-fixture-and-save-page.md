@@ -1,5 +1,5 @@
 ---
-title: "file_fixture and save_page return a Pathname (dirname, mkpath, exist?)"
+title: "save_page builds and returns a Pathname"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["actionpack"]
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 20
 priority: null
 pr: null
 claim: null
@@ -39,15 +39,12 @@ are not ported:
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- probe: Pathname#dirname, #mkpath and #isExist exist and fileFixture returns a Pathname (activesupport/lib/testing/file-fixtures.ts:17-21).
-- save_page and the test's kind assertion were not re-checked.
+- `Pathname#dirname`, `#mkpath` and `#isExist` are ported, `fileFixture` returns a `Pathname`, and `file-fixtures.test.ts:18` asserts the kind.
+- `savePage` still takes a string and calls `FileUtils.mkdirP(File.dirname(path))` (`packages/actionpack/lib/action-dispatch/testing/test-helpers/page-dump-helper.ts:53`), under a `BLOCKED:` comment naming this story.
 
 ## Acceptance criteria
 
-- [ ] ruby-compat ports `Pathname#dirname`, `#mkpath` and `#exist?`
-      (`vendor/ruby/v3.3.11/ext/pathname/`), each cited and receipted.
-- [ ] `file_fixture` and `save_page` build and return a `Pathname` as Rails does.
-- [ ] `file-fixtures.test.ts` asserts the `Pathname` kind, as
-      `file_fixtures_test.rb` does.
+- [ ] `savePage` is `path = new Pathname(path)`, then `path.dirname().mkpath()`, and returns the `Pathname`, as `page_dump_helper.rb:15-21` does.
+- [ ] The `BLOCKED:` comment is removed, and the page-dump tests pass.

@@ -46,7 +46,3 @@ Checked against trails `5cb66df290` on 2026-12-14.
 ## Verification
 
 `pnpm vitest run packages/trailties/test/application/rake.test.ts -t "task backtrace is silenced"`
-
-## Notes
-
-`thread-each-caller-location` depends on this story for the `Location#toString` half only, which has landed.

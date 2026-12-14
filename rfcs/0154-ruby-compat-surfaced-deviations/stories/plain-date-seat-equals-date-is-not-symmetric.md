@@ -37,10 +37,10 @@ PR's probe: `Marshal.load(Marshal.dump(plainDate))` answers a `Date` with
 
 Checked against trails `5cb66df290` on 2026-12-14.
 
-- `rbEqual` is `true` in both directions. `rbHash` of the two still differs.
+- `rbEqual` is `true` and `cmp` is `0` in both directions. `rbHash` of the two still differs.
 
 ## Acceptance criteria
 
 - [ ] `Date#===`, `Date#eql?` and `Date#hash` read a `Temporal.PlainDate` operand as the Date it
       seats, so the two are one `Hash` key (`rbHash` / `rbEql`).
-- [ ] `cmp` agrees in both directions, covered by a test beside the `rbEqual` one.
+- [ ] A test pins `rbEqual` and `cmp` in both directions.

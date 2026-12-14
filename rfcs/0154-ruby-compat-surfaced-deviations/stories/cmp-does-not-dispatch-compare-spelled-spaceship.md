@@ -1,5 +1,5 @@
 ---
-title: "cmp-does-not-dispatch-compare-spelled-spaceship"
+title: "base.test.ts sorts records through ruby-compat's sort"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 10
 priority: null
 pr: null
 claim: null
@@ -26,12 +26,11 @@ Consequence: `sort([topic2, topic1])` for two unequal records of the same class 
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `5cb66df290` on 2026-12-14.
 
-- cmp dispatches a receiver's `compare` (ruby-compat/lib/comparable.ts:94-95).
-- the base_test.rb:660-664 port through `sort` is not in activerecord/test/cases/base.test.ts.
+- `cmp` dispatches to a receiver's `compare` (`packages/ruby-compat/lib/comparable.ts`).
+- "successful comparison of like class records" is ported (`packages/activerecord/test/cases/base.test.ts:845`), but it sorts with `.sort((a, b) => a.compare(b))`, so it never reaches `cmp`.
 
 ## Acceptance criteria
 
-- `cmp` dispatches to a receiver's `compare` method as its `<=>`, alongside `compareTo` / `cmp`. Audit every instance `compare` in the repo first, so only true `<=>` ports are reached.
-- The `base_test.rb:660-664` port sorts with ruby-compat `sort` and asserts `[topic1, topic2]`.
+- [ ] That test sorts with ruby-compat's `sort`, as `[topic_2, topic_1].sort` does, with its name and expected value unchanged.
