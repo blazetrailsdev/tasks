@@ -2,7 +2,7 @@
 title: "rackup cluster: carry Puma's stats in the worker ping and port Cluster#stats"
 status: draft
 updated: 2026-12-01
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0343-rackup"
 cluster: null
 packages: ["rackup"]
 deps: []

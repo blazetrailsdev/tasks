@@ -2,7 +2,7 @@
 title: "node-handler-run-blocks-while-serving"
 status: draft
 updated: 2026-11-25
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0343-rackup"
 cluster: null
 packages: ["rackup"]
 deps: []

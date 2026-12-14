@@ -2,7 +2,7 @@
 title: "Rack::Handler::Node's thread pool ports trim/shutdown and takes min/max threads from options"
 status: draft
 updated: 2026-11-21
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0343-rackup"
 cluster: null
 packages: ["rackup"]
 deps: []

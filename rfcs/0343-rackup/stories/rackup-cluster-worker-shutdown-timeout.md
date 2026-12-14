@@ -2,7 +2,7 @@
 title: "rackup cluster: port worker_shutdown_timeout's TERM-to-KILL escalation"
 status: draft
 updated: 2026-12-01
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0343-rackup"
 cluster: null
 packages: ["rackup"]
 deps: []

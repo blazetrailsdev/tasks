@@ -2,7 +2,7 @@
 title: "vendor-puma-for-rackup-cluster-citations"
 status: draft
 updated: 2026-12-01
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0343-rackup"
 cluster: null
 packages: ["rackup"]
 deps: []

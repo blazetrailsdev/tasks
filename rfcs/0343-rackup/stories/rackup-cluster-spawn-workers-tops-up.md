@@ -2,7 +2,7 @@
 title: "rackup cluster: re-fork any dead worker from check_workers' spawn_workers, as Puma does"
 status: draft
 updated: 2026-12-01
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0343-rackup"
 cluster: null
 packages: ["rackup"]
 deps: []
