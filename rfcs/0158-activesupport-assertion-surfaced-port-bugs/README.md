@@ -24,6 +24,7 @@ packages:
   - "solid-queue"
   - "parity"
   - "dalli"
+  - "redis"
 clusters:
   - "surfaced-bugs"
 related-rfcs:
