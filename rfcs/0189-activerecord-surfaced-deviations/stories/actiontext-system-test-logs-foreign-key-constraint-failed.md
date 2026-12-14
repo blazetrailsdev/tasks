@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-11
 rfc: "0189-activerecord-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["actiontext"]
 deps: []
 deps-rfc: []
 est-loc: null

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-24
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["actionmailbox"]
 deps: []
 deps-rfc: []
 est-loc: 120

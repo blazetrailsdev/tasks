@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-11
 rfc: "0141-actionpack-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["actionview"]
 deps: []
 deps-rfc: []
 est-loc: null

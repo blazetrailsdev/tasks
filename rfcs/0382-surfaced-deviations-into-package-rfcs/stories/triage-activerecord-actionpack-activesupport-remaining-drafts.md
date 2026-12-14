@@ -7,7 +7,7 @@ cluster: migration
 packages: []
 deps: [rehome-single-package-drafts]
 deps-rfc: []
-est-loc: 120
+est-loc: 0
 priority: null
 pr: null
 claim: "2026-12-14T15:59:35Z"
@@ -18,14 +18,14 @@ closed-reason: null
 
 ## Context
 
-50 drafts have no single package: 29 in 0189, 20 in 0141 and 1 in 0158. They are listed under "Undecided" in this RFC's `destinations.md`; regenerate the list first.
+Five drafts have several `packages:` tags: two in 0189, two in 0141 and one in 0158. None is untagged; the other undecided ones were tagged with one package along with `tag-single-package-drafts`. The first tag is the destination. Read the list from the live database, not `destinations.md`, which is the snapshot from before tagging.
 
 ## Acceptance criteria
 
 - [ ] Every remaining draft is tagged by PR with the package whose code changes listed first, or closed with a reason. The estimate covers this PR.
 - [ ] The tagged drafts then move with `pnpm tasks rehome <ids…> --to <rfc>`, one batch per package RFC.
 - [ ] `scripts` stories follow the answer to open question 2.
-- [ ] Each held draft is marked `ready` in place, or moved and noted for a hand spawn. `base-includes-api-not-extends-model` is held.
+- [ ] Each held draft is marked `ready` in place, or moved and noted for a hand spawn.
 - [ ] Links to moved files are updated: `rfcs/<bucket>/stories/<id>` paths and `<bucket>/<id>` mentions in trails, trailmap and the tasks repo. Test fixtures are left alone.
 - [ ] No `ready`, `blocked`, `claimed` or `in-progress` story moves.
 - [ ] No draft is left in the buckets this story covers.

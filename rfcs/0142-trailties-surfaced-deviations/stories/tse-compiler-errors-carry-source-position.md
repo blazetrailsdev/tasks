@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-02
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["tse-compiler"]
 deps: []
 deps-rfc: []
 est-loc: 120

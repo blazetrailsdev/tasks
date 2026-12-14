@@ -9,6 +9,15 @@ packages:
   - scripts
   - "ruby-compat"
   - "activesupport"
+  - "actionpack"
+  - "activejob"
+  - "activemodel"
+  - "date"
+  - "did-you-mean"
+  - "nokogiri"
+  - "parity"
+  - "rack"
+  - "rack-session"
   # binmode-write-emits-latin1-where-mri-emits-the-strings-own-bytes, rehomed
   # from RFC 0123, lands its MRI-side fix in ruby-compat but is measured
   # through an activerecord call site.

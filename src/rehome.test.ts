@@ -3,15 +3,17 @@
  * `file_path` under the old RFC, and the next ingest of that still-present
  * file would put the story straight back — so these tests assert on disk.
  */
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Base } from "@blazetrails/activerecord";
 import { migrate } from "./migrator.js";
-import { Rfc, Story } from "./models/index.js";
+import { Rfc, Story, StoryPackage } from "./models/index.js";
 import { rehome } from "./rehome.js";
+import { RETIRED_BUCKETS } from "./retired-buckets.js";
+import { block, claim, close, markTracking, statusSet } from "./verbs.js";
 import { buildStoryContent } from "./authoring.js";
 // @ts-expect-error — ported JS module, no type declarations
 import { loadAll } from "../scripts/lib.mjs";
@@ -111,6 +113,34 @@ describe("rehome", () => {
     await Rfc.create({ id: "0099-done", status: "closed", title: "Done" });
     await expect(rehome(["s1"], "0099-done", { commit: false })).rejects.toMatchObject({ code: 1 });
     expect(existsSync(join(dir, storyPath("0001-from", "s1")))).toBe(true);
+  });
+
+  it.each([...RETIRED_BUCKETS])("refuses %s, naming the package RFC", async (bucket) => {
+    await Rfc.create({ id: bucket, status: "active", title: "Bucket" });
+    await Rfc.create({ id: "0335-rack", status: "backlog", title: "rack" });
+    await StoryPackage.create({ story_id: "s1", package: "rack" });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(rehome(["s1"], bucket, { commit: false })).rejects.toMatchObject({ code: 1 });
+      expect(error.mock.lastCall?.[0]).toContain("the package RFC: 0335-rack.");
+    } finally {
+      error.mockRestore();
+    }
+    expect(existsSync(join(dir, storyPath("0001-from", "s1")))).toBe(true);
+  });
+
+  it("leaves status verbs working on a story still in a retired bucket", async () => {
+    const bucket = "0154-ruby-compat-surfaced-deviations";
+    await Rfc.create({ id: bucket, status: "active", title: "Bucket" });
+    await Story.create({ id: "s-left", rfc_id: bucket, status: "ready" });
+    await block("s-left", "waits");
+    await statusSet(["s-left"], "ready");
+    await claim(["s-left"], "someone");
+    await markTracking(["s-left"], "done", null);
+    expect((await Story.find("s-left")).status).toBe("done");
+    await Story.create({ id: "s-dead", rfc_id: bucket, status: "draft" });
+    await close("s-dead", "already fixed");
+    expect((await Story.find("s-dead")).status).toBe("closed");
   });
 
   it("refuses the whole batch when any id is unknown", async () => {

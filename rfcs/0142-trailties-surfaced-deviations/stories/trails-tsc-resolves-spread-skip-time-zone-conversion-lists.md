@@ -4,7 +4,7 @@ status: draft
 updated: 2026-11-21
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
-packages: []
+packages: ["activerecord-cli"]
 deps: []
 deps-rfc: []
 est-loc: 50

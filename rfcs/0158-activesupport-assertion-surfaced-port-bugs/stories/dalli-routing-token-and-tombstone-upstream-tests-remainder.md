@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
-packages: []
+packages: ["dalli"]
 deps: []
 deps-rfc: []
 est-loc: null

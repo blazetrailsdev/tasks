@@ -22,13 +22,14 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { Rfc, Story } from "./models/index.js";
+import { Rfc, Story, StoryPackage } from "./models/index.js";
 import { currentBranch, mainWorktree } from "./db-path.js";
 import { VerbExit } from "./db.js";
 import { editFrontmatter } from "./frontmatter.js";
 import { pushMain } from "./export.js";
 import { ingest } from "./ingest.js";
 import { closeRfcIfComplete } from "./rfc-close.js";
+import { refuseRetiredBucket } from "./retired-buckets.js";
 import {
   applyRfcWidening,
   loadAll,
@@ -84,6 +85,8 @@ export async function rehome(
     );
     throw new VerbExit(1);
   }
+  const tagged = await StoryPackage.where({ story_id: ids }).pluck("package");
+  await refuseRetiredBucket(toRfc, tagged.map(String));
 
   const git = (args: string[]): string =>
     execFileSync("git", args, { cwd: tasksDir, encoding: "utf8" }).trim();
