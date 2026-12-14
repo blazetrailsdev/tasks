@@ -2,7 +2,7 @@
 title: "trailties: GeneratorBase.baseName / generatorName memoize as @base_name ||= does"
 status: blocked
 updated: 2026-11-09
-rfc: "0123-blocked-convergence-holding"
+rfc: "0357-trailties"
 cluster: null
 packages:
   - "trailties"

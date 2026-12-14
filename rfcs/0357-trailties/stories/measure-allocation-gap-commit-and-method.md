@@ -2,7 +2,7 @@
 title: "measure-allocation-gap-commit-and-method"
 status: blocked
 updated: 2026-11-18
-rfc: "0123-blocked-convergence-holding"
+rfc: "0357-trailties"
 cluster: null
 packages:
   - "trailties"

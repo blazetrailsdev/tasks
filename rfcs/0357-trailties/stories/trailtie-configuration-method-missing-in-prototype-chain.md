@@ -2,7 +2,7 @@
 title: "Trailtie::Configuration answers config names through the prototype chain"
 status: blocked
 updated: 2026-11-07
-rfc: "0123-blocked-convergence-holding"
+rfc: "0357-trailties"
 cluster: constructor-returned
 packages: ["trailties"]
 deps: []

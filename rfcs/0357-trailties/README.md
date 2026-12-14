@@ -13,6 +13,8 @@ packages:
   - "thor"
 clusters:
   - "packages"
+  - "factory-returned"
+  - "constructor-returned"
 ---
 
 # RFC 0357 — trailties

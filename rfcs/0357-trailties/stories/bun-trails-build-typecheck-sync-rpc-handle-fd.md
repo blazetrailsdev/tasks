@@ -2,7 +2,7 @@
 title: "bun-trails-build-typecheck-sync-rpc-handle-fd"
 status: blocked
 updated: 2026-12-02
-rfc: "0123-blocked-convergence-holding"
+rfc: "0357-trailties"
 cluster: null
 packages:
   - "trailties"

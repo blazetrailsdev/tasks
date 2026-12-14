@@ -2,7 +2,7 @@
 title: "databaseConfiguration answers a missing env with `shared` without a Proxy"
 status: blocked
 updated: 2026-11-06
-rfc: "0123-blocked-convergence-holding"
+rfc: "0357-trailties"
 cluster: factory-returned
 packages: ["trailties"]
 deps: []
