@@ -2,7 +2,7 @@
 title: "model-is-an-includable-concern"
 status: ready
 updated: 2026-11-27
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages: []
 deps:
