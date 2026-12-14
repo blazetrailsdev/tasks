@@ -2,7 +2,7 @@
 title: "generated-plugin-bin-trails-cannot-boot"
 status: ready
 updated: 2026-11-19
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps:
