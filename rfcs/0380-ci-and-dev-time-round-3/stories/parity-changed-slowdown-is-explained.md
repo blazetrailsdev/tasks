@@ -1,7 +1,7 @@
 ---
 title: "Explain and reverse the `parity:changed` slowdown"
-status: ready
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: failure-rate
 packages: [parity, scripts]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11423
+claim: "2026-12-14T04:26:04Z"
+assignee: "parity-changed-covers-units-outside-packages"
 blocked-by: null
 closed-reason: null
 ---

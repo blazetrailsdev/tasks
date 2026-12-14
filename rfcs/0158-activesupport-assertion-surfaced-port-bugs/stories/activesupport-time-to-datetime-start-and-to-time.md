@@ -1,7 +1,7 @@
 ---
 title: "Time#to_datetime has no start; Time#to_time returns a Temporal"
-status: claimed
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: 10
-pr: null
+pr: trails#11417
 claim: "2026-12-13T23:26:08Z"
 assignee: "activesupport-time-to-datetime-start-and-to-time"
 blocked-by: null

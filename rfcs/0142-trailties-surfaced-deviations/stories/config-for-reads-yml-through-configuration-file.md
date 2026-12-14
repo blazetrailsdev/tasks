@@ -1,7 +1,7 @@
 ---
 title: "Application#config_for: add Rails' <name>.yml arm; receipt the .ts/.js arms"
-status: ready
-updated: 2026-10-14
+status: closed
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: fidelity
 packages: ["trailties"]
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T11:26:11Z"
+assignee: "config-for-reads-yml-through-configuration-file"
 blocked-by: null
-closed-reason: null
+closed-reason: 'PERMANENT: packages/trailties/CLAUDE.md § "Config files are TypeScript modules" (operator ruling 2026-11-25, trails#10750; reaffirmed 2026-12-14): Application#configFor loads config/<name>.ts / .js and never reads YAML, so the .yml arm is not ported. A .yml read by a run-time path cannot be followed by the deploy bundler, where a .ts config file is bundled as a literal import.'
 ---
 
 ## Context

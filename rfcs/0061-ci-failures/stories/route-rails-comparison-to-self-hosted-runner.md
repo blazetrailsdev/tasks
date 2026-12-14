@@ -1,7 +1,7 @@
 ---
 title: "Route rails-comparison to an idle self-hosted runner once vendored sources persist outside the checkout"
-status: blocked
-updated: 2026-11-17
+status: closed
+updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
 packages: [scripts]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-17T12:06:37Z"
 assignee: "ci-sqlite-shard-3-and-parity-output-cache"
-blocked-by: "needs a measured rails-comparison run on debian-arm64 (with VM network bytes) before any routing change; requires runner access"
-closed-reason: null
+blocked-by: null
+closed-reason: "Obsolete: the self-hosted runner routing this extends was removed from the workflows in trails#11296."
 ---
 
 ## Context

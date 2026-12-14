@@ -1,7 +1,7 @@
 ---
 title: "bump-thor-to-1-5-0"
-status: ready
-updated: 2026-12-12
+status: in-progress
+updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11427
+claim: "2026-12-14T13:03:43Z"
+assignee: "bump-thor-to-1-5-0"
 blocked-by: null
 closed-reason: null
 ---

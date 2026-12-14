@@ -1,6 +1,6 @@
 ---
 title: "CLAUDE.md records server mode as a second supported topology and redraws the import boundary"
-status: in-progress
+status: done
 updated: 2026-12-14
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api

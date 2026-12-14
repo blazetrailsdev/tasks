@@ -1,7 +1,7 @@
 ---
 title: "Codec default_serializer is :json in trails, :marshal in Rails"
-status: claimed
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0158-activesupport-assertion-surfaced-port-bugs"
 cluster: null
 packages:
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: 40
-pr: null
+pr: trails#11417
 claim: "2026-12-13T23:26:08Z"
 assignee: "activesupport-time-to-datetime-start-and-to-time"
 blocked-by: null

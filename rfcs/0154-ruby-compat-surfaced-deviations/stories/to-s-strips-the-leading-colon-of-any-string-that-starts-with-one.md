@@ -1,7 +1,7 @@
 ---
 title: 'ruby-compat: toS strips the leading colon of any string that starts with one (":memory:" became "memory:")'
-status: claimed
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: ["ruby-compat", "activerecord"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11416
 claim: "2026-12-13T23:01:13Z"
 assignee: "rbfsend-raises-for-undef-method-shadow"
 blocked-by: null

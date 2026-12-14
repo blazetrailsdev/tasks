@@ -1,7 +1,7 @@
 ---
 title: "Converge DispatcherTest polling/sleeps bodies and rewind_io to v1.7.2"
-status: ready
-updated: 2026-11-20
+status: done
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11425
+claim: "2026-12-14T12:26:02Z"
+assignee: "solid-queue-dispatcher-test-polling-bodies-v1-7-2"
 blocked-by: null
 closed-reason: null
 ---

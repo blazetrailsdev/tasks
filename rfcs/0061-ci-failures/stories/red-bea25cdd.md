@@ -1,6 +1,6 @@
 ---
 title: "Unit Tests (2) failing on main @bea25cdd"
-status: claimed
+status: done
 updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#11414
 claim: "2026-12-14T00:32:22Z"
 assignee: "red-bea25cdd"
 blocked-by: null

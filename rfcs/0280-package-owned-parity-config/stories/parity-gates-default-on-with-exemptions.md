@@ -1,7 +1,7 @@
 ---
 title: "parity-gates-default-on-with-exemptions"
-status: ready
-updated: 2026-12-08
+status: done
+updated: 2026-12-14
 rfc: "0280-package-owned-parity-config"
 cluster: default-on
 packages:
@@ -10,9 +10,9 @@ deps: ["per-package-parity-config"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11419
+claim: "2026-12-14T02:39:08Z"
+assignee: "package-scoped-parity-conventions-move"
 blocked-by: null
 closed-reason: null
 ---

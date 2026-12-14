@@ -1,6 +1,6 @@
 ---
 title: "controller-testing-ports-the-gems-remaining-suites"
-status: draft
+status: claimed
 updated: 2026-12-14
 rfc: "0273-devise-gem-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T14:31:24Z"
+assignee: "controller-testing-ports-the-gems-remaining-suites"
 blocked-by: null
 closed-reason: null
 ---

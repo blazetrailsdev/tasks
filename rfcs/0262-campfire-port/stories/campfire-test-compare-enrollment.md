@@ -1,7 +1,7 @@
 ---
 title: "Campfire: converge matched-test assertion debt to zero and enroll in parity:test"
-status: ready
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 1100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11426
+claim: "2026-12-14T10:26:06Z"
+assignee: "campfire-test-compare-enrollment"
 blocked-by: null
 closed-reason: null
 ---

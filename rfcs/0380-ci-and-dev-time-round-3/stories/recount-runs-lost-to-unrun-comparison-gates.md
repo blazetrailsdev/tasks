@@ -1,6 +1,6 @@
 ---
 title: "Recount the runs lost to an unrun comparison gate"
-status: draft
+status: blocked
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Needs two weeks of CI runs after the pre-push hook merged (trails#11418, 2026-12-14). Countable from 2026-12-28."
 closed-reason: null
 ---
 

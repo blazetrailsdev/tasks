@@ -1,7 +1,7 @@
 ---
 title: "Load trailties test-help before the orm file, as devise's test_helper.rb does"
-status: ready
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11424
+claim: "2026-12-14T11:26:01Z"
+assignee: "devise-assert-template-ports-rails-controller-testing"
 blocked-by: null
 closed-reason: null
 ---

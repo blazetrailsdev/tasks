@@ -1,6 +1,6 @@
 ---
 title: "Measure running the tests of a change's dependents locally"
-status: draft
+status: closed
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T01:13:21Z"
+assignee: "changed-code-runs-the-tests-of-its-dependents"
 blocked-by: null
-closed-reason: null
+closed-reason: "Measured, not worth shipping. Over the 25 listed runs, the static import closure of the changed files selects a median of 2,528 of about 4,000 test files (range 21 to 3,808). 22 runs name failing test files; the closure holds all of them in 18, some in 2, none in 2 (adapter-only lanes). A 60-file sample ran in 134s with 4 workers, about 2.2s a file, so the median selection takes about 1.5 hours. Cutting the closure at depth 1 (median 101 files) catches all the failures in about 9 of 22; depth 2 (median 1,197 files, about 45 minutes) in about 15 of 22."
 ---
 
 ## Context

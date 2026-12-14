@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-rake-multi-dbs-part-5"
-status: in-progress
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

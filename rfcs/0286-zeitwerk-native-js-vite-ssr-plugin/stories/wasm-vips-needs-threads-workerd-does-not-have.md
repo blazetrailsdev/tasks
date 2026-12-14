@@ -1,6 +1,6 @@
 ---
 title: "wasm-vips-needs-threads-workerd-does-not-have"
-status: draft
+status: ready
 updated: 2026-12-14
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null

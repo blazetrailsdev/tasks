@@ -1,6 +1,6 @@
 ---
 title: "An unscoped parity:test after parity:changed compares against the scoped Rails test manifest"
-status: draft
+status: claimed
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T14:27:47Z"
+assignee: "convention-changes-name-the-constant-tables-they-may-stale"
 blocked-by: null
 closed-reason: null
 ---

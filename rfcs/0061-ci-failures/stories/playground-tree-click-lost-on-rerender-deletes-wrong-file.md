@@ -1,7 +1,7 @@
 ---
 title: "Playground: a tree re-render can lose a file click, so Delete removes the previously open file"
-status: ready
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11415
+claim: "2026-12-14T01:07:34Z"
+assignee: "mariadb-schema-test-reads-test-db-in-a-shared-fork"
 blocked-by: null
 closed-reason: null
 ---

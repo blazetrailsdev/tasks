@@ -1,7 +1,7 @@
 ---
 title: "package-scoped-parity-conventions-move"
 status: ready
-updated: 2026-12-10
+updated: 2026-12-14
 rfc: "0280-package-owned-parity-config"
 cluster: config
 packages:

@@ -1,6 +1,6 @@
 ---
 title: "parity:changed skips chat, surfguard and platform-agent, so their gate failures only show in CI"
-status: draft
+status: done
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11423
+claim: "2026-12-14T04:26:04Z"
+assignee: "parity-changed-covers-units-outside-packages"
 blocked-by: null
 closed-reason: null
 ---

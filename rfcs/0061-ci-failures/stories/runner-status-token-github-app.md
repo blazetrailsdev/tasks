@@ -1,7 +1,7 @@
 ---
 title: "Replace the RUNNER_STATUS_TOKEN PAT with a GitHub App installation token"
-status: blocked
-updated: 2026-11-17
+status: closed
+updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
 packages: [scripts]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-17T12:06:37Z"
 assignee: "ci-sqlite-shard-3-and-parity-output-cache"
-blocked-by: "operator: create the org GitHub App (Administration: read-only), install on trails, store app id + private key as repo secrets"
-closed-reason: null
+blocked-by: null
+closed-reason: "Obsolete: trails#11296 removed RUNNER_STATUS_TOKEN and the self-hosted routing from the workflows, so there is no token to replace."
 ---
 
 ## Context

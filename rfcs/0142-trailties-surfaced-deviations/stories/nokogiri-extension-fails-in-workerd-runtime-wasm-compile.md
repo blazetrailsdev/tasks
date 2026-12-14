@@ -1,7 +1,7 @@
 ---
 title: "action_view.require_nokogiri fails in a Cloudflare Worker: libxml2-wasm compiles WebAssembly at run time"
-status: draft
-updated: 2026-11-19
+status: done
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: null
 packages: ["trailties", "nokogiri"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11421
 claim: null
 assignee: null
 blocked-by: null

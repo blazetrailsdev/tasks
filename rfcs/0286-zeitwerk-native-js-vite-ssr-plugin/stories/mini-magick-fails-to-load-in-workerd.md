@@ -1,7 +1,7 @@
 ---
 title: "mini-magick-fails-to-load-in-workerd"
-status: ready
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11421
+claim: "2026-12-14T03:26:13Z"
+assignee: "mini-magick-fails-to-load-in-workerd"
 blocked-by: null
 closed-reason: null
 ---

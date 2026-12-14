@@ -1,7 +1,7 @@
 ---
 title: "bump-mail-to-2-9-0"
-status: ready
-updated: 2026-12-12
+status: done
+updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11422
+claim: "2026-12-14T01:41:09Z"
+assignee: "bump-fugit-to-1-12-1"
 blocked-by: null
 closed-reason: null
 ---

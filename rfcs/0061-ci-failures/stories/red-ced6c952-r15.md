@@ -1,7 +1,7 @@
 ---
 title: "Guides Code Type Check failing on main @ced6c952"
-status: claimed
-updated: 2026-11-17
+status: closed
+updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-11-17T18:57:08Z"
 assignee: "red-ced6c952-r15"
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of red-ced6c952: same failing Guides Code Type Check on ced6c952, fixed by trails#10265 (missing @blazetrails/turbo workspace dep)."
 ---
 
 ## Context

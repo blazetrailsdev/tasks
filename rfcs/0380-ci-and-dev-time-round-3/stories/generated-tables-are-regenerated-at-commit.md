@@ -1,6 +1,6 @@
 ---
 title: "Generated tables are regenerated at commit"
-status: draft
+status: done
 updated: 2026-12-14
 rfc: "0380-ci-and-dev-time-round-3"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11418
+claim: "2026-12-14T01:13:21Z"
+assignee: "changed-code-runs-the-tests-of-its-dependents"
 blocked-by: null
 closed-reason: null
 ---
