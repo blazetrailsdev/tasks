@@ -2,7 +2,7 @@
 title: "trailties-reaches-fs-through-file-and-dir"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
 deps: []

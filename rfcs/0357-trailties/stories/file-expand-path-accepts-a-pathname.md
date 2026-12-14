@@ -2,7 +2,7 @@
 title: "File.expandPath accepts a Pathname, so generate/destroy pass Command.root unconverted"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: ["trailties", "thor"]
 deps: []

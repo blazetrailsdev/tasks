@@ -10,6 +10,7 @@ packages:
   - "activejob"
   - "ruby-compat"
   - "activerecord"
+  - "thor"
 clusters:
   - "packages"
 ---
