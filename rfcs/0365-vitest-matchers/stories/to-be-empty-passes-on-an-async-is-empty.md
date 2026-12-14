@@ -2,7 +2,7 @@
 title: "toBeEmpty passes on any relation, because isEmpty answers a promise"
 status: draft
 updated: 2026-12-14
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0365-vitest-matchers"
 cluster: null
 packages: ["vitest-matchers"]
 deps: []
