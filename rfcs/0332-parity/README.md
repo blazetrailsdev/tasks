@@ -7,6 +7,7 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "parity"
+  - "scripts"
 clusters:
   - "packages"
 ---

@@ -2,7 +2,7 @@
 title: "Enroll actiondispatch in NAMING_ENROLLED_PACKAGES"
 status: ready
 updated: 2026-10-19
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0332-parity"
 cluster: null
 packages: [scripts]
 deps:
