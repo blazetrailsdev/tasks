@@ -2,7 +2,7 @@
 title: "actionview-rendering-layouts-accessors-blocked-on-late-module-methods"
 status: blocked
 updated: 2026-11-16
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0293-actionview"
 cluster: null
 packages: []
 deps: []
