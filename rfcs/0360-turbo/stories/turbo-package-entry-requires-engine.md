@@ -2,7 +2,7 @@
 title: "@blazetrails/turbo's entry loads its engine, as turbo-rails.rb requires turbo/engine"
 status: draft
 updated: 2026-11-22
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0360-turbo"
 cluster: null
 packages: ["turbo"]
 deps: []
