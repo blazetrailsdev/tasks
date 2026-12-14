@@ -2,7 +2,7 @@
 title: "Converge mailer/job TestHelper loads into one site at IntegrationTest load (no test-help/railtie awaited arms)"
 status: blocked
 updated: 2026-11-19
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps: []

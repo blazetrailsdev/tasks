@@ -2,7 +2,7 @@
 title: "trailties: production serves nothing from app/assets, there is no assets precompile"
 status: blocked
 updated: 2026-11-17
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
 deps:

@@ -2,7 +2,7 @@
 title: "engine-models-seated-without-invented-initializers"
 status: blocked
 updated: 2026-11-25
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps:

@@ -2,7 +2,7 @@
 title: "trails new --edge/--main under npm/yarn/bun reach the package subdirectory"
 status: blocked
 updated: 2026-11-21
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps: []

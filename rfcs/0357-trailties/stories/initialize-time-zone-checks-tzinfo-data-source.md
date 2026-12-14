@@ -2,7 +2,7 @@
 title: "initialize-time-zone-checks-tzinfo-data-source"
 status: blocked
 updated: 2026-11-19
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps:

@@ -2,7 +2,7 @@
 title: "load-defaults-8-1-arm"
 status: blocked
 updated: 2026-11-20
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps:
