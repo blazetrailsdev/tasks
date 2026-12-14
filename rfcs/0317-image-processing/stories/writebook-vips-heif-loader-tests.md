@@ -2,7 +2,7 @@
 title: "Writebook vips AVIF/HEIC loader tests have no heif loader"
 status: draft
 updated: 2026-11-29
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0317-image-processing"
 cluster: null
 packages: ["image-processing"]
 deps: []
