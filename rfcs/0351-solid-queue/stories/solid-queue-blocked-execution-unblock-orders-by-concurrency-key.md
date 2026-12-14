@@ -2,7 +2,7 @@
 title: "BlockedExecution.unblock orders expired keys by concurrency_key"
 status: draft
 updated: 2026-12-05
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0351-solid-queue"
 cluster: null
 packages: ["solid-queue"]
 deps: []

@@ -2,7 +2,7 @@
 title: "solid-queue tests run without AR's leak check; dummy shutdown_timeout 2s"
 status: draft
 updated: 2026-11-25
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0351-solid-queue"
 cluster: null
 packages: ["solid-queue"]
 deps: []
