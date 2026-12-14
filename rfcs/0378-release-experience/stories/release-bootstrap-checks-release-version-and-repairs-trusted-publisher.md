@@ -2,7 +2,7 @@
 title: "release:bootstrap: check the release version, not the packument, and re-run the Trusted Publisher step"
 status: draft
 updated: 2026-11-30
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0378-release-experience"
 cluster: null
 packages: ["scripts"]
 deps: []
