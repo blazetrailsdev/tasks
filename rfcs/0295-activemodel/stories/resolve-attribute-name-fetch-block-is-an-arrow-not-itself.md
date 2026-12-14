@@ -2,7 +2,7 @@
 title: "activemodel: resolve_attribute_name's &:itself block is an inline identity arrow"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel"]
 deps: []

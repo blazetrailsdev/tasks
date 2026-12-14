@@ -2,7 +2,7 @@
 title: "Errors#fullMessages is typed (string | null)[] where Rails answers Strings"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel"]
 deps: []

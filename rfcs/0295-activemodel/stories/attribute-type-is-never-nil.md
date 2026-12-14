@@ -2,7 +2,7 @@
 title: "attribute-type-is-never-nil"
 status: draft
 updated: 2026-11-16
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel"]
 deps: []
