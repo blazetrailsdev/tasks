@@ -1,9 +1,9 @@
 ---
 rfc: "0142-trailties-surfaced-deviations"
 title: "trailties surfaced deviations — boot, railties and the generators"
-status: active
+status: closed
 created: 2026-09-08
-updated: 2026-10-27
+updated: 2026-12-14
 owner: "@deanmarano"
 packages:
   - scripts

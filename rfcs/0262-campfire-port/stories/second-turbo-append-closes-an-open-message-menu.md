@@ -1,6 +1,6 @@
 ---
 title: "second-turbo-append-closes-an-open-message-menu"
-status: claimed
+status: closed
 updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-14T18:56:04Z"
 assignee: "electron-writebook-serves-assets-through-vite"
 blocked-by: null
-closed-reason: null
+closed-reason: "Operator ruling 2026-12-14: keep upstream behaviour. Ruby Campfire v1.5.13, driven with Playwright, also closes the open menu on the second append (4 of 4 runs), so there is nothing to converge."
 ---
 
 ## Context

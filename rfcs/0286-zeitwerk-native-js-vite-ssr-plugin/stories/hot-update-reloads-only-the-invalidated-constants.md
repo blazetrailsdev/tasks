@@ -1,7 +1,7 @@
 ---
 title: "Reload only the constants whose modules Vite invalidated"
-status: blocked
-updated: 2026-12-13
+status: closed
+updated: 2026-12-14
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: reload
 packages: ["trailties", "zeitwerk", "activerecord", "actionpack"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-13T03:02:39Z"
 assignee: "trails-esbuild-preset-is-deleted-for-the-vite-targets"
-blocked-by: "Waiting on the operator's ruling on RFC 0286 open question 3 (reload scope); the README records none"
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: RFC 0286 open question 3 ruled (a), whole-loader reload, by the operator on 2026-12-14"
 ---
 
 ## Context

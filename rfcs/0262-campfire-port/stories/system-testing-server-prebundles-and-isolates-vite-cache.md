@@ -1,6 +1,6 @@
 ---
 title: "system-testing-server-prebundles-and-isolates-vite-cache"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11441
 claim: "2026-12-14T18:56:04Z"
 assignee: "electron-writebook-serves-assets-through-vite"
 blocked-by: null

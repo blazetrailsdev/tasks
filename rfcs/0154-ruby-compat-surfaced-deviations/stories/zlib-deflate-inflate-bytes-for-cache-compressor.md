@@ -1,7 +1,7 @@
 ---
 title: "Port Zlib.deflate/inflate over bytes; Cache::Store defaults its compressor to Zlib"
-status: ready
-updated: 2026-12-07
+status: claimed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T20:45:34Z"
+assignee: "thread-each-caller-location"
 blocked-by: null
 closed-reason: null
 ---

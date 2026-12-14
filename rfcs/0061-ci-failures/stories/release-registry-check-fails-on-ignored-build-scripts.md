@@ -1,6 +1,6 @@
 ---
 title: "release-registry-check-fails-on-ignored-build-scripts"
-status: draft
+status: ready
 updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null

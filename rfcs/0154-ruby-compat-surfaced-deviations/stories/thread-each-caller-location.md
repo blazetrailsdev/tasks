@@ -1,7 +1,7 @@
 ---
 title: "AR and ActiveJob source-location readers call Thread.each_caller_location"
-status: ready
-updated: 2026-10-18
+status: claimed
+updated: 2026-12-14
 rfc: "0154-ruby-compat-surfaced-deviations"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T20:45:34Z"
+assignee: "thread-each-caller-location"
 blocked-by: null
 closed-reason: null
 ---

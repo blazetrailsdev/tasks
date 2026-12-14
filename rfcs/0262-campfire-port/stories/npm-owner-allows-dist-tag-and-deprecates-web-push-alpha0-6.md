@@ -1,6 +1,6 @@
 ---
 title: "npm owner: allow dist-tag on every Trusted Publisher, and deprecate web-push alpha0.6"
-status: claimed
+status: blocked
 updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-14T18:56:04Z"
 assignee: "electron-writebook-serves-assets-through-vite"
-blocked-by: null
+blocked-by: "waits on the npm org owner (2FA): allow 'npm dist-tag' for the Trusted Publisher on each @blazetrails package; and on release-registry-check-fails-on-ignored-build-scripts, which skipped the latest job on alpha0.13. Already met: web-push alpha0.6 is deprecated and its latest is alpha0.12. Most other packages' latest is still alpha0.1."
 closed-reason: null
 ---
 

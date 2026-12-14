@@ -1,6 +1,6 @@
 ---
 title: "Close out the mail 2.9.0 bump: delete the ledger and prune 2.8.1"
-status: ready
+status: done
 updated: 2026-12-14
 rfc: "0276-rails-8-1-upgrade-workflow"
 cluster: null
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11436
+claim: "2026-12-14T20:12:41Z"
+assignee: "close-out-the-mail-2-9-0-bump"
 blocked-by: null
 closed-reason: null
 ---

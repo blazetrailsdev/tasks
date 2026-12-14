@@ -1,6 +1,6 @@
 ---
 title: "update! assigns through a class's own async writer before the generated setter"
-status: claimed
+status: in-progress
 updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11441
 claim: "2026-12-14T18:56:04Z"
 assignee: "electron-writebook-serves-assets-through-vite"
 blocked-by: null

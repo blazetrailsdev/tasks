@@ -1,7 +1,7 @@
 ---
 title: "Database configuration: add Rails' config/database.yml arm; receipt the .ts/.js/.json arms"
-status: ready
-updated: 2026-10-14
+status: done
+updated: 2026-12-14
 rfc: "0142-trailties-surfaced-deviations"
 cluster: fidelity
 packages: ["trailties", "activerecord"]
@@ -9,9 +9,9 @@ deps: ["configuration-file-parse-through-psych-unsafe-load"]
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11442
+claim: "2026-12-14T20:00:29Z"
+assignee: "database-configuration-reads-config-database-yml"
 blocked-by: null
 closed-reason: null
 ---
