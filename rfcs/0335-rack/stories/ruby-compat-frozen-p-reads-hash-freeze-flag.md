@@ -2,7 +2,7 @@
 title: "rack: Lint reads a Headers' own frozen flag"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0335-rack"
 cluster: null
 packages: ["rack"]
 deps: []
