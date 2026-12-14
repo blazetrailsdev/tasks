@@ -2,7 +2,7 @@
 title: "sqlite3: SQLite3::Backup drives SQLite's online-backup API as backup.c does"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0352-sqlite3"
 cluster: null
 packages: ["sqlite3"]
 deps: []

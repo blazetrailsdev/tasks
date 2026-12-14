@@ -2,7 +2,7 @@
 title: "expo-sqlite-driver-binds-bigint-android-bridge-rejects"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0352-sqlite3"
 cluster: null
 packages: ["sqlite3"]
 deps: []
