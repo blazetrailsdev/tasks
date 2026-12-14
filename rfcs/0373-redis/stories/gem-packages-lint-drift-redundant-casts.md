@@ -2,7 +2,7 @@
 title: "gem-packages-lint-drift-redundant-casts"
 status: draft
 updated: 2026-12-13
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0373-redis"
 cluster: null
 packages:
   - "redis"
