@@ -2,7 +2,7 @@
 title: "Remove Blob#contentType, read by Servable"
 status: blocked
 updated: 2026-11-02
-rfc: "0123-blocked-convergence-holding"
+rfc: "0298-activestorage"
 cluster: null
 packages:
   - "activestorage"
