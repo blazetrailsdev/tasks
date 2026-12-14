@@ -2,7 +2,7 @@
 title: "active_storage:install copies the compiled dist .js migration, not the .ts source"
 status: draft
 updated: 2026-11-19
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0298-activestorage"
 cluster: null
 packages: ["activestorage"]
 deps: []
