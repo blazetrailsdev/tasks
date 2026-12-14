@@ -1,0 +1,27 @@
+---
+title: "The package deviations page lists stories from the package RFC"
+status: draft
+updated: 2026-12-14
+rfc: "0000-surfaced-deviations-into-package-rfcs"
+cluster: migration
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 100
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`/packages/:name/deviations` collects open stories from RFCs whose id is `<number>-<name>-surfaced-deviations`, plus 0023 (trailmap `app/controllers/packages-controller.ts:506-525`; Rails twin `rails/app/controllers/packages_controller.rb`). A story moved to the package RFC would drop off the page.
+
+## Acceptance criteria
+
+- [ ] The page also lists open stories from the RFC with `status: backlog` whose directory is `<number>-<name>`.
+- [ ] Stories still in an old bucket keep showing until it is empty.
+- [ ] The trails app and the Rails twin agree, and both have a test with a story in each home.

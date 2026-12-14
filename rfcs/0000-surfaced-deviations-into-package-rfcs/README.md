@@ -1,0 +1,132 @@
+---
+rfc: "0000-surfaced-deviations-into-package-rfcs"
+title: "Move the surfaced-deviations backlogs into the package RFCs"
+status: draft
+created: 2026-12-14
+updated: 2026-12-14
+owner: "@deanmarano"
+packages:
+  - "scripts"
+clusters:
+  - filing
+  - migration
+---
+
+<!-- Unnumbered until merge: scripts/finalize-rfc.mjs assigns the number. -->
+
+# RFC — Move the surfaced-deviations backlogs into the package RFCs
+
+## Summary
+
+Every trails package now has a standing RFC with `status: backlog` (tasks#419, trailmap#264, trailmap#268). The older `*-surfaced-deviations` RFCs do the same job and still receive new stories every day. This RFC sends new filing to the package RFCs, moves the 604 drafts in the five old RFCs that are still active, lets their `ready` and `blocked` stories finish where they are, and closes the five.
+
+## Motivation
+
+The package RFCs were created on 2026-12-10 without a plan for the old ones. Counts below are from `tasks.db` on 2026-12-14.
+
+| RFC                |   draft |  ready | blocked | done or closed |
+| ------------------ | ------: | -----: | ------: | -------------: |
+| 0141 actionpack    |      43 |      5 |       7 |            338 |
+| 0142 trailties     |     159 |      3 |       6 |            406 |
+| 0154 ruby-compat   |     295 |      5 |      13 |            205 |
+| 0158 activesupport |       5 |      6 |       8 |            275 |
+| 0189 activerecord  |     102 |      1 |       4 |            447 |
+| **Total**          | **604** | **20** |  **38** |      **1,671** |
+
+The other surfaced-deviations RFCs (0023, 0124, 0134, 0155, 0214, 0257) are already `closed`.
+
+- **Two homes for the same work.** A reader looking for a package's open work has to check its package RFC and a bucket.
+- **Filing still goes to the old home.** trails' `CLAUDE.md`, the worker prompt, the merge message and the post-merge-findings skill all name `<package>-surfaced-deviations`. At least eight stories were filed there on 2026-12-14 alone.
+- **The buckets hold other packages' work.** Of the 362 drafts with one clear package, 89 belong to a package other than their bucket's. The 362 spread over 37 package RFCs.
+
+An earlier design, [Package Backlogs Plan](https://claude.ai/artifact/XaayTCsYm4i83Nn87dpFqD) (2026-12-09, private to the owner), covered this migration. The package RFCs shipped in a simpler form than it proposed, so this RFC keeps the parts that still apply and records where it differs.
+
+## Design
+
+### The queue rule stays as shipped
+
+`claimable()` (`src/ranking.ts`) takes `ready` stories from `active` RFCs only. A story in a package RFC never reaches the queue; it is spawned by hand, singly or with "Spawn batch". That was the request behind tasks#419, and it decides what can move:
+
+- **`draft` moves.** A draft is not claimable in either home, so nothing is lost.
+- **`ready` stays** until it lands. Moving the 20 ready stories would show them as `draft` (`effectiveStoryStatus`, `scripts/validate-lib.mjs`) and drop them from the queue without an error.
+- **`blocked` stays.** When its blocker clears it can become `ready` and be claimed, which a package RFC would prevent.
+
+### Filing changes first
+
+Until filing changes, each moved story is replaced by a new one. The four places that name the old buckets change to the package RFC: the RFC with `status: backlog` whose directory is `<number>-<package>`. A best-fit active RFC is still preferred, as now.
+
+`tasks new` and `tasks rehome` then refuse the five retired RFCs. This guard is needed because the five stay `active` while their ready and blocked stories finish, so the existing terminal-RFC check does not apply. The refusal names the package RFC to use. The current refusal message (`src/authoring.ts:359`) still suggests `0023-surfaced-deviations`, which is closed.
+
+### Trailmap reads both homes
+
+`/packages/:name/deviations` finds open stories by matching `%-surfaced-deviations` (`app/controllers/packages-controller.ts:506`). A moved story would disappear from that page, so the page reads the package RFC as well before anything moves. The Rails twin changes with it.
+
+### Choosing a destination
+
+A story goes to the package it is about, not to its bucket's package. [destinations.md](destinations.md) is a snapshot of the proposal for all 604 drafts:
+
+| Evidence                                   | Drafts | Handling        |
+| ------------------------------------------ | -----: | --------------- |
+| One `packages:` tag                        |     67 | move            |
+| No tag, cited paths name one package       |    295 | read, then move |
+| Cited paths name several packages          |    168 | decide by hand  |
+| No package path cited                      |     48 | decide by hand  |
+| Several tags                               |     24 | decide by hand  |
+| Tagged `scripts`, which has no package RFC |      2 | open question 2 |
+
+A cited path shows what a story mentions, not always what it is about, so the 295 are checked before they move. Where a story spans packages, the one whose code changes is its home. A story that is already fixed or no longer true is closed instead of moved.
+
+### Moving
+
+`pnpm tasks rehome <ids…> --to <rfc>` does the move. It keeps ids, deps, claims and history, widens the destination README's `packages:` and `clusters:`, validates before touching a file, and pushes one commit per call. It accepts one destination per call, so each package is one batch. No new tooling is needed.
+
+### Drafts a ready story waits on
+
+Twelve drafts in the five RFCs are a dep of a `ready` story, so that ready story cannot be claimed today. Moving the draft does not change this, but it does remove the option of readying it into the queue. They are marked "held" in `destinations.md`. Each is either marked `ready` where it is, or moved and spawned by hand.
+
+### Closing the old RFCs
+
+An RFC closes itself when its last story is done or closed, and `rehome` runs the same check on the RFC it emptied. So each bucket reaches `closed` with no extra step.
+
+The earlier plan marked them `superseded`. That does not fit: `superseded-by` takes one target and a bucket splits across many packages. A `deps-rfc` is also satisfied only by `closed`, and `writebook-adopts-app-parity` has one on 0142. That edge stands for two 0142 stories, `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci`, both still drafts. Once they move, 0142 could close without them landing, so the edge is replaced with `deps` on those two first.
+
+## Non-goals
+
+- **Changing the queue rule:** see open question 1.
+- **0123, 0127 and 0025:** the earlier plan also split these three by package (344 open stories). They are not surfaced-deviations buckets, and most of 0123 is blocked work that stays put under the rule above. A separate RFC if wanted.
+- **Archiving finished stories:** the 1,671 finished stories stay in their RFCs as their record. The earlier plan's `tasks archive` is independent of this move.
+- **Requiring a package on every story:** useful, but this migration does not depend on it.
+- **Working the moved stories:** moving a draft does not approve it.
+
+## Alternatives considered
+
+- **Move every open story at once:** one step, but takes 20 ready stories out of the queue and strands 38 blocked ones.
+- **Move each bucket whole into its namesake package RFC:** no judgement needed, but misfiles at least 89 stories and keeps the buckets' main flaw.
+- **Change the buckets to `status: backlog` in place:** leaves two standing RFCs per package, and the hourly `package-backlogs` job recognises only `<number>-<package>` directories.
+- **Stop filing and let the buckets drain:** 604 drafts do not drain on their own; nothing marks them ready.
+
+## Rollout
+
+1. Filing — `trails-docs-name-package-rfcs`, `agent-prompts-name-package-rfcs`, then `tasks-cli-refuses-retired-buckets`.
+2. Readers — `trailmap-deviations-page-reads-package-rfcs`. Can run alongside phase 1.
+3. Moves — `rehome-single-package-drafts`, then `triage-and-rehome-remaining-drafts`.
+4. Close — `surfaced-deviations-rfcs-close`.
+
+Each phase is safe to stop after.
+
+## Verification
+
+- `draft` stories in 0141, 0142, 0154, 0158 and 0189: 604 → 0, apart from any held draft deliberately readied in place.
+- Stories filed into those five after phase 1: 0.
+- `ready` stories lost from the queue by a move: 0.
+- All five RFCs `closed`.
+
+## Open questions
+
+1. **Should `ready` stories in a package RFC be claimable?** The earlier plan said yes, ranked by the RFC's priority. The later request, and what shipped, says no. Recommendation: keep it as shipped. The cost is that 604 drafts are then only ever spawned by hand or pulled into an active RFC. If the answer changes to yes, the ready and blocked stories can move too and phase 4 finishes at once.
+2. **Where do `scripts` stories go?** `scripts` is a valid tag but not a package, so it has no package RFC. Recommendation: `0332-parity` for parity tooling, and the best-fit active RFC for the rest.
+3. **What happens to blocked stories that never unblock?** 38 remain, and one is enough to hold a bucket open. Recommendation: once only blocked stories are left in a bucket, move them to their package RFCs and let it close.
+
+## Changelog
+
+- 2026-12-14: initial RFC
