@@ -7,6 +7,7 @@ updated: 2026-12-11
 owner: "@deanmarano"
 packages:
   - "redis"
+  - "activesupport"
 clusters:
   - "packages"
 ---

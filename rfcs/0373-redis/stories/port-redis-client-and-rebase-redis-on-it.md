@@ -2,7 +2,7 @@
 title: "Port redis-client and rebase @blazetrails/redis on it"
 status: blocked
 updated: 2026-12-10
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0373-redis"
 cluster: null
 packages: ["activesupport"]
 deps: []
