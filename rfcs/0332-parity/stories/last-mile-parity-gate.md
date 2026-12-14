@@ -2,7 +2,7 @@
 title: "last mile: every in-scope package at 100% of portable"
 status: ready
 updated: 2026-11-21
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: measurement
 packages:
   - "parity"

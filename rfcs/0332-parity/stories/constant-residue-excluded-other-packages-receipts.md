@@ -2,7 +2,7 @@
 title: "constant-residue-excluded-other-packages-receipts"
 status: blocked
 updated: 2026-11-03
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: null
 packages:
   - "parity"

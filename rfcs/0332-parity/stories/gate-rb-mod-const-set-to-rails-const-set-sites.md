@@ -2,7 +2,7 @@
 title: "Gate both rbModConstSet and module-eval namespace reads so the mechanism cannot spread again"
 status: blocked
 updated: 2026-11-18
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: null
 packages:
   - "parity"

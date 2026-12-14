@@ -2,7 +2,7 @@
 title: "Flip the assertion-mismatch gate from ratchet to hard zero"
 status: blocked
 updated: 2026-09-29
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: enforcement
 packages:
   - "parity"

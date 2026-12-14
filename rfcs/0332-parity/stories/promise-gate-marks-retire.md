@@ -2,7 +2,7 @@
 title: "The three promise-gate marks read 0 and are deleted, leaving plain errors"
 status: blocked
 updated: 2026-11-17
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: gate
 packages:
   - "parity"

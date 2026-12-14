@@ -2,7 +2,7 @@
 title: "tooling: gate parity:api:extra's inlined-module-bodies report at zero for activerecord"
 status: ready
 updated: 2026-09-30
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: placement
 packages:
   - "parity"

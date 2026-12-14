@@ -2,7 +2,7 @@
 title: "Recount the runs lost to an unrun comparison gate"
 status: blocked
 updated: 2026-12-14
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: null
 packages:
   - "parity"

@@ -2,7 +2,7 @@
 title: "Lint rule: a constructor or exported function may not return a Proxy"
 status: ready
 updated: 2026-11-05
-rfc: "0123-blocked-convergence-holding"
+rfc: "0332-parity"
 cluster: gate
 packages:
   - "parity"

@@ -14,6 +14,10 @@ packages:
 clusters:
   - "packages"
   - "close"
+  - "placement"
+  - "enforcement"
+  - "measurement"
+  - "gate"
 ---
 
 # RFC 0332 — parity
