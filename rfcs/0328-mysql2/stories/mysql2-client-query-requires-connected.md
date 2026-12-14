@@ -2,7 +2,7 @@
 title: "Mysql2::Client#query calls REQUIRE_CONNECTED (client.c:856)"
 status: draft
 updated: 2026-12-07
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0328-mysql2"
 cluster: null
 packages: ["mysql2"]
 deps: []

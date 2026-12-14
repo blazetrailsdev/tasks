@@ -2,7 +2,7 @@
 title: "mysql2 CLIENT_ERRORS texts are pinned to Connector/C's client_errors[]"
 status: draft
 updated: 2026-11-23
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0328-mysql2"
 cluster: null
 packages: ["mysql2"]
 deps: []
