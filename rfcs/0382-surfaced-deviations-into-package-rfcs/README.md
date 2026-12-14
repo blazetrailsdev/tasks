@@ -1,7 +1,7 @@
 ---
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 title: "Move the surfaced-deviations backlogs into the package RFCs"
-status: draft
+status: active
 created: 2026-12-14
 updated: 2026-12-14
 owner: "@deanmarano"
