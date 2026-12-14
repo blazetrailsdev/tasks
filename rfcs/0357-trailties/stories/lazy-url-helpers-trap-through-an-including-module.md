@@ -2,7 +2,7 @@
 title: "trailties: lazy url helpers reload routes for a class that includes them through another module"
 status: draft
 updated: 2026-12-13
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: ["trailties", "ruby-compat"]
 deps: []

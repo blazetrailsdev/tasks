@@ -2,7 +2,7 @@
 title: "ActiveJob's integration-test hook includes undefined when actionpack/testing loads after boot"
 status: draft
 updated: 2026-11-17
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: ["trailties", "activejob"]
 deps: []

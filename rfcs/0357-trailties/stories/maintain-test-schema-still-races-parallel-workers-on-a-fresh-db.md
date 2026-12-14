@@ -2,7 +2,7 @@
 title: "maintain_test_schema still races parallel vitest workers on a fresh test database"
 status: draft
 updated: 2026-11-17
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0357-trailties"
 cluster: null
 packages: ["trailties", "activerecord"]
 deps: []
