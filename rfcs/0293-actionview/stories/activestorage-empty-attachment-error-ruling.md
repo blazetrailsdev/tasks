@@ -2,7 +2,7 @@
 title: "activestorage-empty-attachment-error-ruling"
 status: blocked
 updated: 2026-11-21
-rfc: "0123-blocked-convergence-holding"
+rfc: "0293-actionview"
 cluster: null
 packages:
   - "actionview"

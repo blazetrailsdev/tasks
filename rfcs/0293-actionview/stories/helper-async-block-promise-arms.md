@@ -2,7 +2,7 @@
 title: "helper-async-block-promise-arms"
 status: draft
 updated: 2026-12-09
-rfc: "0123-blocked-convergence-holding"
+rfc: "0293-actionview"
 cluster: null
 packages:
   - "actionview"

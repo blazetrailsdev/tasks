@@ -2,7 +2,7 @@
 title: "prism-render-parser-walks-a-js-ast"
 status: blocked
 updated: 2026-10-28
-rfc: "0123-blocked-convergence-holding"
+rfc: "0293-actionview"
 cluster: null
 packages:
   - "actionview"
