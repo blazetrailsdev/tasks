@@ -126,6 +126,38 @@ describe("newStory", () => {
     expect(git(dir, ["worktree", "list"]).split("\n")).toHaveLength(1);
   });
 
+  it("refuses a retired bucket, naming the package RFC", async () => {
+    await Rfc.create({ id: "0142-trailties-surfaced-deviations", status: "active", title: "T" });
+    await Rfc.create({ id: "0357-trailties", status: "backlog", title: "trailties" });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const file = (packages: string[]) =>
+        newStory("0142-trailties-surfaced-deviations", "story-one", { body, packages });
+      await expect(file(["trailties"])).rejects.toMatchObject({ code: 1 });
+      expect(error.mock.lastCall?.[0]).toContain("the package RFC: 0357-trailties.");
+      await expect(file([])).rejects.toMatchObject({ code: 1 });
+      expect(error.mock.lastCall?.[0]).toContain(
+        "the RFC with `status: backlog` in `rfcs/<number>-<package>`",
+      );
+    } finally {
+      error.mockRestore();
+    }
+    expect(git(origin, ["log", "--format=%s", "main"])).toBe("seed");
+  });
+
+  it("points a closed RFC's refusal at the package RFCs", async () => {
+    await Rfc.create({ id: "0023-surfaced-deviations", status: "closed", title: "C" });
+    await Rfc.create({ id: "0099-done", status: "closed", title: "D" });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(newStory("0099-done", "story-one", { body })).rejects.toMatchObject({ code: 1 });
+      expect(error.mock.lastCall?.[0]).toContain("`rfcs/<number>-<package>`");
+      expect(error.mock.lastCall?.[0]).not.toContain("0023");
+    } finally {
+      error.mockRestore();
+    }
+  });
+
   it.each(["x", "zz", "a-b", "Story-One", "single"])(
     "refuses the degenerate slug %j",
     async (slug) => {

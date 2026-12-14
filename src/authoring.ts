@@ -20,6 +20,7 @@ import { resolveTasksDir } from "./db-path.js";
 import { VerbExit } from "./db.js";
 import { pushMain } from "./export.js";
 import { appendFrontmatterListItems } from "./frontmatter.js";
+import { FIND_PACKAGE_RFC, refuseRetiredBucket } from "./retired-buckets.js";
 // @ts-expect-error — ported JS module, no type declarations
 import { loadAll as loadAllUntyped } from "../scripts/lib.mjs";
 // @ts-expect-error — ported JS module, no type declarations
@@ -355,11 +356,12 @@ export async function newStory(
     console.error(
       `error: RFC ${rfcSlug} is ${rfc.status} — it cannot take new stories.\n` +
         `  A ${rfc.status} RFC holding an unfinished story fails \`pnpm validate\`, which is a\n` +
-        `  CI failure on main. Reopen it if this work belongs there, or file under\n` +
-        `  another active RFC (0023-surfaced-deviations is the catch-all).`,
+        `  CI failure on main. Reopen it if this work belongs there, or file under the\n` +
+        `  best-fit active RFC, else ${FIND_PACKAGE_RFC}.`,
     );
     throw new VerbExit(1);
   }
+  await refuseRetiredBucket(rfcSlug, opts.packages ?? []);
 
   const status: StoryStatus = opts.status ?? "draft";
   if (status === "ready" && rfc.status !== "active") {
