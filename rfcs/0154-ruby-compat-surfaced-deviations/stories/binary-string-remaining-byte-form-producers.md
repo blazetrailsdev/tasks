@@ -53,10 +53,6 @@ Checked against trails `5cb66df290` on 2026-12-14.
 
 ## Acceptance criteria
 
-- `Base64.decode64`, `strict_decode64` and `urlsafe_decode64` answer a
-  `Uint8Array`, and every caller is converged.
-- `Rack::Multipart::Generator#dump` answers a `Uint8Array` built the way Rack
-  builds its binary String.
-- `Template#encode!` takes the `Uint8Array` source and decodes it, so
-  `Sources::File` no longer bridges.
-- No `Buffer.from(…, "latin1")` bridge remains at the sites listed above.
+- [ ] `Rack::Multipart::Generator#dump` answers a `Uint8Array` built the way Rack builds its binary String.
+- [ ] `Template#encode!` takes the `Uint8Array` source and decodes it, so `Sources::File` no longer bridges.
+- [ ] No `Buffer.from(…, "latin1")` or `fromCharCode` bridge remains at those two sites.

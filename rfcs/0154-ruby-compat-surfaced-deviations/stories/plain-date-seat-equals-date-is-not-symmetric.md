@@ -41,7 +41,6 @@ Checked against trails `5cb66df290` on 2026-12-14.
 
 ## Acceptance criteria
 
-- [ ] `rbEqual(plainDate, date)` and `rbEqual(date, plainDate)` agree for a `Temporal.PlainDate`
-      and the `Date` it seats, as do `cmp` in both directions.
 - [ ] `Date#===`, `Date#eql?` and `Date#hash` read a `Temporal.PlainDate` operand as the Date it
       seats, so the two are one `Hash` key (`rbHash` / `rbEql`).
+- [ ] `cmp` agrees in both directions, covered by a test beside the `rbEqual` one.

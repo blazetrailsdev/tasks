@@ -29,6 +29,5 @@ Checked against trails `5cb66df290` on 2026-12-14.
 
 ## Acceptance criteria
 
-- `unpack` / `unpack1` on a JS string read its Ruby bytes, i.e. ruby-compat `bytes(str)`: UTF-8, with the 0xDC80-0xDCFF surrogate escapes as raw bytes. A string holding only one-char-per-byte binary content keeps its current result.
-- Audit existing `unpack(<string>, ...)` callers for any that rely on the truncating behaviour, and convert them to pass a `Uint8Array`.
-- Drop the `Uint8Array.from(rbBytes(...))` wrapping in mail's `tidyBytes` / `tidyByte`.
+- [ ] `tidyBytes` / `tidyByte` (`packages/mail/lib/multibyte/unicode.ts:394,406,507`) pass the string to `unpack` with no `Uint8Array.from(rbBytes(...))` wrapping.
+- [ ] Mail's `tidy_bytes` tests stay green.

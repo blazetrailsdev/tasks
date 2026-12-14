@@ -36,7 +36,6 @@ Checked against trails `5cb66df290` on 2026-12-14.
 
 ## Acceptance criteria
 
-- [ ] ruby-compat exports the port of `rb_method_missing` (raising the `NoMethodError`
-      `sendInternal` raises today), with its MRI citation and `@noRailsEquivalent PERMANENT`
-      receipt, and `sendInternal` raises through it.
-- [ ] `MyScript#methodMissing`'s `"boom!"` arm calls it in place of constructing the error.
+- [ ] `sendInternal` raises through `Kernel.methodMissing` in place of building its own `NoMethodError`.
+- [ ] `MyScript#methodMissing`'s `"boom!"` arm calls it as its `super`, in place of constructing the error.
+- [ ] The message each raises is unchanged.

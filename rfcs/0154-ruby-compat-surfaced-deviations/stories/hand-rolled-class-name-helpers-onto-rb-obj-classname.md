@@ -1,5 +1,5 @@
 ---
-title: "arel, activerecord, actionpack, activesupport: hand-rolled class-name helpers converge onto rbObjClassname"
+title: "arel, activemodel, activerecord, actionpack, actionview, activesupport: hand-rolled class-name helpers converge onto rbObjClassname"
 status: draft
 updated: 2026-12-07
 rfc: "0154-ruby-compat-surfaced-deviations"
@@ -23,18 +23,18 @@ closed-reason: null
 hand-roll it, and each answers `Number` / `Object` / `Date` where Ruby answers `Integer` /
 `Hash` / `Time`:
 
-- `packages/arel/src/visitors/to-sql.ts:36` `constructorName`, used by `UnsupportedVisitError`
+- `packages/arel/lib/visitors/to-sql.ts:26` `constructorName`, used by `UnsupportedVisitError`
   (`vendor/rails/v8.0.2/activerecord/lib/arel/visitors/to_sql.rb:6-10`,
   `"Unsupported argument type: #{object.class.name}"`).
-- `packages/activerecord/src/relation/query-methods.ts:853` `rubyClassNameOf`, used at `:875`
-  and `:2030`.
+- `packages/activerecord/lib/relation/query-methods.ts:835` `rubyClassNameOf`, used at `:857`
+  and `:1981`.
 - Inline `value === null ? "NilClass" : value.constructor.name` at
-  `packages/actionpack/src/action-dispatch/http/param-builder.ts:252`,
-  `packages/actionpack/src/action-dispatch/request/session.ts:83`,
-  `packages/actionview/src/template/renderable.ts:12`,
-  `packages/activerecord/src/nested-attributes.ts:260`,
-  `packages/activesupport/src/duration.ts:481`,
-  `packages/activesupport/src/core-ext/hash/conversions.ts:57`.
+  `packages/actionpack/lib/action-dispatch/http/param-builder.ts:284`,
+  `packages/actionpack/lib/action-dispatch/request/session.ts:75`,
+  `packages/actionview/lib/template/renderable.ts:13`,
+  `packages/activerecord/lib/nested-attributes.ts:233`,
+  `packages/activesupport/lib/duration.ts:540`,
+  `packages/activesupport/lib/core-ext/hash/conversions.ts:113`.
 
 `unify-ruby-class-name-message-helpers` is closed into this story. It adds one site, and one rule:
 

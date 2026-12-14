@@ -48,8 +48,6 @@ Checked against trails `5cb66df290` on 2026-12-14.
 
 ## Acceptance criteria
 
-- `CodeGenerator#execute` applies a batch of generated methods with one
-  relink of includers, not one per method (or an equivalent fix), so a
-  ~15-column model's first generation is under 20ms outside vitest.
-- The warm-up loop in `packages/solid-queue/test/dispatcher.test.ts`'s
-  `beforeAll` is deleted and the test still passes 50 consecutive runs.
+- [ ] The first attribute-method generation of a ~15-column model is measured outside vitest, with the figure in the PR or the closing reason.
+- [ ] If it is 20ms or more, the cost is brought under 20ms. If it is less, this story closes with the figure.
+- [ ] `packages/solid-queue/test/dispatcher.test.ts` passes 50 consecutive runs with no warm-up.
