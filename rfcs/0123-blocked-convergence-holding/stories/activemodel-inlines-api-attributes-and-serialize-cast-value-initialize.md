@@ -45,3 +45,9 @@ trails sites: `packages/activemodel/src/api.ts:21-27` (the exported `initialize`
 - `Model`'s constructor is `API#initialize`'s body, and the `@missingRailsCall assign_attributes` receipt is deleted.
 - The `api.rb` `initialize` entry in `SCOPED_SKIP_GROUPS` is deleted.
 - `activemodel-api-initialize-concern-constructor` (RFC 0123) is closed by this PR.
+
+## Re-checked 2026-12-14
+
+The owner decision this waited on was given on 2026-11-18 (root `CLAUDE.md`, "A module's `initialize` is inlined into the constructor": a segment behind an `isModuleIncluded` guard). `Model`'s constructor is now `API#initialize`'s body with the guarded `Attributes` segment, and `SerializeCastValue` shipped in trails#8894.
+
+What is left is the `api.rb` `initialize` entry in trails' `parity/conventions.ts` (`SCOPED_SKIP_GROUPS`): delete it, and let `parity:api` score the constructor. `activemodel-api-initialize-concern-constructor` is already closed.

@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-08
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "trailties"
 deps: ["trails-build-writes-the-boot-file-map"]
 deps-rfc: []
 est-loc: 40

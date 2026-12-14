@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-12-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "trailties"
 deps: []
 deps-rfc: []
 est-loc: null

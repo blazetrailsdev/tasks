@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-08-27
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps:
   - converge-new-sti-gate-drop-stienabled-disjunct
 deps-rfc: []
@@ -99,3 +100,9 @@ STI dispatch was UNCHANGED: `inheritance.test.ts` stays green, including
 database-row dispatch paths this tree exercises do NOT in fact depend on the
 `stiEnabled` sentinel, which is direct evidence that the disjunct is reading a
 trails-invented signal rather than a load-bearing one.
+
+## Re-checked 2026-12-14
+
+`converge-new-sti-gate-drop-stienabled-disjunct` is done and `inheritance.ts` no longer reads `stiEnabled`. With `Company.inheritanceColumn = "type"` deleted from `packages/activerecord/test/models/company.ts`, `inheritance.test.ts` passes on SQLite (69 passed, 4 skipped), where the 2026-08-18 measurement had two failures.
+
+`packages/activerecord/test/models/membership.ts:55` has the same assignment; remove it here too if its tests pass without it.

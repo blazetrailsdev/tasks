@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-18
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activemodel"
 deps: []
 deps-rfc: []
 est-loc: 0

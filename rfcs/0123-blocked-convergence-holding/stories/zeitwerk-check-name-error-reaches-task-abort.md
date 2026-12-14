@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-02
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "trailties"
 deps: []
 deps-rfc: []
 est-loc: null
@@ -24,3 +25,9 @@ closed-reason: null
 
 - With a misnamed file, `trails zeitwerk:check` prints only the root-relative `Zeitwerk::NameError` message and exits 1.
 - Other tasks that depend on `environment` still see loaded constants.
+
+## Re-checked 2026-12-14
+
+Ruled on 2026-12-09 (RFC 0286, open question 2, option (a)) and recorded in trails' `packages/trailties/CLAUDE.md`: `config.deferBootEagerLoad` is the one sanctioned exception.
+
+What is left is to change the `CONVERGEABLE` receipts that cite this story, in `packages/trailties/lib/application/configuration.ts` and `packages/trailties/lib/tasks/zeitwerk.ts`, to `PERMANENT`. Do not close this story before they change: `stale-story-references` would turn trails' main red.

@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-23
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activesupport"
 deps:
   - isolation-tests-hooks-move-to-setup-teardown
 deps-rfc: []

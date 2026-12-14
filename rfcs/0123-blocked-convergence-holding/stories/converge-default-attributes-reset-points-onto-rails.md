@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-08-28
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps:
   - cold-schema-construction-raises-decide-the-error-and-its-scope
 deps-rfc: []

@@ -4,7 +4,9 @@ status: blocked
 updated: 2026-11-18
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: [scripts]
+packages:
+  - "parity"
+  - "scripts"
 deps:
   - sweep-arel-seats-to-plain-assignment
   - sweep-activerecord-core-seats-to-plain-assignment

@@ -1,7 +1,9 @@
 /**
- * The `*-surfaced-deviations` RFCs the package RFCs replaced (RFC 0382).
+ * The RFCs the package RFCs replaced (RFC 0382): five surfaced-deviations
+ * buckets, and 0123, the holding RFC that parked blocked stories from every
+ * package.
  *
- * They stay `active` while their last ready and blocked stories finish, so the
+ * They stay `active` until their last stories finish or move, so the
  * terminal-RFC checks in `tasks new` and `tasks rehome` let new stories in.
  * Only those two verbs refuse them: every status verb must keep working on the
  * stories still there.
@@ -10,6 +12,7 @@ import { VerbExit } from "./db.js";
 import { Rfc } from "./models/index.js";
 
 export const RETIRED_BUCKETS = new Set([
+  "0123-blocked-convergence-holding",
   "0141-actionpack-surfaced-deviations",
   "0142-trailties-surfaced-deviations",
   "0154-ruby-compat-surfaced-deviations",

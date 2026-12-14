@@ -4,7 +4,9 @@ status: blocked
 updated: 2026-10-26
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "solid-queue"
+  - "activejob"
 deps: []
 deps-rfc: []
 est-loc: null

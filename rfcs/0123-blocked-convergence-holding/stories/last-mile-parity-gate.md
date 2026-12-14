@@ -4,7 +4,9 @@ status: ready
 updated: 2026-11-21
 rfc: "0123-blocked-convergence-holding"
 cluster: measurement
-packages: [scripts]
+packages:
+  - "parity"
+  - "scripts"
 deps:
   [
     parity-reports-permanent-skips-apart-from-open-gaps,

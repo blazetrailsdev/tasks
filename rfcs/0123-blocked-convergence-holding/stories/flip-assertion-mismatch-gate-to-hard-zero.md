@@ -5,6 +5,7 @@ updated: 2026-09-29
 rfc: "0123-blocked-convergence-holding"
 cluster: enforcement
 packages:
+  - "parity"
   - "activerecord"
   - "activesupport"
 deps:
@@ -125,3 +126,9 @@ a PR as the work honestly needs; do not split a file's burndown, restructure a
 test, or leave a remainder unconverged merely to fit a line budget. Every other
 constraint (no test renames, mark file only-shrink, no name-gate regression)
 still applies.
+
+## Re-checked 2026-12-14
+
+Every dep is done. At trails#11442 the enrolled packages read 0 count and 0 kind mismatches (`test_compare_stats` in `stats-job.db`, which does not hold the value axis; read that from `pnpm parity:test:assertions`). actiondispatch and rack each have one of both.
+
+The paths in Context are old. There is no mark file or freeze file any more: since trails#9141 the gate compares against main's CI artifact, in `packages/parity/lib/test-compare/assertion-ratchet.ts`. Read `price-assertion-ratchet-hard-gate-promotion` first, which is about the same flip.

@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-09-26
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps:
   - design-a-per-flow-connection-lease
 deps-rfc: []

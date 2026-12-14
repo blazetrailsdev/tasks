@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "parity"
 deps: ["parity-gates-run-before-the-push"]
 deps-rfc: []
 est-loc: 10

@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-25
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "sqlite3"
 deps:
   - sqlite3-adapter-new-client-is-database-new
 deps-rfc: []

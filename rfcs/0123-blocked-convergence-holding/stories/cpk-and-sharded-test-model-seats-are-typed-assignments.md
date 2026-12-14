@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-15
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps:
   - class-path-table-covers-activerecord-test-models
 deps-rfc: []

@@ -4,7 +4,8 @@ status: draft
 updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "solid-queue"
 deps: []
 deps-rfc: []
 est-loc: null

@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-11-23
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "sqlite3"
 deps: []
 deps-rfc: []
 est-loc: null
@@ -24,3 +25,7 @@ closed-reason: null
 
 - [ ] `@types/node` is bumped to a version declaring `serialize` / `deserialize` on `DatabaseSync`.
 - [ ] `SerializableDatabase` and both `as unknown as` casts are removed from `node-sqlite.ts`.
+
+## Re-checked 2026-12-14
+
+The workspace is on `@types/node` 26.6.11, whose `DatabaseSync` declares `serialize`. The cast is still at `packages/sqlite3/lib/engine/node-sqlite.ts:96,232,235`.

@@ -3,7 +3,7 @@ rfc: "0123-blocked-convergence-holding"
 title: "Holding epic: blocked convergence work carried from RFCs 0078 / 0096 / 0106 / 0107"
 status: active
 created: 2026-08-25
-updated: 2026-08-31
+updated: 2026-12-14
 owner: "@deanmarano"
 packages:
   - scripts
@@ -23,6 +23,12 @@ packages:
   - "zeitwerk"
   - "nokogiri"
   - "parity"
+  - "i18n"
+  - "libxml-ruby"
+  - "msgpack"
+  - "sqlite3"
+  - "tse-compiler"
+  - "activejob"
 clusters:
   - "schema"
   - "api-compare"
@@ -53,6 +59,12 @@ related-rfcs:
   - "0106-wide-call-set-direct-burndown"
   - "0107-relation-ts-decomposition"
 ---
+
+> **Retired: this RFC takes no new stories.** `tasks new` and `tasks rehome`
+> refuse it (RFC 0382). A blocked story goes to the best-fit active RFC, else to
+> the package RFC of the package whose code it changes: the RFC with
+> `status: backlog` in `rfcs/<number>-<package>`. It stays `blocked` there.
+> trailmap and ringo stories go to `0136-trailmap`.
 
 A **holding epic**. It owns no convergence programme of its own; it holds the
 blocked stories carried out of the RFCs that had run out of pickup-able work,

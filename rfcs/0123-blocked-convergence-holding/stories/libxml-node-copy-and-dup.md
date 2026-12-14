@@ -4,7 +4,8 @@ status: blocked
 updated: 2026-12-08
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "libxml-ruby"
 deps:
   - nokogiri-libxml2-wasm-export-missing-c-functions
 deps-rfc: []

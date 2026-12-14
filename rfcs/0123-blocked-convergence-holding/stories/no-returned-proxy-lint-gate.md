@@ -4,7 +4,9 @@ status: ready
 updated: 2026-11-05
 rfc: "0123-blocked-convergence-holding"
 cluster: gate
-packages: ["ruby-compat"]
+packages:
+  - "parity"
+  - "ruby-compat"
 deps:
   [
     "app-generator-action-methods-method-missing-in-prototype-chain",

@@ -4,7 +4,7 @@ status: blocked
 updated: 2026-11-07
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages: [actionpack]
 deps: []
 deps-rfc: []
 est-loc: 20
@@ -24,3 +24,7 @@ trailmap#102 moved the repo issues pager to `this.repoIssuesPath(..., { state, p
 
 - `script/tandem` compares a paged `/:owner/:repo/issues` response between the two apps.
 - Any difference in the links is fixed, in trails if `to_query` ordering is the cause.
+
+## Re-checked 2026-12-14
+
+`rails/script/tandem` now requests `/blazetrailsdev/trails/issues?page=2&state=closed`, and the running trailmap-rails container (2026-12-04) is newer than trailmap#102. What is left is to run it and close this on `SAME`, or fix the difference.

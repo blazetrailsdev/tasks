@@ -4,7 +4,8 @@ status: ready
 updated: 2026-10-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
-packages: []
+packages:
+  - "activerecord"
 deps:
   - load-async-null-executor-arm-floats-its-load-under-the-adapter-lock
 deps-rfc: []
