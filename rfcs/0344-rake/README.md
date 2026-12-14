@@ -7,6 +7,9 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "rake"
+  - "ruby-compat"
+  - "rackup"
+  - "trailties"
 clusters:
   - "packages"
 ---

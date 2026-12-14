@@ -2,7 +2,7 @@
 title: "Route ported require sites through the Kernel.require seat"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0344-rake"
 cluster: null
 packages: ["rake", "rackup", "trailties"]
 deps: []
