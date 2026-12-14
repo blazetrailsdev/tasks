@@ -2,7 +2,7 @@
 title: "assert-no-displaced-included-members-all-hosts"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord", "activemodel", "actionpack", "actionview"]
 deps: []

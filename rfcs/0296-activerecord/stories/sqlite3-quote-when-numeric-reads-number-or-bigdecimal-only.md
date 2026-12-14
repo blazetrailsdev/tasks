@@ -2,7 +2,7 @@
 title: "activerecord: sqlite3 quote's when Numeric admits only a number or a BigDecimal"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord", "ruby-compat"]
 deps: []

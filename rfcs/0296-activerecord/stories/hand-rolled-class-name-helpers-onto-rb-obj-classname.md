@@ -2,7 +2,7 @@
 title: "arel, activemodel, activerecord, actionpack, actionview, activesupport: hand-rolled class-name helpers converge onto rbObjClassname"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord", "activemodel", "actionpack", "actionview", "activesupport", "arel"]
 deps: []

@@ -2,7 +2,7 @@
 title: "BigDecimal consumers import through @blazetrails/activesupport instead of ruby-compat plus the Rails require edges"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord", "activemodel"]
 deps: []
