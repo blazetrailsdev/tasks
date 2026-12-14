@@ -2,7 +2,7 @@
 title: "numericality NUMBER_CHECKS dispatches through a registry, not a send predicate arm"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel", "ruby-compat"]
 deps: []

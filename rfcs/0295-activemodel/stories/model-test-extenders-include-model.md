@@ -2,7 +2,7 @@
 title: "model-test-extenders-include-model"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages:
   ["activemodel", "activesupport", "actionpack", "trailties", "responders", "turbo", "globalid"]

@@ -2,7 +2,7 @@
 title: "Type::Decimal casts a binary String through its String arm"
 status: draft
 updated: 2026-12-14
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel", "ruby-compat"]
 deps: []

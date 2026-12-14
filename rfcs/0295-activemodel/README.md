@@ -7,6 +7,13 @@ updated: 2026-12-09
 owner: "@deanmarano"
 packages:
   - "activemodel"
+  - "ruby-compat"
+  - "activesupport"
+  - "actionpack"
+  - "trailties"
+  - "responders"
+  - "turbo"
+  - "globalid"
 clusters:
   - "packages"
 ---
