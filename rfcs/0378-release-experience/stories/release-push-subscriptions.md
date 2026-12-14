@@ -1,7 +1,7 @@
 ---
 title: "The operator subscribes to release pushes, and ringo's events reach them"
-status: in-progress
-updated: 2026-12-13
+status: done
+updated: 2026-12-14
 rfc: "0378-release-experience"
 cluster: release-push
 packages: [web-push]

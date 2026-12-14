@@ -1,7 +1,7 @@
 ---
 title: "solid-queue: install templates match the gem's queue.yml and recurring.yml"
-status: ready
-updated: 2026-12-13
+status: claimed
+updated: 2026-12-14
 rfc: "0262-campfire-port"
 cluster: null
 packages: ["solid-queue"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-14T18:56:04Z"
+assignee: "electron-writebook-serves-assets-through-vite"
 blocked-by: null
 closed-reason: null
 ---
