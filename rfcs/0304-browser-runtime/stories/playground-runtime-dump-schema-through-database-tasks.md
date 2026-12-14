@@ -2,7 +2,7 @@
 title: "playground-runtime-dump-schema-through-database-tasks"
 status: draft
 updated: 2026-11-30
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0304-browser-runtime"
 cluster: null
 packages: ["browser-runtime"]
 deps: []

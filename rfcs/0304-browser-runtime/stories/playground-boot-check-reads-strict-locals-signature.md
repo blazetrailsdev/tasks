@@ -2,7 +2,7 @@
 title: "Playground boot check reads a view's strict-locals signature (Template::STRICT_LOCALS_REGEX as a constant)"
 status: draft
 updated: 2026-12-02
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0304-browser-runtime"
 cluster: null
 packages: ["browser-runtime"]
 deps: []
