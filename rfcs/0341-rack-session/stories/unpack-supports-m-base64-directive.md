@@ -2,7 +2,7 @@
 title: "rack-session: cookie.test.ts decodes with unpack, as the spec does"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0341-rack-session"
 cluster: null
 packages: ["rack-session"]
 deps: []
