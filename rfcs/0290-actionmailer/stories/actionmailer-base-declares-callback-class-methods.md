@@ -2,7 +2,7 @@
 title: "ActionMailer::Base declares its callback class methods (beforeDeliver, beforeAction)"
 status: draft
 updated: 2026-11-20
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0290-actionmailer"
 cluster: null
 packages: ["actionmailer"]
 deps: []

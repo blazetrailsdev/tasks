@@ -2,7 +2,7 @@
 title: "ActionMailer action class methods (method_missing) are statically typed"
 status: draft
 updated: 2026-11-22
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0290-actionmailer"
 cluster: null
 packages: ["actionmailer"]
 deps: []
