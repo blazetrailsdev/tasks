@@ -2,7 +2,7 @@
 title: "trails docs send findings to the package RFC"
 status: draft
 updated: 2026-12-14
-rfc: "0000-surfaced-deviations-into-package-rfcs"
+rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: filing
 packages: []
 deps: []

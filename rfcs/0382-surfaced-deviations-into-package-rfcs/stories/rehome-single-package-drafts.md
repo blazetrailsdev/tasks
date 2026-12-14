@@ -2,7 +2,7 @@
 title: "Move the drafts with one package tag"
 status: draft
 updated: 2026-12-14
-rfc: "0000-surfaced-deviations-into-package-rfcs"
+rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
 packages: []
 deps: [tag-single-package-drafts, trailmap-deviations-page-reads-package-rfcs]

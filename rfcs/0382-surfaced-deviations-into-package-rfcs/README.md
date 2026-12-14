@@ -1,5 +1,5 @@
 ---
-rfc: "0000-surfaced-deviations-into-package-rfcs"
+rfc: "0382-surfaced-deviations-into-package-rfcs"
 title: "Move the surfaced-deviations backlogs into the package RFCs"
 status: draft
 created: 2026-12-14
@@ -12,9 +12,7 @@ clusters:
   - migration
 ---
 
-<!-- Unnumbered until merge: scripts/finalize-rfc.mjs assigns the number. -->
-
-# RFC — Move the surfaced-deviations backlogs into the package RFCs
+# RFC 0382 — Move the surfaced-deviations backlogs into the package RFCs
 
 ## Summary
 

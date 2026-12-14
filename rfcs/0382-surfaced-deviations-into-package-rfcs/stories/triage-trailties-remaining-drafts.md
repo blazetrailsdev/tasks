@@ -2,7 +2,7 @@
 title: "Decide a package for the other trailties drafts and move them"
 status: draft
 updated: 2026-12-14
-rfc: "0000-surfaced-deviations-into-package-rfcs"
+rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
 packages: []
 deps: [rehome-single-package-drafts]
