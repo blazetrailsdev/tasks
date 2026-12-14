@@ -185,7 +185,9 @@ phase names (§ "Rollout").
    documented list of caches the framework must clear. **Recommendation:** (a)
    first, since it is sound by the same argument as today; (b) is story
    `hot-update-reloads-only-the-invalidated-constants`, filed and not to be
-   started without a ruling.
+   started without a ruling. **Ruled (a), whole-loader, by the operator on
+   2026-12-14.** It is what `vite-hot-update-drives-the-reloader` shipped
+   (trails#11380); the story for (b) is closed.
 
 4. **Which package holds the plugin.** Options: (a) a new
    `@blazetrails/vite-plugin-trails`, with no Ruby counterpart and not
@@ -215,7 +217,11 @@ phase names (§ "Rollout").
    `trailmap-boots-in-process-under-vitest`), so neither can go before that.
    `environment-template-…` stops setting them and
    `importer-seams-are-deleted-once-trailmap-uses-the-plugin` owns the move
-   and the deletion.
+   and the deletion. **Ruled by the operator on 2026-12-14: delete
+   `Loader#importer`; keep `setLoadImporter` as an internal hook.** The
+   shipped plugin calls `setLoadImporter` in server mode to send application
+   files through the module runner (`packages/vite-plugin-trails/lib/plugin.ts`),
+   so it is no longer a seam for application code but the plugin's own.
 
 6. **What "the ported Zeitwerk library stays untouched" covers.** The brief
    says to keep the library and its parity untouched. Two stories change
