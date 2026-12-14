@@ -2,7 +2,7 @@
 title: "jbuilder-api-rendering-includes-action-view-rendering"
 status: draft
 updated: 2026-11-29
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0318-jbuilder"
 cluster: null
 packages: ["jbuilder"]
 deps: []
