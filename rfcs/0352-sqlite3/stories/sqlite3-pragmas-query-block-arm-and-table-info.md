@@ -2,7 +2,7 @@
 title: "Port SQLite3::Pragmas#table_info with version_compare and tweak_default"
 status: blocked
 updated: 2026-11-16
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0352-sqlite3"
 cluster: null
 packages:
   - "activerecord"

@@ -2,7 +2,7 @@
 title: "activerecord: SQLite3::Backup#step copies pages through the driver's backup API instead of replaying SQL"
 status: blocked
 updated: 2026-11-16
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0352-sqlite3"
 cluster: null
 packages:
   - "activerecord"
