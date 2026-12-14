@@ -116,7 +116,7 @@ All 25 ready stories wait on an unfinished dep, so moving them takes nothing out
 
 Tags need more care here than in the buckets. Some name the trails package a trailmap story uses, not the code it changes: `move-the-work-queues-into-the-database` is tagged `activerecord`.
 
-Blocker notes go stale, and they are checked after the move. A story marked `ready` while it is still in 0123 enters the queue there, and a claimable story does not move, so it would hold 0123 open. The checks are split into batches: activerecord, trailmap and ringo, and the other packages. A fourth batch covers the 38 stories that left the buckets on 2026-12-14 unchecked. Each batch closes what is finished, readies what has cleared where it now lives, and adds what needs a ruling to [rulings.md](rulings.md).
+Blocker notes go stale, so they are checked before the move: a finished story is then closed, not tagged and moved. Nothing is marked `ready` until it has moved. A story marked `ready` while it is still in 0123 enters the queue there, and a claimable story does not move, so it would hold 0123 open. The checks are split into batches: activerecord, trailmap and ringo, and the other packages. A fourth batch covers the 38 stories that left the buckets on 2026-12-14 unchecked. Each batch closes what is finished, corrects notes that are wrong, readies what has cleared once it has moved, and adds what needs a ruling to [rulings.md](rulings.md).
 
 No story has a `deps-rfc` on 0123, so closing it satisfies nothing early.
 
@@ -146,7 +146,7 @@ The earlier plan marked them `superseded`. That does not fit: `superseded-by` ta
 1. Filing — `trails-docs-name-package-rfcs`, `agent-prompts-name-package-rfcs`, then `tasks-cli-refuses-retired-buckets`.
 2. Readers — `trailmap-deviations-page-reads-package-rfcs`. Can run alongside phase 1.
 3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then the three triage stories in any order: `triage-ruby-compat-remaining-drafts` (124 drafts), `triage-trailties-remaining-drafts` (5) and `triage-activerecord-actionpack-activesupport-remaining-drafts` (5).
-4. Blocked work — `sunset-prompt-sends-blocked-stories-to-package-rfcs`, `tasks-cli-refuses-blocked-holding-rfc`, `tag-holding-stories`, then `rehome-holding-stories`. After that, `check-blockers-activerecord-from-0123`, `check-blockers-trailmap-from-0123` and `check-blockers-other-packages-from-0123` in any order. `check-blockers-moved-from-buckets` can run at any time.
+4. Blocked work — `sunset-prompt-sends-blocked-stories-to-package-rfcs`, `tasks-cli-refuses-blocked-holding-rfc`, `tag-holding-stories`, then `rehome-holding-stories`. The checks, `check-blockers-activerecord-from-0123`, `check-blockers-trailmap-from-0123`, `check-blockers-other-packages-from-0123` and `check-blockers-moved-from-buckets`, read and correct the notes before the move, and mark cleared stories `ready` after it.
 5. Close — `surfaced-deviations-rfcs-close`.
 
 Each phase is safe to stop after.
@@ -159,6 +159,7 @@ Each phase is safe to stop after.
 - Moved stories without their own `packages:`: 0.
 - Stories filed into those five after phase 1: 0.
 - Claimable stories lost from the queue by a move: 0.
+- Cleared stories still `blocked` after the move: 11 → 0.
 - All five RFCs and 0123 `closed`.
 
 ## Open questions

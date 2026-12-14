@@ -1,6 +1,6 @@
 # Rulings the moved stories wait on
 
-Read on 2026-12-14 from the live database, trails at `af14fca65e` and trailmap at `e2baaee0`. These are the blocked stories from 0123 and from the 38 that left the surfaced-deviations buckets that cannot move until the owner or operator decides something. One answer usually frees a whole group.
+Read on 2026-12-14 from the live database, trails at `af14fca65e` and trailmap at `e2baaee0`. These are the blocked stories from 0123 and from the 38 that left the surfaced-deviations buckets on which work cannot start until the owner or operator decides something. Being listed here does not stop a story from being rehomed. One answer usually frees a whole group.
 
 Each story's own `blocked-by` note holds the evidence. When a ruling is given, record it in trails' `CLAUDE.md` (or the package's), mark the stories `ready`, and take the group off this page.
 
@@ -64,7 +64,7 @@ Each clears a receipt or moves a test helper, with no behaviour change. Resume, 
 
 ### Single questions
 
-- `activerecord-tests-drop-maybe-promises`: does `no-floating-maybe-promise` exempt a Relation? The 67 remaining sites hold `promise-gate-marks-retire` too.
+- `activerecord-tests-drop-maybe-promises`: does `no-floating-maybe-promise` exempt a Relation? The activerecord mark, 67, also holds `promise-gate-marks-retire`.
 - `migration-compatibility-find-stringifies-the-version-in-one-call`: how a Float version literal reaches `Migration.get`.
 - `pool-test-full-pool-blocking-shares-load-interlock-needs-owner-ruling`: port `ShareLock` and `Dependencies.interlock`, or ratify the limit.
 - `unprepared-statement-reuse-proposal`: accept or refuse the proposal in RFC 0241's Design section.
@@ -88,7 +88,7 @@ Is the port's `::Date` value the owned `Date` class, instead of `Temporal.PlainD
 - `strip-thenable-without-a-returned-proxy`: how long a hidden `then` stays hidden. `strip-thenable-lifetime-of-hidden-then` waits on a draft and may answer it.
 - `trailtie-configuration-method-missing-in-prototype-chain`: a setter per config reader, or keep the Proxy
 
-## Rejections nobody awaits, and synchronous hooks
+## Synchronous hooks that meet async work
 
 - `recurring-task-arguments-load-deserializes`: a sync or async `ActiveJob::Arguments.deserialize` in a coder load (deferred 2026-10-26). It holds `recurring-task-arguments-load-skips-deserialize`, `solid-queue-recurring-schedule-serializes-symbol-keys` and `solid-queue-recurring-tasks-test-unskip`.
 - `recurring-schedule-selects-valid-tasks-on-construction`: a sync `valid?` in a constructor (deferred 2026-10-26)
