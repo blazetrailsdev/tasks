@@ -2,7 +2,7 @@
 title: "trailmap boots its application in-process under vitest via setLoadImporter"
 status: draft
 updated: 2026-11-17
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0136-trailmap"
 cluster: null
 packages: ["trailties"]
 deps: []
