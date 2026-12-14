@@ -2,7 +2,7 @@
 title: "name-error-local-variables-ruling"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0310-did-you-mean"
 cluster: null
 packages: ["did-you-mean"]
 deps: []
