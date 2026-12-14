@@ -2,7 +2,7 @@
 title: "Await every helper call in a multi-statement <% %> tag"
 status: draft
 updated: 2026-12-10
-rfc: "0123-blocked-convergence-holding"
+rfc: "0359-tse-compiler"
 cluster: null
 packages:
   - "tse-compiler"
