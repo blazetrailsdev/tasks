@@ -114,7 +114,9 @@ It has the same flaw as the buckets: a package's blocked work is not listed with
 
 All 25 ready stories wait on an unfinished dep, so moving them takes nothing out of the queue on the day. Afterwards, one in a package RFC shows as `draft` and does not enter the queue when its deps clear. Each therefore goes to a best-fit active RFC where there is one, and otherwise to the package RFC for a hand spawn. One that has become claimable by then stays until it lands.
 
-Tags need more care here than in the buckets. Some name the trails package a trailmap story uses, not the code it changes: `move-the-work-queues-into-the-database` is tagged `activerecord`. Blocker notes also go stale, so each is checked before its story moves, and a story whose blocker has cleared is closed or marked `ready` instead of carried along as blocked.
+Tags need more care here than in the buckets. Some name the trails package a trailmap story uses, not the code it changes: `move-the-work-queues-into-the-database` is tagged `activerecord`.
+
+Blocker notes go stale, and they are checked after the move. A story marked `ready` while it is still in 0123 enters the queue there, and a claimable story does not move, so it would hold 0123 open. The checks are split into batches: activerecord, trailmap and ringo, and the other packages. A fourth batch covers the 38 stories that left the buckets on 2026-12-14 unchecked. Each batch closes what is finished, readies what has cleared where it now lives, and adds what needs a ruling to `rulings.md` in this RFC.
 
 No story has a `deps-rfc` on 0123, so closing it satisfies nothing early.
 
@@ -144,7 +146,7 @@ The earlier plan marked them `superseded`. That does not fit: `superseded-by` ta
 1. Filing — `trails-docs-name-package-rfcs`, `agent-prompts-name-package-rfcs`, then `tasks-cli-refuses-retired-buckets`.
 2. Readers — `trailmap-deviations-page-reads-package-rfcs`. Can run alongside phase 1.
 3. Moves — `tag-single-package-drafts`, `rehome-single-package-drafts`, then the three triage stories in any order: `triage-ruby-compat-remaining-drafts` (124 drafts), `triage-trailties-remaining-drafts` (5) and `triage-activerecord-actionpack-activesupport-remaining-drafts` (5).
-4. Blocked work — `sunset-prompt-sends-blocked-stories-to-package-rfcs`, `tasks-cli-refuses-blocked-holding-rfc`, `triage-holding-stories`, then `rehome-holding-stories`.
+4. Blocked work — `sunset-prompt-sends-blocked-stories-to-package-rfcs`, `tasks-cli-refuses-blocked-holding-rfc`, `tag-holding-stories`, then `rehome-holding-stories`. After that, `check-blockers-activerecord-from-0123`, `check-blockers-trailmap-from-0123` and `check-blockers-other-packages-from-0123` in any order. `check-blockers-moved-from-buckets` can run at any time.
 5. Close — `surfaced-deviations-rfcs-close`.
 
 Each phase is safe to stop after.
@@ -169,6 +171,6 @@ Each phase is safe to stop after.
 
 - 2026-12-14: initial RFC
 - 2026-12-14: tags applied to 475 drafts from a list regenerated that day, and six drafts closed as already fixed or superseded (their files stay untagged and say `draft` until the next export, since `status` is database-owned). The other 124, all in 0154, wait for `triage-ruby-compat-remaining-drafts`. The tags replace the proposals in `destinations.md`, which stays as the snapshot it was.
-- 2026-12-14: blocked stories now move to the package RFCs instead of staying, which answers open question 3. `0123-blocked-convergence-holding` comes into scope, with four stories for it.
+- 2026-12-14: blocked stories now move to the package RFCs instead of staying, which answers open question 3. `0123-blocked-convergence-holding` comes into scope, with stories to empty it and to check the moved blockers.
 - 2026-12-14: the 38 blocked stories in the five buckets moved to eleven package RFCs, with their status and blocker notes unchanged. Their blockers were not re-checked.
 - 2026-12-14: the 10 ready stories in the buckets that waited on an unfinished dep moved too, and 0141 closed. 0142, 0158 and 0189 each wait on one story to land; 0154 waits on two and on its drafts.

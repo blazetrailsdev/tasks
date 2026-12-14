@@ -5,7 +5,7 @@ updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
 packages: []
-deps: [triage-holding-stories]
+deps: [tag-holding-stories]
 deps-rfc: []
 est-loc: 0
 priority: null
@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-After `triage-holding-stories`, every open story in `0123-blocked-convergence-holding` has a destination: the first entry in its `packages:`, or the exception list in that story's PR.
+After `tag-holding-stories`, every open story in `0123-blocked-convergence-holding` has a destination: the first entry in its `packages:`, or the exception list in that story's PR.
 
 All 25 ready stories in 0123 waited on an unfinished dep on 2026-12-14, so none was claimable. In a package RFC a ready story shows as `draft` and does not enter the queue when its deps clear.
 

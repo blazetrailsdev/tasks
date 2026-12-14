@@ -28,6 +28,6 @@ With the drafts and blocked stories gone, 0141, 0142, 0154, 0158 and 0189 hold o
 
 ## Acceptance criteria
 
-- [ ] A story that becomes blocked in one of the five after 2026-12-14 is moved to its package RFC the same way.
+- [ ] Any story still blocked in one of the five, whenever it became blocked, is tagged with the package whose code changes and moved to that package RFC.
 - [ ] All five RFCs and `0123-blocked-convergence-holding` are `closed`, in the database and in their READMEs.
 - [ ] No open story elsewhere has a `deps-rfc` on one of the six that its closing would satisfy too early.
