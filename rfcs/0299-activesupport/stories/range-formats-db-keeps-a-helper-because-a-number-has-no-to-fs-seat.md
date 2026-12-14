@@ -2,7 +2,7 @@
 title: "activesupport: RANGE_FORMATS[:db] keeps a toFsDb helper because a JS number has no to_fs seat"
 status: blocked
 updated: 2026-11-26
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: []
 deps: []

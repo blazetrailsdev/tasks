@@ -2,7 +2,7 @@
 title: "_callableToSourceString returns a rendered String and strips return/; where Rails returns the callable"
 status: blocked
 updated: 2026-12-08
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps:
