@@ -39,6 +39,17 @@ underscore too. Rails looks the path up as given
 The finished ports follow. `test-helper.ts` must also import `assigns-controller.js` and
 `view-assigns-controller.js`. `hello/hello.html.tse` is an empty view.
 
+### Corrections to the ports below (trails#11424 review)
+
+- The PR already carries five tests of the controllers suite. Extend that file; do not replace it.
+- The four `symbol` tests pass the colon form (`":hello-world"`, `":est/he"`, `{ layout: ":standard" }`).
+- `renderFileRelativePath` stays `render({ file: "/test/dummy/README.rdoc" })`, as in the gem. Ignore the
+  hand-built `Template` below. Rails 8.1 renders a file through `RawFile`, which never instruments
+  `!render_template` (`vendor/rails/v8.1.4.1/actionview/lib/action_view/template/raw_file.rb:20-22`), so
+  "file with relative path success" is parked as the integration suite's two file tests are, and the file lines
+  of "assert template reset between requests" are dropped with a receipt.
+- `test/dummy/README.rdoc` was removed from the PR; `renderFileAbsolutePath` needs it back.
+
 ## Acceptance criteria
 
 - A partial in an underscore-prefixed directory renders.
