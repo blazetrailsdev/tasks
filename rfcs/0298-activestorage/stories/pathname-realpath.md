@@ -2,7 +2,7 @@
 title: "Port Pathname#realpath and converge createPlaylistBlob"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0298-activestorage"
 cluster: null
 packages: ["activestorage"]
 deps: []
