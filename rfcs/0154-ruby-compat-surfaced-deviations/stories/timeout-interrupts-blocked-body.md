@@ -30,7 +30,17 @@ ruby-compat already has the interrupt machinery:
 - `Thread#raise` / `#kill` wake a body blocked in `Thread.blockingRegion` (`thread.ts`, `_unblockingFunctions`).
 - `rbFSleep` and `ConditionVariable#wait` block through `blockingRegion`.
 
+Two more effects, raised in review of trails#11416:
+
+- The abandoned wait stays queued, so a `Queue#pop` that timed out still takes the next pushed item.
+- The thread's unblocking function stays registered. If the body rescues the `Timeout::Error` and awaits something that is not a blocking region, `Thread#kill` wakes the abandoned wait, and `join` waits for a body nothing wakes.
+
+`Thread#raise` cannot be called as it is: with no region registered it queues a pending interrupt that would fire later, and on the main thread the registered region may belong to another concurrent body.
+
 ## Acceptance criteria
 
 - `Timeout.timeout` raises `Timeout::Error` into the current thread's blocked body, as `timeout.rb` does, instead of racing it. A body blocked in `blockingRegion` unwinds through its `finally` before `timeout` rejects.
 - The connection-pool `with timeout` test is unparked and passes.
+- A timed-out `Queue#pop` does not take a later item.
+- `Thread#kill` then `join` settles for a body that rescued a `Timeout::Error` and awaits a plain promise.
+- A concurrent body's blocked region on the same thread is not interrupted.
