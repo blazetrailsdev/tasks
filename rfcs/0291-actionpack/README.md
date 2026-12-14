@@ -9,6 +9,8 @@ packages:
   - "actionpack"
   - "activesupport"
   - "actionview"
+  - "activerecord"
+  - "ruby-compat"
 clusters:
   - "packages"
 ---

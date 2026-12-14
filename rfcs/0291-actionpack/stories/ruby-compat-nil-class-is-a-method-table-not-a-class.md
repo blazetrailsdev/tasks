@@ -2,7 +2,7 @@
 title: "A missing controller builds its TestRequest with NilClass"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
 deps:

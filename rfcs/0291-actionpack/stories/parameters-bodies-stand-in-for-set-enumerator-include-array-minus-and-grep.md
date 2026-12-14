@@ -2,7 +2,7 @@
 title: "Parameters bodies use JS stand-ins for Set, Enumerator#include?, Array#- and grep"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack", "ruby-compat"]
 deps: []

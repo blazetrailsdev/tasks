@@ -2,7 +2,7 @@
 title: "A Module defining method_missing gets its Proxy from a hand-written included block (RoutingAssertions, TestFixtures) instead of from append_features"
 status: draft
 updated: 2026-12-07
-rfc: "0154-ruby-compat-surfaced-deviations"
+rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack", "activerecord"]
 deps: []
