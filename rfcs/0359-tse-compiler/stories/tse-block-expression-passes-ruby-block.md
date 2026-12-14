@@ -2,7 +2,7 @@
 title: "tse-block-expression-passes-ruby-block"
 status: draft
 updated: 2026-11-22
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0359-tse-compiler"
 cluster: null
 packages: ["tse-compiler"]
 deps: []

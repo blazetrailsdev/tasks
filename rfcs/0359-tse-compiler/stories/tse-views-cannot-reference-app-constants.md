@@ -2,7 +2,7 @@
 title: "tse-views-cannot-reference-app-constants"
 status: draft
 updated: 2026-12-10
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0359-tse-compiler"
 cluster: null
 packages: ["tse-compiler"]
 deps: []

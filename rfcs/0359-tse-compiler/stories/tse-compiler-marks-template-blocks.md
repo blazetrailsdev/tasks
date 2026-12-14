@@ -2,7 +2,7 @@
 title: "TSE compiler marks template blocks as Ruby blocks"
 status: draft
 updated: 2026-11-24
-rfc: "0141-actionpack-surfaced-deviations"
+rfc: "0359-tse-compiler"
 cluster: null
 packages: ["tse-compiler"]
 deps: []

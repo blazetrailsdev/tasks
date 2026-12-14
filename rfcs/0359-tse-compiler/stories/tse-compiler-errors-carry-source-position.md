@@ -2,7 +2,7 @@
 title: "TSE compiler errors carry the tag's source line"
 status: draft
 updated: 2026-12-02
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0359-tse-compiler"
 cluster: null
 packages: ["tse-compiler"]
 deps: []
