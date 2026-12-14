@@ -140,3 +140,4 @@ Each phase is safe to stop after.
 ## Changelog
 
 - 2026-12-14: initial RFC
+- 2026-12-14: tags applied to 475 drafts from a list regenerated that day, and six drafts closed as already fixed or superseded. The other 124, all in 0154, wait for `triage-ruby-compat-remaining-drafts`. The tags replace the proposals in `destinations.md`, which stays as the snapshot it was.

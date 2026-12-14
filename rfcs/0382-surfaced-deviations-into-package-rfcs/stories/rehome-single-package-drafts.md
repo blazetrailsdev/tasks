@@ -32,3 +32,11 @@ After `tag-single-package-drafts`, about 362 of the 604 drafts carry one package
 ## Notes
 
 `rehome` pushes to main and ingests on every call. Start with one small package and check it in trailmap before the large batches (ruby-compat 140, trailties 61, activerecord 61). Re-read a story's status just before moving it.
+
+The destination is the first entry in `packages:`, with three exceptions that are not package work (open question 2):
+
+| Story                                                                    | Destination                    |
+| ------------------------------------------------------------------------ | ------------------------------ |
+| `release-bootstrap-checks-release-version-and-repairs-trusted-publisher` | `0378-release-experience`      |
+| `trailties-ci-matrix-shrinks-after-plain-node-child`                     | `0380-ci-and-dev-time-round-3` |
+| `trailmap-boots-in-process-under-vitest`                                 | `0136-trailmap`                |
