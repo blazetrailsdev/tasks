@@ -2,7 +2,7 @@
 title: "msgpack: Packer encodes through a port of packer.c/packer.h, not @msgpack/msgpack's Encoder"
 status: blocked
 updated: 2026-11-30
-rfc: "0123-blocked-convergence-holding"
+rfc: "0327-msgpack"
 cluster: null
 packages:
   - "msgpack"
