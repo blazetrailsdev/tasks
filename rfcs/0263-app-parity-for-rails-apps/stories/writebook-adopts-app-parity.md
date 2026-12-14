@@ -9,7 +9,7 @@ deps:
   - report-and-floors
   - writebook-enroll-in-parity-api
   - writebook-parity-app-in-ci
-deps-rfc: [0142-trailties-surfaced-deviations]
+deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
