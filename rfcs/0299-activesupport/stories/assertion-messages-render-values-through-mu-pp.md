@@ -2,7 +2,7 @@
 title: "Assertion messages render values through a local inspect, not mu_pp"
 status: draft
 updated: 2026-12-14
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []

@@ -2,7 +2,7 @@
 title: "pickExpiry and signedId accept a Time expiresAt"
 status: draft
 updated: 2026-11-02
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []

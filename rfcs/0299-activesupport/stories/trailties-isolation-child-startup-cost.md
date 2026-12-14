@@ -2,7 +2,7 @@
 title: "CI: cut the per-test isolation child startup cost so the Trailties configuration leg fits in 8 minutes"
 status: draft
 updated: 2026-11-24
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []

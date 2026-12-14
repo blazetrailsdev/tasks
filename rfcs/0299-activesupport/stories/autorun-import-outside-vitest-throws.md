@@ -2,7 +2,7 @@
 title: "Importing activesupport testing/autorun outside a vitest run throws"
 status: draft
 updated: 2026-11-18
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []

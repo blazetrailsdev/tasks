@@ -2,7 +2,7 @@
 title: "Isolation child Vitest re-transforms cold (~22s/test), pinning trailties shard 1"
 status: draft
 updated: 2026-11-22
-rfc: "0142-trailties-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []

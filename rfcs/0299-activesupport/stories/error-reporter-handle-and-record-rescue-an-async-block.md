@@ -2,7 +2,7 @@
 title: "ErrorReporter#handle and #record rescue a block that rejects"
 status: draft
 updated: 2026-12-09
-rfc: "0158-activesupport-assertion-surfaced-port-bugs"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: ["error-reporter-report-awaits-an-async-subscriber"]

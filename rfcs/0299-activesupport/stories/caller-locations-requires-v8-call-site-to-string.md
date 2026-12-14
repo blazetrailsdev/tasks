@@ -2,7 +2,7 @@
 title: "caller-locations-requires-v8-call-site-to-string"
 status: draft
 updated: 2026-11-20
-rfc: "0189-activerecord-surfaced-deviations"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
 deps: []
