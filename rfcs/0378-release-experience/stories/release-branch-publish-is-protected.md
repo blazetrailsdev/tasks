@@ -1,6 +1,6 @@
 ---
 title: "Restrict who can publish an rc from a release/v* branch"
-status: claimed
+status: done
 updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
+pr: trails#11476
 claim: "2026-12-15T17:59:42Z"
 assignee: "release-branch-publish-is-protected"
 blocked-by: null

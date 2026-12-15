@@ -1,6 +1,6 @@
 ---
 title: "After publish, ringo re-pins trailmap's bump PR from the rc to the release"
-status: claimed
+status: ready
 updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: rc-consumer
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: "2026-12-15T17:59:42Z"
-assignee: "release-branch-publish-is-protected"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

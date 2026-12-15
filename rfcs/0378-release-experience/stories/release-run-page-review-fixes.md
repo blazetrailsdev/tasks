@@ -1,6 +1,6 @@
 ---
 title: "The release run page keeps polling through GitHub's gaps, and an older failed run stays failed"
-status: claimed
+status: done
 updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
+pr: trailmap#275
 claim: "2026-12-15T17:59:42Z"
 assignee: "release-branch-publish-is-protected"
 blocked-by: null

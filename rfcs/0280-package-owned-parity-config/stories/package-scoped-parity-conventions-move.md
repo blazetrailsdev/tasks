@@ -1,6 +1,6 @@
 ---
 title: "package-scoped-parity-conventions-move"
-status: claimed
+status: in-progress
 updated: 2026-12-15
 rfc: "0280-package-owned-parity-config"
 cluster: config
@@ -10,7 +10,7 @@ deps: ["per-package-parity-config"]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11478
 claim: "2026-12-15T16:50:12Z"
 assignee: "call-args-naming-actionview-listen-enroll"
 blocked-by: null
