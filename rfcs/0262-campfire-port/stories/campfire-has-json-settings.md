@@ -1,7 +1,7 @@
 ---
 title: "Campfire: port has_json for Account settings, storing the default"
-status: blocked
-updated: 2026-12-11
+status: ready
+updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,11 +9,11 @@ deps:
   - vendor-rails-main-for-has-json
 deps-rfc: []
 est-loc: 250
-priority: null
+priority: 2
 pr: null
-claim: "2026-12-11T13:12:32Z"
-assignee: "action-text-content-load-hook-fires-at-first-reference"
-blocked-by: "waits on vendor-rails-main-for-has-json: has_json is Rails main API, not in vendor/rails/v8.1.4.1"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 
