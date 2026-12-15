@@ -155,9 +155,13 @@ bundled by Vite, Stimulus controllers and stylesheets copied as written. Like
 Bookshelf, it ships under its own name and without 37signals' marks.
 
 Campfire tracks Rails `main` (8.2.0.alpha) on Ruby 4.0.10, and its migrations
-are `Migration[7.2]`. trails targets Rails 8.0.5.2, so the port uses
-`Migration.get(8.0)` as Bookshelf does, and any 8.1+ API Campfire calls is
-filed against its package rather than shimmed in the app.
+are `Migration[7.2]`. trails targets Rails 8.1.4.1 (`vendor/rails/v8.1.4.1`),
+and the port's migrations use `Migration.get(8.0)` as Bookshelf does. No Rails
+8.2 code is ported (operator ruling, 2026-12-15). An 8.2 API that Campfire calls
+is replaced in the app with Rails 8.1.4.1 APIs, with a receipt citing upstream.
+`has_json`, ported earlier from Rails `main` (trails#11441, trails#11458), is
+removed again by `chat-account-settings-without-has-json`. The stories that waited
+for Rails 8.2 are closed.
 
 The app is split by file group. Each story ports its files together with
 their tests, so every story ends green. A controller test case that asserts on
@@ -295,3 +299,7 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
   story; Lexxy's ruling scope, gem versions and test paths corrected
 - 2026-12-12: the `addressable` normalization story is closed by operator ruling;
   the non-goal stands, with `IDNA.to_ascii` noted as already ported
+- 2026-12-15: trails targets Rails 8.1.4.1, not 8.0.5.2, and ports no Rails 8.2
+  code. `has_json` and `vendor/rails-main` are removed by
+  `chat-account-settings-without-has-json`; the three stories that waited on
+  Rails 8.2 are closed
