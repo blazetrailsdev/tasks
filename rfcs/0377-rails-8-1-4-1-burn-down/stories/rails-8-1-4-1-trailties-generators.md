@@ -395,6 +395,7 @@ Changed:
 
 ## Acceptance criteria
 
+- [ ] With `add_key_file` ignoring the key itself (`encryption_key_file_generator.rb:24`), drop the `ignoreKeyFile` call from `ensureEncryptionKeyHasBeenAdded` in `commands/credentials.ts` (`commands/credentials/credentials_command.rb:96-104`) and `commands/encrypted.ts` (`commands/encrypted/encrypted_command.rb:45-48`), then `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin <file> --package trailties --method ensure_encryption_key_has_been_added` for each. Handed over from trails#11484.
 - [ ] `generators.rb` re-verified against v8.1.4.1, then `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin generators.rb --package trailties`.
 - [ ] `generators/actions.rb` re-verified against v8.1.4.1, then `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin generators/actions.rb --package trailties`.
 - [ ] `generators/app_base.rb` re-verified against v8.1.4.1, then `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin generators/app_base.rb --package trailties`.
