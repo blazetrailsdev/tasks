@@ -9,6 +9,7 @@ packages:
   - "solid-queue"
 deps:
   - rails-8-1-4-1-activejob
+  - rails-8-1-4-1-activejob-continuation
 deps-rfc: []
 est-loc: null
 priority: null
