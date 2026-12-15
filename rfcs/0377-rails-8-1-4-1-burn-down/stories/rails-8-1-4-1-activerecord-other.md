@@ -4,12 +4,7 @@ status: ready
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
-deps:
-  - rails-8-1-4-1-activesupport-cache
-  - rails-8-1-4-1-activesupport-core-ext
-  - rails-8-1-4-1-activesupport-notifications-and-execution
-  - rails-8-1-4-1-activesupport-other
-  - rails-8-1-4-1-activesupport-time-and-numbers
+deps: []
 deps-rfc: []
 est-loc: 2000
 priority: null
