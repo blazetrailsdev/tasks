@@ -3,7 +3,7 @@ title: "activerecord: withConnectionSync is a synchronous lease that no CLAUDE.m
 status: blocked
 updated: 2026-10-08
 rfc: "0296-activerecord"
-cluster: convergeable
+cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []

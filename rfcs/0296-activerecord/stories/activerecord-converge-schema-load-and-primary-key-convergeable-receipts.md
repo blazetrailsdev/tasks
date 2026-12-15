@@ -3,7 +3,7 @@ title: "activerecord: the CONVERGEABLE receipts in model-schema.ts, base.ts and 
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: convergeable
+cluster: null
 packages: ["activerecord"]
 deps: ["sync-reads-of-async-reflection-retire-with-rfc-0073"]
 deps-rfc: []

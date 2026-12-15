@@ -3,7 +3,7 @@ title: "activerecord: burn parity:api:moves' base-hosted relocations (298 method
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: placement
+cluster: null
 packages: ["activerecord"]
 deps:
   [

@@ -3,7 +3,7 @@ title: "activerecord: test-adapter.ts's three pool-configuration helpers fold in
 status: blocked
 updated: 2026-10-08
 rfc: "0296-activerecord"
-cluster: convergeable
+cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []

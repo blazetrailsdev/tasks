@@ -3,7 +3,7 @@ title: "activerecord: retire SKIP_GROUPS' CheckPending entry, which hides ModelS
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: skips
+cluster: null
 packages: ["activerecord"]
 deps: ["activerecord-converge-schema-load-and-primary-key-convergeable-receipts"]
 deps-rfc: []
