@@ -1,6 +1,6 @@
 ---
 title: "Burn down activesupport (core-ext) from rails v8.0.5.2 to v8.1.4.1"
-status: in-progress
+status: done
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activesupport"]
@@ -14,7 +14,7 @@ claim: "2026-12-14T21:55:54Z"
 assignee: "rails-8-1-4-1-activesupport-core-ext"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 ## Context

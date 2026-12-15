@@ -1,7 +1,7 @@
 ---
 title: "activerecord: SingularAssociation#reader and Association#reload branch on a promise-or-value load_target"
 status: blocked
-updated: 2026-10-09
+updated: 2026-12-14
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Waits on reopen-rfc-0087-constructor-arm-for-association-io-at-assignment (owner ruling 2026-10-08): the reader's value arm is what the synchronous constructor and assignAttributes paths read, so reader and reload converge only once that design says how association I/O owed at assignment completes, or the owner ratifies a value-or-promise reader."
+blocked-by: "waits on recut-0087-era-stories-against-the-assignment-io-amendment: the design this waited on landed (RFC 0087 amendment, 2026-11-25) and trails#10975 ratified the refusal, so this needs a verdict against the amendment first"
 closed-reason: null
 ---
 

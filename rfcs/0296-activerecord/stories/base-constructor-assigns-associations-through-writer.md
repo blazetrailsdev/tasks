@@ -1,7 +1,7 @@
 ---
 title: "base-constructor-assigns-associations-through-writer"
 status: blocked
-updated: 2026-10-22
+updated: 2026-12-14
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -14,7 +14,7 @@ priority: 2
 pr: null
 claim: "2026-10-22T16:52:16Z"
 assignee: "base-constructor-assigns-associations-through-writer"
-blocked-by: "Waits on has-one-replace-sync-arm-skips-load-and-remove-target / reopen-rfc-0087-constructor-arm-for-association-io-at-assignment: HasOneAssociation#replace's save arm is always an async IIFE, so routing the constructor through association(name).writer reds has_one tests ('assignAttributes cannot assign this attribute synchronously', has-one-associations.test.ts:338,990). syncWrite can only go once one Rails-shaped replace is sync on a new owner."
+blocked-by: "waits on recut-0087-era-stories-against-the-assignment-io-amendment: the design this waited on landed (RFC 0087 amendment, 2026-11-25) and trails#10975 ratified the refusal of a bare new/assignAttributes that owes I/O, so the converged shape written here is out of date until that story re-cuts it"
 closed-reason: null
 ---
 

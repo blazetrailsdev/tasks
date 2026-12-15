@@ -1,6 +1,6 @@
 ---
 title: "Burn down activesupport (time-and-numbers) from rails v8.0.5.2 to v8.1.4.1"
-status: ready
+status: claimed
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activesupport"]
@@ -10,11 +10,11 @@ deps-rfc: []
 est-loc: 2165
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T00:45:29Z"
+assignee: "rails-8-1-4-1-activesupport-time-and-numbers"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 
 ## Context

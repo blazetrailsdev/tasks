@@ -1,7 +1,7 @@
 ---
 title: "activerecord: nested-attributes assigners branch on a maybe-promise setAttributes and association read"
 status: blocked
-updated: 2026-10-09
+updated: 2026-12-14
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: "2026-10-09T21:39:52Z"
 assignee: "nested-attributes-maybe-promise-assignment-arms"
-blocked-by: "Waits on reopen-rfc-0087-constructor-arm-for-association-io-at-assignment (owner ruling 2026-10-08), the same root as assign-attributes-pending-promise-chain-arms: the generated xAttributes= writer is reached synchronously from new Foo({...}) and assignAttributes, so its body cannot be async (an await defers scalar writes past sync readers and turns Rails' raises into rejections), and with setAttributes / the association read answering a promise only when I/O is owed, each continuation needs a promise-or-value branch. The trails PR for this bundle converged what does not depend on the design (options read unguarded, attributes[id].blank?/present?, Rails' if/elsif chain, raise_nested_attributes_record_not_found! as an instance method reading reflection.klass.name); the two @inventedArm if receipts stay CONVERGEABLE here."
+blocked-by: "waits on recut-0087-era-stories-against-the-assignment-io-amendment: the design this waited on landed (RFC 0087 amendment, 2026-11-25) and trails#10975 ratified the refusal, so this needs a verdict against the amendment first"
 closed-reason: null
 ---
 

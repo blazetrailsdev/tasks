@@ -1,6 +1,6 @@
 ---
 title: "lexxy-gallery-variant-transformer-unseated-under-vite"
-status: draft
+status: in-progress
 updated: 2026-12-15
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11449
+claim: "2026-12-15T00:41:38Z"
+assignee: "lexxy-gallery-variant-transformer-unseated-under-vite"
 blocked-by: null
 closed-reason: null
 ---
