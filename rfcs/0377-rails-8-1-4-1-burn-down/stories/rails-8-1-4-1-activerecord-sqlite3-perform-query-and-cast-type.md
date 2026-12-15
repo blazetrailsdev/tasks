@@ -5,7 +5,9 @@ updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
-deps: []
+deps:
+  - rails-8-1-4-1-activerecord-calculations-and-results
+  - rails-8-1-4-1-activerecord-connection-adapters
 deps-rfc: []
 est-loc: null
 priority: null
