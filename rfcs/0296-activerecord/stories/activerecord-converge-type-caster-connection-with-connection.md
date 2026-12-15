@@ -3,7 +3,7 @@ title: "activerecord: TypeCaster::Connection#type_for_attribute leases through w
 status: ready
 updated: 2026-10-10
 rfc: "0296-activerecord"
-cluster: calls-args
+cluster: null
 packages: ["activerecord"]
 deps:
   - with-connection-sync-is-a-lease-no-claude-md-section-ratifies

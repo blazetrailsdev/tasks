@@ -3,7 +3,7 @@ title: "activerecord: the four relation-layer with_connection receipts are not t
 status: blocked
 updated: 2026-10-09
 rfc: "0296-activerecord"
-cluster: convergeable
+cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []

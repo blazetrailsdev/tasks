@@ -3,7 +3,7 @@ title: "activerecord: Base includes ActiveModel::API's modules itself instead of
 status: ready
 updated: 2026-10-11
 rfc: "0296-activerecord"
-cluster: conversion
+cluster: null
 packages: ["activerecord", "activemodel"]
 deps: ["activemodel-inlines-api-attributes-and-serialize-cast-value-initialize"]
 deps-rfc: []
