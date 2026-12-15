@@ -1,7 +1,7 @@
 ---
 title: "ringo starts a trails release every day at 18:00 America/New_York"
-status: ready
-updated: 2026-12-12
+status: claimed
+updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: ringo-runner
 packages: [scripts]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T22:40:46Z"
+assignee: "ringo-daily-release"
 blocked-by: null
 closed-reason: null
 ---
