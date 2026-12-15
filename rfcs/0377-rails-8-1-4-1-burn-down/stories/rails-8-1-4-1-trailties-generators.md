@@ -4,8 +4,7 @@ status: ready
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["trailties"]
-deps:
-  - rails-8-1-4-1-actiontext
+deps: []
 deps-rfc: []
 est-loc: 2075
 priority: null
