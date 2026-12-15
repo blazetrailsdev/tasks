@@ -1,7 +1,7 @@
 ---
 title: "A release branch publishes rc snapshots that trailmap can install"
-status: ready
-updated: 2026-12-12
+status: done
+updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: rc-consumer
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [bootstrap-publishes-without-interactive-2fa]
 deps-rfc: []
 est-loc: 140
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11462
+claim: "2026-12-15T14:09:41Z"
+assignee: "trails-release-branch-publishes-rc-snapshots"
 blocked-by: null
 closed-reason: null
 ---
