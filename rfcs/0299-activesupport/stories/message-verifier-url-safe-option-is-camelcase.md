@@ -1,6 +1,6 @@
 ---
 title: "message-verifier-url-safe-option-is-camelcase"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0299-activesupport"
 cluster: null

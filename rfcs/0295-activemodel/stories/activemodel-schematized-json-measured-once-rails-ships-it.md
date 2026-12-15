@@ -1,6 +1,6 @@
 ---
 title: "activemodel-schematized-json-measured-once-rails-ships-it"
-status: draft
+status: closed
 updated: 2026-12-15
 rfc: "0295-activemodel"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: operator ruling 2026-12-15, no Rails 8.2 in trails; has_json removed in trails#11480"
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "Chat: drop has_json and vendor/rails-main; Account settings on Rails 8.1.4.1 APIs"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: campfire-app
