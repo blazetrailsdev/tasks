@@ -1,6 +1,6 @@
 ---
 title: "grouped-calculation-answers-a-ruby-hash"
-status: ready
+status: in-progress
 updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11468
+claim: "2026-12-15T16:09:43Z"
+assignee: "grouped-calculation-answers-a-ruby-hash"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-activerecord-check-and-exclusion-violation"
-status: draft
+status: claimed
 updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T16:22:18Z"
+assignee: "collection-proxy-insert-upsert-reset-and-unpersisted-deprecation"
 blocked-by: null
 closed-reason: null
 ---

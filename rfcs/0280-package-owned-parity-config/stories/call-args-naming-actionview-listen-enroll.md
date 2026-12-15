@@ -1,7 +1,7 @@
 ---
 title: "call-args-naming-actionview-listen-enroll"
-status: ready
-updated: 2026-12-14
+status: claimed
+updated: 2026-12-15
 rfc: "0280-package-owned-parity-config"
 cluster: null
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T16:50:12Z"
+assignee: "call-args-naming-actionview-listen-enroll"
 blocked-by: null
 closed-reason: null
 ---
