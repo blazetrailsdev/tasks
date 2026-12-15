@@ -1,6 +1,6 @@
 ---
 title: "Campfire: port has_json for Account settings, storing the default"
-status: ready
+status: in-progress
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: 2
-pr: null
-claim: null
-assignee: null
+pr: trails#11458
+claim: "2026-12-15T12:23:10Z"
+assignee: "writebook-helpers-render-promises-for-block-tags"
 blocked-by: null
 closed-reason: null
 ---

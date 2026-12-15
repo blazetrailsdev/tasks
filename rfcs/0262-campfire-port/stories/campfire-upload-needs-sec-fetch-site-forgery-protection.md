@@ -1,6 +1,6 @@
 ---
 title: "campfire-upload-needs-sec-fetch-site-forgery-protection"
-status: ready
+status: blocked
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: 3
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-15T12:23:10Z"
+assignee: "writebook-helpers-render-promises-for-block-tags"
+blocked-by: "waits on a Rails release that ships Sec-Fetch-Site verification (Rails 8.2; vendor/rails-main/8b06b0eb98315cbbd6d7f526112cd8d909ff787c/actionpack/lib/action_controller/metal/request_forgery_protection.rb:622-707): vendor/rails is v8.1.4.1, and the acceptance criteria port it when vendored Rails reaches it, or on an operator ruling"
 closed-reason: null
 ---
 

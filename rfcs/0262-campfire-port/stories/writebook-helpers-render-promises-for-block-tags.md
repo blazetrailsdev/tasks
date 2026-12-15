@@ -1,6 +1,6 @@
 ---
 title: "Writebook's translation button and first-page link render #<Promise>, and both apps' ViewHost types hide it"
-status: ready
+status: in-progress
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11458
+claim: "2026-12-15T12:23:10Z"
+assignee: "writebook-helpers-render-promises-for-block-tags"
 blocked-by: null
 closed-reason: null
 ---

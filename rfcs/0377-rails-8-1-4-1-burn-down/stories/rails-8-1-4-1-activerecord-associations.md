@@ -1,6 +1,6 @@
 ---
 title: "Burn down activerecord (associations) from rails v8.0.5.2 to v8.1.4.1"
-status: claimed
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 2395
 priority: null
-pr: null
+pr: trails#11457
 claim: "2026-12-15T11:23:14Z"
 assignee: "rails-8-1-4-1-activerecord-associations"
 blocked-by: null
