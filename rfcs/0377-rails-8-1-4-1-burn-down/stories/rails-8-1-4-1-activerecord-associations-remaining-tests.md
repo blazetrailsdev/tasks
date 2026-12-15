@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-activerecord-associations-remaining-tests"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null

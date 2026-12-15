@@ -1,6 +1,6 @@
 ---
 title: "The is-js-native page describes vite-plugin-trails: autoloading through Vite's graph, two dev topologies, typed constants, build targets"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 cluster: rails-api

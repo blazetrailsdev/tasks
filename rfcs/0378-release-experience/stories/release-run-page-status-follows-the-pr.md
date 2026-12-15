@@ -1,7 +1,7 @@
 ---
 title: "An open release PR keeps its run in progress, whatever its CI says"
-status: draft
-updated: 2026-12-12
+status: claimed
+updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: run-page
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T17:59:42Z"
+assignee: "release-branch-publish-is-protected"
 blocked-by: null
 closed-reason: null
 ---

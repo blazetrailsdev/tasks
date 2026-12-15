@@ -1,7 +1,7 @@
 ---
 title: "release:bootstrap: check the release version, not the packument, and re-run the Trusted Publisher step"
-status: draft
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: null
 packages: ["scripts"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11472
+claim: "2026-12-15T17:18:39Z"
+assignee: "deploy-ringo-release-red-checks"
 blocked-by: null
 closed-reason: null
 ---

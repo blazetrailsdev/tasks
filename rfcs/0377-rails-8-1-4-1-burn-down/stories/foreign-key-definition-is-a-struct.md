@@ -1,6 +1,6 @@
 ---
 title: "foreign-key-definition-is-a-struct"
-status: claimed
+status: in-progress
 updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11471
 claim: "2026-12-15T16:22:18Z"
 assignee: "collection-proxy-insert-upsert-reset-and-unpersisted-deprecation"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Burn down actiondispatch (http) from rails v8.0.5.2 to v8.1.4.1"
-status: ready
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["actionpack"]
@@ -8,12 +8,12 @@ deps: []
 deps-rfc: []
 est-loc: 1525
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11474
+claim: "2026-12-15T17:21:00Z"
+assignee: "rails-8-1-4-1-actiondispatch-http"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 
 ## Context
