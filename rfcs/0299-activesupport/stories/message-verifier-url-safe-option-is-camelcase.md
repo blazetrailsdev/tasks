@@ -1,6 +1,6 @@
 ---
 title: "message-verifier-url-safe-option-is-camelcase"
-status: draft
+status: in-progress
 updated: 2026-12-15
 rfc: "0299-activesupport"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11466
+claim: "2026-12-15T19:49:22Z"
+assignee: "message-verifier-url-safe-option-is-camelcase"
 blocked-by: null
 closed-reason: null
 ---
