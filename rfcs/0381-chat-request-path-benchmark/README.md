@@ -68,8 +68,14 @@ Upstream Campfire v1.5.13 uses Redis and Resque; the port uses Solid Cable, Soli
 Cache and Solid Queue. The baseline is upstream with a small checked-in patch
 that moves it to the same three gems, so the comparison measures the frameworks
 and not Redis against SQLite. Reports call it "Campfire on the Solid stack",
-never stock Campfire. Upstream runs Rails `main` and trails targets Rails
-8.0.5.2, so each report also names the Rails commit.
+never stock Campfire.
+
+Upstream runs Rails `main` (8.2.0.alpha). trails targets Rails 8.1.4.1, so the
+patch also pins the baseline to Rails 8.1.4.1, and both sides run the same Rails
+version. Rails 8.1.4.1 lacks some 8.2 APIs that Campfire calls, `has_json` among
+them. The patch backports each one from Campfire's locked Rails revision
+(`8b06b0eb`), the same source trails ported it from (RFC 0262). When trails moves
+to a new Rails release, the baseline moves with it.
 
 ### Cutover
 
@@ -116,3 +122,5 @@ RFC that follows `chat-bench-first-profile`, since no figure exists yet.
 ## Changelog
 
 - 2026-12-13: initial RFC
+- 2026-12-15: the baseline is pinned to Rails 8.1.4.1, trails' target, with the
+  8.2 APIs Campfire calls backported in the patch
