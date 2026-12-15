@@ -4,8 +4,7 @@ status: ready
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["actiontext"]
-deps:
-  - rails-8-1-4-1-actionmailbox
+deps: []
 deps-rfc: []
 est-loc: 695
 priority: null
