@@ -1,7 +1,7 @@
 ---
 title: "ringo opens trailmap's bump PR with the release PR, pinned to the rc"
-status: ready
-updated: 2026-12-12
+status: done
+updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: rc-consumer
 packages: [scripts]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T15:29:43Z"
+assignee: "ringo-release-opens-trailmap-rc-bump"
 blocked-by: null
 closed-reason: null
 ---

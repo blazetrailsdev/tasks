@@ -1,6 +1,6 @@
 ---
 title: "Burn down activerecord (migrations-and-schema) from rails v8.0.5.2 to v8.1.4.1"
-status: claimed
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 1430
 priority: null
-pr: null
+pr: trails#11465
 claim: "2026-12-15T14:17:53Z"
 assignee: "rails-8-1-4-1-activerecord-migrations-and-schema"
 blocked-by: null
