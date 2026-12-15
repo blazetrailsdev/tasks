@@ -1,7 +1,7 @@
 ---
 title: "Bootstrap asks for each new package's npm approval by push, and waits for it"
-status: ready
-updated: 2026-12-12
+status: in-progress
+updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: release-push
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [release-push-subscriptions, ringo-release-posts-operator-events]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11452
+claim: "2026-12-15T02:49:13Z"
+assignee: "bootstrap-publishes-without-interactive-2fa"
 blocked-by: null
 closed-reason: null
 ---

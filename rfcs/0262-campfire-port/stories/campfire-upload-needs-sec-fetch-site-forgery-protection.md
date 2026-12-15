@@ -1,7 +1,7 @@
 ---
 title: "campfire-upload-needs-sec-fetch-site-forgery-protection"
-status: ready
-updated: 2026-12-12
+status: blocked
+updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-15T02:46:14Z"
+assignee: "campfire-upload-needs-sec-fetch-site-forgery-protection"
+blocked-by: "Waits on trails' vendored Rails reaching the release that adds Sec-Fetch-Site verification to RequestForgeryProtection (Rails 8.2); vendor/rails is v8.1.4.1, which verifies by token only"
 closed-reason: null
 ---
 

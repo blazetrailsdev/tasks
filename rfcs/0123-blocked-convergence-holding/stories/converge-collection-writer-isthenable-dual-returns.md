@@ -1,7 +1,7 @@
 ---
 title: "converge-collection-writer-isthenable-dual-returns"
 status: blocked
-updated: 2026-09-24
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Story's own gate: cannot converge until the constructor's sync replace arm (CollectionAssociation#syncWrite, collection-association.ts:53, via base.ts _dispatchAssociationAttrs) is settled by sync-collection-mass-assignment-refuses-rails-replace (RFC 0155), which is ready/unclaimed as of 2026-09-24. isThenable still present on origin/main df293821ad (collection-association.ts:202,265,293)."
+blocked-by: "waits on recut-0087-era-stories-against-the-assignment-io-amendment: sync-collection-mass-assignment-refuses-rails-replace closed PERMANENT (trails#10975), so each receipt here needs sorting into ratified refusal or still convergeable"
 closed-reason: null
 ---
 
