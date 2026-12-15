@@ -1,7 +1,7 @@
 ---
 title: "Port ActiveSupport::Testing::EventReporterAssertions"
-status: ready
-updated: 2026-12-14
+status: in-progress
+updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activesupport"]
@@ -9,9 +9,9 @@ deps: ["rails-8-1-4-1-activesupport-notifications-and-execution"]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11455
+claim: "2026-12-15T03:48:48Z"
+assignee: "rails-8-1-4-1-activesupport-event-reporter-assertions"
 blocked-by: null
 closed-reason: null
 ---
