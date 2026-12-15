@@ -11,6 +11,7 @@ packages:
   - ruby-compat
   - vite-trails
   - vite-plugin-trails
+  - website
   - vite-assets
   - trails-tsc
   - activerecord-cli
