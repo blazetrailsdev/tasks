@@ -1,6 +1,6 @@
 ---
 title: "Campfire: port has_json for Account settings, storing the default"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Writebook's translation button and first-page link render #<Promise>, and both apps' ViewHost types hide it"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null

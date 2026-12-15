@@ -1,6 +1,6 @@
 ---
 title: "Burn down activerecord (mysql) from rails v8.0.5.2 to v8.1.4.1"
-status: ready
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
@@ -13,12 +13,12 @@ deps:
 deps-rfc: []
 est-loc: 615
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11460
+claim: "2026-12-15T13:10:57Z"
+assignee: "grouped-calculation-answers-a-ruby-hash"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 
 ## Context

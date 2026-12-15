@@ -1,6 +1,6 @@
 ---
 title: "Bootstrap asks for each new package's npm approval by push, and waits for it"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: release-push
