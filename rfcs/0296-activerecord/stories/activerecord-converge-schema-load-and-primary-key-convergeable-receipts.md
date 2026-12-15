@@ -34,7 +34,7 @@ prose promises, for:
 - `attribute-methods/primary-key.ts:264` `@missingRailsCall` — table_exists? — CONVERGEABLE: tableExists is async in trails, and its synchronous cache-only view (cachedTableExists) leases a connection to r
 - `attribute-methods/primary-key.ts:273` `@missingRailsCall` — primary_keys — CONVERGEABLE: schemaCache.primaryKeys (primary_key.rb:104) is async in trails; getCachedPrimaryKeys is its lease-free, cache-on
 
-These are the async-reflection seams around `load_schema!` / `primary_key` / `_update_record`'s predicate. CLAUDE.md § "Schema reflection peeks at a warm cache" ratifies the _peek_; anything else converges. `sync-reads-of-async-reflection-retire-with-rfc-0073` (RFC 0123, blocked) owns the retirement of the sync lease behind some of them.
+These are the async-reflection seams around `load_schema!` / `primary_key` / `_update_record`'s predicate. CLAUDE.md § "Schema reflection peeks at a warm cache" ratifies the _peek_; anything else converges. `sync-reads-of-async-reflection-retire-with-rfc-0073` (RFC 0296, blocked) owns the retirement of the sync lease behind some of them.
 
 ## Acceptance criteria
 

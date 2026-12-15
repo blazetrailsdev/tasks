@@ -105,8 +105,8 @@ record the final table against the RFC's § "Baseline". `promise.rb` and trilogy
 decision, not by a blocker (`activerecord-port-trilogy-adapter` is closed; trails CLAUDE.md § "Trilogy is
 out of scope"). One story is blocked on a non-ratified gap
 (`activerecord-fixture-initialize-prepend-constructor`) and is named
-in the final table rather than depended on; several prior-art stories in other RFCs are blocked too
-(RFC 0123) and are listed as the remaining residue if still open.
+in the final table rather than depended on; several prior-art stories are blocked too, some in
+RFC 0123 and some moved from there into this RFC (0296), and are listed as the remaining residue if still open.
 
 ## Acceptance criteria
 
