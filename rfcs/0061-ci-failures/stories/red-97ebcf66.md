@@ -1,6 +1,6 @@
 ---
 title: "Chat Tests failing on main @97ebcf66"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0061-ci-failures"
 cluster: null

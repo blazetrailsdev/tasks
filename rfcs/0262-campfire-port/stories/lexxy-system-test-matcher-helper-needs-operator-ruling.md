@@ -1,6 +1,6 @@
 ---
 title: "lexxy-system-test-matcher-helper-needs-operator-ruling"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
