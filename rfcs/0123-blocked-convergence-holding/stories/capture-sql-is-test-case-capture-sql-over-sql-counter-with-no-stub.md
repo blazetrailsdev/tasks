@@ -1,7 +1,7 @@
 ---
 title: "activerecord: captureSql is TestCase#capture_sql over SQLCounter, with execute stubbed in test setup"
-status: blocked
-updated: 2026-10-08
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: convergeable
 packages: ["activerecord"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "parked by owner 2026-10-08: test-helper relocation across many call sites with no behaviour change; resume on an owner decision"
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed by trails#8875: captureSql is ActiveRecord::TestCase's method over SQLCounter (test/cases/test-case.ts:159); testing/sql-capture.ts, installExecuteStub and StubbableAdapter are gone."
 ---
 
 ## Context

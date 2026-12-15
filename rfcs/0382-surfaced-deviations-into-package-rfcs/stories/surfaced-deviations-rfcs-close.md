@@ -1,6 +1,6 @@
 ---
 title: "The five surfaced-deviations RFCs and 0123 reach closed"
-status: claimed
+status: done
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: migration
@@ -15,7 +15,7 @@ deps:
 deps-rfc: []
 est-loc: 0
 priority: null
-pr: null
+pr: tasks#433
 claim: "2026-12-14T22:51:14Z"
 assignee: "check-blockers-moved-from-buckets"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "The sunset prompt sends blocked stories to the package RFC"
-status: claimed
+status: done
 updated: 2026-12-14
 rfc: "0382-surfaced-deviations-into-package-rfcs"
 cluster: filing
@@ -9,7 +9,7 @@ deps: [agent-prompts-name-package-rfcs]
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: tasks#433
 claim: "2026-12-14T22:51:14Z"
 assignee: "check-blockers-moved-from-buckets"
 blocked-by: null

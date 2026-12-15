@@ -1,7 +1,7 @@
 ---
 title: "load-defaults-8-1-arm"
 status: blocked
-updated: 2026-11-20
+updated: 2026-12-14
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-11-20T02:33:41Z"
 assignee: "load-defaults-8-1-arm"
-blocked-by: "no Rails 8.1 tree is vendored; the 8.1 upgrade is scoped by RFC 0191 (write-the-retrospective-and-scope-the-rails-8-1-upgrade) after the v8.0.5.2 bump"
+blocked-by: 'waits on rails-8-1-4-1-trailties-application: Rails 8.1.4.1 is vendored and that story ports load_defaults'' 8.1 arm. What is left here is calling loadDefaults("8.1") in examples/twelve-dollar-server'
 closed-reason: null
 ---
 

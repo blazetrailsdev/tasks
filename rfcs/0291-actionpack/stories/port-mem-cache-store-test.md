@@ -1,7 +1,7 @@
 ---
 title: "Port mem_cache_store_test.rb once MemCacheStore descends from Rack::Session::Dalli"
 status: blocked
-updated: 2026-10-15
+updated: 2026-12-14
 rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Owner decision 2026-10-15: memcached work deferred for now; also waits on memcachestore-descends-from-rack-session-dalli"
+blocked-by: "waits on memcachestore-descends-from-rack-session-dalli. The dalli gem is vendored and @blazetrails/dalli exists, so only that port is missing"
 closed-reason: null
 ---
 

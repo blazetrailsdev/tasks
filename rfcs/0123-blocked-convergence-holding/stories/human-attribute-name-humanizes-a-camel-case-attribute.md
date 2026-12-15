@@ -1,7 +1,7 @@
 ---
 title: "activemodel: human_attribute_name and its i18n keys for a camelCase attribute name"
-status: blocked
-updated: 2026-10-08
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Needs an owner decision the body itself lists as undecided: whether an i18n lookup key for a camelCase attribute keeps the member's spelling or takes Rails' snake_case one, and where the underscore then lives (an underscore in Error.fullMessage was tried on trails#8663 and removed in review). Still live on origin/main: autosave-association.test.ts:2766 expects 'Validation failed: Publishedbooks is invalid' where Rails expects 'Published books'."
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed by trails#11371: humanAttributeName and Error.fullMessage underscore a camelCase attribute first (activemodel translation.ts:80, error.ts:131), receipted PERMANENT, and the autosave test expects Rails' string again."
 ---
 
 ## Context

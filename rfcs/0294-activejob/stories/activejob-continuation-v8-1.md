@@ -1,7 +1,7 @@
 ---
 title: "activejob-continuation-v8-1"
 status: blocked
-updated: 2026-11-23
+updated: 2026-12-14
 rfc: "0294-activejob"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: "2026-11-23T02:24:04Z"
 assignee: "activejob-continuation-v8-1"
-blocked-by: "waits on a vendored Rails >= 8.1 (vendor/rails is v8.0.5.2, no active_job/continuation)"
+blocked-by: "waits on rails-8-1-4-1-activejob: Rails 8.1.4.1 is vendored with active_job/continuation, and that story ports it. What is left here is solid_queue's continuation support and un-skipping the two ContinuationTest tests"
 closed-reason: null
 ---
 

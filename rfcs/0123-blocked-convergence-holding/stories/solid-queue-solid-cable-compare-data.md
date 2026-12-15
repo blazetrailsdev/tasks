@@ -1,7 +1,7 @@
 ---
 title: "trails: solid-queue and solid-cable have no api or test compare data"
-status: blocked
-updated: 2026-11-07
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["scripts", "solid-queue", "solid-cable"]
@@ -12,8 +12,8 @@ priority: null
 pr: trailmap#127
 claim: "2026-11-07T04:46:56Z"
 assignee: "api-compare-gem-ports-without-api-rows"
-blocked-by: "trailmap#127 merged and deployed 2026-11-07 11:56Z; verify both tiles on /packages/solid-queue after the next nightly sync (last was 08:00, pre-deploy)"
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed: stats-job.db holds api and test compare rows for solid-queue and solid-cable at trails#11442, and both package pages show both tiles (checked 2026-12-14)."
 ---
 
 ## Context

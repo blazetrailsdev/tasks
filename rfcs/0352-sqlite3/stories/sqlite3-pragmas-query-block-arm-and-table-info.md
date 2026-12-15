@@ -1,7 +1,7 @@
 ---
 title: "Port SQLite3::Pragmas#table_info with version_compare and tweak_default"
 status: blocked
-updated: 2026-11-16
+updated: 2026-12-14
 rfc: "0352-sqlite3"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: 92
 pr: null
 claim: "2026-11-16T17:52:02Z"
 assignee: "boot-loader-add-index-needs-if-not-exists"
-blocked-by: "upstream driver API: none of better-sqlite3 13 / node:sqlite / libsql / expo-sqlite exports sqlite3_libversion(_number); SQLite3.libversion cannot be ported without a trails-only 'SELECT sqlite_version()' query, which the AC forbids"
+blocked-by: 'operator decision: tableInfo, versionCompare and tweakDefault are ported (trails#10694), reading the version through the engine''s libversion(), which runs "select sqlite_version()" because no binding exports sqlite3_libversion. Accept that query as PERMANENT, or keep this open'
 closed-reason: null
 ---
 

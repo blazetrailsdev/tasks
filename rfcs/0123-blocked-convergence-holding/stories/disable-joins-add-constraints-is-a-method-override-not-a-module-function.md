@@ -1,7 +1,7 @@
 ---
 title: "activerecord: DisableJoinsAssociationScope#add_constraints is a method override, not a this-typed module function"
-status: blocked
-updated: 2026-10-11
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-10-11T15:09:39Z"
 assignee: "authenticate-by-found-arm-is-systematically-slower-than-not-found"
-blocked-by: "owner ruling on root CLAUDE.md § Override arity: the method override was tried in trails#8781 and TypeScript rejects it (TS2416 at the declaration, TS2684 at every DisableJoinsAssociationScope.scope call site) because position 1 is Relation in the base and ChainEntry in the override"
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed by trails#8780: add_constraints is a #private method of DisableJoinsAssociationScope with Rails' five parameters, so it no longer overrides the base signature and needs no ruling. No exported module function is left."
 ---
 
 ## Context

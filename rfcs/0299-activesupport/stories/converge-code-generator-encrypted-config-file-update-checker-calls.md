@@ -1,7 +1,7 @@
 ---
 title: "converge-code-generator-encrypted-config-file-update-checker-calls"
 status: blocked
-updated: 2026-11-20
+updated: 2026-12-14
 rfc: "0299-activesupport"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: "2026-11-20T21:54:35Z"
 assignee: "converge-code-generator-encrypted-config-file-update-checker-calls"
-blocked-by: "Remaining rows need infrastructure: Time.at(0) needs ruby-compat File.mtime to answer a Time (file_update_checker.rb:111-113); class_eval has no ruby-compat spelling for a JS class owner (code_generator.rb:75); EncryptedConfiguration#options reading async config needs delegateMissingTo over an async target (encrypted_configuration.rb:112-114). fetch/each_value/each_key arms already converged on main."
+blocked-by: 'waits on file-mtime-answers-a-time for the Time.at(0) row (file_update_checker.rb:111-113). The encrypted-configuration row is ratified (packages/activesupport/CLAUDE.md "A sync reader peeks at an async memo"); the class_eval row (code_generator.rb:75) has no ruby-compat spelling'
 closed-reason: null
 ---
 

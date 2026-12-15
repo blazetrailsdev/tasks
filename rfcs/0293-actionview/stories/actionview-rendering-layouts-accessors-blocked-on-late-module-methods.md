@@ -1,7 +1,7 @@
 ---
 title: "actionview-rendering-layouts-accessors-blocked-on-late-module-methods"
-status: blocked
-updated: 2026-11-16
+status: closed
+updated: 2026-12-14
 rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-16T19:37:15Z"
 assignee: "abstract-controller-action-methods-drops-underscore-filter"
-blocked-by: "operator ruling: how Renderers.add / register_detail define methods after include (acceptance criterion 1)"
-closed-reason: null
+blocked-by: null
+closed-reason: 'Already fixed: the ruling is root CLAUDE.md "A Ruby module is a JS object or a JS class" ("Many includers: no list", 2026-12-03), and no `new Module(` is left in any package''s lib.'
 ---
 
 ## Context

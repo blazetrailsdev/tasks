@@ -1,7 +1,7 @@
 ---
 title: "The three promise-gate marks read 0 and are deleted, leaving plain errors"
 status: blocked
-updated: 2026-11-17
+updated: 2026-12-14
 rfc: "0332-parity"
 cluster: gate
 packages:
@@ -30,7 +30,7 @@ priority: null
 pr: null
 claim: "2026-11-17T00:51:35Z"
 assignee: "action-text-content-built-with-awaited-static-new"
-blocked-by: "waits on every RFC 0234 convergence story: marks still nonzero (scripts floating 46, website 8, activerecord maybe-promise 67, actiontext constructor 2, ...)"
+blocked-by: "every dep is done but the marks are not 0. At origin/main af14fca65e: activerecord floating/swallowed 1/1 and maybe-promise 67, arel 5, activestorage 4, parity 32/3, scripts 14, website 8, ruby-compat 1/2, and 1 each in actioncable, actionmailbox, actiontext, actionview. The 67 wait on activerecord-tests-drop-maybe-promises"
 closed-reason: null
 ---
 

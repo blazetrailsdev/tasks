@@ -1,7 +1,7 @@
 ---
 title: "activerecord: reset_column_information's undefine_attribute_methods loop breaks live records without method_missing"
-status: blocked
-updated: 2026-10-09
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner decision: port the loop and skip the Rails assertion, or receipt the omission (Records are not Proxies)"
-closed-reason: null
+blocked-by: null
+closed-reason: 'Already fixed by trails#10098: resetColumnInformation runs undefineAttributeMethods over the class and its descendants (model-schema.ts:431-433), and the Rails test is it.skip under a PERMANENT-SKIP line citing "Records are not Proxies".'
 ---
 
 ## Context

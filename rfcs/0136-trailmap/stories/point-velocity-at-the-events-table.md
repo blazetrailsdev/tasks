@@ -1,7 +1,7 @@
 ---
 title: "ringo: flip TASKS_EVENTS_SOURCE to db so /graphs/velocity reads the events table"
 status: blocked
-updated: 2026-10-15
+updated: 2026-12-14
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "All its work is in btwhooks (webhook/taskevents.go, TASKS_EVENTS_SOURCE), which has no GitHub remote; trailmap#68 claimed and released it. Held until retarget-the-velocity-story-at-ringo rewrites it or ringo gets a reviewable remote."
+blocked-by: "ringo work done by hand on the box (btwebooks has no GitHub remote, so no worker can open a PR). TASKS_EVENTS_SOURCE=db is set on btwhooks, checked 2026-12-14. Left: record the weekly git-against-db comparison, and decide whether taskEventSubject goes"
 closed-reason: null
 ---
 

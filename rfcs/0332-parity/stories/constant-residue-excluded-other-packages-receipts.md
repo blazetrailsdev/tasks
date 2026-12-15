@@ -1,7 +1,7 @@
 ---
 title: "constant-residue-excluded-other-packages-receipts"
 status: blocked
-updated: 2026-11-03
+updated: 2026-12-14
 rfc: "0332-parity"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: "2026-11-03T16:04:44Z"
 assignee: "constant-residue-excluded-other-packages-receipts"
-blocked-by: "Still live (re-checked 2026-11-03): trails#9665 and extract-ruby-api-records-class-new-constants (trails#9668) both merged, but origin/main constant-residue.json still holds ~95 non-AR excluded keys (activesupport 50, net-smtp 8, msgpack 6, ...) that remain unpaired, so receipts would still be REDUNDANT. Needs the remaining extractor pairing fixes (core-ext reopens, file mismatches), which have no story yet."
+blocked-by: "re-checked 2026-12-14: constant-residue.json still holds excluded keys outside activerecord (activesupport 43, rackup 9, date 6, redis 6). They stay unpaired, so a receipt on them would be REDUNDANT; no story exists for the extractor work that would pair them"
 closed-reason: null
 ---
 

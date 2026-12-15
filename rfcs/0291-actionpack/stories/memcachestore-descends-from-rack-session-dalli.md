@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore descends from CacheStore; converge onto a ported Rack::Session::Dalli"
 status: blocked
-updated: 2026-09-26
+updated: 2026-12-14
 rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Blocked on an unported subsystem: the dalli gem (rack/session/dalli.rb) is not vendored and there is no Rack::Session::Dalli port or npm memcached client wrapper to extend. RFC 0141's charter routes unported-subsystem deviations to RFC 0123; consider rehoming."
+blocked-by: "owner decision of 2026-10-15 defers memcached work. The old reason is stale: dalli is vendored and @blazetrails/dalli exists, but rack/session/dalli.rb is not ported, so MemCacheStore has nothing to extend"
 closed-reason: null
 ---
 

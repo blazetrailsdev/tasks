@@ -1,7 +1,7 @@
 ---
 title: "html-sanitizer: port the Parser/Scrubber/Serializer concerns so HTML4 and HTML5 vendors parse with their own fragment"
 status: blocked
-updated: 2026-10-17
+updated: 2026-12-14
 rfc: "0315-html-sanitizer"
 cluster: null
 packages:
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-10-17T11:34:30Z"
 assignee: "actionview-url-and-sanitize-helper-concerns-and-sanitizer-memos"
-blocked-by: "Needs an owner decision: the HTML4 vendor must parse through a Nokogiri HTML4 fragment, but @blazetrails/nokogiri is parse5-backed and has no HTML4 parser (CLAUDE.md 'DOM testing is HTML5 only', trails#8947). rails-html-sanitizer/loofah are also not vendored."
+blocked-by: "waits on nokogiri-html4-document-and-fragment, which waits on an upstream libxml2-wasm release. loofah and rails-html-sanitizer are vendored now, so no owner decision is left here"
 closed-reason: null
 ---
 

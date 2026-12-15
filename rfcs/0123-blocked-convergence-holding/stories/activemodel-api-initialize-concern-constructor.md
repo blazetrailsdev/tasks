@@ -1,7 +1,7 @@
 ---
 title: "activemodel: ActiveModel::API#initialize joins the host constructor chain (blocked on a constructor hook)"
-status: blocked
-updated: 2026-10-05
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: skips
 packages: ["activemodel"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "TS language: a class body must carry its own constructor, and include() cannot install one. The construction hook this story waited on exists (ruby-compat initializeIncludedModules, trails#7590; ActiveModel::API#initialize calls it at activemodel api.ts:21-25 and Model's constructor enters initialize since trails#8439), so what remains is Model's hand-written constructor (@missingRailsCall assign_attributes, model.ts:122) and the api.rb initialize entry in SCOPED_SKIP_GROUPS (scripts/parity/conventions.ts:858-873). Deleting those needs either a CLAUDE.md ratification of the module-initialize spelling or a scorer that maps a module's initialize to something other than a constructor; neither is decided."
-closed-reason: null
+blocked-by: null
+closed-reason: "Superseded by activemodel-inlines-api-attributes-and-serialize-cast-value-initialize, whose criteria name this story. The owner decision of 2026-10-08 replaced the include()-time hook: Model's constructor is now API#initialize's body and the missingRailsCall receipt is gone. The remaining SCOPED_SKIP_GROUPS entry is a criterion of that story."
 ---
 
 ## Context

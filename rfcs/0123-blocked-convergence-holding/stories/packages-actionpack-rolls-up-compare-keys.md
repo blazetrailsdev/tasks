@@ -1,7 +1,7 @@
 ---
 title: "trailmap: /packages/actionpack shows its api and test compare numbers"
-status: blocked
-updated: 2026-11-07
+status: closed
+updated: 2026-12-14
 rfc: "0123-blocked-convergence-holding"
 cluster: null
 packages: ["actionpack"]
@@ -12,8 +12,8 @@ priority: null
 pr: trailmap#127
 claim: "2026-11-07T04:46:56Z"
 assignee: "api-compare-gem-ports-without-api-rows"
-blocked-by: "trailmap#127 merged and deployed 2026-11-07 11:56Z, after that day's 08:00 sync; AC4 (tandem SAME on stats-job.db) awaits the next nightly sync"
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed by trailmap#127. Checked on the live page 2026-12-14: /packages/actionpack shows API 2,801/2,917 and Tests 3,663/3,824, summed over meta.compareKeys(). script/tandem was not rerun."
 ---
 
 ## Context

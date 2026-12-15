@@ -1,6 +1,6 @@
 ---
 title: "release-registry-check-fails-on-ignored-build-scripts"
-status: ready
+status: in-progress
 updated: 2026-12-14
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11447
+claim: "2026-12-14T23:45:34Z"
+assignee: "release-registry-check-fails-on-ignored-build-scripts"
 blocked-by: null
 closed-reason: null
 ---
