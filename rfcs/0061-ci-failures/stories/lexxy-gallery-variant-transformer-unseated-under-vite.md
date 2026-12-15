@@ -1,6 +1,6 @@
 ---
 title: "lexxy-gallery-variant-transformer-unseated-under-vite"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0061-ci-failures"
 cluster: null
