@@ -20,7 +20,7 @@ closed-reason: null
 
 Four `@missingRailsCall with_connection` receipts in the relation layer cite
 `sync-reads-of-async-reflection-retire-with-rfc-0073`, which is the pool-seam
-receipt story in RFC 0123. They do not belong to it: that story's remaining
+receipt story in this RFC (0296). They do not belong to it: that story's remaining
 blocker is `acquireConnectionSync` and the pool-checkout chain, and these four
 sites are independent of it. Re-pointed here so they have an owner that is not
 blocked.
