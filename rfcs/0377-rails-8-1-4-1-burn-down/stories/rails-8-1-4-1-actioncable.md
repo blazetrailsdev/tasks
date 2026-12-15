@@ -4,10 +4,7 @@ status: ready
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["actioncable"]
-deps:
-  - rails-8-1-4-1-actionview-form-helpers
-  - rails-8-1-4-1-actionview-helpers
-  - rails-8-1-4-1-actionview-other
+deps: []
 deps-rfc: []
 est-loc: 375
 priority: null
