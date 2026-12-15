@@ -1,6 +1,6 @@
 ---
 title: "actioncable-connection-test-socket-rails-8-2"
-status: blocked
+status: closed
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-09T13:03:44Z"
 assignee: "action-text-content-load-hook-fires-before-to-prepare"
-blocked-by: "Waits on a Rails 8.2 release and a vendor bump (operator ruling 2026-12-15: trails targets Rails 8.1.4.1; 8.2 APIs are not ported early from vendor/rails-main). The four tests drive Rails 8.2's ActionCable (Connection.new(server, socket), TestSocket, TestServer, socket.perform_work; rails/rails@8b06b0eb, actioncable/lib/action_cable/connection/test_case.rb), and the vendored Rails 8.1.4.1's Connection::Base#initialize(server, env) and TestCase#connect have no socket. Unblocks when vendor/rails moves to a release with the 8.2 connection/socket split."
-closed-reason: null
+blocked-by: null
+closed-reason: "operator ruling 2026-12-15: no Rails 8.2 in trails; trails targets Rails 8.1.4.1 and ports nothing from Rails main"
 ---
 
 ## Context

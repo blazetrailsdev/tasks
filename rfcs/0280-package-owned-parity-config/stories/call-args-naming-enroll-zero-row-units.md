@@ -1,6 +1,6 @@
 ---
 title: "call-args-naming-enroll-zero-row-units"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0280-package-owned-parity-config"
 cluster: null

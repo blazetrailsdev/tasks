@@ -1,6 +1,6 @@
 ---
 title: "Chat: drop has_json and vendor/rails-main; Account settings on Rails 8.1.4.1 APIs"
-status: ready
+status: in-progress
 updated: 2026-12-15
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11480
+claim: "2026-12-15T20:50:23Z"
+assignee: "chat-account-settings-without-has-json"
 blocked-by: null
 closed-reason: null
 ---

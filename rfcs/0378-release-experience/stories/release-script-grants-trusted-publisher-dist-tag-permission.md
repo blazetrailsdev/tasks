@@ -1,6 +1,6 @@
 ---
 title: "release: grant the Trusted Publisher dist-tag permission from a script, not 84 settings pages"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: null

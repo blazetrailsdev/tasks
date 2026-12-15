@@ -1,6 +1,6 @@
 ---
 title: "release:bootstrap: check the release version, not the packument, and re-run the Trusted Publisher step"
-status: in-progress
+status: done
 updated: 2026-12-15
 rfc: "0378-release-experience"
 cluster: null

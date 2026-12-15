@@ -1,6 +1,6 @@
 ---
 title: "tasks-validate-0296-duplicates-0123-story-ids"
-status: draft
+status: in-progress
 updated: 2026-12-15
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#436
+claim: "2026-12-15T20:38:10Z"
+assignee: "tasks-validate-0296-duplicates-0123-story-ids"
 blocked-by: null
 closed-reason: null
 ---
