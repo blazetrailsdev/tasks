@@ -3,7 +3,7 @@ title: "activerecord: port the 10 Thread-excluded transaction, scoping, locking 
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: unported-tests
+cluster: null
 packages: ["activerecord"]
 deps: ["drop-stale-deadlock-unported-file-exclusions"]
 deps-rfc: []

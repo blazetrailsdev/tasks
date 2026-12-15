@@ -3,7 +3,7 @@ title: "activerecord: verify every source-side parity axis at 100% and pin each 
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: closeout
+cluster: null
 packages: ["activerecord"]
 deps:
   - activerecord-port-associations-eager-load-bang

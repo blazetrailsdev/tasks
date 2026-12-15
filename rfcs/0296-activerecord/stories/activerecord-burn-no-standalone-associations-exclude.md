@@ -3,7 +3,7 @@ title: "activerecord: burn eslint/no-standalone-associations-exclude.json (90 en
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: lint-registers
+cluster: null
 packages: ["activerecord"]
 deps: ["prune-stale-lint-ratchet-allowlists"]
 deps-rfc: []

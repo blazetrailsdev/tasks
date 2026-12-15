@@ -3,7 +3,7 @@ title: "activerecord: un-skip the 15 matched-but-skipped cases outside delegatio
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
-cluster: skipped-tests
+cluster: null
 packages: ["activerecord"]
 deps: ["psych-load-and-safe-load", "association-async-load-target-uses-async-executor"]
 deps-rfc: []
