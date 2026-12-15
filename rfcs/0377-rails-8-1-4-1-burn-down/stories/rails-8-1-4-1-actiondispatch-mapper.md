@@ -1,13 +1,13 @@
 ---
-title: "rails-8-1-4-1-actiondispatch-mapper"
+title: "Burn down actiondispatch (routing/mapper.rb) from rails v8.0.5.2 to v8.1.4.1"
 status: draft
 updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
-cluster: null
-packages: []
+cluster: burn-down
+packages: ["actionpack"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 900
 priority: null
 pr: null
 claim: null
