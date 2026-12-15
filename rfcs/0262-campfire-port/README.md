@@ -34,6 +34,7 @@ packages:
   - scripts
   - "parity"
   - "trails-tsc"
+  - "activemodel"
 clusters:
   - campfire-deps
   - campfire-app
