@@ -1,6 +1,6 @@
 ---
 title: "pnpm build skips template steps whose inputs are unchanged"
-status: ready
+status: in-progress
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11509
+claim: "2026-12-16T18:20:25Z"
+assignee: "agent-shells-resolve-repo-tool-versions"
 blocked-by: null
 ---
 

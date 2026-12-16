@@ -1,6 +1,6 @@
 ---
 title: "create-or-find-by-within-transactions-concurrent-tests"
-status: draft
+status: in-progress
 updated: 2026-12-16
 rfc: "0296-activerecord"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11505
+claim: "2026-12-16T18:14:31Z"
+assignee: "create-or-find-by-within-transactions-concurrent-tests"
 blocked-by: null
 closed-reason: null
 ---

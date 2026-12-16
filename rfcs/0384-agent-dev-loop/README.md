@@ -10,6 +10,7 @@ clusters:
   - claude-md-slim
   - parity-changed-speed
   - local-tool-overhead
+priority: 2
 ---
 
 # RFC 0384 — Agent dev loop: slim CLAUDE.md, fast parity:changed, less tool overhead

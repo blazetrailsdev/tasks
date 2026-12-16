@@ -1,6 +1,6 @@
 ---
 title: "Active Record SQLite :memory: Tests (1) failing on main @7ab5d2a9"
-status: ready
+status: closed
 updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-16T18:14:04Z"
+assignee: "red-7ab5d2a9"
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11504 (005b77870d): DatabaseTasksDumpSchemaTest's real establish_connection swapped in a fresh :memory: DB, so the later migrate test hit schemaDumpPath/dbDir without Trails.application. Reproduced at 7ab5d2a9 with ARCONN=sqlite3_mem; passes at 005b77870d."
 ---
 
 ## Context
