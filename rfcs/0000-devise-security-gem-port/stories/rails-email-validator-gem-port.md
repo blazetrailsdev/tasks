@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-security-gem-port"
 cluster: security-setup
-packages: []
+packages: ["rails-email-validator"]
 deps: []
 deps-rfc: []
 est-loc: 300

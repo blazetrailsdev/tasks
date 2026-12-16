@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-i18n-gem-port"
 cluster: devise-i18n-tests
-packages: []
+packages: ["devise-i18n"]
 deps: ["devise-i18n-specs", "devise-omniauth"]
 deps-rfc: []
 est-loc: 80
