@@ -1,13 +1,13 @@
 ---
-title: "rails-8-1-4-1-activerecord-other-remainder"
+title: "Finish activerecord (other) burn-down to rails v8.1.4.1: encrypted fixtures and remaining added tests"
 status: draft
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
-cluster: null
-packages: []
+cluster: burn-down
+packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 900
 priority: null
 pr: null
 claim: null
