@@ -37,8 +37,14 @@ still asserts `"1"`. The row stays in `vendor/rails/bump-ledger/rails.tests.json
 
 Converging means shifting the emitter's `srcLine` mappings by the preamble's
 line count when annotations are on, making a backtrace name the wrong template
-line as Rails 8.1 does. This needs an operator ruling: converge (shift the
-mapping), or ratify the source-mapped line as permanent.
+line as Rails 8.1 does. Shifting the mappings alone is not enough. One precompiled module serves both
+annotation modes: the preamble is a run-time
+`if (__view.annotateRenderedViewWithFilenames)` branch in `tseHandlerScope`
+(`packages/trails-tsc/lib/plugins/tse.ts`), while the module's source map is
+fixed at build time. A shift would also move every un-annotated error and break
+`test_line_offset` (`render_test.rb:828-834`, `"1"`). Converging needs a
+module per annotation mode (and a loader that picks one), or an operator ruling
+that ratifies the source-mapped line as permanent.
 
 ## Acceptance criteria
 
