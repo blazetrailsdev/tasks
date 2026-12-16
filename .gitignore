@@ -9,5 +9,4 @@ events.json
 *.db-wal
 .rfcs-sync-sha
 /dist
-/dist-builds/
 /dist.*
