@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 20
 priority: null
 pr: null
 claim: null
@@ -29,6 +29,11 @@ getters (`packages/actionpack/lib/action-controller/metal/flash.ts:47-56`),
 so that snippet renders `[object Promise]`. The working spelling is
 `<%= await notice %>` (`examples/twitter-clone/app/views/layouts/application.html.tse`).
 Upstream: `vendor/devise/v5.0.4/lib/generators/templates/README`.
+
+The `await` is a lasting trails difference, not a workaround: a flash type is
+an async getter because the request's flash is read asynchronously
+(`packages/actionpack/lib/action-controller/metal/flash.ts:47-56`), so the example's layout keeps `<%= await notice %>`. Only the
+generator's documentation is wrong.
 
 ## Acceptance criteria
 

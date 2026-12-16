@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -18,32 +18,28 @@ closed-reason: null
 
 ## Context
 
-`examples/twitter-clone` runs `devise:views` and builds with `trails build`.
-With type checking on, the generated `app/views/devise/**` fail with ~93
-errors, and an application layout using a per-mapping helper fails the same
-way. All of them are helpers Devise makes available to views but that the
+`examples/twitter-clone` (trails#11502) runs `devise:views` and builds with
+`trails build --no-check`. With type checking on, the generated
+`app/views/devise/**` fail with ~93 errors, all from helpers and constants the
 view type environment does not know:
 
-- `DeviseHelper` / `Devise::Controllers::Helpers` helper methods:
-  `resource`, `resourceName`, `resourceClass`, `deviseMapping`,
-  `minimumPasswordLength` (an ivar the controller sets), `controllerName`
-  (TS2349 "not callable" / TS2339 on `View`).
+- `DeviseHelper` / `Devise::Controllers::Helpers` helper methods `resource`,
+  `resourceName`, `resourceClass`, `deviseMapping`, `controllerName`, and the
+  `minimumPasswordLength` ivar the registrations controller sets (TS2349 "not
+  callable" / TS2339 on `View`).
 - `Devise::Controllers::UrlHelpers` (`packages/devise/lib/controllers/url-helpers.ts`):
   `registrationPath`, `sessionPath`, `passwordPath`, `confirmationPath`,
-  `unlockPath`, `new*Path`, `omniauthAuthorizePath`.
-- The per-mapping helpers `deviseFor("users")` defines
-  (`define_helpers`, `vendor/devise/v5.0.4/lib/devise/controllers/helpers.rb:112-138`):
-  `currentUser`, `isUserSignedIn`, `userSession`, `authenticateUserBang`.
-  These are untyped on controllers too; the example declares them on its
-  `ApplicationController` by hand.
+  `unlockPath`, the `new*Path` helpers, `omniauthAuthorizePath`.
 - Constants the templates name (`ActiveSupport`, `I18n`, `OmniAuth` in
-  `shared/_links.html.tse`) are typed as possibly undefined.
+  `shared/_links.html.tse`), typed as possibly undefined.
 
-The example builds with `trails build --no-check` until this lands.
+These are fixed names, not generated per mapping. The per-mapping helpers
+(`currentUser`, `isUserSignedIn`, ...) are `devise-per-mapping-helpers-untyped`.
 
 ## Acceptance criteria
 
-- `bin/trails generate devise:views` in an app, then `bin/trails build`
-  (with type checking), reports no errors from `app/views/devise/**`.
-- A layout calling `isUserSignedIn()` / `currentUser()` type-checks.
-- `examples/twitter-clone`'s `build` script drops `--no-check`.
+- `bin/trails generate devise:views` in an app, then `bin/trails build` with
+  type checking, reports no error from `app/views/devise/**` that names a
+  helper or constant listed above.
+- A test in `packages/devise` type-checks a generated view against the view
+  type environment and fails without the change.
