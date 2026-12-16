@@ -89,6 +89,8 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 2. **Light vitest setup for runtime packages** (`vitest-runtime-packages-skip-heavy-setup`): map each heavy setup file to the packages that need it, and stop applying it to the others.
 3. **A tasks CLI without per-call transpile** (`tasks-cli-starts-without-tsx-transpile`): a prebuilt entry or native type stripping, in the tasks repo.
 4. **Measure the commit hooks, then cut** (`commit-hook-cost-is-measured-and-cut`): time each part, then fix the largest without letting a generated file go stale.
+5. **`pnpm exec`, not `npx`** (`agents-run-tools-with-pnpm-exec-not-npx`): 2,571 `npx` calls in the sample all ran workspace tools. `npx` costs about 0.6s more per call, and can silently download the latest version from the registry (seen once, with `prettier@3.10.2`).
+6. **Pinned versions in every agent shell** (`agent-shells-resolve-repo-tool-versions`): outside the worktree, asdf falls back to node 26.15.0 and pnpm 10.27.0 instead of the `.tool-versions` pins. Some shells lose node entirely (16 "not found" errors), and 10 sessions hard-coded `~/.asdf/installs/...` paths as a workaround.
 
 ## Non-goals
 
@@ -113,7 +115,7 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 3. `claude-md-move-porting-mechanism-sections` and `claude-md-move-scope-and-runtime-sections`, after the tombstones.
 4. `claude-md-condense-always-loaded-sections`, last.
 5. Part 2, independent of Part 1: `parity-changed-per-package-results`.
-6. Part 3, each story independent: `build-templates-skips-unchanged-inputs`, `vitest-runtime-packages-skip-heavy-setup`, `tasks-cli-starts-without-tsx-transpile`, `commit-hook-cost-is-measured-and-cut`.
+6. Part 3, each story independent: `build-templates-skips-unchanged-inputs`, `vitest-runtime-packages-skip-heavy-setup`, `tasks-cli-starts-without-tsx-transpile`, `commit-hook-cost-is-measured-and-cut`, `agents-run-tools-with-pnpm-exec-not-npx`, `agent-shells-resolve-repo-tool-versions`.
 
 ## Verification
 
@@ -137,3 +139,4 @@ None. Design Part 1 step 4 settles where a moved section goes.
 - 2026-12-16: review round 1. Part 2 narrowed to per-unit results (the structural fix stays with RFC 0285; prior art from RFC 0380 cited). Part 1 gains a citation guard, a separate tombstone story, two move stories and a condense story, sized to reach 4,000 words. Comment-rule wording follows the rule's source. Open question resolved.
 - 2026-12-16: review round 2. Part 2 invalidation inputs completed; the comment-rule story cites `KEPT_TAG_NAMES` / `DIRECTIVE_RE`; the stale open question was removed.
 - 2026-12-16: Part 3 added (local tool overhead from the `dev-tooling-time` audit: build template cache, vitest setup, tasks CLI startup, commit hooks). The audit's query-command and concurrency items are recorded as non-goals.
+- 2026-12-16: Part 3 adds `pnpm exec` over `npx`, and pinned tool versions in agent shells.
