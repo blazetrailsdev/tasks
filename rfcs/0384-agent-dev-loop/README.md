@@ -1,7 +1,7 @@
 ---
 rfc: "0384-agent-dev-loop"
 title: "Agent dev loop: slim CLAUDE.md, fast parity:changed, less tool overhead"
-status: draft
+status: active
 created: 2026-12-16
 updated: 2026-12-16
 owner: "@deanmarano"
