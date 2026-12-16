@@ -1,6 +1,6 @@
 ---
 title: "format-false-route-id-extension-is-not-a-format"
-status: draft
+status: closed
 updated: 2026-12-16
 rfc: "0291-actionpack"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "not a trails bug: Rails 8.1.4.1 registers :md and MimeNegotiation#formats falls back to the path extension under format: false, so trails matches Rails; trailmap sets request.format = :html in AuditsController (trailmap#277)"
 ---
 
 **Repo:** trails (`packages/actionpack`, `ActionController::TestCase` and/or `ActionDispatch::Http::MimeNegotiation`).

@@ -1,6 +1,6 @@
 ---
 title: "autoloaded-namespace-constant-is-the-imported-class"
-status: draft
+status: closed
 updated: 2026-12-16
 rfc: "0369-zeitwerk"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "not a trails bug: the class-identity assertion passed; the failing line expected alpha0.8's JS class name as connectionSpecificationName, and alpha0.14 uses the module name as Rails 8.1 does. trailmap#277 updates the test."
 ---
 
 **Repo:** trails (`packages/zeitwerk` / the trailties autoloader).

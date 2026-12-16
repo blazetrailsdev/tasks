@@ -1,6 +1,6 @@
 ---
 title: "boot-template-sets-bundle-gemfile"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0357-trailties"
 cluster: null

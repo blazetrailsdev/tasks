@@ -1,6 +1,6 @@
 ---
 title: "Active Record PostgreSQL Tests (3) failing on main @df07e02d"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
