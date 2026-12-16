@@ -23,6 +23,8 @@ closed-reason: null
 
 ## Acceptance criteria
 
+- [ ] `Developer`'s constructor inlines `Strategy#initialize` with an
+      `@inlinedFrom OmniAuth::Strategy#initialize` tag (RFC Open question 3).
 - [ ] `OmniAuth::Builder` is a Rack builder over `@blazetrails/rack`;
       `Developer` is seated on `OmniAuth.Strategies`.
 - [ ] The 26 examples pass.

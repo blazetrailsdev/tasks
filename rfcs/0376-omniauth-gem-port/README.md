@@ -122,7 +122,7 @@ Two `Mash` methods reach past those nine, through autoloads that only
   `Extensions::Mash::DefineAccessors` (153 lines).
 
 OmniAuth calls neither, and under OmniAuth alone both raise `NameError` in
-Ruby, because it never loads `hashie.rb`. Open question 1 decides them.
+Ruby, because it never loads `hashie.rb`. Both are left out (Open question 1).
 
 Nothing else in `mash_spec.rb` reaches outside the nine files.
 
@@ -146,8 +146,7 @@ setup story turns both on, so every later story is measured.
 
 `parity:api` reads the whole of hashie's `lib/hashie`, so the files outside the
 closure are `unportedFiles` rows in `packages/hashie/parity.config.ts`, as
-pagy's Sequel and search files are. Open question 2 decides what those rows
-say. `load` and `with_accessors!` sit in a file that is ported, so if Open
+pagy's Sequel and search files are. They are `PERMANENT` (Open question 2). `load` and `with_accessors!` sit in a file that is ported, so if Open
 question 1 leaves them out they are `SCOPED_SKIP_GROUPS` entries for `mash.rb`
 (`parity/conventions.ts`), not file rows.
 
@@ -405,7 +404,7 @@ Phases map to clusters in order: 2 is `oa-hashie`, 3 is `oa-core`, 4 is
   package.
 - `parity:test`: all 579 omniauth examples and the 206 closure examples are
   matched, or skipped under a cited `PERMANENT-SKIP:`. The 13 `Mash.load`
-  examples follow Open question 1.
+  examples are parked under `PERMANENT-SKIP:` (Open question 1).
 - A trails app signs in through `Developer` from form to callback, with the
   token check on.
 - With `@blazetrails/omniauth-rails-csrf-protection` loaded, the request phase
@@ -414,41 +413,36 @@ Phases map to clusters in order: 2 is `oa-hashie`, 3 is `oa-core`, 4 is
 
 ## Open questions
 
-Question 3 gates `omniauth-strategy-modules` and question 4 gates
-`omniauth-auth-hash`. Questions 1 and 2 gate `hashie-package-setup`, which
-writes the skip rows.
+All resolved by the operator on 2026-12-16:
 
-1. **`Mash.load` and `with_accessors!`.** Both are on `Mash` itself, but they need
-   the parsers and `DefineAccessors`, which are out of scope. Recommendation:
-   leave both out. `Mash.load` evaluates ERB by default, Node has no Ruby
-   evaluator, and OmniAuth never calls it. Its 13 examples
-   (`mash_spec.rb:849-990`) are skipped for that reason. `with_accessors!` is
-   tested only by `DefineAccessors`' own spec file.
-2. **Is the rest of hashie permanent or backlog?** An unported-files row is
-   either `PERMANENT` or names a story. Recommendation: permanent by operator
-   ruling, recorded in `packages/hashie/CLAUDE.md`, as pagy's search classes
-   are. The alternative is stories in the standing `hashie` backlog RFC, which
-   is created automatically once the package lands.
-3. **Where does `Strategy#initialize` go?** Every strategy does
-   `include OmniAuth::Strategy` and inherits its 20-line `initialize`
-   (`strategy.rb:50-68`). trails inlines a module's `initialize` into each
-   including class's constructor, but here the includers are an open set: every
-   strategy package would carry its own copy. The `isModuleIncluded` guard does
-   not help, because a strategy has no framework base class to put it in.
-   Recommendation: export the body as one `this`-typed function that each
-   strategy's constructor calls, with a `@noRailsEquivalent PERMANENT` receipt
-   and a line in CLAUDE.md. `Developer` uses it too. This gates
-   `omniauth-strategy-modules`.
-4. **How are the gem's own snake_case names spelled?** Three groups:
-   - Keys a strategy puts in an auth hash (`first_name`, `raw_info`).
-     Recommendation: camelCase, so `auth.info.firstName` works. `Mash` never
-     changes a key's case, so a strategy that stores a provider's raw payload
-     keeps the provider's spelling.
+1. **`Mash.load` and `with_accessors!`.** Left out. Both are
+   `SCOPED_SKIP_GROUPS` entries for `mash.rb` (`parity/conventions.ts`), and
+   `Mash.load`'s 13 examples (`mash_spec.rb:849-990`) are parked under a
+   `PERMANENT-SKIP:` line: it evaluates ERB by default and Node has no Ruby
+   evaluator. `with_accessors!` is tested only by `DefineAccessors`' own spec
+   file, which is not ported. `hashie-package-setup` writes the skips.
+2. **The rest of hashie is permanent.** Every `lib/hashie` file outside the
+   nine-file closure is a `PERMANENT` unported-files row, by operator ruling,
+   recorded in `packages/hashie/CLAUDE.md` as pagy's search classes are.
+3. **`Strategy#initialize` is inlined per strategy.** Each class that includes
+   `OmniAuth::Strategy` carries `strategy.rb:50-68` in its own constructor,
+   tagged `@inlinedFrom OmniAuth::Strategy#initialize`, per CLAUDE.md, "A
+   module's `initialize` is inlined into the constructor". `Developer`,
+   the spec helper's `ExampleStrategy` and every future strategy package do the
+   same. `OmniAuth::Strategy#initialize` is added to the closed hook list in
+   `packages/parity/eslint/inlined-from-placement.mjs`, so the tag is admitted
+   and `pnpm parity:api:inlined` checks each copy against the Ruby body.
+   `omniauth-strategy` carries this.
+4. **Snake_case names, as recommended.**
+   - Keys a strategy puts in an auth hash (`first_name`, `raw_info`) are
+     camelCase (`auth.info.firstName`). `Mash` never changes a key's case, so a
+     strategy that stores a provider's raw payload keeps the provider's
+     spelling.
    - Failure types (`:invalid_host`, `:authenticity_error`), which appear in
-     `/auth/failure?message=…`. Recommendation: kebab-case, as names a user
-     sees are.
-   - Rack env keys (`omniauth.auth`, `omniauth.error.type`). These stay
-     verbatim, as `rack.session` does.
+     `/auth/failure?message=…`, are kebab-case (`invalid-host`), as names a
+     user sees are.
+   - Rack env keys (`omniauth.auth`, `omniauth.error.type`) stay verbatim, as
+     `rack.session` does.
 
 ## Changelog
 
@@ -457,3 +451,5 @@ writes the skip rows.
   landed in trails#11370; the rack-protection fix is its own story.
 - 2026-12-16: stories filed from the Rollout table; `omniauth-rails_csrf_protection`
   moved from Non-goals into scope (§ 8, two stories), at the operator's request.
+- 2026-12-16: open questions 1-4 resolved by the operator; question 3 inlines
+  `Strategy#initialize` into each strategy's constructor.

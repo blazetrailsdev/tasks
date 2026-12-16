@@ -21,8 +21,9 @@ closed-reason: null
 RFC § Design 4: `vendor/hashie/v5.2.0/lib/hashie/mash.rb` (650; `method_missing` `:500-517`,
 `respond_to_missing?` `:473`, `convert_value` `:608-623`) and
 `extensions/key_conflict_warning.rb` (90). Worked example for the Proxy:
-`packages/thor/lib/core-ext/hash-with-indifferent-access.ts`. Open question 1
-decides `Mash.load` / `with_accessors!`.
+`packages/thor/lib/core-ext/hash-with-indifferent-access.ts`. RFC Open question 1:
+`Mash.load` and `with_accessors!` are left out, and `mash_spec.rb:849-990`
+(13 examples) is parked under `PERMANENT-SKIP:`.
 
 ## Acceptance criteria
 

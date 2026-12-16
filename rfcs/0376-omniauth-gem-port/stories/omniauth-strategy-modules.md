@@ -22,7 +22,7 @@ closed-reason: null
 `hosts.rb` (48), `paths.rb` (140), `sign_ins.rb` (129), `test_mode.rb` (53).
 RFC § Design 6: path methods stay sync; session reads are awaited; the
 class-level DSL is written out. Adds the two `SignIns` config defaults
-(`omniauth.rb:51-52`). Gated by RFC Open question 3. Lands no specs: every
+(`omniauth.rb:51-52`). Lands no specs: every
 example for these modules includes `Strategy`.
 
 ## Acceptance criteria

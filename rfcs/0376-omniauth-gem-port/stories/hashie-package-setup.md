@@ -19,9 +19,9 @@ closed-reason: null
 ## Context
 
 RFC § Design 3. Root package story for hashie 5.2.0 (vendored by trails#11370
-with `compareApi` / `compareTests` off). Precedent: `packages/warden`. Gated
-by RFC Open questions 1 and 2, which decide the `Mash.load` /
-`with_accessors!` skips and whether the out-of-closure files are permanent rows.
+with `compareApi` / `compareTests` off). Precedent: `packages/warden`. RFC Open questions 1 and 2
+(resolved): `Mash.load` and `with_accessors!` are left out, and the
+out-of-closure files are permanent rows.
 
 ## Acceptance criteria
 
@@ -30,5 +30,7 @@ by RFC Open questions 1 and 2, which decide the `Mash.load` /
 - [ ] `vendor/hashie/v5.2.0/lib/hashie/version.rb` and `logger.rb` (35) ported, with
       `version_spec.rb` and `hashie_spec.rb` (2 examples) passing.
 - [ ] Every `lib/hashie` file outside the nine-file `Mash` closure (RFC § Design 2)
-      is an `unportedFiles` row in `packages/hashie/parity.config.ts`, worded
-      per Open question 2.
+      is a `PERMANENT` `unportedFiles` row in `packages/hashie/parity.config.ts`,
+      with the ruling recorded in `packages/hashie/CLAUDE.md`.
+- [ ] `load` and `with_accessors!` are `SCOPED_SKIP_GROUPS` entries for
+      `mash.rb`.
