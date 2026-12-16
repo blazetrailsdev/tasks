@@ -20,31 +20,42 @@ closed-reason: null
 
 Rails 8.1's `Mapper` keeps a deprecated positional options Hash beside the new
 keyword arguments, warns through `ActionDispatch.deprecator` and copies the
-Hash into the keywords:
+Hash into the keywords with `assign_deprecated_option` /
+`assign_deprecated_options`
+(`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/routing/mapper.rb:667-684`).
+The arms, in two shapes:
 
-- `assign_deprecated_option` / `assign_deprecated_options`
-  (`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/routing/mapper.rb:667-684`)
-- `match`'s `deprecated_options` arm (`mapper.rb:605-616`)
-- `namespace`'s and `mount`'s `deprecated_options` (`mapper.rb:1097-1103`, and `mount`)
-- `scope`'s `deprecated_options` / `resources` / `resource` arms
+- **A separate positional slot** (`deprecated_options = nil`, `is_a?(Hash)`):
+  `mount` (`mapper.rb:605-616`) and both `namespace`s (`:1097-1103`, `:1775`).
+- **A trailing Hash in a splat** (`grep(Hash).any? && extract_options!`):
+  `get`, `post`, `patch`, `put`, `delete`, `options`, `connect`
+  (`:739`, `:763`, `:787`, `:811`, `:835`, `:859`, `:885`), `scope`
+  (`:989-990`), `resource` (`:1490-1491`), `resources` (`:1663-1664`) and
+  `match` (`:1837-1838`).
 
-trails#11489 ported the keyword shape only: `packages/actionpack/lib/action-dispatch/routing/mapper.ts`
-takes the options in the positional slot, so the deprecated arm is unreachable.
-`MapperTest > deprecated hash` is skipped (`BLOCKED:`) and five tests run without
-their `assert_deprecated` (rows in `packages/actionpack/parity/assertion-receipts.ts`).
+trails#11489 ported the keyword shape only
+(`packages/actionpack/lib/action-dispatch/routing/mapper.ts`):
+`MapperTest > deprecated hash` is `BLOCKED:` on this story, and five tests run
+without their `assert_deprecated` (rows in
+`packages/actionpack/parity/assertion-receipts.ts` naming this story).
 
 ## Converged shape
 
-Per CLAUDE.md, "Ruby idioms that do not translate literally" (optional positional
-before trailing options): keep both slots. `namespace(name, deprecatedOptions = null, { as, path, ... } = {}, block)`,
-`mount(app = null, deprecatedOptions = null, { at, as, via, ... } = {})`, likewise
-`match` / `scope`. A non-null positional Hash calls `assignDeprecatedOptions`,
-which warns via `ActionDispatch.deprecator` and copies each key into the
-keyword locals, as Rails does. Callers written with options in the second slot
-then warn, as in Rails 8.1; sweep repo callers to the keyword slot.
+- **Separate slot** (`mount`, `namespace`): keep both slots, per CLAUDE.md,
+  "Ruby idioms that do not translate literally" (optional positional before
+  trailing options): `namespace(name, deprecatedOptions = null, { as, path,
+shallowPath, shallowPrefix, ...options } = {}, block)`,
+  `mount(app = null, deprecatedOptions = null, { as, via, at, ... } = {})`. A
+  Hash in the positional slot runs `assignDeprecatedOption(s)` as Rails does;
+  repo callers move to the keyword slot.
+- **Splat** (verb helpers, `match`, `scope`, `resource(s)`): a trailing JS
+  object is both Ruby's trailing Hash and its keywords, so no call can reach
+  the arm. That shape needs an operator ruling first (a distinct keyword
+  carrier, or ruling the arm permanent); record it before porting.
 
 ## Acceptance criteria
 
-- [ ] `assignDeprecatedOption(s)` ported at their Rails names and called where Rails calls them.
+- [ ] `assignDeprecatedOption(s)` ported at their Rails names and called from `mount` and `namespace` as Rails calls them.
+- [ ] Operator ruling recorded for the splat arms, and those arms ported or cited to it.
 - [ ] `MapperTest > deprecated hash` un-skipped; the five `assert_deprecated` receipts deleted and the assertions ported.
 - [ ] Repo callers moved to the keyword slot (no deprecation warnings in the suite).
