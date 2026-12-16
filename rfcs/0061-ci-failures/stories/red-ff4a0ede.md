@@ -1,6 +1,6 @@
 ---
 title: "Action Pack Tests failing on main @ff4a0ede"
-status: ready
+status: in-progress
 updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11493
+claim: "2026-12-16T12:15:03Z"
+assignee: "red-ff4a0ede"
 blocked-by: null
 closed-reason: null
 ---

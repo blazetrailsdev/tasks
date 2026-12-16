@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activerecord-index-visibility-schema-tests"
-status: ready
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11471
+claim: "2026-12-16T12:25:23Z"
+assignee: "rails-8-1-4-1-activerecord-index-visibility-schema-tests"
 blocked-by: null
 closed-reason: null
 ---
