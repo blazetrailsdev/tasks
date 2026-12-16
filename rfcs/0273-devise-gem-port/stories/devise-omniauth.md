@@ -5,7 +5,7 @@ updated: 2026-12-03
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
 packages: ["devise"]
-deps: [devise-controller-base-and-sessions]
+deps: [devise-controller-base-and-sessions, omniauth-parity-closeout]
 deps-rfc: []
 est-loc: 400
 priority: null

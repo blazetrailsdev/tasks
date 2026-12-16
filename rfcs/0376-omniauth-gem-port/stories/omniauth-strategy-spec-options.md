@@ -1,0 +1,30 @@
+---
+title: "omniauth: port strategy_spec.rb:1-402-51"
+status: draft
+updated: 2026-12-16
+rfc: "0376-omniauth-gem-port"
+cluster: oa-specs
+packages: ["omniauth"]
+deps: ["omniauth-strategy"]
+deps-rfc: []
+est-loc:
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`vendor/omniauth/v2.4.2/spec/omniauth/strategy_spec.rb:1-402-51`, 400 examples. RFC § 7 lists the
+`strategy_spec.rb` examples that are permanently unportable (a URI in another
+encoding, or a text string with invalid bytes); the ones in this range are
+parked, not ported.
+
+## Acceptance criteria
+
+- [ ] Every example in the range ported by name and passing, or parked as
+      `it.skip` under a `PERMANENT-SKIP:` line citing CLAUDE.md, "A String has
+      no encoding tag either", for the lines RFC § 7 names.
