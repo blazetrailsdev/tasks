@@ -102,7 +102,7 @@ format the devise port settled on, `.ts` modules loaded by the awaited boot
 step (devise's `en.ts`, and `devise-locale-loads-through-engine-config-locales-path`),
 under `rails/locales/<locale>.ts` so the glob keeps its shape with the
 extension changed. Locale file names keep their locale codes (`pt-BR`,
-`zh-YUE`): a locale code is data, not a name. (Open question 1.)
+`zh-YUE`): a locale code is data, not a name (Open question 1).
 
 ### 4. Views
 

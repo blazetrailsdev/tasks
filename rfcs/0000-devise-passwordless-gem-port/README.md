@@ -114,7 +114,7 @@ spec/dummy_app_config/shared_source/all/spec/system/** (19 examples + shared_pas
   when the package loads, under the Rails names, before the engine's
   `devise_passwordless.routing` initializer calls `add_module`. The upstream
   TODO (`monkeypatch.rb:1-2`) says this should be a devise PR; trails keeps
-  devise faithful to 5.0.4 and does not fold it in. (Open question 1.)
+  devise faithful to 5.0.4 and does not fold it in (Open question 1).
 - **Conditional definitions in the concern body.**
   `magic_link_authenticatable.rb:15-30` defines `password_required?` /
   `password` only `unless instance_methods.include?(…)`. In a concern the
