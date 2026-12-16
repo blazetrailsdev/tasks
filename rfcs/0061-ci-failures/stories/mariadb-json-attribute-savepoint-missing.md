@@ -1,7 +1,7 @@
 ---
 title: "MariaDB: json-attribute.test.ts fails with SAVEPOINT active_record_1 does not exist"
-status: draft
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11488
+claim: "2026-12-16T00:50:03Z"
+assignee: "mariadb-json-attribute-savepoint-missing"
 blocked-by: null
 closed-reason: null
 ---

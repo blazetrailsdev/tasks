@@ -1,7 +1,7 @@
 ---
 title: "representations-proxy-session-options-skip-lost"
-status: draft
-updated: 2026-12-15
+status: closed
+updated: 2026-12-16
 rfc: "0298-activestorage"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the test drove the bare route set instead of the application, so no session middleware ran and Request#flash's default_session replaced the options; trails#11486 routes the test through the app and the test passes."
 ---
 
 ## Context

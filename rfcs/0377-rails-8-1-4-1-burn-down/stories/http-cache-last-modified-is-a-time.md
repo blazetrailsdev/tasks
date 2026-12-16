@@ -1,7 +1,7 @@
 ---
 title: "http-cache-last-modified-is-a-time"
-status: claimed
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11487
 claim: "2026-12-15T23:21:24Z"
 assignee: "http-cache-last-modified-is-a-time"
 blocked-by: null

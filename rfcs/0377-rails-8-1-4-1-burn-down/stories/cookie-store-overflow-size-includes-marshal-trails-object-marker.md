@@ -1,7 +1,7 @@
 ---
 title: "cookie-store-overflow-size-includes-marshal-trails-object-marker"
-status: ready
-updated: 2026-12-15
+status: blocked
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "operator decision: MarshalWithFallback.dump without markPlainObjects (Rails' bare Marshal.dump) makes every marshal-serialized plain object load as a ruby-compat Hash (reds message-verifier 'simple round tripping', message-encryptor 'signed round tripping'/'aead mode encryption'); the alternative, converting cookie session data to a Hash at write, is an arm Rails lacks. Needs a ruling on which side gives."
 closed-reason: null
 ---
 

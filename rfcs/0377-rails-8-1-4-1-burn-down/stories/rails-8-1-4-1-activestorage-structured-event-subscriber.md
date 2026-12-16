@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activestorage-structured-event-subscriber"
-status: draft
-updated: 2026-12-15
+status: closed
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: ported in trails#11486 as part of the burn-down story."
 ---
 
 ## Context
