@@ -32,14 +32,6 @@ and added app-generator tests that PR did not take on.
   `proxy:` block is commented out, the registry is `server: localhost:5555`,
   `dbc` passes `--include-password`, and `asset_path` is wrapped in
   `unless options.api?`. The commented redis image is `valkey/valkey:8`.
-- `vendor/rails/v8.1.4.1/railties/lib/rails/generators/test_unit/authentication/authentication_generator.rb`
-  added `create_controller_test_files` (`sessions_controller_test.rb`,
-  `passwords_controller_test.rb.tt`), `create_test_helper_files`
-  (`session_test_helper.rb.tt`) and `configure_test_helper`. Ours,
-  `packages/trailties/lib/generators/test-unit/authentication/authentication-generator.ts`,
-  has none of them. Its two changed tests in `authentication_generator_test.rb`
-  (`test_authentication_generator`, `..._with_api_flag`) keep their
-  `rails.tests.json` ledger rows under this story until these files ship.
 - `lib/trailties/test-unit/runner.ts`'s `run` shells out to vitest rather than
   porting `vendor/rails/v8.1.4.1/railties/lib/rails/test_unit/runner.rb`'s `run`.
 
@@ -56,7 +48,4 @@ and added app-generator tests that PR did not take on.
   `test_esbuild_without_yarn_installed` / `test_bun_without_bun_installed`.
   Also port `test_kamal_deploy_yml_excludes_asset_path_for_api_apps` from
   `api_app_generator_test.rb`.
-- Port the test-unit authentication generator's three new methods and their
-  templates as integration tests that pass in a generated app. Converge the two
-  ledgered authentication tests and delete their `rails.tests.json` rows.
 - Converge `runner.ts`'s `run` on `runner.rb`, or file why it cannot be.
