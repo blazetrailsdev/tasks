@@ -64,7 +64,7 @@ What neither covers is the rerun. `parity:changed` writes one `Result` (`{ tree,
 
 ### Part 2 — `parity:changed`
 
-1. **A recorded pass per unit.** `Result` is keyed by the unit `plan()` runs. Each entry records a pass or a failure, and the inputs it was measured against: the unit's own `lib`/`test`/`parity` trees, its mixin closure, `ruby-compat` and `activesupport`, `packages/parity`, the `parity.config.ts` files and `vendor/sources.lock.json`. Only a pass whose inputs are unchanged is skipped. `pre-push.ts` accepts a directory once every unit mapped to it has a valid pass. Story: `parity-changed-per-package-results`.
+1. **A recorded pass per unit.** `Result` is keyed by the unit `plan()` runs. Each entry records a pass or a failure, and the inputs it was measured against: the unit's own `lib`/`test`/`parity` trees, its mixin closure, `ruby-compat` and `activesupport`, `packages/parity`, the `parity.config.ts` files, `vendor/sources.lock.json` and `vendor/sources.ts`, and the runner scripts `scripts/ci/scoped-comparison.sh` and `scripts/ci/bg-gates.mjs`. Only a pass whose inputs are unchanged is skipped. The repo-wide `reasons` and `legacy` gates, which `steps()` attaches to the first unit, still run whenever any unit runs or is skipped. `pre-push.ts` accepts a directory once every unit mapped to it has a valid pass. Story: `parity-changed-per-package-results`.
 
 This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unless the new runner adopts the same rule.
 
@@ -100,9 +100,10 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 
 ## Open questions
 
-- Should a narrow topic that spans packages go to `docs/porting/<topic>.md`, or to the package `CLAUDE.md` of its main package? The Part 1 split story defaults to `docs/porting/`.
+None. Design Part 1 step 4 settles where a moved section goes.
 
 ## Changelog
 
 - 2026-12-16: initial RFC.
 - 2026-12-16: review round 1. Part 2 narrowed to per-unit results (the structural fix stays with RFC 0285; prior art from RFC 0380 cited). Part 1 gains a citation guard, a separate tombstone story, two move stories and a condense story, sized to reach 4,000 words. Comment-rule wording follows the rule's source. Open question resolved.
+- 2026-12-16: review round 2. Part 2 invalidation inputs completed; the comment-rule story cites `KEPT_TAG_NAMES` / `DIRECTIVE_RE`; the stale open question was removed.
