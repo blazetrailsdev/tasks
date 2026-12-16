@@ -16,4 +16,25 @@ while [ -L "$SELF" ]; do
   esac
 done
 HERE="$(cd "$(dirname "$SELF")/.." && pwd)"
-exec "$HERE/node_modules/.bin/tsx" "$HERE/src/cli.ts" "$@"
+ENTRY="$HERE/dist/main.js"
+# Every build lands in its own dist.<id>/ and is never rewritten; dist is a
+# symlink swapped by rename(2), so a caller that already loaded main.js keeps
+# importing its chunks from the same build. Builds sit at the root because the
+# bundle resolves node_modules/ and db/ from its real path's parent. Old builds
+# are pruned after a day.
+if [ ! -f "$ENTRY" ] || [ -n "$(find "$HERE/src" "$HERE/config" "$HERE/scripts" "$HERE/pnpm-lock.yaml" \
+  \( -name '*.ts' -o -name '*.mjs' -o -name '*.js' -o -name pnpm-lock.yaml \) -newer "$ENTRY" 2>/dev/null | head -n 1)" ]; then
+  id="$(date +%s).$$"
+  if ! "$HERE/node_modules/.bin/esbuild" "$HERE/src/main.ts" --bundle --splitting --platform=node \
+    --format=esm --packages=external --outdir="$HERE/dist.$id" --log-level=warning; then
+    rm -rf "$HERE/dist.$id"
+    echo "tasks: rebuilding dist/ failed; run \`pnpm install\` in $HERE and retry." >&2
+    exit 1
+  fi
+  # A pre-symlink checkout has dist/ as a real directory; rename cannot replace it.
+  [ -d "$HERE/dist" ] && [ ! -L "$HERE/dist" ] && rm -rf "$HERE/dist"
+  ln -s "dist.$id" "$HERE/dist.link.$$"
+  node -e 'require("fs").renameSync(process.argv[1], process.argv[2])' "$HERE/dist.link.$$" "$HERE/dist"
+  find "$HERE" -mindepth 1 -maxdepth 1 -type d -name 'dist.*' ! -name "dist.$id" -mtime +1 -exec rm -rf {} + 2>/dev/null
+fi
+exec node "$ENTRY" "$@"

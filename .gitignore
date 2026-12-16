@@ -8,3 +8,5 @@ events.json
 *.db-shm
 *.db-wal
 .rfcs-sync-sha
+/dist
+/dist.*
