@@ -4,7 +4,8 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-twitter-clone-full"
 cluster: null
-packages: []
+packages:
+  - "trailties"
 deps: []
 deps-rfc: []
 est-loc: 80

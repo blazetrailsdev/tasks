@@ -4,7 +4,10 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-twitter-clone-full"
 cluster: null
-packages: []
+packages:
+  - "activerecord-cli"
+  - "devise"
+  - "activestorage"
 deps:
   - devise-model-modules-have-no-public-types
 deps-rfc: []

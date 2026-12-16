@@ -1,14 +1,19 @@
 ---
 rfc: "0000-twitter-clone-full"
-title: "twitter-clone runs Devise with no workarounds"
+title: "twitter-clone: Devise with no workarounds, served through Vite with a Tailwind UI"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
 owner: "@deanmarano"
 packages:
+  - "actionpack"
+  - "actionview"
+  - "activerecord-cli"
+  - "activestorage"
   - "devise"
   - "trailties"
-  - "activerecord-cli"
+  - "vite-plugin-trails"
+  - "vite-trails"
 clusters: []
 ---
 
@@ -17,7 +22,7 @@ clusters: []
      swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
      `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
-# RFC — twitter-clone runs Devise with no workarounds
+# RFC — twitter-clone: Devise with no workarounds, served through Vite with a Tailwind UI
 
 ## Summary
 
@@ -26,7 +31,9 @@ every Devise module but `omniauthable`, set up by Devise's own generators. It
 is the first application to run `@blazetrails/devise` end to end, and it
 carries three workarounds in app code plus one documentation gap. This RFC
 collects the port gaps behind them, so the example becomes the plain Devise
-app a Rails developer would write. It builds on trails#11502 and stays `draft`
+app a Rails developer would write. It also makes twitter-clone the first
+example served by `@blazetrails/vite-plugin-trails`' in-process dev server,
+with a full HTML UI styled by Tailwind through Vite. It builds on trails#11502 and stays `draft`
 until that PR merges (see Rollout).
 
 ## Motivation
@@ -78,6 +85,22 @@ removes from `examples/twitter-clone`.
 - `devise-install-readme-flash-snippet-needs-await`: fix the install README's
   flash snippet (the documentation gap).
 
+### Vite and Tailwind
+
+twitter-clone boots through rackup's Node handler and serves no client assets;
+no example app uses `trailsPlugin({ server: true })`, which
+`trails new --dev-server=in-process` generates. Three stories, in order:
+
+- `twitter-clone-boots-through-vite-plugin-trails`: the in-process
+  `vite.config.ts`, `bin/trails vite:install`, the Vite tags in the layout and
+  a boot check.
+- `twitter-clone-tailwind-through-vite`: `bin/trails css:install:tailwind`.
+- `twitter-clone-tailwind-app-ui`: a full Tailwind UI (timeline with compose,
+  profiles with follow, likes, the Devise pages) over HTML forms, with the
+  JSON API unchanged.
+
+Each runs the generator or task an application would, and commits its output.
+
 ## Non-goals
 
 - **omniauthable:** needs an OmniAuth port, which is its own work.
@@ -106,6 +129,9 @@ removes from `examples/twitter-clone`.
    `devise-view-helpers-untyped-in-app-views`),
    `model-type-plugin-registers-gem-class-macros` (after
    `devise-model-modules-have-no-public-types`).
+3. `twitter-clone-boots-through-vite-plugin-trails`, then
+   `twitter-clone-tailwind-through-vite`, then `twitter-clone-tailwind-app-ui`
+   (independent of phases 1-2).
 
 ## Verification
 
@@ -115,6 +141,10 @@ Devise `declare` line or interface merge in `app/models/user.ts` or
 `app/controllers/application-controller.ts`, and no schema warm in
 `test/test-helper.ts`. Its suite stays green. `devise:install`'s README shows
 `<%= await notice %>`.
+
+`bin/trails server` boots twitter-clone through `DevServer`, a page's
+Tailwind classes resolve to rules in the served stylesheet, and compose,
+follow and like work from the HTML UI, each checked by a test.
 
 ## Open questions
 
@@ -129,3 +159,5 @@ package's macros, is settled in Design (`package.json` `trails.modelMacros`).
   `devise-per-mapping-helpers-untyped` out of the view-helpers story; flash
   reframed as a documentation gap; model-typing intermediate state and macro
   discovery decided; `est-loc` on every story.
+- 2026-12-16: add the Vite in-process boot and Tailwind UI stories; package
+  attribution on every story.
