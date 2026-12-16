@@ -124,9 +124,8 @@ generators_test.rb (4), generators/views_generator_test.rb (2), lazy_loading_tes
 - `Devise::Mailers::Helpers.include DeviseInvitable::Mailer` (`rails.rb:21-23`)
   is an include into a module after that module has been included by
   `Devise::Mailer`. That is the "method defined on a module after it is
-  included" case: the story either orders the include before `Devise::Mailer`
-  loads, or marks `Mailers::Helpers` reopenable (CLAUDE.md, "A reopenable
-  module"). Open question 1.
+  included" case: the story marks `Mailers::Helpers` reopenable (CLAUDE.md, "A reopenable module";
+  Open question 1).
 - `Devise::Models::Invitable` is a plain-object concern with `ClassMethods`,
   bound onto application models with `rbCallSuper` (open set of includers), as
   RFC 0273 § Design 3 does for devise's own model modules. Saves and
@@ -152,7 +151,7 @@ stubs become `vi.spyOn`.
   0273 Open question 2 ruled for devise.
 - **`lib/devise_invitable/migrator.rb` and the `upgrade` generators:** they
   migrate 2.x column-based invitations to 3.x tables; a trails app starts on
-  3.x. Proposed permanent (Open question 2).
+  3.x. Permanent (Open question 2).
 - **Capybara as a package:** not ported here; see § Design 4.
 
 ## Alternatives considered
@@ -179,15 +178,16 @@ tests (less permanent Mongoid-only rows) on the SQLite, PG and MariaDB lanes.
 
 ## Open questions
 
-1. **`Mailers::Helpers` late include.** Order the `DeviseInvitable::Mailer`
-   include before `Devise::Mailer` is defined, or mark
-   `Devise::Mailers::Helpers` reopenable. Recommendation: reopenable, since an
-   application's `Devise.parent_mailer` may load first, exactly the race the
-   upstream comment at `rails.rb:18-20` describes.
-2. **Migrator and upgrade generators.** Permanent rows, or port them for apps
-   migrating data from a Rails devise_invitable 2.x database. Recommendation:
-   permanent.
+All resolved by the operator on 2026-12-16:
+
+1. **`Mailers::Helpers` late include.** `Devise::Mailers::Helpers` is marked
+   reopenable (CLAUDE.md, "A reopenable module"), so `DeviseInvitable::Mailer`'s
+   members reach `Devise::Mailer` and any `Devise.parent_mailer` subclass that
+   loaded first. `devise-invitable-engine-and-mapping` carries it.
+2. **Migrator and upgrade generators.** Permanent unported-files rows;
+   `devise-invitable-parity-closeout` records them.
 
 ## Changelog
 
 - 2026-12-16: initial RFC
+- 2026-12-16: open questions resolved by the operator

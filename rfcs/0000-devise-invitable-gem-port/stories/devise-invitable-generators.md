@@ -22,8 +22,7 @@ closed-reason: null
 and `lib/generators/active_record/devise_invitable_install_generator.rb` with
 `templates/create_devise_invitations.rb`. Generator namespaces are kebab-case
 (`devise-invitable:install`). Precedent: `devise-generators`,
-`devise-views-generator`. The upgrade generators are a Non-goal pending Open
-question 2.
+`devise-views-generator`. The upgrade generators are permanent rows (RFC Open question 2).
 
 ## Acceptance criteria
 

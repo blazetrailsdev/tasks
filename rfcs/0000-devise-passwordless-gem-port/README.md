@@ -114,7 +114,7 @@ spec/dummy_app_config/shared_source/all/spec/system/** (19 examples + shared_pas
   when the package loads, under the Rails names, before the engine's
   `devise_passwordless.routing` initializer calls `add_module`. The upstream
   TODO (`monkeypatch.rb:1-2`) says this should be a devise PR; trails keeps
-  devise faithful to 5.0.4 and does not fold it in. Open question 1.
+  devise faithful to 5.0.4 and does not fold it in. (Open question 1.)
 - **Conditional definitions in the concern body.**
   `magic_link_authenticatable.rb:15-30` defines `password_required?` /
   `password` only `unless instance_methods.include?(…)`. In a concern the
@@ -173,14 +173,21 @@ non-8.0 overlay rows; no devise file credited from this package.
 
 ## Open questions
 
-1. **Monkeypatch shape.** Assign the replacement `addModule` /
-   `Mapping#routes` at package load (recommended, mirrors Ruby's reopen), or
-   mark the devise objects reopenable under RFC 0275. A static on a class is
-   not a module include, so plain assignment should be faithful; confirm.
-2. **Shared Ruby paths with devise.** Confirm `parity:api` can key two
-   sources whose files both live under `lib/devise/**` to two packages, or
-   whether the setup story must teach the extractor a per-source path prefix.
+All resolved on 2026-12-16:
+
+1. **Monkeypatch shape.** Resolved by the operator: the replacement
+   `Devise.add_module` and `Devise::Mapping#routes` are assigned onto
+   `Devise` / `Devise.Mapping.prototype` under their Rails names when the
+   package loads, before the engine's routing initializer runs. They are class
+   reopens, not module includes, so no reopenable marker is involved;
+   `devise-passwordless-monkeypatch` carries it.
+2. **Shared Ruby paths with devise.** Not a policy question: whether
+   `parity:api` keys `lib/devise/**` from two sources to two packages is a
+   fact `devise-passwordless-package-setup` checks (its acceptance criteria
+   require `parity:api --package devise` to be unchanged). If it fails, that
+   story teaches the extractor a per-source path prefix.
 
 ## Changelog
 
 - 2026-12-16: initial RFC
+- 2026-12-16: open questions resolved by the operator

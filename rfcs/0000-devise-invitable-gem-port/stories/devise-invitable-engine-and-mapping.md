@@ -23,12 +23,16 @@ closed-reason: null
 (`:14-16`), the mailer include (`:21-23`), and the `after_initialize`
 prepends of `DeviseInvitable::Mapping` / `ParameterSanitizer` (`:25-28`).
 Plus `mapping.rb` (13), `parameter_sanitizer.rb` (38),
-`controllers/helpers.rb` (25). Open question 1 decides the mailer include.
+`controllers/helpers.rb` (25). RFC Open question 1: `Devise::Mailers::Helpers` is marked reopenable for the mailer include.
 
 ## Acceptance criteria
 
 - [ ] `DeviseInvitable::Engine` is a trailties `Engine` subclass with the three
       initializers in Rails' order.
+- [ ] `Devise::Mailers::Helpers` carries `[reopenable]: true` with a
+      `@noRailsEquivalent PERMANENT` receipt citing CLAUDE.md, "A reopenable
+      module"; `DeviseInvitable::Mailer`'s members are defined with
+      `rbModDefineMethod` and reach a `Devise::Mailer` loaded before the engine.
 - [ ] Mapping and ParameterSanitizer are `prepend()`ed, never copied onto a
       carrier; their `super` reaches devise's methods.
 - [ ] `test/functional/controller_helpers_test.rb` (10) and

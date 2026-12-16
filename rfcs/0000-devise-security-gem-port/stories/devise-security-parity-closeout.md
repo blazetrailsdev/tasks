@@ -28,4 +28,6 @@ Final story; waits for the `0273-devise-gem-port` RFC to close.
 ## Acceptance criteria
 
 - [ ] `parity:api` and `parity:test` at 100% for `devise-security`.
-- [ ] Mongoid files recorded as permanent unported-files rows.
+- [ ] Mongoid files recorded as permanent unported-files rows, and the
+      skipped `:session_non_transferable` registration recorded (RFC Open
+      question 3).

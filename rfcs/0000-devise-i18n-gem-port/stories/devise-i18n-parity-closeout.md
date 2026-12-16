@@ -23,4 +23,5 @@ Final story; waits for the `0273-devise-gem-port` RFC to close.
 ## Acceptance criteria
 
 - [ ] `parity:api` and `parity:test` at 100% for `devise-i18n`.
-- [ ] simple_form templates recorded per Open question 2.
+- [ ] simple_form templates and `SimpleFormForGenerator` recorded as permanent
+      unported-files rows (RFC Open question 2).

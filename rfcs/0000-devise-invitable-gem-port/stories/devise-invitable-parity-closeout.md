@@ -31,5 +31,4 @@ numbers are measured against a finished devise.
 
 - [ ] `pnpm parity:api --package devise-invitable` and `parity:test` at 100%
       of the compared surface.
-- [ ] Mongoid files (and, per Open question 2, `migrator.rb` and the upgrade
-      generators) recorded as permanent unported-files rows.
+- [ ] Mongoid files, `migrator.rb` and the upgrade generators (Open question 2) recorded as permanent unported-files rows.

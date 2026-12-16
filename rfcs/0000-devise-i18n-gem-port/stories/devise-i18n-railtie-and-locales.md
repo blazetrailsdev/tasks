@@ -19,8 +19,8 @@ closed-reason: null
 ## Context
 
 `lib/devise-i18n/railtie.rb:14-34`: the `devise-i18n` initializer,
-`self.add`, `self.pattern_from`. `rails/locales/*.yml` (72). RFC § Design 3,
-Open question 1. LOC counts the railtie and converter only; generated locale
+`self.add`, `self.pattern_from`. `rails/locales/*.yml` (72). RFC § Design 3 and
+Open question 1: `.ts` modules. LOC counts the railtie and converter only; generated locale
 modules are data.
 
 ## Acceptance criteria

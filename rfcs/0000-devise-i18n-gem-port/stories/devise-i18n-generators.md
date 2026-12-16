@@ -22,7 +22,7 @@ closed-reason: null
 `views_generator.rb` (105: `SharedViewsGenerator` `:48`, `FormForGenerator`
 `:60`, `SimpleFormForGenerator` `:67`, `MailerViewsGenerator` `:79`,
 `ViewsGenerator` `:92`). Namespaces `devise:i18n:locale`, `devise:i18n:views`.
-`SimpleFormForGenerator` follows Open question 2.
+`SimpleFormForGenerator` is a permanent row (RFC Open question 2).
 
 ## Acceptance criteria
 

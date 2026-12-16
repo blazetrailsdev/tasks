@@ -9,6 +9,7 @@ packages:
   - devise-security
   - devise
   - activemodel
+  - rails-email-validator
 clusters:
   - security-setup
   - security-models
@@ -33,7 +34,8 @@ Port devise-security 0.18.0 (`https://github.com/devise-security/devise-security
 tag `v0.18.0`, SHA `29ac90938436471498353328b61ee82d3e946341`, latest release on
 2026-12-16; the gem was `devise_security_extension` until it was renamed) to a
 new published package, `@blazetrails/devise-security`, at 100% `parity:api` and
-`parity:test`. It adds eight Devise modules for enterprise password and session
+`parity:test`. Upstream adds eight Devise modules (the port registers seven;
+Open question 3) for enterprise password and session
 policy: `:password_expirable`, `:secure_validatable` (with
 `PasswordComplexityValidator`), `:password_archivable` (password history),
 `:session_limitable`, `:session_non_transferable`, `:expirable` (inactive
@@ -107,9 +109,8 @@ test_install_generator.rb (1), controllers/* (3+9+11+3), integration/* (2+2+3)
   ported `Devise.add_module`. `:session_non_transferable` points at
   `devise-security/models/session_non_transferable`, which does not exist in
   `v0.18.0` (`ls lib/devise-security/models/`); Ruby's `autoload` fails only
-  when the constant is referenced. The port registers the module and ports no
-  model file; enabling it raises Ruby's `LoadError`-equivalent when the
-  constant is read. Open question 3.
+  when the constant is referenced. The port does not register it
+  (Open question 3).
 - **`Patches.apply` runs in `to_prepare`** (`rails.rb:9-17`), including
   `ControllerCaptcha` / `ControllerSecurityQuestion` into devise's
   controllers when the matching `Devise.*` flag is set. These are includes into
@@ -124,7 +125,8 @@ test_install_generator.rb (1), controllers/* (3+9+11+3), integration/* (2+2+3)
   (`models/secure_validatable.rb:60-65`), and `Devise.email_validation`
   defaults to `true` (`lib/devise-security.rb:36-37`). The gem does not ship
   the validator; its test app requires `rails_email_validator`
-  (`test/dummy/config/initializers/devise.rb:3`). Open question 1.
+  (`test/dummy/config/initializers/devise.rb:3`), which this RFC ports
+  (Open question 1).
 - **Captcha.** `valid_captcha_if_defined?` (`controllers/helpers.rb:31-33`)
   calls `valid_captcha?` only `if defined?`, and the controller tests define
   it as a singleton method (`test/controllers/test_captcha_controller.rb:26`).
@@ -152,7 +154,7 @@ test_install_generator.rb (1), controllers/* (3+9+11+3), integration/* (2+2+3)
 
 ## Rollout
 
-1. Setup — `vendor-devise-security-source`, `devise-security-package-setup`
+1. Setup — `vendor-devise-security-source`, `devise-security-package-setup`, `rails-email-validator-gem-port`
 2. Core — `devise-security-config-add-module-and-compatibility`, `devise-security-password-complexity-and-secure-validatable`, `devise-security-password-expirable-and-archivable`, `devise-security-session-limitable-and-expirable`, `devise-security-paranoid-verification-and-security-questionable`
 3. Web — `devise-security-engine-helpers-routes-and-patches`, `devise-security-controllers-views-and-locales`
 4. Tooling — `devise-security-install-generator`
@@ -165,16 +167,22 @@ matching all 144 upstream tests (142 in `test_*.rb` plus `i18n_test.rb`), Mongoi
 
 ## Open questions
 
-1. **`EmailValidator`.** Port `rails_email_validator` as its own small package
-   (a vendored source and a story), require an app to supply one, or default
-   `Devise.email_validation` the Rails way and leave the validator to the app.
-   Recommendation: port `rails_email_validator`; its tests run on the default.
-2. **Order against devise_invitable.** Both gems append to `Devise.ALL`; if an
-   app enables both, module order follows `require` order. No action unless a
-   test depends on it.
-3. **`session_non_transferable` without a model file.** Keep the dangling
-   `add_module` registration (recommended, faithful) or skip it.
+All resolved on 2026-12-16:
+
+1. **`EmailValidator`.** Resolved by the operator: port `rails_email_validator`
+   0.1.4 (`https://github.com/phatworx/rails_email_validator`, tag `v0.1.4`,
+   73 lines in `lib/rails_email_validator.rb`, 6 specs) as
+   `@blazetrails/rails-email-validator`, filed in this RFC as
+   `rails-email-validator-gem-port`. `Devise.email_validation` keeps its
+   upstream default of `true`.
+2. **Order against devise_invitable.** No action: both gems append to
+   `Devise.ALL` in load order, as in Ruby.
+3. **`session_non_transferable` without a model file.** Resolved by the
+   operator: skip it. The port does not register `:session_non_transferable`;
+   `lib/devise-security.rb:108` is the one unported line, receipted at the
+   registration site and recorded by `devise-security-parity-closeout`.
 
 ## Changelog
 
 - 2026-12-16: initial RFC
+- 2026-12-16: open questions resolved by the operator

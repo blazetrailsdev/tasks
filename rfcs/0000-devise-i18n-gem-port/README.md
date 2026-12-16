@@ -9,6 +9,7 @@ packages:
   - devise-i18n
   - devise
   - i18n
+  - vitest-matchers
 clusters:
   - devise-i18n-setup
   - devise-i18n-locales
@@ -101,7 +102,7 @@ format the devise port settled on, `.ts` modules loaded by the awaited boot
 step (devise's `en.ts`, and `devise-locale-loads-through-engine-config-locales-path`),
 under `rails/locales/<locale>.ts` so the glob keeps its shape with the
 extension changed. Locale file names keep their locale codes (`pt-BR`,
-`zh-YUE`): a locale code is data, not a name. Open question 1.
+`zh-YUE`): a locale code is data, not a name. (Open question 1.)
 
 ### 4. Views
 
@@ -116,7 +117,7 @@ devise-i18n replaces devise's views at render time; the port keeps that order.
 - **devise-i18n-views:** obsolete, merged into this gem.
 - **simple_form templates** (`lib/generators/devise/templates/simple_form_for/**`)
   and `SimpleFormForGenerator`: simple_form is not ported. Permanent rows
-  unless a simple_form port lands (Open question 2).
+  (Open question 2).
 - **localeapp / appraisal tooling** in the gem's dev setup.
 
 ## Alternatives considered
@@ -124,14 +125,14 @@ devise-i18n replaces devise's views at render time; the port keeps that order.
 - **Fold the locales into `@blazetrails/devise`.** Rejected: separate gem,
   separate version, and apps opt in by installing it.
 - **Ship YAML verbatim.** Faithful to the bytes but not to how trails engines
-  load locales today; see Open question 1.
+  load locales today (Open question 1).
 
 ## Rollout
 
 1. Setup — `vendor-devise-i18n-source`, `devise-i18n-package-setup`
 2. Core — `devise-i18n-railtie-and-locales`, `devise-i18n-engine-views-and-helper`
 3. Tooling — `devise-i18n-generators`
-4. Tests and close — `devise-i18n-specs`, `devise-i18n-parity-closeout`
+4. Tests and close — `devise-i18n-specs`, `devise-i18n-views-spec-omniauth-arm`, `devise-i18n-parity-closeout`
 
 ## Verification
 
@@ -142,21 +143,23 @@ subset of `en`.
 
 ## Open questions
 
-1. **Locale format.** `.ts` modules (recommended; one loader, matches devise)
-   or `.yml` verbatim, which would need the i18n backend's YAML path for
-   engine locales. Converting 72 files is mechanical and should be generated,
-   not hand-written.
-2. **simple_form.** Permanent rows now, or a story waiting on a simple_form
-   port. Recommendation: permanent rows; reopen if simple_form is ported.
-3. **i18n-spec matchers.** `locale_files_spec.rb` uses the `i18n-spec` gem's
-   shared example `'a valid locale file'` and `be_a_subset_of` matcher. Port
-   them as test support in `packages/devise-i18n/test/support` (recommended)
-   or as `@blazetrails/vitest-matchers` matchers.
-4. **OmniAuth in the fake app.** `spec/support/fake_app.rb` mounts
-   `OmniAuth::Builder` with `:twitter`; devise's `devise-omniauth` story is
-   blocked. The fake app drops that middleware until it unblocks, and the
-   views spec's OmniAuth link arm follows `devise-omniauth`.
+All resolved by the operator on 2026-12-16:
+
+1. **Locale format.** `.ts` modules, generated from the YAML by a script,
+   loaded through the same path as devise's `en.ts`.
+   `devise-i18n-railtie-and-locales` carries it.
+2. **simple_form.** Permanent unported-files rows for
+   `lib/generators/devise/templates/simple_form_for/**` and
+   `SimpleFormForGenerator`, reopened only if simple_form is ever ported.
+3. **i18n-spec matchers.** `'a valid locale file'` and `be_a_subset_of` are
+   ported into `@blazetrails/vitest-matchers`, so other locale-shipping
+   packages (devise_invitable, devise-security) can use them.
+4. **OmniAuth in the fake app.** The fake app omits `OmniAuth::Builder` for
+   now. The OmniAuth-dependent arm of `views_spec.rb` is its own story,
+   `devise-i18n-views-spec-omniauth-arm`, which waits on devise's
+   `devise-omniauth`; the close-out does not wait for it.
 
 ## Changelog
 
 - 2026-12-16: initial RFC
+- 2026-12-16: open questions resolved by the operator

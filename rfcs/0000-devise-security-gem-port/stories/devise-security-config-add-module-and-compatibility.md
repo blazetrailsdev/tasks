@@ -27,6 +27,8 @@ question 3.
 ## Acceptance criteria
 
 - [ ] Accessors on `Devise` under camelCased Rails names with Rails' defaults.
-- [ ] All eight modules registered in Rails' order.
+- [ ] The seven modules with a model file registered in Rails' order;
+      `:session_non_transferable` (`:108`) is not registered and carries a
+      `@missingRailsCall` receipt at that site (RFC Open question 3).
 - [ ] `test/test_compatibility.rb` (2) and
       `test/test_database_authenticatable_patch.rb` (8) ported and passing.

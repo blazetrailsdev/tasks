@@ -5,7 +5,7 @@ updated: 2026-12-16
 rfc: "0000-devise-security-gem-port"
 cluster: security-models
 packages: ["devise-security"]
-deps: ["devise-security-config-add-module-and-compatibility"]
+deps: ["devise-security-config-add-module-and-compatibility", "rails-email-validator-gem-port"]
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -19,9 +19,8 @@ closed-reason: null
 ## Context
 
 `validators/password_complexity_validator.rb` (62),
-`models/secure_validatable.rb` (159). The email arm needs an
-`EmailValidator` (RFC Open question 1); if that is not settled when this
-story starts, file the validator as its own story and block on it.
+`models/secure_validatable.rb` (159). The email arm uses `EmailValidator` from
+`@blazetrails/rails-email-validator` (RFC Open question 1).
 
 ## Acceptance criteria
 
