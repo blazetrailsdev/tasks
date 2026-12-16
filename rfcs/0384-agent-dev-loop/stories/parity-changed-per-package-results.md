@@ -2,7 +2,7 @@
 title: "parity:changed records a pass per unit and skips an unchanged pass"
 status: ready
 updated: 2026-12-16
-rfc: "0000-agent-dev-loop"
+rfc: "0384-agent-dev-loop"
 cluster: parity-changed-speed
 packages: [parity]
 deps: []

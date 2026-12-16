@@ -2,7 +2,7 @@
 title: "git commit hooks: measure each part, then cut the largest"
 status: ready
 updated: 2026-12-16
-rfc: "0000-agent-dev-loop"
+rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead
 packages: [scripts]
 deps: []

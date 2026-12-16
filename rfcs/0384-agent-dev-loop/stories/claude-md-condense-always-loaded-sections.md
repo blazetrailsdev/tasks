@@ -2,7 +2,7 @@
 title: "Condense the always-loaded sections of root CLAUDE.md"
 status: ready
 updated: 2026-12-16
-rfc: "0000-agent-dev-loop"
+rfc: "0384-agent-dev-loop"
 cluster: claude-md-slim
 packages: [scripts]
 deps:
