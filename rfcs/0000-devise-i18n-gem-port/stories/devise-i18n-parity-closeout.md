@@ -1,0 +1,27 @@
+---
+title: "devise-i18n: parity close-out and permanent rows"
+status: draft
+updated: 2026-12-16
+rfc: "0000-devise-i18n-gem-port"
+cluster: devise-i18n-tests
+packages: ["devise-i18n"]
+deps: ["devise-i18n-specs", "devise-i18n-generators"]
+deps-rfc: ["0273-devise-gem-port"]
+est-loc: 60
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Final story; waits for the `0273-devise-gem-port` RFC to close.
+
+## Acceptance criteria
+
+- [ ] `parity:api` and `parity:test` at 100% for `devise-i18n`.
+- [ ] simple_form templates and `SimpleFormForGenerator` recorded as permanent
+      unported-files rows (RFC Open question 2).
