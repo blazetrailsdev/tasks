@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-invitable-gem-port"
 cluster: invitable-setup
-packages: []
+packages: ["devise-invitable"]
 deps: ["vendor-devise-invitable-source"]
 deps-rfc: []
 est-loc: 250

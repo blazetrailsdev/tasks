@@ -136,7 +136,7 @@ devise-i18n replaces devise's views at render time; the port keeps that order.
 ## Verification
 
 `pnpm parity:api --package devise-i18n` at 100%; `parity:test` matching all
-`locale_loading_spec` and `views_spec` examples, and the 144 generated
+`locale_loading_spec` and `views_spec` examples, and the 141 generated (2 per locale, less the 3 locales `IGNORED_AS_VALID_LOCALES` excludes from the validity example, `spec/locale_files_spec.rb:3-7`)
 `locale_files_spec` examples; every one of the 72 locales loads and is a
 subset of `en`.
 

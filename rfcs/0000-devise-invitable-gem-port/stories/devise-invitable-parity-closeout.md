@@ -4,10 +4,11 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-invitable-gem-port"
 cluster: invitable-tests
-packages: []
+packages: ["devise-invitable"]
 deps:
   [
-    "devise-invitable-model-tests",
+    "devise-invitable-invitable-model-test",
+    "devise-invitable-separate-invitations-and-models-tests",
     "devise-invitable-integration-and-functional-tests",
     "devise-invitable-generators",
   ]

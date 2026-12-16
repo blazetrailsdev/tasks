@@ -169,7 +169,7 @@ stubs become `vi.spyOn`.
 2. Core — `devise-invitable-config-and-add-module`, `devise-invitable-invitation-records`, `devise-invitable-models`
 3. Web — `devise-invitable-engine-and-mapping`, `devise-invitable-controllers`, `devise-invitable-mailer-delivery-and-job`, `devise-invitable-views-and-locales`
 4. Tooling — `devise-invitable-generators`
-5. Tests and close — `devise-invitable-test-rails-app`, `devise-invitable-model-tests`, `devise-invitable-integration-and-functional-tests`, `devise-invitable-parity-closeout`
+5. Tests and close — `devise-invitable-test-rails-app`, `devise-invitable-invitable-model-test`, `devise-invitable-separate-invitations-and-models-tests`, `devise-invitable-integration-and-functional-tests`, `devise-invitable-parity-closeout`
 
 ## Verification
 

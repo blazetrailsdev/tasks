@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-i18n-gem-port"
 cluster: devise-i18n-generators
-packages: []
+packages: ["devise-i18n"]
 deps: ["devise-i18n-railtie-and-locales", "devise-i18n-engine-views-and-helper"]
 deps-rfc: []
 est-loc: 250

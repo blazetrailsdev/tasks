@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-security-gem-port"
 cluster: security-tests
-packages: []
+packages: ["devise-security"]
 deps:
   [
     "devise-security-controller-and-integration-tests",

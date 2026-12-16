@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-passwordless-gem-port"
 cluster: passwordless-setup
-packages: []
+packages: ["devise-passwordless"]
 deps: []
 deps-rfc: []
 est-loc: 60

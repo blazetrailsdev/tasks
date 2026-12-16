@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-16
 rfc: "0000-devise-passwordless-gem-port"
 cluster: passwordless-tests
-packages: []
-deps: ["devise-passwordless-dummy-app-and-system-specs", "devise-passwordless-install-generator"]
+packages: ["devise-passwordless"]
+deps: ["devise-passwordless-system-specs", "devise-passwordless-install-generator"]
 deps-rfc: ["0273-devise-gem-port"]
 est-loc: 80
 priority: null

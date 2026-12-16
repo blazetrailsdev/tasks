@@ -1,10 +1,10 @@
 ---
-title: "devise_invitable: port Invitation, AcceptanceToken, Inviter and Migrator-free models/authenticatable"
+title: "devise_invitable: port Invitation, AcceptanceToken, Inviter and models/authenticatable"
 status: draft
 updated: 2026-12-16
 rfc: "0000-devise-invitable-gem-port"
 cluster: invitable-models
-packages: []
+packages: ["devise-invitable"]
 deps: ["devise-invitable-config-and-add-module"]
 deps-rfc: []
 est-loc: 450

@@ -163,7 +163,7 @@ Vitest"). Timecop calls become Vitest fake timers or `travel_to`.
 2. Core — `devise-passwordless-monkeypatch`, `devise-passwordless-tokenizers`, `devise-passwordless-model-strategy-and-hook`
 3. Web — `devise-passwordless-engine-and-routing`, `devise-passwordless-controllers-and-mailer`
 4. Tooling — `devise-passwordless-install-generator`
-5. Tests and close — `devise-passwordless-dummy-app-and-system-specs`, `devise-passwordless-parity-closeout`
+5. Tests and close — `devise-passwordless-dummy-app`, `devise-passwordless-system-specs`, `devise-passwordless-parity-closeout`
 
 ## Verification
 

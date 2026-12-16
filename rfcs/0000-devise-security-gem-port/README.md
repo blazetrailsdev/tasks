@@ -54,7 +54,7 @@ Devise cannot express today. Measured on 2026-12-16 from a shallow clone of
 | `app/views/devise/**`            | 2 ERB | `password_expired/show`, `paranoid_verification_code/show`        |
 | `config/locales/*.yml`           |    18 | `en.yml` plus 17 translations                                     |
 | `lib/generators/**`              |    78 | install generator + initializer template                          |
-| `test/**` (excl. `test/dummy`)   | 2,186 | 140 tests across 17 files                                         |
+| `test/**` (excl. `test/dummy`)   | 2,186 | 144 tests across 18 files                                         |
 | `test/dummy/**`                  | 1,024 | fixture app incl. Mongoid shims                                   |
 
 **Prior art.** `grep -rli "devise.security\|security_extension\|password_expirable\|session_limitable" rfcs/ archive/`
@@ -161,7 +161,7 @@ test_install_generator.rb (1), controllers/* (3+9+11+3), integration/* (2+2+3)
 ## Verification
 
 `pnpm parity:api --package devise-security` at 100% and `parity:test`
-matching all 140 upstream tests, Mongoid rows permanent.
+matching all 144 upstream tests (142 in `test_*.rb` plus `i18n_test.rb`), Mongoid rows permanent.
 
 ## Open questions
 
