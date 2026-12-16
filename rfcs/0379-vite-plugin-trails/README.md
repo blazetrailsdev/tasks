@@ -7,8 +7,12 @@ updated: 2026-12-13
 owner: "@deanmarano"
 packages:
   - "vite-plugin-trails"
+  - "zeitwerk"
+  - "ruby-compat"
+  - "trailties"
 clusters:
   - "packages"
+  - "graph"
 ---
 
 # RFC 0379 — vite-plugin-trails
