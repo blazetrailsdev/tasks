@@ -5,7 +5,7 @@ status: draft
 created: 2026-12-16
 updated: 2026-12-16
 owner: "@deanmarano"
-packages: []
+packages: [parity]
 clusters:
   - claude-md-slim
   - parity-changed-speed
