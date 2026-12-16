@@ -4,7 +4,7 @@ status: ready
 updated: 2026-12-16
 rfc: "0000-agent-dev-loop"
 cluster: claude-md-slim
-packages: []
+packages: [scripts]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -17,10 +17,14 @@ blocked-by: null
 
 ## Context
 
-44 lines of the root `CLAUDE.md` are provenance ("Ruled by the operator on <date>", "(trails#N)", "operator decision"); they carry no instruction.
+44 lines of the root `CLAUDE.md` record provenance rather than instruction: "Ruled by the operator on <date>" (32 times), "(trails#N)", "operator decision" and similar.
 
 ## Acceptance criteria
 
 - [ ] `grep -nE "Ruled by|ruled by the operator|operator ruling" CLAUDE.md` is empty.
-- [ ] Any date or PR worth keeping is moved to `docs/claude-md-decision-history.md` under the section it belongs to.
-- [ ] No rule text changes meaning.
+- [ ] A date or PR worth keeping moves to `docs/claude-md-decision-history.md`, under the section it belongs to.
+- [ ] No rule's instruction changes.
+
+## Notes
+
+Docs only, so it is exempt from the LOC ceiling.

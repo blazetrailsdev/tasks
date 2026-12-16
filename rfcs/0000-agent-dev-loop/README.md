@@ -5,7 +5,7 @@ status: draft
 created: 2026-12-16
 updated: 2026-12-16
 owner: "@deanmarano"
-packages: [parity]
+packages: [parity, scripts]
 clusters:
   - claude-md-slim
   - parity-changed-speed
@@ -23,7 +23,7 @@ clusters:
 Two fixes to the agent dev loop, both measured over the 250 most recent merged trails PRs with an agent session (trailmap audits `dev-tooling-time` and `claude-md`, 2026-12-16):
 
 - **Part 1 — CLAUDE.md.** The root `CLAUDE.md` is 2,206 lines (18,623 words, about 25k tokens), loaded whole by every session. Cut it to the rules every session needs (≤ 4,000 words), move narrow rulings to topic docs, delete ruling provenance and "Moved to" tombstones, and fix the comment-rule contradiction.
-- **Part 2 — `parity:changed`.** A wide change makes `pnpm parity:changed`, which the pre-push hook requires, take about 20 minutes, because `scripts/ci/scoped-comparison.sh` redoes the whole-repo Ruby extraction and several repo-wide gates once per package. Let one run take a set of packages and extract once.
+- **Part 2 — `parity:changed`.** A rerun of `pnpm parity:changed`, which the pre-push hook requires, re-measures every changed package even when only one changed since the last pass. Record a pass per unit, with explicit invalidation, so that a rerun measures only what changed. The structural rewrite of the path belongs to RFC 0285, not to this RFC.
 
 ## Motivation
 
@@ -37,61 +37,72 @@ Two fixes to the agent dev loop, both measured over the 250 most recent merged t
 
 ### Part 2 — `parity:changed`
 
-Asked to push a 45-package change, an agent answered: "The pre-push hook refuses the push until that check has run on all 45 packages … within about 20 minutes." Across the 250 sessions, `parity:changed` took 18.7h (987 runs, median 46s, p90 142s), and `parity:class-paths:check` had a median of 108s per run.
+Asked to push a 45-package change, an agent answered: "The pre-push hook refuses the push until that check has run on all 45 packages … within about 20 minutes." Across the 250 sessions, `parity:changed` took 18.7h (987 runs, median 46s, p90 142s). Part of that sample predates trails#11423.
 
-- `steps()` (`packages/parity/lib/changed.ts:103-117`) calls `scripts/ci/scoped-comparison.sh <pkg>` once per changed package, serially. CI's Scoped comparison job does the same (`.github/workflows/ci.yml:2739-2745`), so CI pays this too.
-- Within one call, gates already run concurrently through `scripts/ci/bg-gates.mjs`, and the whole-repo `unscoped` gates already run only on the first call (`COMPARISON_UNSCOPED_RAN`, `scoped-comparison.sh:113`). The waste is in the per-package spec, which repeats whole-repo work on every call:
-  - `ruby-api`: `API_COMPARE_FORCE=1 ruby extract-ruby-api.rb`, a forced re-extraction;
-  - `ruby-tests`: `extract-ruby-tests.rb`;
-  - `inlined`: `lint-inlined-from.ts`, which takes no `--package`;
-  - `class-paths`: `class-paths.ts --check --package $pkg`;
-  - `privates-manifest` and the `rails-private` eslint pass.
-- A scoped run narrows `LIB_PATHS_JSON` / `TEST_PATHS_JSON` to one package (`scoped-comparison.sh:55-58`), and `rails-api.json` then holds only that package (`changed.ts` comment on `steps`). So the extraction cannot simply be shared across calls as written. It has to be done over the union of packages.
-- The pre-push check (`packages/parity/lib/pre-push.ts`, `unmeasured`) compares each package's `lib`/`test`/`parity` tree objects with the single tree the last run recorded. A rerun after fixing one package therefore re-measures every changed package.
+Prior work owns most of this problem:
+
+- RFC 0380 `parity-changed-slowdown-is-explained` (done, trails#11423) measured the per-package cost and partly fixed `class-paths`. It also tried sharing one whole Ruby extraction between packages and dropped the idea: every gate then parses a 55 MB manifest, and thor went from 14.5s to about 21.5s.
+- RFC 0285 `parity-check-changed-scopes-in-process` (ready, under a draft RFC) replaces `changed.ts` → `scoped-comparison.sh` with a one-process runner that computes the closure from a fact index and re-extracts only the affected shards. Its baseline stories (`parity-baseline-wall-time-and-memory`) own the per-gate measurement of a wide run.
+
+What neither covers is the rerun. `parity:changed` writes one `Result` (`{ tree, failed }`), and `pre-push.ts` `unmeasured` compares each `packages/<dir>` with that one tree. So an agent that fixes one package re-measures every changed package, often several times per session (about 4 runs per session in the sample).
 
 ## Design
 
 ### Part 1 — CLAUDE.md
 
-1. **One comment rule.** Replace `:472` and the `:58` clause with one bullet in the workflow list, worded from what `no-freeform-comments` actually allows.
+1. **One comment rule.** Replace `:472` and the `:58` clause with one bullet in the workflow list. The bullet names every kind of comment `packages/parity/eslint/no-freeform-comments.mjs` keeps (the repo JSDoc flags and their reasons, plus tool directives such as `eslint-*`, `@ts-*`, `boundary:`, `PERMANENT-SKIP:` and `BLOCKED:`), and the trees `eslint.config.mjs` exempts.
 2. **No provenance.** Delete every ruling and PR-history sentence. Anything worth keeping moves to `docs/claude-md-decision-history.md`.
-3. **No tombstones.** Delete the 33 pointer sections and rewrite the citations to the file each section now lives in. A guard test (registered in `pnpm guards`) asserts that every `<file>.md, "Heading"` citation resolves, so a later move never needs a tombstone.
-4. **Topic split.** Move each narrow section verbatim into `docs/porting/<topic>.md`, or into the package `CLAUDE.md` when it concerns one package, and rewrite its citations.
-5. **Target shape (≤ 4,000 words).** Fidelity is the job (~500 words); the Ruby idiom tables; one Workflow list; Tasks (ownership table and verbs); Before you open the PR (one line per step, linking `docs/parity-gates.md`); and an Index with one link per topic doc.
+3. **Citation guard, then no tombstones.** First add a guard test, registered in `pnpm guards`, that every `<file>.md, "Heading"` or `§ "Heading"` citation in the repo resolves; at `7ab5d2a92d` there are 827 citations. Then delete the 33 pointer sections, after confirming that any rule text below a pointer is present in its target, and rewrite the citations.
+4. **Topic split.** Move each mechanism or scoping section verbatim. A section cited only from one package goes to that package's `CLAUDE.md`; every other section goes to `docs/porting/<topic>.md`.
+5. **Condense what stays.** Moving sections alone leaves about 9,900 words, because the always-loaded sections are themselves long: Fidelity 2,719 words, Working in this repo 1,540, Before you open the PR 812, Conventions 671. Condense them:
+   - Fidelity: the idiom tables (~1,540 words) plus ~500 words of prose;
+   - Workflow: one list of ~700 words, with the Task-state table kept;
+   - Before you open the PR: one line per step, ~250 words;
+   - Index: ~300 words.
+
+   That totals about 3,800 words. Rewording is allowed here; dropping a rule is not, and the PR maps each old bullet to its new line.
 
 ### Part 2 — `parity:changed`
 
-1. **A scoped run takes a package set.** `scoped-comparison.sh` accepts several packages. It narrows the path JSONs to their union, runs `ruby-api`, `ruby-tests`, `privates-manifest`, `inlined` and one `class-paths --check` once over that union, and then runs the per-package gates for each package in the same `bg-gates` spec. `parity:changed` and CI's Scoped comparison job each make one call.
-2. **Per-package results.** `parity:changed` records the tree object it measured for each package. A package whose `lib`/`test`/`parity` objects still match is skipped (`--force` overrides), and `pre-push.ts` reads the per-package map.
+1. **A recorded pass per unit.** `Result` is keyed by the unit `plan()` runs. Each entry records a pass or a failure, and the inputs it was measured against: the unit's own `lib`/`test`/`parity` trees, its mixin closure, `ruby-compat` and `activesupport`, `packages/parity`, the `parity.config.ts` files and `vendor/sources.lock.json`. Only a pass whose inputs are unchanged is skipped. `pre-push.ts` accepts a directory once every unit mapped to it has a valid pass. Story: `parity-changed-per-package-results`.
+
+This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unless the new runner adopts the same rule.
 
 ## Non-goals
 
-- **Changing any rule's substance.** Part 1 moves, dedupes and deletes provenance; no ruling changes meaning.
+- **Dropping or changing a rule.** Part 1 moves, condenses and deletes provenance. Every instruction survives, possibly reworded (Design step 5).
 - **Slimming the package CLAUDE.md files.** They load only when a session works in that package; revisit after Part 1 lands.
-- **Changing which gates run.** Part 2 removes repeated work; every gate a scoped run applies today still applies to every changed package.
+- **Restructuring `parity:changed`.** RFC 0285 owns that. Part 2 changes only what a rerun skips.
 
 ## Alternatives considered
 
-- **Keep tombstones and delete only provenance.** This leaves 33 sections that carry no instruction, and every later move adds more.
-- **Cite sections by URL.** URLs break on moves; a heading plus a resolving guard is checkable.
-- **Fall back to an unscoped compare past N packages.** There is no unscoped gate stack to fall back to: CI itself loops scoped runs, and `parity:changed --full` adds only the unscoped `parity:api` compare.
-- **Run scoped calls in a process pool.** Gates within a call already run concurrently, and concurrent calls would race on the shared manifests (`rails-api.json`) and add load to an already contended host.
+- **Keep the tombstones and delete only the provenance.** That leaves 33 sections that carry no instruction, and every later move adds more.
+- **Cite sections by URL.** URLs break when a file moves; a heading plus a resolving guard is checkable.
+- **Move sections verbatim without condensing.** That stops at about 9,900 words, since the always-loaded sections are the bulk.
+- **One `scoped-comparison.sh` call over a package set.** The shared artifacts (`ts-api.json`, `api-comparison*.json`, `call-mismatches*.json`) are not package-named, and `scopeOf`, `class-paths` and `scopeMismatch` assume one package. RFC 0380 also measured a shared whole extraction as slower per gate (thor 14.5s → about 21.5s). RFC 0285's in-process runner is the structural fix.
+- **Fall back to CI's unscoped `rails-comparison` stack past N packages.** It exists (51 gates), but costs about 818s cold, more than most scoped runs it would replace.
 
 ## Rollout
 
-1. Part 1, docs only, independent: `claude-md-one-comment-rule`, `claude-md-drop-ruling-provenance`.
-2. Part 1: `claude-md-citations-resolve-guard-and-drop-tombstones`, then `claude-md-split-narrow-sections-into-topic-docs`, which moves headings the guard checks.
-3. Part 2, independent of Part 1: `scoped-comparison-takes-a-package-set` and `parity-changed-per-package-results`, then `parity-changed-hoists-repo-wide-steps` (once on the package-set path: `class-paths`, `inlined`, privates).
+1. Part 1, docs only, independent of each other: `claude-md-one-comment-rule`, `claude-md-drop-ruling-provenance`, and `claude-md-citation-guard` (code).
+2. `claude-md-drop-tombstones`, after the guard.
+3. `claude-md-move-porting-mechanism-sections` and `claude-md-move-scope-and-runtime-sections`, after the tombstones.
+4. `claude-md-condense-always-loaded-sections`, last.
+5. Part 2, independent of Part 1: `parity-changed-per-package-results`.
 
 ## Verification
 
 - `wc -w CLAUDE.md` ≤ 4,000 (from 18,623).
 - `grep -cE "Ruled by|ruled by the operator|^Moved to|^Ratified in" CLAUDE.md` = 0.
-- The citation guard is green.
-- In a re-run of the `claude-md` audit, `no-freeform-comments` fires in under 10% of sessions (from 34%).
-- A 45-package change completes `parity:changed` in under 5 minutes on the dev host (from about 20), and CI's Scoped comparison step gets faster by a comparable amount on a wide PR.
-- In a re-run of the `dev-tooling-time` audit, total `parity:changed` wall time is ≤ 6h (from 18.7h).
+- The citation guard is green in `pnpm guards`.
+- In a re-run of the `claude-md` audit over the next 250 merged-PR sessions, `no-freeform-comments` fires in under 10% of sessions (from 34%).
+- Rerunning `parity:changed` after editing one of three changed packages measures only that package's unit.
 
 ## Open questions
 
 - Should a narrow topic that spans packages go to `docs/porting/<topic>.md`, or to the package `CLAUDE.md` of its main package? The Part 1 split story defaults to `docs/porting/`.
+
+## Changelog
+
+- 2026-12-16: initial RFC.
+- 2026-12-16: review round 1. Part 2 narrowed to per-unit results (the structural fix stays with RFC 0285; prior art from RFC 0380 cited). Part 1 gains a citation guard, a separate tombstone story, two move stories and a condense story, sized to reach 4,000 words. Comment-rule wording follows the rule's source. Open question resolved.
