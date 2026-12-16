@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-parse5-deep-tree-walks-overflow-stack"
-status: draft
+status: done
 updated: 2026-12-16
 rfc: "0330-nokogiri"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11495
 claim: null
 assignee: null
 blocked-by: null

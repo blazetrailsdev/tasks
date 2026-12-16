@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-activerecord-only-columns-and-base-tests"
-status: claimed
+status: in-progress
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11497
 claim: "2026-12-16T14:57:32Z"
 assignee: "mapper-ports-deprecated-positional-options-hash"
 blocked-by: null

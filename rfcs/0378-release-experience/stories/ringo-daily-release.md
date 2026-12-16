@@ -1,7 +1,7 @@
 ---
 title: "ringo starts a trails release every day at 18:00 America/New_York"
-status: claimed
-updated: 2026-12-15
+status: blocked
+updated: 2026-12-16
 rfc: "0378-release-experience"
 cluster: ringo-runner
 packages: [scripts]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-15T22:40:46Z"
 assignee: "ringo-daily-release"
-blocked-by: null
+blocked-by: "waiting on operator go-ahead for daily releases; implementation on local btwebooks branch ringo-daily-release (b7f0695)"
 closed-reason: null
 ---
 
