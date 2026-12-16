@@ -1,0 +1,36 @@
+---
+title: "devise-install-readme-flash-snippet-needs-await"
+status: draft
+updated: 2026-12-16
+rfc: "0309-devise"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`devise:install`'s README (`packages/devise/lib/generators/templates/README`,
+step 3) tells the user to add
+
+    <p class="notice"><%= notice %></p>
+    <p class="alert"><%= alert %></p>
+
+to the layout. In trails `addFlashTypes` defines `notice` / `alert` as async
+getters (`packages/actionpack/lib/action-controller/metal/flash.ts:47-56`),
+so that snippet renders `[object Promise]`. The working spelling is
+`<%= await notice %>` (`examples/twitter-clone/app/views/layouts/application.html.tse`).
+Upstream: `vendor/devise/v5.0.4/lib/generators/templates/README`.
+
+## Acceptance criteria
+
+- The README snippet is the spelling that renders the flash in trails, and a
+  generator test pins it.
