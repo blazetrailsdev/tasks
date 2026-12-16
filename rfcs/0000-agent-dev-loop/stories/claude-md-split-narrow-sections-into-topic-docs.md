@@ -2,7 +2,7 @@
 title: "Move narrow CLAUDE.md sections into topic docs"
 status: ready
 updated: 2026-12-16
-rfc: "0000-slim-root-claude-md"
+rfc: "0000-agent-dev-loop"
 cluster: claude-md-slim
 packages: []
 deps: [claude-md-citations-resolve-guard-and-drop-tombstones]

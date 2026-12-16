@@ -2,7 +2,7 @@
 title: "Guard CLAUDE.md citations and drop Moved-to tombstones"
 status: ready
 updated: 2026-12-16
-rfc: "0000-slim-root-claude-md"
+rfc: "0000-agent-dev-loop"
 cluster: claude-md-slim
 packages: []
 deps: []
