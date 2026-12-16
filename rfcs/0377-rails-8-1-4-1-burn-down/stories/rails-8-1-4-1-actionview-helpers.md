@@ -334,6 +334,14 @@ Changed:
 
 - `UrlHelperTest > current page with not get verb`
 
+### `actionpack/controller/render_test.rb` (moved from `rails-8-1-4-1-actionview-other`, trails#11487)
+
+TS: `actionpack/controller/render.test.ts`
+
+Changed:
+
+- `RenderTest > line offset with annotations enabled`: `"1"` becomes `"2"` (`render_test.rb:1533-1545`). The new value comes from `erb.rb#call`'s preamble, which is `<!-- BEGIN #{template.short_identifier}\n-->` in v8.1.4.1 (`template/handlers/erb.rb:89`), so it converges with that body here.
+
 ## Acceptance criteria
 
 - [ ] `helpers.rb` re-verified against v8.1.4.1, then `pnpm tsx packages/parity/lib/api-compare/body-pins.ts --pin helpers.rb --package actionview`.
