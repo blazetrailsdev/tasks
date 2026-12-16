@@ -5,7 +5,8 @@ updated: 2026-12-16
 rfc: "0297-activerecord-cli"
 cluster: null
 packages: []
-deps: []
+deps:
+  - devise-model-modules-have-no-public-types
 deps-rfc: []
 est-loc: null
 priority: null
