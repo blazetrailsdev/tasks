@@ -2,12 +2,13 @@
 title: "test-env-leaves-schema-cache-cold-for-sync-new"
 status: draft
 updated: 2026-12-16
-rfc: "0357-trailties"
+rfc: "0000-twitter-clone-full"
 cluster: null
-packages: []
+packages:
+  - "trailties"
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

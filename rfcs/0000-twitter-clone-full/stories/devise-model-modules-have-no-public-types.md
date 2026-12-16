@@ -2,12 +2,13 @@
 title: "devise-model-modules-have-no-public-types"
 status: draft
 updated: 2026-12-16
-rfc: "0309-devise"
+rfc: "0000-twitter-clone-full"
 cluster: null
-packages: []
+packages:
+  - "devise"
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -39,5 +40,9 @@ Devise's own test app gets them from a test-only `DeviseModel` interface
   interfaces an application model can merge (as `Included<>` / `Extended<>`
   do elsewhere), and the test app uses them instead of its private
   `DeviseModel`.
-- The hand-written declarations in `examples/twitter-clone/app/models/user.ts`
-  are removed.
+- In `examples/twitter-clone/app/models/user.ts`, the hand-written
+  `declare static devise` line is removed (typed by the first criterion), and
+  the instance `declare` lines are replaced by an interface merge naming the
+  exported module interfaces (`interface User extends Devise.Models.Confirmable,
+Devise.Models.Lockable {}`). `model-type-plugin-registers-gem-class-macros`
+  removes that merge.

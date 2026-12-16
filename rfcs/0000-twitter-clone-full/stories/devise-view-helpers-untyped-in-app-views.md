@@ -1,0 +1,46 @@
+---
+title: "devise-view-helpers-untyped-in-app-views"
+status: draft
+updated: 2026-12-16
+rfc: "0000-twitter-clone-full"
+cluster: null
+packages:
+  - "devise"
+deps: []
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`examples/twitter-clone` (trails#11502) runs `devise:views` and builds with
+`trails build --no-check`. With type checking on, the generated
+`app/views/devise/**` fail with ~93 errors, all from helpers and constants the
+view type environment does not know:
+
+- `DeviseHelper` / `Devise::Controllers::Helpers` helper methods `resource`,
+  `resourceName`, `resourceClass`, `deviseMapping`, `controllerName`, and the
+  `minimumPasswordLength` ivar the registrations controller sets (TS2349 "not
+  callable" / TS2339 on `View`).
+- `Devise::Controllers::UrlHelpers` (`packages/devise/lib/controllers/url-helpers.ts`):
+  `registrationPath`, `sessionPath`, `passwordPath`, `confirmationPath`,
+  `unlockPath`, the `new*Path` helpers, `omniauthAuthorizePath`.
+- Constants the templates name (`ActiveSupport`, `I18n`, `OmniAuth` in
+  `shared/_links.html.tse`), typed as possibly undefined.
+
+These are fixed names, not generated per mapping. The per-mapping helpers
+(`currentUser`, `isUserSignedIn`, ...) are `devise-per-mapping-helpers-untyped`.
+
+## Acceptance criteria
+
+- `bin/trails generate devise:views` in an app, then `bin/trails build` with
+  type checking, reports no error from `app/views/devise/**` that names a
+  helper or constant listed above.
+- A test in `packages/devise` type-checks a generated view against the view
+  type environment and fails without the change.
