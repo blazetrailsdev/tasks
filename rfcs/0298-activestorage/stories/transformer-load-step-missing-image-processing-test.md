@@ -1,6 +1,6 @@
 ---
 title: "Test the transformer load step with @blazetrails/image-processing missing"
-status: draft
+status: closed
 updated: 2026-12-16
 rfc: "0298-activestorage"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the test landed in trails#11486 (test/transformers/load-steps.trails.test.ts)."
 ---
 
 ## Context

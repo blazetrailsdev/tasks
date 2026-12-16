@@ -1,6 +1,6 @@
 ---
 title: "process-action-payload-runtime-keys-are-camelcase"
-status: draft
+status: closed
 updated: 2026-12-16
 rfc: "0291-actionpack"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the snake_case runtime keys are the notification payload's own (action_controller/structured_event_subscriber.rb:110-112), deliberately converged in trails#7509; reviewed on trails#11487."
 ---
 
 ## Context

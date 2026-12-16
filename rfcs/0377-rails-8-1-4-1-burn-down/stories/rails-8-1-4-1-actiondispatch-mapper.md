@@ -1,6 +1,6 @@
 ---
 title: "Burn down actiondispatch (routing/mapper.rb) from rails v8.0.5.2 to v8.1.4.1"
-status: claimed
+status: in-progress
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 900
 priority: null
-pr: null
+pr: trails#11489
 claim: "2026-12-16T00:01:09Z"
 assignee: "cookie-store-overflow-size-includes-marshal-trails-object-marker"
 blocked-by: null
