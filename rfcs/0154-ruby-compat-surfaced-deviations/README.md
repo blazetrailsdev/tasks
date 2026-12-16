@@ -1,9 +1,9 @@
 ---
 rfc: "0154-ruby-compat-surfaced-deviations"
 title: "ruby-compat surfaced deviations — the MRI port's standing convergence bucket"
-status: active
+status: closed
 created: 2026-09-17
-updated: 2026-09-17
+updated: 2026-12-16
 owner: "@deanmarano"
 packages:
   - scripts

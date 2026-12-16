@@ -1,6 +1,6 @@
 ---
 title: "Burn down activerecord (relation-and-query) from rails v8.0.5.2 to v8.1.4.1"
-status: ready
+status: claimed
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
@@ -9,11 +9,11 @@ deps-rfc: []
 est-loc: 2590
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-16T16:32:50Z"
+assignee: "rails-8-1-4-1-activerecord-relation-and-query"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 ## Context

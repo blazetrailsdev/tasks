@@ -1,7 +1,7 @@
 ---
 title: "AR and ActiveJob source-location readers call Thread.each_caller_location"
-status: claimed
-updated: 2026-12-14
+status: draft
+updated: 2026-12-16
 rfc: "0296-activerecord"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: 1
 pr: null
-claim: "2026-12-14T20:45:34Z"
-assignee: "thread-each-caller-location"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

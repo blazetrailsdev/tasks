@@ -1,9 +1,9 @@
 ---
 rfc: "0286-zeitwerk-native-js-vite-ssr-plugin"
 title: "Zeitwerk feels native in JS: trails as a Vite SSR plugin, one import graph, bundler-driven reload"
-status: active
+status: closed
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-16
 owner: "@deanmarano"
 packages:
   - trailties
