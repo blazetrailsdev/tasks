@@ -1,7 +1,7 @@
 ---
 title: "tasks-validate-0296-duplicates-0123-story-ids"
-status: in-progress
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
