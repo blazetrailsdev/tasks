@@ -2,7 +2,7 @@
 title: "devise-view-helpers-untyped-in-app-views"
 status: draft
 updated: 2026-12-16
-rfc: "0309-devise"
+rfc: "0000-twitter-clone-full"
 cluster: null
 packages: []
 deps: []

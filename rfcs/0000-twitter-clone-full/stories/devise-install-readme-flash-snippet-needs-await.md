@@ -2,7 +2,7 @@
 title: "devise-install-readme-flash-snippet-needs-await"
 status: draft
 updated: 2026-12-16
-rfc: "0309-devise"
+rfc: "0000-twitter-clone-full"
 cluster: null
 packages: []
 deps: []
