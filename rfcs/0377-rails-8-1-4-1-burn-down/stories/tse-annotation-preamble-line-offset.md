@@ -1,0 +1,47 @@
+---
+title: "tse-annotation-preamble-line-offset"
+status: draft
+updated: 2026-12-16
+rfc: "0377-rails-8-1-4-1-burn-down"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Rails v8.1.4.1 changed the annotation preamble in `ERB#call` to
+`@output_buffer.safe_append='<!-- BEGIN #{template.short_identifier}\n-->';`
+(`vendor/rails/v8.1.4.1/actionview/lib/action_view/template/handlers/erb.rb:89`).
+The literal newline adds a line to the compiled Ruby that `compile`'s
+`module_eval` offset does not account for, so an error on template line 1 is
+reported as line 2. `RenderTest > line offset with annotations enabled`
+(`vendor/rails/v8.1.4.1/actionview/test/actionpack/controller/render_test.rb:1533-1545`)
+went from `"1"` to `"2"`.
+
+trails emits the same preamble text (`packages/actionview/lib/template/handlers/tse.ts`,
+`packages/trails-tsc/lib/plugins/tse.ts`), but `@blazetrails/tse-compiler`'s
+`emitJs` (`packages/tse-compiler/lib/emit-js.ts`, `push`) records a source-map
+line mapping for every template node, so the preamble's line never shifts the
+reported template line, and the TS twin
+(`packages/actionview/test/actionpack/controller/render.test.ts:1463-1471`)
+still asserts `"1"`. The row stays in `vendor/rails/bump-ledger/rails.tests.json`.
+
+Converging means shifting the emitter's `srcLine` mappings by the preamble's
+line count when annotations are on, making a backtrace name the wrong template
+line as Rails 8.1 does. This needs an operator ruling: converge (shift the
+mapping), or ratify the source-mapped line as permanent.
+
+## Acceptance criteria
+
+- [ ] Operator ruling recorded (in `packages/actionview/CLAUDE.md` if ratified).
+- [ ] Either the emitter shifts annotated mappings and the test asserts `"2"`, or the test carries the ratified receipt.
+- [ ] The `line offset with annotations enabled` row is gone from `rails.tests.json`.
