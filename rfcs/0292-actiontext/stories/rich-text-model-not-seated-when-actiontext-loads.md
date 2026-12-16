@@ -1,6 +1,6 @@
 ---
 title: "rich-text-model-not-seated-when-actiontext-loads"
-status: draft
+status: ready
 updated: 2026-12-15
 rfc: "0292-actiontext"
 cluster: null

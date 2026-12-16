@@ -1,6 +1,6 @@
 ---
 title: "Burn down activestorage from rails v8.0.5.2 to v8.1.4.1"
-status: claimed
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activestorage"]
@@ -8,7 +8,7 @@ deps: []
 deps-rfc: []
 est-loc: 1845
 priority: null
-pr: null
+pr: trails#11486
 claim: "2026-12-15T22:42:52Z"
 assignee: "rails-8-1-4-1-activestorage"
 blocked-by: null

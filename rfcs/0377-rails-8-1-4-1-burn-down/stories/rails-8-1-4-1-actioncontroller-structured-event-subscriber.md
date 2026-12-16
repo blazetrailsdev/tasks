@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-actioncontroller-structured-event-subscriber"
-status: ready
+status: claimed
 updated: 2026-12-15
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-15T23:21:24Z"
+assignee: "http-cache-last-modified-is-a-time"
 blocked-by: null
 closed-reason: null
 ---
