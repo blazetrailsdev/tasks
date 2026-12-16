@@ -1,0 +1,32 @@
+---
+title: "devise-security: port lib/devise-security.rb, Compatibility and the DatabaseAuthenticatable patch"
+status: draft
+updated: 2026-12-16
+rfc: "0000-devise-security-gem-port"
+cluster: security-models
+packages: []
+deps: ["devise-security-package-setup"]
+deps-rfc: []
+est-loc: 250
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`lib/devise-security.rb` (118): `mattr_accessor`s with defaults (`:15-90`),
+autoloads (`:96-99`), the eight `add_module` calls (`:104-111`).
+`models/compatibility.rb` (15) + `compatibility/active_record_patch.rb` (41),
+`models/database_authenticatable_patch.rb` (36). RFC § Design 3, Open
+question 3.
+
+## Acceptance criteria
+
+- [ ] Accessors on `Devise` under camelCased Rails names with Rails' defaults.
+- [ ] All eight modules registered in Rails' order.
+- [ ] `test/test_compatibility.rb` (2) and
+      `test/test_database_authenticatable_patch.rb` (8) ported and passing.

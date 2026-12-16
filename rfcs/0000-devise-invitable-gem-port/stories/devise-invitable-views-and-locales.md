@@ -1,0 +1,32 @@
+---
+title: "devise_invitable: ship views as .tse and locales as .ts modules"
+status: draft
+updated: 2026-12-16
+rfc: "0000-devise-invitable-gem-port"
+cluster: invitable-controllers-mailer
+packages: []
+deps: ["devise-invitable-package-setup"]
+deps-rfc: []
+est-loc: 300
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`app/views/devise/invitations/{new,edit}.html.erb`,
+`app/views/devise/mailer/invitation_instructions.{html,text}.erb` and
+`config/locales/*.yml` (20 files). Precedent: devise's views
+(`packages/devise/app/views/devise/**/*.html.tse`) and locale
+(`packages/devise/lib/config/locales/en.ts`, loaded through the engine's
+`config/locales` path per `devise-locale-loads-through-engine-config-locales-path`).
+
+## Acceptance criteria
+
+- [ ] Four templates ported as `.tse`, file names kebab-cased.
+- [ ] All 20 locale files shipped as `.ts` modules and loaded through the
+      engine's `config/locales` path; keys unchanged.

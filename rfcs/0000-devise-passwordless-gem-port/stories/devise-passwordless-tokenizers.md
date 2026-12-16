@@ -1,0 +1,33 @@
+---
+title: "devise-passwordless: port the passwordless module, LoginToken and both tokenizers"
+status: draft
+updated: 2026-12-16
+rfc: "0000-devise-passwordless-gem-port"
+cluster: passwordless-core
+packages: []
+deps: ["devise-passwordless-package-setup"]
+deps-rfc: []
+est-loc: 300
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`lib/devise/passwordless.rb` (44: `deprecator`, `secret_key`,
+`check_filter_parameters`, `FILTER_PARAMS_WARNING`),
+`passwordless/login_token.rb` (12),
+`tokenizers/message_encryptor_tokenizer.rb` (66),
+`tokenizers/signed_global_id_tokenizer.rb` (20). RFC § Design 4.
+
+## Acceptance criteria
+
+- [ ] All four ported; tokens round-trip through `MessageEncryptor` /
+      `SignedGlobalID` and raise `InvalidTokenError` / `ExpiredTokenError` as
+      upstream.
+- [ ] `spec/devise/passwordless_spec.rb` (7) and both tokenizer specs (10, 8)
+      ported and passing.
