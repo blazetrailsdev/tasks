@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-activerecord-sqlite3-perform-query-and-cast-type"
-status: claimed
+status: in-progress
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11503
 claim: "2026-12-16T16:24:49Z"
 assignee: "rails-8-1-4-1-activerecord-base-tests-remaining"
 blocked-by: null
