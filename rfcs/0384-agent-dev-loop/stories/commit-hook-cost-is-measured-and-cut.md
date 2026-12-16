@@ -1,6 +1,6 @@
 ---
 title: "git commit hooks: measure each part, then cut the largest"
-status: ready
+status: claimed
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-16T20:37:59Z"
+assignee: "claude-md-drop-tombstones"
 blocked-by: null
 ---
 
