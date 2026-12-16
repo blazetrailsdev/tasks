@@ -1,7 +1,7 @@
 ---
 title: "Port AbstractMysqlAdapter v8.1 additions the bump ledger does not track"
-status: in-progress
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []

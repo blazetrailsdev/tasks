@@ -1,6 +1,6 @@
 ---
 title: "Burn down actiontext from rails v8.0.5.2 to v8.1.4.1"
-status: ready
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["actiontext"]
@@ -8,12 +8,12 @@ deps: []
 deps-rfc: []
 est-loc: 695
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11495
+claim: "2026-12-16T13:20:49Z"
+assignee: "rails-8-1-4-1-actiontext"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 ## Context

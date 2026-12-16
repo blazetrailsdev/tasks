@@ -1,6 +1,6 @@
 ---
 title: "mapper-ports-deprecated-positional-options-hash"
-status: draft
+status: ready
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null

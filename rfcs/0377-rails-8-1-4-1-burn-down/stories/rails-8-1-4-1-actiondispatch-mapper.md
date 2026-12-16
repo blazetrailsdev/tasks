@@ -1,6 +1,6 @@
 ---
 title: "Burn down actiondispatch (routing/mapper.rb) from rails v8.0.5.2 to v8.1.4.1"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down

@@ -1,6 +1,6 @@
 ---
 title: "mapper-applicable-actions-for-reads-default-actions"
-status: draft
+status: in-progress
 updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11494
+claim: "2026-12-16T13:29:03Z"
+assignee: "mapper-applicable-actions-for-reads-default-actions"
 blocked-by: null
 closed-reason: null
 ---

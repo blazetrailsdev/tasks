@@ -1,7 +1,7 @@
 ---
 title: "Call cli_args and multi_statements_enabled? without casts"
-status: in-progress
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []

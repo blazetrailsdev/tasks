@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activejob-structured-event-subscriber"
 status: ready
-updated: 2026-12-15
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []

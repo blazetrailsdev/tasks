@@ -1,7 +1,7 @@
 ---
 title: "Converge CollectionProxy insert/upsert to Rails 8.1 (reset + unpersisted deprecation) and port 12 InsertAllTest cases"
-status: in-progress
-updated: 2026-12-15
+status: done
+updated: 2026-12-16
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []

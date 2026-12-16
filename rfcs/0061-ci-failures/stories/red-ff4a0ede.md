@@ -1,6 +1,6 @@
 ---
 title: "Action Pack Tests failing on main @ff4a0ede"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
