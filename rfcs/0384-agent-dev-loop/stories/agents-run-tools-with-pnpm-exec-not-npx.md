@@ -1,6 +1,6 @@
 ---
 title: "Agents run workspace tools with pnpm exec, never npx"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead

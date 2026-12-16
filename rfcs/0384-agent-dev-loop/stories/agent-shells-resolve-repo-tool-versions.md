@@ -1,6 +1,6 @@
 ---
 title: "Every agent shell resolves the repo pinned node and pnpm"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead

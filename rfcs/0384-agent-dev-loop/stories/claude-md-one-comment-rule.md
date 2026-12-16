@@ -1,6 +1,6 @@
 ---
 title: "State one comment rule in root CLAUDE.md"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: claude-md-slim

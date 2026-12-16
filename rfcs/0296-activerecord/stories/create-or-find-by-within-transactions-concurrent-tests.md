@@ -1,6 +1,6 @@
 ---
 title: "create-or-find-by-within-transactions-concurrent-tests"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0296-activerecord"
 cluster: null

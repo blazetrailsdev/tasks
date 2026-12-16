@@ -1,6 +1,6 @@
 ---
 title: "Active Record PostgreSQL Tests (2) failing on main @944fc4fb"
-status: ready
+status: in-progress
 updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11510
+claim: "2026-12-16T19:34:00Z"
+assignee: "red-944fc4fb"
 blocked-by: null
 closed-reason: null
 ---

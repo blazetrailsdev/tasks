@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: trails#11509
+pr: tasks#441
 claim: "2026-12-16T18:20:25Z"
 assignee: "agent-shells-resolve-repo-tool-versions"
 blocked-by: null

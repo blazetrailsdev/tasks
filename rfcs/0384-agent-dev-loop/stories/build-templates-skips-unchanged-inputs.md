@@ -1,6 +1,6 @@
 ---
 title: "pnpm build skips template steps whose inputs are unchanged"
-status: in-progress
+status: done
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead
