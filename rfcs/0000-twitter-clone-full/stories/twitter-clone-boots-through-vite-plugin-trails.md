@@ -40,8 +40,18 @@ The client side is `vite_ruby`'s: `bin/trails vite:install`
 layout renders `viteClientTag` / `viteJavascriptTag`
 (`packages/vite-trails/lib/tag-helpers.ts`).
 
+`vite:install` and the `css:install:*` tasks come from
+`@blazetrails/vite-trails`' engine, which adds its `lib/tasks` to an app's
+rake paths (`packages/vite-trails/lib/engine.ts:23-24`). twitter-clone depends
+on neither `@blazetrails/vite-trails` nor `@blazetrails/vite-assets`, so
+`bin/trails -T` lists no `vite:` or `css:` task there today (`examples/chat`,
+which depends on both, lists them).
+
 ## Acceptance criteria
 
+- `examples/twitter-clone/package.json` depends on `@blazetrails/vite-trails`
+  and `@blazetrails/vite-assets`, and `bin/trails -T` lists `vite:install` and
+  `css:install:tailwind`.
 - `examples/twitter-clone/vite.config.ts` is what `trails new
 --dev-server=in-process` generates, keeping the example's `test` block, and
   `bin/trails vite:install` has been run in the example (its output
