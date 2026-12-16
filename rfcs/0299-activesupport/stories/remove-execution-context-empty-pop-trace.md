@@ -31,6 +31,9 @@ turning true after a non-nestable `push` (`railtie.rb:68`, an `on_load` hook), o
 `completeBang` in a different `IsolatedExecutionState` context, where `record` builds a
 fresh `Record`. A trace shows the popping caller, not which route it took. It did not reproduce locally in 22 runs.
 
+If an async `to_complete` hook runs before the pop, the trace shows the awaiting
+callers (`at async ...`), not the `completeBang` frame itself; read it from those.
+
 ## Acceptance criteria
 
 - When a nightly logs "ExecutionContext::Record#pop on an empty stack", find the caller
