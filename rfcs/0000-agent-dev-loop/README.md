@@ -1,6 +1,6 @@
 ---
 rfc: "0000-agent-dev-loop"
-title: "Agent dev loop: slim CLAUDE.md and fast parity:changed"
+title: "Agent dev loop: slim CLAUDE.md, fast parity:changed, less tool overhead"
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
@@ -9,6 +9,7 @@ packages: [parity, scripts]
 clusters:
   - claude-md-slim
   - parity-changed-speed
+  - local-tool-overhead
 ---
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
@@ -16,14 +17,15 @@ clusters:
      swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
      `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
-# RFC — Agent dev loop: slim CLAUDE.md and fast parity:changed
+# RFC — Agent dev loop: slim CLAUDE.md, fast parity:changed, less tool overhead
 
 ## Summary
 
-Two fixes to the agent dev loop, both measured over the 250 most recent merged trails PRs with an agent session (trailmap audits `dev-tooling-time` and `claude-md`, 2026-12-16):
+Three fixes to the agent dev loop, both measured over the 250 most recent merged trails PRs with an agent session (trailmap audits `dev-tooling-time` and `claude-md`, 2026-12-16):
 
 - **Part 1 — CLAUDE.md.** The root `CLAUDE.md` is 2,206 lines (18,623 words, about 25k tokens), loaded whole by every session. Cut it to the rules every session needs (≤ 4,000 words), move narrow rulings to topic docs, delete ruling provenance and "Moved to" tombstones, and fix the comment-rule contradiction.
 - **Part 2 — `parity:changed`.** A rerun of `pnpm parity:changed`, which the pre-push hook requires, re-measures every changed package even when only one changed since the last pass. Record a pass per unit, with explicit invalidation, so that a rerun measures only what changed. The structural rewrite of the path belongs to RFC 0285, not to this RFC.
+- **Part 3 — local tool overhead.** Agents spent about 253h of Bash wall time across the sample. Four tools have a fixed cost per call that dominates: vitest (50h), `pnpm build` (20h), the `tasks` CLI (15h) and `git commit` hooks (11h). Cut each one's per-call overhead.
 
 ## Motivation
 
@@ -45,6 +47,19 @@ Prior work owns most of this problem:
 - RFC 0285 `parity-check-changed-scopes-in-process` (ready, under a draft RFC) replaces `changed.ts` → `scoped-comparison.sh` with a one-process runner that computes the closure from a fact index and re-extracts only the affected shards. Its baseline stories (`parity-baseline-wall-time-and-memory`) own the per-gate measurement of a wide run.
 
 What neither covers is the rerun. `parity:changed` writes one `Result` (`{ tree, failed }`), and `pre-push.ts` `unmeasured` compares each `packages/<dir>` with that one tree. So an agent that fixes one package re-measures every changed package, often several times per session (about 4 runs per session in the sample).
+
+### Part 3 — local tool overhead
+
+Measured per call at `7ab5d2a92d` (trailmap audit `dev-tooling-time`):
+
+| Tool         | sample total       | median | fixed cost found                                                                                                                                                                                 |
+| ------------ | ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `vitest run` | 50.1h / 3,818 runs | 26s    | A one-file ruby-compat run takes about 20s, of which about 10s is transform and 4.5s setup, because `otherSetupFiles` loads ActiveRecord, nokogiri and mail setup for every `other`-project file |
+| `pnpm build` | 20.3h / 1,102      | 54s    | `build-templates.mjs` reruns all 16 steps on an unchanged tree (13.4s)                                                                                                                           |
+| `tasks`      | 15.3h / 2,033      | 6.1s   | `bin/tasks` transpiles `src/cli.ts` with tsx on every call (5.6s; 7.0s through `pnpm`)                                                                                                           |
+| `git commit` | 11.1h / 1,811      | 10.5s  | lint-staged plus the `parity staged` arms; which part dominates is unmeasured                                                                                                                    |
+
+These wall times include contention: load average was 22–38 during measurement, and the same vitest command ranged from 21s to 55s.
 
 ## Design
 
@@ -68,11 +83,20 @@ What neither covers is the rerun. `parity:changed` writes one `Result` (`{ tree,
 
 This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unless the new runner adopts the same rule.
 
+### Part 3 — local tool overhead
+
+1. **Template steps skip unchanged inputs** (`build-templates-skips-unchanged-inputs`): a content-hash cache over each step's declared inputs. This completes the cache that RFC 0380's concurrency story left open.
+2. **Light vitest setup for runtime packages** (`vitest-runtime-packages-skip-heavy-setup`): map each heavy setup file to the packages that need it, and stop applying it to the others.
+3. **A tasks CLI without per-call transpile** (`tasks-cli-starts-without-tsx-transpile`): a prebuilt entry or native type stripping, in the tasks repo.
+4. **Measure the commit hooks, then cut** (`commit-hook-cost-is-measured-and-cut`): time each part, then fix the largest without letting a generated file go stale.
+
 ## Non-goals
 
 - **Dropping or changing a rule.** Part 1 moves, condenses and deletes provenance. Every instruction survives, possibly reworded (Design step 5).
 - **Slimming the package CLAUDE.md files.** They load only when a session works in that package; revisit after Part 1 lands.
 - **Restructuring `parity:changed`.** RFC 0285 owns that. Part 2 changes only what a rerun skips.
+- **Manifest query commands to replace ad-hoc python.** The audit found the 26.5h of `python3` calls are mostly file edits, not queries. Lookups are covered by RFC 0285 `parity-explain-absorbs-rails-find`.
+- **Host concurrency limits.** Agent spawning lives in btwhooks, outside trails and tasks. Part 3 reduces the load at its source instead.
 
 ## Alternatives considered
 
@@ -89,6 +113,7 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 3. `claude-md-move-porting-mechanism-sections` and `claude-md-move-scope-and-runtime-sections`, after the tombstones.
 4. `claude-md-condense-always-loaded-sections`, last.
 5. Part 2, independent of Part 1: `parity-changed-per-package-results`.
+6. Part 3, each story independent: `build-templates-skips-unchanged-inputs`, `vitest-runtime-packages-skip-heavy-setup`, `tasks-cli-starts-without-tsx-transpile`, `commit-hook-cost-is-measured-and-cut`.
 
 ## Verification
 
@@ -97,6 +122,10 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 - The citation guard is green in `pnpm guards`.
 - In a re-run of the `claude-md` audit over the next 250 merged-PR sessions, `no-freeform-comments` fires in under 10% of sessions (from 34%).
 - Rerunning `parity:changed` after editing one of three changed packages measures only that package's unit.
+- On an unchanged tree, `scripts/build-templates.mjs` takes under 2s (from 13.4s).
+- A one-file ruby-compat vitest run has a Duration under 5s (from about 20s).
+- `tasks where` takes under 1s (from 5.6s).
+- In a re-run of the `dev-tooling-time` audit over the next 250 sessions, the combined total for vitest, build, `tasks` and `git commit` falls by at least a third (from 96.8h), noting the host load at the time.
 
 ## Open questions
 
@@ -107,3 +136,4 @@ None. Design Part 1 step 4 settles where a moved section goes.
 - 2026-12-16: initial RFC.
 - 2026-12-16: review round 1. Part 2 narrowed to per-unit results (the structural fix stays with RFC 0285; prior art from RFC 0380 cited). Part 1 gains a citation guard, a separate tombstone story, two move stories and a condense story, sized to reach 4,000 words. Comment-rule wording follows the rule's source. Open question resolved.
 - 2026-12-16: review round 2. Part 2 invalidation inputs completed; the comment-rule story cites `KEPT_TAG_NAMES` / `DIRECTIVE_RE`; the stale open question was removed.
+- 2026-12-16: Part 3 added (local tool overhead from the `dev-tooling-time` audit: build template cache, vitest setup, tasks CLI startup, commit hooks). The audit's query-command and concurrency items are recorded as non-goals.
