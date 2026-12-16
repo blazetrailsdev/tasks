@@ -16,10 +16,6 @@ while [ -L "$SELF" ]; do
   esac
 done
 HERE="$(cd "$(dirname "$SELF")/.." && pwd)"
-# Runs a prebuilt bundle: tsx transpiled src/ on every call (~5s). The bundle
-# is rebuilt whenever a source file or the lockfile is newer than it, into a
-# private directory renamed into place, so concurrent callers never see half a
-# build. `--packages=external` keeps @blazetrails/* resolved from node_modules.
 ENTRY="$HERE/dist/main.js"
 if [ ! -f "$ENTRY" ] || [ -n "$(find "$HERE/src" "$HERE/scripts/validate-lib.mjs" "$HERE/pnpm-lock.yaml" -newer "$ENTRY" 2>/dev/null | head -n 1)" ]; then
   tmp="$HERE/dist.$$"
