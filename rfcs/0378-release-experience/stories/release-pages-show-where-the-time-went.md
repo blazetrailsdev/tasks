@@ -26,6 +26,7 @@ alpha0.14 took 2h27m from start (16:40 UTC) to merge (19:07), plus about 10 minu
 - No step shows its own duration.
 - On /releases, "Recent runs" and the versions table repeat each release, and the run list doesn't say why a run failed. For example, alpha0.11 appears twice in runs and once in the table.
 - The index never says whether a release is due: commits since the last tag, `main`'s CI, a run in flight.
+- The run page's "85 packages" panel, added after the merge, is plain text: no version, no npm link, and no sign of which packages are new. It could be the operator's check that the publish landed.
 
 ## Acceptance criteria
 
@@ -33,3 +34,4 @@ alpha0.14 took 2h27m from start (16:40 UTC) to merge (19:07), plus about 10 minu
 - Each finished step shows its duration, and a waiting-on-you step shows how long it waited.
 - Every run in "Recent runs" shows its total duration and, if it failed, "failed at <Step>".
 - /releases shows a one-line "next release" summary: commits since the last tag, `main` CI (with its last completed result), and any run in flight.
+- The run page's "85 packages" panel links each chip to the package on npm at the release's version, and marks the packages published for the first time in this release.
