@@ -2,7 +2,7 @@
 title: "twitter-clone-tailwind-app-ui"
 status: draft
 updated: 2026-12-16
-rfc: "0000-twitter-clone-full"
+rfc: "0385-twitter-clone-full"
 cluster: null
 packages:
   - "actionpack"
