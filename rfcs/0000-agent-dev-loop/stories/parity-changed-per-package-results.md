@@ -17,10 +17,10 @@ blocked-by: null
 
 ## Context
 
-`Result` is `{ tree, failed }` for the whole run (`changed.ts`), and `pre-push.ts` `unmeasured` compares each package against that one tree. A rerun always re-measures every changed package.
+`parity:changed` writes one `Result` (`{ tree, failed }`, `packages/parity/lib/changed.ts`), and `pre-push.ts` `unmeasured` compares each package's `lib`/`test`/`parity` objects against that one tree. Fixing one package and rerunning re-measures every changed package.
 
 ## Acceptance criteria
 
-- [ ] `Result` maps each package to the tree object it was measured at.
-- [ ] `parity:changed` skips a package whose `lib`/`test`/`parity` objects match its recorded tree (`--force` to override).
-- [ ] `pre-push.ts` reads the per-package map; tests cover a partial rerun.
+- [ ] `Result` maps each package to the tree it was measured at, and to whether it failed.
+- [ ] `parity:changed` skips a package whose `lib`/`test`/`parity` objects match its recorded tree; `--force` re-measures everything.
+- [ ] `pre-push.ts` reads the per-package map, and a unit test covers a partial rerun.
