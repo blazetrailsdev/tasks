@@ -1,0 +1,35 @@
+---
+title: "release-pages-show-where-the-time-went"
+status: draft
+updated: 2026-12-16
+rfc: "0378-release-experience"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+**Repo:** trailmap, and its `rails/` twin.
+
+## Context
+
+alpha0.14 took 2h27m from start (16:40 UTC) to merge (19:07), plus about 10 minutes to publish. That included three attempts, four npm approvals, two rc publishes of about 9 minutes each, and a hand-fixed red check. The pages show none of this:
+
+- The run page's elapsed time reads "149m 36s".
+- No step shows its own duration.
+- On /releases, "Recent runs" and the versions table repeat each release, and the run list doesn't say why a run failed. For example, alpha0.11 appears twice in runs and once in the table.
+- The index never says whether a release is due: commits since the last tag, `main`'s CI, a run in flight.
+
+## Acceptance criteria
+
+- Durations of an hour or more read as "2h 29m".
+- Each finished step shows its duration, and a waiting-on-you step shows how long it waited.
+- Every run in "Recent runs" shows its total duration and, if it failed, "failed at <Step>".
+- /releases shows a one-line "next release" summary: commits since the last tag, `main` CI (with its last completed result), and any run in flight.
