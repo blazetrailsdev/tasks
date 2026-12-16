@@ -34,5 +34,5 @@ does not provide. Both tests are `it.skip` in `packages/activestorage/test/servi
 
 - `iamClient()` answers an object whose `authorization` can be read and replaced, as Rails' client's can, backed by
   google-auth-library, and `signer`'s signBlob request goes through that authorization.
-- Both tests are unskipped: with `fetch` stubbed for `https://www.googleapis.com/oauth2/v4/token` and the signBlob URL, the
+- Both tests are unskipped: with `fetch` stubbed for `https://oauth2.googleapis.com/token` (google-auth-library's `oauth2TokenUrl`) and the signBlob URL, the
   default client requests the token endpoint and the overridden one does not.
