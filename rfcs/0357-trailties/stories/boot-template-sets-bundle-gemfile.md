@@ -1,6 +1,6 @@
 ---
 title: "boot-template-sets-bundle-gemfile"
-status: draft
+status: in-progress
 updated: 2026-12-16
 rfc: "0357-trailties"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11513
+claim: "2026-12-16T21:47:59Z"
+assignee: "boot-template-sets-bundle-gemfile"
 blocked-by: null
 closed-reason: null
 ---

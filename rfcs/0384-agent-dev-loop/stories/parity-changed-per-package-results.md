@@ -1,6 +1,6 @@
 ---
 title: "parity:changed records a pass per unit and skips an unchanged pass"
-status: ready
+status: done
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: parity-changed-speed
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11512
+claim: "2026-12-16T21:11:18Z"
+assignee: "parity-changed-per-package-results"
 blocked-by: null
 ---
 

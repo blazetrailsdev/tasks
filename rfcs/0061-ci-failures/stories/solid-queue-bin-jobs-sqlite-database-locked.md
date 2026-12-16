@@ -1,6 +1,6 @@
 ---
 title: "solid-queue-bin-jobs-sqlite-database-locked"
-status: draft
+status: closed
 updated: 2026-12-16
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the bin/jobs child did not fail (its exitCode assertion passed in run 49889953510); the queues.ts probe exited non-zero on SQLITE_BUSY_RECOVERY and the poll loop took its error text as the answer. Fixed in trails#11510 by polling past a failed probe."
 ---
 
 ## Context

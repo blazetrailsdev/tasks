@@ -1,7 +1,7 @@
 ---
 title: "Campfire's involvements broadcast test expects turbo-rails' pre-2.0.17 cumulative capture"
 status: blocked
-updated: 2026-12-12
+updated: 2026-12-16
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: ["turbo"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-12T13:37:56Z"
 assignee: "addressable-uri-idna-normalize-origin-and-equality"
-blocked-by: "Waiting on an operator decision: vendor Campfire's pinned turbo-rails revision 30cd8fcc (cumulative capture), or stay on v2.0.23 and take Campfire's later upstream test once it targets 2.0.17+."
+blocked-by: "Operator decided 2026-12-16: the Campfire port stays on turbo-rails v2.0.23 (no vendoring of 30cd8fcc). Test stays it.skip until upstream Campfire ships a version whose involvements test targets turbo-rails 2.0.17+ (count: 1); then vendor that Campfire release and un-skip with the Rails body unchanged."
 closed-reason: null
 ---
 

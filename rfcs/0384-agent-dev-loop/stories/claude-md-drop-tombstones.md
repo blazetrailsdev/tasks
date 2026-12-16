@@ -1,6 +1,6 @@
 ---
 title: "Delete the Moved-to tombstones from root CLAUDE.md"
-status: claimed
+status: in-progress
 updated: 2026-12-16
 rfc: "0384-agent-dev-loop"
 cluster: claude-md-slim
@@ -9,7 +9,7 @@ deps: [claude-md-citation-guard]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11511
 claim: "2026-12-16T20:37:59Z"
 assignee: "claude-md-drop-tombstones"
 blocked-by: null
