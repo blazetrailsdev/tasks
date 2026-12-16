@@ -17,18 +17,24 @@ while [ -L "$SELF" ]; do
 done
 HERE="$(cd "$(dirname "$SELF")/.." && pwd)"
 ENTRY="$HERE/dist/main.js"
-if [ ! -f "$ENTRY" ] || [ -n "$(find "$HERE/src" "$HERE/scripts/validate-lib.mjs" "$HERE/pnpm-lock.yaml" -newer "$ENTRY" 2>/dev/null | head -n 1)" ]; then
-  tmp="$HERE/dist.$$"
-  rm -rf "$tmp"
+# Every build lands in its own dist-builds/<id> and is never rewritten; dist is a
+# symlink swapped by rename(2), so a caller that already loaded main.js keeps
+# importing its chunks from the same build. Old builds are pruned after a day.
+if [ ! -f "$ENTRY" ] || [ -n "$(find "$HERE/src" "$HERE/config" "$HERE/scripts" "$HERE/pnpm-lock.yaml" \
+  \( -name '*.ts' -o -name '*.mjs' -o -name '*.js' -o -name pnpm-lock.yaml \) -newer "$ENTRY" 2>/dev/null | head -n 1)" ]; then
+  builds="$HERE/dist-builds"
+  id="$(date +%s).$$"
+  mkdir -p "$builds"
   if ! "$HERE/node_modules/.bin/esbuild" "$HERE/src/main.ts" --bundle --splitting --platform=node \
-    --format=esm --packages=external --outdir="$tmp" --log-level=warning; then
-    rm -rf "$tmp"
+    --format=esm --packages=external --outdir="$builds/$id" --log-level=warning; then
+    rm -rf "${builds:?}/$id"
     echo "tasks: rebuilding dist/ failed; run \`pnpm install\` in $HERE and retry." >&2
     exit 1
   fi
-  rm -rf "$HERE/dist.old.$$"
-  [ -d "$HERE/dist" ] && mv "$HERE/dist" "$HERE/dist.old.$$"
-  mv "$tmp" "$HERE/dist"
-  rm -rf "$HERE/dist.old.$$"
+  # A pre-symlink checkout has dist/ as a real directory; rename cannot replace it.
+  [ -d "$HERE/dist" ] && [ ! -L "$HERE/dist" ] && rm -rf "$HERE/dist"
+  ln -s "dist-builds/$id" "$HERE/dist.link.$$"
+  node -e 'require("fs").renameSync(process.argv[1], process.argv[2])' "$HERE/dist.link.$$" "$HERE/dist"
+  find "$builds" -mindepth 1 -maxdepth 1 -type d ! -name "$id" -mtime +1 -exec rm -rf {} + 2>/dev/null
 fi
 exec node "$ENTRY" "$@"
