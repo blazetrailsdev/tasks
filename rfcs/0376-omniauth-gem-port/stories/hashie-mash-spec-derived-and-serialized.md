@@ -1,6 +1,6 @@
 ---
 title: "hashie: port mash_spec.rb:991-1290"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie
@@ -9,9 +9,9 @@ deps: ["hashie-mash"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11538
+claim: "2026-12-17T22:47:14Z"
+assignee: "hashie-mash-spec-access-and-conversion"
 blocked-by: null
 closed-reason: null
 ---
