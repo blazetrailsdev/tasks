@@ -1,9 +1,9 @@
 ---
 rfc: "0376-omniauth-gem-port"
 title: "@blazetrails/omniauth: port the OmniAuth core gem, the part of Hashie its Mash needs, and omniauth-rails_csrf_protection"
-status: draft
+status: active
 created: 2026-12-11
-updated: 2026-12-16
+updated: 2026-12-17
 owner: "@deanmarano"
 packages:
   - hashie
