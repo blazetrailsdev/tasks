@@ -1,6 +1,6 @@
 ---
 title: "Vendor omniauth-rails_csrf_protection v2.0.1 as a vendor source"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11527
+claim: "2026-12-17T11:10:59Z"
+assignee: "vendor-omniauth-rails-csrf-protection-source"
 blocked-by: null
 closed-reason: null
 ---

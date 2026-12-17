@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activejob-structured-event-subscriber"
 status: claimed
-updated: 2026-12-16
+updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-16T14:57:32Z"
-assignee: "mapper-ports-deprecated-positional-options-hash"
+claim: "2026-12-17T11:51:09Z"
+assignee: "generated-authentication-tests-pass-in-a-generated-app"
 blocked-by: null
 closed-reason: null
 ---
