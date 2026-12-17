@@ -1,6 +1,6 @@
 ---
 title: "playground-webkit-smoke-typing-hangs-during-restart"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null

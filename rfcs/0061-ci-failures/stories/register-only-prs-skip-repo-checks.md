@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks skips a PR that edits only the parity register"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null

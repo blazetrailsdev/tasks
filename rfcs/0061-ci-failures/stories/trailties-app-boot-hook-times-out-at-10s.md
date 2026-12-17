@@ -1,6 +1,6 @@
 ---
 title: "Trailties application test hooks time out at 10s while booting"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null

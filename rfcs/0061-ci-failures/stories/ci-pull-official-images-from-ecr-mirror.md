@@ -1,6 +1,6 @@
 ---
 title: "ci-pull-official-images-from-ecr-mirror"
-status: in-progress
+status: closed
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11535
 claim: "2026-12-17T17:58:36Z"
 assignee: "activestorage-image-magick-svg-analyzer-test-times-out-at-5s"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the ECR mirror is rate limited too. On trails#11535 it refused pulls in 2 of 3 full CI runs (50141400136: Data limit exceeded; 50145288288: Rate exceeded), against 2 of the last 200 failed runs on Docker Hub. Replaced by ci-pull-official-images-from-an-unthrottled-source."
 ---
 
 ## Context
