@@ -4,19 +4,7 @@ status: ready
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
-deps:
-  - rails-8-1-4-1-activerecord-associations
-  - rails-8-1-4-1-activerecord-calculations-and-results
-  - rails-8-1-4-1-activerecord-connection-adapters
-  - rails-8-1-4-1-activerecord-connection-pool
-  - rails-8-1-4-1-activerecord-core-and-attributes
-  - rails-8-1-4-1-activerecord-migrations-and-schema
-  - rails-8-1-4-1-activerecord-mysql
-  - rails-8-1-4-1-activerecord-other
-  - rails-8-1-4-1-activerecord-persistence-and-transactions
-  - rails-8-1-4-1-activerecord-postgresql
-  - rails-8-1-4-1-activerecord-relation-and-query
-  - rails-8-1-4-1-activerecord-sqlite3
+deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
