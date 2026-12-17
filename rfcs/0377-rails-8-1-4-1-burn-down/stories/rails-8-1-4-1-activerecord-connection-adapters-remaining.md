@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-activerecord-connection-adapters-remaining"
-status: claimed
+status: ready
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-17T04:31:38Z"
-assignee: "activerecord-async-load-schema-cache-hit-test"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
