@@ -35,3 +35,5 @@ RFC § Design 4: `vendor/hashie/v5.2.0/lib/hashie/mash.rb` (650; `method_missing
       `docs/method-missing-definers.md`.
 - [ ] `mash_spec.rb:1-138` (24 examples) and the deferred `hash_spec.rb`
       `Mash` examples ported and passing.
+- [ ] `Hash#to_mash` (`vendor/hashie/v5.2.0/lib/hashie/hash.rb:20-22`) ported in
+      `packages/hashie/lib/hash.ts`; trails#11522 left it out because it builds a `Mash`.
