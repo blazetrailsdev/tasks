@@ -5,7 +5,8 @@ updated: 2026-12-16
 rfc: "0378-release-experience"
 cluster: null
 packages: []
-deps: []
+deps:
+  - bootstrap-asks-npm-nothing-when-nothing-is-new
 deps-rfc: []
 est-loc: null
 priority: null
