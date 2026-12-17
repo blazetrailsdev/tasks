@@ -1,6 +1,6 @@
 ---
 title: "parity:changed keys a recorded pass on the file's fingerprint, not its blob"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null

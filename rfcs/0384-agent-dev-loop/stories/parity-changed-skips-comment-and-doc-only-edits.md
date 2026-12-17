@@ -1,6 +1,6 @@
 ---
 title: "parity-changed-skips-comment-and-doc-only-edits"
-status: claimed
+status: done
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11536
 claim: "2026-12-17T19:58:32Z"
 assignee: "lint-rewritten-files-reports-eslint-crash-as-lint-errors"
 blocked-by: null
