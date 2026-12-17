@@ -1,6 +1,6 @@
 ---
 title: "activestorage-image-magick-svg-analyzer-test-times-out-at-5s"
-status: claimed
+status: blocked
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11535
 claim: "2026-12-17T17:58:36Z"
 assignee: "activestorage-image-magick-svg-analyzer-test-times-out-at-5s"
-blocked-by: null
+blocked-by: "Waiting for a recurrence. Not reproduced: identify on icon.svg took at most 196ms cold and 533ms over 24000 warm calls on four CI runners, and 1500 repeats of the test under CPU contention never took over 600ms. Not a slow first call; one call that never returned is likeliest but unproven. Next occurrence: capture whether identify is still running. Evidence in trails#11535."
 closed-reason: null
 ---
 

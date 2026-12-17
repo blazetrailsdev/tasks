@@ -1,6 +1,6 @@
 ---
 title: "BasicsTest no anonymous modules: every mixin module gets a Ruby name"
-status: ready
+status: done
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11524
+claim: "2026-12-17T19:18:30Z"
+assignee: "rails-8-1-4-1-activerecord-base-tests-remaining"
 blocked-by: null
 closed-reason: null
 ---

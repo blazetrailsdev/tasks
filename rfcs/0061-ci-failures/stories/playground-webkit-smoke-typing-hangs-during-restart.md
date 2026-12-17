@@ -1,6 +1,6 @@
 ---
 title: "playground-webkit-smoke-typing-hangs-during-restart"
-status: claimed
+status: in-progress
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11535
 claim: "2026-12-17T17:58:36Z"
 assignee: "activestorage-image-magick-svg-analyzer-test-times-out-at-5s"
 blocked-by: null

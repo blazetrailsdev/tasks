@@ -1,6 +1,6 @@
 ---
 title: "lint-rewritten-files reports an ESLint crash as lint errors"
-status: ready
+status: claimed
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-17T19:58:32Z"
+assignee: "lint-rewritten-files-reports-eslint-crash-as-lint-errors"
 blocked-by: null
 closed-reason: null
 ---
