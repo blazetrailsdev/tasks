@@ -135,20 +135,29 @@ ledger rows and clears the rows this list already omits. The graph records it:
 `rails-8-1-4-1-arel` depends on RFC 0276's
 `generate-the-rails-8-1-burn-down-stories`, which is done when that PR merges,
 and arel went before every other package. The RFC 0276 story also owns promoting these 38
-from `draft` to `ready` (`tasks status-set <id> ready`). RFC
-0276's `close-out-the-rails-v8-1-4-1-bump` follows the last of these stories through
-`tasks set-deps-rfc`.
+from `draft` to `ready` (`tasks status-set <id> ready`).
+
+The bump's close-out story, `close-out-the-rails-v8-1-4-1-bump`, lives in RFC
+0332 (`0332-parity`) and already waits on this whole RFC through its `deps-rfc`.
 
 Arel, activemodel and activesupport went first, in that order. The remaining
-packages have no order between them: any ready story can be picked up, and
-stories carry a `deps` edge only where one needs code another adds.
+packages have no order between them: any ready story can be picked up. An open
+story carries a `deps` edge only where it needs code another adds; finished
+stories may still show their old package-chain edges.
 
 Spread parallel work across packages. Every story in a package edits that
 package's `parity/body-pins.json`, so run at most two stories of one package at
-a time. This is guidance for whoever schedules the work, not a `deps` edge.
+a time. "Package" here is the trails directory under `packages/`, not the name
+in the story id: `actioncontroller` and `actiondispatch` stories share
+`packages/actionpack`, and `activerecord-test-support` shares
+`packages/activerecord`. A story's `packages:` names the directory; where it is
+empty, go by the files the story touches. This is guidance for whoever
+schedules the work, not a `deps` edge.
 
-A rerun of the generator writes the linear package queue again. Clear those
-edges with `tasks set-deps <id> ""` before the stories are promoted.
+A rerun of the generator writes the linear package queue again. Before
+promoting the stories, remove only the previous package's ids with
+`tasks set-deps <id> --remove a,b`, and keep any edge that comes from
+`fileDeps` in `rails.stories.json`.
 
 ## Verification
 
