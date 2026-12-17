@@ -5,7 +5,8 @@ updated: 2026-12-17
 rfc: "0332-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - bare-raise-scan-throws-on-raise-inside-class-level-block
 deps-rfc: []
 est-loc: 150
 priority: null
