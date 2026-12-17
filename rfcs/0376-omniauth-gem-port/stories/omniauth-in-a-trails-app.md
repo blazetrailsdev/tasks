@@ -26,4 +26,4 @@ callback with the token check on.
 - [ ] A test boots a trails app with `OmniAuth::Builder` and `Developer`,
       POSTs `/auth/developer` with a valid token, submits the form, and the
       callback sees `omniauth.auth` with the submitted uid and info.
-- [ ] The same POST without a token fails with `authenticity_error`.
+- [ ] The same POST without a token fails with `authenticity-error` (RFC Open question 4).

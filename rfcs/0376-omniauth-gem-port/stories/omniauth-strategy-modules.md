@@ -5,7 +5,7 @@ updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]
-deps: ["omniauth-configuration"]
+deps: ["omniauth-auth-hash"]
 deps-rfc: []
 est-loc: 550
 priority: null

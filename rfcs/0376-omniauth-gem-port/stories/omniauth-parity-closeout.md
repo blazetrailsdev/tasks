@@ -19,6 +19,7 @@ deps:
     "omniauth-in-a-trails-app",
     "omniauth-package-setup",
     "omniauth-rails-csrf-protection-port",
+    "omniauth-rails-csrf-token-verifier",
     "omniauth-spec-configuration",
     "omniauth-spec-form-failure-and-token",
     "omniauth-spec-hosts-paths-sign-ins",

@@ -5,9 +5,9 @@ updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]
-deps: ["omniauth-auth-hash"]
+deps: ["omniauth-package-setup"]
 deps-rfc: []
-est-loc: 650
+est-loc: 620
 priority: null
 pr: null
 claim: null
@@ -22,7 +22,9 @@ closed-reason: null
 `authenticity_token_protection.rb` (34); `spec/omniauth/utils_spec.rb`
 (12 examples). RFC § 6 on `Form::DEFAULT_CSS` as a string constant. The two
 `SignIns` constants read at `omniauth.rb:51-52` land with
-`omniauth-strategy-modules` (RFC Rollout notes).
+`omniauth-strategy-modules` (RFC Rollout notes). The `mock_auth` default builds an
+`AuthHash` (`omniauth.rb:48`), so that setting, `add_mock` and `mock_auth_for` land
+with `omniauth-auth-hash`, and this story does not wait for `hashie-mash`.
 
 ## Acceptance criteria
 

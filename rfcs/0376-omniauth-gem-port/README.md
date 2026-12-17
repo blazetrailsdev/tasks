@@ -38,8 +38,8 @@ It also ports `omniauth-rails_csrf_protection` 2.0.1 to
 OmniAuth's request phase check Rails' own CSRF token (§ 8).
 
 The stories are filed under `stories/`, one per [Rollout](#rollout) row.
-omniauth and hashie are already vendored (trails#11370);
-`omniauth-rails_csrf_protection` is not, and its first story vendors it.
+omniauth and hashie were vendored by trails#11370, and
+`omniauth-rails_csrf_protection` by trails#11527.
 
 ## Motivation
 
@@ -270,6 +270,16 @@ over `Mash`.
 - **`Form::DEFAULT_CSS`** is `form.css` as a string constant in `form.ts`. Ruby
   reads the file at load; an import must not touch the filesystem.
 
+### 7. Examples that cannot be ported
+
+These are parked as `it.skip` under a `PERMANENT-SKIP:` line, each citing the
+`docs/porting/` section named. Each story rechecks its own.
+
+| Examples                                                                                                                                                                                                    | Section                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `strategy_spec.rb`, 13 examples with a URI in another encoding or a text string with invalid bytes: `:671`, `:688`, `:694`, `:700`, `:706`, `:758`, `:764`, `:772`, `:779`, `:786`, `:842`, `:862`, `:1545` | A String has no encoding tag either |
+| `mash_spec.rb:703` and `:735`, which count allocations                                                                                                                                                      | Runtime facts Node does not expose  |
+
 ### 8. `omniauth-rails_csrf_protection`
 
 `omniauth-rails_csrf_protection` 2.0.1
@@ -299,16 +309,6 @@ only option.
   awaits `request_validation_phase` (§ 6, "Dispatch is async").
 - **Tests:** `test/application_test.rb` (4) and `test/integration_test.rb` (1)
   boot a Rails app; the port boots a trails app.
-
-### 7. Examples that cannot be ported
-
-These are parked as `it.skip` under a `PERMANENT-SKIP:` line, each citing the
-CLAUDE.md section named. Each story rechecks its own.
-
-| Examples                                                                                                                                                                                                    | Section                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `strategy_spec.rb`, 13 examples with a URI in another encoding or a text string with invalid bytes: `:671`, `:688`, `:694`, `:700`, `:706`, `:758`, `:764`, `:772`, `:779`, `:786`, `:842`, `:862`, `:1545` | A String has no encoding tag either |
-| `mash_spec.rb:703` and `:735`, which count allocations                                                                                                                                                      | Runtime facts Node does not expose  |
 
 ## Non-goals
 
@@ -340,47 +340,52 @@ CLAUDE.md section named. Each story rechecks its own.
 
 ## Rollout
 
-Phase 1 is already done. The remaining 26 stories, filed under `stories/`,
-come to about 11,070 lines.
+Phase 1 is already done. Phases 2 to 5 are 27 stories, filed under `stories/`,
+and come to about 11,110 lines.
 Estimates are trails lines, lib and tests, under the 700 ceiling. Gem files
 carry many comment lines that are not ported, so an estimate can be below the
 Ruby line count.
 
-| Phase | Story                                          | Scope                                                                                                                                                           | est-loc | Depends on                                                                 |
-| ----: | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | -------------------------------------------------------------------------- |
-|     2 | `hashie-package-setup`                         | Package, enrollment, unported-files rows, `version.rb`, `logger.rb`, their 2 examples                                                                           |     300 | —                                                                          |
-|     2 | `hashie-hash-array-utils`                      | `hash`, `array`, `utils`, `stringify_keys`, both `pretty_inspect`; 46 examples, less the `hash_spec.rb` ones that build a `Mash`, which land with `hashie-mash` |     600 | `hashie-package-setup`                                                     |
-|     2 | `hashie-mash`                                  | `mash.rb`, `key_conflict_warning.rb`, the Proxy and its table row; `mash_spec.rb:1-138`, 24 examples                                                            |     650 | `hashie-hash-array-utils`                                                  |
-|     2 | `hashie-mash-spec-warnings-and-updating`       | `mash_spec.rb:139-485`, 36 examples                                                                                                                             |     500 | `hashie-mash`                                                              |
-|     2 | `hashie-mash-spec-access-and-conversion`       | `mash_spec.rb:486-848`, 48 examples                                                                                                                             |     400 | `hashie-mash`                                                              |
-|     2 | `hashie-mash-spec-derived-and-serialized`      | `mash_spec.rb:991-1290`, 39 examples                                                                                                                            |     350 | `hashie-mash`                                                              |
-|     3 | `omniauth-package-setup`                       | Package, enrollment, `version.rb`, `key_store.rb` and its 3 examples                                                                                            |     250 | `hashie-mash`                                                              |
-|     3 | `omniauth-auth-hash`                           | `auth_hash.rb`; 34 examples                                                                                                                                     |     350 | `omniauth-package-setup`                                                   |
-|     3 | `omniauth-configuration`                       | `omniauth.rb`, `form.rb`, `failure_endpoint.rb`, `authenticity_token_protection.rb`; `utils_spec.rb`, 12 examples                                               |     650 | `omniauth-auth-hash`                                                       |
-|     3 | `omniauth-strategy-modules`                    | `strategy/{class_methods,fetchers,hosts,paths,sign_ins,test_mode}.rb`                                                                                           |     550 | `omniauth-configuration`                                                   |
-|     3 | `omniauth-strategy`                            | `strategy.rb`, `ExampleStrategy`; `class_methods`, `fetchers` and `test_mode` specs, 17 examples                                                                |     650 | `omniauth-strategy-modules`                                                |
-|     3 | `omniauth-builder-and-developer`               | `builder.rb`, `strategies/developer.rb`; 26 examples                                                                                                            |     450 | `omniauth-strategy`                                                        |
-|     3 | `omniauth-test-support`                        | `test.rb`, `test/*.rb`; 47 examples, 7 of them run from the macros                                                                                              |     420 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-spec-configuration`                  | `configuration_spec.rb`, `omniauth_spec.rb`; 35 examples                                                                                                        |     350 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-spec-form-failure-and-token`         | `form`, `failure_endpoint` and `authenticity_token_protection` specs; 51 examples                                                                               |     530 | `omniauth-configuration`                                                   |
-|     4 | `omniauth-spec-hosts-paths-sign-ins`           | `hosts`, `paths` and `sign_ins` specs; 66 examples                                                                                                              |     650 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-strategy-spec-options`               | `strategy_spec.rb:1-402`, 51 examples                                                                                                                           |     400 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-strategy-spec-redirect`              | `strategy_spec.rb:403-957`, 81 examples                                                                                                                         |     560 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-strategy-spec-paths-and-hooks`       | `strategy_spec.rb:958-1397`, 52 examples                                                                                                                        |     450 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-strategy-spec-phases-and-mocks`      | `strategy_spec.rb:1398-1932`, 69 examples                                                                                                                       |     540 | `omniauth-strategy`                                                        |
-|     4 | `omniauth-strategy-spec-token-and-setup`       | `strategy_spec.rb:1933-2284`, 35 examples                                                                                                                       |     360 | `omniauth-strategy`                                                        |
-|     5 | `rack-protection-awaits-async-session`         | `AuthenticityToken`, `SessionHijacking` and `Base#drop_session` await the session                                                                               |     250 | —                                                                          |
-|     5 | `omniauth-in-a-trails-app`                     | Boot a trails app with `OmniAuth::Builder` and `Developer`, and sign in end to end                                                                              |     300 | `omniauth-builder-and-developer`, `rack-protection-awaits-async-session`   |
-|     5 | `vendor-omniauth-rails-csrf-protection-source` | Vendor `omniauth-rails_csrf_protection` v2.0.1 (§ 8)                                                                                                            |      60 | —                                                                          |
-|     5 | `omniauth-rails-csrf-protection-port`          | Package, `railtie.rb`, `token_verifier.rb` (8.1 arm), 5 tests                                                                                                   |     300 | `vendor-omniauth-rails-csrf-protection-source`, `omniauth-in-a-trails-app` |
-|     5 | `omniauth-parity-closeout`                     | READMEs, remaining gate rows, and unblocking `devise-omniauth`                                                                                                  |     200 | every story above                                                          |
+| Phase | Story                                          | Scope                                                                                                                                                           | est-loc | Depends on                                                               |
+| ----: | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------------ |
+|     2 | `hashie-package-setup`                         | Package, enrollment, unported-files rows, `version.rb`, `logger.rb`, their 2 examples                                                                           |     300 | —                                                                        |
+|     2 | `hashie-hash-array-utils`                      | `hash`, `array`, `utils`, `stringify_keys`, both `pretty_inspect`; 46 examples, less the `hash_spec.rb` ones that build a `Mash`, which land with `hashie-mash` |     600 | `hashie-package-setup`                                                   |
+|     2 | `hashie-mash`                                  | `mash.rb`, `key_conflict_warning.rb`, the Proxy and its table row; `mash_spec.rb:1-138`, 24 examples                                                            |     650 | `hashie-hash-array-utils`                                                |
+|     2 | `hashie-mash-spec-warnings-and-updating`       | `mash_spec.rb:139-485`, 36 examples                                                                                                                             |     500 | `hashie-mash`                                                            |
+|     2 | `hashie-mash-spec-access-and-conversion`       | `mash_spec.rb:486-848`, 48 examples                                                                                                                             |     400 | `hashie-mash`                                                            |
+|     2 | `hashie-mash-spec-derived-and-serialized`      | `mash_spec.rb:991-1290`, 39 examples                                                                                                                            |     350 | `hashie-mash`                                                            |
+|     3 | `omniauth-package-setup`                       | Package, enrollment, `version.rb`                                                                                                                               |     200 | —                                                                        |
+|     3 | `omniauth-auth-hash`                           | `key_store.rb`, `auth_hash.rb`, the `mock_auth` settings; 37 examples                                                                                           |     420 | `hashie-mash`, `omniauth-configuration`                                  |
+|     3 | `omniauth-configuration`                       | `omniauth.rb` less `mock_auth`, `form.rb`, `failure_endpoint.rb`, `authenticity_token_protection.rb`; `utils_spec.rb`, 12 examples                              |     620 | `omniauth-package-setup`                                                 |
+|     3 | `omniauth-strategy-modules`                    | `strategy/{class_methods,fetchers,hosts,paths,sign_ins,test_mode}.rb`                                                                                           |     550 | `omniauth-auth-hash`                                                     |
+|     3 | `omniauth-strategy`                            | `strategy.rb`, `ExampleStrategy`; `class_methods`, `fetchers` and `test_mode` specs, 17 examples                                                                |     650 | `omniauth-strategy-modules`                                              |
+|     3 | `omniauth-builder-and-developer`               | `builder.rb`, `strategies/developer.rb`; 26 examples                                                                                                            |     450 | `omniauth-strategy`                                                      |
+|     3 | `omniauth-test-support`                        | `test.rb`, `test/*.rb`; 47 examples, 7 of them run from the macros                                                                                              |     420 | `omniauth-builder-and-developer`                                         |
+|     4 | `omniauth-spec-configuration`                  | `configuration_spec.rb`, `omniauth_spec.rb`, and the 6 `failure_endpoint_spec.rb` examples that need `ExampleStrategy`; 41 examples                             |     400 | `omniauth-strategy`                                                      |
+|     4 | `omniauth-spec-form-failure-and-token`         | `form`, `failure_endpoint` and `authenticity_token_protection` specs, less those 6; 45 examples                                                                 |     480 | `omniauth-configuration`                                                 |
+|     4 | `omniauth-spec-hosts-paths-sign-ins`           | `hosts`, `paths` and `sign_ins` specs; 66 examples                                                                                                              |     650 | `omniauth-strategy`                                                      |
+|     4 | `omniauth-strategy-spec-options`               | `strategy_spec.rb:1-402`, 51 examples                                                                                                                           |     400 | `omniauth-strategy`                                                      |
+|     4 | `omniauth-strategy-spec-redirect`              | `strategy_spec.rb:403-957`, 81 examples                                                                                                                         |     560 | `omniauth-strategy`                                                      |
+|     4 | `omniauth-strategy-spec-paths-and-hooks`       | `strategy_spec.rb:958-1397`, 52 examples                                                                                                                        |     450 | `omniauth-strategy`                                                      |
+|     4 | `omniauth-strategy-spec-phases-and-mocks`      | `strategy_spec.rb:1398-1932`, 69 examples                                                                                                                       |     540 | `omniauth-strategy`                                                      |
+|     4 | `omniauth-strategy-spec-token-and-setup`       | `strategy_spec.rb:1933-2284`, 35 examples                                                                                                                       |     360 | `omniauth-strategy`                                                      |
+|     5 | `rack-protection-awaits-async-session`         | `AuthenticityToken`, `SessionHijacking` and `Base#drop_session` await the session                                                                               |     250 | —                                                                        |
+|     5 | `omniauth-in-a-trails-app`                     | Boot a trails app with `OmniAuth::Builder` and `Developer`, and sign in end to end                                                                              |     300 | `omniauth-builder-and-developer`, `rack-protection-awaits-async-session` |
+|     5 | `vendor-omniauth-rails-csrf-protection-source` | Vendor `omniauth-rails_csrf_protection` v2.0.1 (§ 8)                                                                                                            |      60 | —                                                                        |
+|     5 | `omniauth-rails-csrf-token-verifier`           | Package, `version.rb`, `token_verifier.rb` (8.1 arm)                                                                                                            |     150 | `vendor-omniauth-rails-csrf-protection-source`                           |
+|     5 | `omniauth-rails-csrf-protection-port`          | `railtie.rb`, 5 tests                                                                                                                                           |     200 | `omniauth-rails-csrf-token-verifier`, `omniauth-builder-and-developer`   |
+|     5 | `omniauth-parity-closeout`                     | READMEs, remaining gate rows, and unblocking `devise-omniauth`                                                                                                  |     200 | every story above                                                        |
 
-Three notes on the cuts:
+Four notes on the cuts:
 
 - The configuration defaults read two constants from `SignIns`
   (`omniauth.rb:51-52`). `omniauth-configuration` ships without those two
   settings, and `omniauth-strategy-modules` adds them with the module that owns
   the constants.
+- `omniauth-package-setup`, `omniauth-configuration`,
+  `omniauth-spec-form-failure-and-token` and `omniauth-rails-csrf-token-verifier` do
+  not need `Mash`, so they run beside `hashie-mash`. The `mock_auth` default builds an
+  `AuthHash` (`omniauth.rb:48`), so it lands with `omniauth-auth-hash`.
 - `omniauth-strategy-modules` lands lib code with no specs, because every
   example for those modules includes `Strategy`. The next story brings the
   first ones.
@@ -453,3 +458,6 @@ All resolved by the operator on 2026-12-16:
   moved from Non-goals into scope (§ 8, two stories), at the operator's request.
 - 2026-12-16: open questions 1-4 resolved by the operator; question 3 inlines
   `Strategy#initialize` into each strategy's constructor.
+- 2026-12-17: stories re-cut so omniauth setup, configuration and the Rails token
+  verifier do not wait for `hashie-mash`; two missing dependencies added; scrambled
+  example counts in eight spec stories corrected.
