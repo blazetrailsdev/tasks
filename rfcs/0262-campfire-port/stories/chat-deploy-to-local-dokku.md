@@ -40,7 +40,7 @@ What differs from `chatter`:
 - [ ] `SECRET_KEY_BASE` and the VAPID pair are generated once and set with `config:set`; they are not committed, and not printed in logs or the PR
 - [ ] Checked on the live app: first-run setup, sign-in, a message reaching a second browser session without a reload (the WebSocket works through nginx), an image upload with its thumbnail, search, and a job run by `worker`
 - [ ] A second deploy keeps the users, messages and uploads
-- [ ] `examples/chat/README.md` documents the one-time setup and the deploy command
+- [ ] `examples/chat/README.md` does not mention Dokku (operator, 2026-12-16: the host is the operator's own system and not part of trails)
 
 ## Notes
 
