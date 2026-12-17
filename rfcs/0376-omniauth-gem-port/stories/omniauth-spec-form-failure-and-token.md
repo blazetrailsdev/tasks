@@ -7,7 +7,7 @@ cluster: oa-specs
 packages: ["omniauth"]
 deps: ["omniauth-configuration"]
 deps-rfc: []
-est-loc: 530
+est-loc: 480
 priority: null
 pr: null
 claim: null
@@ -19,10 +19,12 @@ closed-reason: null
 ## Context
 
 `vendor/omniauth/v2.4.2/spec/omniauth/form_spec.rb` (302), `failure_endpoint_spec.rb` (140),
-`authenticity_token_protection_spec.rb` (82): 51 examples. The token examples
+`authenticity_token_protection_spec.rb` (82): 44 examples. The seven at
+`failure_endpoint_spec.rb:90-94` and `:103-137` build an `ExampleStrategy`, so they land with
+`omniauth-spec-configuration`. The token examples
 run through rack-protection's `AuthenticityToken`; see
 `rack-protection-awaits-async-session`.
 
 ## Acceptance criteria
 
-- [ ] All 51 examples ported by name and passing.
+- [ ] All 44 examples ported by name and passing.

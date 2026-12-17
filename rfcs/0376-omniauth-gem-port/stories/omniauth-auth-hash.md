@@ -1,13 +1,13 @@
 ---
-title: "omniauth: port AuthHash and InfoHash"
+title: "omniauth: port KeyStore, AuthHash and InfoHash"
 status: ready
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]
-deps: ["omniauth-package-setup"]
+deps: ["hashie-mash", "omniauth-configuration"]
 deps-rfc: []
-est-loc: 350
+est-loc: 420
 priority: null
 pr: null
 claim: null
@@ -23,10 +23,18 @@ RFC § Design 5: `vendor/omniauth/v2.4.2/lib/omniauth/auth_hash.rb` (79; `InfoHa
 question 4: auth-hash keys a strategy sets are camelCase (`firstName`,
 `rawInfo`); a provider's raw payload keeps its own spelling.
 
+Also `key_store.rb` (14) with `key_store_spec.rb` (3 examples), `utils_spec.rb:26-30`
+(`merges hash subclasses`, which builds `KeyStore`s), and the parts of
+`lib/omniauth.rb` that need `AuthHash`: the `mock_auth` default (`:48`),
+`add_mock` and `mock_auth_for`.
+
 ## Acceptance criteria
 
 - [ ] `InfoHash#name` is an accessor; `isName`, `isValid()` as RFC § 5.
 - [ ] `slice` / `except` / `select` / `reject` mark their result as a subset.
 - [ ] The `InfoHash` readers and `AuthHash`'s standard keys use the camelCase
       spellings; `auth.info.firstName` reads through the `Mash` trap.
-- [ ] All 34 examples ported and passing.
+- [ ] `KeyStore` ported over `Mash`.
+- [ ] The `mock_auth` default, `add_mock` and `mock_auth_for` added to the
+      configuration landed by `omniauth-configuration`.
+- [ ] All 38 examples (34 `AuthHash`, 3 `KeyStore`, 1 `Utils`) ported and passing.
