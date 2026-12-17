@@ -1,6 +1,6 @@
 ---
 title: "trails-test-generated-app-loads-bcrypt"
-status: claimed
+status: ready
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-17T01:51:07Z"
-assignee: "activemodel-normalization-and-dirty-are-concerns"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

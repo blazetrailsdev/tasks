@@ -1,6 +1,6 @@
 ---
 title: "activemodel-normalization-and-dirty-are-concerns"
-status: claimed
+status: in-progress
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11524
 claim: "2026-12-17T01:51:07Z"
 assignee: "activemodel-normalization-and-dirty-are-concerns"
 blocked-by: null

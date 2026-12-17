@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/hashie: enrollment, unported-files rows, version.rb and logger.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11522
 claim: "2026-12-17T03:33:38Z"
 assignee: "hashie-package-setup"
 blocked-by: null

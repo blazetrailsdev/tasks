@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-17T01:51:07Z"
-assignee: "activemodel-normalization-and-dirty-are-concerns"
+claim: "2026-12-17T04:31:38Z"
+assignee: "activerecord-async-load-schema-cache-hit-test"
 blocked-by: null
 closed-reason: null
 ---
