@@ -1,6 +1,6 @@
 ---
 title: "Finish activerecord (other) burn-down to rails v8.1.4.1: encrypted fixtures and remaining added tests"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down

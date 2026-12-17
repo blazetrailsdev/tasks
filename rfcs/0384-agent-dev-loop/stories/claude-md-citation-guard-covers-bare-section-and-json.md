@@ -1,6 +1,6 @@
 ---
 title: "claude-md citation guard checks bare § and JSON-escaped citations"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11518
+claim: "2026-12-17T01:11:01Z"
+assignee: "claude-md-citation-guard-covers-bare-section-and-json"
 blocked-by: null
 closed-reason: null
 ---

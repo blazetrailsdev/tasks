@@ -1,7 +1,7 @@
 ---
 title: "Vitest: move dalli, mini-magick, tzinfo and pg into the runtime project"
-status: ready
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11518
+claim: "2026-12-17T01:11:01Z"
+assignee: "claude-md-citation-guard-covers-bare-section-and-json"
 blocked-by: null
 closed-reason: null
 ---
