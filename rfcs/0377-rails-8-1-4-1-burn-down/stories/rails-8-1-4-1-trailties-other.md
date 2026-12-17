@@ -1,6 +1,6 @@
 ---
 title: "Burn down trailties (other) from rails v8.0.5.2 to v8.1.4.1"
-status: ready
+status: in-progress
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["trailties"]
@@ -8,12 +8,12 @@ deps: []
 deps-rfc: []
 est-loc: 340
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11520
+claim: "2026-12-17T02:31:13Z"
+assignee: "rails-8-1-4-1-activerecord-base-tests-remaining"
 blocked-by: null
 closed-reason: null
-updated: 2026-12-12
+updated: 2026-12-17
 ---
 
 ## Context

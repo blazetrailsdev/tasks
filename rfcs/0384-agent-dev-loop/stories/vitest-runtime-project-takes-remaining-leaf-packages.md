@@ -1,6 +1,6 @@
 ---
 title: "Vitest: move dalli, mini-magick, tzinfo and pg into the runtime project"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null

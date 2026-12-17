@@ -1,7 +1,7 @@
 ---
 title: "Merge and deploy ringo's red-checks release runner"
-status: done
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trailmap#278
 claim: "2026-12-15T21:20:47Z"
 assignee: "deploy-ringo-release-red-checks"
 blocked-by: null

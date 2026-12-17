@@ -1,6 +1,6 @@
 ---
 title: "parity-output-dir-is-per-unit"
-status: draft
+status: in-progress
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11519
+claim: "2026-12-17T02:42:19Z"
+assignee: "parity-output-dir-is-per-unit"
 blocked-by: null
 closed-reason: null
 ---
