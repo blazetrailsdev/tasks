@@ -94,7 +94,7 @@ it, rather than holding the whole package back from the start.
 
 ### Parallel stories and the shared ledger
 
-Stories in one phase edit the same `rails.json` and `rails.tests.json`, but each
+Parallel stories edit the same `rails.json` and `rails.tests.json`, but each
 removes only the rows carrying its own story id, one row per line. When a
 sibling merges first, rebase and keep both sides' deletions, or take main's copy
 and rerun the story's `body-pins.ts --pin` commands, which remove its rows
@@ -122,40 +122,33 @@ the files left over become a new story here, cut along a subsystem prefix in
 
 - **One story per Ruby file:** hundreds of small PRs, each re-running the same
   package gates.
-- **Parallel stories with no package chain:** the generator emits one linear
-  package queue, which keeps two packages from being ported at once, so a
-  story ports against packages already at 8.1. It serializes packages only; the
-  order is a convention, not the gemspec dependency graph.
+- **One linear package queue:** the generator emits each package's stories
+  depending on the whole package before it, and this RFC started that way. It
+  was a convention, not the gemspec dependency graph, and it put every parallel
+  story in one package, where they all edit that package's `body-pins.json`
+  and conflict. Dropped on 2026-12-16; see Rollout.
 
 ## Rollout
 
-Before phase 1, trails#11372 must merge: it writes these story ids onto the
+Before arel started, trails#11372 had to merge: it writes these story ids onto the
 ledger rows and clears the rows this list already omits. The graph records it:
 `rails-8-1-4-1-arel` depends on RFC 0276's
 `generate-the-rails-8-1-burn-down-stories`, which is done when that PR merges,
-and every later phase depends on arel. That story also owns promoting these 38
+and arel went before every other package. The RFC 0276 story also owns promoting these 38
 from `draft` to `ready` (`tasks status-set <id> ready`). RFC
-0276's `close-out-the-rails-v8-1-4-1-bump` follows phase 15 through
+0276's `close-out-the-rails-v8-1-4-1-bump` follows the last of these stories through
 `tasks set-deps-rfc`.
 
-Each phase is one package and depends on every story of the phase before it;
-stories inside a phase run in parallel.
+Arel, activemodel and activesupport went first, in that order. The remaining
+packages have no order between them: any ready story can be picked up, and
+stories carry a `deps` edge only where one needs code another adds.
 
-1. arel: `rails-8-1-4-1-arel`
-2. activemodel: `rails-8-1-4-1-activemodel`
-3. activesupport: `rails-8-1-4-1-activesupport-cache`, `rails-8-1-4-1-activesupport-core-ext`, `rails-8-1-4-1-activesupport-notifications-and-execution`, `rails-8-1-4-1-activesupport-other`, `rails-8-1-4-1-activesupport-time-and-numbers`
-4. activerecord: `rails-8-1-4-1-activerecord-associations`, `rails-8-1-4-1-activerecord-calculations-and-results`, `rails-8-1-4-1-activerecord-connection-adapters`, `rails-8-1-4-1-activerecord-connection-pool`, `rails-8-1-4-1-activerecord-core-and-attributes`, `rails-8-1-4-1-activerecord-migrations-and-schema`, `rails-8-1-4-1-activerecord-mysql`, `rails-8-1-4-1-activerecord-other`, `rails-8-1-4-1-activerecord-persistence-and-transactions`, `rails-8-1-4-1-activerecord-postgresql`, `rails-8-1-4-1-activerecord-relation-and-query`, `rails-8-1-4-1-activerecord-sqlite3`
-5. activerecord-test-support: `rails-8-1-4-1-activerecord-test-support`
-6. actioncontroller: `rails-8-1-4-1-actioncontroller`
-7. actiondispatch: `rails-8-1-4-1-actiondispatch-http`, `rails-8-1-4-1-actiondispatch-journey`, `rails-8-1-4-1-actiondispatch-middleware`, `rails-8-1-4-1-actiondispatch-other`
-8. actionview: `rails-8-1-4-1-actionview-form-helpers`, `rails-8-1-4-1-actionview-helpers`, `rails-8-1-4-1-actionview-other`
-9. actioncable: `rails-8-1-4-1-actioncable`
-10. activejob: `rails-8-1-4-1-activejob`
-11. actionmailer: `rails-8-1-4-1-actionmailer`
-12. activestorage: `rails-8-1-4-1-activestorage`
-13. actionmailbox: `rails-8-1-4-1-actionmailbox`
-14. actiontext: `rails-8-1-4-1-actiontext`
-15. trailties: `rails-8-1-4-1-trailties-application`, `rails-8-1-4-1-trailties-commands`, `rails-8-1-4-1-trailties-generators`, `rails-8-1-4-1-trailties-other`
+Spread parallel work across packages. Every story in a package edits that
+package's `parity/body-pins.json`, so run at most two stories of one package at
+a time. This is guidance for whoever schedules the work, not a `deps` edge.
+
+A rerun of the generator writes the linear package queue again. Clear those
+edges with `tasks set-deps <id> ""` before the stories are promoted.
 
 ## Verification
 
@@ -172,3 +165,5 @@ None.
 ## Changelog
 
 - 2026-12-11: initial RFC, 38 generated stories.
+- 2026-12-16: dropped the package-to-package `deps` chain; Rollout now spreads
+  parallel stories across packages.
