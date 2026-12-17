@@ -1,6 +1,6 @@
 ---
 title: "parity-base-recompute-runs-the-head-checkout"
-status: ready
+status: done
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11528
+claim: "2026-12-17T13:11:25Z"
+assignee: "parity-base-recompute-runs-the-head-checkout"
 blocked-by: null
 closed-reason: null
 ---

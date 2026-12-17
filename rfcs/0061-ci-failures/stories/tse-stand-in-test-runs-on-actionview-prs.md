@@ -1,7 +1,7 @@
 ---
 title: "tse-stand-in-test-runs-on-actionview-prs"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

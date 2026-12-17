@@ -1,7 +1,7 @@
 ---
 title: "ci-pull-official-images-from-ecr-mirror"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

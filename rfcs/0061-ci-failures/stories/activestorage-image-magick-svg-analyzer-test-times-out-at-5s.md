@@ -1,7 +1,7 @@
 ---
 title: "activestorage-image-magick-svg-analyzer-test-times-out-at-5s"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

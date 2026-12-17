@@ -1,7 +1,7 @@
 ---
 title: "ts-plugin formatting-edit test runs near vitest's 5s default timeout"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

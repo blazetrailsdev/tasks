@@ -1,7 +1,7 @@
 ---
 title: "lexxy-gallery-variant-transformer-not-a-constructor-after-load"
-status: draft
-updated: 2026-12-15
+status: ready
+updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

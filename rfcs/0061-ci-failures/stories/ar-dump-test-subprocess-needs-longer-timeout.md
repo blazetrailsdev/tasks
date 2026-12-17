@@ -1,6 +1,6 @@
 ---
 title: "ar-dump-test-subprocess-needs-longer-timeout"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "chat-message-replaced-after-actions-menu-opens-flake"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null

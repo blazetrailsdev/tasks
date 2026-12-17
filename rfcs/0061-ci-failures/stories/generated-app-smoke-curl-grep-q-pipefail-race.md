@@ -1,6 +1,6 @@
 ---
 title: "generated-app-smoke-curl-grep-q-pipefail-race"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
