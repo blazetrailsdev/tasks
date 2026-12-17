@@ -1,7 +1,7 @@
 ---
 title: "The tasks CLI starts in under 1s"
-status: in-progress
-updated: 2026-12-16
+status: done
+updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: local-tool-overhead
 packages: [scripts]

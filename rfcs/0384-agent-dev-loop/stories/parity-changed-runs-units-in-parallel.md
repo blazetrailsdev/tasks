@@ -1,6 +1,6 @@
 ---
 title: "parity-changed-runs-units-in-parallel"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11526
+claim: "2026-12-17T10:31:03Z"
+assignee: "parity-changed-runs-units-in-parallel"
 blocked-by: null
 closed-reason: null
 ---
