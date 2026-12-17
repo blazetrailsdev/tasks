@@ -1,6 +1,6 @@
 ---
 title: "parity-changed-skips-comment-and-doc-only-edits"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null

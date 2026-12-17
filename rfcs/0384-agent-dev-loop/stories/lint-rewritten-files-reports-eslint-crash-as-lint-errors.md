@@ -1,6 +1,6 @@
 ---
 title: "lint-rewritten-files reports an ESLint crash as lint errors"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null

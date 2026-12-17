@@ -1,6 +1,6 @@
 ---
 title: "Move the porting-mechanism sections out of root CLAUDE.md"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: claude-md-slim
