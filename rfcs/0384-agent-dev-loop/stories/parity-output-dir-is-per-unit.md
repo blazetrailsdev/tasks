@@ -32,20 +32,21 @@ for that story found none is per-package:
   `packages/parity/lib` name `OUTPUT_DIR` or `"output"`).
 - `packages/parity/lib/test-compare/` `OUTPUT_DIR`: `extract-ruby-tests.rb:3265`
   (`rails-tests.json`), `extract-ts-tests.ts:85` (`ts-tests.json`), `compare.ts:1723`.
-- The `privates-manifest` step, `api-compare/build-rails-privates-manifest.ts:126-154`,
-  rewrites the tracked `packages/activesupport/test/support/rails-private-methods.generated.ts`,
-  and `eslintManifestDir` (`parity.config.ts:25`, `packages/parity/eslint`) is shared.
-- `class-paths.ts:811,1629,1779` writes its record.
+- The `privates-manifest` step writes the gitignored
+  `packages/parity/eslint/rails-private-methods.json`, which the `rails-private`
+  step then reads. (It rewrites the tracked `rails-private-methods.generated.ts`
+  only unscoped: `build-rails-privates-manifest.ts` guards it on `scope === null`.)
+
+`class-paths.ts --check` writes nothing.
 
 Two scoped runs at once would read each other's half-written manifests.
 
 ## Acceptance criteria
 
-- [ ] One environment variable (for example `PARITY_OUTPUT_DIR`) redirects every
-      api-compare and test-compare output, Ruby extractors included, and the
-      ESLint manifest dir, to a given directory; unset, the paths are unchanged.
-- [ ] `scoped-comparison.sh` can run with a per-unit directory, and the privates
-      manifest step and the class-paths record either honour it or are moved to
-      the unscoped half so they run once.
+- [ ] `PARITY_OUTPUT_DIR` redirects every api-compare and test-compare output,
+      Ruby extractors included, and the gitignored ESLint manifests, to a given
+      directory; unset, the paths are unchanged. Committed manifests stay put.
+- [ ] Two `scoped-comparison.sh` runs with a directory each can run at once and
+      write none of the default paths.
 - [ ] A test runs two scoped extracts into two directories and finds each
       manifest holds only its own package.
