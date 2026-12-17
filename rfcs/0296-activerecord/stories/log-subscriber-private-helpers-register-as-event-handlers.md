@@ -1,0 +1,31 @@
+---
+title: "log-subscriber-private-helpers-register-as-event-handlers"
+status: draft
+updated: 2026-12-17
+rfc: "0296-activerecord"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`ActiveRecord::LogSubscriber` declares `type_casted_binds`, `render_bind`, `colorize_payload_name`, `sql_color` and its other helpers under `private` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/log_subscriber.rb:60-`), so `attach_to` never subscribes them.
+
+`Subscriber.fetchPublicMethods` (`packages/activesupport/lib/subscriber.ts:124-142`) skips only `_`-prefixed names. `packages/activerecord/lib/log-subscriber.ts` spells the helpers `typeCastedBinds`, `renderBind`, `colorizePayloadName`, `sqlColor`, `filter`, `logQuerySource` and `querySourceLocation`, so each one is registered as an event handler: a `filter.active_record` notification would call `filter(event)`.
+
+trails#11525 fixed the same leak in `structured-event-subscriber.ts` with the `_` spelling and `@internal`, as `packages/actionpack/lib/action-controller/structured-event-subscriber.ts` does with `_fragmentCache`.
+
+## Acceptance criteria
+
+- [ ] Every method Rails declares private in `log_subscriber.rb` is spelled `_name` with `@internal` in `log-subscriber.ts`.
+- [ ] A trails test asserts the subscriber's event methods are only Rails' public ones, and fails on the old code.
+- [ ] Other `Subscriber` subclasses in the repo are checked for the same leak and converged.
