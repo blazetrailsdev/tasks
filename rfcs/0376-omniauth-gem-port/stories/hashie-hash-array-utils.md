@@ -1,7 +1,7 @@
 ---
 title: "hashie: port Hash, Array, Utils, StringifyKeys and both PrettyInspect extensions"
-status: draft
-updated: 2026-12-16
+status: claimed
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie
 packages: ["hashie"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-17T03:33:38Z"
+assignee: "hashie-package-setup"
 blocked-by: null
 closed-reason: null
 ---

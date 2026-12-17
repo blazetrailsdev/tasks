@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port the hosts, paths and sign_ins specs"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-specs
 packages: ["omniauth"]

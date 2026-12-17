@@ -1,7 +1,7 @@
 ---
 title: "Port omniauth-rails_csrf_protection as @blazetrails/omniauth-rails-csrf-protection"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
 packages: ["omniauth-rails-csrf-protection"]

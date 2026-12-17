@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port the Strategy submodules (class_methods, fetchers, hosts, paths, sign_ins, test_mode)"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]

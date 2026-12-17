@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port the form, failure_endpoint and authenticity_token_protection specs"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-specs
 packages: ["omniauth"]

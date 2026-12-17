@@ -1,7 +1,7 @@
 ---
 title: "hashie: port Mash and KeyConflictWarning as a prototype-chain Proxy"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie
 packages: ["hashie"]

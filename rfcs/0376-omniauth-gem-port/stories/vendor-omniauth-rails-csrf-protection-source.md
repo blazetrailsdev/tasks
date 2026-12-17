@@ -1,7 +1,7 @@
 ---
 title: "Vendor omniauth-rails_csrf_protection v2.0.1 as a vendor source"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
 packages: ["omniauth-rails-csrf-protection"]

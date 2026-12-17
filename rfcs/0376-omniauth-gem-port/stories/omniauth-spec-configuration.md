@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port configuration_spec.rb and omniauth_spec.rb"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-specs
 packages: ["omniauth"]

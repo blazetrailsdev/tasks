@@ -1,6 +1,6 @@
 ---
 title: "parity-changed-runs-units-in-parallel"
-status: blocked
+status: ready
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-17T01:22:20Z"
-assignee: "parity-changed-runs-units-in-parallel"
-blocked-by: "waits on parity-output-dir-is-per-unit: every file a scoped run writes (api-compare/test-compare output/, privates manifest, eslint manifests) is shared, so per the story's own criteria no unit may run concurrently"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

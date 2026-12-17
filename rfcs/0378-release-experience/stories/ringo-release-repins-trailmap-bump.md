@@ -1,6 +1,6 @@
 ---
 title: "After publish, ringo re-pins trailmap's bump PR from the rc to the release"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: rc-consumer

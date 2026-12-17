@@ -1,7 +1,7 @@
 ---
 title: "omniauth: parity close-out, READMEs and unblocking devise-omniauth"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
 packages: ["omniauth", "hashie"]

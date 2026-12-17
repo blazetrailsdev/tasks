@@ -1,6 +1,6 @@
 ---
 title: "Chat: deploy the app to the local Dokku host"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11521
+claim: "2026-12-17T03:11:04Z"
+assignee: "chat-deploy-to-local-dokku"
 blocked-by: null
 closed-reason: null
 ---

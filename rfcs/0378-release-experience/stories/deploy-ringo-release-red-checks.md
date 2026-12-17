@@ -1,6 +1,6 @@
 ---
 title: "Merge and deploy ringo's red-checks release runner"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "rack-protection: AuthenticityToken, SessionHijacking and Base#drop_session await the session"
-status: draft
-updated: 2026-12-16
+status: claimed
+updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
 packages: ["rack-protection"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-17T03:51:04Z"
+assignee: "rack-protection-awaits-async-session"
 blocked-by: null
 closed-reason: null
 ---
