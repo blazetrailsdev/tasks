@@ -5,7 +5,8 @@ updated: 2026-12-17
 rfc: "0332-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - trailmap-stats-sync-records-no-bump-history
 deps-rfc: []
 est-loc: 400
 priority: null
