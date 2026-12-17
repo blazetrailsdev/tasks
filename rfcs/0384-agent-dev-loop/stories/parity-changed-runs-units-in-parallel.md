@@ -5,7 +5,8 @@ updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
 packages: []
-deps: []
+deps:
+  - parity-output-dir-is-per-unit
 deps-rfc: []
 est-loc: null
 priority: null
