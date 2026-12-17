@@ -1,6 +1,6 @@
 ---
 title: "parity-base-recompute-runs-the-head-checkout"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null

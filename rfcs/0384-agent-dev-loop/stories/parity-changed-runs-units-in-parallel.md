@@ -1,6 +1,6 @@
 ---
 title: "parity-changed-runs-units-in-parallel"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null

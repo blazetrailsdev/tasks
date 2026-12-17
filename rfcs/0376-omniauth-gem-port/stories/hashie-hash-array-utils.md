@@ -1,6 +1,6 @@
 ---
 title: "hashie: port Hash, Array, Utils, StringifyKeys and both PrettyInspect extensions"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie

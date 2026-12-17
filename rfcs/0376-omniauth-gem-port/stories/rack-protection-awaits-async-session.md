@@ -1,6 +1,6 @@
 ---
 title: "rack-protection: AuthenticityToken, SessionHijacking and Base#drop_session await the session"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app

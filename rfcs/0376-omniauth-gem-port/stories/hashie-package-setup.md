@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/hashie: enrollment, unported-files rows, version.rb and logger.rb"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie
