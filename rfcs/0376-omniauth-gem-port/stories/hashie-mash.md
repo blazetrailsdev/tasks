@@ -1,6 +1,6 @@
 ---
 title: "hashie: port Mash and KeyConflictWarning as a prototype-chain Proxy"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie
@@ -9,9 +9,9 @@ deps: ["hashie-hash-array-utils"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11532
+claim: "2026-12-17T17:19:13Z"
+assignee: "hashie-mash"
 blocked-by: null
 closed-reason: null
 ---

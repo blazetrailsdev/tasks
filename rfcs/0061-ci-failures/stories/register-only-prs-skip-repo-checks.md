@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks skips a PR that edits only the parity register"
-status: ready
+status: claimed
 updated: 2026-12-17
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-17T17:58:36Z"
+assignee: "activestorage-image-magick-svg-analyzer-test-times-out-at-5s"
 blocked-by: null
 closed-reason: null
 ---

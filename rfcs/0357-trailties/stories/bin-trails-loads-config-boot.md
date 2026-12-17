@@ -1,7 +1,7 @@
 ---
 title: "bin/trails loads config/boot as bin/rails does"
-status: draft
-updated: 2026-12-16
+status: done
+updated: 2026-12-17
 rfc: "0357-trailties"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
+pr: trails#11524
 claim: null
 assignee: null
 blocked-by: null
