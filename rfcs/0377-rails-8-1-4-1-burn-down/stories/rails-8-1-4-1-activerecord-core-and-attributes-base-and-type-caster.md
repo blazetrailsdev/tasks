@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activerecord-core-and-attributes-base-and-type-caster"
-status: ready
-updated: 2026-12-16
+status: blocked
+updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-17T00:08:30Z"
+assignee: "rails-8-1-4-1-activerecord-base-tests-remaining"
+blocked-by: "base.rb enum/lock! rows wait on rails-8-1-4-1-activerecord-persistence-and-transactions; Normalization-via-Attributes waits on activemodel-normalization-and-dirty-are-concerns. type_caster/connection.rb already converged; base.rb explain/connects_to/delegated_type/hash pinned in the bundle PR."
 closed-reason: null
 ---
 

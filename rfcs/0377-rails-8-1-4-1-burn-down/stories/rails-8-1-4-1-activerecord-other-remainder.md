@@ -1,7 +1,7 @@
 ---
 title: "Finish activerecord (other) burn-down to rails v8.1.4.1: encrypted fixtures and remaining added tests"
-status: ready
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
 packages: ["activerecord"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 900
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11516
+claim: "2026-12-17T00:30:59Z"
+assignee: "rails-8-1-4-1-activerecord-other-remainder"
 blocked-by: null
 closed-reason: null
 ---

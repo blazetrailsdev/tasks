@@ -1,7 +1,7 @@
 ---
 title: "claude-md citation guard checks bare § and JSON-escaped citations"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: null
 packages: []

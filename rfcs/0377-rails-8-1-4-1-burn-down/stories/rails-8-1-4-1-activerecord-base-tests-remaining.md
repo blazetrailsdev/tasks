@@ -1,7 +1,7 @@
 ---
 title: "BasicsTest no anonymous modules: every mixin module gets a Ruby name"
 status: ready
-updated: 2026-12-16
+updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []

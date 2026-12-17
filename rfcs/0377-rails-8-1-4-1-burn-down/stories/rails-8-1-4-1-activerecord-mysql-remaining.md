@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activerecord-mysql-remaining"
-status: ready
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11515
+claim: "2026-12-17T00:08:30Z"
+assignee: "rails-8-1-4-1-activerecord-base-tests-remaining"
 blocked-by: null
 closed-reason: null
 ---

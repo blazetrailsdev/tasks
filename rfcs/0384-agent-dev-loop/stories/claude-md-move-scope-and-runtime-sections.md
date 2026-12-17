@@ -1,7 +1,7 @@
 ---
 title: "Move the out-of-scope and runtime-fact sections out of root CLAUDE.md"
-status: ready
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: claude-md-slim
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [claude-md-drop-tombstones]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11517
+claim: "2026-12-17T00:24:40Z"
+assignee: "claude-md-move-porting-mechanism-sections"
 blocked-by: null
 ---
 

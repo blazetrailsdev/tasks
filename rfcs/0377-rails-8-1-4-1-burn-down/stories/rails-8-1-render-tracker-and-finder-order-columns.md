@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-render-tracker-and-finder-order-columns"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
