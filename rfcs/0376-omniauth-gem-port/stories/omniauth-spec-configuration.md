@@ -19,9 +19,9 @@ closed-reason: null
 ## Context
 
 `vendor/omniauth/v2.4.2/spec/omniauth/configuration_spec.rb` (259) and `spec/omniauth_spec.rb`
-(74): 35 examples. Also the six examples at `failure_endpoint_spec.rb:101-137`,
+(74): 35 examples. Also the seven examples at `failure_endpoint_spec.rb:90-94` and `:103-137`,
 which need `ExampleStrategy`.
 
 ## Acceptance criteria
 
-- [ ] All 41 examples ported by name and passing.
+- [ ] All 42 examples ported by name and passing.

@@ -25,5 +25,6 @@ are permanently unportable (`mash_spec.rb:703` and `:735`, which count allocatio
 ## Acceptance criteria
 
 - [ ] All 48 examples ported by name and passing, or parked as `it.skip` under a
-      `PERMANENT-SKIP:` line citing the CLAUDE.md section RFC § 7 names.
+      `PERMANENT-SKIP:` line citing docs/porting/runtime-facts.md, "Runtime facts
+      Node does not expose", for the lines RFC § 7 names.
 - [ ] Any gap found in `Mash` is fixed in `mash.ts`, not worked around in the test.

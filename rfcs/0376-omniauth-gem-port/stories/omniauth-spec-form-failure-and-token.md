@@ -19,12 +19,12 @@ closed-reason: null
 ## Context
 
 `vendor/omniauth/v2.4.2/spec/omniauth/form_spec.rb` (302), `failure_endpoint_spec.rb` (140),
-`authenticity_token_protection_spec.rb` (82): 45 examples. The six at
-`failure_endpoint_spec.rb:101-137` build an `ExampleStrategy`, so they land with
+`authenticity_token_protection_spec.rb` (82): 44 examples. The seven at
+`failure_endpoint_spec.rb:90-94` and `:103-137` build an `ExampleStrategy`, so they land with
 `omniauth-spec-configuration`. The token examples
 run through rack-protection's `AuthenticityToken`; see
 `rack-protection-awaits-async-session`.
 
 ## Acceptance criteria
 
-- [ ] All 45 examples ported by name and passing.
+- [ ] All 44 examples ported by name and passing.

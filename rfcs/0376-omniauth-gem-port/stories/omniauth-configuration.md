@@ -20,7 +20,8 @@ closed-reason: null
 
 `vendor/omniauth/v2.4.2/lib/omniauth.rb` (209), `form.rb` (111), `failure_endpoint.rb` (55),
 `authenticity_token_protection.rb` (34); `spec/omniauth/utils_spec.rb`
-(12 examples). RFC § 6 on `Form::DEFAULT_CSS` as a string constant. The two
+(11 of its 12 examples; `merges hash subclasses`, `:26-30`, builds `KeyStore`s and
+lands with `omniauth-auth-hash`). RFC § 6 on `Form::DEFAULT_CSS` as a string constant. The two
 `SignIns` constants read at `omniauth.rb:51-52` land with
 `omniauth-strategy-modules` (RFC Rollout notes). The `mock_auth` default builds an
 `AuthHash` (`omniauth.rb:48`), so that setting, `add_mock` and `mock_auth_for` land
@@ -30,4 +31,4 @@ with `omniauth-auth-hash`, and this story does not wait for `hashie-mash`.
 
 - [ ] The four files ported; `OmniAuth.config` answers
       `packages/devise/lib/trails/routes.ts:379` and `:450`.
-- [ ] `utils_spec.rb`'s 12 examples pass.
+- [ ] `utils_spec.rb`'s examples pass, less `merges hash subclasses` (11).
