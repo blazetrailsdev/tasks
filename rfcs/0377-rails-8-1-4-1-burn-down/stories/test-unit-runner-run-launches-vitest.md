@@ -1,6 +1,6 @@
 ---
 title: "TestUnit::Runner.run launches vitest instead of Minitest's autorun"
-status: claimed
+status: closed
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-17T11:51:09Z"
 assignee: "generated-authentication-tests-pass-in-a-generated-app"
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: TestUnit::Runner.run launches vitest. Ruled by the operator and recorded in packages/trailties/CLAUDE.md; its receipts are PERMANENT (trails#11533)."
 ---
 
 ## Context

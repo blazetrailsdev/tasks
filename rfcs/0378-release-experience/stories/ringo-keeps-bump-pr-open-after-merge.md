@@ -1,6 +1,6 @@
 ---
 title: "ringo-keeps-bump-pr-open-after-merge"
-status: draft
+status: ready
 updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 20
 pr: null
 claim: null
 assignee: null

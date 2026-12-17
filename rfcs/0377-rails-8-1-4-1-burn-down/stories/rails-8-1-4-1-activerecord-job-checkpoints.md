@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-activerecord-job-checkpoints"
-status: claimed
+status: in-progress
 updated: 2026-12-17
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11533
 claim: "2026-12-17T15:37:25Z"
 assignee: "generated-authentication-tests-pass-in-a-generated-app"
 blocked-by: null

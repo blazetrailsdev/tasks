@@ -1,7 +1,7 @@
 ---
 title: "ringo-release-pushes-without-admin-bypass"
-status: draft
-updated: 2026-12-16
+status: blocked
+updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "needs the operator to choose and provision ringo's push credential (GitHub App or deploy key) and change ruleset 29608709's bypass actor; on 2026-12-17 the only bypass actor is still the admin role"
 closed-reason: null
 ---
 

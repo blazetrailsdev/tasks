@@ -1,14 +1,14 @@
 ---
 title: "trails-release-rc-publish-in-parallel"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 100
 pr: null
 claim: null
 assignee: null

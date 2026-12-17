@@ -1,14 +1,14 @@
 ---
 title: "release-run-page-renders-terminal-output-cleanly"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 60
 pr: null
 claim: null
 assignee: null

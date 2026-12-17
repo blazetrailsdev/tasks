@@ -1,14 +1,14 @@
 ---
 title: "release-run-page-failure-has-a-summary-and-a-retry"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 80
 pr: null
 claim: null
 assignee: null

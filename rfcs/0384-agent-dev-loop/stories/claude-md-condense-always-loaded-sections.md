@@ -1,7 +1,7 @@
 ---
 title: "Condense the always-loaded sections of root CLAUDE.md"
-status: ready
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-17
 rfc: "0384-agent-dev-loop"
 cluster: claude-md-slim
 packages: [scripts]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11534
+claim: "2026-12-17T18:40:01Z"
+assignee: "claude-md-condense-always-loaded-sections"
 blocked-by: null
 ---
 

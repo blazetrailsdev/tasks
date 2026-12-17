@@ -1,7 +1,7 @@
 ---
 title: "release-bootstrap-dry-run-fails-on-an-expired-approval"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps:
   - bootstrap-asks-npm-nothing-when-nothing-is-new
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 40
 pr: null
 claim: null
 assignee: null
