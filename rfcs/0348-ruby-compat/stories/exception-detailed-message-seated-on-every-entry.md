@@ -1,7 +1,7 @@
 ---
 title: "Install Exception#detailed_message on every ruby-compat entry point"
-status: blocked
-updated: 2026-12-04
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: [ruby-compat]
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-12-04T01:46:35Z"
 assignee: "core-classes-seat-themselves-on-top-level"
-blocked-by: "operator ruling: the story's own Decisions section leaves rbInspect's import-free path OPEN (TopLevel seat for the inspect entry vs moving the highlight inspect behind the ArgumentError seat)"
-closed-reason: null
+blocked-by: null
+closed-reason: "triage 2026-12-18: boot-graph refactor, blocked and not a bug"
 ---
 
 ## Context

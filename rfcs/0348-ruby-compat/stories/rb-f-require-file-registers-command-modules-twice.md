@@ -1,7 +1,7 @@
 ---
 title: "rbFRequireFile registers a required command module twice, so Command lookup inlines a load-path search"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat", "trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: worked around in behavior.ts"
 ---
 
 ## Context

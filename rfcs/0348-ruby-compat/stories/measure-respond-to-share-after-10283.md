@@ -1,7 +1,7 @@
 ---
 title: "Measure the respond_to family's busy-CPU share after trails#10283"
-status: blocked
-updated: 2026-11-18
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages:
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-11-18T14:36:34Z"
 assignee: "measure-allocation-gap-commit-and-method"
-blocked-by: "needs c7i.xlarge slim-harness rig time; operator chose not to launch a rig on 2026-11-18"
-closed-reason: null
+blocked-by: null
+closed-reason: "triage 2026-12-18: perf measurement"
 ---
 
 ## Context

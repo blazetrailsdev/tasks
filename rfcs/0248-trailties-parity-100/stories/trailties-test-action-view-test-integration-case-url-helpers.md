@@ -1,6 +1,6 @@
 ---
 title: "trailties: port action_view_test_integration_case_test.rb 'can use url helpers'"
-status: claimed
+status: in-progress
 updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11555
 claim: "2026-12-18T17:51:24Z"
 assignee: "actionpack-loads-actionview-only-at-call-time"
 blocked-by: null

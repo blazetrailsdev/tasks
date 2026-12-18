@@ -1,6 +1,6 @@
 ---
 title: "Port JSON::Coder's options, dump io and load (json common.rb:838-872)"
-status: draft
+status: closed
 updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: new feature with no caller"
 ---
 
 ## Context

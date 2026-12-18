@@ -1,7 +1,7 @@
 ---
 title: "rbFSend on a String receiver answers JS own properties (length is UTF-16 units) instead of the String method table"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "verify 2026-12-18: already fixed on main: send(:length) answers 3 for ab plus an astral char"
 ---
 
 ## Context

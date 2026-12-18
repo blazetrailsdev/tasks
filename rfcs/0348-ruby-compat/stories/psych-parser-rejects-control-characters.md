@@ -1,7 +1,7 @@
 ---
 title: "Psych::Parser rejects control characters as libyaml's reader does"
-status: draft
-updated: 2026-12-14
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: strictness nicety"
 ---
 
 ## Context

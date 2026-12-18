@@ -1,7 +1,7 @@
 ---
 title: "BigDecimal#round answers a BigDecimal where MRI answers an Integer or raises FloatDomainError"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "verify 2026-12-18: already fixed on main: round answers an Integer and NaN raises FloatDomainError"
 ---
 
 ## Context

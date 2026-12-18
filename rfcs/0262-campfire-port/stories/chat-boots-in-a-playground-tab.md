@@ -1,6 +1,6 @@
 ---
 title: "Chat: boot examples/chat in a playground tab, with a playground environment"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 1000
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11556
+claim: "2026-12-18T18:20:22Z"
+assignee: "chat-boots-in-a-playground-tab"
 blocked-by: null
 closed-reason: null
 ---

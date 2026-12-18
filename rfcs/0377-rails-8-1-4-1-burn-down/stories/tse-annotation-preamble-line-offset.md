@@ -1,6 +1,6 @@
 ---
 title: "tse-annotation-preamble-line-offset"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11557
+claim: "2026-12-18T18:29:48Z"
+assignee: "cookie-store-overflow-size-includes-marshal-trails-object-marker"
 blocked-by: null
 closed-reason: null
 ---

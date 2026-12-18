@@ -1,6 +1,6 @@
 ---
 title: "Narrow parity:changed GLOBAL_INPUTS so a parity-tooling edit does not void every unit pass"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-scope

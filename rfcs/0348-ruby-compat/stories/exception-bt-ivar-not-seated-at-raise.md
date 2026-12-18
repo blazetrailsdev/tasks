@@ -1,7 +1,7 @@
 ---
 title: "Exception's bt ivar is never seated at raise, so Marshal drops the backtrace"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: marshal-of-exception edge with no caller"
 ---
 
 ## Context

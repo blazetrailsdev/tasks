@@ -1,7 +1,7 @@
 ---
 title: "A JS function does not answer Proc#arity or method(:call) in ruby-compat"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat", "actionpack"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: worked around at the caller"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-kernel-at-exit"
-status: blocked
-updated: 2026-11-26
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-26T00:29:56Z"
 assignee: "json-parse-skips-comments-in-one-pass-and-takes-options"
-blocked-by: "operator decision: Kernel#at_exit is already ported (process-adapter.ts atExit, LIFO over onExit). What remains is Pidfile's block, whose delete is async fs (hard rule: async fs only), and Node's exit event runs synchronously, so an async at_exit block needs a decided shape (beforeExit-awaited end procs, a Thread, or a sync-fs exception)."
-closed-reason: null
+blocked-by: null
+closed-reason: "triage 2026-12-18: new feature"
 ---
 
 ## Context

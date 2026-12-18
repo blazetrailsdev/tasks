@@ -1,6 +1,6 @@
 ---
 title: "release-run-page-failure-has-a-summary-and-a-retry"
-status: ready
+status: done
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 80
-pr: null
-claim: null
-assignee: null
+pr: trailmap#279
+claim: "2026-12-18T18:30:15Z"
+assignee: "release-run-page-renders-terminal-output-cleanly"
 blocked-by: null
 closed-reason: null
 ---

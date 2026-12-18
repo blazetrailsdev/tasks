@@ -1,6 +1,6 @@
 ---
 title: "Run the post-compare parity gates in one process that loads each manifest once"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-hot-loops

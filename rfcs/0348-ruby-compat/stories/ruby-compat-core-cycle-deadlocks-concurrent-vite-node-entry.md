@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-core-cycle-deadlocks-concurrent-vite-node-entry"
-status: draft
-updated: 2026-12-04
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: duplicate of ruby-compat-variable-reads-toplevel-at-module-eval"
 ---
 
 ## Context

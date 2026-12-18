@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: rbObjMethod's NameError carries the NoMethodError message, not rb_method_name_error's"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: message cosmetics"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: a deterministic seed and production-like boot scripts"
-status: draft
-updated: 2026-12-13
+status: in-progress
+updated: 2026-12-18
 rfc: "0381-chat-request-path-benchmark"
 cluster: workload
 packages: [examples, scripts]
@@ -9,9 +9,9 @@ deps: [campfire-script-and-performance-tests]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11558
+claim: "2026-12-18T18:47:53Z"
+assignee: "chat-bench-seed-and-boot"
 blocked-by: null
 closed-reason: null
 ---

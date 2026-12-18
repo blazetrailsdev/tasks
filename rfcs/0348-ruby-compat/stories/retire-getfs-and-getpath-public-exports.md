@@ -1,7 +1,7 @@
 ---
 title: "Retire getFs/getPath from ruby-compat's public exports onto File/Dir"
-status: blocked
-updated: 2026-11-25
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -12,8 +12,8 @@ priority: null
 pr: trails#10736
 claim: "2026-11-25T13:29:41Z"
 assignee: "adopt-rbobjdup-rbobjclone-at-remaining-copy-sites"
-blocked-by: "remaining callers and export removal: trailties-reaches-fs-through-file-and-dir, thor-zeitwerk-tsc-vite-reach-fs-through-file-and-dir, retire-getfs-getpath-test-callers-and-exports"
-closed-reason: null
+blocked-by: null
+closed-reason: "triage 2026-12-18: cleanup, not a bug"
 ---
 
 ## Context
