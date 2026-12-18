@@ -1,6 +1,6 @@
 ---
 title: "release-dialog-reads-main-ci-and-the-version-honestly"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null

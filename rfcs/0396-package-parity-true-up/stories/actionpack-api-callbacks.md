@@ -1,6 +1,6 @@
 ---
 title: "actionpack: add 1 missing API members in callbacks.rb"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0396-package-parity-true-up"
 cluster: actionpack-api

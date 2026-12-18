@@ -1,6 +1,6 @@
 ---
 title: "release-run-page-npm-banner-tracks-the-live-link"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null

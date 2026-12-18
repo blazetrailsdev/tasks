@@ -1,6 +1,6 @@
 ---
 title: "actionpack: un-skip 2 non-permanent skipped tests (actiondispatch)"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0396-package-parity-true-up"
 cluster: actionpack-tests

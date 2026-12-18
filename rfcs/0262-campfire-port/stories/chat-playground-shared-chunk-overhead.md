@@ -1,6 +1,6 @@
 ---
 title: "Playground: blog and Bookshelf precache no more than before chat's packages joined the build"
-status: draft
+status: closed
 updated: 2026-12-18
 rfc: "0262-campfire-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "The operator accepted the overhead on 2026-12-18: chat's playground build adds 409 KB (1.6%) to blog and Bookshelf on desktop and 407 KB (2.4%) on phones (trails#11556)."
 ---
 
 ## Context

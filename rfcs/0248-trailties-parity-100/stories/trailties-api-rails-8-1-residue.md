@@ -1,6 +1,6 @@
 ---
 title: "trailties: close the 11 API and 2 inheritance misses (Rails 8.1 bump)"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: api-residuals
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11564
+claim: "2026-12-18T22:20:21Z"
+assignee: "actionpack-loads-actionview-only-at-call-time"
 blocked-by: null
 closed-reason: null
 ---
