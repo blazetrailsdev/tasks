@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-logger-log-device-file-arms"
-status: closed
+status: ready
 updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-26T12:14:48Z"
-assignee: "model-is-an-includable-concern"
+claim: null
+assignee: null
 blocked-by: null
-closed-reason: "triage 2026-12-18: new feature (rotation)"
+closed-reason: null
 ---
 
 ## Context

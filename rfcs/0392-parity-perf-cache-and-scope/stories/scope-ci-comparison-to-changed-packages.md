@@ -1,6 +1,6 @@
 ---
 title: "Scope CI parity comparison to changed packages using parity:changed's plan"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-scope
@@ -9,9 +9,9 @@ deps: ["narrow-parity-changed-global-inputs"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11562
+claim: "2026-12-18T21:00:19Z"
+assignee: "scope-ci-comparison-to-changed-packages"
 blocked-by: null
 closed-reason: null
 ---
