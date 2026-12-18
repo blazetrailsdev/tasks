@@ -1,0 +1,45 @@
+---
+title: "redis: add 16 missing API members in keyspace_notifications/manager.rb (part 1/3)"
+status: draft
+updated: 2026-12-18
+rfc: "0000-package-parity-true-up"
+cluster: redis-api
+packages:
+  - "redis"
+deps: []
+deps-rfc: []
+est-loc: 320
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`pnpm parity:api --package redis --missing --arity --inheritance` on a clean `pnpm build` of trails `3d2c9df2a7` reports these as missing.
+
+- `keyspace_notifications/manager.rb → keyspace-notifications/manager.ts (part 1/3)`
+  - initialize → constructor
+  - subscribe → subscribe
+  - unsubscribe → unsubscribe
+  - subscribe_keyspace → subscribeKeyspace
+  - subscribe_keyevent → subscribeKeyevent
+  - subscribe_subkeyspace → subscribeSubkeyspace
+  - subscribe_subkeyevent → subscribeSubkeyevent
+  - subscribe_subkeyspaceitem → subscribeSubkeyspaceitem
+  - subscribe_subkeyspaceevent → subscribeSubkeyspaceevent
+  - on_notification → onNotification
+  - on_error → onError
+  - on_reconnect → onReconnect
+  - patterns → patterns
+  - registered_patterns → registeredPatterns
+  - subscribed? → isSubscribed
+  - closed? → isClosed
+
+## Acceptance criteria
+
+- [ ] Implement each member with the upstream Ruby behaviour and a test that exercises it.
+- [ ] `pnpm parity:api --package redis --missing` no longer lists any of them.

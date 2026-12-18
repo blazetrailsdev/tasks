@@ -1,0 +1,36 @@
+---
+title: "html-sanitizer: port 6 missing tests from integration/test_scrubbers.rb"
+status: draft
+updated: 2026-12-18
+rfc: "0000-package-parity-true-up"
+cluster: html-sanitizer-tests
+packages:
+  - "html-sanitizer"
+deps: []
+deps-rfc: []
+est-loc: 84
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`pnpm parity:test --package loofah --missing --cached` on trails `3d2c9df2a7` reports these 6 Ruby tests with no TS counterpart.
+
+- `integration/test_scrubbers.rb → integration/test-scrubbers.test.ts`
+  - is a shortcut for parse-and-scrub
+  - is a shortcut for parse-and-scrub
+  - is a shortcut for parse-and-scrub
+  - is a shortcut for parse-and-scrub
+  - only scrub subtree
+  - only scrub subtrees
+
+## Acceptance criteria
+
+- [ ] Port every listed test into its convention TS file, fixing source where the ported test fails.
+- [ ] A test that cannot run on Node gets `PERMANENT-SKIP` with a docs/porting/runtime-facts.md reason instead.
+- [ ] `pnpm parity:test --package loofah --missing` no longer lists any of them.
