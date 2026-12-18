@@ -16,7 +16,7 @@ blocked-by: null
 closed-reason: null
 ---
 
-**Repo:** trailmap, and its `rails/` twin.
+**Repo:** trailmap. The `rails/` twin has no `/releases` (`rails/DEVIATIONS.md`, "`/releases` is trails-only").
 
 ## Context
 
@@ -35,4 +35,4 @@ On alpha0.14 the "waiting on you · npm wants you to log in or approve with your
 - When the log moves past the prompt, the banner changes to "approved, continuing…" until the next step marker.
 - A replaced link is announced ("the previous link expired; this is a new one") and the button points at the newest link.
 - The banner and the current step's name and elapsed time stay visible while the page scrolls, as a sticky header.
-- Both apps render it, and there is a test over a captured alpha0.14 log.
+- trailmap renders it (the `rails/` twin has no `/releases`: `rails/DEVIATIONS.md`, "`/releases` is trails-only", the operator's decision for trailmap#260), and there is a test over a captured alpha0.14 log.

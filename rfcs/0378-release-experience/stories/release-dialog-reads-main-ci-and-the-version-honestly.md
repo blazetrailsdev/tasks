@@ -16,7 +16,7 @@ blocked-by: null
 closed-reason: null
 ---
 
-**Repo:** trailmap, and its `rails/` twin.
+**Repo:** trailmap. The `rails/` twin has no `/releases` (`rails/DEVIATIONS.md`, "`/releases` is trails-only").
 
 ## Context
 
