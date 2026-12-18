@@ -42,3 +42,5 @@ Writebook's CI floor is `--min-api` / `--min-tests`
       raises floors.
 - [ ] A drop in a level reports the items that regressed, not just the number.
 - [ ] Writebook's CI step uses per-level floors.
+- [ ] Opt-in: with no `floor` keys and no `ratchet: true` in the config, the
+      run reports and exits 0; nothing fails until the app turns it on.

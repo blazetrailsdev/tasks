@@ -125,7 +125,9 @@ export default defineParityConfig({
 });
 ```
 
-Rules every level follows:
+Rules every level follows. The tool enforces nothing on its own: floors, the
+exclusion ratchet and the baseline are all off until the app's config turns
+them on.
 
 - Every exclusion is an object with a non-empty `reason`; the config type
   rejects a bare string.
@@ -134,10 +136,16 @@ Rules every level follows:
   the score and a `strict` score that counts excluded items as missing; the
   overall rollup shows both, so a config cannot reach 100% by excluding.
 - The exclusion count per level is only-shrink, ratcheted with the floors
-  (`app-migration-per-level-ratchet`): adding one fails the check until it is
+  (`app-migration-per-level-ratchet`), when the app turns the ratchet on: adding one then fails the check until it is
   recorded deliberately with `--write-floors --accept-exclusions`.
 - A `disabled` level is reported as `disabled (<reason>)`, never as 0% or 100%;
   it counts as every item missing in the `strict` rollup.
+- Burndown from a full baseline is opt-in: `trails-parity exclusions seed`
+  writes every missing item as a generated exclusion into sharded,
+  line-per-entry files outside `parity.config.ts`, with `prune` and an optional
+  set-semantics git merge driver so parallel branches do not conflict
+  (`app-migration-exclusion-baseline`). The tool offers this workflow; it
+  never imposes it.
 - `paths` replaces a level's default globs; a file two levels claim is a
   config error naming both globs, not a silent pick.
 - 0263's `surfaces` and `floors` keys are read as aliases (`surfaces` leaving a
@@ -224,7 +232,7 @@ only re-parses changed files.
 5. Adopters — `app-migration-campfire-adopter`, `app-migration-trailmap-adopter`
 6. Gem porting — `app-migration-gem-port-order`, `app-migration-gem-port-init`,
    `app-migration-gem-parity-outside-monorepo`
-7. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
+7. Ratchet and speed — `app-migration-per-level-ratchet`, `app-migration-exclusion-baseline` (after writebook's CI
    step lands in 0263 / 0332), `app-migration-incremental-extraction`
 
 ## Verification
@@ -286,6 +294,7 @@ only re-parses changed files.
 | `app-migration-query-behavior-parity`       | 500      | `app-migration-models-level`, `app-migration-schema-level`                                                                                                                                                                                                                                                                                     |
 | `app-migration-port-order-planner`          | 300      | `app-migration-models-level`, `port-scaffold`, `app-migration-rails-api-readiness`                                                                                                                                                                                                                                                             |
 | `app-migration-per-level-ratchet`           | 200      | `app-migration-level-taxonomy-and-report`, `report-and-floors`, `writebook-adopts-app-parity`, `writebook-parity-app-in-ci`                                                                                                                                                                                                                    |
+| `app-migration-exclusion-baseline`          | 450      | `app-migration-level-taxonomy-and-report`, `app-migration-per-level-ratchet`                                                                                                                                                                                                                                                                   |
 | `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
 | `app-migration-campfire-adopter`            | 200      | `app-migration-schema-level`, `app-migration-models-level`, `app-migration-controllers-level`, `app-migration-routes-level`, `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`, `app-migration-gems-level`, `app-migration-config-level`, `app-migration-rails-api-readiness`                                           |
 | `app-migration-trailmap-adopter`            | 200      | `app-migration-schema-level`, `app-migration-models-level`, `app-migration-controllers-level`, `app-migration-routes-level`, `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`, `app-migration-gems-level`, `app-migration-config-level`, `app-migration-rails-api-readiness`, `app-migration-prebuilt-rails-manifests` |
@@ -303,3 +312,4 @@ only re-parses changed files.
 - 2026-12-18: gem-porting cluster — gem port order, `gem init`, gem parity outside the monorepo
 - 2026-12-18: every level configured through one `levels` block in `parity.config.ts`; per-level keys in each story
 - 2026-12-18: configuration vs exclusions — exclusions need a reason, are reported, ratcheted only-shrink and scored `strict`; goal is zero
+- 2026-12-18: opt-in generated exclusion baseline (sharded, prune, set-semantics merge driver); nothing enforced by default
