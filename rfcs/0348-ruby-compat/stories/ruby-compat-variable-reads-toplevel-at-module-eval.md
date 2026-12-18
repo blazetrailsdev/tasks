@@ -2,7 +2,7 @@
 title: "ruby-compat-variable-reads-toplevel-at-module-eval"
 status: ready
 updated: 2026-12-04
-rfc: "0248-trailties-parity-100"
+rfc: "0348-ruby-compat"
 cluster: null
 packages: []
 deps:
