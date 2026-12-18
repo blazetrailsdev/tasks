@@ -7,7 +7,7 @@ cluster: null
 packages: ["trailties"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 350
 priority: null
 pr: null
 claim: null

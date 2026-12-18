@@ -22,6 +22,10 @@ closed-reason: null
 
 ## Context
 
+> 2026-12-18: `:4397` (ParamsWrapper) and `:4902` (adapter aliases) moved to
+> `trailties-receipt-load-hook-ruling` under the 2026-12-17 load-hook ruling. This story keeps `:4501` and `:816`;
+> `:4501` now waits on `isolation-harness-cache-store-is-mem-cache-store`.
+
 Left over from `trailties-test-configuration-orphans` (trails#11180). Each of these
 `vendor/rails/v8.0.5.2/railties/test/application/configuration_test.rb` tests was ported
 into `packages/trailties/test/application/configuration.test.ts`, run, and pulled because

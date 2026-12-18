@@ -262,3 +262,13 @@ renamed or skipped to pass.
   ported: they build Rails' own API docs with RDoc/SDoc, and trails' docs are
   built by its own TypeDoc pipeline, which does not mirror them. The last open
   question is resolved, so the section is removed.
+- 2026-12-18: unblock pass. On trails `3136611dbf` the counts were 2200/2364 tests and 1797/1808 API, and
+  `tasks ready` returned no stories for this RFC. Changes: the plugin-boot chain moved here from backlog
+  RFC 0357 (`generated-module-wrap-is-not-erasable-syntax`, `generated-plugin-bin-trails-cannot-boot`,
+  `generators-port-module-namespacing`), along with `isolation-harness-cache-store-is-mem-cache-store`.
+  Fidelity stories that move no parity number went to 0357, and ruby-compat ones to 0348. The load-hook
+  stories were closed under the 2026-12-17 ruling, and `trailties-receipt-load-hook-ruling` parks their
+  tests. `trailties-test-runner` was released. Drafts were refined to ready. New stories:
+  `trailties-api-rails-8-1-residue`, `trailties-test-wrong-describe-and-skip-receipts-2`,
+  `trailties-parity-ratchet-gate` and `trailties-test-action-view-test-integration-case-url-helpers`.
+  RFC priority is now 1.
