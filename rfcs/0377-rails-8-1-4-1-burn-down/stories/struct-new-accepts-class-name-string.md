@@ -1,6 +1,6 @@
 ---
 title: "struct-new-accepts-class-name-string"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11545
+claim: "2026-12-18T09:31:47Z"
+assignee: "json-gem-coder-encoder"
 blocked-by: null
 closed-reason: null
 ---
