@@ -1,9 +1,9 @@
 ---
 rfc: "0377-rails-8-1-4-1-burn-down"
 title: "Rails 8.1.4.1 burn-down: re-verify every drifted body and port every upstream test change"
-status: active
+status: closed
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-18
 owner: "@deanmarano"
 packages:
   - "arel"

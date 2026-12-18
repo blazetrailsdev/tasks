@@ -1,6 +1,6 @@
 ---
 title: "trailties: port action_view_test_integration_case_test.rb 'can use url helpers'"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: test-ports

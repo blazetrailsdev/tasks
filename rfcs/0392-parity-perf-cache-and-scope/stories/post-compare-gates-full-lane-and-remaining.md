@@ -1,6 +1,6 @@
 ---
 title: "post-compare-gates-full-lane-and-remaining"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

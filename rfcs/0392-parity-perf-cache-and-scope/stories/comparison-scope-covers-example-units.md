@@ -1,6 +1,6 @@
 ---
 title: "comparison-scope-covers-example-units"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

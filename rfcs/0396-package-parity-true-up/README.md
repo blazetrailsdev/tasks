@@ -73,6 +73,7 @@ clusters:
   - trailties-api
   - trailties-tests
   - tzinfo-tests
+priority: 2
 ---
 
 # RFC 0396 — Post-Rails-upgrade true-up: every package back to 100% parity
