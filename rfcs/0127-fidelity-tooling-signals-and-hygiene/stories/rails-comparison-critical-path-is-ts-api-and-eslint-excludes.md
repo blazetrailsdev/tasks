@@ -28,6 +28,10 @@ The `Background gate timings` summary for a hit run (job 110054978322) shows whe
 
 The Ruby extraction used to run in the shadow of these chains, so removing it freed cores but did not shorten the path.
 
+Superseded by `ts-api-shared-cache-persisted-on-ci` and
+`eslint-gates-use-content-cache` in the `parity-perf-cache-and-scope` RFC; close
+it once that RFC is active.
+
 ## Acceptance criteria
 
 - Measure the critical path of `rails-comparison` from the `bg-gates.mjs summary` table, together with the foreground step timings, on a cache-hit run.
