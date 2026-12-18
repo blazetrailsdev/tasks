@@ -9,6 +9,7 @@ deps:
   - retire-getfs-and-getpath-public-exports
   - secure-random-random-number-remaining-arms
   - ruby-compat-kernel-at-exit
+  - ruby-compat-logger-log-device-file-arms
 deps-rfc: []
 est-loc: null
 priority: null
