@@ -5,7 +5,10 @@ updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: []
-deps: []
+deps:
+  - retire-getfs-and-getpath-public-exports
+  - secure-random-random-number-remaining-arms
+  - ruby-compat-kernel-at-exit
 deps-rfc: []
 est-loc: null
 priority: null
