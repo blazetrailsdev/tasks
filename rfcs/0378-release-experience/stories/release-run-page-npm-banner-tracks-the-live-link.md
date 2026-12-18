@@ -31,7 +31,7 @@ On alpha0.14 the "waiting on you · npm wants you to log in or approve with your
 ## Acceptance criteria
 
 - The banner appears on the first poll after the log prints a `login/cli` or `auth/cli` URL.
-- It shows the kind of request (login or 2FA), when the link was issued, and a countdown to npm's roughly 5-minute expiry.
+- It shows the kind of request (login or 2FA) and when trailmap first saw the link, with npm's roughly 5-minute lifetime stated. The log carries no times, so an issue time and a countdown wait on `ringo-release-log-carries-line-times`.
 - When the log moves past the prompt, the banner changes to "approved, continuing…" until the next step marker.
 - A replaced link is announced ("the previous link expired; this is a new one") and the button points at the newest link.
 - The banner and the current step's name and elapsed time stay visible while the page scrolls, as a sticky header.
