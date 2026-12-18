@@ -2,7 +2,7 @@
 title: "Behavioral query parity: app scopes and relations diffed as SQL"
 status: draft
 updated: 2026-12-18
-rfc: "0000-rails-app-migration-parity"
+rfc: "0394-rails-app-migration-parity"
 cluster: app-readiness
 packages: [parity, app-parity]
 deps: [app-migration-models-level, app-migration-schema-level]

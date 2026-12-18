@@ -2,7 +2,7 @@
 title: "Gem parity for a user's gem port, from the published CLI"
 status: draft
 updated: 2026-12-18
-rfc: "0000-rails-app-migration-parity"
+rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]
 deps: [app-migration-gem-port-init, app-migration-prebuilt-rails-manifests]

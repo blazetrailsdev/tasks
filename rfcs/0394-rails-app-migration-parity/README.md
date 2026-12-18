@@ -1,5 +1,5 @@
 ---
-rfc: "0000-rails-app-migration-parity"
+rfc: "0394-rails-app-migration-parity"
 title: "Rails app migration parity: a per-level report for porting a Rails app to trails"
 status: draft
 created: 2026-12-18
@@ -16,12 +16,7 @@ clusters:
   - gem-porting
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Rails app migration parity: a per-level report for porting a Rails app to trails
+# RFC 0394 — Rails app migration parity: a per-level report for porting a Rails app to trails
 
 ## Summary
 

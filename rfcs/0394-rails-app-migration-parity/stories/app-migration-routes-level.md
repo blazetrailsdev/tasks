@@ -2,7 +2,7 @@
 title: "Routes level: rails routes against the trails route set"
 status: draft
 updated: 2026-12-18
-rfc: "0000-rails-app-migration-parity"
+rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
 deps: [app-migration-level-taxonomy-and-report]

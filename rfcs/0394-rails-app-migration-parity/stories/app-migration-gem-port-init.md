@@ -2,7 +2,7 @@
 title: "trails-parity gem init: start a gem port as a package with parity config and stubs"
 status: draft
 updated: 2026-12-18
-rfc: "0000-rails-app-migration-parity"
+rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]
 deps: [app-migration-gem-port-order, port-scaffold, package-parity-config-owns-marks-and-source]

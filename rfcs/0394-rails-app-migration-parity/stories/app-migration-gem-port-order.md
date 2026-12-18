@@ -2,7 +2,7 @@
 title: "Which gem to port next: rank an app's unported gems by usage and dependency order"
 status: draft
 updated: 2026-12-18
-rfc: "0000-rails-app-migration-parity"
+rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]
 deps: [app-migration-gems-level, app-migration-rails-api-readiness]
