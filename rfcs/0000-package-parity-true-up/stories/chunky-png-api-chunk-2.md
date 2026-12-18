@@ -1,0 +1,40 @@
+---
+title: "chunky-png: add 11 missing API members in chunk.rb (part 2/2)"
+status: draft
+updated: 2026-12-18
+rfc: "0000-package-parity-true-up"
+cluster: chunky-png-api
+packages:
+  - "chunky-png"
+deps: []
+deps-rfc: []
+est-loc: 220
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`pnpm parity:api --package chunky-png --missing --arity --inheritance` on a clean `pnpm build` of trails `3d2c9df2a7` reports these as missing.
+
+- `chunk.rb → chunk.ts (part 2/2)`
+  - dpiy → dpiy
+  - text → text
+  - text= → setText
+  - language_tag → languageTag
+  - language_tag= → setLanguageTag
+  - translated_keyword → translatedKeyword
+  - translated_keyword= → setTranslatedKeyword
+  - compressed → compressed
+  - compressed= → setCompressed
+  - read_bytes → readBytes
+  - verify_crc! → verifyCrcBang
+
+## Acceptance criteria
+
+- [ ] Implement each member with the upstream Ruby behaviour and a test that exercises it.
+- [ ] `pnpm parity:api --package chunky-png --missing` no longer lists any of them.

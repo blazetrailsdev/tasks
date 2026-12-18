@@ -1,0 +1,30 @@
+---
+title: "devise: un-skip 1 non-permanent skipped tests"
+status: draft
+updated: 2026-12-18
+rfc: "0000-package-parity-true-up"
+cluster: devise-tests
+packages:
+  - "devise"
+deps: []
+deps-rfc: []
+est-loc: 40
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+These `it.skip`/`test.skip` calls carry no `PERMANENT-SKIP` marker, so they count against parity (`parity:test --package devise` on `3d2c9df2a7`).
+
+- `routes_test.rb → packages/devise/test/routes.test.ts:`
+  - L172: map omniauth callbacks
+
+## Acceptance criteria
+
+- [ ] Implement each test (and the source it needs), or, if Node genuinely cannot express it, mark it `PERMANENT-SKIP` with a runtime-facts reason.
+- [ ] `pnpm parity:test --package devise` shows no non-permanent skips in these files.
