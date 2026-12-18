@@ -12,133 +12,162 @@ clusters:
   - ringo-cleanup
 related-rfcs:
   - "0136-trailmap"
+  - "0061-ci-failures"
+  - "0200-github-ingestion-in-trailmap"
 ---
 
 # RFC — ringo reaches tasks only through trailmap
 
 ## Summary
 
-ringo (the btwhooks Go server) reads tasks state straight out of `tasks.db`
-(with `index.json`, `events.json` and the git log as fallbacks) and changes it
-by running the tasks CLI under `tsx` against a bind-mounted checkout. trailmap
-already serves a loopback JSON API that copies that read model and those mutation verbs.
-This RFC makes trailmap the only way ringo reads or writes task state, fills the
-few gaps in the API, and deletes ringo's SQLite and CLI code.
+ringo (the btwhooks Go server, repo `deanmarano/btwebooks`) reads tasks state
+straight out of `tasks.db`, and changes it by running the tasks CLI under `tsx`
+against a bind-mounted checkout. trailmap already serves the read model and
+most mutation verbs over its loopback JSON API. This RFC makes that API the
+only way ringo's spawn loop and fixers read or write task state. It deletes,
+rather than ports, the mutation buttons in ringo's UI, which is soft-deprecated
+in favour of trailmap's pages. It also deletes ringo's SQLite and CLI code.
 
 ## Motivation
 
-Inventory of ringo's direct tasks access (btwhooks `webhook/`, 2026-12-18):
+ringo's direct tasks access, inventoried in btwhooks `webhook/` on 2026-12-18:
 
-- **Index reads.** `loadTaskIndex` (`tasksdb.go:115`) opens the tasks DB in the
-  git common dir and falls back to `index.json`; called from
-  `spawnloop.go:1463` and `rfccharts.go:226`. It must reproduce `readmodel.ts`
-  exactly. That is the same shape trailmap's `GET /index` already serves.
-- **Event reads.** `taskEventLines` (`taskevents.go:90`) uses one of four sources
-  (`TASKS_EVENTS_SOURCE` = git | db | json | auto); used by `velocity.go:308`,
-  `rfccharts.go:286`, `rfcmarks.go:121`. trailmap serves `GET /events`.
-- **Mutations.** `runTasksCLIFor` (`spawnloop.go:1162`) runs `tsx src/cli.ts`
-  for done `--pr`, release, status-set (incl. `--from draft` over several ids,
-  `rfcs.go:1312`), priority, close, record-spawn, rfc-status
-  (`rfcs.go:1218`) and rfc-priority. trailmap's `POST /stories/*` covers the
-  story verbs; **rfc-status and rfc-priority have no API route**.
-- **Bundle fetch** through the CLI (`spawnloop.go:1137`). trailmap has
-  `GET /stories/next-bundle`.
-- **Story prose.** Spawn prompts read `tasksDir/<FilePath>` from disk
-  (`spawnloop.go:1836,1942`). `GET /stories/:id` returns the readmodel shape
-  with **no body**.
-- **Ingest/export cron** (`tasksingest.go:94–124`) runs `tasks ingest` /
-  `tasks export` hourly from inside ringo.
-- **Dead code.** `taskswrite.go`'s `tasksWriter` has no callers.
+| Access                                                                                                                                                                             | Call sites                                               | trailmap today                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Index read: `loadTaskIndex` (`tasksdb.go:115`), DB with an `index.json` fallback                                                                                                   | `spawnloop.go:1463`, `rfccharts.go:226`                  | `GET /index`                                                                                                   |
+| Event read: `taskEventLines` (`taskevents.go:90`), prod `TASKS_EVENTS_SOURCE=db`                                                                                                   | `velocity.go:308`, `rfccharts.go:286`, `rfcmarks.go:121` | `GET /events`                                                                                                  |
+| Bundle fetch through the CLI                                                                                                                                                       | `spawnloop.go:1137`                                      | `GET /stories/next-bundle`                                                                                     |
+| Story prose read from `TASKS_DIR/<file_path>` for spawn prompts                                                                                                                    | `spawnloop.go:1836,1942`                                 | `readDocument` exists (`app/models/concerns/document.ts`); **no JSON route**                                   |
+| Loop mutations: `release` (`claimsweep.go:268`), `done --pr` (`mergesweep.go:163`), `record-spawn` (`tasksingest.go:149,173`)                                                      | —                                                        | `POST /stories/{release,done,record-spawn}`                                                                    |
+| Story creation: `new` for CI-fixer and stats-fixer stories (`ci_fixer.go:321`, `statsfixer.go:148`)                                                                                | —                                                        | **missing**                                                                                                    |
+| Hourly `ingest`/`export` and ingest-on-merge (`tasksingest.go:94–147`; prod `TASKS_INGEST_ON_MERGE=1`)                                                                             | —                                                        | **missing**: trailmap has no ingest port (`app/models/rfc-status.ts` header)                                   |
+| UI mutations: `HandleRFCStatus`, `HandleRFCPriority`, `HandleRFCReadyDrafts` (`rfcs.go`), `HandleStoryReady`, `HandleStoryClose`, Skip → `deprioritize` (`spawnloop.go:3050–3240`) | —                                                        | trailmap pages already serve these (`rfc/:id/{status,priority,ready-drafts}`, `story/:id/{ready,close,top,…}`) |
+| Dead code: `taskswrite.go`'s `tasksWriter`                                                                                                                                         | no callers                                               | —                                                                                                              |
 
-Each of these is a separate copy of the read model, a separate path to the DB, and a reason
-ringo's container needs the tasks checkout, its `node_modules`, and the DB
-bind-mounted. `tasksdb.go`'s header comment describes the bug class this
-causes: the agent reports done, `tasks show` agrees, ringo's page disagrees.
+Each row is a separate copy of the read model or a separate path into the DB.
+Together they are why ringo's container needs the tasks checkout, its
+`node_modules` and the DB mount. The `tasksdb.go` header describes the bug
+class this causes: the agent reports done, `tasks show` agrees, and ringo's page
+disagrees.
+
+RFC 0136 already planned the read half, as `land-the-ringo-read-model-deletion`
+(blocked). Its branch, `retire-the-go-read-model`, no longer exists in
+btwebooks (no ref, worktree or commit as of 2026-12-18), so that work starts
+over here.
 
 ## Design
 
-trailmap is the only reader and writer of task state for ringo. ringo talks to it
-over the existing `TRAILMAP_API` (`http://trailmap.web:8080`, the `fleet`
-docker network) using the existing `trailmapGet` / `trailmapPost` helpers.
+ringo uses the existing `TRAILMAP_API` (`http://trailmap.web:8080` on the
+`fleet` docker network) and the `trailmapGet`/`trailmapPost` helpers in
+`webhook/trailmap.go`.
 
-### trailmap API additions
+### trailmap additions
 
-- `POST /rfcs/status` (`rfc-status <rfc> <status> [--reason]`) and
-  `POST /rfcs/priority` (`rfc-priority <rfc> <n|clear>`), with the same
-  semantics and error JSON as the CLI verbs.
-- `POST /stories/status-set` accepts several ids and `--from`, matching
-  `tasks status-set <ids…> ready --from draft` (if it does not already).
-- Story prose: `GET /stories/:id?body=1` (or a sibling route) returns the
-  markdown body that spawn prompts embed.
-- Ingest/export move to a trailmap-side job, so ringo no longer runs them.
+- **Story body route.** A loopback JSON route returns a story's markdown body
+  through `readDocument`, frontmatter removed.
+- **Story creation.** `POST /stories` ports `tasks new <rfc> <id> --title
+--status --priority [--body-file|body] [--allow-empty]` as a markdown act, the
+  same way `app/models/rfc-status.ts` ports `rfc-status`: write the file,
+  commit and push under `withCheckoutLock`, then write the row. A story that
+  already exists answers with the CLI's "already exists" refusal, which
+  `statsfixer.go` depends on to adopt an earlier filing.
+- **Tasks sync job.** trailmap runs the tasks CLI's `ingest` hourly and
+  `export` against its own `TASKS_DIR` checkout (trailmap already commits
+  there), and exposes `POST /tasks-sync` for ringo's on-merge trigger. Porting
+  ingest to trailmap is out of scope.
 
 ### ringo changes
 
-- `loadTaskIndex` → `GET /index`; `taskEventLines` → `GET /events`. For one
-  release a `TASKS_SOURCE=disk` flag keeps the old path so the cutover can be
+- Reads (index, events, bundle, story body) come from trailmap. For one
+  release, `TASKS_SOURCE=disk` restores the old path so the change can be
   reverted with a config change.
-- `runTasksCLIFor` → one `trailmapPost` per verb. trailmap's mutations controller
-  keeps the CLI's distinction between "lost the race" and "pick another story",
-  and the claim path must keep acting on it.
-- Prompt building reads story bodies and bundles from trailmap.
+- Loop mutations (`release`, `done --pr`, `record-spawn`, `new`) become
+  `trailmapPost` calls. Each keeps the meaning of the CLI's exit codes; for
+  example, claim and release keep "lost the race" distinct from "pick another".
+- UI mutation handlers are **deleted**. Their buttons become links to the
+  matching trailmap page. Breaking RFC and story mutation from ringo's UI is
+  acceptable because that UI is soft-deprecated (owner decision, 2026-12-18).
 
-### Availability
+### When trailmap is unreachable
 
 Today a trailmap outage only blanks the refine and audit views. After this
-change it also stops claims and completions, so the spawn loop must handle it:
-when trailmap is unreachable it does not spawn, logs once per outage, and
-retries on its normal tick. Mutations that fail (e.g. done after a merge) are
-retried, not dropped. The 5s `trailmapClient` timeout is reviewed per call.
+RFC it also stops spawning and story filing. The loop must:
+
+- not spawn while `GET /index` fails, and log once per outage, not once per tick;
+- queue `done`, `release` and `new` in memory and retry them with backoff, so a
+  merge that lands during an outage is not lost. The daily merge sweep recovers
+  anything lost if ringo restarts.
 
 ## Non-goals
 
-- **Agent-side tasks access:** prompts still tell agents to run
-  `$TASKS_DIR/scripts/refine-done.sh`; agents run on the host with a checkout.
-  Moving them is a follow-up.
-- **Worktree provisioning:** ringo still runs tasks' `scripts/start-worktree.sh`
-  to create checkouts. That handles the repo, not task state, so ringo keeps a
-  tasks checkout.
-- **Changing the read-model shapes:** `/index` and `/events` stay
-  `readmodel.ts` verbatim.
+- **ringo's read-only pages:** they keep rendering, now from trailmap data;
+  retiring them belongs to RFC 0136.
+- **Agent-side tasks access:** spawn prompts still tell agents to run `pnpm
+tasks claim` and `$TASKS_DIR/scripts/refine-done.sh` on the host. Agents are
+  not ringo.
+- **Worktree provisioning:** ringo still runs tasks' `scripts/start-worktree.sh`.
+  That handles the repo, not task state, so ringo keeps a read-only tasks checkout.
+- **Moving `tasks.db` or deleting `index.json`/`events.json`:** these are 0136's
+  `move-tasks-db-into-trailmap-storage` and
+  `delete-the-published-index-and-events-json`, which are held behind 0136's
+  build-out phase.
+- **Porting ingest/export to TypeScript in trailmap:** shelling out to the CLI is
+  enough to move ownership.
 
 ## Alternatives considered
 
-- **Keep the DB bind-mount, drop only the CLI:** still leaves two copies of the
-  read model and the bug class above.
-- **ringo talks to GitHub/tasks repo directly (git-log era):** the slow,
-  derivative path the SQLite cutover moved away from.
+- **Keep the DB mount and drop only the CLI:** keeps two copies of the read
+  model and the bug class above.
+- **Port the UI mutations to new JSON routes:** this was the first draft of this
+  RFC. Not worth it, because trailmap's pages already provide the same actions.
+- **Wait for 0136's hold to lift:** that hold covers moving and deleting
+  trailmap-side stores. This RFC moves only consumers onto endpoints that are
+  already live, so it does not depend on the build-out phase.
 
 ## Rollout
 
-1. API gaps in trailmap: `trailmap-rfc-mutation-endpoints`,
-   `trailmap-story-body-endpoint`
-2. ringo reads: `ringo-reads-index-and-events-from-trailmap`
-3. ringo writes: `ringo-mutations-via-trailmap`,
-   `ringo-prompts-from-trailmap`
-4. Ingest/export to trailmap: `trailmap-owns-ingest-export`
-5. Cleanup: `ringo-drop-direct-tasks-access`
+Story repos: the trailmap stories are implemented in `blazetrailsdev/trailmap`
+(`STORY_REPOS` routes this RFC there once it is numbered). The `ringo-*`
+stories are in `deanmarano/btwebooks`, which has no GitHub remote and lands
+by commit to `main` plus a dokku deploy. Those stories stay `draft` so the loop
+never spawns them. An operator session claims them by hand.
+
+1. trailmap gaps: `trailmap-story-body-json-route`,
+   `trailmap-new-story-endpoint`, `trailmap-runs-tasks-sync`
+2. ringo reads: `ringo-reads-via-trailmap`. At merge, close 0136's
+   `land-the-ringo-read-model-deletion` as superseded.
+3. ringo writes: `ringo-loop-mutations-via-trailmap`,
+   `ringo-delete-ui-task-mutations`
+4. Cleanup: `ringo-drop-direct-tasks-access`
 
 ## Verification
 
 - `grep -nE 'tasksDBPath|loadTaskIndex|runTasksCLI|tasksCLICommand|TASKS_EVENTS_SOURCE' webhook/*.go`
   in btwhooks returns 0 non-test hits.
-- `tasksdb.go`, `taskswrite.go`, `taskevents.go` are deleted.
-- The btwhooks container has no tasks DB mount and no `tsx` in its tasks
-  checkout's path, and the spawn loop claims, completes and releases stories
-  for 48h with no done/claim drift between `tasks show` and ringo's pages.
+- `tasksdb.go`, `taskswrite.go`, `taskevents.go` and `tasksingest.go`'s CLI
+  runner are deleted.
+- `dokku config:show btwhooks` has no `TASKS_EVENTS_SOURCE`, `TASKS_DB` or
+  `TASKS_INGEST_ON_MERGE`.
+- For 48h after cutover, the loop claims, completes and releases stories, the
+  CI-fixer files at least one story through `POST /stories` (or a forced test
+  red does), and no story's status differs between `tasks show` and ringo's
+  backlog page.
 
 ## Open questions
 
-1. **Stories span two repos.** `STORY_REPOS` routes a whole RFC to one repo,
-   but this RFC's stories are in trailmap and btwhooks. Options: split into two
-   RFCs, add per-story repo routing, or work the trailmap stories by hand.
-   Recommendation: per-story `repo:` override is the general fix, but splitting
-   is cheaper now.
-2. **Interaction with tasks#288 (GitHub ingestion):** that RFC has trailmap
-   ingest and ringo audit. Does `trailmap-owns-ingest-export` fold into it?
-3. **Outage behavior:** is "stop spawning while trailmap is down" right, or
-   should ringo keep a read-only cached `/index` for its pages?
+None open. Resolved while drafting:
+
+1. **Stories in two repos:** resolved by the routing in Rollout. The trailmap
+   stories go through the loop and the btwebooks stories are worked by an operator.
+2. **Overlap with RFC 0200 (tasks#288):** none. 0200 is about GitHub events, not
+   tasks ingest, and it is postponed.
+3. **Outage behaviour:** stop spawning, and queue and retry writes (see Design).
+   A cached `/index` is not needed, because ringo's pages are soft-deprecated.
 
 ## Changelog
 
 - 2026-12-18: initial RFC
+- 2026-12-18: rescoped after review. UI mutations are deleted instead of
+  ported; added the missing `new` verb (CI-fixer/stats-fixer) and trailmap's
+  lack of an ingest port; folded in 0136's lost read-model branch; resolved
+  the open questions.
