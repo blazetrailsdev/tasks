@@ -36,5 +36,5 @@ Supersedes the eslint half of `rails-comparison-critical-path-is-ts-api-and-esli
       its rules read, so a manifest change starts a fresh cache.
 - [ ] The cache persists on CI through `actions/cache` (saved on `main`,
       restored by prefix), and locally under the shared cache root.
-- [ ] A warm `rails-private` run takes a few seconds; a run after editing
+- [ ] A warm `rails-private` run takes under 15s; a run after editing
       `rails-private-methods.json` re-lints everything. Both shown in the PR.

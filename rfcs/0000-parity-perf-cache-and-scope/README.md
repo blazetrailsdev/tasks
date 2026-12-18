@@ -76,14 +76,18 @@ node process that loads each manifest once.
 
 Persist the ts-api shared cache and an eslint `--cache-strategy content` cache
 via `actions/cache`. Save only on `main`; restore by prefix on PRs. Every key is
-on content, so a stale restore costs a miss, never a wrong verdict.
+on content, so a stale restore costs a miss, never a wrong verdict. Each cache
+reports its size in the PR that adds it, to stay well inside the repository's
+`actions/cache` quota alongside the existing build and vendor caches.
 
 ### 3. Scope (cluster `parity-perf-scope`)
 
 Drive CI comparison from `parity:changed`'s `plan` (`changed.ts:78`), running the
 whole surface on `main` and whenever a `SHARED_PACKAGES` member or
 `packages/parity` changes. Narrow `GLOBAL_INPUTS` so a local pass survives an
-unrelated edit to the parity tooling.
+unrelated edit to the parity tooling. A red on `main` caused by a scoped PR is a
+`0061-ci-failures` story like any other main red, and the main run's log names
+the failing units.
 
 ## Non-goals
 
@@ -94,8 +98,11 @@ unrelated edit to the parity tooling.
 ## Alternatives considered
 
 - **More CI cores:** `class-paths` uses one core, so more cores do not help it.
-- **Dropping gates from PR CI:** gives up the backstop; scoping (story 5) keeps
-  it on `main` and on shared-package changes.
+- **Dropping gates from PR CI outright:** loses the per-unit check on the
+  packages a PR touches. `scope-ci-comparison-to-changed-packages` keeps that
+  check and moves only the whole-surface backstop to `main`.
+- **A remote cache service (Nx/Turbo):** a new dependency and service for what
+  `actions/cache` and the existing content keys already provide.
 
 ## Rollout
 
@@ -107,10 +114,19 @@ unrelated edit to the parity tooling.
 
 ## Verification
 
-- Local `class-paths --check` under 60s (from 547s).
-- On a one-package PR, `ts-api` under 30s (from 217s) and the
-  "Rails API/Test Comparison" job under 300s (from 644s).
-- A warm `rails-private` eslint run in a few seconds (from 147s).
+Baselines are from 2026-12-18 (run 50309740941 and a local 24-core run).
+
+| story                                             | measure                                   | before |    target |
+| ------------------------------------------------- | ----------------------------------------- | -----: | --------: |
+| `class-paths-residue-check-memoized-and-parallel` | local `class-paths --check` wall time     |   547s |     < 60s |
+| `ts-api-shared-cache-persisted-on-ci`             | CI `ts-api` task, one-package PR          |   217s |     < 30s |
+| `post-compare-gates-share-one-process`            | gate-phase CPU-seconds, whole-surface run |    TBD | -60 CPU-s |
+| `eslint-gates-use-content-cache`                  | warm CI `rails-private` task              |   147s |     < 15s |
+| `narrow-parity-changed-global-inputs`             | units rerun after a parity test-only edit |    all |         0 |
+| `scope-ci-comparison-to-changed-packages`         | comparison job, one-package PR            |   644s |    < 300s |
+
+The `post-compare-gates-share-one-process` baseline is measured in that story's
+PR before the change.
 
 ## Open questions
 

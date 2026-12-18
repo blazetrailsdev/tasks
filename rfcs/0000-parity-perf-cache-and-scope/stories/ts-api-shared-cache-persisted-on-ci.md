@@ -36,4 +36,5 @@ Supersedes the ts-api half of `rails-comparison-critical-path-is-ts-api-and-esli
       `.git`; local behavior is unchanged.
 - [ ] On a PR touching one package, `ts-api` re-extracts only that package and
       its dependents, and takes under 30s; show it from the PR's own CI log.
+- [ ] The PR body reports the saved cache's size.
 - [ ] `ts-api.json` from a warm run equals a cold run's on the same tree.
