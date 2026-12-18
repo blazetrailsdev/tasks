@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth: enrollment and version.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-18
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11544
 claim: "2026-12-18T02:53:59Z"
 assignee: "omniauth-package-setup"
 blocked-by: null
