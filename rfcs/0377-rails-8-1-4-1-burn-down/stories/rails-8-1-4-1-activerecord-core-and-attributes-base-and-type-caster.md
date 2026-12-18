@@ -1,7 +1,7 @@
 ---
 title: "rails-8-1-4-1-activerecord-core-and-attributes-base-and-type-caster"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-18
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11542
+claim: "2026-12-18T00:29:02Z"
+assignee: "default-transformer-missing-gem-warning-per-app"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "bootstrap-asks-npm-nothing-when-nothing-is-new"
-status: in-progress
-updated: 2026-12-17
+status: done
+updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
 packages: []
