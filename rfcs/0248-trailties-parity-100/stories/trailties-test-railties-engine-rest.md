@@ -6,7 +6,7 @@ rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
 deps:
-  - trailties-boot-loads-actionview-after-activerecord
+  - actionpack-loads-actionview-only-at-call-time
 deps-rfc: []
 est-loc: null
 priority: null
