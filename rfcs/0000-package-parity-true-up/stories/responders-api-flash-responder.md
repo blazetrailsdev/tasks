@@ -1,6 +1,6 @@
 ---
 title: "responders: add 4 missing API members in flash_responder.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: responders-api

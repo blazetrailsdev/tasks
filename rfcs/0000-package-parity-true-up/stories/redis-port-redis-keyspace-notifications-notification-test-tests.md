@@ -1,6 +1,6 @@
 ---
 title: "redis: port 8 missing tests from redis/keyspace_notifications/notification_test.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: redis-tests

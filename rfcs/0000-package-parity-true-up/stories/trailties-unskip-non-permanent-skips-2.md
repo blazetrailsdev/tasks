@@ -1,6 +1,6 @@
 ---
 title: "trailties: un-skip 22 non-permanent skipped tests"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: trailties-tests

@@ -1,6 +1,6 @@
 ---
 title: "trailties: add 2 missing API members in Inheritance mismatches"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: trailties-api

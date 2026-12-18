@@ -1,6 +1,6 @@
 ---
 title: "activesupport: add 4 missing API members across 4 files"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: activesupport-api

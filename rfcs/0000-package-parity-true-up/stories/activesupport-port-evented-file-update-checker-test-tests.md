@@ -1,6 +1,6 @@
 ---
 title: "activesupport: port 19 missing tests from evented_file_update_checker_test.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: activesupport-tests

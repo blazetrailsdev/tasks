@@ -1,17 +1,17 @@
 ---
 title: "Chat bench: run.sh for the HTTP mix, with the CPU and allocation passes"
-status: draft
-updated: 2026-12-13
+status: in-progress
+updated: 2026-12-18
 rfc: "0381-chat-request-path-benchmark"
 cluster: workload
 packages: [examples, scripts]
 deps: [chat-bench-http-workload]
 deps-rfc: []
 est-loc: 500
-priority: null
-pr: null
-claim: null
-assignee: null
+priority: 1
+pr: trails#11561
+claim: "2026-12-18T20:29:05Z"
+assignee: "chat-bench-http-harness"
 blocked-by: null
 closed-reason: null
 ---

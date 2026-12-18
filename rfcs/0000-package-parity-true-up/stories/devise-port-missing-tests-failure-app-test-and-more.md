@@ -1,6 +1,6 @@
 ---
 title: "devise: port 21 missing tests across 7 files"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: devise-tests

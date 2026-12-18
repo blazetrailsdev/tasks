@@ -1,6 +1,6 @@
 ---
 title: "dalli: add 8 missing API members in protocol/response_buffer.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: dalli-api

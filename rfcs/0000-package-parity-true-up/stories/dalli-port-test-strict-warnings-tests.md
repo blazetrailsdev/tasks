@@ -1,6 +1,6 @@
 ---
 title: "dalli: port 16 missing tests from test_strict_warnings.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: dalli-tests

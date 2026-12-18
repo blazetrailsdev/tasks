@@ -1,6 +1,6 @@
 ---
 title: "dalli: add 16 missing API members in protocol/connection_manager.rb (part 1/3)"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: dalli-api

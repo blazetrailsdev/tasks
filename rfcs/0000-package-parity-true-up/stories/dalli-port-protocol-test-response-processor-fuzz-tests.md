@@ -1,6 +1,6 @@
 ---
 title: "dalli: port 1 missing tests from protocol/test_response_processor_fuzz.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: dalli-tests

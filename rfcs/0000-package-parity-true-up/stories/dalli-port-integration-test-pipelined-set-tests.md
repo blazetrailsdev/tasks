@@ -1,6 +1,6 @@
 ---
 title: "dalli: port 12 missing tests from integration/test_pipelined_set.rb"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0000-package-parity-true-up"
 cluster: dalli-tests
