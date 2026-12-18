@@ -2,7 +2,7 @@
 title: "trailmap: re-vendor ringo after its read model is deleted"
 status: draft
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cleanup
 packages: []
 deps: ["ringo-drop-direct-tasks-access"]

@@ -2,7 +2,7 @@
 title: "ringo: send release, done, record-spawn and new through trailmap, and hand off the sync"
 status: blocked
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cutover
 packages: []
 deps: ["trailmap-serves-tasks-new-via-cli", "trailmap-runs-tasks-sync"]

@@ -2,7 +2,7 @@
 title: "trailmap: serve a story's markdown body on the loopback JSON API"
 status: draft
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps
 packages: []
 deps: []

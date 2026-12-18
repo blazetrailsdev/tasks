@@ -2,7 +2,7 @@
 title: "Route this RFC's trailmap stories, close 0136's superseded story, promote trailmap stories"
 status: blocked
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cutover
 packages: []
 deps: []

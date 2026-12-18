@@ -2,7 +2,7 @@
 title: "trailmap: a file lock on the TASKS_DIR checkout shared by web and job processes"
 status: draft
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps
 packages: []
 deps: []

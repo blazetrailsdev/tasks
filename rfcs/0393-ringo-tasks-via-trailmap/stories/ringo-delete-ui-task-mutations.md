@@ -2,7 +2,7 @@
 title: "ringo: delete the UI's task-mutation handlers; Skip deprioritizes through trailmap"
 status: blocked
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cutover
 packages: []
 deps: []

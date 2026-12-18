@@ -2,7 +2,7 @@
 title: "ringo: delete its Go read-model code, CLI runner and their env vars (tasks.db stays)"
 status: blocked
 updated: 2026-12-18
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cleanup
 packages: []
 deps:

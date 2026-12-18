@@ -1,5 +1,5 @@
 ---
-rfc: "0000-ringo-tasks-via-trailmap"
+rfc: "0393-ringo-tasks-via-trailmap"
 title: "ringo reaches tasks only through trailmap"
 status: draft
 created: 2026-12-18
@@ -16,7 +16,7 @@ related-rfcs:
   - "0200-github-ingestion-in-trailmap"
 ---
 
-# RFC — ringo reaches tasks only through trailmap
+# RFC 0393 — ringo reaches tasks only through trailmap
 
 ## Summary
 
