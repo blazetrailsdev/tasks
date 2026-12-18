@@ -9,7 +9,7 @@ packages:
   - actionpack
   - activesupport
 deps:
-  - framework-class-load-hooks-fire-after-app-initializers
+  - isolation-harness-cache-store-is-mem-cache-store
 deps-rfc: []
 est-loc: 250
 priority: null
