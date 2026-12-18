@@ -35,6 +35,8 @@ packages:
   - "parity"
   - "trails-tsc"
   - "activemodel"
+  - "website"
+  - "browser-runtime"
 clusters:
   - campfire-deps
   - campfire-app
@@ -303,3 +305,5 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
   code. `has_json` and `vendor/rails-main` are removed by
   `chat-account-settings-without-has-json`; the three stories that waited on
   Rails 8.2 are closed
+- 2026-12-18: the chat app joins the website playground: five stories, run from
+  `examples/chat` itself with a `playground` environment and a small seed
