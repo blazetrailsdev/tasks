@@ -23,7 +23,7 @@ clusters:
 ## Summary
 
 trails measures its own gem ports with `parity:api` and `parity:test`. For
-applications it has only `pnpm parity:app` (`scripts/parity/app-compare/`,
+applications it has only `pnpm parity:app` (`packages/parity/lib/app-compare/`, formerly `scripts/parity/app-compare/`,
 trails#10907), which is wired to Writebook and counts method names and test
 names. This RFC turns that tool into `@blazetrails/app-parity`, a package a user
 installs in their trails app. Pointed at their existing Rails app, it reports
@@ -132,13 +132,19 @@ adopter once its port has models.
 - **HTTP / route differential replay:** sending the same requests to both apps
   and diffing responses. It needs both apps booted with seeded data, and that
   belongs in its own RFC once the static surfaces exist.
-- **Views, jobs, mailers, and running the Rails test suite against the port:**
-  left out of v1 by decision. The `tests` surface counts names only.
-- **`structure.sql` apps:** the trails side only dumps `db/schema.ts`, so there
-  is nothing equivalent to diff. `init` disables the `schema` surface for such an
-  app and says so.
-- **RSpec:** `spec/` is detected and the `tests` surface is turned off. Mapping
-  RSpec onto Vitest titles is a follow-up (Open question 2).
+- **Views, jobs, mailers and channels:** moved to the `rails-app-migration-parity` RFC
+  (`app-migration-views-level`, `app-migration-jobs-mailers-channels-level`).
+- **Running the Rails test suite against the port:** out of scope. The `tests`
+  surface counts names only.
+- **`structure.sql` apps:** moved to the `rails-app-migration-parity` RFC
+  (`app-migration-schema-structure-sql`). Until that story lands, `init`
+  disables the `schema` surface for such an app and says so.
+- **RSpec:** moved to the `rails-app-migration-parity` RFC
+  (`app-migration-tests-level-rspec`). Until that story lands, `spec/` is
+  detected and the `tests` surface is turned off.
+- **Controllers, routes, config, and a per-level report:** never in this RFC's
+  surfaces; owned by the `rails-app-migration-parity` RFC, which layers its levels on this
+  RFC's package and surfaces.
 - **Call-set / argument parity for app code:** that is `parity:api`'s job, and
   it stays repo-internal (0332 `writebook-enroll-in-parity-api`).
 - **Publishing a Ruby gem:** the Rails side needs only `ruby` + `prism`, so
@@ -184,8 +190,8 @@ adopter once its port has models.
 1. **Static only, or an opt-in `--reflect` mode?** Recommendation: static for
    v1. Measure how many writebook/campfire macros static parsing misses, then
    decide.
-2. **RSpec support.** Recommendation: defer to a follow-up story once a
-   non-Minitest adopter exists.
+2. **RSpec support.** Resolved: deferred to the `rails-app-migration-parity` RFC
+   (`app-migration-tests-level-rspec`).
 3. **Package name.** `@blazetrails/app-parity` versus folding it into trailties as
    `trails parity`. Recommendation: a separate package, with trailties
    registering the command. That keeps prism and the Ruby script out of every
@@ -210,3 +216,4 @@ adopter once its port has models.
 
 - 2026-11-29: initial RFC
 - 2026-11-29: review — schema side is `db/schema.ts`; registry from `mirrors`; publish via `release.yml`; split models extractors; dep/phase fixes; CI job for Writebook
+- 2026-12-18: Non-goals for views, jobs, mailers, `structure.sql` and RSpec point at the `rails-app-migration-parity` RFC; app-compare path updated
