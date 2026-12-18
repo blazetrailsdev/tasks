@@ -47,5 +47,7 @@ and four schemas (`examples/chat/db/{schema,cable_schema,cache_schema,queue_sche
       story against this RFC, with the Campfire `file:line`.
 - [ ] The readiness report runs on Campfire and each unported Rails API it
       lists resolves to a `vendor/rails` `file:line`.
+- [ ] `examples/chat/parity.config.ts` has no exclusions, or each one has a
+      reason and a story against this RFC to remove it.
 - [ ] Per-level floors are recorded at the measured values and run in the CI
       job that runs writebook's.

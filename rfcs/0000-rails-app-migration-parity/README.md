@@ -87,41 +87,67 @@ file outside it (`lib/**`) lands in an `other` level instead of disappearing.
 
 Every level is configured in the app's `parity.config.ts` (0263's
 `defineParityConfig`), under one `levels` key whose sub-keys are the level
-names. Every level takes the same common keys; a level adds its own keys only
-where its story says so. Nothing a level does is configured by a CLI flag or a
-second file, and no level hardcodes an app.
+names. Nothing a level does is configured by a CLI flag or a second file, and
+no level hardcodes an app. Keys come in two kinds, and the difference is the
+point of the design:
+
+- **Configuration** describes the app: where a level's files are (`paths`),
+  how databases pair (`schema.databases`), app-specific macros
+  (`models.macros`), template extensions, scope arguments, local gem packages.
+  It changes no score and is expected to stay.
+- **Exclusions** take something out of the count: `exclude` (files, items,
+  routes, settings or gems) and `disabled` (a whole level). They are allowed,
+  but each one is debt. **The goal is a `parity.config.ts` with no
+  exclusions**, the same burndown rule trails applies to its own deviation
+  registers.
 
 ```ts
 export default defineParityConfig({
   rails: { root: "rails" },
   port: { root: "." },
   levels: {
-    // common keys on every level: enabled, paths, exclude, floor
-    models: { exclude: ["app/models/legacy/**"], floor: 80 },
     schema: { databases: { primary: "schema", stats: "statsSync" } },
-    routes: { floor: 95 },
+    models: {
+      macros: { acts_as_list: ["scope", "column"] },
+      exclude: [
+        {
+          path: "app/models/legacy_import.rb",
+          reason: "one-off 2019 import, deleted after cutover",
+        },
+      ],
+      floor: 80,
+    },
     views: { paths: ["app/views/**", "app/components/**"] },
-    jobs: { enabled: true },
-    gems: { localPackages: { "my-gem": "packages/my-gem" } },
-    tests: { framework: "auto" },
     other: { paths: ["app/serializers/**"] },
+    gems: { localPackages: { "my-gem": "packages/my-gem" } },
   },
-  query: { execute: false, databaseUrl: undefined, scopeArgs: {} },
+  query: { execute: false, scopeArgs: {} },
 });
 ```
 
-- `enabled` turns a level off (it is then reported as `disabled`, never as 0%
-  or 100%, and is left out of the rollup).
-- `paths` replaces the level's default globs and `exclude` removes files from
-  them; a file claimed by two levels is a config error, not a silent pick.
-- `floor` is the level's only-shrink floor (`app-migration-per-level-ratchet`).
-- 0263's `surfaces` and `floors` keys are read as aliases for `levels.<name>.enabled`
-  and `levels.<name>.floor`, so a 0263-era config keeps working.
+Rules every level follows:
+
+- Every exclusion is an object with a non-empty `reason`; the config type
+  rejects a bare string.
+- The report prints each level's exclusion count beside its percentage, a total
+  in the summary, and every excluded item in the drilldown. JSON carries both
+  the score and a `strict` score that counts excluded items as missing; the
+  overall rollup shows both, so a config cannot reach 100% by excluding.
+- The exclusion count per level is only-shrink, ratcheted with the floors
+  (`app-migration-per-level-ratchet`): adding one fails the check until it is
+  recorded deliberately with `--write-floors --accept-exclusions`.
+- A `disabled` level is reported as `disabled (<reason>)`, never as 0% or 100%;
+  it counts as every item missing in the `strict` rollup.
+- `paths` replaces a level's default globs; a file two levels claim is a
+  config error naming both globs, not a silent pick.
+- 0263's `surfaces` and `floors` keys are read as aliases (`surfaces` leaving a
+  level out becomes `disabled` with reason `"0263 surfaces"`).
 - The config type is generated from the level registry, so a typo in a level
   name or key fails typechecking.
-  Each level reports `matched / total`, a percentage, and per-file items; the
-  overall rollup weights levels by item count. The JSON document is the 0263
-  `schemaVersion` report with a `levels` key.
+
+Each level reports `matched / total`, a percentage, exclusions and per-file
+items; the overall rollup weights levels by item count. The JSON document is
+the 0263 `schemaVersion` report with a `levels` key.
 
 ### Readiness, behavior and planning
 
@@ -206,6 +232,9 @@ only re-parses changed files.
 - `trails-parity --config examples/electron-writebook/parity.config.ts` prints nine levels plus
   `other`, each with a percentage, and every item today's `parity:app`
   extracts (`def`, `scope`, test name) appears in exactly one level.
+- writebook's, Campfire's and trailmap's `parity.config.ts` files print their
+  exclusion counts, and each count only goes down over the RFC's life; the
+  target is zero.
 - `examples/chat` (the Campfire port, against `vendor/campfire/v1.5.13`) and
   trailmap (port at its root, Rails app in `rails/`, four databases) both run
   every level in CI with per-level floors, trailmap from the published package
@@ -273,3 +302,4 @@ only re-parses changed files.
 - 2026-12-18: Open question 3 resolved; 0263 amended to point here
 - 2026-12-18: gem-porting cluster — gem port order, `gem init`, gem parity outside the monorepo
 - 2026-12-18: every level configured through one `levels` block in `parity.config.ts`; per-level keys in each story
+- 2026-12-18: configuration vs exclusions — exclusions need a reason, are reported, ratcheted only-shrink and scored `strict`; goal is zero

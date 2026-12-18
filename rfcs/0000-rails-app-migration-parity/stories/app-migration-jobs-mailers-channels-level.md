@@ -35,5 +35,6 @@ closed-reason: null
 - [ ] Fixture tests cover a job, a mailer and a channel; verified against
       Campfire (RFC 0262), whose `app/jobs` has real jobs (writebook has only
       base classes).
-- [ ] Config: `levels.jobs.kinds` turns the jobs, mailers and channels
-      sub-levels on or off individually.
+- [ ] Config: the jobs, mailers and channels sub-levels are each a level
+      key (`levels.jobs.mailers`, …) accepting `disabled: { reason }`, an
+      exclusion under the RFC's rules.

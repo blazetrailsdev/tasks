@@ -31,5 +31,6 @@ closed-reason: null
       by file name; its top-level config assignments are sub-items.
 - [ ] A setting trails does not implement is reported as unported (cross-checked
       with the readiness story), distinct from one the port just has not set.
-- [ ] Config: `levels.config.ignore` lists Rails settings with no meaning in the
-      port (each with a reason), shown as ignored rather than missing.
+- [ ] Config: `levels.config.exclude` takes `{ setting, reason }` entries for Rails
+      settings with no meaning in the port; they are exclusions, shown with
+      their reason rather than as missing, and scored `strict`.

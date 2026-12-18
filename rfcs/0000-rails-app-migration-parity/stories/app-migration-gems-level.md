@@ -42,6 +42,6 @@ map does not read.
       read.
 - [ ] The level's percentage counts direct dependencies only; transitive gems
       are in the drilldown.
-- [ ] Config: `levels.gems.ignore` lists gems the port does not need (with a
-      reason; shown as `not-needed`), and `levels.gems.localPackages` maps a gem
+- [ ] Config: `levels.gems.exclude` takes `{ gem, reason }` entries (shown as
+      `not-needed`, counted as exclusions), and `levels.gems.localPackages` maps a gem
       to a local package directory (`app-migration-gem-parity-outside-monorepo`).

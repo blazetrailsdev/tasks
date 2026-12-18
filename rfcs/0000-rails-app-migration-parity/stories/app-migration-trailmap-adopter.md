@@ -51,5 +51,8 @@ against `db/{schema,hub_schema,queue_schema,statsSync_schema}.ts`, it has
 - [ ] Every level's drilldown is reviewed by hand once; false misses or
       matches are fixed or filed against this RFC with the trailmap
       `file:line`.
+- [ ] trailmap's `parity.config.ts` is written with configuration keys only
+      where possible; any exclusion it needs has a reason and a filed story or
+      trailmap issue to remove it.
 - [ ] trailmap's CI runs the report with per-level floors (a trailmap PR,
       linked from the trails PR).
