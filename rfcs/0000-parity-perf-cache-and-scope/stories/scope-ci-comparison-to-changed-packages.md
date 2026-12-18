@@ -24,9 +24,8 @@ touches and `SHARED_PACKAGES` (:37, `ruby-compat`, `activesupport`). Locally
 the whole surface runs the full "Rails API/Test Comparison" job (644s in run
 50309740941), while `scripts/ci/scoped-comparison.sh` serves the scoped lane.
 
-**Needs an operator decision:** CI's whole-surface run is the documented
-backstop behind `parity:changed`, and this story narrows it on PRs. See the
-RFC's open question 1. Do not start before it is answered.
+**Operator decision (2026-12-18):** yes. PRs should be as light as possible;
+a broken `main` is fixed on `main`. See the RFC's Decisions section.
 
 ## Acceptance criteria
 

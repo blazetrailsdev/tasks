@@ -103,7 +103,7 @@ unrelated edit to the parity tooling.
    `narrow-parity-changed-global-inputs`
 2. `ts-api-shared-cache-persisted-on-ci`, `eslint-gates-use-content-cache`,
    `post-compare-gates-share-one-process`
-3. `scope-ci-comparison-to-changed-packages` (after the operator decision)
+3. `scope-ci-comparison-to-changed-packages`
 
 ## Verification
 
@@ -114,12 +114,16 @@ unrelated edit to the parity tooling.
 
 ## Open questions
 
-1. **May PR CI skip the whole-surface comparison when only unshared packages
-   change?** CI is the documented backstop for `parity:changed`. Recommendation:
-   yes, with the full run kept on `main` and on any shared-package or
-   `packages/parity` change. Operator decision; it gates
-   `scope-ci-comparison-to-changed-packages`.
+None open.
+
+## Decisions
+
+1. **PR CI skips the whole-surface comparison when only unshared packages
+   change** (operator, 2026-12-18): PRs should be as light as possible; a
+   broken `main` is fixed on `main`. The full run stays on push to `main` and on
+   any change to a shared package or `packages/parity`.
 
 ## Changelog
 
 - 2026-12-18: initial RFC
+- 2026-12-18: operator decided PR CI scopes comparison to changed packages
