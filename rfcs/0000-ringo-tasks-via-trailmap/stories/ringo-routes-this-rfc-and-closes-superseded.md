@@ -29,5 +29,5 @@ its number. Without them the loop sends this RFC's stories to trails (no
       keeping the existing `0136-trailmap` entry.
 - [ ] `tasks close land-the-ringo-read-model-deletion --reason "superseded by <this RFC>/ringo-reads-via-trailmap"`.
 - [ ] All five `trailmap-` stories are promoted with `tasks status-set <id>
-  ready`, not the RFC page's "ready drafts". Their `deps` already gate
+ready`, not the RFC page's "ready drafts". Their `deps` already gate
       dispatch, so nobody has to promote them later as deps land.
