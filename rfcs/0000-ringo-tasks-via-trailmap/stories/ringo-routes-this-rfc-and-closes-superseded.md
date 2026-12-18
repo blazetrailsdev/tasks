@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator-worked: lands in deanmarano/btwebooks, which has no GitHub remote and lands by commit to main plus dokku deploy. Unblock only to work it in an operator session."
+blocked-by: "Operator-only: a dokku config:set on btwhooks and a handful of tasks commands, run by hand after this RFC is numbered. Not loop work."
 closed-reason: null
 ---
 
@@ -28,6 +28,6 @@ its number. Without them the loop sends this RFC's stories to trails (no
 - [ ] `dokku config:set btwhooks STORY_REPOS=<existing>,<this RFC's number>=blazetrailsdev/trailmap`,
       keeping the existing `0136-trailmap` entry.
 - [ ] `tasks close land-the-ringo-read-model-deletion --reason "superseded by <this RFC>/ringo-reads-via-trailmap"`.
-- [ ] The four `trailmap-` stories with no unmet deps are promoted with
-      `tasks status-set <id> ready`, not the RFC page's "ready drafts" (which
-      would skip the btwebooks `blocked` guard only by luck).
+- [ ] All five `trailmap-` stories are promoted with `tasks status-set <id>
+  ready`, not the RFC page's "ready drafts". Their `deps` already gate
+      dispatch, so nobody has to promote them later as deps land.

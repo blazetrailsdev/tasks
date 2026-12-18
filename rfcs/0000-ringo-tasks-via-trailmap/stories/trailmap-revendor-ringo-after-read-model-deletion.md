@@ -18,13 +18,15 @@ closed-reason: null
 
 ## Context
 
-`scripts/vendor-ringo.sh` vendors ringo's handle-opening Go files (today
-`webhook/tasksdb.go` and `webhook/parity.go`) into `vendor/ringo/db/` for
-`test/config/write-protocol.test.ts`, as `docs/write-protocol.md` describes.
-`ringo-drop-direct-tasks-access` shrinks `tasksdb.go` and may rename it.
+`scripts/vendor-ringo.sh` vendors every ringo Go file that touches SQL, which it
+finds by grepping for SQL patterns, into `vendor/ringo/db/` (today `parity.go`,
+`tasksdb.go` and `taskswrite.go`) for `test/config/write-protocol.test.ts`.
+`ringo-drop-direct-tasks-access` shrinks `tasksdb.go`.
 
 ## Acceptance criteria
 
-- [ ] Re-vendor ringo at the post-cleanup commit. The script's file list and
-      `docs/write-protocol.md` name the files that still open a handle.
+- [ ] Re-vendor ringo at the post-cleanup commit, and check that stale files are
+      removed from `vendor/ringo/db/`.
+- [ ] `docs/write-protocol.md` is updated if the set of SQL-touching files
+      changed.
 - [ ] `pnpm test` is green, including the write-protocol test.

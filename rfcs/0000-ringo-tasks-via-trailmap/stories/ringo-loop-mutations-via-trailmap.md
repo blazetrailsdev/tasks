@@ -35,6 +35,10 @@ refusal into an error string.
 - [ ] `new` POSTs `/stories` with a 120s timeout and is never queued. The
       CI-fixer treats "already exists" as success (keeps `FixerStoryID` and
       spawns), as the stats-fixer does.
+- [ ] The CI-fixer retries a failed filing: while main stays red and
+      `FixerStoryID` is empty, a later red re-raises `create` instead of only
+      appending checks or escalating to `pause`. A test fails one `POST /stories`
+      and shows the next red files the story.
 - [ ] `done`/`release` that fail on transport are queued in memory with
       backoff.
 - [ ] Merges call `POST /tasks-sync`. `StartTasksSync` is disabled, and

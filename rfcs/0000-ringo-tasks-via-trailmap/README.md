@@ -127,10 +127,12 @@ network) and the helpers in `webhook/trailmap.go`.
 - `POST /stories` gets a 120s client timeout. The CLI's `new` pushes, and ringo
   allows 90s for a mutation today (`tasksMutationTimeout`). The other routes
   keep 5s, and `POST /tasks-sync` answers 202 at once.
-- **`new` is never queued.** It fails back to the fixer, which retries on its
-  next tick. The CI-fixer, like the stats-fixer, must treat "already exists" as
-  success, keep `FixerStoryID`, and go on to `SpawnStoryByID`. A filing that
-  timed out but landed is then adopted, not lost.
+- **`new` is never queued.** It fails back to the caller. The stats-fixer
+  retries on its next `CheckOnce`. The CI-fixer files only on the `create`
+  action (first red after green, `ci_fixer.go` ~225–268), so it gains a retry:
+  while main stays red and `FixerStoryID` is empty, each later red re-raises
+  `create`. Both fixers treat "already exists" as success (keep `FixerStoryID`
+  and spawn), so a filing that timed out but landed is adopted, not lost.
 - `done` and `release` that fail because trailmap is unreachable are queued in
   memory and retried with backoff. If ringo restarts, the daily merge sweep and
   the claim sweep recover them, as they do today. `record-spawn` stays
@@ -220,6 +222,8 @@ None open. Resolved while drafting and in review:
 - 2026-12-18: initial RFC
 - 2026-12-18: rescoped after self-review. UI mutations are deleted, not ported;
   added the `new` verb; superseded 0136's lost read-model branch.
+- 2026-12-18: review round 2: CI-fixer retry for `new`; all trailmap stories
+  promoted up front; vendoring description corrected.
 - 2026-12-18: stated explicitly that `tasks.db` is kept; fixed a stale alternative.
 - 2026-12-18: review round 1:
   - declared the 0136 overlap per story, and lifted the hold for these items
