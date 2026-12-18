@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`scripts/parity/app-compare/` (trails#10907) is the only app-shaped parity tool. It is hard-wired to `APPS` (`writebook` → `vendor/writebook/v1.2.9`, `examples/electron-writebook`) and imports repo-internal helpers (`scripts/parity/conventions.ts`, `scripts/test-compare/compare.ts`, `extract-ts-core.ts`). A user cannot install it.
+`packages/parity/lib/app-compare/` (trails#10907, since moved from `scripts/parity/app-compare/`) is the only app-shaped parity tool. It is hard-wired to `APPS` (`writebook` → `vendor/writebook/v1.2.9`, `examples/electron-writebook`) and imports repo-internal helpers (`scripts/parity/conventions.ts`, `scripts/test-compare/compare.ts`, `extract-ts-core.ts`). A user cannot install it.
 
 ## Acceptance criteria
 

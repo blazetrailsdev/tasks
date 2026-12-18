@@ -173,9 +173,8 @@ only re-parses changed files.
    (`app-migration-views-level`, `app-migration-jobs-mailers-channels-level`,
    `app-migration-schema-structure-sql`, `app-migration-tests-level-rspec`),
    which also reverses 0263 `schema-compare`'s "report structure.sql as
-   unsupported" criterion. Recommendation: amend 0263's Non-goals and that
-   criterion to point here before either RFC goes `active` (operator
-   decision).
+   unsupported" criterion. Resolved (operator, 2026-12-18): 0263's Non-goals,
+   its RSpec open question and that criterion now point here, in this PR.
 4. **Executing app code.** `app-migration-query-behavior-parity` loads app
    models under an opt-in `--execute`; 0263 promises the tool is safe on
    untrusted checkouts. Recommendation: keep `--execute` off by default and
@@ -211,3 +210,4 @@ only re-parses changed files.
 - 2026-12-18: review — exact-once item check, SQLite query harness, 0263 scope open question
 - 2026-12-18: review — missing deps, package home, 0263 non-goal list, structure.sql split out, opt-in `--execute` query level, routes DSL, gems `partial` rule, `--config` verification, jobs fixtures
 - 2026-12-18: add Campfire (`examples/chat`) and trailmap adopter stories; multi-database schema level
+- 2026-12-18: Open question 3 resolved; 0263 amended to point here
