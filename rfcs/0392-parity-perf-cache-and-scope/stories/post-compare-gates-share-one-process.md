@@ -2,7 +2,7 @@
 title: "Run the post-compare parity gates in one process that loads each manifest once"
 status: draft
 updated: 2026-12-18
-rfc: "0000-parity-perf-cache-and-scope"
+rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-hot-loops
 packages: ["parity"]
 deps: ["class-paths-residue-check-memoized-and-parallel"]

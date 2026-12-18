@@ -2,7 +2,7 @@
 title: "eslint --cache (content strategy) for the rails-private, method-order and test-names gates"
 status: draft
 updated: 2026-12-18
-rfc: "0000-parity-perf-cache-and-scope"
+rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-caching
 packages: ["parity"]
 deps: []

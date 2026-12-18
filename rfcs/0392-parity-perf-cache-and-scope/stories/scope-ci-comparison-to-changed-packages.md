@@ -2,7 +2,7 @@
 title: "Scope CI parity comparison to changed packages using parity:changed's plan"
 status: draft
 updated: 2026-12-18
-rfc: "0000-parity-perf-cache-and-scope"
+rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-scope
 packages: ["parity"]
 deps: ["narrow-parity-changed-global-inputs"]

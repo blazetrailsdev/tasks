@@ -2,7 +2,7 @@
 title: "Narrow parity:changed GLOBAL_INPUTS so a parity-tooling edit does not void every unit pass"
 status: draft
 updated: 2026-12-18
-rfc: "0000-parity-perf-cache-and-scope"
+rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-scope
 packages: ["parity"]
 deps: []

@@ -1,5 +1,5 @@
 ---
-rfc: "0000-parity-perf-cache-and-scope"
+rfc: "0392-parity-perf-cache-and-scope"
 title: "Parity runs fast, only against changes, and from a cache"
 status: draft
 created: 2026-12-18
@@ -16,12 +16,7 @@ related-rfcs:
   - "0061-ci-failures"
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Parity runs fast, only against changes, and from a cache
+# RFC 0392 — Parity runs fast, only against changes, and from a cache
 
 ## Summary
 

@@ -2,7 +2,7 @@
 title: "class-paths --check: memoize manifest parses and revisions, run packages in parallel"
 status: draft
 updated: 2026-12-18
-rfc: "0000-parity-perf-cache-and-scope"
+rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-hot-loops
 packages: ["parity"]
 deps: []
