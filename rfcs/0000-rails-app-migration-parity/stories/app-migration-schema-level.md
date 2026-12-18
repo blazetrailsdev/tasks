@@ -30,4 +30,7 @@ classify drift (`Verdict`, `compare.ts:153`) for the canonical test schema.
       `schema-compare` if it landed its own).
 - [ ] `db/migrate/*` versions on both sides are compared; a Rails migration with
       no trails counterpart is an item in the drilldown.
+- [ ] A multi-database app (`config/database.yml` with several databases, each
+      with its own `db/<name>_schema.rb`) gets one comparison per database,
+      paired by config; a schema with no partner is an item.
 - [ ] Verified on writebook (`examples/electron-writebook/db/schema.ts`).

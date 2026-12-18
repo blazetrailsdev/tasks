@@ -12,6 +12,7 @@ clusters:
   - app-levels
   - app-readiness
   - app-tooling
+  - app-adopters
 ---
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
@@ -142,7 +143,8 @@ only re-parses changed files.
    `app-migration-prebuilt-rails-manifests` then `app-migration-gems-level`
 4. Behavior and planning — `app-migration-query-behavior-parity`,
    `app-migration-port-order-planner`
-5. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
+5. Adopters — `app-migration-campfire-adopter`, `app-migration-trailmap-adopter`
+6. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
    step lands in 0263 / 0332), `app-migration-incremental-extraction`
 
 ## Verification
@@ -150,6 +152,10 @@ only re-parses changed files.
 - `trails-parity --config examples/electron-writebook/parity.config.ts` prints nine levels plus
   `other`, each with a percentage, and every item today's `parity:app`
   extracts (`def`, `scope`, test name) appears in exactly one level.
+- `examples/chat` (the Campfire port, against `vendor/campfire/v1.5.13`) and
+  trailmap (port at its root, Rails app in `rails/`, four databases) both run
+  every level in CI with per-level floors, trailmap from the published package
+  with no `vendor/` on disk.
 - On Campfire (RFC 0262) the readiness report lists every unported Rails API
   the app calls, and each listed API resolves to a `vendor/rails` `file:line`.
 - A second run with no file changes re-parses zero Ruby files.
@@ -177,28 +183,31 @@ only re-parses changed files.
 
 ## Stories
 
-| Story                                       | Est. LOC | Deps                                                                                                                        |
-| ------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `app-migration-level-taxonomy-and-report`   | 350      | `app-parity-package`                                                                                                        |
-| `app-migration-schema-level`                | 300      | `app-migration-level-taxonomy-and-report`, `schema-compare`                                                                 |
-| `app-migration-schema-structure-sql`        | 450      | `app-migration-schema-level`                                                                                                |
-| `app-migration-models-level`                | 300      | `app-migration-level-taxonomy-and-report`, `models-macro-surface`                                                           |
-| `app-migration-controllers-level`           | 400      | `app-migration-level-taxonomy-and-report`                                                                                   |
-| `app-migration-routes-level`                | 550      | `app-migration-level-taxonomy-and-report`                                                                                   |
-| `app-migration-views-level`                 | 300      | `app-migration-level-taxonomy-and-report`                                                                                   |
-| `app-migration-jobs-mailers-channels-level` | 250      | `app-migration-level-taxonomy-and-report`, `app-migration-views-level`                                                      |
-| `app-migration-config-level`                | 250      | `app-migration-level-taxonomy-and-report`, `app-migration-rails-api-readiness`                                              |
-| `app-migration-tests-level-rspec`           | 400      | `app-migration-level-taxonomy-and-report`                                                                                   |
-| `app-migration-rails-api-readiness`         | 500      | `app-migration-level-taxonomy-and-report`                                                                                   |
-| `app-migration-prebuilt-rails-manifests`    | 400      | `app-migration-rails-api-readiness`, `app-parity-package`                                                                   |
-| `app-migration-gems-level`                  | 200      | `app-migration-level-taxonomy-and-report`, `gem-dependency-map`, `app-migration-prebuilt-rails-manifests`                   |
-| `app-migration-query-behavior-parity`       | 500      | `app-migration-models-level`, `app-migration-schema-level`                                                                  |
-| `app-migration-port-order-planner`          | 300      | `app-migration-models-level`, `port-scaffold`, `app-migration-rails-api-readiness`                                          |
-| `app-migration-per-level-ratchet`           | 200      | `app-migration-level-taxonomy-and-report`, `report-and-floors`, `writebook-adopts-app-parity`, `writebook-parity-app-in-ci` |
-| `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                                                                                   |
+| Story                                       | Est. LOC | Deps                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app-migration-level-taxonomy-and-report`   | 350      | `app-parity-package`                                                                                                                                                                                                                                                                                                                           |
+| `app-migration-schema-level`                | 300      | `app-migration-level-taxonomy-and-report`, `schema-compare`                                                                                                                                                                                                                                                                                    |
+| `app-migration-schema-structure-sql`        | 450      | `app-migration-schema-level`                                                                                                                                                                                                                                                                                                                   |
+| `app-migration-models-level`                | 300      | `app-migration-level-taxonomy-and-report`, `models-macro-surface`                                                                                                                                                                                                                                                                              |
+| `app-migration-controllers-level`           | 400      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
+| `app-migration-routes-level`                | 550      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
+| `app-migration-views-level`                 | 300      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
+| `app-migration-jobs-mailers-channels-level` | 250      | `app-migration-level-taxonomy-and-report`, `app-migration-views-level`                                                                                                                                                                                                                                                                         |
+| `app-migration-config-level`                | 250      | `app-migration-level-taxonomy-and-report`, `app-migration-rails-api-readiness`                                                                                                                                                                                                                                                                 |
+| `app-migration-tests-level-rspec`           | 400      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
+| `app-migration-rails-api-readiness`         | 500      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
+| `app-migration-prebuilt-rails-manifests`    | 400      | `app-migration-rails-api-readiness`, `app-parity-package`                                                                                                                                                                                                                                                                                      |
+| `app-migration-gems-level`                  | 200      | `app-migration-level-taxonomy-and-report`, `gem-dependency-map`, `app-migration-prebuilt-rails-manifests`                                                                                                                                                                                                                                      |
+| `app-migration-query-behavior-parity`       | 500      | `app-migration-models-level`, `app-migration-schema-level`                                                                                                                                                                                                                                                                                     |
+| `app-migration-port-order-planner`          | 300      | `app-migration-models-level`, `port-scaffold`, `app-migration-rails-api-readiness`                                                                                                                                                                                                                                                             |
+| `app-migration-per-level-ratchet`           | 200      | `app-migration-level-taxonomy-and-report`, `report-and-floors`, `writebook-adopts-app-parity`, `writebook-parity-app-in-ci`                                                                                                                                                                                                                    |
+| `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
+| `app-migration-campfire-adopter`            | 200      | `app-migration-schema-level`, `app-migration-models-level`, `app-migration-controllers-level`, `app-migration-routes-level`, `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`, `app-migration-gems-level`, `app-migration-config-level`, `app-migration-rails-api-readiness`                                           |
+| `app-migration-trailmap-adopter`            | 200      | `app-migration-schema-level`, `app-migration-models-level`, `app-migration-controllers-level`, `app-migration-routes-level`, `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`, `app-migration-gems-level`, `app-migration-config-level`, `app-migration-rails-api-readiness`, `app-migration-prebuilt-rails-manifests` |
 
 ## Changelog
 
 - 2026-12-18: initial RFC
 - 2026-12-18: review — exact-once item check, SQLite query harness, 0263 scope open question
 - 2026-12-18: review — missing deps, package home, 0263 non-goal list, structure.sql split out, opt-in `--execute` query level, routes DSL, gems `partial` rule, `--config` verification, jobs fixtures
+- 2026-12-18: add Campfire (`examples/chat`) and trailmap adopter stories; multi-database schema level
