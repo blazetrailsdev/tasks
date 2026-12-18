@@ -1,0 +1,176 @@
+---
+rfc: "0000-rails-app-migration-parity"
+title: "Rails app migration parity: a per-level report for porting a Rails app to trails"
+status: draft
+created: 2026-12-18
+updated: 2026-12-18
+owner: "@deanmarano"
+packages:
+  - parity
+  - app-parity
+clusters:
+  - app-levels
+  - app-readiness
+  - app-tooling
+---
+
+<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
+     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
+     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
+     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
+
+# RFC — Rails app migration parity: a per-level report for porting a Rails app to trails
+
+## Summary
+
+Make `@blazetrails/parity` useful to someone porting their own Rails app to
+trails. A Rails app has a known layout, so every report is broken down **by
+level**: database schema, models, controllers, routes, views, jobs / mailers /
+channels, gems, config / initializers, and tests (Minitest and RSpec). Each
+level has its own percentage and a file / item drilldown, and the levels roll
+up into one overall number. Beyond scoring what is ported, the tool says what
+is **ready** to port (which Rails APIs the app calls that trails has not
+ported), checks query behavior, and plans the port order.
+
+This RFC builds on the `app-parity-for-rails-apps` RFC (0263), which already
+owns the package, config, init, the gem / schema / model-macro surfaces,
+floors, and scaffolding. Stories here dep on those stories and do not repeat
+them. The 0263 surfaces become levels of this taxonomy.
+
+## Motivation
+
+- `pnpm parity:app` (`packages/parity/lib/app-compare/app-compare.ts`) is the
+  only app tool. It hardcodes one target in `APPS` (`app-compare.ts:38-43`,
+  `writebook` → `vendor/writebook/v1.2.9`) and its denominator is only the
+  `def`s and `scope`s a file writes (`app-compare.ts:12-14`); macro-generated
+  surface is uncounted. Its Prism extractor walks `{app,lib,test}/**/*.rb`
+  (`extract-ruby-app.rb:85`) and splits only into `api` and `test`.
+- RFC 0263 adds `models`, `schema` and `deps` surfaces, but leaves controllers,
+  routes, views, jobs, mailers, channels, config and RSpec out of scope
+  (0263 § Non-goals). Those are most of a typical app's files.
+- A surface split by mechanism (`api`, `tests`) does not answer the porter's
+  question: "how far along is my controllers layer, and what blocks it?" The
+  Rails directory layout already answers "which level is this file", so the
+  report should use it.
+- No tool says whether the trails **framework** is ready for an app. A model
+  can be fully ported and still call an unported Rails API. The facts to answer
+  that exist (`packages/parity/lib/engine/index/fact-index.ts:52`, the
+  api-compare manifests), but nothing reads an app's call sites against them.
+- `parity:app` re-extracts the whole app on every run and needs `vendor/rails`
+  for the Rails side; neither works for an outside user.
+
+## Design
+
+### Levels
+
+| Level         | Rails side                                                                                        | trails side                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `schema`      | `db/schema.rb`, `db/structure.sql`, `db/migrate/*`                                                | `db/schema.ts`, `db/migrate/*`                                       |
+| `models`      | `app/models/**` (associations, validations, callbacks, enums, scopes, `store_accessor`, concerns) | `app/models/**`                                                      |
+| `controllers` | `app/controllers/**` (actions, `before_action` filters, strong params)                            | `app/controllers/**`                                                 |
+| `routes`      | `config/routes.rb` (as `rails routes` would print it)                                             | the port's `config/routes.ts` route set                              |
+| `views`       | `app/views/**` (templates, partials, layouts), `app/helpers/**`                                   | `app/views/**` (`.tse`), `app/helpers/**`                            |
+| `jobs`        | `app/jobs/**`, `app/mailers/**`, `app/channels/**`                                                | the same directories                                                 |
+| `gems`        | `Gemfile.lock`                                                                                    | `@blazetrails/*` packages, the unported-files register, or "no port" |
+| `config`      | `config/application.rb`, `config/environments/*`, `config/initializers/*`                         | `config/*.ts`, `config/initializers/*`                               |
+| `tests`       | `test/**` (Minitest), `spec/**` (RSpec)                                                           | Vitest files                                                         |
+
+The mapping from a Rails path to a level is a table, not per-level code, so a
+file outside it (`lib/**`) lands in an `other` level instead of disappearing.
+Each level reports `matched / total`, a percentage, and per-file items; the
+overall rollup weights levels by item count. The JSON document is the 0263
+`schemaVersion` report with a `levels` key.
+
+### Readiness, behavior and planning
+
+- **Readiness.** Scan the app's Ruby for calls into Rails, resolve each against
+  the api-compare manifests and the engine fact index, and list per level the
+  Rails APIs the app uses that trails has not ported.
+- **Query behavior.** Feed the app's scopes and relation chains through the
+  `lib/pipeline/query` runner (`node/dump.ts`, `ruby/dump.rb`, `diff.ts`) and
+  diff the SQL, so a model level at 100% by name also matches by behavior.
+- **Port order.** Topologically sort models by associations and concerns and
+  emit the order; stubs come from 0263 `port-scaffold`, not a second generator.
+  Method bodies stay with the `ruby-ts-codegen` RFC (0185).
+
+### Packaging and performance
+
+The user-facing CLI ships with prebuilt Rails-side manifests so no
+`vendor/rails` is needed; the internal gates stay internal. App extraction is
+content-hash keyed through `packages/parity/lib/shared-cache.ts`, so a re-run
+only re-parses changed files.
+
+## Non-goals
+
+- **Config-driven targets and the `APPS` registry:** owned by 0263
+  `app-parity-package`, `app-parity-init` and `writebook-adopts-app-parity`.
+- **Gemfile.lock parsing, schema.rb parsing, model-macro extraction, floors,
+  scaffold:** owned by 0263 (`gem-dependency-map`, `schema-compare`,
+  `models-ruby-macro-extract`, `models-macro-surface`, `report-and-floors`,
+  `port-scaffold`). Stories here only extend them.
+- **Booting either app or replaying HTTP:** static extraction only, as in 0263.
+- **Ruby-to-TS body generation:** the `ruby-ts-codegen` RFC (0185).
+
+## Alternatives considered
+
+- **Fold all of this into RFC 0263:** it is a draft with its own scope ruling
+  that excludes views, jobs and RSpec. A second RFC keeps that ruling intact
+  and makes the level taxonomy an explicit decision.
+- **Per-level code instead of a path table:** every app with a nonstandard
+  directory would need code; a table plus config overrides does not.
+
+## Rollout
+
+1. Taxonomy — `app-migration-level-taxonomy-and-report`
+2. Levels (parallel) — `app-migration-schema-level`, `app-migration-models-level`,
+   `app-migration-controllers-level`, `app-migration-routes-level`,
+   `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`,
+   `app-migration-gems-level`, `app-migration-config-level`,
+   `app-migration-tests-level-rspec`
+3. Readiness and behavior — `app-migration-rails-api-readiness`,
+   `app-migration-query-behavior-parity`, `app-migration-port-order-planner`
+4. Ratchet — `app-migration-per-level-ratchet`
+5. Distribution — `app-migration-incremental-extraction`,
+   `app-migration-prebuilt-rails-manifests`
+
+## Verification
+
+- `trails-parity --rails vendor/writebook/v1.2.9` prints nine levels plus
+  `other`, each with a percentage, and the per-level item totals sum to the
+  0263 surface totals they replace (no item counted twice or dropped).
+- On Campfire (RFC 0262) the readiness report lists every unported Rails API
+  the app calls, and each listed API resolves to a `vendor/rails` `file:line`.
+- A second run with no file changes re-parses zero Ruby files.
+- The published CLI runs in a directory with no `vendor/` on disk.
+
+## Open questions
+
+1. **Level weights in the rollup.** Item count (recommended), equal weights, or
+   configurable. Defer to `app-migration-level-taxonomy-and-report`.
+2. **RSpec name mapping.** `describe` / `context` / `it` joined with spaces
+   (recommended, matches Vitest nesting) or only the leaf `it`.
+
+## Stories
+
+| Story                                       | Est. LOC | Deps                                                              |
+| ------------------------------------------- | -------- | ----------------------------------------------------------------- |
+| `app-migration-level-taxonomy-and-report`   | 350      | `app-parity-package`                                              |
+| `app-migration-schema-level`                | 300      | `app-migration-level-taxonomy-and-report`, `schema-compare`       |
+| `app-migration-models-level`                | 300      | `app-migration-level-taxonomy-and-report`, `models-macro-surface` |
+| `app-migration-controllers-level`           | 400      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-routes-level`                | 400      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-views-level`                 | 300      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-jobs-mailers-channels-level` | 250      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-gems-level`                  | 200      | `app-migration-level-taxonomy-and-report`, `gem-dependency-map`   |
+| `app-migration-config-level`                | 250      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-tests-level-rspec`           | 400      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-rails-api-readiness`         | 500      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-query-behavior-parity`       | 500      | `app-migration-models-level`                                      |
+| `app-migration-port-order-planner`          | 300      | `app-migration-models-level`, `port-scaffold`                     |
+| `app-migration-per-level-ratchet`           | 200      | `app-migration-level-taxonomy-and-report`, `report-and-floors`    |
+| `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                         |
+| `app-migration-prebuilt-rails-manifests`    | 400      | `app-migration-rails-api-readiness`, `app-parity-package`         |
+
+## Changelog
+
+- 2026-12-18: initial RFC

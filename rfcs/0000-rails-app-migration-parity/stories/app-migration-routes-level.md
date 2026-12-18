@@ -1,0 +1,36 @@
+---
+title: "Routes level: rails routes against the trails route set"
+status: draft
+updated: 2026-12-18
+rfc: "0000-rails-app-migration-parity"
+cluster: app-levels
+packages: [parity, app-parity]
+deps: [app-migration-level-taxonomy-and-report]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+The trails route set is `packages/actionpack/lib/action-dispatch/routing/route-set.ts`;
+writebook's routes are `examples/electron-writebook/config/routes.ts`. Nothing
+compares them with the Rails app's `config/routes.rb`.
+
+## Acceptance criteria
+
+- [ ] The Rails side is the `(verb, path, controller#action, name)` table
+      `rails routes` prints, derived statically from `config/routes.rb` (`resources`,
+      `resource`, `namespace`, `scope`, `member`, `collection`, `concern`,
+      `direct`, `resolve`), with no app boot.
+- [ ] The trails side is the same table read from the port's loaded route set.
+- [ ] A route missing on either side, or one whose controller#action differs,
+      is an item; route name differences are reported separately.
+- [ ] A `routes.rb` construct the static reader cannot expand is reported as
+      unresolved, not silently dropped.
+- [ ] Verified on writebook.

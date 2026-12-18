@@ -1,0 +1,33 @@
+---
+title: "Config level: application config, environments and initializers"
+status: draft
+updated: 2026-12-18
+rfc: "0000-rails-app-migration-parity"
+cluster: app-levels
+packages: [parity, app-parity]
+deps: [app-migration-level-taxonomy-and-report]
+deps-rfc: []
+est-loc: 250
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`config/` is outside `extract-ruby-app.rb:85`'s glob. Writebook's port has
+`examples/electron-writebook/config/{application,environment,database}.ts`,
+`environments/` and `initializers/`.
+
+## Acceptance criteria
+
+- [ ] Each `config.<path> = <value>` in `config/application.rb` and
+      `config/environments/*.rb` is an item (setting path + literal value),
+      matched to the port's TS config with camelCased keys.
+- [ ] Each `config/initializers/*.rb` is an item matched to its TS initializer
+      by file name; its top-level config assignments are sub-items.
+- [ ] A setting trails does not implement is reported as unported (cross-checked
+      with the readiness story), distinct from one the port just has not set.

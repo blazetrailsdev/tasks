@@ -1,0 +1,31 @@
+---
+title: "Per-app only-shrink ratchet with per-level floors"
+status: draft
+updated: 2026-12-18
+rfc: "0000-rails-app-migration-parity"
+cluster: app-tooling
+packages: [parity, app-parity]
+deps: [app-migration-level-taxonomy-and-report, report-and-floors]
+deps-rfc: []
+est-loc: 200
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC 0263 `report-and-floors` adds per-surface floors and `--write-floors`.
+Writebook's CI floor is `--min-api` / `--min-tests`
+(`app-compare.ts:16`).
+
+## Acceptance criteria
+
+- [ ] Floors are per level (and per app), stored in the app's config.
+- [ ] A run fails when any level falls below its floor; `--write-floors` only
+      raises floors.
+- [ ] A drop in a level reports the items that regressed, not just the number.
+- [ ] Writebook's CI step uses per-level floors.
