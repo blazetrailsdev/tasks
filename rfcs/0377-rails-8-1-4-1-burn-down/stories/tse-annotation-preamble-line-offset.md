@@ -46,8 +46,19 @@ fixed at build time. A shift would also move every un-annotated error and break
 module per annotation mode (and a loader that picks one), or an operator ruling
 that ratifies the source-mapped line as permanent.
 
+## Operator ruling (2026-12-18)
+
+Keep trails' line. With annotations on, an error on template line 1 is reported
+as line 1, not Rails 8.1's line 2. Rails' `"2"` is a side effect of the
+preamble's literal newline, and reproducing it would need a compiled module per
+annotation mode plus a loader. Record this as a permanent, ratified difference.
+
 ## Acceptance criteria
 
-- [ ] Operator ruling recorded (in `packages/actionview/CLAUDE.md` if ratified).
-- [ ] Either the emitter shifts annotated mappings and the test asserts `"2"`, or the test carries the ratified receipt.
-- [ ] The `line offset with annotations enabled` row is gone from `rails.tests.json`.
+- [ ] The ruling is recorded in `packages/actionview/CLAUDE.md`, citing
+      `vendor/rails/v8.1.4.1/actionview/lib/action_view/template/handlers/erb.rb:89`
+      and `vendor/rails/v8.1.4.1/actionview/test/actionpack/controller/render_test.rb:1533-1545`.
+- [ ] `RenderTest > line offset with annotations enabled` keeps asserting `"1"`
+      and carries a receipt that cites that section.
+- [ ] The `line offset with annotations enabled` row is gone from
+      `vendor/rails/bump-ledger/rails.tests.json`.

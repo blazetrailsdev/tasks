@@ -39,11 +39,23 @@ The test's `rails.tests.json` row stays ledgered against this story so the
 assertion-value ratchet does not red on the pre-existing difference
 (surfaced by `rails-8-1-4-1-actiondispatch-middleware`).
 
+## Operator ruling (2026-12-18)
+
+The session is a ruby-compat `Hash`, as Rails' session data is a Hash.
+`Marshal.dump` already writes no `@__trails_object` marker for a `Map`
+(`packages/ruby-compat/lib/marshal.ts`, the `markPlainObjects` checks skip
+`obj instanceof Map`), so a `Hash` session dumps byte-for-byte as MRI's does.
+Do not drop the marker globally: that makes every Marshal-serialized plain
+object load back as a `Hash` and reds the message-verifier and
+message-encryptor round-trip tests.
+
 ## Acceptance criteria
 
-- [ ] A Marshal dump of the cookie session hash is byte-identical to MRI's
-      (no `@__trails_object` ivar where Ruby writes a bare Hash), or the
-      session is a ruby-compat `Hash` where Marshal needs one.
+- [ ] The cookie store's session data is a ruby-compat `Hash` when it is
+      serialized, so its Marshal dump is byte-identical to MRI's (no
+      `@__trails_object` ivar).
+- [ ] `MarshalWithFallback.dump` keeps `markPlainObjects`; the message-verifier
+      and message-encryptor round-trip tests stay green.
 - [ ] `close raises when data overflows` asserts 5626 bytes, as Rails does.
-- [ ] The `dispatch/session/cookie_store_test.rb` row in
-      `vendor/rails/bump-ledger/rails.tests.json` is removed.
+- [ ] The `dispatch/session/cookie_store_test.rb` row is gone from
+      `vendor/rails/bump-ledger/rails.tests.json`.
