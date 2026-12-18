@@ -30,7 +30,11 @@ write that state:
   CLI from its own checkout. Behaviour stays identical without a TypeScript port.
 - ringo's UI mutation buttons, which are soft-deprecated in favour of trailmap's
   pages, are deleted rather than ported.
-- ringo's read-model code is deleted.
+- ringo's Go code that reads the DB as a second read model is deleted.
+
+**`tasks.db` itself is not deleted, moved, or changed.** It stays the source of
+truth, and trailmap reads and writes it. Only ringo's code paths into it
+change.
 
 ringo's own tables under trailmap's write protocol are untouched.
 
@@ -135,6 +139,8 @@ network) and the helpers in `webhook/trailmap.go`.
 
 ## Non-goals
 
+- **`tasks.db`:** not deleted, moved or changed. Moving it is 0136's held
+  `move-tasks-db-into-trailmap-storage`.
 - **ringo's read-only pages and their markdown reads:** they keep using the
   read-only checkout ringo needs for worktree provisioning anyway. Retiring the
   pages belongs to 0136.
@@ -153,8 +159,8 @@ claim` and `scripts/refine-done.sh`. ringo never calls `claim`. That is 0136's
   identical.
 - **Port the UI mutations to new JSON routes:** trailmap's pages already provide
   these actions, and ringo's UI is soft-deprecated.
-- **Keep the DB mount and drop only the CLI:** keeps a second read model and its
-  bug class.
+- **Keep ringo's read model and drop only the CLI:** a second copy of the read
+  model keeps the bug class above.
 
 ## Rollout
 
@@ -214,6 +220,7 @@ None open. Resolved while drafting and in review:
 - 2026-12-18: initial RFC
 - 2026-12-18: rescoped after self-review. UI mutations are deleted, not ported;
   added the `new` verb; superseded 0136's lost read-model branch.
+- 2026-12-18: stated explicitly that `tasks.db` is kept; fixed a stale alternative.
 - 2026-12-18: review round 1:
   - declared the 0136 overlap per story, and lifted the hold for these items
     only;

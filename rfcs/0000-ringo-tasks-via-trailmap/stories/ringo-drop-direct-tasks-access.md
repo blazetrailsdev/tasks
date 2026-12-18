@@ -1,5 +1,5 @@
 ---
-title: "ringo: delete the read model, CLI runner and their env vars"
+title: "ringo: delete its Go read-model code, CLI runner and their env vars (tasks.db stays)"
 status: blocked
 updated: 2026-12-18
 rfc: "0000-ringo-tasks-via-trailmap"
@@ -34,6 +34,8 @@ test.
 
 ## Acceptance criteria
 
+- [ ] `tasks.db` is untouched: this deletes Go code in ringo, not the database,
+      its mount or `TASKS_DB`.
 - [ ] Delete `loadTaskIndex*`, `loadTaskEventsFromDB`, `taskevents.go`,
       `tasksCLICommand`, `runTasksCLI*`, `runTasksVerb`, `StartTasksSync`, and
       the `TASKS_SOURCE=disk` fallback. If what remains of `tasksdb.go` is only
