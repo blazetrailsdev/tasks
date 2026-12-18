@@ -13,6 +13,7 @@ clusters:
   - app-readiness
   - app-tooling
   - app-adopters
+  - gem-porting
 ---
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
@@ -31,7 +32,9 @@ channels, gems, config / initializers, and tests (Minitest and RSpec). Each
 level has its own percentage and a file / item drilldown, and the levels roll
 up into one overall number. Beyond scoring what is ported, the tool says what
 is **ready** to port (which Rails APIs the app calls that trails has not
-ported), checks query behavior, and plans the port order.
+ported), checks query behavior, and plans the port order. When the blocker is
+a gem trails has not ported, it helps the user port that gem too: which gem
+to start with, a package set up the way trails ports gems, and a score for it.
 
 This RFC builds on the `app-parity-for-rails-apps` RFC (0263), which already
 owns the package, config, init, the gem / schema / model-macro surfaces,
@@ -95,6 +98,18 @@ overall rollup weights levels by item count. The JSON document is the 0263
   emit the order; stubs come from 0263 `port-scaffold`, not a second generator.
   Method bodies stay with the `ruby-ts-codegen` RFC (0185).
 
+### Porting additional gems
+
+A `no port` gem is the most common blocker an app hits. The tool ranks
+unported gems by how much the app uses them and by their own dependencies,
+then `trails-parity gem init <gem>` fetches the locked version and sets up a
+package the way trails ports gems: `package.json` `mirrors`, a package-owned
+`parity.config.ts` (RFC 0280), file and test stubs. `trails-parity gem <dir>`
+scores that package by method and test presence, and the app's gems level
+counts it as `ported (local)`. The full call/argument/mark gate stack stays
+internal; a port good enough to adopt upstream carries what trails needs to
+take it in.
+
 ### Packaging and performance
 
 Level code, the CLI and the shipped manifests live in `@blazetrails/app-parity`
@@ -144,7 +159,9 @@ only re-parses changed files.
 4. Behavior and planning — `app-migration-query-behavior-parity`,
    `app-migration-port-order-planner`
 5. Adopters — `app-migration-campfire-adopter`, `app-migration-trailmap-adopter`
-6. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
+6. Gem porting — `app-migration-gem-port-order`, `app-migration-gem-port-init`,
+   `app-migration-gem-parity-outside-monorepo`
+7. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
    step lands in 0263 / 0332), `app-migration-incremental-extraction`
 
 ## Verification
@@ -158,6 +175,9 @@ only re-parses changed files.
   with no `vendor/` on disk.
 - On Campfire (RFC 0262) the readiness report lists every unported Rails API
   the app calls, and each listed API resolves to a `vendor/rails` `file:line`.
+- On trailmap or Campfire, one unported direct gem is set up with
+  `gem init`, scored by `trails-parity gem`, and shown as `ported (local)` in
+  the app's gems level.
 - A second run with no file changes re-parses zero Ruby files.
 - The published CLI runs in a directory with no `vendor/` on disk.
 
@@ -203,6 +223,9 @@ only re-parses changed files.
 | `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                                                                                                                                                                                                                                                                                                      |
 | `app-migration-campfire-adopter`            | 200      | `app-migration-schema-level`, `app-migration-models-level`, `app-migration-controllers-level`, `app-migration-routes-level`, `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`, `app-migration-gems-level`, `app-migration-config-level`, `app-migration-rails-api-readiness`                                           |
 | `app-migration-trailmap-adopter`            | 200      | `app-migration-schema-level`, `app-migration-models-level`, `app-migration-controllers-level`, `app-migration-routes-level`, `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`, `app-migration-gems-level`, `app-migration-config-level`, `app-migration-rails-api-readiness`, `app-migration-prebuilt-rails-manifests` |
+| `app-migration-gem-port-order`              | 300      | `app-migration-gems-level`, `app-migration-rails-api-readiness`                                                                                                                                                                                                                                                                                |
+| `app-migration-gem-port-init`               | 450      | `app-migration-gem-port-order`, `port-scaffold`, `package-parity-config-owns-marks-and-source`                                                                                                                                                                                                                                                 |
+| `app-migration-gem-parity-outside-monorepo` | 450      | `app-migration-gem-port-init`, `app-migration-prebuilt-rails-manifests`                                                                                                                                                                                                                                                                        |
 
 ## Changelog
 
@@ -211,3 +234,4 @@ only re-parses changed files.
 - 2026-12-18: review — missing deps, package home, 0263 non-goal list, structure.sql split out, opt-in `--execute` query level, routes DSL, gems `partial` rule, `--config` verification, jobs fixtures
 - 2026-12-18: add Campfire (`examples/chat`) and trailmap adopter stories; multi-database schema level
 - 2026-12-18: Open question 3 resolved; 0263 amended to point here
+- 2026-12-18: gem-porting cluster — gem port order, `gem init`, gem parity outside the monorepo
