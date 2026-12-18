@@ -34,3 +34,5 @@ macro list leaves out.
 - [ ] Option keys are compared after camelCase mapping; a mismatched key is its
       own item.
 - [ ] Verified against writebook's `app/models`.
+- [ ] Config: `levels.models.macros` adds app-specific macro names (a gem's
+      `acts_as_*`) to count, each with the option keys to compare.

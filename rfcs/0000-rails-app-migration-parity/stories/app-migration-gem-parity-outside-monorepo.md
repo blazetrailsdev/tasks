@@ -32,7 +32,7 @@ who ran `app-migration-gem-port-init` has no way to score their port.
 - [ ] Call-set, argument and mark gates stay internal; the report says which
       gates it does not run.
 - [ ] The app's gems level classifies a gem as `ported (local)` when the app's
-      config lists a local package mirroring it, and shows that package's
+      `levels.gems.localPackages` lists a local package mirroring it, and shows that package's
       score.
 - [ ] The JSON output has what trails needs to adopt the port upstream
       (gem, version, sha, scores), and the user guide says how to propose it.

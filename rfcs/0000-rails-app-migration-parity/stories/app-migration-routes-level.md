@@ -39,3 +39,5 @@ compares them with the Rails app's `config/routes.rb`.
 - [ ] Verified on writebook, whose `routes.rb` uses `root`, verb routes and
       nested `resources`.
 - [ ] A `mount`ed engine is one item (its path), not expanded.
+- [ ] Config: `levels.routes.ignore` lists route names or paths to leave out
+      (health checks, a mounted engine the port replaces), each with a reason.

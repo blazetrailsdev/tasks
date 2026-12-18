@@ -32,5 +32,8 @@ classify drift (`Verdict`, `compare.ts:153`) for the canonical test schema.
       no trails counterpart is an item in the drilldown.
 - [ ] A multi-database app (`config/database.yml` with several databases, each
       with its own `db/<name>_schema.rb`) gets one comparison per database,
-      paired by config; a schema with no partner is an item.
+      paired by `levels.schema.databases`; a schema with no partner is an item.
 - [ ] Verified on writebook (`examples/electron-writebook/db/schema.ts`).
+- [ ] Config: `levels.schema.databases` maps each Rails database name to its
+      trails schema file stem (default: the same name); `levels.schema.migrations`
+      (default `true`) turns the migration comparison off.

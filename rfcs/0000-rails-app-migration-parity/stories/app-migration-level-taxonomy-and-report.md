@@ -28,7 +28,14 @@ this story adds the level dimension on top of that config.
 
 - [ ] A path table maps Rails app paths to the levels `schema`, `models`,
       `controllers`, `routes`, `views`, `jobs`, `gems`, `config`, `tests`, with
-      `other` for anything unmatched; `parity.config.ts` can add path overrides.
+      `other` for anything unmatched.
+- [ ] `parity.config.ts` gains the `levels` block in the RFC's Design
+      (§ Configuration): the common keys `enabled`, `paths`, `exclude` and
+      `floor` on every level, typed from a level registry each level story
+      adds its own keys to; an unknown level or key fails typechecking.
+- [ ] Two levels claiming one file is a config error naming both globs; a
+      disabled level prints `disabled` and is left out of the rollup.
+- [ ] 0263's `surfaces` / `floors` keys are accepted as aliases, with a test.
 - [ ] Every report item carries its level; the text report prints one line per
       level (`matched/total`, %) and an overall rollup, and `--level <name>`
       prints one level's file and item drilldown.

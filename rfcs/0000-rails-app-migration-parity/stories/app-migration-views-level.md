@@ -32,3 +32,5 @@ the report; RFC 0263 leaves views out of scope. Writebook's port keeps views in
       `api` bucket).
 - [ ] A template format with no trails renderer (e.g. `.haml`, `.slim`) is
       reported as blocked, naming the gem.
+- [ ] Config: `levels.views.extensions` maps a template extension to its port
+      extension (default `erb` → `tse`).

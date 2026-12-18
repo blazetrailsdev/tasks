@@ -32,3 +32,5 @@ invisible. The trails side lives under `examples/electron-writebook/app/controll
 - [ ] A permitted key missing on the trails side is an item, so a strong-params
       gap is visible.
 - [ ] Verified on writebook's controllers.
+- [ ] Config: `levels.controllers.filters` adds app-specific filter macros to
+      count alongside `before_action` and friends.

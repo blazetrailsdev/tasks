@@ -32,3 +32,6 @@ Vitest titles with `normalize` from `packages/parity/lib/test-compare/compare.ts
 - [ ] The tests level sub-divides by the level of the file under test
       (`spec/models` → models, `test/controllers` → controllers).
 - [ ] Fixture tests cover an RSpec file with shared examples and nested contexts.
+- [ ] Config: `levels.tests.framework` is `minitest`, `rspec` or `auto`
+      (default, detects `test/` and `spec/`); `levels.tests.nameJoin` picks the
+      RSpec name joining rule from Open question 2.

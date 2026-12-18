@@ -82,9 +82,46 @@ them. The 0263 surfaces become levels of this taxonomy.
 
 The mapping from a Rails path to a level is a table, not per-level code, so a
 file outside it (`lib/**`) lands in an `other` level instead of disappearing.
-Each level reports `matched / total`, a percentage, and per-file items; the
-overall rollup weights levels by item count. The JSON document is the 0263
-`schemaVersion` report with a `levels` key.
+
+### Configuration: one `levels` block in `parity.config.ts`
+
+Every level is configured in the app's `parity.config.ts` (0263's
+`defineParityConfig`), under one `levels` key whose sub-keys are the level
+names. Every level takes the same common keys; a level adds its own keys only
+where its story says so. Nothing a level does is configured by a CLI flag or a
+second file, and no level hardcodes an app.
+
+```ts
+export default defineParityConfig({
+  rails: { root: "rails" },
+  port: { root: "." },
+  levels: {
+    // common keys on every level: enabled, paths, exclude, floor
+    models: { exclude: ["app/models/legacy/**"], floor: 80 },
+    schema: { databases: { primary: "schema", stats: "statsSync" } },
+    routes: { floor: 95 },
+    views: { paths: ["app/views/**", "app/components/**"] },
+    jobs: { enabled: true },
+    gems: { localPackages: { "my-gem": "packages/my-gem" } },
+    tests: { framework: "auto" },
+    other: { paths: ["app/serializers/**"] },
+  },
+  query: { execute: false, databaseUrl: undefined, scopeArgs: {} },
+});
+```
+
+- `enabled` turns a level off (it is then reported as `disabled`, never as 0%
+  or 100%, and is left out of the rollup).
+- `paths` replaces the level's default globs and `exclude` removes files from
+  them; a file claimed by two levels is a config error, not a silent pick.
+- `floor` is the level's only-shrink floor (`app-migration-per-level-ratchet`).
+- 0263's `surfaces` and `floors` keys are read as aliases for `levels.<name>.enabled`
+  and `levels.<name>.floor`, so a 0263-era config keeps working.
+- The config type is generated from the level registry, so a typo in a level
+  name or key fails typechecking.
+  Each level reports `matched / total`, a percentage, and per-file items; the
+  overall rollup weights levels by item count. The JSON document is the 0263
+  `schemaVersion` report with a `levels` key.
 
 ### Readiness, behavior and planning
 
@@ -235,3 +272,4 @@ only re-parses changed files.
 - 2026-12-18: add Campfire (`examples/chat`) and trailmap adopter stories; multi-database schema level
 - 2026-12-18: Open question 3 resolved; 0263 amended to point here
 - 2026-12-18: gem-porting cluster — gem port order, `gem init`, gem parity outside the monorepo
+- 2026-12-18: every level configured through one `levels` block in `parity.config.ts`; per-level keys in each story

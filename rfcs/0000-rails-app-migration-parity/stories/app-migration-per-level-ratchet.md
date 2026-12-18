@@ -30,7 +30,9 @@ Writebook's CI floor is `--min-api` / `--min-tests`
 
 ## Acceptance criteria
 
-- [ ] Floors are per level (and per app), stored in the app's config.
+- [ ] Floors are `levels.<name>.floor` in the app's `parity.config.ts`;
+      `--write-floors` rewrites only those keys, preserving the rest of the
+      file.
 - [ ] A run fails when any level falls below its floor; `--write-floors` only
       raises floors.
 - [ ] A drop in a level reports the items that regressed, not just the number.

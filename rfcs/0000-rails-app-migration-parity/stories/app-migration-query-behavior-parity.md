@@ -28,11 +28,13 @@ gaps (`diff.ts`). It runs on the canonical test schema only.
       emitted as a query fixture on both sides against the app's own schema.
 - [ ] The SQL diff marks each scope pass / fail / known gap, and failures
       appear as items in the models level drilldown.
-- [ ] Scopes with arguments run with fixture values declared in config; a scope
+- [ ] Scopes with arguments run with values from `query.scopeArgs` in
+      `parity.config.ts`; a scope
       with none declared is reported as not exercised.
 - [ ] **Executes app code, so it is opt-in.** `ruby/ar_dump.rb` `eval`s a
       fixture's `models.rb`; this level must likewise load the app's model
-      classes and concerns. It runs only under `--execute` (off by default,
+      classes and concerns. It runs only when `query.execute` is `true` in `parity.config.ts` or
+      `--execute` is passed (off by default,
       and never in the static levels), and the report header says app code was
       run. This is the one exception to the RFC's static-only non-goal.
 - [ ] A model that fails to load (missing gem macro, constant, initializer
@@ -41,7 +43,7 @@ gaps (`diff.ts`). It runs on the canonical test schema only.
 - [ ] The database is a temporary SQLite file built from the schema level's
       parsed tables. A schema that cannot load into SQLite (PG/MySQL-only
       types, extensions) skips with that reason unless `parity.config.ts`
-      names a throwaway `queryDatabaseUrl` for both sides.
+      sets a throwaway `query.databaseUrl` for both sides.
 - [ ] The trails side imports the port's models at their `rubyFileToTs` paths
       and connects them to the same database before calling `toSql()`, as
       `node/dump.ts` does for fixtures.

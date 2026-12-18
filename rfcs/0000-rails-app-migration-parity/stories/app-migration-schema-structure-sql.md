@@ -36,3 +36,5 @@ question 3).
 - [ ] A statement the parser does not understand (functions, triggers, views)
       is reported as an unresolved item, never dropped.
 - [ ] Fixture tests cover one dump per dialect.
+- [ ] Config: `levels.schema.structureSqlDialect` overrides the dialect read
+      from `config/database.yml`.

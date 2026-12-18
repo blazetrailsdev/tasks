@@ -44,8 +44,9 @@ against `db/{schema,hub_schema,queue_schema,statsSync_schema}.ts`, it has
       `vendor/rails` on disk) and a `parity.config.ts` at its root points at
       `rails/`.
 - [ ] Each database is compared to its own trails schema; the `stats` /
-      `statsSync` name difference is mapped in config, not by code.
-- [ ] `app/serializers/**` lands in a level set by the config path overrides
+      `statsSync` name difference is mapped in `levels.schema.databases`, not by
+      code.
+- [ ] `app/serializers/**` lands in a level set by `levels.<name>.paths`
       (or `other`), never silently dropped.
 - [ ] Every level's drilldown is reviewed by hand once; false misses or
       matches are fixed or filed against this RFC with the trailmap
