@@ -35,6 +35,8 @@ packages:
   - "parity"
   - "trails-tsc"
   - "activemodel"
+  - "website"
+  - "browser-runtime"
 clusters:
   - campfire-deps
   - campfire-app
@@ -188,6 +190,24 @@ line until `campfire-views` brings the templates and un-skips it:
 | `campfire-stylesheets-m-to-z-and-images`      | 9 stylesheets and the images, copied                             | 1,450   |
 | `campfire-system-tests`                       | system, integration, middleware tests                            | 1,300   |
 
+### Chat in the playground (cluster `campfire-app`)
+
+The operator asked on 2026-12-18 for the chat app to appear in the website
+playground, with seed data that makes it feel like a chat in use. Rulings the
+same day:
+
+- The playground runs `examples/chat` itself, with a `playground` environment,
+  not a trimmed copy.
+- The seed is small: about 10 people, 5 rooms plus direct messages and about
+  500 messages over two weeks. The same `db/seeds.ts` serves `bin/trails db:seed`.
+- No image variants in the playground: the tab cannot run `wasm-vips` without
+  cross-origin isolation, which the site cannot set. A no-op transformer resolves
+  every variant to its original file, so images show at their stored size.
+- The seed's dates are shifted when the playground app is opened or reset, so its
+  history ends at the current time.
+- Chat's JavaScript and CSS are built ahead for the playground. They open
+  read-only in its editor; views, models and controllers stay live.
+
 ### The LOC ceiling is lifted for the app stories
 
 The gem stories stay inside the 700 ceiling. The app stories do not: Campfire
@@ -201,6 +221,11 @@ same reason.
 story is at or under 2,450. The JavaScript and the stylesheets, which are
 copied byte for byte, are split in two each so that no story needs more than
 those RFCs were granted. Open question 5 asks the operator to confirm the lift.
+
+`chat-boots-in-a-playground-tab` is the one story above 700 that is not a file
+group. Its runtime packages, `playground` environment and unlisted example are
+checked together: none of them can boot chat in a tab without the other two, so
+a split would land stories with nothing to verify.
 
 ## Non-goals
 
@@ -248,6 +273,9 @@ those RFCs were granted. Open question 5 asks the operator to confirm the lift.
    `campfire-javascript-lib-and-models`, `campfire-stylesheets-a-to-l`,
    `campfire-stylesheets-m-to-z-and-images`.
 6. `campfire-system-tests`.
+7. Chat in the playground: `chat-seed-data` and `chat-boots-in-a-playground-tab`
+   in parallel; then `chat-playground-assets` and
+   `playground-image-builder-boots-the-app`; then `chat-playground-example`.
 
 Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only stories can run in parallel.
 
@@ -262,6 +290,8 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
   socket.
 - Every framework bug the port finds is a story in its package's
   surfaced-deviations bucket, not a fix inside the app.
+- `pnpm playground:smoke` covers the chat example on Chromium, Firefox and
+  WebKit, within its 15 MB first-open budget.
 
 ## Open questions
 
@@ -303,3 +333,6 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
   code. `has_json` and `vendor/rails-main` are removed by
   `chat-account-settings-without-has-json`; the three stories that waited on
   Rails 8.2 are closed
+- 2026-12-18: the chat app joins the website playground (Design, "Chat in the
+  playground"): five stories, run from `examples/chat` itself with a
+  `playground` environment and a small seed
