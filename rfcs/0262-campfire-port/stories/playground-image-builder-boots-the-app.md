@@ -24,7 +24,7 @@ RFC § Design, "Chat in the playground", records the operator's request and ruli
 
 ## Acceptance criteria
 
-- [ ] The builder boots the app with `Trails.initialize()` in its `playground` environment under Node, with the database connection pointed at the image file through `sqlite3`, and runs `db/seeds.ts` in it
+- [ ] The builder boots the app with `Trails.initialize()` under Node, in its `playground` environment when it has one (chat) and in `development` otherwise (blog, Bookshelf), with the database connection pointed at the image file through `sqlite3`, and runs `db/seeds.ts` in it
 - [ ] It packs every directory the app needs to boot in a tab, `lib/` and `packages/` included
 - [ ] Files the seed stores through Active Storage go into the image at the path the `playground` storage service reads them from, and show in the tab
 - [ ] The blog and Bookshelf images are built the same way and are unchanged in content: same tables and rows

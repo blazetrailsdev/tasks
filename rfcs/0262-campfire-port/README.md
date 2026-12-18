@@ -201,7 +201,8 @@ same day:
 - The seed is small: about 10 people, 5 rooms plus direct messages and about
   500 messages over two weeks. The same `db/seeds.ts` serves `bin/trails db:seed`.
 - No image variants in the playground: the tab cannot run `wasm-vips` without
-  cross-origin isolation, which the site cannot set. Images show at their stored size.
+  cross-origin isolation, which the site cannot set. A no-op transformer resolves
+  every variant to its original file, so images show at their stored size.
 - The seed's dates are shifted when the playground app is opened or reset, so its
   history ends at the current time.
 - Chat's JavaScript and CSS are built ahead for the playground. They open
@@ -220,6 +221,11 @@ same reason.
 story is at or under 2,450. The JavaScript and the stylesheets, which are
 copied byte for byte, are split in two each so that no story needs more than
 those RFCs were granted. Open question 5 asks the operator to confirm the lift.
+
+`chat-boots-in-a-playground-tab` is the one story above 700 that is not a file
+group. Its runtime packages, `playground` environment and unlisted example are
+checked together: none of them can boot chat in a tab without the other two, so
+a split would land stories with nothing to verify.
 
 ## Non-goals
 
