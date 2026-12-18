@@ -136,8 +136,8 @@ only re-parses changed files.
 ## Verification
 
 - `trails-parity --rails vendor/writebook/v1.2.9` prints nine levels plus
-  `other`, each with a percentage, and the per-level item totals sum to the
-  0263 surface totals they replace (no item counted twice or dropped).
+  `other`, each with a percentage, and every item today's `parity:app`
+  extracts (`def`, `scope`, test name) appears in exactly one level.
 - On Campfire (RFC 0262) the readiness report lists every unported Rails API
   the app calls, and each listed API resolves to a `vendor/rails` `file:line`.
 - A second run with no file changes re-parses zero Ruby files.
@@ -148,7 +148,11 @@ only re-parses changed files.
 1. **Level weights in the rollup.** Item count (recommended), equal weights, or
    configurable. Defer to `app-migration-level-taxonomy-and-report`.
 2. **RSpec name mapping.** `describe` / `context` / `it` joined with spaces
-   (recommended, matches Vitest nesting) or only the leaf `it`.
+   (recommended, matches Vitest nesting) or only the leaf `it`. Defer to
+   `app-migration-tests-level-rspec`.
+3. **Scope overlap with RFC 0263.** 0263's Non-goals exclude views, jobs,
+   mailers and RSpec; this RFC brings them in. Recommendation: amend 0263's
+   Non-goals to point here before either RFC goes `active` (operator decision).
 
 ## Stories
 
@@ -174,3 +178,4 @@ only re-parses changed files.
 ## Changelog
 
 - 2026-12-18: initial RFC
+- 2026-12-18: review — exact-once item check, SQLite query harness, 0263 scope open question

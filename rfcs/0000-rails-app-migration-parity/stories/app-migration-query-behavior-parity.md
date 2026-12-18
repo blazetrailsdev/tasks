@@ -30,5 +30,7 @@ gaps (`diff.ts`). It runs on the canonical test schema only.
       appear as items in the models level drilldown.
 - [ ] Scopes with arguments run with fixture values declared in config; a scope
       with none declared is reported as not exercised.
-- [ ] The Ruby side needs an installed Rails gem but no app boot; the report says
-      so when the gem is missing instead of failing.
+- [ ] Both sides run against the app's schema loaded into a temporary SQLite
+      file, as `ruby/ar_dump.rb` already does for `schema.sql` fixtures; the
+      Rails app is never booted. The Ruby side needs the `pipeline/schema/ruby`
+      Gemfile bundle; when it is missing the report says so instead of failing.

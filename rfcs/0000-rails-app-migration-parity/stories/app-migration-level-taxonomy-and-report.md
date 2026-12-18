@@ -34,6 +34,6 @@ this story adds the level dimension on top of that config.
       prints one level's file and item drilldown.
 - [ ] The JSON document adds a `levels` key (per level: totals, percentage,
       files, items) to the 0263 `schemaVersion` document.
-- [ ] Writebook's existing `api` and `test` counts are reproduced as the sum of
-      their levels: a test fails if any item is dropped or double counted.
+- [ ] Every item today's writebook `parity:app` run extracts lands in exactly
+      one level: a test fails if any item is dropped or double counted.
 - [ ] The rollup weighting is decided and recorded in the RFC (Open question 1).

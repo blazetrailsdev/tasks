@@ -28,7 +28,9 @@ compares them with the Rails app's `config/routes.rb`.
       `rails routes` prints, derived statically from `config/routes.rb` (`resources`,
       `resource`, `namespace`, `scope`, `member`, `collection`, `concern`,
       `direct`, `resolve`), with no app boot.
-- [ ] The trails side is the same table read from the port's loaded route set.
+- [ ] The trails side is the same table read by loading the port's
+      `config/routes.ts` into a `RouteSet` (the port is TS, so importing it is
+      safe; only the Rails app is never booted).
 - [ ] A route missing on either side, or one whose controller#action differs,
       is an item; route name differences are reported separately.
 - [ ] A `routes.rb` construct the static reader cannot expand is reported as
