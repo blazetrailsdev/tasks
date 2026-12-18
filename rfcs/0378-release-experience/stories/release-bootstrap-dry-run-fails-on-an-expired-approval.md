@@ -1,7 +1,7 @@
 ---
 title: "release-bootstrap-dry-run-fails-on-an-expired-approval"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: 40
-pr: null
-claim: null
-assignee: null
+pr: trails#11549
+claim: "2026-12-18T15:37:26Z"
+assignee: "ringo-release-bump-waits-for-the-rc-on-npm"
 blocked-by: null
 closed-reason: null
 ---
