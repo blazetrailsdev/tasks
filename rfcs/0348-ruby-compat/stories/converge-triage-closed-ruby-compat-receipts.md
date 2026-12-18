@@ -24,7 +24,7 @@ closed-reason: null
 
 ## Context
 
-On 2026-12-18 three ruby-compat stories were closed as "triage" while their
+On 2026-12-18 four ruby-compat stories were closed as "triage" while their
 `CONVERGEABLE` receipts were still in the tree, which red
 `scripts/stale-story-references.test.ts` (Repo Checks) on every PR. They were
 reopened; this story drives them to a real landing so each closes as done.
@@ -36,10 +36,12 @@ reopened; this story drives them to a real landing so each closes as done.
   (`Random::Formatter#random_number`, `vendor/ruby/v3.3.11/random.c:1375`).
 - `ruby-compat-kernel-at-exit`: `@missingRailsCall at_exit — CONVERGEABLE`,
   `packages/solid-queue/lib/supervisor/pidfile.ts:68`.
+- `ruby-compat-logger-log-device-file-arms`: eight `CONVERGEABLE` receipts in
+  `packages/ruby-compat/lib/logger/log-device.ts` (lines 13, 14, 53, 54, 70, 82, 116, 117).
 
 ## Acceptance criteria
 
-- [ ] Each of the three stories is converged in a PR that removes its receipt and
+- [ ] Each of the four stories is converged in a PR that removes its receipt and
       lands with `tasks done <id> --pr trails#N`; none is closed without converging.
 - [ ] `scripts/stale-story-references.test.ts` stays green throughout.
 - [ ] No receipt is moved to another register or re-labelled `PERMANENT` without an
