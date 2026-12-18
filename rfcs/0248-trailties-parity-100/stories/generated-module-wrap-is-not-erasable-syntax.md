@@ -2,7 +2,7 @@
 title: "generated-module-wrap-is-not-erasable-syntax"
 status: draft
 updated: 2026-11-19
-rfc: "0357-trailties"
+rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]
 deps: []
