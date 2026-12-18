@@ -1,7 +1,7 @@
 ---
 title: "npm owner: allow dist-tag on every Trusted Publisher, and deprecate web-push alpha0.6"
-status: blocked
-updated: 2026-12-16
+status: closed
+updated: 2026-12-18
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-14T18:56:04Z"
 assignee: "electron-writebook-serves-assets-through-vite"
-blocked-by: "waits on the npm org owner (2FA): allow 'npm dist-tag' for the Trusted Publisher on each @blazetrails package. (release-registry-check-fails-on-ignored-build-scripts is done via trails#11447.) As of 2026-12-16 @blazetrails/activerecord latest is still 0.1.0-alpha0.1 vs alpha 0.1.0-alpha0.13."
-closed-reason: null
+blocked-by: null
+closed-reason: "Done on the registry (verified 2026-12-18): every @blazetrails dist-tag shows latest == alpha == 0.1.0-alpha0.14 (published 2026-12-16 by the release workflow's latest job, so dist-tag permission is on); npm view @blazetrails/web-push@0.1.0-alpha0.6 deprecated = 'Cannot encrypt a payload; use 0.1.0-alpha0.7 or later'."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Chat: deploy the app to the local Dokku host"
-status: in-progress
-updated: 2026-12-17
+status: done
+updated: 2026-12-18
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: ["examples"]

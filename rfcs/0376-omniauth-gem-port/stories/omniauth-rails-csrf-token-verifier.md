@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth-rails-csrf-protection and port TokenVerifier"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app

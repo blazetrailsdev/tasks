@@ -1,6 +1,6 @@
 ---
 title: "class-paths --check: memoize manifest parses and revisions, run packages in parallel"
-status: draft
+status: in-progress
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-hot-loops
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11554
+claim: "2026-12-18T17:02:48Z"
+assignee: "class-paths-residue-check-memoized-and-parallel"
 blocked-by: null
 closed-reason: null
 ---

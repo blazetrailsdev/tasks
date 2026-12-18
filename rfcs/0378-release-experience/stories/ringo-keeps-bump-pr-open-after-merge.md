@@ -1,6 +1,6 @@
 ---
 title: "ringo-keeps-bump-pr-open-after-merge"
-status: ready
+status: done
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 20
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-18T17:46:33Z"
+assignee: "ringo-release-bump-waits-for-the-rc-on-npm"
 blocked-by: null
 closed-reason: null
 ---

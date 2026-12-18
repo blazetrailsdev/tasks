@@ -1,6 +1,6 @@
 ---
 title: "Persist the ts-api shared cache on CI with actions/cache"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-caching

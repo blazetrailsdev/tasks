@@ -1,6 +1,6 @@
 ---
 title: "Scope CI parity comparison to changed packages using parity:changed's plan"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-scope

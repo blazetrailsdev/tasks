@@ -1,6 +1,6 @@
 ---
 title: "RequestForgeryProtection's included hook delegates settings to config, not configAccessor"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0291-actionpack"
 cluster: null
