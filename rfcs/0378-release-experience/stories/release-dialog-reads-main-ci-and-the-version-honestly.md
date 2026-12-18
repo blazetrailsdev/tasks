@@ -1,6 +1,6 @@
 ---
 title: "release-dialog-reads-main-ci-and-the-version-honestly"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 110
-pr: null
-claim: null
-assignee: null
+pr: trailmap#280
+claim: "2026-12-18T19:40:20Z"
+assignee: "release-run-page-npm-banner-tracks-the-live-link"
 blocked-by: null
 closed-reason: null
 ---

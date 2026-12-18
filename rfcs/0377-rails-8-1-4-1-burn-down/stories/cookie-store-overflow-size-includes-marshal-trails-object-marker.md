@@ -1,6 +1,6 @@
 ---
 title: "cookie-store-overflow-size-includes-marshal-trails-object-marker"
-status: in-progress
+status: closed
 updated: 2026-12-18
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11557
 claim: "2026-12-18T18:29:48Z"
 assignee: "cookie-store-overflow-size-includes-marshal-trails-object-marker"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: byte-identical MRI Marshal output is out of scope by operator ruling (2026-12-18); the @__trails_object size difference is accepted"
 ---
 
 ## Context

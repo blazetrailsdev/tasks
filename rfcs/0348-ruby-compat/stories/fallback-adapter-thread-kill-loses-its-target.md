@@ -1,7 +1,7 @@
 ---
 title: "Thread#kill cannot reach a thread body past its first await on the fallback async-context adapter"
-status: draft
-updated: 2026-12-10
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "triage 2026-12-18: fallback-adapter only, out of scope"
 ---
 
 ## Context

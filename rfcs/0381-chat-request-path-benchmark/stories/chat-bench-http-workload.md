@@ -1,6 +1,6 @@
 ---
 title: "Chat bench: the k6 HTTP mix and its smoke check"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0381-chat-request-path-benchmark"
 cluster: workload

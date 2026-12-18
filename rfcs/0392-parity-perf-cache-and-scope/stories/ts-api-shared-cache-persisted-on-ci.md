@@ -1,6 +1,6 @@
 ---
 title: "Persist the ts-api shared cache on CI with actions/cache"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: parity-perf-caching
@@ -9,9 +9,9 @@ deps: ["class-paths-residue-check-memoized-and-parallel"]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11560
+claim: "2026-12-18T19:19:08Z"
+assignee: "post-compare-gates-full-lane-and-remaining"
 blocked-by: null
 closed-reason: null
 ---

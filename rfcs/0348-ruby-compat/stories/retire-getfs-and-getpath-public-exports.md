@@ -1,6 +1,6 @@
 ---
 title: "Retire getFs/getPath from ruby-compat's public exports onto File/Dir"
-status: closed
+status: ready
 updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
@@ -9,11 +9,11 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: trails#10736
-claim: "2026-11-25T13:29:41Z"
-assignee: "adopt-rbobjdup-rbobjclone-at-remaining-copy-sites"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
-closed-reason: "triage 2026-12-18: cleanup, not a bug"
+closed-reason: null
 ---
 
 ## Context

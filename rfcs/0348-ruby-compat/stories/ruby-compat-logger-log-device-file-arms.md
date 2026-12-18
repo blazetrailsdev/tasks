@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat-logger-log-device-file-arms"
-status: blocked
-updated: 2026-11-26
+status: closed
+updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-11-26T12:14:48Z"
 assignee: "model-is-an-includable-concern"
-blocked-by: "operator decision: Logger::LogDevice#write is synchronous (Logger#add calls it sync), so check_shift_log / create_logfile / lock_shift_log need synchronous fs (stat, rename, flock, File.open integer modes) against the async-fs-only rule; also File::WRONLY/APPEND/CREAT/EXCL values are platform fcntl constants the fs adapter does not expose"
-closed-reason: null
+blocked-by: null
+closed-reason: "triage 2026-12-18: new feature (rotation)"
 ---
 
 ## Context

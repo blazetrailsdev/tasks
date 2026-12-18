@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-kernel-at-exit"
-status: closed
+status: ready
 updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-26T00:29:56Z"
-assignee: "json-parse-skips-comments-in-one-pass-and-takes-options"
+claim: null
+assignee: null
 blocked-by: null
-closed-reason: "triage 2026-12-18: new feature"
+closed-reason: null
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "flash-session-value-dumps-as-a-hash"
-status: draft
+status: closed
 updated: 2026-12-18
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: byte-identical MRI Marshal output is out of scope by operator ruling (2026-12-18); the @__trails_object size difference is accepted"
 ---
 
 # Cookie-store nested session values dump as MRI Hashes

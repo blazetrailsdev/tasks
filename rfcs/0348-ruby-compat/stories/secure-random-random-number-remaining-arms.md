@@ -1,6 +1,6 @@
 ---
 title: "SecureRandom.random_number ports its Float, nil and Range arms"
-status: closed
+status: ready
 updated: 2026-12-18
 rfc: "0348-ruby-compat"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: "triage 2026-12-18: unported arms"
+closed-reason: null
 ---
 
 ## Context
