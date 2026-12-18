@@ -1,7 +1,7 @@
 ---
 rfc: "0000-package-parity-true-up"
 title: "Post-Rails-upgrade true-up: every package back to 100% parity"
-status: draft
+status: active
 created: 2026-12-18
 updated: 2026-12-18
 owner: "@deanmarano"
