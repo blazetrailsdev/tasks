@@ -2,7 +2,7 @@
 title: "controller-test-template-empty-describe-errors"
 status: draft
 updated: 2026-12-05
-rfc: "0248-trailties-parity-100"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps: []

@@ -2,7 +2,7 @@
 title: "ActionMailer railtie: drop the IntegrationTest guard so the integration-test hook always sees TestHelper"
 status: draft
 updated: 2026-12-07
-rfc: "0248-trailties-parity-100"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps: []

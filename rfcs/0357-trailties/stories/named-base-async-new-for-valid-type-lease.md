@@ -2,7 +2,7 @@
 title: "trailties: async NamedBase construction so valid_type? can lease a connection"
 status: blocked
 updated: 2026-11-24
-rfc: "0248-trailties-parity-100"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps: []

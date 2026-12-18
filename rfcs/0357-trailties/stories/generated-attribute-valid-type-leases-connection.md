@@ -2,7 +2,7 @@
 title: "generated-attribute-valid-type-leases-connection"
 status: blocked
 updated: 2026-11-23
-rfc: "0248-trailties-parity-100"
+rfc: "0357-trailties"
 cluster: null
 packages: []
 deps: []
