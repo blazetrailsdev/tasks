@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-plugin-test-runner-and-engine"
-status: blocked
-updated: 2026-11-29
+status: ready
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: "2026-11-29T19:13:42Z"
-assignee: "trailties-test-application-singletons-rest"
-blocked-by: "waits on generated-plugin-bin-test-runs-in-harness: generated plugin bin/test does not run in the harness"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

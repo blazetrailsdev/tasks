@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth-rails-csrf-protection and port TokenVerifier"
-status: claimed
+status: in-progress
 updated: 2026-12-18
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
@@ -9,7 +9,7 @@ deps: ["vendor-omniauth-rails-csrf-protection-source"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11552
 claim: "2026-12-18T15:39:45Z"
 assignee: "omniauth-rails-csrf-token-verifier"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "isolation-harness-cache-store-is-mem-cache-store"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]

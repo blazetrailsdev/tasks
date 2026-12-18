@@ -1,7 +1,7 @@
 ---
 title: "trailties-action-controller-load-hooks-run-after-app-initializers"
-status: blocked
-updated: 2026-11-24
+status: closed
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-11-24T02:59:56Z"
 assignee: "activestorage-index-import-loads-blob-eagerly"
-blocked-by: "needs operator ruling: framework-class-load-hooks-fire-after-app-initializers"
-closed-reason: null
+blocked-by: null
+closed-reason: "ruled by operator 2026-12-17: trailties CLAUDE.md 'A framework's load hooks have run by the end of boot' — no lazy loader; dependent tests are parked PERMANENT-SKIP by trailties-receipt-load-hook-ruling"
 ---
 
 ## Context

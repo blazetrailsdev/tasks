@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-application-singletons-rest"
-status: blocked
-updated: 2026-11-30
+status: closed
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-11-30T01:14:21Z"
 assignee: "trailties-test-application-singletons-rest"
-blocked-by: "bin_setup arm waits on trailties-isolation-app-pnpm-install-breaks-prepare; remaining tests (system_test_case, active_job_adapter, per_request_digest_cache, active_storage, path_generation, spliceMethodMissing overflow, i18n railtie) need re-scoping into separate stories"
-closed-reason: null
+blocked-by: null
+closed-reason: "superseded: remaining rows owned by trailties-test-application-uploads-and-bin-setup, trailties-isolation-app-pnpm-install-single-copy and trailties-test-action-view-test-integration-case-url-helpers"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "actionpack and trailties load actionview only at call time"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: [actionpack, actionview, trailties]

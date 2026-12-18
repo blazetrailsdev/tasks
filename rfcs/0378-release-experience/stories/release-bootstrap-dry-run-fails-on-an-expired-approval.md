@@ -1,6 +1,6 @@
 ---
 title: "release-bootstrap-dry-run-fails-on-an-expired-approval"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null

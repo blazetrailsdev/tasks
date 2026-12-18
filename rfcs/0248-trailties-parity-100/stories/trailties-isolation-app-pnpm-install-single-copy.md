@@ -1,7 +1,7 @@
 ---
 title: "trailties-isolation-app-pnpm-install-single-copy"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

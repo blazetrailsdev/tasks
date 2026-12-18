@@ -1,6 +1,6 @@
 ---
 title: "release-pages-show-where-the-time-went"
-status: claimed
+status: ready
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 120
 pr: null
-claim: "2026-12-18T15:37:26Z"
-assignee: "ringo-release-bump-waits-for-the-rc-on-npm"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

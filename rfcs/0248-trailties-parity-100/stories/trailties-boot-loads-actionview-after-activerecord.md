@@ -1,7 +1,7 @@
 ---
 title: "trailties-boot-loads-actionview-after-activerecord"
-status: blocked
-updated: 2026-12-08
+status: closed
+updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -13,8 +13,8 @@ priority: null
 pr: trails#11257
 claim: "2026-12-08T11:55:46Z"
 assignee: "trailties-boot-loads-actionview-after-activerecord"
-blocked-by: "waits on actionpack-loads-actionview-only-at-call-time (deps edge), which now holds both imports"
-closed-reason: null
+blocked-by: null
+closed-reason: "superseded by actionpack-loads-actionview-only-at-call-time, which holds both imports and the engine_test.rb:567 port"
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "RequestForgeryProtection's included hook delegates settings to config, not configAccessor"
-status: draft
+status: in-progress
 updated: 2026-12-18
 rfc: "0291-actionpack"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11552
+claim: "2026-12-18T16:52:36Z"
+assignee: "request-forgery-protection-included-delegates-to-config"
 blocked-by: null
 closed-reason: null
 ---
