@@ -1,6 +1,6 @@
 ---
 title: "hashie: port mash_spec.rb:486-848"
-status: in-progress
+status: done
 updated: 2026-12-17
 rfc: "0376-omniauth-gem-port"
 cluster: oa-hashie

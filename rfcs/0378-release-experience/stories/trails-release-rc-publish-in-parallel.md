@@ -1,6 +1,6 @@
 ---
 title: "trails-release-rc-publish-in-parallel"
-status: ready
+status: in-progress
 updated: 2026-12-17
 rfc: "0378-release-experience"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 100
-pr: null
-claim: null
-assignee: null
+pr: trails#11539
+claim: "2026-12-17T23:11:24Z"
+assignee: "ringo-release-bump-waits-for-the-rc-on-npm"
 blocked-by: null
 closed-reason: null
 ---
