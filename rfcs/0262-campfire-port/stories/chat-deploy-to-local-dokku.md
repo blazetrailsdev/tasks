@@ -32,10 +32,10 @@ What differs from `chatter`:
 
 ## Acceptance criteria
 
-- [ ] `examples/chat` has a `Dockerfile`, `Procfile`, `app.json` and `bin/deploy`; the staging code is shared with chatter's or follows it, and copies the nested workspace packages
+- [ ] `examples/chat` has a `Dockerfile` and `Procfile`; the staging script and `app.json` live on the operator's host, not in trails (operator, 2026-12-18: no local server setup in this repo), and the staging copies the nested workspace packages
 - [ ] The image builds views and assets, and contains the media tools the app calls at run time
 - [ ] `db:prepare` runs once per deploy, before the new containers start, and not from an entrypoint that `web` and `worker` both run; a failure leaves the old containers serving
-- [ ] `web` has a `/up` startup check and `worker` an uptime check; both are scaled to 1
+- [ ] `web` has a `/up` startup check and `worker` an uptime check; both are scaled to 1 (configured on the operator's host)
 - [ ] The Dokku app `chat` serves `https://chat.deanoftech.com` with Let's Encrypt, and `storage` is mounted into both processes
 - [ ] `SECRET_KEY_BASE` and the VAPID pair are generated once and set with `config:set`; they are not committed, and not printed in logs or the PR
 - [ ] Checked on the live app: first-run setup, sign-in, a message reaching a second browser session without a reload (the WebSocket works through nginx), an image upload with its thumbnail, search, and a job run by `worker`
