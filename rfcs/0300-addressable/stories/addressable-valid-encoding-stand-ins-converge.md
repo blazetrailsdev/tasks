@@ -5,7 +5,8 @@ updated: 2026-12-18
 rfc: "0300-addressable"
 cluster: null
 packages: []
-deps: []
+deps:
+  - addressable-uri-invalid-utf8-bytes
 deps-rfc: []
 est-loc: null
 priority: null
