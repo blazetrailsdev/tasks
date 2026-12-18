@@ -68,17 +68,17 @@ them. The 0263 surfaces become levels of this taxonomy.
 
 ### Levels
 
-| Level         | Rails side                                                                                        | trails side                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `schema`      | `db/schema.rb`, `db/structure.sql`, `db/migrate/*`                                                | `db/schema.ts`, `db/migrate/*`                                       |
-| `models`      | `app/models/**` (associations, validations, callbacks, enums, scopes, `store_accessor`, concerns) | `app/models/**`                                                      |
-| `controllers` | `app/controllers/**` (actions, `before_action` filters, strong params)                            | `app/controllers/**`                                                 |
-| `routes`      | `config/routes.rb` (as `rails routes` would print it)                                             | the port's `config/routes.ts` route set                              |
-| `views`       | `app/views/**` (templates, partials, layouts), `app/helpers/**`                                   | `app/views/**` (`.tse`), `app/helpers/**`                            |
-| `jobs`        | `app/jobs/**`, `app/mailers/**`, `app/channels/**`                                                | the same directories                                                 |
-| `gems`        | `Gemfile.lock`                                                                                    | `@blazetrails/*` packages, the unported-files register, or "no port" |
-| `config`      | `config/application.rb`, `config/environments/*`, `config/initializers/*`                         | `config/*.ts`, `config/initializers/*`                               |
-| `tests`       | `test/**` (Minitest), `spec/**` (RSpec)                                                           | Vitest files                                                         |
+| Level         | Rails side                                                                                        | trails side                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `schema`      | `db/schema.rb`, `db/structure.sql`, `db/migrate/*`                                                | `db/schema.ts`, `db/migrate/*`                                                      |
+| `models`      | `app/models/**` (associations, validations, callbacks, enums, scopes, `store_accessor`, concerns) | `app/models/**`                                                                     |
+| `controllers` | `app/controllers/**` (actions, `before_action` filters, strong params)                            | `app/controllers/**`                                                                |
+| `routes`      | `config/routes.rb` (as `rails routes` would print it)                                             | the port's `config/routes.ts` route set                                             |
+| `views`       | `app/views/**` (templates, partials, layouts), `app/helpers/**`                                   | `app/views/**` (`.tse`), `app/helpers/**`                                           |
+| `jobs`        | `app/jobs/**`, `app/mailers/**`, `app/channels/**`                                                | the same directories                                                                |
+| `gems`        | `Gemfile.lock`                                                                                    | `@blazetrails/*` packages and their parity scores, local gem packages, or "no port" |
+| `config`      | `config/application.rb`, `config/environments/*`, `config/initializers/*`                         | `config/*.ts`, `config/initializers/*`                                              |
+| `tests`       | `test/**` (Minitest), `spec/**` (RSpec)                                                           | Vitest files                                                                        |
 
 The mapping from a Rails path to a level is a table, not per-level code, so a
 file outside it (`lib/**`) lands in an `other` level instead of disappearing.
@@ -87,8 +87,10 @@ file outside it (`lib/**`) lands in an `other` level instead of disappearing.
 
 Every level is configured in the app's `parity.config.ts` (0263's
 `defineParityConfig`), under one `levels` key whose sub-keys are the level
-names. Nothing a level does is configured by a CLI flag or a second file, and
-no level hardcodes an app. Keys come in two kinds, and the difference is the
+names. A level's settings are never CLI-only and no level hardcodes an app;
+a flag (`--execute`, `--level`) only overrides or narrows a config value for
+one run. The one other file is the opt-in generated baseline below, which the
+config names. Keys come in two kinds, and the difference is the
 point of the design:
 
 - **Configuration** describes the app: where a level's files are (`paths`),
@@ -135,9 +137,11 @@ them on.
   in the summary, and every excluded item in the drilldown. JSON carries both
   the score and a `strict` score that counts excluded items as missing; the
   overall rollup shows both, so a config cannot reach 100% by excluding.
-- The exclusion count per level is only-shrink, ratcheted with the floors
-  (`app-migration-per-level-ratchet`), when the app turns the ratchet on: adding one then fails the check until it is
-  recorded deliberately with `--write-floors --accept-exclusions`.
+- When the app turns the ratchet on, the exclusion count per level is
+  only-shrink, ratcheted with the floors (`app-migration-per-level-ratchet`):
+  adding one fails the check until it is recorded deliberately with
+  `--write-floors --accept-exclusions`. Seeding a baseline is such a
+  deliberate act and records the seeded count as the starting point.
 - A `disabled` level is reported as `disabled (<reason>)`, never as 0% or 100%;
   it counts as every item missing in the `strict` rollup.
 - Burndown from a full baseline is opt-in: `trails-parity exclusions seed`
@@ -186,10 +190,8 @@ take it in.
 Level code, the CLI and the shipped manifests live in `@blazetrails/app-parity`
 (`packages/app-parity`, created by 0263 `app-parity-package`).
 `@blazetrails/parity` stays `private: true` and keeps the internal gates; the
-app package imports the shared helpers it needs from it at build time. 0263's
-text still cites `scripts/parity/app-compare/`, which has moved to
-`packages/parity/lib/app-compare/`; `app-parity-package` should lift from the
-latter.
+app package imports the shared helpers it needs from it at build time.
+`app-parity-package` lifts from `packages/parity/lib/app-compare/`.
 
 The user-facing CLI ships with prebuilt Rails-side manifests so no
 `vendor/rails` is needed; the internal gates stay internal. App extraction is
@@ -210,9 +212,10 @@ only re-parses changed files.
 
 ## Alternatives considered
 
-- **Fold all of this into RFC 0263:** it is a draft with its own scope ruling
-  that excludes views, jobs and RSpec. A second RFC keeps that ruling intact
-  and makes the level taxonomy an explicit decision.
+- **Fold all of this into RFC 0263:** 0263 is the package and its first
+  surfaces, and is scoped to land on its own. A second RFC keeps 0263 small,
+  makes the level taxonomy an explicit decision, and records the scope
+  hand-over in 0263's amended Non-goals instead of rewriting it.
 - **Per-level code instead of a path table:** every app with a nonstandard
   directory would need code; a table plus config overrides does not.
 
@@ -232,13 +235,14 @@ only re-parses changed files.
 5. Adopters — `app-migration-campfire-adopter`, `app-migration-trailmap-adopter`
 6. Gem porting — `app-migration-gem-port-order`, `app-migration-gem-port-init`,
    `app-migration-gem-parity-outside-monorepo`
-7. Ratchet and speed — `app-migration-per-level-ratchet`, `app-migration-exclusion-baseline` (after writebook's CI
-   step lands in 0263 / 0332), `app-migration-incremental-extraction`
+7. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
+   step lands in 0263 / 0332), then `app-migration-exclusion-baseline`;
+   `app-migration-incremental-extraction` any time after phase 1
 
 ## Verification
 
-- `trails-parity --config examples/electron-writebook/parity.config.ts` prints nine levels plus
-  `other`, each with a percentage, and every item today's `parity:app`
+- `trails-parity --config examples/electron-writebook/parity.config.ts`
+  prints nine levels plus `other`, each with a percentage, and every item today's `parity:app`
   extracts (`def`, `scope`, test name) appears in exactly one level.
 - writebook's, Campfire's and trailmap's `parity.config.ts` files print their
   exclusion counts, and each count only goes down over the RFC's life; the
@@ -271,8 +275,9 @@ only re-parses changed files.
    its RSpec open question and that criterion now point here, in this PR.
 4. **Executing app code.** `app-migration-query-behavior-parity` loads app
    models under an opt-in `--execute`; 0263 promises the tool is safe on
-   untrusted checkouts. Recommendation: keep `--execute` off by default and
-   document it as unsafe for untrusted apps.
+   untrusted checkouts. Recommendation: keep `query.execute` off by default
+   and document it as unsafe for untrusted apps. Defer to
+   `app-migration-query-behavior-parity`.
 
 ## Stories
 
@@ -313,3 +318,4 @@ only re-parses changed files.
 - 2026-12-18: every level configured through one `levels` block in `parity.config.ts`; per-level keys in each story
 - 2026-12-18: configuration vs exclusions — exclusions need a reason, are reported, ratcheted only-shrink and scored `strict`; goal is zero
 - 2026-12-18: opt-in generated exclusion baseline (sharded, prune, set-semantics merge driver); nothing enforced by default
+- 2026-12-18: regrade — stale 0263 path note, alternatives, config/flag wording, rollout order, gems trails side, seeding vs ratchet

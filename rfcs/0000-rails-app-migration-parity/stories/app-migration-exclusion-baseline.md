@@ -35,7 +35,8 @@ entries the other side removed: trails hit exactly this with its
 - [ ] `trails-parity exclusions seed [--level <name>]` writes every currently
       missing item as an exclusion with the generated reason
       `baseline <date>`. Generated entries are counted and shown apart from
-      hand-written ones in the report.
+      hand-written ones in the report. With the ratchet on, `seed` records the seeded
+      count as the level's recorded exclusion count.
 - [ ] The baseline lives outside `parity.config.ts`, in files the config
       names (`exclusionsDir`, default `parity/exclusions/`), sharded one file
       per level per Rails source file, one entry per line with no separators
@@ -47,7 +48,7 @@ entries the other side removed: trails hit exactly this with its
 - [ ] `trails-parity exclusions merge-driver` is a git merge driver with
       set semantics (an entry survives only if neither side removed it; an
       entry added on one side is kept). `trails-parity exclusions
-  install-merge-driver` writes the `.gitattributes` line and the
+install-merge-driver` writes the `.gitattributes` line and the
       `git config merge.trails-parity-exclusions.driver` entry; the user runs
       it once, it is never installed implicitly.
 - [ ] Without the driver, the documented resolution for any conflict in a
