@@ -5,7 +5,7 @@ updated: 2026-12-18
 rfc: "0000-rails-app-migration-parity"
 cluster: app-readiness
 packages: [parity, app-parity]
-deps: [app-migration-models-level, port-scaffold]
+deps: [app-migration-models-level, port-scaffold, app-migration-rails-api-readiness]
 deps-rfc: []
 est-loc: 300
 priority: null

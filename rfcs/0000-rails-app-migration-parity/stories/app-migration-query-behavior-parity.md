@@ -5,7 +5,7 @@ updated: 2026-12-18
 rfc: "0000-rails-app-migration-parity"
 cluster: app-readiness
 packages: [parity, app-parity]
-deps: [app-migration-models-level]
+deps: [app-migration-models-level, app-migration-schema-level]
 deps-rfc: []
 est-loc: 500
 priority: null
@@ -30,7 +30,20 @@ gaps (`diff.ts`). It runs on the canonical test schema only.
       appear as items in the models level drilldown.
 - [ ] Scopes with arguments run with fixture values declared in config; a scope
       with none declared is reported as not exercised.
-- [ ] Both sides run against the app's schema loaded into a temporary SQLite
-      file, as `ruby/ar_dump.rb` already does for `schema.sql` fixtures; the
-      Rails app is never booted. The Ruby side needs the `pipeline/schema/ruby`
-      Gemfile bundle; when it is missing the report says so instead of failing.
+- [ ] **Executes app code, so it is opt-in.** `ruby/ar_dump.rb` `eval`s a
+      fixture's `models.rb`; this level must likewise load the app's model
+      classes and concerns. It runs only under `--execute` (off by default,
+      and never in the static levels), and the report header says app code was
+      run. This is the one exception to the RFC's static-only non-goal.
+- [ ] A model that fails to load (missing gem macro, constant, initializer
+      side effect) is reported as `not loaded` with the error, and its scopes as
+      not exercised; the run continues.
+- [ ] The database is a temporary SQLite file built from the schema level's
+      parsed tables. A schema that cannot load into SQLite (PG/MySQL-only
+      types, extensions) skips with that reason unless `parity.config.ts`
+      names a throwaway `queryDatabaseUrl` for both sides.
+- [ ] The trails side imports the port's models at their `rubyFileToTs` paths
+      and connects them to the same database before calling `toSql()`, as
+      `node/dump.ts` does for fixtures.
+- [ ] The Ruby side needs the `pipeline/schema/ruby` Gemfile bundle; when it is
+      missing the report says so instead of failing.

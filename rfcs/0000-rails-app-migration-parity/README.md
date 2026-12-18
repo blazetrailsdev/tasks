@@ -23,7 +23,7 @@ clusters:
 
 ## Summary
 
-Make `@blazetrails/parity` useful to someone porting their own Rails app to
+Make trails' parity tooling useful to someone porting their own Rails app to
 trails. A Rails app has a known layout, so every report is broken down **by
 level**: database schema, models, controllers, routes, views, jobs / mailers /
 channels, gems, config / initializers, and tests (Minitest and RSpec). Each
@@ -45,9 +45,10 @@ them. The 0263 surfaces become levels of this taxonomy.
   `def`s and `scope`s a file writes (`app-compare.ts:12-14`); macro-generated
   surface is uncounted. Its Prism extractor walks `{app,lib,test}/**/*.rb`
   (`extract-ruby-app.rb:85`) and splits only into `api` and `test`.
-- RFC 0263 adds `models`, `schema` and `deps` surfaces, but leaves controllers,
-  routes, views, jobs, mailers, channels, config and RSpec out of scope
-  (0263 § Non-goals). Those are most of a typical app's files.
+- RFC 0263 adds `models`, `schema` and `deps` surfaces. Its Non-goals exclude
+  views, jobs, mailers, `structure.sql` and RSpec, and it has no surface for
+  controllers, routes, channels or config. Together those are most of a
+  typical app's files.
 - A surface split by mechanism (`api`, `tests`) does not answer the porter's
   question: "how far along is my controllers layer, and what blocks it?" The
   Rails directory layout already answers "which level is this file", so the
@@ -95,6 +96,14 @@ overall rollup weights levels by item count. The JSON document is the 0263
 
 ### Packaging and performance
 
+Level code, the CLI and the shipped manifests live in `@blazetrails/app-parity`
+(`packages/app-parity`, created by 0263 `app-parity-package`).
+`@blazetrails/parity` stays `private: true` and keeps the internal gates; the
+app package imports the shared helpers it needs from it at build time. 0263's
+text still cites `scripts/parity/app-compare/`, which has moved to
+`packages/parity/lib/app-compare/`; `app-parity-package` should lift from the
+latter.
+
 The user-facing CLI ships with prebuilt Rails-side manifests so no
 `vendor/rails` is needed; the internal gates stay internal. App extraction is
 content-hash keyed through `packages/parity/lib/shared-cache.ts`, so a re-run
@@ -108,7 +117,8 @@ only re-parses changed files.
   scaffold:** owned by 0263 (`gem-dependency-map`, `schema-compare`,
   `models-ruby-macro-extract`, `models-macro-surface`, `report-and-floors`,
   `port-scaffold`). Stories here only extend them.
-- **Booting either app or replaying HTTP:** static extraction only, as in 0263.
+- **Booting either app or replaying HTTP:** static extraction only, as in 0263;
+  the one exception is the opt-in `--execute` query level (Open question 4).
 - **Ruby-to-TS body generation:** the `ruby-ts-codegen` RFC (0185).
 
 ## Alternatives considered
@@ -122,20 +132,22 @@ only re-parses changed files.
 ## Rollout
 
 1. Taxonomy — `app-migration-level-taxonomy-and-report`
-2. Levels (parallel) — `app-migration-schema-level`, `app-migration-models-level`,
-   `app-migration-controllers-level`, `app-migration-routes-level`,
-   `app-migration-views-level`, `app-migration-jobs-mailers-channels-level`,
-   `app-migration-gems-level`, `app-migration-config-level`,
-   `app-migration-tests-level-rspec`
-3. Readiness and behavior — `app-migration-rails-api-readiness`,
-   `app-migration-query-behavior-parity`, `app-migration-port-order-planner`
-4. Ratchet — `app-migration-per-level-ratchet`
-5. Distribution — `app-migration-incremental-extraction`,
-   `app-migration-prebuilt-rails-manifests`
+2. Static levels (parallel) — `app-migration-schema-level`,
+   `app-migration-models-level`, `app-migration-controllers-level`,
+   `app-migration-routes-level`, `app-migration-views-level`,
+   `app-migration-tests-level-rspec`, `app-migration-rails-api-readiness`
+3. Levels that build on phase 2 — `app-migration-schema-structure-sql`,
+   `app-migration-jobs-mailers-channels-level` (after views),
+   `app-migration-config-level` (after readiness),
+   `app-migration-prebuilt-rails-manifests` then `app-migration-gems-level`
+4. Behavior and planning — `app-migration-query-behavior-parity`,
+   `app-migration-port-order-planner`
+5. Ratchet and speed — `app-migration-per-level-ratchet` (after writebook's CI
+   step lands in 0263 / 0332), `app-migration-incremental-extraction`
 
 ## Verification
 
-- `trails-parity --rails vendor/writebook/v1.2.9` prints nine levels plus
+- `trails-parity --config examples/electron-writebook/parity.config.ts` prints nine levels plus
   `other`, each with a percentage, and every item today's `parity:app`
   extracts (`def`, `scope`, test name) appears in exactly one level.
 - On Campfire (RFC 0262) the readiness report lists every unported Rails API
@@ -151,31 +163,42 @@ only re-parses changed files.
    (recommended, matches Vitest nesting) or only the leaf `it`. Defer to
    `app-migration-tests-level-rspec`.
 3. **Scope overlap with RFC 0263.** 0263's Non-goals exclude views, jobs,
-   mailers and RSpec; this RFC brings them in. Recommendation: amend 0263's
-   Non-goals to point here before either RFC goes `active` (operator decision).
+   mailers, `structure.sql` and RSpec; this RFC brings all five in
+   (`app-migration-views-level`, `app-migration-jobs-mailers-channels-level`,
+   `app-migration-schema-structure-sql`, `app-migration-tests-level-rspec`),
+   which also reverses 0263 `schema-compare`'s "report structure.sql as
+   unsupported" criterion. Recommendation: amend 0263's Non-goals and that
+   criterion to point here before either RFC goes `active` (operator
+   decision).
+4. **Executing app code.** `app-migration-query-behavior-parity` loads app
+   models under an opt-in `--execute`; 0263 promises the tool is safe on
+   untrusted checkouts. Recommendation: keep `--execute` off by default and
+   document it as unsafe for untrusted apps.
 
 ## Stories
 
-| Story                                       | Est. LOC | Deps                                                              |
-| ------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| `app-migration-level-taxonomy-and-report`   | 350      | `app-parity-package`                                              |
-| `app-migration-schema-level`                | 300      | `app-migration-level-taxonomy-and-report`, `schema-compare`       |
-| `app-migration-models-level`                | 300      | `app-migration-level-taxonomy-and-report`, `models-macro-surface` |
-| `app-migration-controllers-level`           | 400      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-routes-level`                | 400      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-views-level`                 | 300      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-jobs-mailers-channels-level` | 250      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-gems-level`                  | 200      | `app-migration-level-taxonomy-and-report`, `gem-dependency-map`   |
-| `app-migration-config-level`                | 250      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-tests-level-rspec`           | 400      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-rails-api-readiness`         | 500      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-query-behavior-parity`       | 500      | `app-migration-models-level`                                      |
-| `app-migration-port-order-planner`          | 300      | `app-migration-models-level`, `port-scaffold`                     |
-| `app-migration-per-level-ratchet`           | 200      | `app-migration-level-taxonomy-and-report`, `report-and-floors`    |
-| `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                         |
-| `app-migration-prebuilt-rails-manifests`    | 400      | `app-migration-rails-api-readiness`, `app-parity-package`         |
+| Story                                       | Est. LOC | Deps                                                                                                                        |
+| ------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `app-migration-level-taxonomy-and-report`   | 350      | `app-parity-package`                                                                                                        |
+| `app-migration-schema-level`                | 300      | `app-migration-level-taxonomy-and-report`, `schema-compare`                                                                 |
+| `app-migration-schema-structure-sql`        | 450      | `app-migration-schema-level`                                                                                                |
+| `app-migration-models-level`                | 300      | `app-migration-level-taxonomy-and-report`, `models-macro-surface`                                                           |
+| `app-migration-controllers-level`           | 400      | `app-migration-level-taxonomy-and-report`                                                                                   |
+| `app-migration-routes-level`                | 550      | `app-migration-level-taxonomy-and-report`                                                                                   |
+| `app-migration-views-level`                 | 300      | `app-migration-level-taxonomy-and-report`                                                                                   |
+| `app-migration-jobs-mailers-channels-level` | 250      | `app-migration-level-taxonomy-and-report`, `app-migration-views-level`                                                      |
+| `app-migration-config-level`                | 250      | `app-migration-level-taxonomy-and-report`, `app-migration-rails-api-readiness`                                              |
+| `app-migration-tests-level-rspec`           | 400      | `app-migration-level-taxonomy-and-report`                                                                                   |
+| `app-migration-rails-api-readiness`         | 500      | `app-migration-level-taxonomy-and-report`                                                                                   |
+| `app-migration-prebuilt-rails-manifests`    | 400      | `app-migration-rails-api-readiness`, `app-parity-package`                                                                   |
+| `app-migration-gems-level`                  | 200      | `app-migration-level-taxonomy-and-report`, `gem-dependency-map`, `app-migration-prebuilt-rails-manifests`                   |
+| `app-migration-query-behavior-parity`       | 500      | `app-migration-models-level`, `app-migration-schema-level`                                                                  |
+| `app-migration-port-order-planner`          | 300      | `app-migration-models-level`, `port-scaffold`, `app-migration-rails-api-readiness`                                          |
+| `app-migration-per-level-ratchet`           | 200      | `app-migration-level-taxonomy-and-report`, `report-and-floors`, `writebook-adopts-app-parity`, `writebook-parity-app-in-ci` |
+| `app-migration-incremental-extraction`      | 300      | `app-migration-level-taxonomy-and-report`                                                                                   |
 
 ## Changelog
 
 - 2026-12-18: initial RFC
 - 2026-12-18: review — exact-once item check, SQLite query harness, 0263 scope open question
+- 2026-12-18: review — missing deps, package home, 0263 non-goal list, structure.sql split out, opt-in `--execute` query level, routes DSL, gems `partial` rule, `--config` verification, jobs fixtures

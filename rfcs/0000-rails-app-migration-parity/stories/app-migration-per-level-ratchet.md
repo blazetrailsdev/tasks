@@ -5,7 +5,13 @@ updated: 2026-12-18
 rfc: "0000-rails-app-migration-parity"
 cluster: app-tooling
 packages: [parity, app-parity]
-deps: [app-migration-level-taxonomy-and-report, report-and-floors]
+deps:
+  [
+    app-migration-level-taxonomy-and-report,
+    report-and-floors,
+    writebook-adopts-app-parity,
+    writebook-parity-app-in-ci,
+  ]
 deps-rfc: []
 est-loc: 200
 priority: null

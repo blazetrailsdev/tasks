@@ -5,7 +5,7 @@ updated: 2026-12-18
 rfc: "0000-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
-deps: [app-migration-level-taxonomy-and-report]
+deps: [app-migration-level-taxonomy-and-report, app-migration-views-level]
 deps-rfc: []
 est-loc: 250
 priority: null
@@ -32,3 +32,6 @@ closed-reason: null
       `stream_from` / `stream_for`.
 - [ ] The level prints one combined percentage with jobs / mailers / channels
       sub-lines.
+- [ ] Fixture tests cover a job, a mailer and a channel; verified against
+      Campfire (RFC 0262), whose `app/jobs` has real jobs (writebook has only
+      base classes).

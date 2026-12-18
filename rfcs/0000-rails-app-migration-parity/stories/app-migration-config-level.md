@@ -5,7 +5,7 @@ updated: 2026-12-18
 rfc: "0000-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
-deps: [app-migration-level-taxonomy-and-report]
+deps: [app-migration-level-taxonomy-and-report, app-migration-rails-api-readiness]
 deps-rfc: []
 est-loc: 250
 priority: null
