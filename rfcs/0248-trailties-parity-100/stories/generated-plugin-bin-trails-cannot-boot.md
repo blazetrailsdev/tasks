@@ -2,7 +2,7 @@
 title: "generated-plugin-bin-trails-cannot-boot"
 status: ready
 updated: 2026-11-19
-rfc: "0357-trailties"
+rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]
 deps:
