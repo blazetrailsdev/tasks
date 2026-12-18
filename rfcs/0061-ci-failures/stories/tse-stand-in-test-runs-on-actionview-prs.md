@@ -1,7 +1,7 @@
 ---
 title: "tse-stand-in-test-runs-on-actionview-prs"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-18
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11546
+claim: "2026-12-18T13:56:17Z"
+assignee: "tse-stand-in-test-runs-on-actionview-prs"
 blocked-by: null
 closed-reason: null
 ---

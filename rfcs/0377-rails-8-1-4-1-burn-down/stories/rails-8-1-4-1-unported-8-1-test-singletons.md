@@ -1,6 +1,6 @@
 ---
 title: "rails-8-1-4-1-unported-8-1-test-singletons"
-status: in-progress
+status: done
 updated: 2026-12-18
 rfc: "0377-rails-8-1-4-1-burn-down"
 cluster: burn-down
