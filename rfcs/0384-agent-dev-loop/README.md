@@ -1,9 +1,9 @@
 ---
 rfc: "0384-agent-dev-loop"
 title: "Agent dev loop: slim CLAUDE.md, fast parity:changed, less tool overhead"
-status: active
+status: closed
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 owner: "@deanmarano"
 packages: [parity, scripts]
 clusters:

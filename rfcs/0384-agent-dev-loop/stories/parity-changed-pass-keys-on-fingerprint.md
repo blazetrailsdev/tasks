@@ -1,7 +1,7 @@
 ---
 title: "parity:changed keys a recorded pass on the file's fingerprint, not its blob"
-status: ready
-updated: 2026-12-17
+status: done
+updated: 2026-12-18
 rfc: "0384-agent-dev-loop"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11543
+claim: "2026-12-18T02:01:12Z"
+assignee: "parity-changed-pass-keys-on-fingerprint"
 blocked-by: null
 closed-reason: null
 ---
