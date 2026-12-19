@@ -1,6 +1,6 @@
 ---
 title: "addressable: port 16 missing tests from idna_spec.rb (part 2/2)"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: addressable-tests

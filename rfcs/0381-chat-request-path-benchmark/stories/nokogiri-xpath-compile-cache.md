@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xpath-compile-cache"
-status: draft
+status: in-progress
 updated: 2026-12-19
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11588
+claim: "2026-12-19T22:09:12Z"
+assignee: "nokogiri-xpath-compile-cache"
 blocked-by: null
 closed-reason: null
 ---

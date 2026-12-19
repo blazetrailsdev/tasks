@@ -1,6 +1,6 @@
 ---
 title: "digest-instance-lazy-hash"
-status: draft
+status: in-progress
 updated: 2026-12-19
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11594
+claim: "2026-12-19T22:09:41Z"
+assignee: "digest-instance-lazy-hash"
 blocked-by: null
 closed-reason: null
 ---

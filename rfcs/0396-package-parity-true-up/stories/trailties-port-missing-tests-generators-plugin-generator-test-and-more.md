@@ -1,6 +1,6 @@
 ---
 title: "trailties: port 22 missing tests across 2 files"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests

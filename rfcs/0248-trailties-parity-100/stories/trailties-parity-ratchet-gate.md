@@ -1,6 +1,6 @@
 ---
 title: "trailties: CI ratchet so parity cannot regress before the 100% gate"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: receipts
@@ -9,7 +9,7 @@ deps: ["trailties-test-wrong-describe-and-skip-receipts-2"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11599
 claim: "2026-12-19T21:40:59Z"
 assignee: "trailties-parity-ratchet-gate"
 blocked-by: null

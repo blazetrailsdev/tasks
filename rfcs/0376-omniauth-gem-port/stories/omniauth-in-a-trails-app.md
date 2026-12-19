@@ -1,6 +1,6 @@
 ---
 title: "omniauth: sign in end to end through Developer in a trails app"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app

@@ -1,6 +1,6 @@
 ---
 title: "transform-keys-direct-assign"
-status: draft
+status: in-progress
 updated: 2026-12-19
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11597
+claim: "2026-12-19T22:10:07Z"
+assignee: "transform-keys-direct-assign"
 blocked-by: null
 closed-reason: null
 ---

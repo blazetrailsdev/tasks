@@ -1,6 +1,6 @@
 ---
 title: "trailties: port 29 missing tests across 7 files"
-status: claimed
+status: blocked
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
@@ -10,10 +10,10 @@ deps: []
 deps-rfc: []
 est-loc: 406
 priority: null
-pr: null
+pr: trails#11599
 claim: "2026-12-19T21:40:59Z"
 assignee: "trailties-parity-ratchet-gate"
-blocked-by: null
+blocked-by: "remaining engine tests need a bootable generated engine: generated-module-wrap-is-not-erasable-syntax, trailties-test-engine-commands-and-test; plugin runner part shipped in trails#11599"
 closed-reason: null
 ---
 

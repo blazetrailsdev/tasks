@@ -1,6 +1,6 @@
 ---
 title: "i18n-translate-hot-path"
-status: draft
+status: in-progress
 updated: 2026-12-19
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11589
+claim: "2026-12-19T22:09:17Z"
+assignee: "i18n-translate-hot-path"
 blocked-by: null
 closed-reason: null
 ---

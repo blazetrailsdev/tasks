@@ -1,6 +1,6 @@
 ---
 title: "gcs-iam-client-authorization-writer"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0298-activestorage"
 cluster: null

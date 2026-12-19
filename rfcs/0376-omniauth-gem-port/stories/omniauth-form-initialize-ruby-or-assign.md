@@ -1,7 +1,7 @@
 ---
 title: "omniauth: Form#initialize defaults use ||= truthiness, not ??="
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: null
 packages: []

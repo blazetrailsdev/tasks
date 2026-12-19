@@ -1,6 +1,6 @@
 ---
 title: "trailties: un-skip 20 non-permanent skipped tests"
-status: claimed
+status: blocked
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
@@ -10,10 +10,10 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11599
 claim: "2026-12-19T21:40:59Z"
 assignee: "trailties-parity-ratchet-gate"
-blocked-by: null
+blocked-by: "engine scaffold skips wait on mountable-engine-scaffold-typechecks-and-runs; other skips are BLOCKED on their own open stories"
 closed-reason: null
 ---
 

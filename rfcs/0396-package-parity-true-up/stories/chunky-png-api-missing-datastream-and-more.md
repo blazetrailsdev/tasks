@@ -1,6 +1,6 @@
 ---
 title: "chunky-png: add 7 missing API members across 2 files"
-status: in-progress
+status: blocked
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: chunky-png-api
@@ -14,7 +14,7 @@ priority: null
 pr: trails#11586
 claim: "2026-12-19T21:10:20Z"
 assignee: "chunky-png-api-missing-datastream-and-more"
-blocked-by: null
+blocked-by: "Image.from_datastream needs Canvas.from_datastream (png_decoding.rb, unported per trails#11229); tracked by chunky-png-port-png-decoding-and-image-from-datastream. Datastream members shipped in trails#11586."
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "delegation-send-or-read-fast-path"
-status: draft
+status: done
 updated: 2026-12-19
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11592
+claim: "2026-12-19T22:09:31Z"
+assignee: "delegation-send-or-read-fast-path"
 blocked-by: null
 closed-reason: null
 ---

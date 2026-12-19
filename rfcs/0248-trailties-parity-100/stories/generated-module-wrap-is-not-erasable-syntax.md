@@ -1,6 +1,6 @@
 ---
 title: "generated-module-wrap-is-not-erasable-syntax"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11598
 claim: "2026-12-19T02:35:47Z"
 assignee: "generated-module-wrap-is-not-erasable-syntax"
 blocked-by: null

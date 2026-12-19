@@ -1,6 +1,6 @@
 ---
 title: "form-with-model-kwarg"
-status: draft
+status: in-progress
 updated: 2026-12-19
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11595
+claim: "2026-12-19T22:09:49Z"
+assignee: "form-with-model-kwarg"
 blocked-by: null
 closed-reason: null
 ---
