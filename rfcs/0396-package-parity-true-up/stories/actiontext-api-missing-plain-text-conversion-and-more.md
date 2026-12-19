@@ -1,7 +1,7 @@
 ---
 title: "actiontext: add 4 missing API members across 2 files"
-status: in-progress
-updated: 2026-12-18
+status: done
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: actiontext-api
 packages:

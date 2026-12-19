@@ -1,7 +1,7 @@
 ---
 title: "trailties: park the configuration tests ruled out by the 2026-12-17 load-hook ruling"
-status: claimed
-updated: 2026-12-18
+status: ready
+updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: receipts
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-12-18T23:54:13Z"
-assignee: "generated-module-wrap-is-not-erasable-syntax"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

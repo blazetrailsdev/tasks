@@ -1,7 +1,7 @@
 ---
 title: "trailties: close the 11 API and 2 inheritance misses (Rails 8.1 bump)"
-status: in-progress
-updated: 2026-12-18
+status: done
+updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: api-residuals
 packages: ["trailties"]

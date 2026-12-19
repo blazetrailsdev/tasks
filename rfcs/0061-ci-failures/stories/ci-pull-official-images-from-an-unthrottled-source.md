@@ -1,7 +1,7 @@
 ---
 title: "ci-pull-official-images-from-an-unthrottled-source"
-status: in-progress
-updated: 2026-12-18
+status: done
+updated: 2026-12-19
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Port uploads_integration_test and bin setup output"
-status: claimed
-updated: 2026-12-18
+status: ready
+updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: "2026-12-18T23:54:13Z"
-assignee: "generated-module-wrap-is-not-erasable-syntax"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
