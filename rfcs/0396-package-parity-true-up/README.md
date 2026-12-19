@@ -30,8 +30,6 @@ packages:
   - "omniauth"
   - "libxml-ruby"
   - "trailties"
-  - "redis"
-  - "dalli"
 clusters:
   - actionpack-api
   - actionpack-tests
@@ -48,8 +46,6 @@ clusters:
   - chunky-png-tests
   - connection-pool-api
   - connection-pool-tests
-  - dalli-api
-  - dalli-tests
   - devise-api
   - devise-tests
   - hashie-api
@@ -65,8 +61,6 @@ clusters:
   - omniauth-api
   - omniauth-tests
   - rack-session-tests
-  - redis-api
-  - redis-tests
   - responders-api
   - solid-queue-api
   - solid-queue-tests
@@ -83,10 +77,10 @@ priority: 2
 The Rails upgrade is done. On 2026-12-18, trailmap shows 25 packages with a
 Rails or gem counterpart below 100% on `parity:api` or `parity:test`. This RFC
 lists every outstanding API member, missing test, non-permanent skip and
-misplaced test as a concrete story: 178 stories, 2797 items and
-about 44,269 est-LOC. Gap items that an open story in another RFC already
-owns (126 Ruby files, 3039 items) are listed below and not
-duplicated. When this RFC and those stories are done, every package reads 100%.
+misplaced test as a concrete story: 58 stories, 533 items and
+about 8,753 est-LOC. Gap items that an open story in another RFC already
+owns (88 Ruby files, 2085 items) are listed below and not
+duplicated. When this RFC and those stories are done, every package except redis and dalli (RFCs 0397, 0398) reads 100%.
 
 ## Motivation
 
@@ -170,8 +164,6 @@ The jwt gap was reviewed by hand:
 | omniauth        | 3       | 60    | 900     |
 | libxml-ruby     | 5       | 90    | 1434    |
 | trailties       | 6       | 96    | 1469    |
-| redis           | 58      | 1075  | 17728   |
-| dalli           | 62      | 1189  | 17788   |
 
 ### Gap already owned by open stories elsewhere
 
@@ -190,15 +182,6 @@ story does not cover its file's whole list files the rest in this RFC.
 | activesupport  | `test_case.rb`                                          | 2   | activesupport-index-drops-minitest-assertion-exports, autorun-gives-vitest-no-controller-test-case                                                                 |
 | chunky-png     | `canvas.rb`                                             | 2   | chunky-png-encoding-palette-on-png-encoding                                                                                                                        |
 | chunky-png     | `palette.rb`                                            | 1   | chunky-png-encoding-palette-on-png-encoding                                                                                                                        |
-| dalli          | `client.rb`                                             | 29  | dalli-routing-token-and-tombstone-upstream-tests-remainder, port-dalli-protocol-layer-and-drop-memjs                                                               |
-| dalli          | `integration/test_routing_tokens.rb`                    | 12  | dalli-routing-token-and-tombstone-upstream-tests-remainder                                                                                                         |
-| dalli          | `integration/test_routing_tokens_bulk.rb`               | 19  | dalli-routing-token-and-tombstone-upstream-tests-remainder                                                                                                         |
-| dalli          | `integration/test_tombstone.rb`                         | 21  | dalli-routing-token-and-tombstone-upstream-tests-remainder                                                                                                         |
-| dalli          | `protocol/base.rb`                                      | 37  | dalli-routing-token-and-tombstone-upstream-tests-remainder, port-dalli-protocol-layer-and-drop-memjs                                                               |
-| dalli          | `protocol/meta.rb`                                      | 42  | port-dalli-protocol-layer-and-drop-memjs                                                                                                                           |
-| dalli          | `protocol/request_formatter.rb`                         | 23  | dalli-routing-token-and-tombstone-upstream-tests-remainder                                                                                                         |
-| dalli          | `ring.rb`                                               | 4   | port-dalli-protocol-layer-and-drop-memjs                                                                                                                           |
-| dalli          | `socket.rb`                                             | 25  | port-dalli-protocol-layer-and-drop-memjs                                                                                                                           |
 | devise         | `devise/omniauth_callbacks_controller.rb`               | 6   | devise-omniauth                                                                                                                                                    |
 | devise         | `integration/omniauthable_test.rb`                      | 12  | devise-omniauth                                                                                                                                                    |
 | devise         | `omniauth/url_helpers.rb`                               | 4   | devise-omniauth                                                                                                                                                    |
@@ -235,35 +218,6 @@ story does not cover its file's whole list files the rest in this RFC.
 | omniauth       | `test/phony_session.rb`                                 | 2   | omniauth-test-support                                                                                                                                              |
 | omniauth       | `test/strategy_macros.rb`                               | 4   | omniauth-test-support                                                                                                                                              |
 | omniauth       | `test/strategy_test_case.rb`                            | 4   | omniauth-test-support                                                                                                                                              |
-| redis          | `commands.rb`                                           | 149 | redis-commands-unported-modules, redis-commands-arrays-module, redis-commands-json-module                                                                          |
-| redis          | `commands/arrays.rb`                                    | 19  | redis-commands-arrays-module                                                                                                                                       |
-| redis          | `commands/lists.rb`                                     | 3   | redis-multi-element-move-commands                                                                                                                                  |
-| redis          | `commands/modules/json.rb`                              | 23  | redis-commands-json-module                                                                                                                                         |
-| redis          | `commands/modules/search/aggregation.rb`                | 35  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/field.rb`                      | 18  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/hybrid.rb`                     | 17  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/index.rb`                      | 20  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/index_definition.rb`           | 10  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/miscellaneous.rb`              | 29  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/query.rb`                      | 82  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/result.rb`                     | 35  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/modules/search/schema.rb`                     | 15  | redis-commands-search-module                                                                                                                                       |
-| redis          | `commands/scripting.rb`                                 | 1   | redis-server-and-function-commands                                                                                                                                 |
-| redis          | `commands/server.rb`                                    | 12  | redis-server-and-function-commands                                                                                                                                 |
-| redis          | `commands/sorted_sets.rb`                               | 3   | redis-multi-element-move-commands, redis-scan-each-answers-an-enumerator                                                                                           |
-| redis          | `commands/streams.rb`                                   | 21  | redis-commands-streams-module                                                                                                                                      |
-| redis          | `commands/vector_sets.rb`                               | 13  | redis-commands-vector-sets-module                                                                                                                                  |
-| redis          | `distributed.rb`                                        | 88  | redis-commands-unported-modules, redis-commands-arrays-module, redis-commands-json-module                                                                          |
-| redis          | `distributed/commands_on_json_test.rb`                  | 1   | redis-commands-json-module                                                                                                                                         |
-| redis          | `distributed/remote_server_control_commands_test.rb`    | 8   | redis-server-and-function-commands                                                                                                                                 |
-| redis          | `modules/commands_on_json_test.rb`                      | 9   | redis-commands-json-module                                                                                                                                         |
-| redis          | `modules/search_offline_test.rb`                        | 80  | redis-commands-search-module                                                                                                                                       |
-| redis          | `redis/bitpos_test.rb`                                  | 8   | redis-commands-small-modules                                                                                                                                       |
-| redis          | `redis/commands_on_streams_test.rb`                     | 2   | redis-commands-streams-module                                                                                                                                      |
-| redis          | `redis/commands_on_vector_sets_test.rb`                 | 1   | redis-commands-vector-sets-module                                                                                                                                  |
-| redis          | `redis/persistence_control_commands_test.rb`            | 3   | redis-server-and-function-commands                                                                                                                                 |
-| redis          | `redis/remote_server_control_commands_test.rb`          | 34  | redis-server-and-function-commands                                                                                                                                 |
-| redis          | `subscribe.rb`                                          | 3   | port-redis-client-and-rebase-redis-on-it                                                                                                                           |
 | trailties      | `application/action_view_test_integration_case_test.rb` | 1   | trailties-test-action-view-test-integration-case-url-helpers                                                                                                       |
 | trailties      | `application/configuration_test.rb`                     | 22  | active-record-set-filter-attributes-initializer-unported, trailties-receipt-load-hook-ruling, trailties-test-configuration-orphans-lib-gaps                        |
 | trailties      | `application/runner_test.rb`                            | 20  | trailties-test-runner                                                                                                                                              |
@@ -334,9 +288,9 @@ story does not cover its file's whole list files the rest in this RFC.
    can run in parallel. parity-test-interpolated-alg-context-matching goes
    early, because a matcher fix can clear misses in other packages too.
 2. **Phase 2, mid-size ports:** omniauth, chunky-png, libxml-ruby, trailties.
-3. **Phase 3, large ports:** redis and dalli. Run API stories before test
-   stories in the same file, since most of those tests exercise the missing
-   members.
+3. **Phase 3, large ports:** redis and dalli moved out to their own RFCs,
+   0397-redis-parity-100 and 0398-dalli-parity-100 (2026-12-19), because
+   together they were 120 of the 178 stories.
 
 No hard `deps` are set. Items are scoped to disjoint files, and the per-file
 API → tests order is advisory.
@@ -347,7 +301,8 @@ API → tests order is advisory.
   `PERMANENT-SKIP` reason.
 - RFC done: trailmap shows every package listed in `packages:` at 100% api and
   100% tests, given that the owned-files stories also land. That makes
-  2797 items closed in this RFC.
+  533 items closed in this RFC. redis and dalli reach 100% through
+  0397-redis-parity-100 and 0398-dalli-parity-100.
 
 ## Open questions
 
@@ -415,126 +370,6 @@ None.
 | [trailties-unskip-non-permanent-skips](stories/trailties-unskip-non-permanent-skips.md)                                                                     | trailties       | 20    | 300     |
 | [trailties-unskip-non-permanent-skips-2](stories/trailties-unskip-non-permanent-skips-2.md)                                                                 | trailties       | 22    | 330     |
 | [trailties-api-inheritance-mismatches](stories/trailties-api-inheritance-mismatches.md)                                                                     | trailties       | 2     | 40      |
-| [redis-port-missing-tests-distributed-blocking-commands-test-and-more](stories/redis-port-missing-tests-distributed-blocking-commands-test-and-more.md)     | redis           | 30    | 420     |
-| [redis-port-distributed-commands-on-sets-test-tests](stories/redis-port-distributed-commands-on-sets-test-tests.md)                                         | redis           | 12    | 168     |
-| [redis-port-distributed-commands-on-sorted-sets-test-tests](stories/redis-port-distributed-commands-on-sorted-sets-test-tests.md)                           | redis           | 23    | 322     |
-| [redis-port-missing-tests-distributed-commands-on-strings-test-and-more](stories/redis-port-missing-tests-distributed-commands-on-strings-test-and-more.md) | redis           | 21    | 294     |
-| [redis-port-missing-tests-distributed-commands-requiring-clustering-tes](stories/redis-port-missing-tests-distributed-commands-requiring-clustering-tes.md) | redis           | 28    | 392     |
-| [redis-port-missing-tests-distributed-himport-test-and-more](stories/redis-port-missing-tests-distributed-himport-test-and-more.md)                         | redis           | 19    | 266     |
-| [redis-port-missing-tests-distributed-scripting-test-and-more](stories/redis-port-missing-tests-distributed-scripting-test-and-more.md)                     | redis           | 16    | 224     |
-| [redis-port-missing-tests-distributed-transactions-test-and-more](stories/redis-port-missing-tests-distributed-transactions-test-and-more.md)               | redis           | 27    | 378     |
-| [redis-port-missing-tests-redis-client-test-and-more](stories/redis-port-missing-tests-redis-client-test-and-more.md)                                       | redis           | 18    | 252     |
-| [redis-port-redis-commands-on-geo-test-tests-1](stories/redis-port-redis-commands-on-geo-test-tests-1.md)                                                   | redis           | 19    | 266     |
-| [redis-port-redis-commands-on-geo-test-tests-2](stories/redis-port-redis-commands-on-geo-test-tests-2.md)                                                   | redis           | 19    | 266     |
-| [redis-port-missing-tests-redis-commands-on-sorted-sets-test-and-more](stories/redis-port-missing-tests-redis-commands-on-sorted-sets-test-and-more.md)     | redis           | 29    | 406     |
-| [redis-port-missing-tests-redis-connection-test-and-more](stories/redis-port-missing-tests-redis-connection-test-and-more.md)                               | redis           | 22    | 308     |
-| [redis-port-redis-himport-test-tests](stories/redis-port-redis-himport-test-tests.md)                                                                       | redis           | 13    | 182     |
-| [redis-port-redis-internals-test-tests-1](stories/redis-port-redis-internals-test-tests-1.md)                                                               | redis           | 21    | 294     |
-| [redis-port-redis-internals-test-tests-2](stories/redis-port-redis-internals-test-tests-2.md)                                                               | redis           | 21    | 294     |
-| [redis-port-redis-keyspace-notifications-channels-test-tests](stories/redis-port-redis-keyspace-notifications-channels-test-tests.md)                       | redis           | 13    | 182     |
-| [redis-port-redis-keyspace-notifications-manager-test-tests-1](stories/redis-port-redis-keyspace-notifications-manager-test-tests-1.md)                     | redis           | 23    | 322     |
-| [redis-port-redis-keyspace-notifications-manager-test-tests-2](stories/redis-port-redis-keyspace-notifications-manager-test-tests-2.md)                     | redis           | 23    | 322     |
-| [redis-port-redis-keyspace-notifications-notification-test-tests](stories/redis-port-redis-keyspace-notifications-notification-test-tests.md)               | redis           | 8     | 112     |
-| [redis-port-redis-keyspace-notifications-parser-test-tests](stories/redis-port-redis-keyspace-notifications-parser-test-tests.md)                           | redis           | 29    | 406     |
-| [redis-port-redis-keyspace-notifications-test-tests](stories/redis-port-redis-keyspace-notifications-test-tests.md)                                         | redis           | 10    | 140     |
-| [redis-port-redis-pipelining-commands-test-tests-1](stories/redis-port-redis-pipelining-commands-test-tests-1.md)                                           | redis           | 16    | 224     |
-| [redis-port-redis-pipelining-commands-test-tests-2](stories/redis-port-redis-pipelining-commands-test-tests-2.md)                                           | redis           | 16    | 224     |
-| [redis-port-missing-tests-redis-publish-subscribe-test-and-more](stories/redis-port-missing-tests-redis-publish-subscribe-test-and-more.md)                 | redis           | 18    | 252     |
-| [redis-port-redis-scanning-test-tests](stories/redis-port-redis-scanning-test-tests.md)                                                                     | redis           | 25    | 350     |
-| [redis-port-redis-scripting-test-tests](stories/redis-port-redis-scripting-test-tests.md)                                                                   | redis           | 21    | 294     |
-| [redis-port-missing-tests-redis-sorting-test-and-more](stories/redis-port-missing-tests-redis-sorting-test-and-more.md)                                     | redis           | 17    | 238     |
-| [redis-port-redis-transactions-test-tests](stories/redis-port-redis-transactions-test-tests.md)                                                             | redis           | 30    | 420     |
-| [redis-port-missing-tests-redis-unknown-commands-test-and-more](stories/redis-port-missing-tests-redis-unknown-commands-test-and-more.md)                   | redis           | 27    | 378     |
-| [redis-port-sentinel-sentinel-test-tests](stories/redis-port-sentinel-sentinel-test-tests.md)                                                               | redis           | 18    | 252     |
-| [redis-api-missing-commands-bitmaps-and-more](stories/redis-api-missing-commands-bitmaps-and-more.md)                                                       | redis           | 13    | 260     |
-| [redis-api-missing-commands-geo-and-more](stories/redis-api-missing-commands-geo-and-more.md)                                                               | redis           | 16    | 320     |
-| [redis-api-keyspace-notifications-channels](stories/redis-api-keyspace-notifications-channels.md)                                                           | redis           | 9     | 180     |
-| [redis-api-keyspace-notifications-manager](stories/redis-api-keyspace-notifications-manager.md)                                                             | redis           | 16    | 320     |
-| [redis-api-keyspace-notifications-manager-2](stories/redis-api-keyspace-notifications-manager-2.md)                                                         | redis           | 16    | 320     |
-| [redis-api-keyspace-notifications-manager-3](stories/redis-api-keyspace-notifications-manager-3.md)                                                         | redis           | 16    | 320     |
-| [redis-api-keyspace-notifications-notification](stories/redis-api-keyspace-notifications-notification.md)                                                   | redis           | 15    | 300     |
-| [redis-api-missing-keyspace-notifications-parser-and-more](stories/redis-api-missing-keyspace-notifications-parser-and-more.md)                             | redis           | 16    | 320     |
-| [redis-api-pipeline](stories/redis-api-pipeline.md)                                                                                                         | redis           | 19    | 380     |
-| [redis-api-pipeline-2](stories/redis-api-pipeline-2.md)                                                                                                     | redis           | 19    | 380     |
-| [redis-api-pipeline-3](stories/redis-api-pipeline-3.md)                                                                                                     | redis           | 19    | 380     |
-| [redis-api-pipeline-4](stories/redis-api-pipeline-4.md)                                                                                                     | redis           | 19    | 380     |
-| [redis-api-pipeline-5](stories/redis-api-pipeline-5.md)                                                                                                     | redis           | 19    | 380     |
-| [redis-api-pipeline-6](stories/redis-api-pipeline-6.md)                                                                                                     | redis           | 19    | 380     |
-| [redis-api-pipeline-7](stories/redis-api-pipeline-7.md)                                                                                                     | redis           | 19    | 380     |
-| [redis-api-pipeline-8](stories/redis-api-pipeline-8.md)                                                                                                     | redis           | 17    | 340     |
-| [redis-api-redis](stories/redis-api-redis.md)                                                                                                               | redis           | 19    | 380     |
-| [redis-api-redis-2](stories/redis-api-redis-2.md)                                                                                                           | redis           | 19    | 380     |
-| [redis-api-redis-3](stories/redis-api-redis-3.md)                                                                                                           | redis           | 19    | 380     |
-| [redis-api-redis-4](stories/redis-api-redis-4.md)                                                                                                           | redis           | 19    | 380     |
-| [redis-api-redis-5](stories/redis-api-redis-5.md)                                                                                                           | redis           | 19    | 380     |
-| [redis-api-redis-6](stories/redis-api-redis-6.md)                                                                                                           | redis           | 19    | 380     |
-| [redis-api-redis-7](stories/redis-api-redis-7.md)                                                                                                           | redis           | 19    | 380     |
-| [redis-api-redis-8](stories/redis-api-redis-8.md)                                                                                                           | redis           | 17    | 340     |
-| [redis-api-xxh3](stories/redis-api-xxh3.md)                                                                                                                 | redis           | 13    | 260     |
-| [redis-api-xxh3-2](stories/redis-api-xxh3-2.md)                                                                                                             | redis           | 12    | 240     |
-| [redis-api-inheritance-mismatches](stories/redis-api-inheritance-mismatches.md)                                                                             | redis           | 1     | 40      |
-| [dalli-port-missing-tests-integration-test-operations-and-more](stories/dalli-port-missing-tests-integration-test-operations-and-more.md)                   | dalli           | 30    | 420     |
-| [dalli-port-missing-tests-integration-test-auto-created-keys-and-more](stories/dalli-port-missing-tests-integration-test-auto-created-keys-and-more.md)     | dalli           | 11    | 154     |
-| [dalli-port-missing-tests-integration-test-cas-and-more](stories/dalli-port-missing-tests-integration-test-cas-and-more.md)                                 | dalli           | 27    | 378     |
-| [dalli-port-missing-tests-integration-test-defer-drain-and-more](stories/dalli-port-missing-tests-integration-test-defer-drain-and-more.md)                 | dalli           | 30    | 420     |
-| [dalli-port-missing-tests-integration-test-fiber-concurrency-and-more](stories/dalli-port-missing-tests-integration-test-fiber-concurrency-and-more.md)     | dalli           | 20    | 280     |
-| [dalli-port-missing-tests-integration-test-large-multi-get-and-more](stories/dalli-port-missing-tests-integration-test-large-multi-get-and-more.md)         | dalli           | 29    | 406     |
-| [dalli-port-missing-tests-integration-test-multi-key-lost-server-and-mo](stories/dalli-port-missing-tests-integration-test-multi-key-lost-server-and-mo.md) | dalli           | 27    | 378     |
-| [dalli-port-integration-test-network-tests-1](stories/dalli-port-integration-test-network-tests-1.md)                                                       | dalli           | 25    | 350     |
-| [dalli-port-integration-test-network-tests-2](stories/dalli-port-integration-test-network-tests-2.md)                                                       | dalli           | 24    | 336     |
-| [dalli-port-missing-tests-integration-test-numeric-flag-injection-and-m](stories/dalli-port-missing-tests-integration-test-numeric-flag-injection-and-m.md) | dalli           | 17    | 238     |
-| [dalli-port-integration-test-pipelined-get-tests-1](stories/dalli-port-integration-test-pipelined-get-tests-1.md)                                           | dalli           | 16    | 224     |
-| [dalli-port-integration-test-pipelined-get-tests-2](stories/dalli-port-integration-test-pipelined-get-tests-2.md)                                           | dalli           | 16    | 224     |
-| [dalli-port-integration-test-pipelined-set-tests](stories/dalli-port-integration-test-pipelined-set-tests.md)                                               | dalli           | 12    | 168     |
-| [dalli-port-missing-tests-integration-test-quiet-and-more](stories/dalli-port-missing-tests-integration-test-quiet-and-more.md)                             | dalli           | 25    | 350     |
-| [dalli-port-integration-test-serializer-tests](stories/dalli-port-integration-test-serializer-tests.md)                                                     | dalli           | 6     | 84      |
-| [dalli-port-integration-test-thundering-herd-tests-1](stories/dalli-port-integration-test-thundering-herd-tests-1.md)                                       | dalli           | 17    | 238     |
-| [dalli-port-integration-test-thundering-herd-tests-2](stories/dalli-port-integration-test-thundering-herd-tests-2.md)                                       | dalli           | 17    | 238     |
-| [dalli-port-missing-tests-integration-test-ttl-and-more](stories/dalli-port-missing-tests-integration-test-ttl-and-more.md)                                 | dalli           | 28    | 392     |
-| [dalli-port-protocol-test-connection-manager-tests-1](stories/dalli-port-protocol-test-connection-manager-tests-1.md)                                       | dalli           | 23    | 322     |
-| [dalli-port-protocol-test-connection-manager-tests-2](stories/dalli-port-protocol-test-connection-manager-tests-2.md)                                       | dalli           | 23    | 322     |
-| [dalli-port-protocol-test-connection-manager-tests-3](stories/dalli-port-protocol-test-connection-manager-tests-3.md)                                       | dalli           | 22    | 308     |
-| [dalli-port-protocol-test-key-regularizer-tests](stories/dalli-port-protocol-test-key-regularizer-tests.md)                                                 | dalli           | 23    | 322     |
-| [dalli-port-protocol-test-request-formatter-tests-1](stories/dalli-port-protocol-test-request-formatter-tests-1.md)                                         | dalli           | 30    | 420     |
-| [dalli-port-protocol-test-request-formatter-tests-2](stories/dalli-port-protocol-test-request-formatter-tests-2.md)                                         | dalli           | 30    | 420     |
-| [dalli-port-protocol-test-request-formatter-tests-3](stories/dalli-port-protocol-test-request-formatter-tests-3.md)                                         | dalli           | 30    | 420     |
-| [dalli-port-protocol-test-request-formatter-tests-4](stories/dalli-port-protocol-test-request-formatter-tests-4.md)                                         | dalli           | 30    | 420     |
-| [dalli-port-protocol-test-request-formatter-tests-5](stories/dalli-port-protocol-test-request-formatter-tests-5.md)                                         | dalli           | 26    | 364     |
-| [dalli-port-missing-tests-protocol-test-request-formatter-properties-an](stories/dalli-port-missing-tests-protocol-test-request-formatter-properties-an.md) | dalli           | 14    | 196     |
-| [dalli-port-protocol-test-response-processor-tests-1](stories/dalli-port-protocol-test-response-processor-tests-1.md)                                       | dalli           | 24    | 336     |
-| [dalli-port-protocol-test-response-processor-tests-2](stories/dalli-port-protocol-test-response-processor-tests-2.md)                                       | dalli           | 24    | 336     |
-| [dalli-port-protocol-test-response-processor-tests-3](stories/dalli-port-protocol-test-response-processor-tests-3.md)                                       | dalli           | 24    | 336     |
-| [dalli-port-protocol-test-response-processor-fuzz-tests](stories/dalli-port-protocol-test-response-processor-fuzz-tests.md)                                 | dalli           | 1     | 40      |
-| [dalli-port-protocol-test-value-compressor-tests-1](stories/dalli-port-protocol-test-value-compressor-tests-1.md)                                           | dalli           | 21    | 294     |
-| [dalli-port-protocol-test-value-compressor-tests-2](stories/dalli-port-protocol-test-value-compressor-tests-2.md)                                           | dalli           | 20    | 280     |
-| [dalli-port-protocol-test-value-marshaller-tests](stories/dalli-port-protocol-test-value-marshaller-tests.md)                                               | dalli           | 27    | 378     |
-| [dalli-port-protocol-test-value-serializer-tests-1](stories/dalli-port-protocol-test-value-serializer-tests-1.md)                                           | dalli           | 16    | 224     |
-| [dalli-port-protocol-test-value-serializer-tests-2](stories/dalli-port-protocol-test-value-serializer-tests-2.md)                                           | dalli           | 16    | 224     |
-| [dalli-port-missing-tests-test-cache-result-and-more](stories/dalli-port-missing-tests-test-cache-result-and-more.md)                                       | dalli           | 25    | 350     |
-| [dalli-port-missing-tests-test-deadline-and-more](stories/dalli-port-missing-tests-test-deadline-and-more.md)                                               | dalli           | 13    | 182     |
-| [dalli-port-test-instrumentation-tests](stories/dalli-port-test-instrumentation-tests.md)                                                                   | dalli           | 29    | 406     |
-| [dalli-port-test-key-manager-tests-1](stories/dalli-port-test-key-manager-tests-1.md)                                                                       | dalli           | 21    | 294     |
-| [dalli-port-test-key-manager-tests-2](stories/dalli-port-test-key-manager-tests-2.md)                                                                       | dalli           | 21    | 294     |
-| [dalli-port-missing-tests-test-pipelined-deleter-and-more](stories/dalli-port-missing-tests-test-pipelined-deleter-and-more.md)                             | dalli           | 16    | 224     |
-| [dalli-port-test-rack-session-tests](stories/dalli-port-test-rack-session-tests.md)                                                                         | dalli           | 28    | 392     |
-| [dalli-port-test-socket-tests-1](stories/dalli-port-test-socket-tests-1.md)                                                                                 | dalli           | 19    | 266     |
-| [dalli-port-test-socket-tests-2](stories/dalli-port-test-socket-tests-2.md)                                                                                 | dalli           | 19    | 266     |
-| [dalli-port-test-strict-warnings-tests](stories/dalli-port-test-strict-warnings-tests.md)                                                                   | dalli           | 16    | 224     |
-| [dalli-fix-wrong-describe-tests](stories/dalli-fix-wrong-describe-tests.md)                                                                                 | dalli           | 1     | 30      |
-| [dalli-api-missing-cache-result-and-more](stories/dalli-api-missing-cache-result-and-more.md)                                                               | dalli           | 16    | 320     |
-| [dalli-api-missing-instrumentation-and-more](stories/dalli-api-missing-instrumentation-and-more.md)                                                         | dalli           | 14    | 280     |
-| [dalli-api-pipelined-deleter](stories/dalli-api-pipelined-deleter.md)                                                                                       | dalli           | 8     | 160     |
-| [dalli-api-pipelined-getter](stories/dalli-api-pipelined-getter.md)                                                                                         | dalli           | 15    | 300     |
-| [dalli-api-pipelined-setter](stories/dalli-api-pipelined-setter.md)                                                                                         | dalli           | 8     | 160     |
-| [dalli-api-protocol-connection-manager](stories/dalli-api-protocol-connection-manager.md)                                                                   | dalli           | 16    | 320     |
-| [dalli-api-protocol-connection-manager-2](stories/dalli-api-protocol-connection-manager-2.md)                                                               | dalli           | 16    | 320     |
-| [dalli-api-protocol-connection-manager-3](stories/dalli-api-protocol-connection-manager-3.md)                                                               | dalli           | 16    | 320     |
-| [dalli-api-missing-protocol-held-replies-and-more](stories/dalli-api-missing-protocol-held-replies-and-more.md)                                             | dalli           | 16    | 320     |
-| [dalli-api-protocol-response-buffer](stories/dalli-api-protocol-response-buffer.md)                                                                         | dalli           | 8     | 160     |
-| [dalli-api-protocol-response-processor](stories/dalli-api-protocol-response-processor.md)                                                                   | dalli           | 16    | 320     |
-| [dalli-api-protocol-response-processor-2](stories/dalli-api-protocol-response-processor-2.md)                                                               | dalli           | 16    | 320     |
-| [dalli-api-protocol-response-processor-3](stories/dalli-api-protocol-response-processor-3.md)                                                               | dalli           | 14    | 280     |
-| [dalli-api-protocol-value-compressor](stories/dalli-api-protocol-value-compressor.md)                                                                       | dalli           | 1     | 40      |
 
 ## Changelog
 

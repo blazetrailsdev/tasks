@@ -1,0 +1,45 @@
+---
+title: "dalli: add 16 missing API members in protocol/response_processor.rb (part 2/3)"
+status: ready
+updated: 2026-12-18
+rfc: "0398-dalli-parity-100"
+cluster: dalli-api
+packages:
+  - "dalli"
+deps: []
+deps-rfc: []
+est-loc: 320
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`pnpm parity:api --package dalli --missing --arity --inheritance` on a clean `pnpm build` of trails `3d2c9df2a7` reports these as missing.
+
+- `protocol/response_processor.rb → protocol/response-processor.ts (part 2/3)`
+  - pipelined_delete_non_deletions → pipelinedDeleteNonDeletions
+  - getk_response_from_buffer → getkResponseFromBuffer
+  - va_response_from_buffer → vaResponseFromBuffer
+  - unmarshal_failed → unmarshalFailed
+  - take_unmarshal_error → takeUnmarshalError
+  - retrieve → retrieve
+  - flag_int_at → flagIntAt
+  - flag_int → flagInt
+  - error_on_unexpected! → errorOnUnexpectedBang
+  - raise_unexpected! → raiseUnexpectedBang
+  - bitflags_from_tokens → bitflagsFromTokens
+  - size_from_va_line → sizeFromVaLine
+  - bitflags_from_va_line → bitflagsFromVaLine
+  - key_from_va_line → keyFromVaLine
+  - base64_flag_in_line? → isBase64FlagInLine
+  - flag_from_line → flagFromLine
+
+## Acceptance criteria
+
+- [ ] Implement each member with the upstream Ruby behaviour and a test that exercises it.
+- [ ] `pnpm parity:api --package dalli --missing` no longer lists any of them.
