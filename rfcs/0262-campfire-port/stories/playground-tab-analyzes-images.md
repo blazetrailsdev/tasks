@@ -41,5 +41,11 @@ uploaded image after the app restarts" step
   `ImageAnalyzer::Vips`, so its blob carries `width` and `height`. For example,
   serve the playground cross-origin isolated (COOP/COEP) so `wasm-vips` loads,
   and drop the `wasm-vips` entry from `TAB_UNAVAILABLE`.
-- Chat's message shows the uploaded image's thumbnail in the tab, and the
-  smoke's upload step passes on Chromium.
+- In Chromium, an image uploaded to a chat room is still shown after the app
+  restarts in the tab, through campfire's attachment helper
+  (`app/helpers/messages/attachment-presentation.ts`). Moved here from
+  `chat-boots-in-a-playground-tab` and `chat-playground-tab-runtime-loads-chat`
+  by the operator on 2026-12-19.
+- The playground smoke uploads `examples/chat/test/fixtures/files/moon.jpg`,
+  sees its image, reloads, and sees it again (trails#11556 removed that step
+  until this lands).

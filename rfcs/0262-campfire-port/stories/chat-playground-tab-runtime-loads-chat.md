@@ -32,4 +32,4 @@ Split from `chat-boots-in-a-playground-tab`. That PR added the `playground` envi
 - [ ] web-push delivery and outbound HTTP load, and their calls fail with a message naming the playground
 - [ ] The playground build runs chat's Vite build for the `playground` vite.json entry, so the manifest lookups in the layout resolve
 - [ ] An unlisted `chat` example (`listed: false`) loads `examples/chat`'s files and boots in the `playground` environment, reachable by deep link
-- [ ] In Chromium: first-run setup, sign-out and sign-in with CSRF, a message sent through a plain form submission, and an uploaded image that is still shown after a restart in the tab
+- [ ] In Chromium: first-run setup, sign-out and sign-in with CSRF, a message sent through a plain form submission. The uploaded image shown after a restart moved to `playground-tab-analyzes-images` (operator, 2026-12-19)
