@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port Builder and the Developer strategy"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]
@@ -9,9 +9,9 @@ deps: ["omniauth-strategy"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11577
+claim: "2026-12-19T17:25:55Z"
+assignee: "omniauth-builder-and-developer"
 blocked-by: null
 closed-reason: null
 ---

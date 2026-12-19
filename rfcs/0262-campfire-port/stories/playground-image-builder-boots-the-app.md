@@ -1,6 +1,6 @@
 ---
 title: "Playground: build an example's database image by booting the app"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -9,7 +9,7 @@ deps: [chat-seed-data, chat-boots-in-a-playground-tab]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11576
 claim: "2026-12-19T16:45:56Z"
 assignee: "chat-playground-assets"
 blocked-by: null

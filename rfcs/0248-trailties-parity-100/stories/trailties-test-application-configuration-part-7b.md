@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-application-configuration-part-7b"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11575
 claim: "2026-12-19T16:05:58Z"
 assignee: "plugin-prerelease-generate-runs-npm-despite-skip-install"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "trailties: fix the 17 lazy-route-set wrong describes and own the 41 unreceipted skips"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: receipts
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11575
 claim: "2026-12-19T16:05:58Z"
 assignee: "plugin-prerelease-generate-runs-npm-despite-skip-install"
 blocked-by: null

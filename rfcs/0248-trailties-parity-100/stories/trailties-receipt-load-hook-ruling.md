@@ -1,6 +1,6 @@
 ---
 title: "trailties: park the configuration tests ruled out by the 2026-12-17 load-hook ruling"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: receipts
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11575
 claim: "2026-12-19T16:05:58Z"
 assignee: "plugin-prerelease-generate-runs-npm-despite-skip-install"
 blocked-by: null
