@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port OmniAuth::Strategy"
-status: ready
-updated: 2026-12-17
+status: claimed
+updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T02:35:58Z"
+assignee: "omniauth-strategy"
 blocked-by: null
 closed-reason: null
 ---

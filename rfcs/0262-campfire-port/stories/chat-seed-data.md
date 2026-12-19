@@ -1,6 +1,6 @@
 ---
 title: "Chat: a seed of about 500 messages that reads like a team in use"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0262-campfire-port"
 cluster: campfire-app

@@ -1,7 +1,7 @@
 ---
 title: "actionview: add 2 missing API members in structured_event_subscriber.rb"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: actionview-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11569
+claim: "2026-12-19T02:07:45Z"
+assignee: "actionview-api-structured-event-subscriber"
 blocked-by: null
 closed-reason: null
 ---

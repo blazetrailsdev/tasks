@@ -1,6 +1,6 @@
 ---
 title: "zeitwerk-port-loader-for-gem"
-status: draft
+status: closed
 updated: 2026-12-19
 rfc: "0369-zeitwerk"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: Loader.for_gem / GemLoader / GemInflector are PERMANENT-not-ported by owner decision trails#9619 (RFC 0213 Non-goals; parity/conventions.ts, packages/zeitwerk/parity.config.ts); Registry.loaderForPackage is the npm-package equivalent a plugin's lib/ uses."
 ---
 
 ## Context
