@@ -32,7 +32,7 @@ RFC § Design, "Chat in the playground", records the operator's request and ruli
 - [ ] Timestamps are offsets from the moment the seed runs, so `bin/trails db:seed` gives history ending now (the playground image shifts them on open: `chat-playground-example`)
 - [ ] Deterministic: two runs give the same people, rooms, memberships, message bodies, authors, attachments and time offsets. Ids, password salts and digests, session and bot tokens, and absolute timestamps may differ
 - [ ] It runs through the app's models (not raw SQL), so callbacks, rich text, search indexing and counters are set as they would be in use
-- [ ] `bin/trails db:seed` loads it into a development database in under 10 seconds, and the README says how to sign in as the seeded users
+- [ ] `bin/trails db:seed` loads it into a development database, and the README says how to sign in as the seeded users; loading it in under 10 seconds is `chat-seed-under-ten-seconds` (operator ruling, 2026-12-18)
 
 ## Notes
 
