@@ -1,7 +1,7 @@
 ---
 title: "activesupport: port 19 missing tests from evented_file_update_checker_test.rb"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activesupport-tests
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 266
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11580
+claim: "2026-12-19T19:25:58Z"
+assignee: "activesupport-api-missing-inflector-inflections-and-more"
 blocked-by: null
 closed-reason: null
 ---

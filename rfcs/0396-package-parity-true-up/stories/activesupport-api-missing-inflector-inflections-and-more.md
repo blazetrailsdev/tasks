@@ -1,7 +1,7 @@
 ---
 title: "activesupport: add 4 missing API members across 4 files"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activesupport-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11580
+claim: "2026-12-19T19:25:58Z"
+assignee: "activesupport-api-missing-inflector-inflections-and-more"
 blocked-by: null
 closed-reason: null
 ---
