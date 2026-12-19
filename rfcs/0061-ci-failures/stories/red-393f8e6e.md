@@ -1,7 +1,7 @@
 ---
 title: "Active Record SQLite Tests (3) failing on main @393f8e6e"
-status: ready
-updated: 2026-12-18
+status: closed
+updated: 2026-12-19
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T14:05:56Z"
+assignee: "red-393f8e6e"
 blocked-by: null
-closed-reason: null
+closed-reason: "infra red: ci-queue ref POST 403, all tests passed; main green since (run 50492480939)"
 ---
 
 ## Context

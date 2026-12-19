@@ -1,6 +1,6 @@
 ---
 title: "activemodel: add 1 missing API members in attributes/normalization.rb"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activemodel-api
