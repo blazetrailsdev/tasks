@@ -1,6 +1,6 @@
 ---
 title: "activerecord: un-skip invalid json can be updated"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activerecord-tests

@@ -1,7 +1,7 @@
 ---
 title: "plugin new --edge/--main runs npm despite --skip-install"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T16:05:58Z"
+assignee: "plugin-prerelease-generate-runs-npm-despite-skip-install"
 blocked-by: null
 closed-reason: null
 ---

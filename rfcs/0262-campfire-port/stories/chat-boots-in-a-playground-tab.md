@@ -1,7 +1,7 @@
 ---
 title: "Chat: boot examples/chat in a playground tab, with a playground environment"
-status: in-progress
-updated: 2026-12-18
+status: done
+updated: 2026-12-19
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, browser-runtime, website]

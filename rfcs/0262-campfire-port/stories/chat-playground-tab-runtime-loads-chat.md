@@ -1,7 +1,7 @@
 ---
 title: "Chat: load chat's packages in the playground tab and boot it as an unlisted example"
-status: draft
-updated: 2026-12-18
+status: done
+updated: 2026-12-19
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11556
 claim: null
 assignee: null
 blocked-by: null

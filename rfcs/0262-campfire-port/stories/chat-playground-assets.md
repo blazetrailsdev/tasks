@@ -1,7 +1,7 @@
 ---
 title: "Chat: serve its prebuilt JavaScript and CSS in the playground preview"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-19
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples, browser-runtime, website]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T16:45:56Z"
+assignee: "chat-playground-assets"
 blocked-by: null
 closed-reason: null
 ---
