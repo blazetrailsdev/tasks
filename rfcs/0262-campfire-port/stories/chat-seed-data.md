@@ -1,6 +1,6 @@
 ---
 title: "Chat: a seed of about 500 messages that reads like a team in use"
-status: ready
+status: claimed
 updated: 2026-12-18
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-18T23:40:25Z"
+assignee: "chat-seed-data"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "release-steps-carry-time-and-ringo-trims-the-run"
-status: draft
+status: ready
 updated: 2026-12-18
 rfc: "0378-release-experience"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 50
 pr: null
 claim: null
 assignee: null

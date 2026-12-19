@@ -1,6 +1,6 @@
 ---
 title: "actiontext: add 4 missing API members across 2 files"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0396-package-parity-true-up"
 cluster: actiontext-api
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11566
+claim: "2026-12-18T23:42:53Z"
+assignee: "actiontext-api-missing-plain-text-conversion-and-more"
 blocked-by: null
 closed-reason: null
 ---

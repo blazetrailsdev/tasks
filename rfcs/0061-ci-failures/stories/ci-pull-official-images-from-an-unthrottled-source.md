@@ -1,6 +1,6 @@
 ---
 title: "ci-pull-official-images-from-an-unthrottled-source"
-status: ready
+status: in-progress
 updated: 2026-12-18
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11567
+claim: "2026-12-18T23:55:40Z"
+assignee: "ci-pull-official-images-from-an-unthrottled-source"
 blocked-by: null
 closed-reason: null
 ---
