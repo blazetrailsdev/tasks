@@ -31,7 +31,19 @@ Split from trailties-test-test-runner-plugin-and-parser. No `PluginTestHelper` /
 
 Model the subprocess shape on `packages/trailties/test/application/test-runner.test.ts`.
 
+Overlap: trails#11599 ported `plugin_test_runner_test.rb` and the helpers
+(`packages/trailties/test/generators/plugin-test-runner.test.ts`,
+`test/support/plugin-helpers.ts`, `generators/plugin-test-helper.ts`). Its
+"output inline by default" is `BLOCKED: plugin-bin-test-inline-failure-output-matches-minitest`
+and "warnings option" is `PERMANENT-SKIP`. What is left here is
+`test_runner_in_engine_test.rb`'s two tests, parked in
+`packages/trailties/test/generators/test-runner-in-engine.test.ts` as
+`BLOCKED: trailties-test-plugin-test-runner-and-engine`: a `--full` plugin's
+`bin/trails test` must boot, and the rerun snippet needs the reporter fixes in
+`plugin-bin-test-inline-failure-output-matches-minitest`.
+
 ## Acceptance criteria
 
-- [ ] Port `generatePlugin` / `pluginFile` / `createTestFile` helpers at their Rails names.
+- [x] Port `generatePlugin` / `pluginFile` / `createTestFile` helpers at their Rails names (trails#11599).
+- [ ] `test-runner-in-engine.test.ts`'s two tests run un-skipped.
 - [ ] Both files matched with no Miss in `pnpm parity:test -- --package trailties`.

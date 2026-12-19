@@ -32,3 +32,4 @@ Rails: `vendor/rails/v8.1.4.1/railties/test/generators/plugin_generator_test.rb`
 - [ ] A generator run through a mountable plugin's `bin/trails` writes `.ts` files, as it does in an app.
 - [ ] `bin/trails g scaffold product_line title:string` inside a generated mountable plugin produces files that type-check under the plugin's `tsconfig.json`.
 - [ ] The scaffold's generated tests run and pass through the plugin's `bin/test`.
+- [ ] The same holds for `--full`, `--mountable --api` and `--full --api` plugins, so the parked tests run un-skipped: `scaffold-generator.test.ts`'s seven "scaffold … inside … engine" tests (`scaffold_generator_test.rb:572-689`) and `scaffold-controller-generator.test.ts`'s "controller tests pass by default inside mountable engine" / "inside full engine" (`scaffold_controller_generator_test.rb`).
