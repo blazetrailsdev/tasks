@@ -5,7 +5,8 @@ updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]
-deps: []
+deps:
+  - zeitwerk-port-loader-for-gem
 deps-rfc: []
 est-loc: 350
 priority: null
