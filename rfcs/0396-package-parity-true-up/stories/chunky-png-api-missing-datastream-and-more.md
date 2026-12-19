@@ -6,7 +6,8 @@ rfc: "0396-package-parity-true-up"
 cluster: chunky-png-api
 packages:
   - "chunky-png"
-deps: []
+deps:
+  - chunky-png-port-png-decoding-and-image-from-datastream
 deps-rfc: []
 est-loc: 140
 priority: null
