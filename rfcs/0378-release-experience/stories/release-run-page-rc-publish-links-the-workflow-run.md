@@ -1,7 +1,7 @@
 ---
 title: "release-run-page-rc-publish-links-the-workflow-run"
 status: ready
-updated: 2026-12-18
+updated: 2026-12-19
 rfc: "0378-release-experience"
 cluster: null
 packages: []

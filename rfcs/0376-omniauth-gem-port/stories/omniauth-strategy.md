@@ -1,6 +1,6 @@
 ---
 title: "omniauth: port OmniAuth::Strategy"
-status: claimed
+status: done
 updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
@@ -9,7 +9,7 @@ deps: ["omniauth-strategy-modules"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11570
 claim: "2026-12-19T02:35:58Z"
 assignee: "omniauth-strategy"
 blocked-by: null

@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: trails#11559
+pr: trails#11570
 claim: "2026-12-19T02:35:58Z"
 assignee: "omniauth-strategy"
 blocked-by: null

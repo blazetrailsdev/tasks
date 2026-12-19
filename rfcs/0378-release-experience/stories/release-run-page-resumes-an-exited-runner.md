@@ -1,7 +1,7 @@
 ---
 title: "release-run-page-resumes-an-exited-runner"
 status: ready
-updated: 2026-12-18
+updated: 2026-12-19
 rfc: "0378-release-experience"
 cluster: null
 packages: []

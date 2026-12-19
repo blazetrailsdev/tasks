@@ -1,7 +1,7 @@
 ---
 title: "Release hooks pass a release:version commit end to end in an unbuilt worktree"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0378-release-experience"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: 90
-pr: null
-claim: null
-assignee: null
+pr: trails#11571
+claim: "2026-12-19T03:25:56Z"
+assignee: "release-steps-carry-time-and-ringo-trims-the-run"
 blocked-by: null
 closed-reason: null
 ---
