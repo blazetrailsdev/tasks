@@ -39,5 +39,6 @@ A second problem sits next to it: `lib/bukkits.ts` imports `./bukkits/engine.js`
       (`packages/trailties/lib/generators/test-unit/scaffold/templates/functional_test.ts.tt`,
       `api_functional_test.ts.tt`) read it there since trails#11389, and `engine.ts.tt` emits only
       `export namespace`.
-- [ ] A scaffold generated inside a mountable engine type-checks and its generated tests run (moved from
-      `test-unit-scaffold-templates-use-module-namespacing`).
+- Moved to `mountable-engine-scaffold-typechecks-and-runs` with the operator's OK (2026-12-19): a scaffold
+  generated inside a mountable engine type-checks and its generated tests run (first moved from
+  `test-unit-scaffold-templates-use-module-namespacing`).
