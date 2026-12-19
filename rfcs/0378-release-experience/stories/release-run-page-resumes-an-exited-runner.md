@@ -1,6 +1,6 @@
 ---
 title: "release-run-page-resumes-an-exited-runner"
-status: ready
+status: in-progress
 updated: 2026-12-19
 rfc: "0378-release-experience"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 70
-pr: null
-claim: null
-assignee: null
+pr: trails#11578
+claim: "2026-12-19T18:05:57Z"
+assignee: "release-steps-carry-time-and-ringo-trims-the-run"
 blocked-by: null
 closed-reason: null
 ---

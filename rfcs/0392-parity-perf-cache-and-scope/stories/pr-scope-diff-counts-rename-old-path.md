@@ -1,6 +1,6 @@
 ---
 title: "pr-scope.sh counts a rename's old path (--no-renames)"
-status: ready
+status: in-progress
 updated: 2026-12-19
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11579
+claim: "2026-12-19T18:45:58Z"
+assignee: "pr-scope-diff-counts-rename-old-path"
 blocked-by: null
 closed-reason: null
 ---
