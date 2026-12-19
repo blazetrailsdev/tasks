@@ -5,7 +5,8 @@ updated: 2026-12-18
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: [actionpack, actionview, trailties]
-deps: []
+deps:
+  - debug-exceptions-autoload-before-sync-build-stack
 deps-rfc: []
 est-loc: 400
 priority: null
