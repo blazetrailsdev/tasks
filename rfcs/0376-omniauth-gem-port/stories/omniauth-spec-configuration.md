@@ -1,5 +1,5 @@
 ---
-title: "omniauth: port configuration_spec.rb, omniauth_spec.rb and the ExampleStrategy failure_endpoint examples"
+title: "omniauth: port configuration_spec.rb and omniauth_spec.rb"
 status: in-progress
 updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
@@ -19,9 +19,9 @@ closed-reason: null
 ## Context
 
 `vendor/omniauth/v2.4.2/spec/omniauth/configuration_spec.rb` (259) and `spec/omniauth_spec.rb`
-(74): 35 examples. Also the seven examples at `failure_endpoint_spec.rb:90-94` and `:103-137`,
-which need `ExampleStrategy`.
+(74): 35 examples. The seven `ExampleStrategy` examples at `failure_endpoint_spec.rb:90-94` and
+`:103-137` moved to `omniauth-failure-endpoint-strategy-examples`.
 
 ## Acceptance criteria
 
-- [ ] All 42 examples ported by name and passing.
+- [ ] All 35 examples ported by name and passing.
