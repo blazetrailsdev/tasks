@@ -27,4 +27,7 @@ closed-reason: null
       `@inlinedFrom OmniAuth::Strategy#initialize` tag (RFC Open question 3).
 - [ ] `OmniAuth::Builder` is a Rack builder over `@blazetrails/rack`;
       `Developer` is seated on `OmniAuth.Strategies`.
+- [ ] `Builder#provider` (`builder.rb`) resolves `provider "developer"` through
+      `constGet(OmniAuth.Strategies, camelize(name), false)` and turns a `NameError`
+      into the gem's `LoadError` (RFC § 6); moved here from `omniauth-strategy`.
 - [ ] The 26 examples pass.
