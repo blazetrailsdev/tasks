@@ -1,6 +1,6 @@
 ---
 title: "trailties: move 17 tests into the describe block Ruby uses"
-status: ready
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 85
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11575
+claim: "2026-12-19T21:40:59Z"
+assignee: "trailties-parity-ratchet-gate"
 blocked-by: null
 closed-reason: null
 ---

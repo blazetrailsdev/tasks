@@ -1,6 +1,6 @@
 ---
 title: "chunky-png: add 13 missing API members in color.rb (part 1/2)"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: chunky-png-api

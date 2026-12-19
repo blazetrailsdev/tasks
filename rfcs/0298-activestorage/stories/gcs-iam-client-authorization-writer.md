@@ -1,7 +1,7 @@
 ---
 title: "gcs-iam-client-authorization-writer"
-status: draft
-updated: 2026-12-15
+status: in-progress
+updated: 2026-12-19
 rfc: "0298-activestorage"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11584
+claim: "2026-12-19T21:16:41Z"
+assignee: "gcs-iam-client-authorization-writer"
 blocked-by: null
 closed-reason: null
 ---

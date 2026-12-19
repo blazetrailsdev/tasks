@@ -1,6 +1,6 @@
 ---
 title: "addressable: port 17 missing tests from idna_spec.rb (part 1/2)"
-status: claimed
+status: in-progress
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: addressable-tests
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 238
 priority: null
-pr: null
+pr: trails#11585
 claim: "2026-12-19T20:40:22Z"
 assignee: "addressable-api-missing-idna-pure-and-more"
 blocked-by: null

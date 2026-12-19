@@ -1,7 +1,7 @@
 ---
 title: "chunky-png: add 7 missing API members across 2 files"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: chunky-png-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 140
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11586
+claim: "2026-12-19T21:10:20Z"
+assignee: "chunky-png-api-missing-datastream-and-more"
 blocked-by: null
 closed-reason: null
 ---
