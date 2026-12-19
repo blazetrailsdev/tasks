@@ -1,6 +1,6 @@
 ---
 title: "activesupport: un-skip 3 non-permanent skipped tests"
-status: in-progress
+status: blocked
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activesupport-tests
@@ -13,7 +13,7 @@ priority: null
 pr: trails#11580
 claim: "2026-12-19T19:25:58Z"
 assignee: "activesupport-api-missing-inflector-inflections-and-more"
-blocked-by: null
+blocked-by: "time-date-class-methods-allocate-receiver-subclass: time helper travel with time subclass needs DateSubclass.today/DateTimeSubclass.now to allocate the receiver subclass; the two mem-cache skips shipped in trails#11580"
 closed-reason: null
 ---
 

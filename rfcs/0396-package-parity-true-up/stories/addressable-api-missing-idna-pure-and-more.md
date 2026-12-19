@@ -1,7 +1,7 @@
 ---
 title: "addressable: add 6 missing API members across 2 files"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: addressable-api
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T20:40:22Z"
+assignee: "addressable-api-missing-idna-pure-and-more"
 blocked-by: null
 closed-reason: null
 ---

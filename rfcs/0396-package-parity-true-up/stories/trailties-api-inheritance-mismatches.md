@@ -1,7 +1,7 @@
 ---
 title: "trailties: add 2 missing API members in Inheritance mismatches"
-status: ready
-updated: 2026-12-18
+status: done
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11564
+claim: "2026-12-19T20:06:19Z"
+assignee: "trailties-test-application-uploads-and-bin-setup"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "activesupport: port 12 missing tests across 3 files"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activesupport-tests

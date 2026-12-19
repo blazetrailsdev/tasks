@@ -1,7 +1,7 @@
 ---
 title: "trailties: move 17 tests into the describe block Ruby uses"
 status: ready
-updated: 2026-12-18
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:

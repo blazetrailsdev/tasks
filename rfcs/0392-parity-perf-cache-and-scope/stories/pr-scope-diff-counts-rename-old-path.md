@@ -1,6 +1,6 @@
 ---
 title: "pr-scope.sh counts a rename's old path (--no-renames)"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

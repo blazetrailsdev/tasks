@@ -1,6 +1,6 @@
 ---
 title: "trailties: park the configuration tests ruled out by the 2026-12-17 load-hook ruling"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: receipts

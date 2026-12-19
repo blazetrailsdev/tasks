@@ -1,6 +1,6 @@
 ---
 title: "trailties: fix the 17 lazy-route-set wrong describes and own the 41 unreceipted skips"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: receipts

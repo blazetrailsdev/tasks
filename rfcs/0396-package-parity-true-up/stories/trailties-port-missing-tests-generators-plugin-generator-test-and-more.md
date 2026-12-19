@@ -1,7 +1,7 @@
 ---
 title: "trailties: port 22 missing tests across 2 files"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 308
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T20:06:19Z"
+assignee: "trailties-test-application-uploads-and-bin-setup"
 blocked-by: null
 closed-reason: null
 ---

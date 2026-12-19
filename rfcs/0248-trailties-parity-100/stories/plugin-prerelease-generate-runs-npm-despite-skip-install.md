@@ -1,6 +1,6 @@
 ---
 title: "plugin new --edge/--main runs npm despite --skip-install"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0248-trailties-parity-100"
 cluster: null

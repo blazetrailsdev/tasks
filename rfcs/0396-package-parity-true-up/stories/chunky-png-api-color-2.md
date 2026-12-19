@@ -1,7 +1,7 @@
 ---
 title: "chunky-png: add 12 missing API members in color.rb (part 2/2)"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: chunky-png-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 240
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11581
+claim: "2026-12-19T20:45:04Z"
+assignee: "chunky-png-api-canvas-resampling"
 blocked-by: null
 closed-reason: null
 ---

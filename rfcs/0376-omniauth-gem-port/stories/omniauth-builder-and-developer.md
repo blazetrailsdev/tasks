@@ -1,6 +1,6 @@
 ---
 title: "omniauth: port Builder and the Developer strategy"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core

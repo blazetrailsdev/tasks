@@ -1,7 +1,7 @@
 ---
 title: "omniauth: sign in end to end through Developer in a trails app"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-19
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
 packages: ["omniauth", "trailties"]
@@ -9,9 +9,9 @@ deps: ["omniauth-builder-and-developer", "rack-protection-awaits-async-session"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11582
+claim: "2026-12-19T20:40:14Z"
+assignee: "omniauth-in-a-trails-app"
 blocked-by: null
 closed-reason: null
 ---
