@@ -1,6 +1,6 @@
 ---
 title: "Release hooks pass a release:version commit end to end in an unbuilt worktree"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0378-release-experience"
 cluster: null

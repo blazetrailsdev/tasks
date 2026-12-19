@@ -1,7 +1,7 @@
 ---
 title: "activemodel: add 1 missing API members in attributes/normalization.rb"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activemodel-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11572
+claim: "2026-12-19T13:22:08Z"
+assignee: "activemodel-api-attributes-normalization"
 blocked-by: null
 closed-reason: null
 ---
