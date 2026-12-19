@@ -6,7 +6,9 @@ rfc: "0396-package-parity-true-up"
 cluster: activestorage-tests
 packages:
   - "activestorage"
-deps: []
+deps:
+  - gcs-signed-get-content-type-tests-run-against-real-gcs
+  - gcs-iam-client-authorization-writer
 deps-rfc: []
 est-loc: 75
 priority: null
