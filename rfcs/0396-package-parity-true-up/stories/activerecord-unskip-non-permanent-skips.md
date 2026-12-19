@@ -1,7 +1,7 @@
 ---
 title: "activerecord: un-skip 5 non-permanent skipped tests"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: activerecord-tests
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 75
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11574
+claim: "2026-12-19T15:25:56Z"
+assignee: "activerecord-unskip-non-permanent-skips"
 blocked-by: null
 closed-reason: null
 ---
