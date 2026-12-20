@@ -1,7 +1,7 @@
 ---
 title: "solid-queue: un-skip 9 non-permanent skipped tests"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: solid-queue-tests
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 135
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T19:56:12Z"
+assignee: "parity-ruby-extractor-c-ext-superclass"
 blocked-by: null
 closed-reason: null
 ---

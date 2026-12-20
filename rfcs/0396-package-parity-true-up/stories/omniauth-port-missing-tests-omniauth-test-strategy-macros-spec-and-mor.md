@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port 21 missing tests across 2 files"
-status: ready
-updated: 2026-12-18
+status: done
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: omniauth-tests
 packages:
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 294
 priority: null
-pr: null
+pr: trails#11626
 claim: null
 assignee: null
 blocked-by: null

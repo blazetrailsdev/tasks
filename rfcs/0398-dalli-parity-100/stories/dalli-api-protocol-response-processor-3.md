@@ -1,7 +1,7 @@
 ---
 title: "dalli: add 14 missing API members in protocol/response_processor.rb (part 3/3)"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 280
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-20T19:20:51Z"
+assignee: "dalli-api-protocol-response-processor-2"
+blocked-by: "Blocked on port-dalli-protocol-layer-and-drop-memjs (operator decision 2026-12-10 keeps Protocol::Meta and the socket layer out of the port; trails' dalli runs over memjs). No packages/dalli/lib/protocol/response-processor.ts exists and part 1 (dalli-api-protocol-response-processor) is blocked the same way; test_network.rb drives the raw socket/SSL ConnectionManager. Unblock when the operator approves porting that layer."
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby: add 20 missing API members across 2 files"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: libxml-ruby-api

@@ -1,6 +1,6 @@
 ---
 title: "redis: add 19 missing API members in pipeline.rb (part 1/8)"
-status: claimed
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
+pr: trails#11633
 claim: "2026-12-20T18:20:50Z"
 assignee: "redis-api-missing-commands-bitmaps-and-more"
 blocked-by: null

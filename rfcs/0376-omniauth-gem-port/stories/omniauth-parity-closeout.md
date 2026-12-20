@@ -1,6 +1,6 @@
 ---
 title: "omniauth: parity close-out, READMEs and unblocking devise-omniauth"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
@@ -37,7 +37,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11632
 claim: "2026-12-20T18:47:33Z"
 assignee: "omniauth-parity-closeout"
 blocked-by: null

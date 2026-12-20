@@ -1,7 +1,7 @@
 ---
 title: "port-plugin-helpers-with-new-plugin"
-status: ready
-updated: 2026-11-12
+status: done
+updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
 packages: [trailties]
@@ -13,9 +13,9 @@ deps:
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11220
+claim: "2026-12-20T19:50:48Z"
+assignee: "port-plugin-helpers-with-new-plugin"
 blocked-by: null
 closed-reason: null
 ---
