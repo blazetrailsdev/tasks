@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: run.sh for the HTTP mix, with the CPU and allocation passes"
-status: in-progress
-updated: 2026-12-18
+status: done
+updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: workload
 packages: [examples, scripts]

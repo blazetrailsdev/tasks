@@ -1,7 +1,7 @@
 ---
 title: "form-with-model-kwarg"
-status: in-progress
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []

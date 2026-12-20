@@ -1,6 +1,6 @@
 ---
 title: "hashie: add 1 missing API members in extensions/stringify_keys.rb"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: hashie-api

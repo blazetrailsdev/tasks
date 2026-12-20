@@ -1,6 +1,6 @@
 ---
 title: "redis: port 13 missing tests from redis/keyspace_notifications/channels_test.rb"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests

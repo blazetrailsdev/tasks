@@ -1,7 +1,7 @@
 ---
 title: "Playground: build an example's database image by booting the app"
-status: in-progress
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [website]

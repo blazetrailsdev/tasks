@@ -1,7 +1,7 @@
 ---
 title: "Port uploads_integration_test and bin setup output"
-status: ready
-updated: 2026-12-19
+status: in-progress
+updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11608
+claim: "2026-12-20T02:10:15Z"
+assignee: "trailties-test-application-uploads-and-bin-setup"
 blocked-by: null
 closed-reason: null
 ---

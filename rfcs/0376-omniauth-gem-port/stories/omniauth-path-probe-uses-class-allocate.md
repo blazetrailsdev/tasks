@@ -1,6 +1,6 @@
 ---
 title: "omniauth: path_probe allocates through a ruby-compat Class#allocate port"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: null

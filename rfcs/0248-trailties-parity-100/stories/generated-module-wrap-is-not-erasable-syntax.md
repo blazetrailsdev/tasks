@@ -1,7 +1,7 @@
 ---
 title: "generated-module-wrap-is-not-erasable-syntax"
-status: in-progress
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]

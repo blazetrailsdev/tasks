@@ -1,7 +1,7 @@
 ---
 title: "ringo-release-log-carries-line-times"
-status: in-progress
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0378-release-experience"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 60
-pr: trails#11578
+pr: trailmap#283
 claim: "2026-12-19T18:05:57Z"
 assignee: "release-steps-carry-time-and-ringo-trims-the-run"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "connection-pool: add 3 missing API members across 2 files"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: connection-pool-api

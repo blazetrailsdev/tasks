@@ -1,6 +1,6 @@
 ---
 title: "listen: add 1 missing API members in queue_optimizer.rb"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: listen-api

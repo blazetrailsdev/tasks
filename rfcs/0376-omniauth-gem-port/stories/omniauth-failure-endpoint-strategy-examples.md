@@ -1,6 +1,6 @@
 ---
 title: "omniauth-failure-endpoint-strategy-examples"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: null

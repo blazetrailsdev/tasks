@@ -1,6 +1,6 @@
 ---
 title: "omniauth-rails_csrf_protection: port the Railtie and the upstream tests"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app

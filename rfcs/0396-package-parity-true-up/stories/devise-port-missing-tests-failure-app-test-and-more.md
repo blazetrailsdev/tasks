@@ -1,6 +1,6 @@
 ---
 title: "devise: port 21 missing tests across 7 files"
-status: ready
+status: claimed
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: devise-tests
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 294
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T02:39:10Z"
+assignee: "devise-api-missing-generators-mongoid-devise-generator-and-more"
 blocked-by: null
 closed-reason: null
 ---

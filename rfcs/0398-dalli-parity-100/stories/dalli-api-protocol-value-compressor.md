@@ -1,6 +1,6 @@
 ---
 title: "dalli: add 1 missing API members in protocol/value_compressor.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#11606
 claim: "2026-12-20T01:40:15Z"
 assignee: "dalli-api-missing-cache-result-and-more"
 blocked-by: null

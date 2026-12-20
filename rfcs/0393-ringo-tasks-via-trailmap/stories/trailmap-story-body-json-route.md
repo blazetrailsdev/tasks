@@ -1,7 +1,7 @@
 ---
 title: "trailmap: serve a story's markdown body on the loopback JSON API"
-status: draft
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-20
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#284
+claim: "2026-12-20T02:23:48Z"
+assignee: "trailmap-checkout-lock-across-processes"
 blocked-by: null
 closed-reason: null
 ---

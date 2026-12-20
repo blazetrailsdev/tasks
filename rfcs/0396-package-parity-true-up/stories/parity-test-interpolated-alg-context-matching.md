@@ -1,7 +1,7 @@
 ---
 title: "parity: match looped `alg: #{alg}` contexts against TS `alg: ${alg}` describes"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: jwt-parity-true-up
 packages:
@@ -11,9 +11,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11609
+claim: "2026-12-20T02:39:35Z"
+assignee: "parity-test-interpolated-alg-context-matching"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "trailties: CI ratchet so parity cannot regress before the 100% gate"
-status: in-progress
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: receipts
 packages: ["trailties", "scripts"]

@@ -1,7 +1,7 @@
 ---
 title: "trailmap: POST /stories runs the tasks CLI's new under the checkout lock"
-status: draft
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-20
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps
 packages: []
@@ -9,9 +9,9 @@ deps: ["trailmap-checkout-lock-across-processes"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#284
+claim: "2026-12-20T02:23:48Z"
+assignee: "trailmap-checkout-lock-across-processes"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "pr-lanes-diff-counts-rename-old-path"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2026-12-20
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
 packages: []
