@@ -6,7 +6,8 @@ rfc: "0397-redis-parity-100"
 cluster: redis-api
 packages:
   - "redis"
-deps: []
+deps:
+  - redis-api-missing-keyspace-notifications-parser-and-more
 deps-rfc: []
 est-loc: 320
 priority: null
