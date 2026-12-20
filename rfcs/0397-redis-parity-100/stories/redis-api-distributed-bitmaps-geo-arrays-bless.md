@@ -5,9 +5,9 @@ updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
-deps: []
+deps: ["redis-test-helper-harness"]
 deps-rfc: []
-est-loc: null
+est-loc: 450
 priority: null
 pr: null
 claim: null
@@ -28,3 +28,4 @@ trails#11633 ported `Redis::Commands::{Arrays,Bitmaps,Bless,Cluster,Geo,HyperLog
 
 - [ ] Port each of these `Redis::Distributed` methods into `distributed.ts`, mirroring its node routing and its `CannotDistribute` raises.
 - [ ] `pnpm parity:api --package redis --missing` no longer lists them under `distributed.rb`.
+- [ ] Port `vendor/redis/v6.1.1/test/distributed/commands_on_geo_test.rb` (11 tests) and `distributed/commands_on_bless_test.rb` (3 tests) into `packages/redis/test/distributed/`, keeping the Ruby names verbatim.

@@ -7,8 +7,9 @@ cluster: null
 packages: []
 deps:
   - port-redis-client-and-rebase-redis-on-it
+  - redis-test-helper-harness
 deps-rfc: []
-est-loc: null
+est-loc: 350
 priority: null
 pr: null
 claim: null
@@ -30,4 +31,5 @@ Missing: `lib_identity.rb → lib-identity.ts`: connection_prelude, driver_info,
 
 - [ ] `packages/redis/lib/lib-identity.ts` ports `LibIdentity` (constants MARKER, LIB_NAME, SEPARATOR, OWN_INFO, OWN_PREFIX, INVALID_CHARS and the six members) with the Ruby control flow.
 - [ ] The client handshake runs the prelude so `CLIENT INFO` reports `lib-name=redis-rb`.
+- [ ] Port the nine `test_lib_name_*` tests from `vendor/redis/v6.1.1/test/redis/internals_test.rb` (lib name set via client setinfo … lib name does not affect plain redis client configs) into `packages/redis/test/redis/internals.test.ts`, keeping the Ruby names verbatim. The "reported for sentinel clients" test can skip until `redis-sentinel-tests` lands.
 - [ ] `pnpm parity:api --package redis --missing` no longer lists them.
