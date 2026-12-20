@@ -6,7 +6,8 @@ rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
   - "dalli"
-deps: []
+deps:
+  - port-dalli-protocol-layer-and-drop-memjs
 deps-rfc: []
 est-loc: 168
 priority: null
