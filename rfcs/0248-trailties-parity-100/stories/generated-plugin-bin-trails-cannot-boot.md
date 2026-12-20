@@ -26,6 +26,6 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- A freshly generated `--mountable` and `--full` plugin runs `bin/trails g controller dashboard foo`, `bin/trails db:migrate TRAILS_ENV=test` and `bin/trails test` successfully.
+- A freshly generated `--mountable` plugin runs `bin/trails g controller dashboard foo`, `bin/trails db:migrate TRAILS_ENV=test` and `bin/trails test` successfully. The `--full` half moved to `full-plugin-generated-classes-resolve-host-parent` (operator ruling, trails#11616).
 - Unblocks `port-plugin-helpers-with-new-plugin`.
 - Un-skips the eight `packages/trailties/test/generators/plugin-generator.test.ts` tests parked `// BLOCKED: generated-plugin-bin-trails-cannot-boot` (`vendor/rails/v8.1.4.1/railties/test/generators/plugin_generator_test.rb`), each of which fails today because the generated plugin's `bin/trails` or `bin/test` cannot resolve `@blazetrails/*` from its directory: "ensure that migration tasks work with mountable option", "plugin passes generated test", "generating controller inside mountable engine", "scaffold generator for mountable api plugins", "model with existent application record in mountable engine", "generate application mailer when does not exist in mountable engine", "generate mailer layouts when does not exist in mountable engine", "generate application job when does not exist in mountable engine".
