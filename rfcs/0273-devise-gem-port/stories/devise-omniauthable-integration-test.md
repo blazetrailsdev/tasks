@@ -5,7 +5,8 @@ updated: 2026-12-20
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - devise-test-app-initializer-omniauth-providers
 deps-rfc: []
 est-loc: 250
 priority: null
