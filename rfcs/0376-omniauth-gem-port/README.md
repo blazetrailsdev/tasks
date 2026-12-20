@@ -275,10 +275,10 @@ over `Mash`.
 These are parked as `it.skip` under a `PERMANENT-SKIP:` line, each citing the
 `docs/porting/` section named. Each story rechecks its own.
 
-| Examples                                                                                                                                                                                                    | Section                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `strategy_spec.rb`, 13 examples with a URI in another encoding or a text string with invalid bytes: `:671`, `:688`, `:694`, `:700`, `:706`, `:758`, `:764`, `:772`, `:779`, `:786`, `:842`, `:862`, `:1545` | A String has no encoding tag either |
-| `mash_spec.rb:703` and `:735`, which count allocations                                                                                                                                                      | Runtime facts Node does not expose  |
+| Examples                                                                                                                              | Section                             |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `strategy_spec.rb`, 9 examples with a URI in another encoding: `:688`, `:694`, `:700`, `:706`, `:758`, `:764`, `:772`, `:779`, `:786` | A String has no encoding tag either |
+| `mash_spec.rb:703` and `:735`, which count allocations                                                                                | Runtime facts Node does not expose  |
 
 ### 8. `omniauth-rails_csrf_protection`
 
