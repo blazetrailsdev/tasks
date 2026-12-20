@@ -1,7 +1,7 @@
 ---
 title: "connection-pool: un-skip 1 non-permanent skipped tests"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: connection-pool-tests
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-19T23:55:45Z"
+assignee: "autorun-nested-describe-resolves-registered-spec-type"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "chunky-png: port 2 missing tests from datastream_spec.rb"
-status: in-progress
+status: done
 updated: 2026-12-19
 rfc: "0396-package-parity-true-up"
 cluster: chunky-png-tests
