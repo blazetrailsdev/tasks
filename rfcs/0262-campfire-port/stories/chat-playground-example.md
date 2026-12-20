@@ -1,6 +1,6 @@
 ---
 title: "Playground: offer the chat app as an example, opened signed in with fresh dates"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: campfire-app

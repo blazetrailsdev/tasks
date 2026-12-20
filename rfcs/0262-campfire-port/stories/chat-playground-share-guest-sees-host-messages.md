@@ -1,6 +1,6 @@
 ---
 title: "Playground chat: a Share app guest sees the host's messages without a reload"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
+priority: 8
 pr: null
 claim: null
 assignee: null

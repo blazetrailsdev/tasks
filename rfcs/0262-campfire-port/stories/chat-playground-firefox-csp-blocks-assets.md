@@ -1,14 +1,14 @@
 ---
 title: "Firefox's CSP blocks chat's asset modules in a playground tab"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 40
-priority: null
+priority: 5
 pr: null
 claim: null
 assignee: null

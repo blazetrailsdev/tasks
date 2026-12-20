@@ -1,6 +1,6 @@
 ---
 title: "unread-rooms-system-test-misses-unread-mark"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null

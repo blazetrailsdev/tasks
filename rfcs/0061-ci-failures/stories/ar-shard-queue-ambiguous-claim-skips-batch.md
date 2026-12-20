@@ -1,6 +1,6 @@
 ---
 title: "ar-shard-queue-ambiguous-claim-skips-batch"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0061-ci-failures"
 cluster: null

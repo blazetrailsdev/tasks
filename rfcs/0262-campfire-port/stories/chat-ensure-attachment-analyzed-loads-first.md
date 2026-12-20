@@ -1,14 +1,14 @@
 ---
 title: "chat-ensure-attachment-analyzed-loads-first"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

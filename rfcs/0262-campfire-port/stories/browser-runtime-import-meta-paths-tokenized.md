@@ -1,14 +1,14 @@
 ---
 title: "browser-runtime: importMetaPaths skips template-literal text without hiding later import.meta uses, with a test"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 3
 pr: null
 claim: null
 assignee: null

@@ -1,6 +1,6 @@
 ---
 title: "omniauth: port OmniAuth::Test (PhonySession, StrategyMacros, StrategyTestCase)"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core

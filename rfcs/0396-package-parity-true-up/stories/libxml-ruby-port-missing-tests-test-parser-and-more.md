@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby: port 23 missing tests across 2 files"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: libxml-ruby-tests

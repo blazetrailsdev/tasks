@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby: port 24 missing tests from test_node.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: libxml-ruby-tests
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 336
 priority: null
-pr: null
+pr: trails#11631
 claim: "2026-12-20T17:50:52Z"
 assignee: "libxml-ruby-api-missing-attr-and-more"
 blocked-by: null

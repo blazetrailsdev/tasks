@@ -1,7 +1,7 @@
 ---
 title: "trailties-namespaced-generators-module-namespacing"
-status: draft
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11616
 claim: null
 assignee: null
 blocked-by: null

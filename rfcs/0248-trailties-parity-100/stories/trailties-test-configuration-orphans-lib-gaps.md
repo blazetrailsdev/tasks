@@ -1,6 +1,6 @@
 ---
 title: "trailties: port the 4 configuration_test.rb tests blocked on load order and harness gaps"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: null

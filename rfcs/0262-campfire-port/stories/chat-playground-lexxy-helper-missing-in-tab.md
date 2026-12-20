@@ -1,7 +1,7 @@
 ---
 title: "Chat's room page in a playground tab is missing lexxy's form helper"
-status: draft
-updated: 2026-12-19
+status: closed
+updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Delivered by trails#11556 (0db12fad81): the tab now seats actiontext's app/helpers in its VFS so ActionText::TagHelper is included and lexxy's prepend reaches views (PR body names this story's cause as fixed). origin/main smoke.mjs chat section types into 'lexxy-editor [contenteditable=true]' and asserts 'Hello from the Lexxy composer' posts, which fails if rooms#show can't render the composer — that is the regression guard."
 ---
 
 ## Context
