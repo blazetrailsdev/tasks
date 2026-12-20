@@ -5,7 +5,11 @@ updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [website, examples]
-deps: [chat-playground-assets, playground-image-builder-boots-the-app]
+deps:
+  - chat-playground-assets
+  - playground-image-builder-boots-the-app
+  - chat-playground-firefox-csp-blocks-assets
+  - chat-playground-in-memory-fallback-has-fts5
 deps-rfc: []
 est-loc: 450
 priority: null
