@@ -1,6 +1,6 @@
 ---
 title: "nested-delegation-decide-order"
-status: ready
+status: claimed
 updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 2
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T04:50:49Z"
+assignee: "chat-bench-cable-pass"
 blocked-by: null
 closed-reason: null
 ---

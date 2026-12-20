@@ -1,6 +1,6 @@
 ---
 title: "ringo-release-script-runs-trails-hooks"
-status: ready
+status: claimed
 updated: 2026-12-20
 rfc: "0378-release-experience"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T04:20:49Z"
+assignee: "ringo-release-script-runs-trails-hooks"
 blocked-by: null
 closed-reason: null
 ---
