@@ -1,7 +1,7 @@
 ---
 title: "omniauth: Form#initialize defaults use ||= truthiness, not ??="
-status: ready
-updated: 2026-12-19
+status: in-progress
+updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 15
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11603
+claim: "2026-12-20T00:10:16Z"
+assignee: "omniauth-failure-endpoint-strategy-examples"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "omniauth-rails_csrf_protection: port the Railtie and the upstream tests"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-app
 packages: ["omniauth-rails-csrf-protection"]
@@ -9,9 +9,9 @@ deps: ["omniauth-rails-csrf-token-verifier", "omniauth-builder-and-developer"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11603
+claim: "2026-12-20T00:10:16Z"
+assignee: "omniauth-failure-endpoint-strategy-examples"
 blocked-by: null
 closed-reason: null
 ---

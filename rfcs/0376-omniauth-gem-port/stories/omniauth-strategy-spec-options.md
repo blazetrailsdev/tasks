@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port strategy_spec.rb:1-402"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-specs
 packages: ["omniauth"]
@@ -9,9 +9,9 @@ deps: ["omniauth-strategy"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11603
+claim: "2026-12-20T00:10:16Z"
+assignee: "omniauth-failure-endpoint-strategy-examples"
 blocked-by: null
 closed-reason: null
 ---

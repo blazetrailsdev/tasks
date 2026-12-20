@@ -1,7 +1,7 @@
 ---
 title: "connection-pool: un-skip 1 non-permanent skipped tests"
-status: claimed
-updated: 2026-12-19
+status: blocked
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: connection-pool-tests
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-19T23:55:45Z"
 assignee: "autorun-nested-describe-resolves-registered-spec-type"
-blocked-by: null
+blocked-by: "needs timeout-interrupts-blocked-body: Node cannot interrupt the awaited body, so the pool is not checked in when Timeout raises"
 closed-reason: null
 ---
 

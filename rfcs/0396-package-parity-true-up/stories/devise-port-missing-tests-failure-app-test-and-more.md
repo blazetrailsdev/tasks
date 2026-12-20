@@ -1,7 +1,7 @@
 ---
 title: "devise: port 21 missing tests across 7 files"
-status: claimed
-updated: 2026-12-19
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: devise-tests
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 294
 priority: null
 pr: null
-claim: "2026-12-19T23:55:45Z"
-assignee: "autorun-nested-describe-resolves-registered-spec-type"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

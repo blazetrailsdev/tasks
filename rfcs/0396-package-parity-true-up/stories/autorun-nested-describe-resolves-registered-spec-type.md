@@ -1,7 +1,7 @@
 ---
 title: "autorun: a nested describe resolves its registered spec type (LazyRouteSetTest)"
-status: claimed
-updated: 2026-12-19
+status: done
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11575
 claim: "2026-12-19T23:55:45Z"
 assignee: "autorun-nested-describe-resolves-registered-spec-type"
 blocked-by: null

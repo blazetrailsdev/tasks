@@ -1,7 +1,7 @@
 ---
 title: "html-sanitizer: port 6 missing tests from integration/test_scrubbers.rb"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: html-sanitizer-tests
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 84
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-20T00:40:30Z"
+assignee: "html-sanitizer-port-integration-test-scrubbers-tests"
+blocked-by: "loofah-html4-document-and-fragment: all 6 missing tests exercise Loofah::HTML4::Document/DocumentFragment (loofah/v2.25.3/test/integration/test_scrubbers.rb:84-161, :164 LOOFAH_HTML_DOCUMENT_CLASSES), which trails does not port yet; HTML5 variants already exist"
 closed-reason: null
 ---
 

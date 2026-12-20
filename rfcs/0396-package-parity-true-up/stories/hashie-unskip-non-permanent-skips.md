@@ -1,7 +1,7 @@
 ---
 title: "hashie: un-skip 2 non-permanent skipped tests"
-status: claimed
-updated: 2026-12-19
+status: blocked
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: hashie-tests
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-19T23:55:45Z"
 assignee: "autorun-nested-describe-resolves-registered-spec-type"
-blocked-by: null
+blocked-by: "operator decision: blocker ruby-compat-hash-answers-enumerable-zip-cycle-and-object-id was closed (new surface for parked specs); Mash needs Hash#object_id/#zip to warn"
 closed-reason: null
 ---
 

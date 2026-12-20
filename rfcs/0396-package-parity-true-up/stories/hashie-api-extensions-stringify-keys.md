@@ -1,7 +1,7 @@
 ---
 title: "hashie: add 1 missing API members in extensions/stringify_keys.rb"
-status: claimed
-updated: 2026-12-19
+status: in-progress
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: hashie-api
 packages:
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#11602
 claim: "2026-12-19T23:55:45Z"
 assignee: "autorun-nested-describe-resolves-registered-spec-type"
 blocked-by: null
