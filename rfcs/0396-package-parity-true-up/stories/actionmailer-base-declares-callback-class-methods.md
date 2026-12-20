@@ -1,6 +1,6 @@
 ---
 title: "ActionMailer::Base declares its callback class methods (beforeDeliver, beforeAction)"
-status: ready
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11642
+claim: "2026-12-20T22:20:50Z"
+assignee: "actionmailer-base-declares-callback-class-methods"
 blocked-by: null
 closed-reason: null
 ---

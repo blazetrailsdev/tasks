@@ -1,6 +1,6 @@
 ---
 title: "redis-fake-server-on-redis-mock"
-status: draft
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11638
+claim: "2026-12-20T22:00:44Z"
+assignee: "redis-fake-server-on-redis-mock"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "devise: port the OmniAuth-independent omniauthable arm"
-status: claimed
+status: done
 updated: 2026-12-20
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
@@ -9,7 +9,7 @@ deps: [devise-controller-base-and-sessions, omniauth-parity-closeout]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11641
 claim: "2026-12-20T21:16:21Z"
 assignee: "devise-omniauth"
 blocked-by: null

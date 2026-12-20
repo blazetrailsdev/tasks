@@ -1,6 +1,6 @@
 ---
 title: "redis: port the redis-rb test helper (redis_mock, version gates, Distributed helper)"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests

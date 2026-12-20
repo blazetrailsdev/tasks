@@ -1,6 +1,6 @@
 ---
 title: "redis: port commands_on_arrays_test and commands_on_bless_test (needs Redis 8.12 in CI)"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: null

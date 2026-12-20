@@ -1,6 +1,6 @@
 ---
 title: "devise, responders, orm-adapter: close out at 100% parity"
-status: claimed
+status: done
 updated: 2026-12-20
 rfc: "0273-devise-gem-port"
 cluster: devise-setup
@@ -20,7 +20,7 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11641
 claim: "2026-12-20T21:16:21Z"
 assignee: "devise-omniauth"
 blocked-by: null
