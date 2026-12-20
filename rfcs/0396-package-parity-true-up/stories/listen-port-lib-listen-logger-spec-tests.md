@@ -1,6 +1,6 @@
 ---
 title: "listen: port 5 missing tests from lib/listen/logger_spec.rb"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: listen-tests

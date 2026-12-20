@@ -1,7 +1,7 @@
 ---
 title: "devise: port the OmniAuth-independent omniauthable arm"
-status: blocked
-updated: 2026-12-03
+status: ready
+updated: 2026-12-20
 rfc: "0273-devise-gem-port"
 cluster: devise-controllers
 packages: ["devise"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "OmniAuth support comes later (operator, 2026-12-03); waiting on an omniauth gem port"
+blocked-by: null
 closed-reason: null
 ---
 

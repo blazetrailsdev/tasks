@@ -1,6 +1,6 @@
 ---
 title: "parity-ruby-extractor-c-ext-superclass"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11635
 claim: "2026-12-20T19:56:12Z"
 assignee: "parity-ruby-extractor-c-ext-superclass"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "The IR generator as built: Prism IR, gem index, oracle-typed lowering, activejob pilot"
-status: in-progress
-updated: 2026-10-17
+status: closed
+updated: 2026-12-20
 rfc: "0185-ruby-ts-codegen"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: trails#9004
 claim: "2026-10-17T20:14:20Z"
 assignee: "codegen-ir-generator-as-built"
 blocked-by: null
-closed-reason: null
+closed-reason: "trails#9004 closed unmerged; abandoned"
 ---
 
 ## Context

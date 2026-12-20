@@ -1,6 +1,6 @@
 ---
 title: "parity-perf-speed-test-after-rollout"
-status: ready
+status: done
 updated: 2026-12-20
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 3
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T20:36:24Z"
+assignee: "parity-stats-keep-full-data-after-scoping"
 blocked-by: null
 closed-reason: null
 ---

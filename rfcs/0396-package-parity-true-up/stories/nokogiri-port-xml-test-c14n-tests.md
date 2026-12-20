@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: port 4 missing tests from xml/test_c14n.rb"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: nokogiri-tests

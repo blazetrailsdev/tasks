@@ -1,6 +1,6 @@
 ---
 title: "rack-session: un-skip 1 non-permanent skipped tests"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: rack-session-tests

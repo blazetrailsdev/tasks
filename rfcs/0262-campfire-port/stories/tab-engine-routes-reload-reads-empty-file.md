@@ -1,6 +1,6 @@
 ---
 title: "A routes reload in a playground tab evaluates the empty seated engine routes file"
-status: ready
+status: claimed
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: 6
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T20:20:52Z"
+assignee: "unread-rooms-system-test-misses-unread-mark"
 blocked-by: null
 closed-reason: null
 ---

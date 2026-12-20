@@ -1,6 +1,6 @@
 ---
 title: "responders: add 4 missing API members in flash_responder.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: responders-api
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11635
 claim: "2026-12-20T19:56:12Z"
 assignee: "parity-ruby-extractor-c-ext-superclass"
 blocked-by: null

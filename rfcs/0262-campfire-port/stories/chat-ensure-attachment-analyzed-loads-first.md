@@ -1,6 +1,6 @@
 ---
 title: "chat-ensure-attachment-analyzed-loads-first"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null

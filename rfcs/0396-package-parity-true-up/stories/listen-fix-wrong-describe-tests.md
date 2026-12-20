@@ -1,6 +1,6 @@
 ---
 title: "listen: move 1 tests into the describe block Ruby uses"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: listen-tests

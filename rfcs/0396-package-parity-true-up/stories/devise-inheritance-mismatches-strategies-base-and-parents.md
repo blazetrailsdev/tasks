@@ -1,6 +1,6 @@
 ---
 title: "devise-inheritance-mismatches-strategies-base-and-parents"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
