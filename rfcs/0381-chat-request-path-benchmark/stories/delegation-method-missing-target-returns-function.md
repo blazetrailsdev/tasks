@@ -1,6 +1,6 @@
 ---
 title: "delegation-method-missing-target-returns-function"
-status: in-progress
+status: closed
 updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11619
 claim: "2026-12-20T13:21:21Z"
 assignee: "delegation-method-missing-target-returns-function"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: a JS Proxy get trap returns a method and a stored function identically, so a delegated name with no property descriptor cannot be told apart for calling; treating it as a call invokes classes and lambdas stored in OrderedOptions/InheritableOptions/Configuration (ordered_options.rb:49, request_forgery_protection.rb:79-80). The trails-side method_missing gap is filed as delegation-to-method-missing-generated-target-raises."
 ---
 
 ## Context

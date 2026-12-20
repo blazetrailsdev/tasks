@@ -1,6 +1,6 @@
 ---
 title: "omniauth: drop ported strategy_spec.rb:1545 from RFC § 7 and recheck the rest"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: null

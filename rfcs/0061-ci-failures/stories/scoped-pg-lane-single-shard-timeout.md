@@ -1,7 +1,7 @@
 ---
 title: "scoped-pg-lane-single-shard-timeout"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2026-12-20
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

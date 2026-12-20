@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby: add 20 missing API members across 2 files"
-status: claimed
+status: ready
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: libxml-ruby-api
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: "2026-12-20T13:50:52Z"
-assignee: "libxml-ruby-api-missing-attr-and-more"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "plan-mjs-diff-names-rename-old-path"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

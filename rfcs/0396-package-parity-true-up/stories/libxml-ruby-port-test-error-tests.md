@@ -1,7 +1,7 @@
 ---
 title: "libxml-ruby: port 14 missing tests from test_error.rb"
 status: ready
-updated: 2026-12-18
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: libxml-ruby-tests
 packages:

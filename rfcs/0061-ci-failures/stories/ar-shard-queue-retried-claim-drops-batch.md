@@ -1,7 +1,7 @@
 ---
 title: "ar-shard-queue-retried-claim-drops-batch"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-20
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

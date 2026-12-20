@@ -1,6 +1,6 @@
 ---
 title: "redis: add 16 missing API members in keyspace_notifications/manager.rb (part 1/3)"
-status: blocked
+status: claimed
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 320
 priority: null
 pr: null
-claim: "2026-12-20T11:20:51Z"
+claim: "2026-12-20T14:20:53Z"
 assignee: "redis-api-keyspace-notifications-manager"
-blocked-by: "waits on redis-api-missing-keyspace-notifications-parser-and-more: Manager#dispatch calls KeyspaceNotifications::Parser.parse and raises ParseError (vendor/redis/v6.1.1/lib/redis/keyspace_notifications/manager.rb:805-826), neither ported in packages/redis/lib/keyspace-notifications/"
+blocked-by: null
 closed-reason: null
 ---
 

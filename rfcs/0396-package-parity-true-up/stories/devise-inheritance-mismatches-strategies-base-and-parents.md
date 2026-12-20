@@ -1,6 +1,6 @@
 ---
 title: "devise-inheritance-mismatches-strategies-base-and-parents"
-status: draft
+status: claimed
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T14:31:46Z"
+assignee: "connection-pool-fork-tracker-defined-under-guard"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: port 4 missing tests from xml/test_c14n.rb"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: nokogiri-tests
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 56
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T14:31:46Z"
+assignee: "connection-pool-fork-tracker-defined-under-guard"
 blocked-by: null
 closed-reason: null
 ---
