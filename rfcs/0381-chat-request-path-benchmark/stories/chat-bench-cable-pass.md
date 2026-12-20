@@ -1,6 +1,6 @@
 ---
 title: "Chat bench: the Action Cable fan-out pass"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: workload
@@ -9,7 +9,7 @@ deps: [chat-bench-http-harness]
 deps-rfc: []
 est-loc: 400
 priority: 1
-pr: null
+pr: trails#11613
 claim: "2026-12-20T04:50:49Z"
 assignee: "chat-bench-cable-pass"
 blocked-by: null
