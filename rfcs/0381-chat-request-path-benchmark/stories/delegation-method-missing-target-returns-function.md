@@ -1,6 +1,6 @@
 ---
 title: "delegation-method-missing-target-returns-function"
-status: in-progress
+status: ready
 updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#11613
-claim: "2026-12-20T05:53:36Z"
-assignee: "delegation-method-missing-target-returns-function"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
