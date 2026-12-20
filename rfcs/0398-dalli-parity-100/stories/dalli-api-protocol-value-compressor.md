@@ -1,6 +1,6 @@
 ---
 title: "dalli: add 1 missing API members in protocol/value_compressor.rb"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

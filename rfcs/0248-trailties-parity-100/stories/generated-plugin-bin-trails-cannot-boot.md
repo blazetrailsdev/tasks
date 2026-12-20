@@ -1,7 +1,7 @@
 ---
 title: "generated-plugin-bin-trails-cannot-boot"
-status: ready
-updated: 2026-11-19
+status: in-progress
+updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: ["trailties"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11616
+claim: "2026-12-20T12:20:50Z"
+assignee: "generated-plugin-bin-trails-cannot-boot"
 blocked-by: null
 closed-reason: null
 ---

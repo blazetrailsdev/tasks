@@ -1,6 +1,6 @@
 ---
 title: "dalli: add 16 missing API members across 2 files"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

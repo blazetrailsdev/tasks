@@ -1,6 +1,6 @@
 ---
 title: "parity: match looped `alg: #{alg}` contexts against TS `alg: ${alg}` describes"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: jwt-parity-true-up

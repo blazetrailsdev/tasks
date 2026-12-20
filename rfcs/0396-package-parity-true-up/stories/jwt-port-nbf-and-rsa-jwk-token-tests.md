@@ -1,6 +1,6 @@
 ---
 title: "jwt: port the non-numeric nbf decode tests and the RSA-JWK token_spec cases"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: jwt-parity-true-up

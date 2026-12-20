@@ -1,6 +1,6 @@
 ---
 title: "dalli: move 6 tests into the describe block Ruby uses"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests

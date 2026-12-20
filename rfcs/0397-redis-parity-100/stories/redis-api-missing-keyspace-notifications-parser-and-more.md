@@ -1,7 +1,7 @@
 ---
 title: "redis: add 16 missing API members across 2 files"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 320
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T12:24:37Z"
+assignee: "redis-api-keyspace-notifications-manager"
 blocked-by: null
 closed-reason: null
 ---

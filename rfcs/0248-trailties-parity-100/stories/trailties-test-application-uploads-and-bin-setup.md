@@ -1,6 +1,6 @@
 ---
 title: "Port uploads_integration_test and bin setup output"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0248-trailties-parity-100"
 cluster: null

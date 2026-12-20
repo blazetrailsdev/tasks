@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port strategy_spec.rb:1933-2284"
-status: ready
-updated: 2026-12-17
+status: claimed
+updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-specs
 packages: ["omniauth"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 360
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T12:50:49Z"
+assignee: "omniauth-strategy-spec-redirect"
 blocked-by: null
 closed-reason: null
 ---
