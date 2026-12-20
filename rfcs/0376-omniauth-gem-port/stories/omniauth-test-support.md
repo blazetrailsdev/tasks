@@ -1,7 +1,7 @@
 ---
 title: "omniauth: port OmniAuth::Test (PhonySession, StrategyMacros, StrategyTestCase)"
-status: ready
-updated: 2026-12-17
+status: in-progress
+updated: 2026-12-20
 rfc: "0376-omniauth-gem-port"
 cluster: oa-core
 packages: ["omniauth"]
@@ -9,9 +9,9 @@ deps: ["omniauth-builder-and-developer"]
 deps-rfc: []
 est-loc: 420
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11626
+claim: "2026-12-20T16:20:49Z"
+assignee: "omniauth-rfc-section-7-recheck-parked-examples"
 blocked-by: null
 closed-reason: null
 ---

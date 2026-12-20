@@ -1,6 +1,6 @@
 ---
 title: "redis: add 16 missing API members in keyspace_notifications/manager.rb (part 1/3)"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api

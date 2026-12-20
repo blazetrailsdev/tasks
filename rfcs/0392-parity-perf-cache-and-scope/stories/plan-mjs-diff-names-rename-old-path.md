@@ -1,6 +1,6 @@
 ---
 title: "plan-mjs-diff-names-rename-old-path"
-status: ready
+status: in-progress
 updated: 2026-12-20
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11627
+claim: "2026-12-20T16:50:50Z"
+assignee: "plan-mjs-diff-names-rename-old-path"
 blocked-by: null
 closed-reason: null
 ---

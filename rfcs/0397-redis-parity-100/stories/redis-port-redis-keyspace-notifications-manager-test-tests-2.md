@@ -1,6 +1,6 @@
 ---
 title: "redis: port 23 missing tests from redis/keyspace_notifications/manager_test.rb (part 2/2)"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
