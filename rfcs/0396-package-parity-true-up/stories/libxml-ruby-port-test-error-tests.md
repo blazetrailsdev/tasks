@@ -1,6 +1,6 @@
 ---
 title: "libxml-ruby: port 14 missing tests from test_error.rb"
-status: ready
+status: in-progress
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: libxml-ruby-tests
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 196
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11623
+claim: "2026-12-20T15:08:45Z"
+assignee: "libxml-ruby-api-missing-error-and-more"
 blocked-by: null
 closed-reason: null
 ---

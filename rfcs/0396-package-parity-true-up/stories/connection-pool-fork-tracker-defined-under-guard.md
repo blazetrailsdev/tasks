@@ -1,6 +1,6 @@
 ---
 title: "connection-pool: define ForkTracker only under the fork guard"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11624
 claim: "2026-12-20T14:31:46Z"
 assignee: "connection-pool-fork-tracker-defined-under-guard"
 blocked-by: null

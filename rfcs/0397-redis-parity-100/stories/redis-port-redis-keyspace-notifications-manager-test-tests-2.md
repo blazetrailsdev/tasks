@@ -1,7 +1,7 @@
 ---
 title: "redis: port 23 missing tests from redis/keyspace_notifications/manager_test.rb (part 2/2)"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 322
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11622
+claim: "2026-12-20T15:42:22Z"
+assignee: "redis-api-keyspace-notifications-manager"
 blocked-by: null
 closed-reason: null
 ---

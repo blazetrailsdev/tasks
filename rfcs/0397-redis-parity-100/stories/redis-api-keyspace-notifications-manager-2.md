@@ -1,6 +1,6 @@
 ---
 title: "redis: add 16 missing API members in keyspace_notifications/manager.rb (part 2/3)"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
+pr: trails#11622
 claim: "2026-12-20T14:20:53Z"
 assignee: "redis-api-keyspace-notifications-manager"
 blocked-by: null
