@@ -22,7 +22,24 @@ libxml2-wasm 0.7.1 (`node_modules/libxml2-wasm/lib/libxml2raw.mjs`) exports no `
 
 The operator ruled (2026-12-08) that `_htmlTagLookup` is pulled in too: `Nokogiri::HTML4::ElementDescription` (`ext/nokogiri/html4_element_description.c`) is ported over it, not ruled out of scope, for `protocol-nokogiri-dup-inspect-pretty-print` (RFC 0277). libxml-ruby's `Node#copy` (`libxml-node-copy-and-dup`, RFC 0277) needs `_xmlDocCopyNode` / `_xmlCopyNode` from the same build.
 
+### Operator decision (2026-12-20): vendored build authorised
+
+Upstream 0.7.2 still lacks these exports, so build libxml2-wasm in-repo (a
+vendored build of the libxml2 sources to wasm, exporting the functions below)
+instead of waiting on an upstream release. The build is expensive, so it must
+stay out of ordinary CI:
+
+- CI runs the wasm build **only** when the build's own inputs change (its
+  sources, build script, export list or toolchain pin), via `paths:` filters,
+  and on releases (tag pushes / the release workflow).
+- It **never** runs on a PR that does not touch those inputs, and never on an
+  untagged push otherwise. Every other job consumes the committed or cached
+  build artefact; it does not rebuild.
+
 ## Acceptance criteria
+
+- [ ] The vendored libxml2-wasm build is checked in with a reproducible build script and pinned libxml2 and toolchain versions.
+- [ ] The CI job that rebuilds it is gated as above: path-filtered to the build inputs, plus releases; a PR that does not touch those paths does not run it (verify on one such PR).
 
 - [ ] A libxml2-wasm release (upstream PR, or a vendored build) exports those six functions, plus `_htmlTagLookup` (`HTML4::ElementDescription`), `_xmlCopyNode` (libxml-ruby `rxml_node_copy`), `_xmlNewDocPI` and `_xmlAddDocEntity` (`nokogiri-processing-instruction-and-entity-decl-new`) and a heap read/write (`getValue` / `setValue`, or `xmlAttribute` / `xmlNode` field accessors) for `nokogiri-attribute-decl-struct-reader` and `nokogiri-libxml2-wasm-node-sibling-writers`.
 - [ ] `packages/nokogiri/lib/extension.ts` seats them on `Nokogiri.LibXml2`.
