@@ -5,7 +5,8 @@ updated: 2026-12-20
 rfc: "0321-libxml-ruby"
 cluster: null
 packages: []
-deps: []
+deps:
+  - libxml-ruby-attr-ns-and-namespaces
 deps-rfc: []
 est-loc: null
 priority: null
