@@ -109,19 +109,32 @@ the failing units.
 
 ## Verification
 
-Baselines are from 2026-12-18 (run 50309740941 and a local 24-core run).
+Baselines are from 2026-12-18 (run 50309740941 and a local 24-core run). The
+"after" column is from 2026-12-20 (`main` push run 50672447778, scoped PR run
+50674188795, and a local 24-core run).
 
-| story                                             | measure                                   | before |    target |
-| ------------------------------------------------- | ----------------------------------------- | -----: | --------: |
-| `class-paths-residue-check-memoized-and-parallel` | local `class-paths --check` wall time     |   547s |     < 60s |
-| `ts-api-shared-cache-persisted-on-ci`             | CI `ts-api` task, one-package PR          |   217s |     < 30s |
-| `post-compare-gates-share-one-process`            | gate-phase CPU-seconds, whole-surface run |    TBD | -60 CPU-s |
-| `eslint-gates-use-content-cache`                  | warm CI `rails-private` task              |   147s |     < 15s |
-| `narrow-parity-changed-global-inputs`             | units rerun after a parity test-only edit |    all |         0 |
-| `scope-ci-comparison-to-changed-packages`         | comparison job, one-package PR            |   644s |    < 300s |
+| story                                             | measure                                   | before |    target | after                                                                       | follow-up                                             |
+| ------------------------------------------------- | ----------------------------------------- | -----: | --------: | --------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `class-paths-residue-check-memoized-and-parallel` | local `class-paths --check` wall time     |   547s |     < 60s | 57s, then 63s warm (CI task 116s, was 264s)                                 | `class-paths-check-warm-run-reuses-results`           |
+| `ts-api-shared-cache-persisted-on-ci`             | CI `ts-api` task, one-package PR          |   217s |     < 30s | 55s (run 50674188795: 43 of 55 packages re-extracted)                       | `ts-api-shared-cache-misses-unchanged-packages-on-ci` |
+| `post-compare-gates-share-one-process`            | gate-phase CPU-seconds, whole-surface run |    TBD | -60 CPU-s | wall 58s to 97s (post-compare 47s; receipt audit 20s to 40s)                | `gate-phase-cpu-regressed-after-post-compare`         |
+| `eslint-gates-use-content-cache`                  | warm CI `rails-private` task              |   147s |     < 15s | 141s on a `main` push with the cache restored; 1.7s scoped; 6.6s local warm | `eslint-cache-reuses-unchanged-files-across-commits`  |
+| `narrow-parity-changed-global-inputs`             | units rerun after a parity test-only edit |    all |         0 | 0 (`parity:changed`: no unit to compare)                                    |                                                       |
+| `scope-ci-comparison-to-changed-packages`         | comparison job, one-package PR            |   644s |    < 300s | 181s (scoped job, run 50674188795)                                          |                                                       |
 
-The `post-compare-gates-share-one-process` baseline is measured in that story's
-PR before the change.
+The whole-surface `Rails API/Test Comparison` job on a `main` push ran 470s
+(run 50672447778), against 644s before. Its critical path is `ts-api` (152s,
+no cross-commit reuse for 56 of 93 packages), then `API comparison`, `calls`,
+`Post-compare gates` and `Receipt audit gate`; the `class-paths` (116s) and
+`rails-private` (141s) background tasks end with it.
+
+Stats: the parity outputs of run 50672447778 cover all 90 packages, and the
+trailmap job-log parsers read the same steps and the same per-package rows as
+run 50309740941, plus the new `omniauth-rails-csrf-protection`. The scoped job
+is named `Rails API/Test Comparison (scoped)`, and the stats sync reads only
+the exact name `Rails API/Test Comparison`, which runs only on the full
+surface. A cold and a warm `ts-api` and `rails-private` run on one tree give
+identical output.
 
 ## Open questions
 
