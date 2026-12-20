@@ -2,7 +2,7 @@
 title: "libxml-node-copy-and-dup"
 status: blocked
 updated: 2026-12-08
-rfc: "0321-libxml-ruby"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages:
   - "libxml-ruby"

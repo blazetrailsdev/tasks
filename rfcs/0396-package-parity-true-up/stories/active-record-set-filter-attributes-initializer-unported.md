@@ -2,7 +2,7 @@
 title: "trailties: port active_record.set_filter_attributes; on_load(:active_record) runs before config/initializers"
 status: draft
 updated: 2026-11-27
-rfc: "0357-trailties"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
 deps: []

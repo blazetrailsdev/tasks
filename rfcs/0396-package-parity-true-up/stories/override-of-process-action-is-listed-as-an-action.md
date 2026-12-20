@@ -2,7 +2,7 @@
 title: "override-of-process-action-is-listed-as-an-action"
 status: draft
 updated: 2026-12-10
-rfc: "0291-actionpack"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionpack"]
 deps: []

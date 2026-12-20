@@ -2,7 +2,7 @@
 title: "trailties: engine.test.ts describes name RailtiesTest::EngineTest, the Rails class path"
 status: draft
 updated: 2026-11-22
-rfc: "0357-trailties"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
 deps: []

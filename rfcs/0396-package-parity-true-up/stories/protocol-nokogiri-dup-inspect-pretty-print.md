@@ -2,7 +2,7 @@
 title: "nokogiri ports dup, inspect and pretty_print and joins both protocol enrollments"
 status: blocked
 updated: 2026-12-08
-rfc: "0330-nokogiri"
+rfc: "0396-package-parity-true-up"
 cluster: protocol
 packages:
   - "nokogiri"

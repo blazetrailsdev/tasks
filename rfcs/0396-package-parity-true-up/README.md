@@ -30,6 +30,8 @@ packages:
   - "omniauth"
   - "libxml-ruby"
   - "trailties"
+  - "actionmailer"
+  - "ruby-compat"
 clusters:
   - actionpack-api
   - actionpack-tests
@@ -67,6 +69,7 @@ clusters:
   - trailties-api
   - trailties-tests
   - tzinfo-tests
+  - "protocol"
 priority: 2
 ---
 

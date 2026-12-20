@@ -2,7 +2,7 @@
 title: "Adapter warning tests stub Base.logger"
 status: draft
 updated: 2026-11-20
-rfc: "0296-activerecord"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]
 deps: []

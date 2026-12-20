@@ -2,7 +2,7 @@
 title: "Generator test for both arms of the generated app's test script"
 status: draft
 updated: 2026-11-23
-rfc: "0357-trailties"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
 deps: []

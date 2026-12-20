@@ -2,7 +2,7 @@
 title: "nokogiri-html5-node-is-a-prepended-module-over-a-tree-agnostic-xml-node"
 status: draft
 updated: 2026-11-25
-rfc: "0330-nokogiri"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["nokogiri"]
 deps: []

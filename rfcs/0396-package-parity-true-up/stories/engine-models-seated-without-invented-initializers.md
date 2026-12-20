@@ -2,7 +2,7 @@
 title: "engine-models-seated-without-invented-initializers"
 status: blocked
 updated: 2026-11-25
-rfc: "0357-trailties"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
 deps:

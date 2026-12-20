@@ -2,7 +2,7 @@
 title: "activerecord: port 'disconnect and recover on #configure_connection timeout'"
 status: draft
 updated: 2026-11-25
-rfc: "0296-activerecord"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]
 deps: []

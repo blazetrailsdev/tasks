@@ -2,7 +2,7 @@
 title: "html5-document-extends-xml-document-chain"
 status: ready
 updated: 2026-11-25
-rfc: "0330-nokogiri"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["nokogiri"]
 deps:
