@@ -1,6 +1,6 @@
 ---
 title: "ringo-release-script-runs-trails-hooks"
-status: claimed
+status: done
 updated: 2026-12-20
 rfc: "0378-release-experience"
 cluster: null
