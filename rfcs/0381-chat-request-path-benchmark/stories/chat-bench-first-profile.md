@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: the first trails and Rails figures, with a story for each hot spot"
-status: draft
-updated: 2026-12-13
+status: ready
+updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: baseline
 packages: [examples, scripts]

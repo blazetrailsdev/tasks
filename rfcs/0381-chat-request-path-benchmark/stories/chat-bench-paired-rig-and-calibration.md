@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: paired runs, the AWS rig and an A/A calibration"
-status: draft
-updated: 2026-12-13
+status: in-progress
+updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: baseline
 packages: [examples, scripts]
@@ -9,9 +9,9 @@ deps: [chat-bench-cable-pass, chat-bench-rails-solid-baseline]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11636
+claim: "2026-12-20T20:50:50Z"
+assignee: "chat-bench-cable-pass-rig-run"
 blocked-by: null
 closed-reason: null
 ---

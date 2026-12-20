@@ -1,6 +1,6 @@
 ---
 title: "redis: port the redis-rb test helper (redis_mock, version gates, Distributed helper)"
-status: draft
+status: in-progress
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11638
+claim: "2026-12-20T21:19:21Z"
+assignee: "redis-port-commands-on-arrays-and-bless-tests"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "timeout-interrupts-blocked-body"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["ruby-compat", "connection-pool"]

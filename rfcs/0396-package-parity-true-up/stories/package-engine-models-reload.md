@@ -1,7 +1,7 @@
 ---
 title: "package-engine-models-reload"
-status: draft
-updated: 2026-11-25
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]

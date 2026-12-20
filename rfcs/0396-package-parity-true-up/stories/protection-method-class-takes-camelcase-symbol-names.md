@@ -1,7 +1,7 @@
 ---
 title: "protection-method-class-takes-camelcase-symbol-names"
-status: draft
-updated: 2026-11-26
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionpack"]

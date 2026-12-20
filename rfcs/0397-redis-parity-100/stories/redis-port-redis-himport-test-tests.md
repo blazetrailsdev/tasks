@@ -1,7 +1,7 @@
 ---
 title: "redis: port 13 missing tests from redis/himport_test.rb"
-status: ready
-updated: 2026-12-18
+status: closed
+updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages:
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "superseded: RFC 0397 re-cut by subsystem after re-measuring on trails cecb4e18b0 (source+tests per story); see README Stories"
 ---
 
 ## Context

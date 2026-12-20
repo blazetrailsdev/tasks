@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat has no Kernel#URI seat, so _url_host_allowed? calls URI.parse"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionpack"]

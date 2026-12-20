@@ -1,7 +1,7 @@
 ---
 title: "ActionMailer::Base declares its callback class methods (beforeDeliver, beforeAction)"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionmailer"]

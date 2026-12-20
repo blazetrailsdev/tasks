@@ -1,7 +1,7 @@
 ---
 title: "devise-test-app-initializer-omniauth-providers"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-20
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T21:16:21Z"
+assignee: "devise-omniauth"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "redis: port Redis::XXH3 with xxh3 and digest-consistency tests"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api

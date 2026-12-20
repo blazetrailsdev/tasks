@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-libxml2-wasm-export-missing-c-functions"
-status: blocked
-updated: 2026-12-09
+status: ready
+updated: 2026-12-20
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 400
 priority: 1
 pr: null
-claim: "2026-11-26T15:44:48Z"
-assignee: "nokogiri-libxml2-wasm-export-missing-c-functions"
-blocked-by: "upstream libxml2-wasm release: 0.7.2 (latest) still exports none of _xmlNewDocFragment, _xmlParseInNodeContext, _xmlReadIO, _xmlXIncludeSetFlags/_xmlXIncludeProcessTreeFlags, _xmlCopyDoc, _xmlDocCopyNode, _xmlCopyNode, _htmlTagLookup (htmlTagLookup pulled in by operator ruling 2026-12-08); a vendored build is the alternative route and is not yet authorised"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

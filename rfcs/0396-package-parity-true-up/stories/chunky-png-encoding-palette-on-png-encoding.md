@@ -1,7 +1,7 @@
 ---
 title: "chunky-png: encoding_palette accessor belongs to PNGEncoding, not Canvas"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["chunky-png"]

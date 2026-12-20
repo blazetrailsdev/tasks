@@ -1,7 +1,7 @@
 ---
 title: "implicit-render-missing-template-exhausts-heap"
-status: draft
-updated: 2026-11-21
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionpack"]

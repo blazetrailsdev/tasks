@@ -1,7 +1,7 @@
 ---
 title: "Under autorun a vitest test cannot be an ActionController::TestCase, so apps build an inner one whose fixture transaction nests unclosed"
-status: draft
-updated: 2026-11-17
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionpack", "activesupport"]

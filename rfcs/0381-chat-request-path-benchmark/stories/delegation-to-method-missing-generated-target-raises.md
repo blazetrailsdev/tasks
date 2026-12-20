@@ -1,6 +1,6 @@
 ---
 title: "delegation-to-method-missing-generated-target-raises"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11636
 claim: "2026-12-20T20:50:50Z"
 assignee: "chat-bench-cable-pass-rig-run"
 blocked-by: null

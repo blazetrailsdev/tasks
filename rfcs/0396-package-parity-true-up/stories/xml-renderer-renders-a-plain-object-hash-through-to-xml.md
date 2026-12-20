@@ -1,7 +1,7 @@
 ---
 title: "actionpack: the xml renderer renders a plain-object Hash through Hash#to_xml"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["actionpack"]

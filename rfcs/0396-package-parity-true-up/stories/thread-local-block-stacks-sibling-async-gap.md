@@ -1,7 +1,7 @@
 ---
 title: "thread-local-block-stacks-sibling-async-gap"
-status: draft
-updated: 2026-11-06
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]

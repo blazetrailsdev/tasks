@@ -1,6 +1,6 @@
 ---
 title: "redis: port publish_subscribe and keyspace_notifications integration tests"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests

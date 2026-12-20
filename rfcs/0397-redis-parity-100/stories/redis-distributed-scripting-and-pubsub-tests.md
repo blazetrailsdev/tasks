@@ -1,6 +1,6 @@
 ---
 title: "redis: port Distributed scripting and publish_subscribe tests"
-status: draft
+status: ready
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-tests

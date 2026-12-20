@@ -1,7 +1,7 @@
 ---
 title: "trailties-reaches-fs-through-file-and-dir"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]

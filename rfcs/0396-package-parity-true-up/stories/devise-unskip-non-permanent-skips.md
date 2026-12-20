@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-12-20T02:39:10Z"
 assignee: "devise-api-missing-generators-mongoid-devise-generator-and-more"
-blocked-by: "needs devise-test-app-initializer-omniauth-providers (omniauth-facebook strategy + test-app config.omniauth providers)"
+blocked-by: "waits on porting the omniauth-facebook and omniauth-openid strategies (routes_test 'map omniauth callbacks' needs the :facebook provider); operator 2026-12-20: RFC for the strategy ports to be opened later"
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "chunky-png-port-png-decoding-and-image-from-datastream"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: []

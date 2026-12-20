@@ -1,6 +1,6 @@
 ---
 title: "The playground's in-memory database fallback has FTS5, so chat boots without OPFS"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: 4
-pr: null
+pr: trails#11639
 claim: "2026-12-20T20:20:52Z"
 assignee: "unread-rooms-system-test-misses-unread-mark"
 blocked-by: null

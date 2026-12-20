@@ -1,7 +1,7 @@
 ---
 title: "trails test runs build-views so newly generated templates load"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]

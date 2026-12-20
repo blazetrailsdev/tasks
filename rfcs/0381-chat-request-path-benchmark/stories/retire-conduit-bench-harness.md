@@ -1,7 +1,7 @@
 ---
 title: "Move the release gate to chat and delete the conduit harness"
-status: draft
-updated: 2026-12-13
+status: closed
+updated: 2026-12-20
 rfc: "0381-chat-request-path-benchmark"
 cluster: cutover
 packages: [examples, scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Out of scope: operator ruled 2026-12-20 that RFC 0381 does not remove or alter the conduit bench; conduit and chat both stay."
 ---
 
 ## Context

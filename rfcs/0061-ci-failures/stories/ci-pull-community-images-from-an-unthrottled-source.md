@@ -1,6 +1,6 @@
 ---
 title: "ci-pull-community-images-from-an-unthrottled-source"
-status: ready
+status: done
 updated: 2026-12-20
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11628
+claim: "2026-12-20T21:50:52Z"
+assignee: "red-44b9f1b3-r18"
 blocked-by: null
 closed-reason: null
 ---

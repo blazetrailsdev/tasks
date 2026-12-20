@@ -1,6 +1,6 @@
 ---
 title: "redis: port commands_on_arrays_test and commands_on_bless_test (needs Redis 8.12 in CI)"
-status: draft
+status: in-progress
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11638
+claim: "2026-12-20T21:19:21Z"
+assignee: "redis-port-commands-on-arrays-and-bless-tests"
 blocked-by: null
 closed-reason: null
 ---
