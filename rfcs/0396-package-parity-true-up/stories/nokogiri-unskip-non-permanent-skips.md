@@ -6,7 +6,14 @@ rfc: "0396-package-parity-true-up"
 cluster: nokogiri-tests
 packages:
   - "nokogiri"
-deps: []
+deps:
+  - nokogiri-libxml2-wasm-export-missing-c-functions
+  - nokogiri-libxml2-wasm-nsdef-write-and-create-int-subset
+  - nokogiri-xml-document-subset-version-dup-surface
+  - nokogiri-xml-document-url-encoding-from-c-doc
+  - nokogiri-xml-node-parse-in-context
+  - nokogiri-xml-document-to-html-writes-nothing
+  - html5-document-extends-xml-document-chain
 deps-rfc: []
 est-loc: 435
 priority: null
