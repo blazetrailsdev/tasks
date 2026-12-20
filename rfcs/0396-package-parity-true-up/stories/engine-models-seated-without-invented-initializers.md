@@ -8,7 +8,7 @@ packages: ["trailties"]
 deps:
   - package-engine-models-reload
 deps-rfc: []
-est-loc: null
+est-loc: 150
 priority: null
 pr: trails#10754
 claim: "2026-11-25T15:59:41Z"

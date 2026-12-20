@@ -8,7 +8,7 @@ packages: ["ruby-compat", "connection-pool"]
 deps:
   - thread-kill-unwinds-awaiting-body
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null
