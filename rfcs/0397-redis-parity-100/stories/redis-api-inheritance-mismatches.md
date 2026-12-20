@@ -1,7 +1,7 @@
 ---
 title: "redis: add 1 missing API members in Inheritance mismatches"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-20T01:10:56Z"
+assignee: "redis-api-inheritance-mismatches"
+blocked-by: "story port-redis-client-and-rebase-redis-on-it (RedisClient superclass is unported; that story awaits operator decision)"
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "redis: add 9 missing API members in keyspace_notifications/channels.rb"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: redis-api
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11604
+claim: "2026-12-20T01:10:56Z"
+assignee: "redis-api-inheritance-mismatches"
 blocked-by: null
 closed-reason: null
 ---

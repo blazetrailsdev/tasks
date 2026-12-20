@@ -1,7 +1,7 @@
 ---
 title: "dalli: move 6 tests into the describe block Ruby uses"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T01:40:15Z"
+assignee: "dalli-api-missing-cache-result-and-more"
 blocked-by: null
 closed-reason: null
 ---
