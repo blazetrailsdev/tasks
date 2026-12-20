@@ -25,7 +25,7 @@ allocation) come from an A/A calibration on conduit and do not carry over.
 
 ## Acceptance criteria
 
-- [ ] The paired runner and the rig scripts take the app as a parameter and move out of `scripts/bench/conduit`; conduit still works through them
+- [ ] Chat has its own paired runner and rig scripts under `scripts/bench/chat/` (copied or written anew); nothing under `scripts/bench/conduit` is edited, moved or deleted
 - [ ] The rig runs trails old against new, and trails against the Rails baseline, for both passes
 - [ ] `APP=rails` works for both passes
 - [ ] The k6 and worker cores of one side never overlap the other side's web core

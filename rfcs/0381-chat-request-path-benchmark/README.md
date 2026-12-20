@@ -1,6 +1,6 @@
 ---
 rfc: "0381-chat-request-path-benchmark"
-title: "Benchmark the chat app in place of conduit"
+title: "Benchmark the chat app beside conduit"
 status: active
 created: 2026-12-13
 updated: 2026-12-18
@@ -14,15 +14,15 @@ clusters:
   - cutover
 ---
 
-# RFC 0381 — Benchmark the chat app in place of conduit
+# RFC 0381 — Benchmark the chat app beside conduit
 
 ## Summary
 
-Make `examples/chat`, the Campfire port from RFC 0262, the app trails' performance
-is measured on, and retire the conduit harness. The chat benchmark has two
-passes, an HTTP mix and an Action Cable fan-out, and compares trails with
-upstream Campfire running on the Solid stack. Both benchmarks run side by side
-for two weeks before the conduit harness is deleted.
+Add `examples/chat`, the Campfire port from RFC 0262, as a second app trails'
+performance is measured on, beside conduit. The chat benchmark has two passes, an
+HTTP mix and an Action Cable fan-out, and compares trails with upstream Campfire
+running on the Solid stack. This RFC does not remove or alter the conduit
+benchmark: its harness, workflows, gate and history stay as they are.
 
 ## Motivation
 
@@ -78,16 +78,25 @@ RFC 0262), so both sides run the same code on the same Rails version. Nothing is
 backported from 8.2. When trails moves to a new Rails release, the baseline moves
 with it.
 
-### Cutover
+### Running beside conduit
 
-Chat runs beside conduit in the daily and release workflows for two weeks. Its
-release gate starts as report-only, and gates once an A/A calibration has set its
-threshold. Then the conduit harness is deleted. Records carry the app's name, and
-conduit's history on `perf-data` is kept. `examples/conduit` stays as an example app.
+Performance is measured on releases only. Chat is added to the release workflow
+as a separate job, and the daily run (`perf.yml`) is removed for both benches
+(operator ruling, 2026-12-20); this is the one change this RFC makes to conduit's
+benchmark. Conduit's release job, records and release gate are unchanged, and
+existing records on `perf-data` are kept. Chat's release check starts as
+report-only, and gates once an A/A calibration has set its threshold. Chat records
+carry the app's name; a record with no app field is conduit's.
+
+Chat's harness lives under `scripts/bench/chat/`. Code it shares with conduit is
+copied or shared without changing what conduit runs or records; apart from the
+daily run, nothing under `scripts/bench/conduit/` or `examples/conduit/` is edited, moved or
+deleted by this RFC.
 
 ## Non-goals
 
-- **Changing RFC 0375.** Its targets are conduit figures and it finishes on conduit. The harness is not deleted before `rebench-tail-latency-on-one-boot` is done.
+- **Removing or altering the conduit benchmark.** Its harness, workflow jobs, release gate and `perf-data` history stay as they are (operator ruling, 2026-12-20).
+- **Changing RFC 0375.** Its targets are conduit figures and it finishes on conduit.
 - **Fixing what the benchmark finds.** `chat-bench-first-profile` files the stories.
 - **Stock Campfire on Redis and Resque.** It would mix the backend difference into every figure.
 - **Upload, video and push delivery load.** They measure libvips, ffmpeg and remote services.
@@ -97,27 +106,27 @@ conduit's history on `perf-data` is kept. `examples/conduit` stays as an example
 
 - **HTTP mix only:** leaves Action Cable, the center of a chat app, unmeasured.
 - **One combined run:** realistic, but noisy, and a regression cannot be placed.
-- **Hard cutover:** no period where both series cover the same commits.
+- **Replacing conduit with chat:** rejected on 2026-12-20; conduit stays as the API-only benchmark.
 - **Stories in RFC 0262 or 0375:** 0262 is the port, and 0375 is fixes with targets of their own.
 
 ## Rollout
 
 1. Workload: `chat-bench-seed-and-boot`, then `chat-bench-http-workload`, `chat-bench-http-harness`, `chat-bench-cable-pass`.
 2. Baseline, alongside phase 1 once the seed exists: `chat-bench-rails-solid-baseline`; then `chat-bench-paired-rig-and-calibration` and `chat-bench-first-profile`.
-3. Cutover: `chat-bench-daily-and-release-workflows`, then after two weeks `retire-conduit-bench-harness`.
+3. Workflows: `chat-bench-daily-and-release-workflows` (release only; the daily run is removed).
 
 ## Verification
 
 - Both passes run with one command each, for trails and for Campfire on the Solid stack, on one rig boot.
 - An A/A calibration of at least 10 rounds is recorded, and the release gate's threshold comes from it.
-- 14 consecutive days hold both a conduit and a chat record in `perf/history.jsonl`.
-- `scripts/bench/conduit` is gone, and no workflow refers to conduit.
+- Each `v*` release records chat's HTTP and cable results beside conduit's.
+- No scheduled perf run remains; conduit's harness, release job, gate and record fields are otherwise unchanged by this RFC.
 - The first profile's trails and Rails figures are in this RFC's Changelog, with a story for every framework site over 1% of busy CPU.
 
 ## Open questions
 
 None open. The operator ruled on 2026-12-13 on the workload, the baseline, the
-overlap and the RFC boundary. Performance targets for chat are deferred to the
+overlap and the RFC boundary, and on 2026-12-20 that conduit is kept, not retired. Performance targets for chat are deferred to the
 RFC that follows `chat-bench-first-profile`, since no figure exists yet.
 
 ## Changelog
@@ -126,3 +135,7 @@ RFC that follows `chat-bench-first-profile`, since no figure exists yet.
 - 2026-12-15: the baseline is pinned to Rails 8.1.4.1, trails' target. It
   carries no 8.2 code: Campfire's 8.2 calls get the same 8.1.4.1 replacements as
   the trails port
+- 2026-12-20: conduit is no longer retired. This RFC adds chat beside conduit and
+  does not remove or alter the conduit benchmark; `retire-conduit-bench-harness`
+  is closed. Performance runs on releases only: the daily run is removed for
+  both benches

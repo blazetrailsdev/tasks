@@ -1,5 +1,5 @@
 ---
-title: "Chat bench: run beside conduit in the daily and release workflows"
+title: "Chat bench: add chat to the release workflow and drop the daily run"
 status: draft
 updated: 2026-12-13
 rfc: "0381-chat-request-path-benchmark"
@@ -20,14 +20,17 @@ closed-reason: null
 
 `perf.yml` runs conduit daily and appends to `perf/history.jsonl` on `perf-data`.
 `release-perf.yml` gates each `v*` tag on allocated bytes per request, and runs
-paired rounds on the rig when `PERF_RIG_REGION` is set. Both benchmarks run for
-two weeks so the series share commits.
+paired rounds on the rig when `PERF_RIG_REGION` is set. The operator ruled on
+2026-12-20 that performance is measured on releases only: chat is added to the
+release workflow as a separate job, and the daily run is removed for both benches.
+Conduit's release job, records and gate are otherwise unchanged.
 
 ## Acceptance criteria
 
-- [ ] The daily run records a chat HTTP record and a chat cable record next to conduit's, each with its app and pass
-- [ ] A failure in one app's job does not stop the other's record
-- [ ] The release workflow reports chat's paired difference beside conduit's; conduit keeps the gate during the overlap
+- [ ] The daily schedule is removed: `perf.yml` is deleted, or keeps no `schedule` trigger, for conduit and chat alike; existing `perf-data` records are kept
+- [ ] Each release records a chat HTTP record and a chat cable record, each with its app and pass
+- [ ] A failure in one app's release job does not stop the other's result
+- [ ] The release workflow reports chat's paired difference beside conduit's; conduit's gate is unchanged, and chat's check is report-only until calibrated
 - [ ] When the older ref has no chat bench scripts, the release job says so and skips the chat comparison instead of failing
 - [ ] The seed is cached by a key that changes with the seed script
-- [ ] The PR records the date the overlap starts
+- [ ] Apart from removing the daily run, the diff touches no conduit job, step, script or record field
