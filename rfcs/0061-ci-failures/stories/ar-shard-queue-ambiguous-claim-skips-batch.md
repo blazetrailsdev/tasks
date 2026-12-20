@@ -1,6 +1,6 @@
 ---
 title: "ar-shard-queue-ambiguous-claim-skips-batch"
-status: ready
+status: in-progress
 updated: 2026-12-20
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11628
+claim: "2026-12-20T17:20:51Z"
+assignee: "ar-shard-queue-ambiguous-claim-skips-batch"
 blocked-by: null
 closed-reason: null
 ---
