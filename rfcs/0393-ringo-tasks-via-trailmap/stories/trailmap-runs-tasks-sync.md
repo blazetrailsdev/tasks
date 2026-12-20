@@ -1,6 +1,6 @@
 ---
 title: "trailmap: run the CLI's hourly ingest/export and serve POST /tasks-sync, behind a flag"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps

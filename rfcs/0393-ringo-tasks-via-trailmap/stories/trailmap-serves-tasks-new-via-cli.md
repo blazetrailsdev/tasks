@@ -1,6 +1,6 @@
 ---
 title: "trailmap: POST /stories runs the tasks CLI's new under the checkout lock"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps

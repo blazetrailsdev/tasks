@@ -1,7 +1,7 @@
 ---
 title: "jwt: port the non-numeric nbf decode tests and the RSA-JWK token_spec cases"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: jwt-parity-true-up
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11615
+claim: "2026-12-20T10:50:50Z"
+assignee: "jwt-port-nbf-and-rsa-jwk-token-tests"
 blocked-by: null
 closed-reason: null
 ---

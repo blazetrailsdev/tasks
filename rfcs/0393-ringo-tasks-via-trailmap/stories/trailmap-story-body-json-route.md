@@ -1,6 +1,6 @@
 ---
 title: "trailmap: serve a story's markdown body on the loopback JSON API"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: trailmap-api-gaps

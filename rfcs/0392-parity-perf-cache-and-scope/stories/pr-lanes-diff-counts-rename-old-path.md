@@ -1,6 +1,6 @@
 ---
 title: "pr-lanes-diff-counts-rename-old-path"
-status: ready
+status: in-progress
 updated: 2026-12-20
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11614
+claim: "2026-12-20T10:20:50Z"
+assignee: "pr-lanes-diff-counts-rename-old-path"
 blocked-by: null
 closed-reason: null
 ---
