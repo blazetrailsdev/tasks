@@ -5,7 +5,8 @@ updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - dalli-api-pipelined-getter
 deps-rfc: []
 est-loc: null
 priority: null
