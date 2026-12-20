@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 1 missing tests from protocol/test_response_processor_fuzz.rb"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-20
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-20T11:50:51Z"
+assignee: "dalli-api-pipelined-deleter"
+blocked-by: "Waits on port-dalli-protocol-layer-and-drop-memjs (operator decision): needs Dalli::Protocol::Meta (pipelined_delete/pipelined_set/finish_*), KeyGrouping, Ring#lock, Meta::ResponseProcessor and the raw-socket ConnectionManager, none of which exist over memjs on origin/main (packages/dalli/lib/protocol/connection-manager.ts wraps memjs.Server)."
 closed-reason: null
 ---
 
