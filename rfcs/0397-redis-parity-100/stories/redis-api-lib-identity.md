@@ -1,0 +1,32 @@
+---
+title: "redis-api-lib-identity"
+status: draft
+updated: 2026-12-20
+rfc: "0397-redis-parity-100"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Split from `redis-api-missing-keyspace-notifications-parser-and-more`, whose parser half shipped separately.
+`vendor/redis/v6.1.1/lib/redis/lib_identity.rb` (`Redis::LibIdentity`) prepends to `RedisClient::Config#connection_prelude`
+(lib_identity.rb:92-101, prepended at :110-111) to append `CLIENT SETINFO LIB-NAME/LIB-VER`. trails' redis client
+(`packages/redis/lib/client.ts`, HELLO handshake near :380/:591) has no `connection_prelude` / `driver_info` seat yet.
+
+Missing: `lib_identity.rb → lib-identity.ts`: connection_prelude, driver_info, ours?, setinfo_commands, combine, lib_name.
+
+## Acceptance criteria
+
+- [ ] `packages/redis/lib/lib-identity.ts` ports `LibIdentity` (constants MARKER, LIB_NAME, SEPARATOR, OWN_INFO, OWN_PREFIX, INVALID_CHARS and the six members) with the Ruby control flow.
+- [ ] The client handshake runs the prelude so `CLIENT INFO` reports `lib-name=redis-rb`.
+- [ ] `pnpm parity:api --package redis --missing` no longer lists them.
