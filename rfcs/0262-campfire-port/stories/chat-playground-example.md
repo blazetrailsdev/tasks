@@ -1,6 +1,6 @@
 ---
 title: "Playground: offer the chat app as an example, opened signed in with fresh dates"
-status: claimed
+status: in-progress
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -9,7 +9,7 @@ deps: [chat-playground-assets, playground-image-builder-boots-the-app]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11611
 claim: "2026-12-20T02:20:49Z"
 assignee: "chat-playground-example"
 blocked-by: null

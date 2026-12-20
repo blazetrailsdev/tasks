@@ -1,6 +1,6 @@
 ---
 title: "Active Record SQLite Tests (3), Active Record SQLite Tests (2), Active Record PostgreSQL Tests (2) failing on main @03f7a0db"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0061-ci-failures"
 cluster: null

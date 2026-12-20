@@ -1,6 +1,6 @@
 ---
 title: "devise: un-skip 1 non-permanent skipped tests"
-status: claimed
+status: blocked
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: devise-tests
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-12-20T02:39:10Z"
 assignee: "devise-api-missing-generators-mongoid-devise-generator-and-more"
-blocked-by: null
+blocked-by: "needs devise-test-app-initializer-omniauth-providers (omniauth-facebook strategy + test-app config.omniauth providers)"
 closed-reason: null
 ---
 
