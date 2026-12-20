@@ -6,7 +6,8 @@ rfc: "0396-package-parity-true-up"
 cluster: devise-tests
 packages:
   - "devise"
-deps: []
+deps:
+  - devise-test-app-initializer-omniauth-providers
 deps-rfc: []
 est-loc: 40
 priority: null
