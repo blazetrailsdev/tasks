@@ -11,7 +11,7 @@ packages:
 clusters:
   - dalli-api
   - dalli-tests
-priority: 2
+priority: 3
 ---
 
 # RFC 0398 — dalli: parity back to 100%
