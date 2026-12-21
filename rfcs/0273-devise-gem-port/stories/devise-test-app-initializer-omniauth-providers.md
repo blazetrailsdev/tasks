@@ -7,7 +7,8 @@ cluster: null
 packages: []
 deps:
   - devise-omniauth
-  - omniauth-facebook-and-openid-strategies
+  - omniauth-facebook-strategy
+  - omniauth-openid-strategy
 deps-rfc: []
 est-loc: null
 priority: null
