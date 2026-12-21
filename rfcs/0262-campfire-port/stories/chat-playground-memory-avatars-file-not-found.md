@@ -1,6 +1,6 @@
 ---
 title: "chat-playground-memory-avatars-file-not-found"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null

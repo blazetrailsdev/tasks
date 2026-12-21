@@ -1,6 +1,6 @@
 ---
 title: "chat-playground-webkit-sign-in-shows-no-composer"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null

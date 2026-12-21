@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-webkit-chat-transfer-overcount"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null

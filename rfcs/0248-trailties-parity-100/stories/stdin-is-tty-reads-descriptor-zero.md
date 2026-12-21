@@ -1,6 +1,6 @@
 ---
 title: "stdin-is-tty-reads-descriptor-zero"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11679
 claim: "2026-12-21T16:26:08Z"
 assignee: "generated-engine-scaffold-typechecks"
 blocked-by: null

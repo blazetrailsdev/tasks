@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-data-source-loaded-at-boot"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11681
+claim: "2026-12-21T17:20:54Z"
+assignee: "tzinfo-data-source-loaded-at-boot"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "dalli: port 27 missing tests across 3 files"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests

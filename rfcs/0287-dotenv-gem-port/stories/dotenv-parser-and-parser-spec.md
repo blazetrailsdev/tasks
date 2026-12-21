@@ -1,6 +1,6 @@
 ---
 title: "Port Dotenv::Parser and parser_spec.rb"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-parser
