@@ -61,6 +61,8 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - gives another fiber its own replies while a quiet block has replies pending
   - has protocol instances that respond to quiet?
   - has protocol instances that respond to multi?
+- `benchmark_test.rb` (1)
+  - runs benchmarks
 
 Skipped today; port the body and unskip (`packages/dalli/test/`):
 

@@ -1,5 +1,5 @@
 ---
-title: "dalli: port client-options, strict-warnings and benchmark tests"
+title: "dalli: port client-options and strict-warnings tests"
 status: ready
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
@@ -22,8 +22,6 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
-- `benchmark_test.rb` (1)
-  - runs benchmarks
 - `test_client_options.rb` (10)
   - not warn about valid options
   - does not mutate the hash passed in

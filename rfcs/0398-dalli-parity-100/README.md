@@ -137,7 +137,7 @@ Stories closed or finished before the rewrite are not listed.
 | [dalli-port-value-marshaller-and-protocol-base-tests](stories/dalli-port-value-marshaller-and-protocol-base-tests.md) | 36 | 0 | 470 |
 | [dalli-port-value-compressor-tests](stories/dalli-port-value-compressor-tests.md) | 38 | 0 | 480 |
 | [dalli-port-key-regularizer-ring-deadline-instrumentation-tests](stories/dalli-port-key-regularizer-ring-deadline-instrumentation-tests.md) | 22 | 0 | 310 |
-| [dalli-port-client-options-and-strict-warnings-tests](stories/dalli-port-client-options-and-strict-warnings-tests.md) | 27 | 0 | 380 |
+| [dalli-port-client-options-and-strict-warnings-tests](stories/dalli-port-client-options-and-strict-warnings-tests.md) | 26 | 0 | 380 |
 | [dalli-port-rack-session-tests](stories/dalli-port-rack-session-tests.md) | 28 | 0 | 420 |
 | [dalli-client-append-prepend-gat-over-memjs](stories/dalli-client-append-prepend-gat-over-memjs.md) | 10 | 5 | 260 |
 | [dalli-port-encoding-marshal-namespace-integration-tests](stories/dalli-port-encoding-marshal-namespace-integration-tests.md) | 8 | 0 | 120 |
@@ -145,7 +145,7 @@ Stories closed or finished before the rewrite are not listed.
 | [dalli-client-set-multi-delete-multi-get-multi-cas](stories/dalli-client-set-multi-delete-multi-get-multi-cas.md) | 13 | 5 | 380 |
 | [dalli-port-pipelined-get-integration-tests](stories/dalli-port-pipelined-get-integration-tests.md) | 23 | 0 | 380 |
 | [dalli-port-large-multi-get-and-lost-server-integration-tests](stories/dalli-port-large-multi-get-and-lost-server-integration-tests.md) | 27 | 0 | 400 |
-| [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md) | 29 | 12 | 490 |
+| [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md) | 30 | 12 | 490 |
 | [dalli-client-get-with-metadata-partial](stories/dalli-client-get-with-metadata-partial.md) | 28 | 5 | 470 |
 | [dalli-client-fetch-with-lock-add-emulation](stories/dalli-client-fetch-with-lock-add-emulation.md) | 20 | 2 | 490 |
 | [dalli-port-thundering-herd-integration-tests-2](stories/dalli-port-thundering-herd-integration-tests-2.md) | 17 | 0 | 300 |
