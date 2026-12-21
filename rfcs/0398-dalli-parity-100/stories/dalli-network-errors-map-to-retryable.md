@@ -7,7 +7,7 @@ cluster: dalli-api
 packages: ["dalli"]
 deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
-est-loc: 480
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -20,19 +20,15 @@ closed-reason: null
 
 Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-`protocol/connection-manager.ts` already raises `RetryableNetworkError`, and `Client#perform` already retries on it. Missing are the `Protocol::Base` members listed below, which delegate to the connection manager. Port them, then the first half of the network tests, and fix any retry or failover gap those tests expose.
+`protocol/connection-manager.ts` already raises `RetryableNetworkError`, and `Client#perform` already retries on it. Missing are the `Protocol::Base` members listed below, which delegate to the connection manager. Port them, then the network tests below; `dalli-port-network-integration-tests-2` has the rest, and fix any retry or failover gap those tests expose.
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
-- `integration/test_network.rb` (25)
+- `integration/test_network.rb` (21)
   - handle no server available
   - gives up on a server that accepts connections but never answers
-  - gives up on multi-writes to a server that drops the connection before replying
-  - gives up on multi-gets from a server that never answers
-  - gives up in get_with_metadata and fetch_with_lock with down_retry_delay: 0
   - times out on a server that stops partway through a value
   - keeps a server that answers get_multi slowly
-  - raises when a reply value is not followed by CRLF
   - handle connection reset
   - handle connection reset with unix socket
   - handle malformed response

@@ -5,9 +5,14 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-client-set-multi-delete-multi-get-multi-cas", "dalli-exclude-wire-layer-from-parity"]
+deps:
+  [
+    "dalli-exclude-wire-layer-from-parity",
+    "dalli-client-append-prepend-gat-over-memjs",
+    "dalli-client-set-multi-delete-multi-get-multi-cas",
+  ]
 deps-rfc: []
-est-loc: 420
+est-loc: 470
 priority: null
 pr: null
 claim: null
@@ -24,21 +29,23 @@ Port `get_with_metadata` / `get_multi_with_metadata` so they return a `CacheResu
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
-- `integration/test_cache_result.rb` (8)
+- `test_instrumentation.rb` (1)
+  - includes server.address and server.port (the second of two tests with this name is in `dalli-client-fetch-with-lock-add-emulation`)
+- `integration/test_raw_request.rb` (3)
+  - returns raw bytes from get, get_cas, get_with_metadata and fetch
+  - returns raw bytes from the multi-get methods on a single server
+  - returns raw bytes from the multi-get methods across servers
+- `integration/test_cache_result.rb` (5)
   - returns a CacheResult for a hit
   - returns a CacheResult for a miss
   - passes through return_hit_status/return_last_access/return_ttl_remaining
-  - reports a tombstoned item as stale rather than missing
   - returns a Hash of CacheResult for the keys found
-  - reports a tombstoned item as stale rather than missing
   - returns an empty hash for no keys
-  - forwards req_options to #get_multi_with_metadata
-- `integration/test_get_multi_with_metadata.rb` (12)
+- `integration/test_get_multi_with_metadata.rb` (11)
   - returns value, cas and stale for each key found
   - omits keys that were not found
   - returns an empty hash when nothing is found
   - returns an empty hash for no keys
-  - reports a tombstoned item as stale rather than missing
   - yields key and metadata when given a block, returning nil
   - strips the namespace from returned keys
   - returns values unmarshalled in raw mode
@@ -46,6 +53,8 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - raises with server(s)
   - raises with a block with server(s)
   - round-trips non-string values
+- `integration/test_raw_ignores_server_flags.rb` (1)
+  - returns the stored bytes from every raw read
 
 Skipped today; port the body and unskip (`packages/dalli/test/`):
 

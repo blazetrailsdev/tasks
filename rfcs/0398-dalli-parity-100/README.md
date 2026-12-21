@@ -97,9 +97,12 @@ A test whose assertion only the meta wire can satisfy becomes a
 ## Rollout
 
 `dalli-exclude-wire-layer-from-parity` goes first; every other parity story
-depends on it. The unit-test stories can then run in parallel. Among the client
-stories, `set_multi` comes before metadata, metadata before `fetch_with_lock`,
-and routing tokens last. The dependencies are set on the stories.
+depends on it. The unit-test stories can then run in parallel. The client
+stories run in this order: `append`/`gat`, then `set_multi`, then `quiet` and
+metadata in parallel, then `fetch_with_lock`, then `with_deadline` and
+tombstones, then routing tokens. A test that calls several of these methods
+sits in the first story whose dependencies cover all of them, so no test has to
+stay `BLOCKED:` on a later story in this RFC.
 
 ## Verification
 
@@ -115,34 +118,42 @@ and routing tokens last. The dependencies are set on the stories.
 2. `invalidate: true` raises `NotImplementedError` by default, so that it never
    silently becomes a plain delete.
 
+## Changelog
+
+- 2026-12-19: initial RFC, split out of 0396-package-parity-true-up.
+- 2026-12-21: rewritten. The first version's stories ported every upstream
+  item, including the meta wire layer. The operator ruled that dalli stays a
+  memjs wrapper, so the wire layer moves out of parity scope, the unfinished
+  stories were closed, and the remaining gap was re-measured and re-cut by
+  feature. Routing-token and tombstone work moved here from RFC 0371.
+
 ## Stories
 
 Stories closed or finished before the rewrite are not listed.
 
-| Story                                                                                                                                       | Tests | API | Est LOC |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --- | ------- |
-| [dalli-exclude-wire-layer-from-parity](stories/dalli-exclude-wire-layer-from-parity.md)                                                     | 0     | 0   | 260     |
-| [dalli-port-key-manager-tests](stories/dalli-port-key-manager-tests.md)                                                                     | 42    | 0   | 480     |
-| [dalli-port-value-serializer-tests](stories/dalli-port-value-serializer-tests.md)                                                           | 32    | 0   | 420     |
-| [dalli-port-value-marshaller-and-protocol-base-tests](stories/dalli-port-value-marshaller-and-protocol-base-tests.md)                       | 36    | 0   | 470     |
-| [dalli-port-value-compressor-tests](stories/dalli-port-value-compressor-tests.md)                                                           | 38    | 0   | 480     |
-| [dalli-port-key-regularizer-ring-deadline-instrumentation-tests](stories/dalli-port-key-regularizer-ring-deadline-instrumentation-tests.md) | 26    | 0   | 360     |
-| [dalli-port-client-options-and-strict-warnings-tests](stories/dalli-port-client-options-and-strict-warnings-tests.md)                       | 27    | 0   | 380     |
-| [dalli-port-rack-session-tests](stories/dalli-port-rack-session-tests.md)                                                                   | 28    | 0   | 420     |
-| [dalli-client-append-prepend-gat-over-memjs](stories/dalli-client-append-prepend-gat-over-memjs.md)                                         | 27    | 5   | 450     |
-| [dalli-port-encoding-marshal-namespace-integration-tests](stories/dalli-port-encoding-marshal-namespace-integration-tests.md)               | 13    | 0   | 200     |
-| [dalli-client-with-deadline-and-ttl-integration-tests](stories/dalli-client-with-deadline-and-ttl-integration-tests.md)                     | 32    | 1   | 480     |
-| [dalli-client-set-multi-delete-multi-get-multi-cas](stories/dalli-client-set-multi-delete-multi-get-multi-cas.md)                           | 26    | 5   | 480     |
-| [dalli-port-pipelined-get-integration-tests](stories/dalli-port-pipelined-get-integration-tests.md)                                         | 23    | 0   | 380     |
-| [dalli-port-large-multi-get-and-lost-server-integration-tests](stories/dalli-port-large-multi-get-and-lost-server-integration-tests.md)     | 27    | 0   | 400     |
-| [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md)                                                       | 25    | 12  | 420     |
-| [dalli-client-get-with-metadata-partial](stories/dalli-client-get-with-metadata-partial.md)                                                 | 27    | 5   | 420     |
-| [dalli-client-fetch-with-lock-add-emulation](stories/dalli-client-fetch-with-lock-add-emulation.md)                                         | 18    | 2   | 480     |
-| [dalli-port-thundering-herd-integration-tests-2](stories/dalli-port-thundering-herd-integration-tests-2.md)                                 | 17    | 0   | 300     |
-| [dalli-network-errors-map-to-retryable](stories/dalli-network-errors-map-to-retryable.md)                                                   | 25    | 4   | 480     |
-| [dalli-port-network-integration-tests-2](stories/dalli-port-network-integration-tests-2.md)                                                 | 24    | 0   | 400     |
-| [dalli-port-failover-auth-admin-integration-tests](stories/dalli-port-failover-auth-admin-integration-tests.md)                             | 18    | 0   | 280     |
-| [dalli-routing-tokens-in-ring](stories/dalli-routing-tokens-in-ring.md)                                                                     | 31    | 4   | 480     |
-| [dalli-tombstone-tests-permanent-skip](stories/dalli-tombstone-tests-permanent-skip.md)                                                     | 21    | 1   | 300     |
-| [dalli-client-get-multi-yielding](stories/dalli-client-get-multi-yielding.md)                                                               | 0     | 1   | 150     |
-| [dalli-instrumentation-wrap-opentelemetry-api](stories/dalli-instrumentation-wrap-opentelemetry-api.md)                                     | 0     | 0   | —       |
+| [dalli-exclude-wire-layer-from-parity](stories/dalli-exclude-wire-layer-from-parity.md) | 0 | 0 | 260 |
+| [dalli-port-key-manager-tests](stories/dalli-port-key-manager-tests.md) | 42 | 0 | 480 |
+| [dalli-port-value-serializer-tests](stories/dalli-port-value-serializer-tests.md) | 32 | 0 | 420 |
+| [dalli-port-value-marshaller-and-protocol-base-tests](stories/dalli-port-value-marshaller-and-protocol-base-tests.md) | 36 | 0 | 470 |
+| [dalli-port-value-compressor-tests](stories/dalli-port-value-compressor-tests.md) | 38 | 0 | 480 |
+| [dalli-port-key-regularizer-ring-deadline-instrumentation-tests](stories/dalli-port-key-regularizer-ring-deadline-instrumentation-tests.md) | 22 | 0 | 310 |
+| [dalli-port-client-options-and-strict-warnings-tests](stories/dalli-port-client-options-and-strict-warnings-tests.md) | 27 | 0 | 380 |
+| [dalli-port-rack-session-tests](stories/dalli-port-rack-session-tests.md) | 28 | 0 | 420 |
+| [dalli-client-append-prepend-gat-over-memjs](stories/dalli-client-append-prepend-gat-over-memjs.md) | 10 | 5 | 260 |
+| [dalli-port-encoding-marshal-namespace-integration-tests](stories/dalli-port-encoding-marshal-namespace-integration-tests.md) | 8 | 0 | 120 |
+| [dalli-client-with-deadline-and-ttl-integration-tests](stories/dalli-client-with-deadline-and-ttl-integration-tests.md) | 32 | 1 | 480 |
+| [dalli-client-set-multi-delete-multi-get-multi-cas](stories/dalli-client-set-multi-delete-multi-get-multi-cas.md) | 13 | 5 | 380 |
+| [dalli-port-pipelined-get-integration-tests](stories/dalli-port-pipelined-get-integration-tests.md) | 23 | 0 | 380 |
+| [dalli-port-large-multi-get-and-lost-server-integration-tests](stories/dalli-port-large-multi-get-and-lost-server-integration-tests.md) | 27 | 0 | 400 |
+| [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md) | 29 | 12 | 490 |
+| [dalli-client-get-with-metadata-partial](stories/dalli-client-get-with-metadata-partial.md) | 28 | 5 | 470 |
+| [dalli-client-fetch-with-lock-add-emulation](stories/dalli-client-fetch-with-lock-add-emulation.md) | 20 | 2 | 490 |
+| [dalli-port-thundering-herd-integration-tests-2](stories/dalli-port-thundering-herd-integration-tests-2.md) | 17 | 0 | 300 |
+| [dalli-network-errors-map-to-retryable](stories/dalli-network-errors-map-to-retryable.md) | 21 | 4 | 400 |
+| [dalli-port-network-integration-tests-2](stories/dalli-port-network-integration-tests-2.md) | 28 | 0 | 420 |
+| [dalli-port-failover-auth-admin-integration-tests](stories/dalli-port-failover-auth-admin-integration-tests.md) | 18 | 0 | 280 |
+| [dalli-routing-tokens-in-ring](stories/dalli-routing-tokens-in-ring.md) | 33 | 4 | 480 |
+| [dalli-tombstone-tests-permanent-skip](stories/dalli-tombstone-tests-permanent-skip.md) | 24 | 1 | 330 |
+| [dalli-port-pipelined-delete-and-bulk-operation-tests](stories/dalli-port-pipelined-delete-and-bulk-operation-tests.md) | 27 | 0 | 380 |
+| [dalli-client-get-multi-yielding](stories/dalli-client-get-multi-yielding.md) | 0 | 1 | 150 |
+| [dalli-instrumentation-wrap-opentelemetry-api](stories/dalli-instrumentation-wrap-opentelemetry-api.md) | 0 | 0 | — |

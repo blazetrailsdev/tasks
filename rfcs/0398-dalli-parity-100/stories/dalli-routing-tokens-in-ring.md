@@ -7,11 +7,10 @@ cluster: dalli-api
 packages: ["dalli"]
 deps:
   [
-    "dalli-client-append-prepend-gat-over-memjs",
-    "dalli-client-set-multi-delete-multi-get-multi-cas",
-    "dalli-client-get-with-metadata-partial",
-    "dalli-client-fetch-with-lock-add-emulation",
     "dalli-exclude-wire-layer-from-parity",
+    "dalli-client-quiet-multi-over-memjs",
+    "dalli-client-fetch-with-lock-add-emulation",
+    "dalli-tombstone-tests-permanent-skip",
   ]
 deps-rfc: []
 est-loc: 480
@@ -27,7 +26,7 @@ closed-reason: null
 
 Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-`p_token` / `l_token` are opaque meta `P` / `L` flags that dalli sends for a proxy to route on (`protocol/base.rb:409-421`); they do not select a server in the `Ring`. The binary protocol has no field for them, so the port validates and accepts them but cannot send them. Port the tests on validation and unchanged return shapes. Tests that assert the tokens on the wire, or their threading into an excluded class, become `PERMANENT-SKIP`. Record the unsent tokens in the out-of-scope section. This replaces the closed 0371 story `dalli-routing-token-and-tombstone-upstream-tests-remainder`. The slug predates this correction: nothing here changes key routing except the two `Ring::Entry` readers.
+`p_token` / `l_token` are opaque meta `P` / `L` flags that dalli sends for a proxy to route on (`protocol/base.rb:409-421`); they do not select a server in the `Ring`. The binary protocol has no field for them, so the port validates and accepts them but cannot send them. Port the tests on validation and unchanged return shapes. Tests that assert the tokens on the wire, or their threading into an excluded class, become `PERMANENT-SKIP`: "puts P and L tokens on the wire…", "puts P and L tokens on every line…", "quiet_get_request includes routing tokens" (`RequestFormatter`), and the "threads req_options into…" tests. Record the unsent tokens in the out-of-scope section. This replaces the closed 0371 story `dalli-routing-token-and-tombstone-upstream-tests-remainder`. The slug predates this correction: nothing here changes key routing except the two `Ring::Entry` readers.
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
@@ -44,6 +43,10 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - fetch_with_lock threads routing tokens into every request it issues
   - puts P and L tokens on the wire for get, set, and incr
   - lets lock_ttl win over a colliding :vivify_ttl in req_options
+- `integration/test_cache_result.rb` (1)
+  - forwards req_options to #get_multi_with_metadata
+- `integration/test_encoding.rb` (1)
+  - writes binary values with a non-ASCII routing token
 - `integration/test_routing_tokens_bulk.rb` (19)
   - accepts routing tokens on the pipelined path without changing the result
   - accepts routing tokens on the single-server fast path

@@ -24,6 +24,10 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `integration/test_authentication.rb` (3)
+  - warns when username is provided
+  - warns when protocol: :binary option is provided
+  - warns when credentials are embedded in memcached:// URI
 - `integration/test_failover.rb` (9)
   - not lead to corrupt sockets
   - silently reconnect if server hiccups
@@ -34,18 +38,14 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - stats it still properly report
   - returns one result per server when all are alive
   - flushes the live server and raises when the servers are
-- `integration/test_authentication.rb` (3)
-  - warns when username is provided
-  - warns when protocol: :binary option is provided
-  - warns when credentials are embedded in memcached:// URI
-- `integration/test_fork_safety.rb` (3)
-  - automatically reconnects after fork
-  - does not resend buffered quiet writes when a forked child closes the client
-  - leaves the parent TLS session usable after a forked child closes the client
 - `integration/test_fiber_concurrency.rb` (3)
   - does not leave the connection dirty when a non-StandardError aborts a request
   - cleans up when @sock.close itself is interrupted by a second non-StandardError
   - does not tear down a pipelined_get when called from inside a rescue clause
+- `integration/test_fork_safety.rb` (3)
+  - automatically reconnects after fork
+  - does not resend buffered quiet writes when a forked child closes the client
+  - leaves the parent TLS session usable after a forked child closes the client
 
 ## Acceptance criteria
 

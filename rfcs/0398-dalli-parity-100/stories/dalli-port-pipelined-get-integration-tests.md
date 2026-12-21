@@ -5,7 +5,12 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
-deps: ["dalli-client-get-multi-yielding", "dalli-exclude-wire-layer-from-parity"]
+deps:
+  [
+    "dalli-exclude-wire-layer-from-parity",
+    "dalli-client-get-multi-yielding",
+    "dalli-client-quiet-multi-over-memjs",
+  ]
 deps-rfc: []
 est-loc: 380
 priority: null

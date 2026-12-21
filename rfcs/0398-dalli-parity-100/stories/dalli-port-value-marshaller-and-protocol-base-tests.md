@@ -22,6 +22,16 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `protocol/test_base.rb` (9)
+  - returns false when client is not in raw mode
+  - returns true when client is in raw mode
+  - returns true when the connection succeeds on the first attempt
+  - retries once on a transient (retryable) network error and returns true if it then succeeds
+  - returns false once a retryable failure is followed by a terminal network error
+  - returns false immediately on a terminal network error, without retrying
+  - starts pipelined_get_interleaved with an empty buffer
+  - parses held replies between chunks when the socket has nothing more
+  - is cleared when the connection closes
 - `protocol/test_value_marshaller.rb` (27)
   - sets value_max_bytes to 1MB by default
   - sets value_max_bytes to the user specified value
@@ -50,16 +60,6 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - retrieves the value when the flags indicate the value is just compressed
   - retrieves the value when the flags indicate the value is just serialized
   - retrieves the value when the flags indicate the value is neither compressed nor serialized
-- `protocol/test_base.rb` (9)
-  - returns false when client is not in raw mode
-  - returns true when client is in raw mode
-  - returns true when the connection succeeds on the first attempt
-  - retries once on a transient (retryable) network error and returns true if it then succeeds
-  - returns false once a retryable failure is followed by a terminal network error
-  - returns false immediately on a terminal network error, without retrying
-  - starts pipelined_get_interleaved with an empty buffer
-  - parses held replies between chunks when the socket has nothing more
-  - is cleared when the connection closes
 
 ## Acceptance criteria
 

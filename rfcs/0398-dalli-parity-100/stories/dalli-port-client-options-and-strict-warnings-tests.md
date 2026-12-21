@@ -22,6 +22,8 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `benchmark_test.rb` (1)
+  - runs benchmarks
 - `test_client_options.rb` (10)
   - not warn about valid options
   - does not mutate the hash passed in
@@ -50,8 +52,6 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - does not claim a relative path outside the repository
   - does not claim a gem path
   - does not treat a path merely containing the repo name as ours
-- `benchmark_test.rb` (1)
-  - runs benchmarks
 
 ## Acceptance criteria
 

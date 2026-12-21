@@ -5,9 +5,9 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-exclude-wire-layer-from-parity"]
+deps: ["dalli-exclude-wire-layer-from-parity", "dalli-client-append-prepend-gat-over-memjs"]
 deps-rfc: []
-est-loc: 480
+est-loc: 380
 priority: null
 pr: null
 claim: null
@@ -37,20 +37,6 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - stores every good key and raises for on a single server
   - logs keys but not values for on a single server
   - stores every good key and raises for across servers
-- `integration/test_pipelined_delete.rb` (13)
-  - deletes multiple keys
-  - handles empty array
-  - handles non-existent keys
-  - only deletes specified keys
-  - handles Unicode and space keys
-  - handles large batch
-  - returns the number of keys that were deleted
-  - does not count keys that were not found
-  - retries on a transient (retryable) network error and returns the real count
-  - raises Dalli::NetworkError on a terminal (non-retryable) network error
-  - aggregates the number of keys deleted per server
-  - does not count keys that were not found
-  - does not count keys that fail to enqueue
 
 Skipped today; port the body and unskip (`packages/dalli/test/`):
 

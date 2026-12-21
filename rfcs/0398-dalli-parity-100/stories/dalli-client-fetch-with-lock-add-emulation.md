@@ -5,9 +5,9 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-client-get-with-metadata-partial", "dalli-exclude-wire-layer-from-parity"]
+deps: ["dalli-exclude-wire-layer-from-parity", "dalli-client-get-with-metadata-partial"]
 deps-rfc: []
-est-loc: 480
+est-loc: 490
 priority: null
 pr: null
 claim: null
@@ -24,6 +24,10 @@ Emulate `fetch_with_lock` (thundering-herd protection) with a lock key taken by 
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `test_instrumentation.rb` (1)
+  - includes server.address and server.port (the first of two tests with this name is in `dalli-client-get-with-metadata-partial`)
+- `integration/test_numeric_flag_injection.rb` (1)
+  - rejects fetch_with_lock TTLs that would inject commands
 - `integration/test_thundering_herd.rb` (17)
   - returns value and recache status for existing key
   - returns nil value for non-existent key without vivify

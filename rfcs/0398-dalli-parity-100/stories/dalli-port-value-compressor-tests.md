@@ -22,6 +22,8 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `test_compressor.rb` (1)
+  - round-trips values while signals interrupt zlib
 - `protocol/test_value_compressor.rb` (37)
   - defaults to true
   - is true
@@ -60,8 +62,6 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - should return the value without decompressing
   - should decompress the value
   - translates that into a UnmarshalError
-- `test_compressor.rb` (1)
-  - round-trips values while signals interrupt zlib
 
 ## Acceptance criteria
 

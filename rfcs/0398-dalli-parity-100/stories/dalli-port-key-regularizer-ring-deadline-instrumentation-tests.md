@@ -7,7 +7,7 @@ cluster: dalli-tests
 packages: ["dalli"]
 deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
-est-loc: 360
+est-loc: 310
 priority: null
 pr: null
 claim: null
@@ -22,6 +22,12 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `test_instrumentation.rb` (1)
+  - uses socket path for server.address on Unix sockets and omits server.port
+- `test_ring.rb` (3)
+  - return the server when it's alive
+  - return an alive server when at least one is alive
+  - detect when a dead server is up again
 - `protocol/test_key_regularizer.rb` (18)
   - flags exactly the ASCII bytes that are control characters or whitespace
   - returns false for simple ASCII keys
@@ -41,16 +47,6 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - encode then decode returns original mixed content key
   - encode then decode returns original key with an embedded NUL byte
   - encode then decode returns original key with a non-NUL control byte
-- `test_ring.rb` (3)
-  - return the server when it's alive
-  - return an alive server when at least one is alive
-  - detect when a dead server is up again
-- `test_instrumentation.rb` (5)
-  - uses socket path for server.address on Unix sockets and omits server.port
-  - includes multiple keys for set_multi with :include
-  - includes keys for delete_multi with :include
-  - includes server.address and server.port
-  - includes server.address and server.port
 
 ## Acceptance criteria
 

@@ -5,9 +5,14 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-exclude-wire-layer-from-parity"]
+deps:
+  [
+    "dalli-exclude-wire-layer-from-parity",
+    "dalli-client-append-prepend-gat-over-memjs",
+    "dalli-client-set-multi-delete-multi-get-multi-cas",
+  ]
 deps-rfc: []
-est-loc: 420
+est-loc: 490
 priority: null
 pr: null
 claim: null
@@ -24,6 +29,13 @@ Inside a `quiet` / `multi` block, send writes as quiet binary opcodes and return
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `integration/test_operations.rb` (1)
+  - raises for a bad amount inside a quiet block without discarding earlier quiet writes
+- `integration/test_auto_created_keys.rb` (1)
+  - creates counters that memcached names by their base64 key
+- `integration/test_encoding.rb` (2)
+  - stores raw UTF-16 values as their bytes
+  - keeps earlier quiet writes when a later value is UTF-16
 - `integration/test_quiet.rb` (24)
   - supports the use of set in a quiet block
   - keeps the other quiet writes when a set raises for

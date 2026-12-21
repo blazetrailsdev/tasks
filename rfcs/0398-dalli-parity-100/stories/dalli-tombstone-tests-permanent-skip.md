@@ -5,9 +5,9 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-client-set-multi-delete-multi-get-multi-cas", "dalli-exclude-wire-layer-from-parity"]
+deps: ["dalli-exclude-wire-layer-from-parity", "dalli-client-get-with-metadata-partial"]
 deps-rfc: []
-est-loc: 300
+est-loc: 330
 priority: null
 pr: null
 claim: null
@@ -24,6 +24,11 @@ Only a tombstone itself needs meta's invalidate (`I`) flag. Port the tests on pl
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `integration/test_cache_result.rb` (2)
+  - reports a tombstoned item as stale rather than missing
+  - reports a tombstoned item as stale rather than missing
+- `integration/test_get_multi_with_metadata.rb` (1)
+  - reports a tombstoned item as stale rather than missing
 - `integration/test_tombstone.rb` (21)
   - removes the item entirely without invalidate
   - leaves a readable stale item when invalidating

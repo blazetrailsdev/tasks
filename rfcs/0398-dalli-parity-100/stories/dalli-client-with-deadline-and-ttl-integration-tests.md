@@ -5,7 +5,12 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-client-quiet-multi-over-memjs", "dalli-exclude-wire-layer-from-parity"]
+deps:
+  [
+    "dalli-exclude-wire-layer-from-parity",
+    "dalli-client-quiet-multi-over-memjs",
+    "dalli-client-fetch-with-lock-add-emulation",
+  ]
 deps-rfc: []
 est-loc: 480
 priority: null
@@ -24,6 +29,21 @@ Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrap
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `integration/test_defer_drain.rb` (11)
+  - defers the drain for quiet writes and reconciles before the next read
+  - coalesces many quiet mutations across separate quiet blocks
+  - reconciles pending quiet writes before a non-quiet mutation that reads a response
+  - does not corrupt the response stream when a quiet write errors
+  - supports quiet deletes with deferred flushing
+  - drains pending responses explicitly via drain_deferred_responses
+  - clears the pending flag so the next read requires no implicit drain
+  - is a no-op to drain_deferred_responses when nothing is pending
+  - still drains at the end of the block when defer_drain is off
+  - drains only the server a later request goes to
+  - pipelines set_multi across servers without a per-key round-trip under defer_drain
+- `integration/test_idle_connection.rb` (2)
+  - reconnects before a request that is not safe to send twice
+  - reconnects without counting a failure toward socket_max_failures
 - `integration/test_ttl.rb` (11)
   - raises error with invalid client level expires_in
   - supports a TTL on set
@@ -45,21 +65,6 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b
   - runs calls that finish in time as usual
   - raises before sending once the deadline has passed, keeping the connection
   - restores the socket's timeout after a request it cut short
-- `integration/test_idle_connection.rb` (2)
-  - reconnects before a request that is not safe to send twice
-  - reconnects without counting a failure toward socket_max_failures
-- `integration/test_defer_drain.rb` (11)
-  - defers the drain for quiet writes and reconciles before the next read
-  - coalesces many quiet mutations across separate quiet blocks
-  - reconciles pending quiet writes before a non-quiet mutation that reads a response
-  - does not corrupt the response stream when a quiet write errors
-  - supports quiet deletes with deferred flushing
-  - drains pending responses explicitly via drain_deferred_responses
-  - clears the pending flag so the next read requires no implicit drain
-  - is a no-op to drain_deferred_responses when nothing is pending
-  - still drains at the end of the block when defer_drain is off
-  - drains only the server a later request goes to
-  - pipelines set_multi across servers without a per-key round-trip under defer_drain
 
 API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `f6b0aa36fe`:
 
