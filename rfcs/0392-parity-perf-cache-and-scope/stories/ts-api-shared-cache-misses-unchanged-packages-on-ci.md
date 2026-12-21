@@ -1,6 +1,6 @@
 ---
 title: "ts-api-shared-cache-misses-unchanged-packages-on-ci"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11675
+claim: "2026-12-21T16:25:32Z"
+assignee: "ts-api-shared-cache-misses-unchanged-packages-on-ci"
 blocked-by: null
 closed-reason: null
 ---

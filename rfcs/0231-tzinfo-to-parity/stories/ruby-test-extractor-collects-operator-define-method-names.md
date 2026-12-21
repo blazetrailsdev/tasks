@@ -1,7 +1,7 @@
 ---
 title: "ruby-test-extractor-collects-operator-define-method-names"
-status: draft
-updated: 2026-12-07
+status: in-progress
+updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11676
+claim: "2026-12-21T16:31:02Z"
+assignee: "tzinfo-with-offset-classes"
 blocked-by: null
 closed-reason: null
 ---

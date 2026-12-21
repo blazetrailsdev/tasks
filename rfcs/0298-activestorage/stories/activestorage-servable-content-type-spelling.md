@@ -1,7 +1,7 @@
 ---
 title: "Remove Blob#contentType, read by Servable"
-status: blocked
-updated: 2026-11-02
+status: ready
+updated: 2026-12-21
 rfc: "0298-activestorage"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner ruling on the spelling: renaming the variant readers to content_type loses parity:api credit on Variant, VariantWithRecord and Preview (contentType), and Blob has no contentType once its getter goes; removing the getter alone is green on parity:api:calls"
+blocked-by: null
 closed-reason: null
 ---
 

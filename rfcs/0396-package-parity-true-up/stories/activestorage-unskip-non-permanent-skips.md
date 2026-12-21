@@ -1,7 +1,7 @@
 ---
 title: "activestorage: un-skip 5 non-permanent skipped tests"
-status: blocked
-updated: 2026-12-19
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: activestorage-tests
 packages:
@@ -13,9 +13,9 @@ deps-rfc: []
 est-loc: 75
 priority: null
 pr: null
-claim: "2026-12-19T17:46:48Z"
-assignee: "activestorage-unskip-non-permanent-skips"
-blocked-by: "duplicates two tracked stories: the 3 content-type tests wait on gcs-signed-get-content-type-tests-run-against-real-gcs (operator decision: real GCS credentials as a CI secret, since fake-gcs-server always applies response-content-type), and the 2 IAM tests wait on gcs-iam-client-authorization-writer (iamClient needs a writable authorization, plus ADC/gsaEmail in the emulator config)"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

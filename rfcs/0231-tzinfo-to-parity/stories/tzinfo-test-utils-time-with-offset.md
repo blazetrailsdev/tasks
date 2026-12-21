@@ -1,7 +1,7 @@
 ---
 title: "Port test_utils.rb's time_with_offset helpers and assert_equal_with_offset_and_timezone_offset"
-status: blocked
-updated: 2026-11-21
+status: ready
+updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: "2026-11-21T22:36:40Z"
-assignee: "activesupport-time-zone-passes-time-to-tzinfo"
-blocked-by: "waits on tzinfo-with-offset-classes (TimeWithOffset/DateTimeWithOffset/TimestampWithOffset unported)"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

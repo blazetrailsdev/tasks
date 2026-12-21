@@ -1,7 +1,7 @@
 ---
 title: "Port WithOffset, TimeWithOffset, DateTimeWithOffset and TimestampWithOffset"
-status: blocked
-updated: 2026-11-12
+status: in-progress
+updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
@@ -13,10 +13,10 @@ deps:
 deps-rfc: []
 est-loc: 600
 priority: 3
-pr: null
-claim: "2026-11-12T11:41:33Z"
+pr: trails#11676
+claim: "2026-12-21T16:31:02Z"
 assignee: "tzinfo-with-offset-classes"
-blocked-by: "waits on date-time-localtime-and-datetime-jd and date-time-subclass-preserving-surface: Time#localtime/gmtime/round/to_a, subclass-preserving Time.at/getlocal, DateTime.jd/to_datetime answering DateTime"
+blocked-by: null
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Timezone.get and all_identifiers read the DataSource"
-status: blocked
-updated: 2026-12-08
+status: ready
+updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
@@ -11,10 +11,10 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: trails#11270
-claim: "2026-12-08T17:25:01Z"
-assignee: "tzinfo-timezone-get-over-data-source"
-blocked-by: "parked on operator design decision: how tzinfo data reaches synchronous Timezone.get callers (awaited boot load broke non-booted consumers, CLI/generated apps and CI jobs without build:data; static import is the alternative) — see trails#11270"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

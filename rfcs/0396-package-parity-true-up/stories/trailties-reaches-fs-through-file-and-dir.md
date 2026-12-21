@@ -1,6 +1,6 @@
 ---
 title: "trailties-reaches-fs-through-file-and-dir"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11671
 claim: "2026-12-21T13:50:56Z"
 assignee: "generator-templates-follow-the-workspace-dependency-versions"
 blocked-by: null

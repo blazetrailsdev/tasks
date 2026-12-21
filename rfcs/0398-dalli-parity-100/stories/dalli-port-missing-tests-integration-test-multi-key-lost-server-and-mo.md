@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 27 missing tests across 3 files"
-status: ready
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 378
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11673
+claim: "2026-12-21T16:20:54Z"
+assignee: "dalli-port-missing-tests-integration-test-large-multi-get-and-more"
 blocked-by: null
 closed-reason: null
 ---

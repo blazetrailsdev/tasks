@@ -1,6 +1,6 @@
 ---
 title: "dalli: port 30 missing tests across 3 files"
-status: blocked
+status: closed
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
@@ -14,8 +14,8 @@ priority: null
 pr: null
 claim: "2026-12-21T13:21:00Z"
 assignee: "dalli-port-missing-tests-integration-test-cas-and-more"
-blocked-by: "port-dalli-protocol-layer-and-drop-memjs (operator-blocked): test_defer_drain/test_encoding need Client#quiet, defer_drain, drain_deferred_responses, set_multi, append/prepend over the meta protocol; test_failover needs multi-server kill/restart harness. memjs-backed lib/protocol/base.ts has none of these."
-closed-reason: null
+blocked-by: null
+closed-reason: "Superseded by the RFC 0398 rewrite (2026-12-21): dalli stays a memjs wrapper, the wire layer is excluded from parity, and the gap is re-cut into feature stories measured on trails db4d4aa45b."
 ---
 
 ## Context

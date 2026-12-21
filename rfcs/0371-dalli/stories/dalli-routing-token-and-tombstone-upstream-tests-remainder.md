@@ -1,7 +1,7 @@
 ---
 title: "dalli-routing-token-and-tombstone-upstream-tests-remainder"
-status: draft
-updated: 2026-12-14
+status: closed
+updated: 2026-12-21
 rfc: "0371-dalli"
 cluster: null
 packages: ["dalli"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Re-owned by RFC 0398 (2026-12-21): routing tokens move to dalli-routing-tokens-in-ring, and tombstones get a PERMANENT-SKIP in dalli-tombstone-tests-permanent-skip."
 ---
 
 ## Context

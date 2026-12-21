@@ -1,7 +1,7 @@
 ---
 title: "GCS content-type signed-GET tests run un-skipped against an endpoint that answers the stored type"
-status: blocked
-updated: 2026-11-24
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: "2026-11-23T23:39:45Z"
-assignee: "gcs-signed-get-content-type-tests-run-against-real-gcs"
-blocked-by: "operator decision: fake-gcs-server (latest v1.56.1, fakestorage/object.go:1209-1219) applies response-content-type unconditionally with no config switch, so the only endpoint meeting the AC is real GCS; needs GCS credentials provisioned as a CI secret (or an upstream fake-gcs-server change)"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

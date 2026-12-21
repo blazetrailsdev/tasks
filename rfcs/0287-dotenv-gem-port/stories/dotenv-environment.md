@@ -1,6 +1,6 @@
 ---
 title: "Port Dotenv::Environment and environment_spec.rb"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core
@@ -9,9 +9,9 @@ deps: ["dotenv-parser-and-parser-spec"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11674
+claim: "2026-12-21T16:20:25Z"
+assignee: "dotenv-diff-spec-description-less-expect-examples"
 blocked-by: null
 closed-reason: null
 ---

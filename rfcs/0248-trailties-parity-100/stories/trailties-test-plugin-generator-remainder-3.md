@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-plugin-generator-remainder-3"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T16:26:08Z"
+assignee: "generated-engine-scaffold-typechecks"
 blocked-by: null
 closed-reason: null
 ---

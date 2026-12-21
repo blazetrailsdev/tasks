@@ -1,6 +1,6 @@
 ---
 title: "Port Rack::OpenID over npm openid"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-rack

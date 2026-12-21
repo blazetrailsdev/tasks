@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 23 missing tests from protocol/test_connection_manager.rb (part 2/3)"
-status: ready
-updated: 2026-12-18
+status: closed
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Superseded by the RFC 0398 rewrite (2026-12-21): dalli stays a memjs wrapper, the wire layer is excluded from parity, and the gap is re-cut into feature stories measured on trails db4d4aa45b."
 ---
 
 ## Context

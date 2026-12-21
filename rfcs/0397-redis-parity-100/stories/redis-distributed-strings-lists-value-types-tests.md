@@ -1,6 +1,6 @@
 ---
 title: "redis: port Distributed strings, lists, value_types, hashes and hll tests"
-status: claimed
+status: done
 updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,7 +9,7 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11672
 claim: "2026-12-21T15:51:43Z"
 assignee: "redis-distributed-sets-and-sorted-sets-tests"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "redis: extract Lint::HyperLogLog into test/lint/hyper-log-log.ts"
-status: draft
+status: ready
 updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: null

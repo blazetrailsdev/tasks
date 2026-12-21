@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a synchronous Kernel#` for callers that cannot await"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-ruby-compat

@@ -1,6 +1,6 @@
 ---
 title: "dalli: port 16 missing tests from integration/test_pipelined_get.rb (part 2/2)"
-status: blocked
+status: closed
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-12-20T23:50:54Z"
 assignee: "dalli-port-integration-test-network-tests-2"
-blocked-by: "Needs PipelinedGetter, get_multi_cas and two-server fixtures: dalli-api-pipelined-getter"
-closed-reason: null
+blocked-by: null
+closed-reason: "Superseded by the RFC 0398 rewrite (2026-12-21): dalli stays a memjs wrapper, the wire layer is excluded from parity, and the gap is re-cut into feature stories measured on trails db4d4aa45b."
 ---
 
 ## Context

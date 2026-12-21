@@ -1,7 +1,7 @@
 ---
 title: "redis-test-helper-retire-new-client"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []

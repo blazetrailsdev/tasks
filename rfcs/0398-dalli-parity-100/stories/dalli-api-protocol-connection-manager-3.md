@@ -1,7 +1,7 @@
 ---
 title: "dalli: add 16 missing API members in protocol/connection_manager.rb (part 3/3)"
-status: blocked
-updated: 2026-12-20
+status: closed
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages:
@@ -14,8 +14,8 @@ priority: null
 pr: null
 claim: "2026-12-20T15:20:53Z"
 assignee: "dalli-api-protocol-connection-manager-3"
-blocked-by: "Blocked on port-dalli-protocol-layer-and-drop-memjs (operator decision 2026-12-10 keeps Protocol::Meta and the socket layer out of the port; trails' dalli runs over memjs). These members (meta response parsing, ConnectionManager read/write buffers, Client#set_multi via write_multi_req) need that socket/meta layer; unblock when the operator approves porting it."
-closed-reason: null
+blocked-by: null
+closed-reason: "Superseded by the RFC 0398 rewrite (2026-12-21): dalli stays a memjs wrapper, the wire layer is excluded from parity, and the gap is re-cut into feature stories measured on trails db4d4aa45b."
 ---
 
 ## Context

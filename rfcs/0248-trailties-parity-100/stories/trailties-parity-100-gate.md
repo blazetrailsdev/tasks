@@ -1,7 +1,7 @@
 ---
 title: "trailties: gate CI at 100% API and test parity"
-status: ready
-updated: 2026-11-19
+status: blocked
+updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: receipts
 packages: [trailties]
@@ -68,9 +68,9 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-21T16:26:08Z"
+assignee: "generated-engine-scaffold-typechecks"
+blocked-by: "waits on the rest of RFC 0248 (30+ open stories, e.g. generated-plugin-bin-trails-cannot-boot, generators-port-module-namespacing): a 100% gate cannot pass on main until they land"
 closed-reason: null
 ---
 

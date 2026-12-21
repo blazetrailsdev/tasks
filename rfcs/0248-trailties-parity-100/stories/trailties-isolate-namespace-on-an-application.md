@@ -1,7 +1,7 @@
 ---
 title: "trailties-isolate-namespace-on-an-application"
-status: blocked
-updated: 2026-11-22
+status: ready
+updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: "2026-11-22T00:33:34Z"
-assignee: "engine-controllers-resolve-for-unused-routes"
-blocked-by: "needs operator decision: what Ruby module AppTemplate maps to in a trails app (story Context)"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

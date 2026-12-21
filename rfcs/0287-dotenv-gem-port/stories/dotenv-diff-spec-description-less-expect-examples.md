@@ -1,6 +1,6 @@
 ---
 title: "dotenv-diff-spec-description-less-expect-examples"
-status: draft
+status: in-progress
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11674
+claim: "2026-12-21T16:20:25Z"
+assignee: "dotenv-diff-spec-description-less-expect-examples"
 blocked-by: null
 closed-reason: null
 ---
