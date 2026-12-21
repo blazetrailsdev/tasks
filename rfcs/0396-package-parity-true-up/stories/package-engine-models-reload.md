@@ -5,7 +5,8 @@ updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
-deps: []
+deps:
+  - installed-package-engine-models-seat-without-initializer
 deps-rfc: []
 est-loc: 300
 priority: null
