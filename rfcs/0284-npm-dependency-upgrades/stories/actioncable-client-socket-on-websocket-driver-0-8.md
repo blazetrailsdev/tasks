@@ -1,7 +1,7 @@
 ---
 title: "Decide and land actioncable on websocket-driver 0.8"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["actioncable"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11649
+claim: "2026-12-21T01:50:50Z"
+assignee: "actioncable-client-socket-on-websocket-driver-0-8"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Vendor the dotenv gem at v3.2.0"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-foundation

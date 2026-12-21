@@ -1,6 +1,6 @@
 ---
 title: "package-engine-models-reload"
-status: in-progress
+status: blocked
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: trails#11648
 claim: "2026-12-20T23:23:29Z"
 assignee: "active-record-set-filter-attributes-initializer-unported"
-blocked-by: null
+blocked-by: "installed-package-engine-models-seat-without-initializer: removing action_mailbox.app breaks the installed-tarball production boot (Generated App Tests, NameError Blob)"
 closed-reason: null
 ---
 
