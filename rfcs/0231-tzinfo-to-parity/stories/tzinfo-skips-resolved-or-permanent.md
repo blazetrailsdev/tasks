@@ -6,8 +6,11 @@ rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: ["tzinfo"]
 deps:
-  - tzinfo-timezone-get-over-data-source
-  - tzinfo-timezone-reads-the-data-source
+  [
+    "tzinfo-timezone-get-over-data-source",
+    "tzinfo-timezone-reads-the-data-source",
+    "tzinfo-zoneinfo-files-are-permanently-unported",
+  ]
 deps-rfc: []
 est-loc: 120
 priority: null

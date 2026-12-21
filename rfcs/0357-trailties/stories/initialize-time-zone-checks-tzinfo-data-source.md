@@ -5,8 +5,7 @@ updated: 2026-11-19
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
-deps:
-  - tzinfo-zoneinfo-data-source
+deps: ["tzinfo-zoneinfo-files-are-permanently-unported"]
 deps-rfc: []
 est-loc: null
 priority: null

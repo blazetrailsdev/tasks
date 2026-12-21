@@ -56,15 +56,25 @@ tzinfo stories that built the stand-in are done.
 
 - **The `ts_all*.rb` suite runners.** They only `require` the `tc_*` files and
   define no tests.
-- **A host-`zoneinfo` production path.** `ZoneinfoDataSource` is ported and
-  tested, but trails' default is the generated tzinfo-data, so no platform
-  depends on `/usr/share/zoneinfo`.
+- **Reading the host's `zoneinfo` files.** trails ships the generated
+  tzinfo-data, so `ZoneinfoDataSource` would never be the default. It,
+  `zoneinfo_reader.rb`, `posix_time_zone_parser.rb`, `transition_rule.rb` and
+  `annual_rules.rb` are permanently unported, with their tests (operator,
+  2026-12-21; `tzinfo-zoneinfo-files-are-permanently-unported`).
 
 ## Alternatives considered
 
 - **Keep the Intl stand-in and port only the value classes.** Rejected: periods
   and transitions are what ActiveSupport's `TimeZone` reads, and the stand-in is
   the deviation.
+
+- **Node's own time zones (`Intl` / `Temporal`) as the only source.** Rejected
+  2026-12-21: offsets and transitions are there, but zone abbreviations are not
+  (`Asia/Tokyo` answers `GMT+9`, not `JST`), and neither is the base / DST split
+  that `TimeZone#utc_offset` reads.
+- **A WASM build.** Rejected 2026-12-21: tzinfo is plain Ruby, so there is no C
+  library to compile. Another time zone library would bring its own data and
+  still need tzinfo's API written over it.
 
 ## Rollout
 
@@ -85,7 +95,8 @@ stories chain reader → data source, and the Ruby-source chain is definers →
 
 ## Verification
 
-`pnpm parity:api`: tzinfo 371/371, 45/45 files. `pnpm parity:test`: tzinfo
+`pnpm parity:api`: tzinfo at 100% of methods and files, less the five
+permanently unported files under Non-goals. `pnpm parity:test`: tzinfo
 reports its Ruby denominator and reaches 100% matched with only `PERMANENT-SKIP`
 skips.
 
@@ -94,12 +105,15 @@ skips.
 1. **Which data source is the default?** Resolved: the gem's
    `create_default_data_source` order, ported as written. trails ships the
    generated tzinfo-data, so the order resolves to `RubyDataSource` everywhere,
-   and `ZoneinfoDataSource` is reached only when an app sets it.
+   and `ZoneinfoDataSource` is not ported (see Non-goals).
 2. **How does `RubyDataSource` load Ruby definition files?** Resolved: a build
-   step generates TS modules from the definitions, loaded by an awaited
-   `import()`.
+   step generates TS modules from the definitions. Each one is loaded
+   synchronously on the first lookup of its zone, as Ruby does (operator,
+   2026-12-21; `tzinfo-data-split-per-region`).
 
 ## Changelog
 
 - 2026-11-09: initial RFC; Open Questions resolved above, so it lands `active`.
 - 2026-11-09: revised for review feedback.
+- 2026-12-21: the zoneinfo reader path is dropped as permanently unported, and
+  zone data loads per zone on first use (operator).
