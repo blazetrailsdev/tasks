@@ -1,5 +1,5 @@
 ---
-rfc: "0000-agent-dev-loop-round-2"
+rfc: "0403-agent-dev-loop-round-2"
 title: "Agent dev loop, round 2: test startup, gates that answer first time, and CI reds a PR did not cause"
 status: draft
 created: 2026-12-21
@@ -12,7 +12,7 @@ clusters:
   - ci-blast-radius
 ---
 
-# RFC — Agent dev loop, round 2
+# RFC 0403 — Agent dev loop, round 2
 
 ## Summary
 

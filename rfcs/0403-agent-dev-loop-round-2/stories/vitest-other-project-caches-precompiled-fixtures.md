@@ -2,7 +2,7 @@
 title: "Vitest: the other project skips the precompiled view fixtures when they are unchanged"
 status: draft
 updated: 2026-12-21
-rfc: "0000-agent-dev-loop-round-2"
+rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup
 packages: [actionview, scripts]
 deps: []
