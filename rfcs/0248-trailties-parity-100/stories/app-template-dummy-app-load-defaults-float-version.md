@@ -1,6 +1,6 @@
 ---
 title: "application.ts.tt: port the dummy_app load_defaults VERSION.to_f arm"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null

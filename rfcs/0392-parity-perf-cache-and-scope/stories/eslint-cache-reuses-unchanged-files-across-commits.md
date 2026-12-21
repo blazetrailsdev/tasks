@@ -1,6 +1,6 @@
 ---
 title: "eslint-cache-reuses-unchanged-files-across-commits"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

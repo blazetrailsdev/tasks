@@ -1,6 +1,6 @@
 ---
 title: "dalli: exclude the meta wire layer from parity and record the memjs ruling"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: dealloc_node_i2 writes next/prev instead of xmlUnlinkNode"
-status: claimed
+status: done
 updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#11689
 claim: "2026-12-21T21:49:59Z"
 assignee: "nokogiri-attribute-decl-struct-reader"
 blocked-by: null

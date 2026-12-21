@@ -1,6 +1,6 @@
 ---
 title: "redis-cert-store-default-paths-roots"
-status: draft
+status: in-progress
 updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11687
+claim: "2026-12-21T22:17:12Z"
+assignee: "redis-cert-store-default-paths-roots"
 blocked-by: null
 closed-reason: null
 ---

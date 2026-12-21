@@ -1,7 +1,7 @@
 ---
 title: "Make the mysql2 port and adapter work on npm mysql2 3.26"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["mysql2", "activerecord"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T22:49:35Z"
+assignee: "mysql2-gem-port-on-npm-mysql2-3-26"
 blocked-by: null
 closed-reason: null
 ---

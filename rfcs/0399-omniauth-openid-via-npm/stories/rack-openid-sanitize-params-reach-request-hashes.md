@@ -1,6 +1,6 @@
 ---
 title: "rack-openid-sanitize-params-reach-request-hashes"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: null
