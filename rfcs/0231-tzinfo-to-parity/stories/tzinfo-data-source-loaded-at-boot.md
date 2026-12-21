@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: trails#11270
 claim: "2026-12-08T18:32:00Z"
@@ -39,12 +39,25 @@ outside `packages/tzinfo/test` ever loads a data source:
 This is the awaited-boot-step shape of CLAUDE.md § "An adapter file is loaded
 by an awaited step" (as `nokogiri/extension`, `mail/multibyte/unicode_tables`).
 
+### Operator decision (2026-12-20): static import, not an awaited boot load
+
+trails#11270 tried the awaited boot load and was closed: it broke every
+consumer that never boots (CLI, generated apps, CI jobs without `build:data`).
+The data is reached by a **static import** instead, as Ruby's
+`require 'tzinfo/data'` is synchronous: importing the tzinfo data entry seats
+`RubyDataSource` with its definition modules already loaded, so
+`Timezone.get` answers synchronously in any process, booted or not. Watch
+module size and import time; splitting into per-region modules later is
+allowed if it matters.
+
 ## Acceptance criteria
 
-- [ ] A booted application, and the test setup of activesupport, et-orbi and
-      every package whose tests reach `ActiveSupport::TimeZone`, seat
-      `TZInfo.loadPath` from `@blazetrails/tzinfo/data` and await
-      `RubyDataSource.load()` before the first `Timezone.get`.
-- [ ] With that in place `DataSource.get()` answers a `RubyDataSource` in those
-      runs, so `tzinfo-timezone-get-over-data-source` can switch `get` /
-      `allIdentifiers` without breaking them.
+- [ ] `@blazetrails/tzinfo/data` is reached through a static import (no awaited
+      boot step), and `DataSource.get()` answers a `RubyDataSource` in any
+      process that imports tzinfo, booted or not: activesupport, et-orbi,
+      the CLI and generated apps.
+- [ ] The generated data is available wherever those packages build and test
+      (`build:data` runs as part of the build, or the data is checked in), so a
+      CI job that skips it does not fail.
+- [ ] With that in place `tzinfo-timezone-get-over-data-source` can switch
+      `get` / `allIdentifiers` without breaking them.
