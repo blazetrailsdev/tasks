@@ -1,7 +1,7 @@
 ---
 title: "devise-test-app-initializer-omniauth-providers"
 status: blocked
-updated: 2026-12-20
+updated: 2026-12-21
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -15,7 +15,7 @@ priority: null
 pr: null
 claim: "2026-12-20T21:16:21Z"
 assignee: "devise-omniauth"
-blocked-by: "needs omniauth-facebook-and-openid-strategies (OmniAuth::Strategies::Facebook/OpenID unported; test-app initializer requires both gems)"
+blocked-by: "needs omniauth-facebook-strategy (OmniAuth::Strategies::Facebook unported; the test-app initializer requires omniauth-facebook). The OpenID half is covered by omniauth-openid-strategy."
 closed-reason: null
 ---
 

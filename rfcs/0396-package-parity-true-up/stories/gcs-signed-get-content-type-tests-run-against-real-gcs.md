@@ -1,6 +1,6 @@
 ---
 title: "GCS content-type signed-GET tests run un-skipped against an endpoint that answers the stored type"
-status: ready
+status: blocked
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-21T19:29:23Z"
+assignee: "image-processing-vips-option-table-on-wasm-vips-0-0-20"
+blocked-by: "waiting on upstream fake-gcs-server: PR making a signed GET not apply response-content-type (fakestorage/object.go:1209-1219) must be opened by the operator and released before the CI pin bump"
 closed-reason: null
 ---
 

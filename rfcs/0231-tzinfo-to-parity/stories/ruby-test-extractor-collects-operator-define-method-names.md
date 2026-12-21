@@ -1,6 +1,6 @@
 ---
 title: "ruby-test-extractor-collects-operator-define-method-names"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null

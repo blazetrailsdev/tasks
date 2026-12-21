@@ -1,6 +1,6 @@
 ---
 title: "Port OmniAuth::Strategies::OpenID and its spec; unblock devise"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-strategy
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T19:50:53Z"
+assignee: "omniauth-openid-strategy"
 blocked-by: null
 closed-reason: null
 ---

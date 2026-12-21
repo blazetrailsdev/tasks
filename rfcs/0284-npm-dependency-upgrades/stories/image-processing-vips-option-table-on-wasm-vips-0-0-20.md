@@ -1,7 +1,7 @@
 ---
 title: "Update image-processing's vips option table for wasm-vips 0.0.20"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["image-processing", "activestorage"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11683
+claim: "2026-12-21T19:29:23Z"
+assignee: "image-processing-vips-option-table-on-wasm-vips-0-0-20"
 blocked-by: null
 closed-reason: null
 ---
