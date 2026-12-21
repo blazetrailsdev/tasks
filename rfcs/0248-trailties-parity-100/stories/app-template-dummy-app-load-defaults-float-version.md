@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 40
+est-loc: 80
 priority: null
 pr: trails#10692
 claim: "2026-11-24T02:59:56Z"
@@ -28,8 +28,17 @@ Converging also needs `Configuration#loadDefaults`
 its `switch (String(targetVersion))` renders `8.0` as `"8"`, where Ruby's
 `case target_version.to_s` gives `"8.0"`.
 
+### Operator decision (2026-12-21): use the Rails version, 8.1
+
+Rails' `Rails::VERSION::STRING.to_f` maps to trails' `RAILS_VERSION`
+(`packages/trailties/lib/gem-version.ts`, `STRING: "8.1.4.1"`), not to the
+trails package version `0.1.0.alpha…`. The dummy-app arm emits the
+`RAILS_VERSION.STRING` to_f equivalent, which is `8.1`, and `loadDefaults`
+accepts it (an `8.1` arm, rendering the Float as Ruby's `Float#to_s`).
+
 ## Acceptance criteria
 
+- [ ] The `dummyApp` arm of `application.ts.tt` emits the `RAILS_VERSION.STRING.to_f` equivalent (`8.1`), not the trails package version.
 - [ ] `application.ts.tt` ports the `dummyApp` arm, emitting the `Trails.VERSION.STRING.to_f` equivalent.
 - [ ] `loadDefaults` renders a Float target as Ruby's `Float#to_s` does (`8.0` → `"8.0"`).
 - [ ] `plugin_generator_test.rb:616` "dummy application uses dynamic rails version number" is ported and passes.
