@@ -25,5 +25,5 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- [ ] `DocumentFragment#dup` ported (needs `Document#dup` and `Node#dup(level, new_document)`).
+- [ ] `DocumentFragment#dup` ported (`Document#dup` shipped in trails#11684; still needs `Node#dup(level, new_document)`, `nokogiri-xml-node-dup-over-xml-doc-copy-node`), and `HTML5.DocumentFragment#dup`, which Nokogiri does not define, deleted in favor of it.
 - [ ] The remaining `DocumentFragment` instance methods ported with their Rails tests.

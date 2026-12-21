@@ -45,7 +45,8 @@ Shipped by the trails PR for `nokogiri-gumbo-tree-construction-error-coverage`: 
 Still open, and why:
 
 - `create_internal_subset` (`xmlCreateIntSubset`, `ext/nokogiri/xml_node.c:852-876`) and `create_external_subset` (`xmlNewDtd`, `:885-909`): libxml2-wasm 0.7.2 exports neither. `nokogiri-libxml2-wasm-nsdef-write-and-create-int-subset` already covers the first.
-- `Document#dup(level)` / `#clone(level)` (`xmlCopyDoc`) and the `Node.new` yield arm's `dup`: not exported.
+- `Document#dup(level)` / `#clone(level)` shipped in trails#11684 with their tests, over the now-exported `xmlCopyDoc`. Only `node ownership after document dup` / `clone` stay skipped, for `Node#parse`.
+- The `Node.new` yield arm's `dup` still waits on `Node#dup` (`nokogiri-xml-node-dup-over-xml-doc-copy-node`).
 - `Node#parse` (`xmlParseInNodeContext`): `nokogiri-xml-node-parse-in-context`.
 - `ParseOptions#dtdload` loading `staff.dtd`: `external_subset` answers `nil` after `Document.parse(STAFF, XML_FILE) { |c| c.dtdload }` because no input provider resolves the DTD's path. libxml2-wasm exports `xmlRegisterInputProvider`; this one needs no upstream release.
 - `undef_method :swap, :default_namespace=, :line, :add_namespace, :line=`: `XML::Node` has none of those five members in trails yet, and `rbModUndefMethod` raises `NameError` for an undefined name, so each is undefined once `Node` ports it. The `line` / `line=` tests already pass.
