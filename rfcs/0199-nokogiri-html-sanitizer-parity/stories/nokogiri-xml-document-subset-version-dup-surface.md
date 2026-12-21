@@ -10,7 +10,7 @@ deps:
   - nokogiri-xml-parse-dtdload-resolves-external-dtd
   - nokogiri-xml-node-parse-in-context
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: "2026-12-08T18:44:52Z"
