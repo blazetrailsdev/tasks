@@ -6,7 +6,8 @@ rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:
   - "trailties"
-deps: []
+deps:
+  - engine-models-seated-without-invented-initializers
 deps-rfc: []
 est-loc: 330
 priority: null
