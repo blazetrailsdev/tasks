@@ -1,7 +1,7 @@
 ---
 title: "actionpack and trailties load actionview only at call time"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: [actionpack, actionview, trailties]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T15:20:49Z"
+assignee: "actionpack-loads-actionview-only-at-call-time"
 blocked-by: null
 closed-reason: null
 ---

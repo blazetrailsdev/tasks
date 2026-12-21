@@ -1,6 +1,6 @@
 ---
 title: "TS extractor credits a module literal's data property as a Ruby attr_accessor"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null

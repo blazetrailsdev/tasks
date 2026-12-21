@@ -1,6 +1,6 @@
 ---
 title: "Port the scaffold tests that run inside a generated engine"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
