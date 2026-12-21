@@ -6,7 +6,8 @@ rfc: "0396-package-parity-true-up"
 cluster: tzinfo-tests
 packages:
   - "tzinfo"
-deps: []
+deps:
+  - tzinfo-timezone-reads-the-data-source
 deps-rfc: []
 est-loc: 45
 priority: null
