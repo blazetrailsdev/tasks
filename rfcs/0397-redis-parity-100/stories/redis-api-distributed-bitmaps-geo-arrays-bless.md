@@ -1,6 +1,6 @@
 ---
 title: "redis-api-distributed-bitmaps-geo-arrays-bless"
-status: ready
+status: in-progress
 updated: 2026-12-20
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11643
+claim: "2026-12-20T23:20:49Z"
+assignee: "redis-api-distributed-bitmaps-geo-arrays-bless"
 blocked-by: null
 closed-reason: null
 ---

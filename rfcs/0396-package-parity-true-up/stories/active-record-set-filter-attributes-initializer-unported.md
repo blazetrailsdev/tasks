@@ -1,6 +1,6 @@
 ---
 title: "trailties: port active_record.set_filter_attributes; on_load(:active_record) runs before config/initializers"
-status: ready
+status: closed
 updated: 2026-12-20
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-20T23:23:29Z"
+assignee: "active-record-set-filter-attributes-initializer-unported"
 blocked-by: null
-closed-reason: null
+closed-reason: 'PERMANENT: active_record.set_filter_attributes is ported (packages/trailties/lib/trailties/active-record.ts:500); deferring on_load(:active_record) past config/initializers was rejected by the operator on 2026-12-17, packages/trailties/CLAUDE.md, "A framework''s load hooks have run by the end of boot", and the configuration test is parked PERMANENT-SKIP against it.'
 ---
 
 ## Context

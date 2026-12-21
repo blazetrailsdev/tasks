@@ -1,6 +1,6 @@
 ---
 title: "The playground's in-memory database fallback has FTS5, so chat boots without OPFS"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null

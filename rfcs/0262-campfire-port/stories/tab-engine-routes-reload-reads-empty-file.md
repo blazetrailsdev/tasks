@@ -1,6 +1,6 @@
 ---
 title: "A routes reload in a playground tab evaluates the empty seated engine routes file"
-status: in-progress
+status: done
 updated: 2026-12-20
 rfc: "0262-campfire-port"
 cluster: null

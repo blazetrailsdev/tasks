@@ -10,7 +10,7 @@ packages:
 clusters:
   - redis-api
   - redis-tests
-priority: 2
+priority: 3
 ---
 
 # RFC 0397 — redis: port the rest of redis-rb to 100% parity
