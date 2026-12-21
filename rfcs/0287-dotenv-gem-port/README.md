@@ -17,6 +17,7 @@ clusters:
   - dotenv-parser
   - dotenv-core
   - dotenv-trails
+priority: 4
 ---
 
 # RFC 0287 — @blazetrails/dotenv: port dotenv-rails so .env files load at boot

@@ -1,7 +1,7 @@
 ---
 title: "Port Dotenv.load, load!, overwrite, overwrite!, parse and update, with their specs"
-status: draft
-updated: 2026-12-09
+status: ready
+updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core
 packages: ["dotenv"]

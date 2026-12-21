@@ -1,7 +1,7 @@
 ---
 title: "package-engine-models-reload"
-status: claimed
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11648
 claim: "2026-12-20T23:23:29Z"
 assignee: "active-record-set-filter-attributes-initializer-unported"
 blocked-by: null

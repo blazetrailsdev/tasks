@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-libxml2-wasm-export-missing-c-functions"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11647
+claim: "2026-12-21T00:20:51Z"
+assignee: "nokogiri-libxml2-wasm-export-missing-c-functions"
 blocked-by: null
 closed-reason: null
 ---

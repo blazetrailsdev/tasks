@@ -1,7 +1,7 @@
 ---
 title: "trailmap: give the container a push credential for the tasks checkout"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: null
 packages: []

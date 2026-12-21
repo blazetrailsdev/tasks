@@ -1,7 +1,7 @@
 ---
 title: "mountable-engine-scaffold-typechecks-and-runs"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

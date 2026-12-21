@@ -1,7 +1,7 @@
 ---
 title: "Adapter warning tests stub Base.logger"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11644
+claim: "2026-12-21T00:00:31Z"
+assignee: "adapter-configure-connection-timeout-recovery-test"
 blocked-by: null
 closed-reason: null
 ---

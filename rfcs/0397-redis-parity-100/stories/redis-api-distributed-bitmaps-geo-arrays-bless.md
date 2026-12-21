@@ -1,7 +1,7 @@
 ---
 title: "redis-api-distributed-bitmaps-geo-arrays-bless"
-status: in-progress
-updated: 2026-12-20
+status: done
+updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []

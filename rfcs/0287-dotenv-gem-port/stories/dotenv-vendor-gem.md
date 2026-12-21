@@ -1,7 +1,7 @@
 ---
 title: "Vendor the dotenv gem at v3.2.0"
-status: draft
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-foundation
 packages: ["dotenv"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11646
+claim: "2026-12-21T00:04:37Z"
+assignee: "dotenv-vendor-gem"
 blocked-by: null
 closed-reason: null
 ---

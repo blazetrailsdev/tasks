@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 24 missing tests from integration/test_network.rb (part 2/2)"
-status: claimed
-updated: 2026-12-20
+status: blocked
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-20T23:50:54Z"
 assignee: "dalli-port-integration-test-network-tests-2"
-blocked-by: null
+blocked-by: "Needs the socket/protocol layer (mock servers, Thread#raise/kill, SSL, unix socket, quiet-mode retries): port-dalli-protocol-layer-and-drop-memjs"
 closed-reason: null
 ---
 

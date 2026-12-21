@@ -1,7 +1,7 @@
 ---
 title: "redis: port client, url_param, encoding and unknown-commands tests"
-status: in-progress
-updated: 2026-12-20
+status: done
+updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages: ["redis"]

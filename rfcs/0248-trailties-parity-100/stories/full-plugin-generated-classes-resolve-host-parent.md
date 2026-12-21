@@ -1,7 +1,7 @@
 ---
 title: "full-plugin-generated-classes-resolve-host-parent"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

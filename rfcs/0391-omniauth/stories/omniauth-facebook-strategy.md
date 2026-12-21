@@ -1,7 +1,7 @@
 ---
 title: "omniauth-facebook-strategy"
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 rfc: "0391-omniauth"
 cluster: null
 packages: []

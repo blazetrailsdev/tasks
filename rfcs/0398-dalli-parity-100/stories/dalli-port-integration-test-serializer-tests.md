@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 6 missing tests from integration/test_serializer.rb"
-status: claimed
-updated: 2026-12-20
+status: done
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -10,7 +10,7 @@ deps: []
 deps-rfc: []
 est-loc: 84
 priority: null
-pr: null
+pr: trails#11645
 claim: "2026-12-20T23:50:54Z"
 assignee: "dalli-port-integration-test-network-tests-2"
 blocked-by: null

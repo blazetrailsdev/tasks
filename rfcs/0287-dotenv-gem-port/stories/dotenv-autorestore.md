@@ -1,7 +1,7 @@
 ---
 title: "Port dotenv/autorestore, its Minitest file and the railtie's autorestore specs"
-status: draft
-updated: 2026-12-09
+status: ready
+updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv"]

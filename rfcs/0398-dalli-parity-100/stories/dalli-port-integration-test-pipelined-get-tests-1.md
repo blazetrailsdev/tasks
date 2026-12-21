@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 16 missing tests from integration/test_pipelined_get.rb (part 1/2)"
-status: claimed
-updated: 2026-12-20
+status: blocked
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-20T23:50:54Z"
 assignee: "dalli-port-integration-test-network-tests-2"
-blocked-by: null
+blocked-by: "9/16 ported in trails#11645; the 7 left need PipelinedGetter/pipeline_next_responses, Client#multi, set_multi and get_multi_cas: dalli-api-pipelined-getter"
 closed-reason: null
 ---
 
