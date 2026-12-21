@@ -48,6 +48,11 @@ cost). This story is the plan, not the implementation.
 - [ ] The coupled pins are handled explicitly: `@rails/*` with the Rails ref,
       `@37signals/lexxy` and lexxy's `trix` with `vendor/lexxy`, the
       `typescript` aliases with their RFC.
+- [ ] Generator templates are a place a bump must reach: the ranges
+      `packages/trailties/lib/generators/trails/app/templates/package.json.tt`
+      and `packages/activerecord-cli/lib/init.ts` write are held to the
+      workspace manifests by `app-generator.trails.test.ts` and `init.test.ts`,
+      so an npm bump that moves a manifest also moves the template.
 - [ ] The limits are written down as rules the automation enforces: no published
       range wider than what CI installs, no ratchet reseed, no hand-added
       bump-ledger row, no re-pin of an unread body.
