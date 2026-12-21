@@ -1,6 +1,6 @@
 ---
 title: "Port TransitionRule's hierarchy and AnnualRules"
-status: ready
+status: closed
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -17,7 +17,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "operator 2026-12-21: trails ships its own tzinfo-data, so the host zoneinfo path is permanently unported; recorded by tzinfo-zoneinfo-files-are-permanently-unported"
 ---
 
 ## Context

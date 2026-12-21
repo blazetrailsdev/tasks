@@ -1,7 +1,7 @@
 ---
 title: "initialize-time-zone-checks-tzinfo-data-source"
-status: blocked
-updated: 2026-11-19
+status: ready
+updated: 2026-12-21
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-11-19T14:46:37Z"
-assignee: "health-controller-is-not-importable-from-trailties"
-blocked-by: "TZInfo::DataSource.get is ported (#10065) but createDefaultDataSource needs TZInfo::DataSources::ZoneinfoDataSource (or tzinfo-data's TZInfo::Data), neither ported, so calling it in the initializer makes every boot raise. Waits on tzinfo-zoneinfo-data-source."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

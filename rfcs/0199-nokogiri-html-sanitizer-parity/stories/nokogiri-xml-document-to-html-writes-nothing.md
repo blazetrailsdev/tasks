@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-document-to-html-writes-nothing"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

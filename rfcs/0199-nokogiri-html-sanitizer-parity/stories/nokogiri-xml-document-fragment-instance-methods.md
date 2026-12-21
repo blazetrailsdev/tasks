@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-document-fragment-instance-methods"
-status: blocked
-updated: 2026-11-28
+status: ready
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -12,10 +12,10 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: trails#10698
-claim: "2026-11-24T15:52:37Z"
-assignee: "nokogiri-html5-document-fragment-gumbo-fragment"
-blocked-by: "dup waits on nokogiri-libxml2-wasm-export-missing-c-functions (_xmlDocCopyNode absent in 0.7.2); to_xhtml dep nokogiri-xml-node-to-s-and-fragment-to-xhtml is done"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

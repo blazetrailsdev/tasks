@@ -1,7 +1,7 @@
 ---
 title: "tzinfo: un-skip 3 non-permanent skipped tests"
-status: blocked
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: tzinfo-tests
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 45
 priority: null
 pr: null
-claim: "2026-12-20T19:56:12Z"
-assignee: "parity-ruby-extractor-c-ext-superclass"
-blocked-by: "needs tzinfo-timezone-reads-the-data-source (Timezone#now/strftime/to_local/current_period_and_time and DataSource-backed Timezone.get); un-skipping 'not exist' alone grows the assertion ratchet"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

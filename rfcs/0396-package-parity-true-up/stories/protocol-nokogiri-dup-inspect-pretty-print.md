@@ -1,7 +1,7 @@
 ---
 title: "nokogiri ports dup, inspect and pretty_print and joins both protocol enrollments"
-status: blocked
-updated: 2026-12-08
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: protocol
 packages:
@@ -13,10 +13,10 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: trails#11275
-claim: "2026-12-08T18:38:08Z"
-assignee: "chunky-png-dimension-and-point"
-blocked-by: "upstream libxml2-wasm release: no _xmlDocCopyNode / _xmlCopyDoc export, so Node#dup, Document#dup and DocumentFragment#dup cannot be ported and nokogiri cannot enroll (deps: nokogiri-libxml2-wasm-export-missing-c-functions). trails#11275 ported the seven inspect / pretty_print members; remaining: the three dups, HTML4::ElementDescription#inspect, both enrollments, six stale toHash tags."
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

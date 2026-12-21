@@ -1,6 +1,6 @@
 ---
 title: "installed-package-engine-models-seat-without-initializer"
-status: draft
+status: ready
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null

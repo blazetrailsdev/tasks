@@ -1,7 +1,7 @@
 ---
 title: "libxml-node-copy-and-dup"
-status: blocked
-updated: 2026-12-08
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-12-08T18:38:08Z"
-assignee: "chunky-png-dimension-and-point"
-blocked-by: "upstream libxml2-wasm release: 0.7.2 (latest) exports neither _xmlCopyNode nor _xmlDocCopyNode, which rxml_node_copy needs (ext/libxml/ruby_xml_node.c:1277-1290); tracked by nokogiri-libxml2-wasm-export-missing-c-functions (deps edge added)"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "engine-models-seated-without-invented-initializers"
-status: blocked
-updated: 2026-11-25
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
@@ -10,10 +10,10 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: trails#10754
-claim: "2026-11-25T15:59:41Z"
-assignee: "engine-models-seated-without-invented-initializers"
-blocked-by: "needs package-engine-models-reload: engine models do not reload once the main autoloader owns them"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

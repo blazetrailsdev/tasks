@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-timestamp-and-datetime-with-offset-tests"
-status: draft
+status: ready
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null

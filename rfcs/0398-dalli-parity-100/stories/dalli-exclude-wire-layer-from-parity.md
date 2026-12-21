@@ -1,6 +1,6 @@
 ---
 title: "dalli: exclude the meta wire layer from parity and record the memjs ruling"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11688
+claim: "2026-12-21T21:34:46Z"
+assignee: "dalli-exclude-wire-layer-from-parity"
 blocked-by: null
 closed-reason: null
 ---

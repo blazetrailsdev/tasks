@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: dealloc_node_i2 writes next/prev instead of xmlUnlinkNode"
-status: blocked
-updated: 2026-12-05
+status: claimed
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: "libxml2-wasm 0.7.2 exposes no heap write (setValue) or xmlNode next/prev setter; waits on nokogiri-libxml2-wasm-export-missing-c-functions"
+claim: "2026-12-21T21:49:59Z"
+assignee: "nokogiri-attribute-decl-struct-reader"
+blocked-by: null
 closed-reason: null
 ---
 

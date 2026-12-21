@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: un-skip 29 non-permanent skipped tests"
-status: blocked
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: nokogiri-tests
 packages:
@@ -17,10 +17,10 @@ deps:
 deps-rfc: []
 est-loc: 435
 priority: null
-pr: trails#11629
-claim: "2026-12-20T18:05:25Z"
-assignee: "nokogiri-unskip-non-permanent-skips"
-blocked-by: "22 skips wait on the dep stories; trails#11629 shipped 7 of 29"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 
