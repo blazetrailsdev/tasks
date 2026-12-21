@@ -5,7 +5,9 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-exclude-wire-layer-from-parity"]
+deps:
+  - dalli-exclude-wire-layer-from-parity
+  - dalli-client-get-with-metadata-partial
 deps-rfc: []
 est-loc: 480
 priority: null
