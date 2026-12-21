@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth-openid: enrollment, parity config, ruby-openid unported rows"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-setup
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11668
 claim: "2026-12-21T13:42:43Z"
 assignee: "omniauth-openid-vendor-sources"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "chat-playground-webkit-sign-in-shows-no-composer"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11666
 claim: "2026-12-21T13:13:30Z"
 assignee: "chat-playground-memory-avatars-file-not-found"
 blocked-by: null

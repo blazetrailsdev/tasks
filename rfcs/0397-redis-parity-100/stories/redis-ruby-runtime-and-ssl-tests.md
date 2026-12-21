@@ -1,6 +1,6 @@
 ---
 title: "redis: resolve fork, thread, ractor and ssl tests"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: redis-tests

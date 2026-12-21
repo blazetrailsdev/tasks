@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html5-node-is-a-prepended-module-over-a-tree-agnostic-xml-node"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11667
+claim: "2026-12-21T14:21:53Z"
+assignee: "nokogiri-html5-node-is-a-prepended-module-over-a-tree-agnostic-xml-node"
 blocked-by: null
 closed-reason: null
 ---

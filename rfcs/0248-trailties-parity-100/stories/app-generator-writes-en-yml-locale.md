@@ -1,6 +1,6 @@
 ---
 title: "app-generator-writes-en-yml-locale"
-status: draft
+status: done
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11653
 claim: null
 assignee: null
 blocked-by: null

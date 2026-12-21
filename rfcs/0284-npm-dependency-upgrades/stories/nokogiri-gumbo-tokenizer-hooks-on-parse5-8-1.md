@@ -1,7 +1,7 @@
 ---
 title: "Make nokogiri's gumbo tokenizer hooks work on parse5 8.1"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["nokogiri"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11667
+claim: "2026-12-21T14:21:53Z"
+assignee: "nokogiri-html5-node-is-a-prepended-module-over-a-tree-agnostic-xml-node"
 blocked-by: null
 closed-reason: null
 ---

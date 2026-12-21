@@ -1,6 +1,6 @@
 ---
 title: "Chat System Tests failing on main @5aef88c3"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T14:57:18Z"
+assignee: "red-5aef88c3"
 blocked-by: null
 closed-reason: null
 ---

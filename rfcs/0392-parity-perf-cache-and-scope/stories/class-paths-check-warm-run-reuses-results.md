@@ -1,14 +1,14 @@
 ---
 title: "class-paths-check-warm-run-reuses-results"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 4
 pr: null
 claim: null
 assignee: null

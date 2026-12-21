@@ -1,6 +1,6 @@
 ---
 title: "trailties: restore add_to_config in cache_format_version configured test"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
