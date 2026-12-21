@@ -1,6 +1,6 @@
 ---
 title: "Adapter warning tests stub Base.logger"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null

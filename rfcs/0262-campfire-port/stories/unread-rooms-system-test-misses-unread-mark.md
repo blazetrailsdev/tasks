@@ -1,6 +1,6 @@
 ---
 title: "unread-rooms-system-test-misses-unread-mark"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null

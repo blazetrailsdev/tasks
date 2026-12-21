@@ -1,6 +1,6 @@
 ---
 title: "mountable-engine-scaffold-typechecks-and-runs"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T12:20:53Z"
+assignee: "full-plugin-generated-classes-resolve-host-parent"
 blocked-by: null
 closed-reason: null
 ---

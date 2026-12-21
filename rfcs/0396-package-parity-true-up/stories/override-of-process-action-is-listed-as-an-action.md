@@ -1,6 +1,6 @@
 ---
 title: "override-of-process-action-is-listed-as-an-action"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null

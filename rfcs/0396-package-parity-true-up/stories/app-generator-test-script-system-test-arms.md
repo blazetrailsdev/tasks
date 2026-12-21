@@ -1,6 +1,6 @@
 ---
 title: "Generator test for both arms of the generated app's test script"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null

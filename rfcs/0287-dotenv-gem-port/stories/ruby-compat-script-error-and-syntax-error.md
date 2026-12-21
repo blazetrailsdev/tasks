@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: add ScriptError and SyntaxError, and reparent NotImplementedError and LoadError"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-ruby-compat

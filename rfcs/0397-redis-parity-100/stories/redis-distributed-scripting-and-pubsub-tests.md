@@ -1,7 +1,7 @@
 ---
 title: "redis: port Distributed scripting and publish_subscribe tests"
-status: ready
-updated: 2026-12-20
+status: claimed
+updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages: ["redis"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T12:50:50Z"
+assignee: "redis-distributed-clustering-sorting-blocking-tests"
 blocked-by: null
 closed-reason: null
 ---

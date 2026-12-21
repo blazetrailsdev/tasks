@@ -1,6 +1,6 @@
 ---
 title: "trailties: initialized? ports as isInitialized, Rails.initialize! as initializeBang"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null

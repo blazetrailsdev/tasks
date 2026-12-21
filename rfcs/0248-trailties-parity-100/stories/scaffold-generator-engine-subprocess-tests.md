@@ -1,6 +1,6 @@
 ---
 title: "Port the scaffold tests that run inside a generated engine"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: test-ports
@@ -14,8 +14,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T12:20:53Z"
+assignee: "full-plugin-generated-classes-resolve-host-parent"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "chunky-png-port-png-decoding-and-image-from-datastream"
-status: claimed
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11658
 claim: "2026-12-21T11:50:50Z"
 assignee: "chunky-png-port-png-decoding-and-image-from-datastream"
 blocked-by: null

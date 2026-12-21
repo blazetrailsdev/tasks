@@ -1,6 +1,6 @@
 ---
 title: "VitestReporter prints Minitest's assertion count and assertions/s"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
