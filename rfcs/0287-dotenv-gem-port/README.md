@@ -1,9 +1,9 @@
 ---
 rfc: "0287-dotenv-gem-port"
 title: "@blazetrails/dotenv: port dotenv-rails so .env files load at boot"
-status: draft
+status: active
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-21
 owner: "@deanmarano"
 packages:
   - dotenv
