@@ -1,6 +1,6 @@
 ---
 title: "Decide and land actioncable on websocket-driver 0.8"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs

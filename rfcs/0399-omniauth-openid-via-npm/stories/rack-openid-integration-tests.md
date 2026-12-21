@@ -1,6 +1,6 @@
 ---
 title: "rack-openid integration tests against a TS test OpenID provider"
-status: draft
+status: ready
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-rack

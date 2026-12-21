@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 14 missing tests across 2 files"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 196
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-21T13:21:00Z"
+assignee: "dalli-port-missing-tests-integration-test-cas-and-more"
+blocked-by: "port-dalli-protocol-layer-and-drop-memjs (operator-blocked): Protocol::Meta::RequestFormatter and ResponseBuffer/ResponseProcessor are unported (lib/protocol/response-buffer.ts holds only COMPACT_THRESHOLD); also dalli-api-protocol-response-buffer."
 closed-reason: null
 ---
 

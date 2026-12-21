@@ -1,6 +1,6 @@
 ---
 title: "Vendor omniauth-openid, rack-openid and ruby-openid from GitHub tags"
-status: draft
+status: claimed
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-setup
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T13:42:43Z"
+assignee: "omniauth-openid-vendor-sources"
 blocked-by: null
 closed-reason: null
 ---

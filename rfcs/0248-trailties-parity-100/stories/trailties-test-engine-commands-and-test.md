@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-engine-commands-and-test"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11664
 claim: "2026-12-21T12:20:53Z"
 assignee: "full-plugin-generated-classes-resolve-host-parent"
 blocked-by: null

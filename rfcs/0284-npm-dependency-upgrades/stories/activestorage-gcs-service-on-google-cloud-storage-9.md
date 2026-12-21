@@ -1,6 +1,6 @@
 ---
 title: "Move activestorage's GCS service to @google-cloud/storage 9"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs

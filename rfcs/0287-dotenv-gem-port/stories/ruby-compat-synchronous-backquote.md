@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a synchronous Kernel#` for callers that cannot await"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-ruby-compat
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11660
+claim: "2026-12-21T13:12:33Z"
+assignee: "ruby-compat-synchronous-backquote"
 blocked-by: null
 closed-reason: null
 ---

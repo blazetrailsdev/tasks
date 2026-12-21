@@ -1,6 +1,6 @@
 ---
 title: "Port Rack::OpenID over npm openid"
-status: draft
+status: claimed
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-rack
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T13:42:43Z"
+assignee: "omniauth-openid-vendor-sources"
 blocked-by: null
 closed-reason: null
 ---

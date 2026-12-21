@@ -1,7 +1,7 @@
 ---
 title: "timeout-interrupts-blocked-body"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["ruby-compat", "connection-pool"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11665
+claim: "2026-12-21T13:10:44Z"
+assignee: "ar-test-boot-sets-base-logger"
 blocked-by: null
 closed-reason: null
 ---

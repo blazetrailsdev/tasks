@@ -1,6 +1,6 @@
 ---
 title: "redis: port Distributed clustering, sorting and blocking tests"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,7 +9,7 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11661
 claim: "2026-12-21T12:50:50Z"
 assignee: "redis-distributed-clustering-sorting-blocking-tests"
 blocked-by: null

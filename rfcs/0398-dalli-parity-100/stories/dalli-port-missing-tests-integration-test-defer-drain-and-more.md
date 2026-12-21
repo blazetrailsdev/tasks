@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 30 missing tests across 3 files"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 420
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-21T13:21:00Z"
+assignee: "dalli-port-missing-tests-integration-test-cas-and-more"
+blocked-by: "port-dalli-protocol-layer-and-drop-memjs (operator-blocked): test_defer_drain/test_encoding need Client#quiet, defer_drain, drain_deferred_responses, set_multi, append/prepend over the meta protocol; test_failover needs multi-server kill/restart harness. memjs-backed lib/protocol/base.ts has none of these."
 closed-reason: null
 ---
 

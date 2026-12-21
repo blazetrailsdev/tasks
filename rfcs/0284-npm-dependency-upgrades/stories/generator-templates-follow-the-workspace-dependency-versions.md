@@ -1,7 +1,7 @@
 ---
 title: "Generator templates follow the workspace's dependency versions"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: toolchain
 packages: ["trailties", "activerecord-cli"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T13:50:56Z"
+assignee: "generator-templates-follow-the-workspace-dependency-versions"
 blocked-by: null
 closed-reason: null
 ---
