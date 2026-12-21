@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-21T19:29:23Z"
 assignee: "image-processing-vips-option-table-on-wasm-vips-0-0-20"
-blocked-by: "waiting on upstream fake-gcs-server: PR making a signed GET not apply response-content-type (fakestorage/object.go:1209-1219) must be opened by the operator and released before the CI pin bump"
+blocked-by: "waits on https://github.com/fsouza/fake-gcs-server/pull/2474 (draft, opened 2026-12-21) being merged and released; then bump the CI emulator pin and un-skip the 3 tests"
 closed-reason: null
 ---
 

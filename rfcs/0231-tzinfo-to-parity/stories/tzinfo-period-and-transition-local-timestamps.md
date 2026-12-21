@@ -1,7 +1,7 @@
 ---
 title: "Port the TimestampWithOffset members of TimezoneTransition and TimezonePeriod"
-status: ready
-updated: 2026-11-20
+status: claimed
+updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T22:34:43Z"
+assignee: "tzinfo-data-split-per-region"
 blocked-by: null
 closed-reason: null
 ---

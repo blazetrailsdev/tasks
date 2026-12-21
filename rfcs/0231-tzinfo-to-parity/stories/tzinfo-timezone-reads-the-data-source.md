@@ -7,11 +7,12 @@ cluster: null
 packages:
   - "tzinfo"
 deps:
-  - tzinfo-timezone-subclasses
-  - tzinfo-zoneinfo-data-source
-  - tzinfo-data-definitions-generated
-  - tzinfo-timezone-lookup-periods-offsets-up-to
-  - tzinfo-timezone-get-over-data-source
+  [
+    "tzinfo-timezone-subclasses",
+    "tzinfo-data-definitions-generated",
+    "tzinfo-timezone-lookup-periods-offsets-up-to",
+    "tzinfo-timezone-get-over-data-source",
+  ]
 deps-rfc: []
 est-loc: 450
 priority: 10

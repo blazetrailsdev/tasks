@@ -1,7 +1,7 @@
 ---
 title: "pending-migration-error-run-pending-migrations-action"
-status: draft
-updated: 2026-12-05
+status: claimed
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T22:49:35Z"
+assignee: "mysql2-gem-port-on-npm-mysql2-3-26"
 blocked-by: null
 closed-reason: null
 ---

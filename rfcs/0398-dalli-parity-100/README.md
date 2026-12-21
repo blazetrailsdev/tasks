@@ -37,9 +37,9 @@ ported. While parity counts it, dalli cannot reach 100%.
 
 ### The wire layer is out of scope
 
-`dalli-exclude-wire-layer-from-parity` registers these in
-`packages/parity/lib/unported-files` and writes the
-`docs/porting/out-of-scope.md` section the other stories cite:
+`dalli-exclude-wire-layer-from-parity` (done, trails#11688) excluded these in
+`packages/dalli/parity.config.ts` and wrote the `docs/porting/out-of-scope.md`
+section the other stories cite:
 
 - Sources: `socket.rb`, `protocol/meta.rb`, `protocol/connection_manager.rb`,
   `protocol/request_formatter.rb`, `protocol/response_processor.rb`,
@@ -47,7 +47,13 @@ ported. While parity counts it, dalli cannot reach 100%.
   (214 missing members).
 - Tests: the ten unit-test files for those sources (355 missing tests).
 - 24 pipeline-only members of `protocol/base.rb` and `client.rb`, through
-  `scopedSkipGroups`.
+  `scopedSkipGroups`. trails#11688 skipped 28; the other four are ported, and
+  each one's story removes its name from the skip row:
+  `quiet_responses_pending?` and `drain_pending_quiet_responses`
+  (`dalli-client-quiet-multi-over-memjs`), `tombstone_kwargs`
+  (`dalli-tombstone-tests-permanent-skip`) and
+  `pipeline_consume_and_ignore_responses`
+  (`dalli-port-ring-pipeline-consume-and-ignore-responses`).
 
 TS already written for this layer stays in place. `protocol/connection-manager.ts`
 is live code: it runs `memjs.Server` sockets.
@@ -97,7 +103,7 @@ A test whose assertion only the meta wire can satisfy becomes a
 
 ## Rollout
 
-`dalli-exclude-wire-layer-from-parity` goes first; every other parity story
+`dalli-exclude-wire-layer-from-parity` went first; every other parity story
 depends on it. The unit-test stories can then run in parallel. The client
 stories run in this order: `append`/`gat`, then `set_multi`, then `quiet` and
 metadata in parallel, then `fetch_with_lock`, then `with_deadline` and
@@ -134,7 +140,7 @@ stay `BLOCKED:` on a later story in this RFC.
 
 Stories closed or finished before the rewrite are not listed.
 
-| [dalli-exclude-wire-layer-from-parity](stories/dalli-exclude-wire-layer-from-parity.md) | 0 | 0 | 260 |
+| [dalli-exclude-wire-layer-from-parity](stories/dalli-exclude-wire-layer-from-parity.md) | 0 | 0 | 180 |
 | [dalli-port-key-manager-tests](stories/dalli-port-key-manager-tests.md) | 42 | 0 | 480 |
 | [dalli-port-value-serializer-tests](stories/dalli-port-value-serializer-tests.md) | 32 | 0 | 420 |
 | [dalli-port-value-marshaller-and-protocol-base-tests](stories/dalli-port-value-marshaller-and-protocol-base-tests.md) | 36 | 0 | 470 |
@@ -148,7 +154,8 @@ Stories closed or finished before the rewrite are not listed.
 | [dalli-client-set-multi-delete-multi-get-multi-cas](stories/dalli-client-set-multi-delete-multi-get-multi-cas.md) | 13 | 5 | 380 |
 | [dalli-port-pipelined-get-integration-tests](stories/dalli-port-pipelined-get-integration-tests.md) | 23 | 0 | 380 |
 | [dalli-port-large-multi-get-and-lost-server-integration-tests](stories/dalli-port-large-multi-get-and-lost-server-integration-tests.md) | 27 | 0 | 400 |
-| [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md) | 30 | 12 | 490 |
+| [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md) | 30 | 11 | 490 |
+| [dalli-port-ring-pipeline-consume-and-ignore-responses](stories/dalli-port-ring-pipeline-consume-and-ignore-responses.md) | 0 | 1 | 60 |
 | [dalli-client-get-with-metadata-partial](stories/dalli-client-get-with-metadata-partial.md) | 28 | 5 | 470 |
 | [dalli-client-fetch-with-lock-add-emulation](stories/dalli-client-fetch-with-lock-add-emulation.md) | 10 | 2 | 360 |
 | [dalli-port-thundering-herd-integration-tests-2](stories/dalli-port-thundering-herd-integration-tests-2.md) | 27 | 0 | 300 |

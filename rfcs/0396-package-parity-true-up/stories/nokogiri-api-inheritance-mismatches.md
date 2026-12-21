@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: add 1 missing API members in Inheritance mismatches"
-status: blocked
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: nokogiri-api
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: "2026-12-20T14:31:46Z"
-assignee: "connection-pool-fork-tracker-defined-under-guard"
-blocked-by: "needs nokogiri-html4-document: HTML5::Document < HTML4::Document (html5/document.rb:39) and HTML4 is unported"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

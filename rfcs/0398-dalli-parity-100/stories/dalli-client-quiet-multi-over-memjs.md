@@ -79,12 +79,16 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 - `protocol/base.rb`: `lock!`
 - `protocol/base.rb`: `unlock!`
 - `ring.rb`: `lock`
-- `ring.rb`: `pipeline_consume_and_ignore_responses`
 - `protocol/base.rb`: `quiet_responses_pending?`
 - `protocol/base.rb`: `drain_pending_quiet_responses`
+
+trails#11688 scope-skipped the last two in `packages/dalli/parity.config.ts`, so `--missing` does not list them until their names leave that row.
+
+`Ring#pipeline_consume_and_ignore_responses` belongs to `dalli-port-ring-pipeline-consume-and-ignore-responses`, which moves this story's end-of-block flush under that name.
 
 ## Acceptance criteria
 
 - [ ] Each listed member is implemented over memjs with the upstream behaviour, apart from any difference the Context states, and `pnpm parity:api --package dalli --missing` no longer lists it.
+- [ ] `quiet_responses_pending?` and `drain_pending_quiet_responses` are gone from the `protocol/base.rb` `scopedSkipGroups` row, and `docs/ruby-ts-conventions.md` is regenerated.
 - [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

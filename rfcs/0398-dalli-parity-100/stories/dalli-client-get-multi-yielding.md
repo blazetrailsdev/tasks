@@ -1,7 +1,7 @@
 ---
 title: "dalli: port Client#get_multi_yielding over memjs"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html4-document-and-fragment"
-status: blocked
-updated: 2026-12-04
+status: ready
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -14,9 +14,9 @@ deps-rfc: []
 est-loc: 600
 priority: 5
 pr: null
-claim: "2026-12-04T03:46:26Z"
-assignee: "nokogiri-html4-document"
-blocked-by: "nokogiri-libxml2-wasm-export-missing-c-functions: libxml2-wasm 0.7.2 exports no htmlReadMemory/htmlParseInNodeContext/htmlNewDoc"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

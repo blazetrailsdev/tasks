@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-document-pins-unlinked-nodes"
-status: blocked
-updated: 2026-12-04
+status: ready
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: 8
-pr: trails#11090
-claim: "2026-12-04T13:16:28Z"
-assignee: "nokogiri-html5-serialize-encoding"
-blocked-by: "reparent_node_with's pin sites (xml_node.c:345, :387) are its xmlDocCopyNode arms; waits on nokogiri-libxml2-wasm-export-missing-c-functions"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

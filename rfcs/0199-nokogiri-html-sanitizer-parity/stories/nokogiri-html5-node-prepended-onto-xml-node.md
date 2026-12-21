@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: prepend HTML5::Node onto XML::Node instead of per-class delegates"
-status: blocked
-updated: 2026-12-06
+status: done
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -11,10 +11,10 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: "2026-12-06T15:24:18Z"
-assignee: "nokogiri-html5-node-prepended-onto-xml-node"
-blocked-by: "needs nokogiri-html5-node-split-parse5-backend: HTML5::Node is the parse5 backend class, not node.rb's module"
+pr: trails#11689
+claim: "2026-12-21T21:49:59Z"
+assignee: "nokogiri-attribute-decl-struct-reader"
+blocked-by: null
 closed-reason: null
 ---
 

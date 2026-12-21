@@ -56,8 +56,11 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 
 - `protocol/base.rb`: `tombstone_kwargs`
 
+trails#11688 scope-skipped it in `packages/dalli/parity.config.ts`, so `--missing` does not list it until its name leaves that row.
+
 ## Acceptance criteria
 
 - [ ] Each listed member is implemented over memjs with the upstream behaviour, apart from any difference the Context states, and `pnpm parity:api --package dalli --missing` no longer lists it.
+- [ ] `tombstone_kwargs` is gone from the `protocol/base.rb` `scopedSkipGroups` row, and `docs/ruby-ts-conventions.md` is regenerated.
 - [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

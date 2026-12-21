@@ -1,7 +1,7 @@
 ---
 title: "trailties: un-skip 22 non-permanent skipped tests"
-status: blocked
-updated: 2026-12-20
+status: ready
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 330
 priority: null
 pr: null
-claim: "2026-12-20T02:10:15Z"
-assignee: "trailties-test-application-uploads-and-bin-setup"
-blocked-by: "needs trailties-namespaced-generators-module-namespacing, trailties-i18n-initializer-load-path-and-reload, engine-models-seated-without-invented-initializers"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

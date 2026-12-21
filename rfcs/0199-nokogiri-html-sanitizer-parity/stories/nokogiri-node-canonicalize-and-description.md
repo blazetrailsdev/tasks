@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-node-canonicalize-and-description"
-status: blocked
-updated: 2026-12-04
+status: ready
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -9,10 +9,10 @@ deps: ["nokogiri-html4-document-and-fragment"]
 deps-rfc: []
 est-loc: 80
 priority: 8
-pr: trails#11090
-claim: "2026-12-04T13:16:28Z"
-assignee: "nokogiri-html5-serialize-encoding"
-blocked-by: "Node#description waits on nokogiri-html4-document-and-fragment; canonicalize shipped in trails#11090"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

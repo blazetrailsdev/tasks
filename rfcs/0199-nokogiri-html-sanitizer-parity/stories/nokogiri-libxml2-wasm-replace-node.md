@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-libxml2-wasm-replace-node"
-status: blocked
-updated: 2026-12-03
+status: ready
+updated: 2026-12-21
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "libxml2-wasm 0.7.2 (pinned, latest on npm 2026-12-03) still exports none of the C functions this story needs; waits on the upstream-release / vendored-build route tracked by nokogiri-libxml2-wasm-export-missing-c-functions"
+blocked-by: null
 closed-reason: null
 ---
 

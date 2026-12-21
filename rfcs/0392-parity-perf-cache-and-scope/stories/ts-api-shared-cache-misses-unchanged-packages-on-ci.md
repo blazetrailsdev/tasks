@@ -1,6 +1,6 @@
 ---
 title: "ts-api-shared-cache-misses-unchanged-packages-on-ci"
-status: in-progress
+status: done
 updated: 2026-12-21
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

@@ -1,17 +1,17 @@
 ---
 title: "tzinfo-timestamp-and-datetime-with-offset-tests"
-status: draft
+status: claimed
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T22:34:43Z"
+assignee: "tzinfo-data-split-per-region"
 blocked-by: null
 closed-reason: null
 ---

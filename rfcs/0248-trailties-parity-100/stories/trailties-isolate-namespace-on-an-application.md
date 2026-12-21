@@ -1,6 +1,6 @@
 ---
 title: "trailties-isolate-namespace-on-an-application"
-status: claimed
+status: done
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11583
 claim: "2026-12-21T20:50:54Z"
 assignee: "app-template-dummy-app-load-defaults-float-version"
 blocked-by: null
