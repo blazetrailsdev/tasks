@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-Emulate `append`, `prepend` and `gat` over memjs binary operations: append and prepend through memjs's own commands, and `gat` as `touch` followed by `get`. Also port the raw-request and flag-injection paths.
+Send `append`, `prepend` and `gat` as binary-protocol frames through `protocol/base.ts`, as the existing `touch` and `set` do. `GAT` (0x1d) is one atomic operation, so `gat` needs no separate `touch` and `get`. Tests that need a method another story adds (`set_multi`, `delete_multi`, `quiet`) may stay `BLOCKED:` on that story.
 
-Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
 - `integration/test_operations.rb` (13)
   - returns the value and touches on a hit
@@ -57,7 +57,7 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - ignores replies for keys that were not requested, with verify_reply_keys
   - checks reply keys only when asked to
 
-API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `db4d4aa45b`:
+API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `f6b0aa36fe`:
 
 - `client.rb`: `append`
 - `client.rb`: `prepend`
@@ -68,5 +68,5 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 ## Acceptance criteria
 
 - [ ] Each listed member is implemented over memjs with the upstream behaviour, and `pnpm parity:api --package dalli --missing` no longer lists it.
-- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

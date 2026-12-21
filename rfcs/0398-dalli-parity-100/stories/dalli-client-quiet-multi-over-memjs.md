@@ -1,5 +1,5 @@
 ---
-title: "dalli: emulate quiet/multi blocks and port integration/test_quiet.rb"
+title: "dalli: add quiet/multi blocks and port integration/test_quiet.rb"
 status: ready
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-Emulate `quiet` / `multi` by queueing the block's writes and flushing them when the block exits. A write's error is raised at flush, as Ruby does.
+Inside a `quiet` / `multi` block, send writes as quiet binary opcodes and return nil. Error replies are discarded at the end of the block, or before the next non-quiet request with `defer_drain`; an operation with no quiet form raises (`client.rb`, `quiet`).
 
-Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
 - `integration/test_quiet.rb` (24)
   - supports the use of set in a quiet block
@@ -50,7 +50,11 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - has protocol instances that respond to quiet?
   - has protocol instances that respond to multi?
 
-API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `db4d4aa45b`:
+Skipped today; port the body and unskip (`packages/dalli/test/`):
+
+- `integration/test-cas.test.ts`: raises inside a quiet block without discarding earlier quiet writes
+
+API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `f6b0aa36fe`:
 
 - `client.rb`: `quiet`
 - `client.rb`: `multi`
@@ -61,9 +65,12 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 - `protocol/base.rb`: `lock!`
 - `protocol/base.rb`: `unlock!`
 - `ring.rb`: `lock`
+- `ring.rb`: `pipeline_consume_and_ignore_responses`
+- `protocol/base.rb`: `quiet_responses_pending?`
+- `protocol/base.rb`: `drain_pending_quiet_responses`
 
 ## Acceptance criteria
 
 - [ ] Each listed member is implemented over memjs with the upstream behaviour, and `pnpm parity:api --package dalli --missing` no longer lists it.
-- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

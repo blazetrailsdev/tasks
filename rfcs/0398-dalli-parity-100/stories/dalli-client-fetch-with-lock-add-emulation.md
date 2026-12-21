@@ -5,7 +5,7 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-exclude-wire-layer-from-parity"]
+deps: ["dalli-client-get-with-metadata-partial", "dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 480
 priority: null
@@ -18,11 +18,11 @@ closed-reason: null
 
 ## Context
 
-Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
 Emulate `fetch_with_lock` (thundering-herd protection) with a lock key taken by `add` and a stale value the client keeps. Tests that assert meta's recache, win or stale wire flags get a `PERMANENT-SKIP`. Port the first half of the file.
 
-Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
 - `integration/test_thundering_herd.rb` (17)
   - returns value and recache status for existing key
@@ -43,7 +43,11 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - supports vivify_ttl option for thundering herd protection
   - keeps the vivify stub alive for a vivify_ttl over 30 days
 
-API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `db4d4aa45b`:
+Skipped today; port the body and unskip (`packages/dalli/test/`):
+
+- `integration/test-namespace-retry.test.ts`: reads the same key on the retry of get_with_metadata and fetch_with_lock
+
+API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `f6b0aa36fe`:
 
 - `client.rb`: `fetch_with_lock`
 - `client.rb`: `fetch_with_lock_request`
@@ -51,5 +55,5 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 ## Acceptance criteria
 
 - [ ] Each listed member is implemented over memjs with the upstream behaviour, and `pnpm parity:api --package dalli --missing` no longer lists it.
-- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.
