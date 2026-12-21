@@ -15,6 +15,7 @@ packages:
   - "activestorage"
   - "website"
   - "browser-runtime"
+  - "tzinfo"
 clusters: []
 priority: 0
 ---
