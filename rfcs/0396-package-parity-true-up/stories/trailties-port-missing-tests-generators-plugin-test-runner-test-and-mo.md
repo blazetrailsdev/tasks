@@ -6,7 +6,9 @@ rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:
   - "trailties"
-deps: []
+deps:
+  - trailties-test-plugin-test-runner-and-engine
+  - stdin-is-tty-reads-descriptor-zero
 deps-rfc: []
 est-loc: 406
 priority: null
