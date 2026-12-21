@@ -7,6 +7,7 @@ updated: 2026-12-19
 owner: "@deanmarano"
 packages:
   - "dalli"
+  - "parity"
 clusters:
   - dalli-api
   - dalli-tests
