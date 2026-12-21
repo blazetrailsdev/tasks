@@ -2,7 +2,7 @@
 title: "pending-migration-error-run-pending-migrations-action"
 status: draft
 updated: 2026-12-05
-rfc: "0296-activerecord"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]
 deps: []

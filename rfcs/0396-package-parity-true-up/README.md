@@ -32,6 +32,7 @@ packages:
   - "trailties"
   - "actionmailer"
   - "ruby-compat"
+  - "rack"
 clusters:
   - actionpack-api
   - actionpack-tests

@@ -2,7 +2,7 @@
 title: "Extend isAttributeMethodsGenerated onto Base (attribute_methods_generated?)"
 status: draft
 updated: 2026-11-09
-rfc: "0296-activerecord"
+rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["activerecord"]
 deps: []
