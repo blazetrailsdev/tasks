@@ -1,6 +1,6 @@
 ---
 title: "trailties: restore add_to_config in cache_format_version configured test"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 5
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T03:50:53Z"
+assignee: "debug-exceptions-autoload-before-sync-build-stack"
 blocked-by: null
 closed-reason: null
 ---
