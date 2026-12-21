@@ -1,6 +1,6 @@
 ---
 title: "DebugExceptions and DebugView autoload under ActionDispatch before the sync buildStack reads them"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11653
 claim: "2026-12-21T03:50:53Z"
 assignee: "debug-exceptions-autoload-before-sync-build-stack"
 blocked-by: null

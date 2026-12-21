@@ -1,7 +1,7 @@
 ---
 title: "dalli: port 20 missing tests across 4 files"
-status: ready
-updated: 2026-12-18
+status: blocked
+updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 280
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-21T04:50:57Z"
+assignee: "dalli-port-integration-test-thundering-herd-tests-1"
+blocked-by: "Waits on port-dalli-protocol-layer-and-drop-memjs (itself blocked on an operator decision): these tests exercise Dalli::Protocol::Meta (RequestFormatter, mg/ma flags N/R/h/l/u/t, get_with_metadata, fetch_with_lock, get_multi_with_metadata, verify_reply_keys, ConnectionManager#read_line/sock), which the memjs binary-protocol backend cannot express. Unblock when the operator approves porting the protocol layer."
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "redis: port commands_on_geo tests"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-21
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages: ["redis"]
@@ -9,9 +9,9 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11654
+claim: "2026-12-21T04:20:50Z"
+assignee: "redis-commands-on-geo-tests"
 blocked-by: null
 closed-reason: null
 ---
