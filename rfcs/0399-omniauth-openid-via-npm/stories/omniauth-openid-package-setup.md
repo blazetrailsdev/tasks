@@ -2,7 +2,7 @@
 title: "Create @blazetrails/omniauth-openid: enrollment, parity config, ruby-openid unported rows"
 status: draft
 updated: 2026-12-20
-rfc: "0000-omniauth-openid-via-npm"
+rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-setup
 packages: ["omniauth-openid"]
 deps:
@@ -22,7 +22,7 @@ closed-reason: null
 RFC § Design 2–3. The `unportedFiles` rows are grouped by the pattern groups
 in § 3, with one reason per group in this format:
 
-- Covered: `"PERMANENT: covered by npm openid <export(s)>; ruby-openid is not ported (RFC 0000-omniauth-openid-via-npm § 3)."`
+- Covered: `"PERMANENT: covered by npm openid <export(s)>; ruby-openid is not ported (RFC 0399-omniauth-openid-via-npm § 3)."`
 - `server.rb`: `"PERMANENT: OpenID Provider side; trails is relying-party only and npm openid has no OP (RFC § 3)."`
 - Stores: `"PERMANENT: replaced by the Rack::OpenID store adapter (RFC § 4)."`
 - `examples/**`: `"PERMANENT: Rails sample apps, not library code."`

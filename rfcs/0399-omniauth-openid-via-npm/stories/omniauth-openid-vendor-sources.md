@@ -2,7 +2,7 @@
 title: "Vendor omniauth-openid, rack-openid and ruby-openid from GitHub tags"
 status: draft
 updated: 2026-12-20
-rfc: "0000-omniauth-openid-via-npm"
+rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-setup
 packages: ["omniauth-openid"]
 deps: []

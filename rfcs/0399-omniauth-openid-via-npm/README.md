@@ -1,5 +1,5 @@
 ---
-rfc: "0000-omniauth-openid-via-npm"
+rfc: "0399-omniauth-openid-via-npm"
 title: "@blazetrails/omniauth-openid: port omniauth-openid and rack-openid over the npm openid package, which stands in for ruby-openid"
 status: draft
 created: 2026-12-20
@@ -17,7 +17,7 @@ related-rfcs:
   - "0273-devise-gem-port"
 ---
 
-# RFC — OmniAuth OpenID strategy, backed by npm `openid`
+# RFC 0399 — OmniAuth OpenID strategy, backed by npm `openid`
 
 ## Summary
 

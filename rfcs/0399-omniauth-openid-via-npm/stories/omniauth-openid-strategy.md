@@ -2,7 +2,7 @@
 title: "Port OmniAuth::Strategies::OpenID and its spec; unblock devise"
 status: draft
 updated: 2026-12-20
-rfc: "0000-omniauth-openid-via-npm"
+rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-strategy
 packages: ["omniauth-openid"]
 deps:

@@ -2,7 +2,7 @@
 title: "Port Rack::OpenID::SimpleAuth"
 status: draft
 updated: 2026-12-20
-rfc: "0000-omniauth-openid-via-npm"
+rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-rack
 packages: ["omniauth-openid"]
 deps:
