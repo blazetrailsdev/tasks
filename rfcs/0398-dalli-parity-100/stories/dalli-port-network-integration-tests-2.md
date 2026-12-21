@@ -1,0 +1,54 @@
+---
+title: "dalli: port network integration tests (2/2)"
+status: ready
+updated: 2026-12-21
+rfc: "0398-dalli-parity-100"
+cluster: dalli-tests
+packages: ["dalli"]
+deps: ["dalli-network-errors-map-to-retryable", "dalli-exclude-wire-layer-from-parity"]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+
+- `integration/test_network.rb` (24)
+  - fails over to another server
+  - handles timeout error during pipelined get
+  - handles SSL error during read operations
+  - handles SSL error during pipelined get
+  - handles closed socket with IOError
+  - handles asynchronous Thread#raise
+  - handles asynchronous Thread#raise during pipelined get
+  - handles asynchronous Thread#kill
+  - handles asynchronous Thread#kill during pipelined get
+  - passes a simple smoke test on a TCP socket
+  - passes a simple smoke test on unix socket
+  - is raised when Memcached response with a SERVER_ERROR
+  - does not return a truncated value when the peer closes mid-response body
+  - raises from incr instead of applying it twice
+  - retries get and returns the value
+  - retries a set without a CAS
+  - retries a replace without a CAS
+  - raises from add instead of returning false for an add that succeeded
+  - raises from instead of retrying it
+  - does not replay an incr with an initial value for a base64-encoded key
+  - raises from fetch_with_lock instead of losing the recache race it won
+  - retries an incr when the connection closes while connecting
+  - retries an incr when connecting is refused once
+  - retries an incr when draining an earlier quiet block fails
+
+## Acceptance criteria
+
+- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.
