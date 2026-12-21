@@ -6,7 +6,8 @@ rfc: "0396-package-parity-true-up"
 cluster: html-sanitizer-tests
 packages:
   - "html-sanitizer"
-deps: []
+deps:
+  - loofah-html4-document-and-fragment
 deps-rfc: []
 est-loc: 84
 priority: null
