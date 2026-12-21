@@ -8,6 +8,7 @@ packages: []
 deps:
   - nokogiri-libxml2-wasm-export-missing-c-functions
   - nokogiri-xml-node-to-s-and-fragment-to-xhtml
+  - protocol-nokogiri-dup-inspect-pretty-print
 deps-rfc: []
 est-loc: 300
 priority: null
