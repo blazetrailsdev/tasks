@@ -261,7 +261,15 @@ on `omniauth-openid-strategy` and on `omniauth-facebook-strategy`.
    the 23 examples unported as "needs an OpenID provider, which has no npm
    equivalent"; (c) run them against a mocked `verifyAssertion`. (a) keeps
    the examples real, and its cost is in `rack-openid-integration-tests`.
-2. **Module-level store hooks.** npm `openid`'s association hooks are global.
+2. **Module-level store hooks.** Resolved 2026-12-21: (a), scoped by async
+   context. `lib/rack/openid.ts` replaces npm `openid`'s association hooks
+   once, at load, with hooks that read the calling `Rack::OpenID`'s store from
+   a ruby-compat `AsyncContext`; `begin` and `complete` run their npm call
+   inside `run(store, …)`. No global is swapped per call, so two instances that
+   interleave across an `await` each keep their associations in their own
+   store, and a call outside any instance falls through to npm's own in-memory
+   hooks. `rack-openid-middleware` tests the interleaving case.
+   npm `openid`'s association hooks are global.
    Swapping them per call (§ 4) is safe only if two strategies with different
    stores never interleave across an `await`. Options: (a) swap per call and
    document it, which is the recommendation; (b) one process-wide store, with
@@ -278,3 +286,5 @@ on `omniauth-openid-strategy` and on `omniauth-facebook-strategy`.
   (0391) and this RFC.
 - 2026-12-20: review fixes. Q1 resolved as (a). Q2 gets acceptance criteria.
   Back-pointer added in 0376. Facebook story marked as parked.
+- 2026-12-21: Q2 resolved as (a), with the store carried in an async context
+  rather than swapped on the module (`rack-openid-middleware`).
