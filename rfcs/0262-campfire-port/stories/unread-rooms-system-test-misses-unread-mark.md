@@ -1,6 +1,6 @@
 ---
 title: "unread-rooms-system-test-misses-unread-mark"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 2
-pr: null
+pr: trails#11651
 claim: "2026-12-21T01:20:51Z"
 assignee: "unread-rooms-system-test-misses-unread-mark"
 blocked-by: null

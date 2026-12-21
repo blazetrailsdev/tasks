@@ -1,6 +1,6 @@
 ---
 title: "An image uploaded in a playground tab is analyzed, so chat shows its thumbnail"
-status: claimed
+status: ready
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: 7
 pr: null
-claim: "2026-12-21T01:20:51Z"
-assignee: "unread-rooms-system-test-misses-unread-mark"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

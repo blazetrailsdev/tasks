@@ -1,6 +1,6 @@
 ---
 title: "trailmap: give the container a push credential for the tasks checkout"
-status: ready
+status: in-progress
 updated: 2026-12-21
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#286
+claim: "2026-12-21T02:20:49Z"
+assignee: "trailmap-container-can-push-tasks"
 blocked-by: null
 closed-reason: null
 ---

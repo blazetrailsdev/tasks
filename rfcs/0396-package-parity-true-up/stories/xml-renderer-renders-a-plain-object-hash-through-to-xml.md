@@ -1,6 +1,6 @@
 ---
 title: "actionpack: the xml renderer renders a plain-object Hash through Hash#to_xml"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11650
 claim: "2026-12-21T01:29:06Z"
 assignee: "autorun-gives-vitest-no-controller-test-case"
 blocked-by: null
