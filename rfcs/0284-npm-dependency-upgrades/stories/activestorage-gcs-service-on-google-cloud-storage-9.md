@@ -1,7 +1,7 @@
 ---
 title: "Move activestorage's GCS service to @google-cloud/storage 9"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-21
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["activestorage"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11656
+claim: "2026-12-21T11:20:49Z"
+assignee: "activestorage-gcs-service-on-google-cloud-storage-9"
 blocked-by: null
 closed-reason: null
 ---
