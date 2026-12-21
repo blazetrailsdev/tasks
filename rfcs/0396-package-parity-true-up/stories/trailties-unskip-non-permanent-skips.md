@@ -6,7 +6,11 @@ rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:
   - "trailties"
-deps: []
+deps:
+  - pending-migration-error-run-pending-migrations-action
+  - rack-etag-digests-to-ary-response-bodies
+  - location-to-s-renders-ruby-frame-format
+  - base-extends-is-attribute-methods-generated
 deps-rfc: []
 est-loc: 300
 priority: null
