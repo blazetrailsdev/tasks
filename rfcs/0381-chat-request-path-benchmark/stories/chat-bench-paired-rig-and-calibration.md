@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: paired runs, the AWS rig and an A/A calibration"
-status: in-progress
-updated: 2026-12-20
+status: done
+updated: 2026-12-21
 rfc: "0381-chat-request-path-benchmark"
 cluster: baseline
 packages: [examples, scripts]

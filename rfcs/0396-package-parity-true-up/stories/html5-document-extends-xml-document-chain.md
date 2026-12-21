@@ -1,7 +1,7 @@
 ---
 title: "html5-document-extends-xml-document-chain"
-status: ready
-updated: 2026-11-25
+status: in-progress
+updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["nokogiri"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11684
+claim: "2026-12-21T20:21:33Z"
+assignee: "html5-document-extends-xml-document-chain"
 blocked-by: null
 closed-reason: null
 ---

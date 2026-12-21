@@ -1,7 +1,7 @@
 ---
 title: "delegation-to-method-missing-generated-target-raises"
-status: in-progress
-updated: 2026-12-20
+status: done
+updated: 2026-12-21
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []

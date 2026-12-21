@@ -1,6 +1,6 @@
 ---
 title: "playground-firefox-reload-loses-opfs-db"
-status: in-progress
+status: ready
 updated: 2026-12-21
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#11682
-claim: "2026-12-21T16:51:03Z"
-assignee: "playground-firefox-reload-loses-opfs-db"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

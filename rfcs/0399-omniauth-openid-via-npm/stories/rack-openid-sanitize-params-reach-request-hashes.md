@@ -1,6 +1,6 @@
 ---
 title: "rack-openid-sanitize-params-reach-request-hashes"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11685
 claim: "2026-12-21T19:50:53Z"
 assignee: "omniauth-openid-strategy"
 blocked-by: null

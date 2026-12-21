@@ -1,6 +1,6 @@
 ---
 title: "Port Rack::OpenID::SimpleAuth"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-rack
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11685
 claim: "2026-12-21T19:50:53Z"
 assignee: "omniauth-openid-strategy"
 blocked-by: null

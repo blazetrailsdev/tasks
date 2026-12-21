@@ -1,6 +1,6 @@
 ---
 title: "application.ts.tt: port the dummy_app load_defaults VERSION.to_f arm"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T20:50:54Z"
+assignee: "app-template-dummy-app-load-defaults-float-version"
 blocked-by: null
 closed-reason: null
 ---
