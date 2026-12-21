@@ -31,9 +31,14 @@ without the strategies `StrategyNotFound` is raised at boot.
 
 omniauth-facebook builds on omniauth-oauth2 (and the oauth2 gem).
 
+**Parked:** this story waits until the operator rules on porting
+`omniauth-oauth2` and `oauth2`. It has no deps or est-loc until then, because
+those stories do not exist yet. When the ruling is made, file them and add
+them to `deps`.
+
 ## Acceptance criteria
 
 - `OmniAuth::Strategies::Facebook` exists, ported
-  from its gem (vendored under `vendor/`), with their dependency gems ported or
+  from its gem (vendored under `vendor/`), with its dependency gems ported or
   ruled out of scope by the operator.
 - Unblocks `devise-test-app-initializer-omniauth-providers`.

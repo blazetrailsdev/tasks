@@ -40,7 +40,10 @@ UI extensions). The ported code is only the Rack and OmniAuth glue around it.
   (RFC 0273) depended on RFC 0391's combined
   `omniauth-facebook-and-openid-strategies`. This RFC splits it, and the story
   now depends on `omniauth-facebook-strategy` and `omniauth-openid-strategy`.
-  So does `devise-unskip-non-permanent-skips` (RFC 0396), through that story.
+  `devise-unskip-non-permanent-skips` (RFC 0396) waits on it
+  through its `deps` edge to `devise-test-app-initializer-omniauth-providers`.
+  It needs no edge of its own, because the routes test it un-skips needs the
+  `:facebook` provider, which comes from `omniauth-facebook-strategy`.
   devise's test app runs `require "omniauth-openid"` and
   `config.omniauth :openid, …`
   (`vendor/devise/v5.0.4/test/rails_app/config/initializers/devise.rb:4,177-178`).
@@ -252,7 +255,8 @@ on `omniauth-openid-strategy` and on `omniauth-facebook-strategy`.
 
 ## Open questions
 
-1. **Test provider for `test_integration.rb`.** Options: (a) a minimal TS
+1. **Test provider for `test_integration.rb`.** Resolved 2026-12-20: (a).
+   `rack-openid-integration-tests` takes it. Options were: (a) a minimal TS
    provider in `test/support/rots.ts`, which is the recommendation; (b) mark
    the 23 examples unported as "needs an OpenID provider, which has no npm
    equivalent"; (c) run them against a mocked `verifyAssertion`. (a) keeps
@@ -262,8 +266,9 @@ on `omniauth-openid-strategy` and on `omniauth-facebook-strategy`.
    stores never interleave across an `await`. Options: (a) swap per call and
    document it, which is the recommendation; (b) one process-wide store, with
    the `store` option accepted but ignored after the first use; (c) send an
-   upstream PR for per-`RelyingParty` stores. Resolve this in
-   `rack-openid-middleware`.
+   upstream PR for per-`RelyingParty` stores. Deferred to
+   `rack-openid-middleware`, whose acceptance criteria record the choice and
+   test the interleaving case.
 
 ## Changelog
 
@@ -271,3 +276,5 @@ on `omniauth-openid-strategy` and on `omniauth-facebook-strategy`.
   `openid`; one package with three sources; vendor from GitHub tags; split
   0391's `omniauth-facebook-and-openid-strategies` into a Facebook story
   (0391) and this RFC.
+- 2026-12-20: review fixes. Q1 resolved as (a). Q2 gets acceptance criteria.
+  Back-pointer added in 0376. Facebook story marked as parked.

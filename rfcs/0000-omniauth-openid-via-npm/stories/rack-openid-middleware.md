@@ -21,8 +21,8 @@ closed-reason: null
 
 RFC § Design 4. `vendor/rack-openid/v1.4.2/lib/rack/openid.rb`. Calls to
 `OpenID::Consumer` become npm `RelyingParty`. Response wrappers keep the
-`status`/`display_identifier` shape. Store adapter. Resolve RFC open
-question 2.
+`status`/`display_identifier` shape. Store adapter. Open question 2 is
+deferred here.
 
 ## Acceptance criteria
 
@@ -31,4 +31,10 @@ question 2.
 - [ ] SReg/AX/OAuth/PAPE fields are sent as npm extensions. The SReg/AX
       response readers exist for the strategy.
 - [ ] Store adapter with an in-memory default.
+- [ ] The RFC's open question 2 is decided: the option chosen is recorded in
+      the PR and in the RFC changelog, and the RFC question is marked resolved.
+- [ ] A test runs two `Rack::OpenID` instances with different stores at the
+      same time, with an `await` between them during association. Each
+      instance's association lands in its own store, or, under option (b),
+      the documented single-store behavior holds.
 - [ ] `test/test_rack_openid.rb` (1) passes.
