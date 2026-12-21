@@ -5,7 +5,9 @@ updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - dalli-client-quiet-multi-over-memjs
+  - dalli-client-with-deadline-and-ttl-integration-tests
 deps-rfc: []
 est-loc: 60
 priority: null
