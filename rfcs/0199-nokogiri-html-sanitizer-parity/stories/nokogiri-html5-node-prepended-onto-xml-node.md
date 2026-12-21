@@ -7,6 +7,7 @@ cluster: null
 packages: ["nokogiri"]
 deps:
   - nokogiri-html5-node-split-parse5-backend
+  - html5-document-extends-xml-document-chain
 deps-rfc: []
 est-loc: 250
 priority: null
