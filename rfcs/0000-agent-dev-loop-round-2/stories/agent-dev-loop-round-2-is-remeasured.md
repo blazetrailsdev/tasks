@@ -1,0 +1,33 @@
+---
+title: "Re-run the dev-tooling-time audit after round 2"
+status: draft
+updated: 2026-12-21
+rfc: "0000-agent-dev-loop-round-2"
+cluster: gate-feedback
+packages: [scripts]
+deps:
+  [
+    vitest-other-project-caches-precompiled-fixtures,
+    trailties-isolation-children-use-dist-locally,
+    parity-promises-defaults-to-changed-packages,
+    pre-push-runs-the-missing-units,
+    stale-story-references-judges-only-the-prs-citations,
+  ]
+deps-rfc: []
+est-loc: 0
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+The RFC's Verification table has targets for session time, refused pushes, stale builds and CI reds. RFC 0384 closed without its own re-run; this RFC's Motivation supplied it.
+
+## Acceptance criteria
+
+- [ ] At least 70 merged PRs whose sessions began after the last dependency merged are measured by the method in the RFC's Motivation.
+- [ ] Every row of the Verification table gets a measured value, with the cohort's median PR size and the host load beside it.
+- [ ] The result is posted as a new pass of the `dev-tooling-time` audit. Any missed target gets a story or a stated reason.
