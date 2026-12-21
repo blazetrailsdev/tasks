@@ -25,7 +25,7 @@ closed-reason: null
 
 Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-Port `get_with_metadata` / `get_multi_with_metadata` so they return a `CacheResult` holding the value and cas. `hit_before`, `last_access` and `ttl_remaining` are nil, because only the meta protocol reports them. Tests that assert those fields get a `PERMANENT-SKIP`.
+`get_with_metadata` returns a Hash with `value`, `cas` and `miss`, and `get_multi_with_metadata` returns one Hash per key found. The `_result` forms wrap each Hash in a `CacheResult`. `hit_before`, `last_access` and `ttl_remaining` come only from the meta protocol: when requested, the key is present with a nil value; when not requested, it is absent, as upstream. `skip_lru_bump` and `recache_ttl` are validated where upstream validates them and otherwise have no effect. `vivify_ttl` is validated here and implemented in `dalli-client-fetch-with-lock-add-emulation`. Tests that need a real value for a meta-only field become `PERMANENT-SKIP`.
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
@@ -71,6 +71,6 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 
 ## Acceptance criteria
 
-- [ ] Each listed member is implemented over memjs with the upstream behaviour, and `pnpm parity:api --package dalli --missing` no longer lists it.
+- [ ] Each listed member is implemented over memjs with the upstream behaviour, apart from any difference the Context states, and `pnpm parity:api --package dalli --missing` no longer lists it.
 - [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

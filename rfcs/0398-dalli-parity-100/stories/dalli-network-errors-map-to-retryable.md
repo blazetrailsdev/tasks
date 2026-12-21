@@ -20,7 +20,7 @@ closed-reason: null
 
 Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-`protocol/connection-manager.ts` already raises `RetryableNetworkError`, and `Client#perform` already retries on it. Missing are the `Protocol::Base` members listed below, which delegate to the connection manager. Port them, then the network tests below; `dalli-port-network-integration-tests-2` has the rest, and fix any retry or failover gap those tests expose.
+`protocol/connection-manager.ts` already raises `RetryableNetworkError`, and `Client#perform` already retries on it. Missing are the `Protocol::Base` members listed below, which delegate to the connection manager. Port them, then the network tests below, and fix any retry or failover gap those tests expose. `dalli-port-network-integration-tests-2` has the rest of the file.
 
 Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
@@ -56,6 +56,6 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 
 ## Acceptance criteria
 
-- [ ] Each listed member is implemented over memjs with the upstream behaviour, and `pnpm parity:api --package dalli --missing` no longer lists it.
+- [ ] Each listed member is implemented over memjs with the upstream behaviour, apart from any difference the Context states, and `pnpm parity:api --package dalli --missing` no longer lists it.
 - [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

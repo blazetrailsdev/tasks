@@ -57,17 +57,17 @@ is live code: it runs `memjs.Server` sockets.
 memjs supplies the socket. `protocol/base.ts` builds binary-protocol frames
 itself, so any operation the binary protocol has is available.
 
-| Method                                         | Approach                                                                 |
-| ---------------------------------------------- | ------------------------------------------------------------------------ |
-| `append`, `prepend`, `gat`                     | Their own binary opcodes                                                 |
-| `set_multi`, `delete_multi`                    | Keys grouped by server, quiet frames ended by a `NOOP`                   |
-| `get_multi_cas`                                | Same, reading each reply's cas                                           |
-| `quiet` / `multi`                              | Quiet opcodes; error replies discarded at the end of the block, as dalli |
-| `with_deadline`                                | Already on the client; operations start to honour it                     |
-| `get_with_metadata`, `get_multi_with_metadata` | Value and cas; meta-only fields are nil                                  |
-| `fetch_with_lock`                              | Lock key taken with `add`                                                |
-| Routing tokens                                 | Validated and accepted, not sent: the binary protocol has no such field  |
-| Tombstones (`invalidate: true`)                | Options validated, then `NotImplementedError`                            |
+| Method                                         | Approach                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `append`, `prepend`, `gat`                     | Their own binary opcodes                                                             |
+| `set_multi`, `delete_multi`                    | Keys grouped by server, quiet frames ended by a `NOOP`                               |
+| `get_multi_cas`                                | Same, reading each reply's cas                                                       |
+| `quiet` / `multi`                              | Quiet opcodes; error replies discarded at the end of the block, as dalli             |
+| `with_deadline`                                | Already on the client; operations start to honour it                                 |
+| `get_with_metadata`, `get_multi_with_metadata` | Value and cas; meta-only fields are nil                                              |
+| `fetch_with_lock`                              | A lock key taken with `add`; losers return at once; no early recache or stale values |
+| Routing tokens                                 | Validated and accepted, not sent: the binary protocol has no such field              |
+| Tombstones (`invalidate: true`)                | Options validated, then `NotImplementedError`                                        |
 
 A test whose assertion only the meta wire can satisfy becomes a
 `PERMANENT-SKIP` citing the out-of-scope section.
@@ -90,7 +90,8 @@ A test whose assertion only the meta wire can satisfy becomes a
 
 - Port the wire layer and drop memjs: rejected by the operator, who prefers a
   wrapper to re-implementing a memcached client. The cost is the meta-only
-  behaviour above: item metadata, tombstones and routing tokens.
+  behaviour above: item metadata, tombstones, routing tokens, and the early
+  recache and stale values of `fetch_with_lock`.
 - A `PERMANENT-SKIP` for every wire-layer item: hundreds of receipts giving one
   reason.
 
@@ -117,6 +118,8 @@ stay `BLOCKED:` on a later story in this RFC.
    them; the alternative is to raise.
 2. `invalidate: true` raises `NotImplementedError` by default, so that it never
    silently becomes a plain delete.
+3. `recache_threshold` on `fetch_with_lock` is accepted but has no effect by
+   default: it only regenerates a value early. The alternative is to raise.
 
 ## Changelog
 
@@ -147,8 +150,8 @@ Stories closed or finished before the rewrite are not listed.
 | [dalli-port-large-multi-get-and-lost-server-integration-tests](stories/dalli-port-large-multi-get-and-lost-server-integration-tests.md) | 27 | 0 | 400 |
 | [dalli-client-quiet-multi-over-memjs](stories/dalli-client-quiet-multi-over-memjs.md) | 30 | 12 | 490 |
 | [dalli-client-get-with-metadata-partial](stories/dalli-client-get-with-metadata-partial.md) | 28 | 5 | 470 |
-| [dalli-client-fetch-with-lock-add-emulation](stories/dalli-client-fetch-with-lock-add-emulation.md) | 20 | 2 | 490 |
-| [dalli-port-thundering-herd-integration-tests-2](stories/dalli-port-thundering-herd-integration-tests-2.md) | 17 | 0 | 300 |
+| [dalli-client-fetch-with-lock-add-emulation](stories/dalli-client-fetch-with-lock-add-emulation.md) | 10 | 2 | 360 |
+| [dalli-port-thundering-herd-integration-tests-2](stories/dalli-port-thundering-herd-integration-tests-2.md) | 27 | 0 | 300 |
 | [dalli-network-errors-map-to-retryable](stories/dalli-network-errors-map-to-retryable.md) | 21 | 4 | 400 |
 | [dalli-port-network-integration-tests-2](stories/dalli-port-network-integration-tests-2.md) | 28 | 0 | 420 |
 | [dalli-port-failover-auth-admin-integration-tests](stories/dalli-port-failover-auth-admin-integration-tests.md) | 18 | 0 | 280 |
