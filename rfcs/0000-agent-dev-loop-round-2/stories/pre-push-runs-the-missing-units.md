@@ -5,9 +5,14 @@ updated: 2026-12-21
 rfc: "0000-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: [parity]
-deps: [parity-changed-builds-before-it-measures, parity-changed-ends-with-the-failing-gate]
+deps:
+  [
+    parity-commands-build-a-stale-dist-first,
+    parity-changed-ends-with-the-failing-gate,
+    recount-runs-lost-to-unrun-comparison-gates,
+  ]
 deps-rfc: []
-est-loc: 90
+est-loc: 130
 priority: null
 pr: null
 claim: null
@@ -21,11 +26,15 @@ blocked-by: null
 
 Of the 74, 42 came within 12 commands of a `parity:changed` run, often because a small commit or a rebase came between. The median time from a refusal to a good push was 99s, and the total 7.8h.
 
-RFC 0332's `recount-runs-lost-to-unrun-comparison-gates` measures the hook's effect on CI from 2026-12-28. Coordinate the dates, so that this change does not blur that count.
+`parity:changed` took a median of 50s for one unit (p90 110s) and 75s for two (p90 263s). For three or more, medians ran from 194s to 293s and a p90 reached 488s, which is close to the 10-minute limit on an agent's tool call. It also writes its results once, at the end of `main` (`changed.ts`), so a killed run loses every pass.
+
+RFC 0332's `recount-runs-lost-to-unrun-comparison-gates` counts the current hook's effect on CI from 2026-12-28. It is in `deps`, because this change would blur that count.
 
 ## Acceptance criteria
 
-- [ ] When the pushed commit is `HEAD` and the tree is clean, the hook runs the missing units itself, records the passes, and lets the push continue.
+- [ ] `parity:changed` records each unit's pass as the unit ends, so a killed run keeps the finished ones and the next run skips them. A test covers it.
+- [ ] When the pushed commit is `HEAD`, the tree is clean, at most two units are missing and no shared package changed, the hook runs the missing units itself, records the passes, and lets the push continue.
+- [ ] With three or more missing units, or a changed `ruby-compat` or `activesupport` (which needs `--full`), the hook refuses as it does now. It prints the exact command, `--full` included, as its last line.
 - [ ] If a unit fails, the push stops with the failing gate's summary. Whether an already recorded failure still lets a push through does not change.
 - [ ] When the tree has uncommitted changes to compared files, the hook refuses as it does now, and says why.
 - [ ] The hook says at the start which units it will run.

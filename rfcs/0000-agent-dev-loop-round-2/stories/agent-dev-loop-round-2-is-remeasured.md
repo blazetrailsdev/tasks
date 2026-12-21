@@ -8,10 +8,13 @@ packages: [scripts]
 deps:
   [
     vitest-other-project-caches-precompiled-fixtures,
+    vitest-runtime-project-takes-chunky-png-and-dotenv,
     trailties-isolation-children-use-dist-locally,
     parity-promises-defaults-to-changed-packages,
+    parity-commands-build-a-stale-dist-first,
     pre-push-runs-the-missing-units,
     stale-story-references-judges-only-the-prs-citations,
+    tasks-close-reports-live-trails-citations,
   ]
 deps-rfc: []
 est-loc: 0
@@ -25,6 +28,8 @@ blocked-by: null
 ## Context
 
 The RFC's Verification table has targets for session time, refused pushes, stale builds and CI reds. RFC 0384 closed without its own re-run; this RFC's Motivation supplied it.
+
+`vitest-persists-transforms-with-fs-module-cache` is left out of `deps` on purpose. It waits for a Vitest major upgrade, and no target needs it.
 
 ## Acceptance criteria
 

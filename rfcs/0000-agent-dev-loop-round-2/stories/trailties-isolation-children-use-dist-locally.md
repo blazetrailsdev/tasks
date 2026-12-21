@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-21
 rfc: "0000-agent-dev-loop-round-2"
 cluster: test-startup
-packages: [activesupport, scripts]
+packages: [trailties, activesupport, scripts]
 deps: []
 deps-rfc: []
 est-loc: 90
@@ -23,7 +23,8 @@ On `test/engine/lazy-route-set.test.ts` (30 tests), `ISOLATION_DIST=1` took 79.5
 
 ## Acceptance criteria
 
-- [ ] A plain `pnpm vitest run packages/trailties/...` uses dist children. `ISOLATION_DIST=0` selects source.
+- [ ] A plain `pnpm vitest run packages/trailties/...` uses dist children when `CI` is not set. `ISOLATION_DIST=0` selects source.
+- [ ] With `CI` set the default stays source and only `ISOLATION_DIST=1` selects dist, so no job changes mode. The PostgreSQL job that runs `rake/multi-dbs.test.ts` and `bin-setup.test.ts` does not set the variable, and stays on source.
 - [ ] The run brings `dist` up to date first (`tsc --build`, about 1s when warm), so a child never tests an old build. If that build fails, the run stops and prints the compiler errors.
 - [ ] A test shows that an edit to a `lib` file is seen by an isolated child in the next run.
 - [ ] The PR body compares both modes on `test/engine/lazy-route-set.test.ts` and `test/application/configuration.test.ts`, with the same tests passing.
