@@ -6,9 +6,13 @@ rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
 deps:
-  - nokogiri-libxml2-wasm-export-missing-c-functions
-  - nokogiri-xml-parse-dtdload-resolves-external-dtd
-  - nokogiri-xml-node-parse-in-context
+  [
+    "nokogiri-libxml2-wasm-export-missing-c-functions",
+    "nokogiri-xml-parse-dtdload-resolves-external-dtd",
+    "nokogiri-xml-node-parse-in-context",
+    "nokogiri-libxml2-wasm-export-free-and-hash-scan",
+    "protocol-nokogiri-dup-inspect-pretty-print",
+  ]
 deps-rfc: []
 est-loc: 200
 priority: null

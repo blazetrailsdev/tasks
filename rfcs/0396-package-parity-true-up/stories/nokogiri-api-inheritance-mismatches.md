@@ -6,7 +6,7 @@ rfc: "0396-package-parity-true-up"
 cluster: nokogiri-api
 packages:
   - "nokogiri"
-deps: []
+deps: ["nokogiri-html4-document"]
 deps-rfc: []
 est-loc: 40
 priority: null

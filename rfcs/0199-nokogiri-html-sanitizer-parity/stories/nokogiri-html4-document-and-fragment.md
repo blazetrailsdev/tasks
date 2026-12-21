@@ -6,7 +6,10 @@ rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
 deps:
-  - nokogiri-libxml2-wasm-export-missing-c-functions
+  [
+    "nokogiri-libxml2-wasm-export-missing-c-functions",
+    "nokogiri-libxml2-wasm-export-free-and-hash-scan",
+  ]
 deps-rfc: []
 est-loc: 600
 priority: 5

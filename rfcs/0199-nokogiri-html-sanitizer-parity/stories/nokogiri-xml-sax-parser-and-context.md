@@ -5,8 +5,7 @@ updated: 2026-12-01
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
-deps:
-  - nokogiri-libxml2-wasm-sax-handler
+deps: ["nokogiri-libxml2-wasm-sax-handler"]
 deps-rfc: []
 est-loc: 250
 priority: 3

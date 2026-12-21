@@ -5,7 +5,7 @@ updated: 2026-12-20
 rfc: "0321-libxml-ruby"
 cluster: null
 packages: []
-deps: []
+deps: ["nokogiri-libxml2-wasm-export-free-and-hash-scan"]
 deps-rfc: []
 est-loc: null
 priority: null
