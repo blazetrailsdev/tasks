@@ -6,7 +6,7 @@
  * CLI into a parser saw invalid JSON.
  */
 import { beforeAll, describe, expect, it } from "vitest";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -46,5 +46,17 @@ describe("the CLI's stdout", () => {
     expect(stdout.length).toBeGreaterThan(64 * 1024);
     expect(() => JSON.parse(stdout)).not.toThrow();
     expect(Array.isArray(JSON.parse(stdout))).toBe(true);
+  }, 120_000);
+
+  it("exits non-zero when the reader leaves before the end", async () => {
+    const cli = spawn(join(root, "bin", "tasks"), ["list", "--json"], {
+      env: { ...process.env, TASKS_DB: database },
+    });
+    let stderr = "";
+    cli.stderr.on("data", (d) => (stderr += d));
+    cli.stdout.once("data", () => cli.stdout.destroy());
+    const code = await new Promise((resolve) => cli.once("close", resolve));
+    expect(code).toBe(1);
+    expect(stderr).toContain("output cut short");
   }, 120_000);
 });

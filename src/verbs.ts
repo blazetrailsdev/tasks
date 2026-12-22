@@ -141,7 +141,11 @@ export async function claim(ids: string[], assignee: string): Promise<void> {
       throw new VerbExit(2);
     }
 
-    const available = found.filter((s) => s.status === "ready" && s.assignee === null);
+    // A `claimed` row nobody holds is available too: `ready` would never list
+    // it again, and there is no holder to conflict with.
+    const available = found.filter(
+      (s) => (s.status === "ready" || s.status === "claimed") && s.assignee === null,
+    );
     if (available.length === 0) {
       // Everything is already ours — idempotent repeat.
       for (const id of ids) console.log(`claimed ${id} as ${assignee}`);
@@ -153,7 +157,11 @@ export async function claim(ids: string[], assignee: string): Promise<void> {
       // The race resolution. Zero rows means another agent claimed it between
       // our read and this write; nothing was written, so there is nothing to
       // roll back — we just report the loss.
-      const affected = await Story.where({ id: s.id, status: "ready" }).updateAll({
+      const affected = await Story.where({
+        id: s.id,
+        status: s.status,
+        assignee: null,
+      }).updateAll({
         status: "claimed",
         assignee,
         claim_at: at,
@@ -341,6 +349,16 @@ export async function statusSet(
   opts: { from?: StoryStatus | null } = {},
 ): Promise<void> {
   requireStatus(status, "status");
+  // validate requires a holder on both (and a PR on in-progress), which only
+  // their own verbs stamp.
+  if (status === "claimed" || status === "in-progress") {
+    const verb =
+      status === "claimed" ? "claim <id> [--assignee NAME]" : "in-progress <id> --pr REPO#N";
+    console.error(
+      `error: status-set cannot set ${status}, which needs a holder — use \`tasks ${verb}\``,
+    );
+    throw new VerbExit(1);
+  }
   const from = opts.from ?? null;
   if (from !== null) requireStatus(from, "--from");
   await Base.transaction(async () => {

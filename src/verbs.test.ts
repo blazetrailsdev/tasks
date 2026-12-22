@@ -3,7 +3,7 @@
  * build. Each one here corresponds to a bug that actually shipped into a file
  * or a DB row before being caught — they are not hypotheticals.
  */
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Base } from "@blazetrails/activerecord";
 import { migrate } from "./migrator.js";
 import { Event, Rfc, Story } from "./models/index.js";
@@ -46,6 +46,15 @@ describe("claim", () => {
     // as `claimed` with nobody behind them, invisible to both `ready` and the
     // merge sweep.
     expect((await Story.findBy({ id: "s1" }))!.status).toBe("ready");
+  });
+
+  it("fills a claimed row nobody holds, once", async () => {
+    await Story.where({ id: "s1" }).updateAll({ status: "claimed" });
+    await claim(["s1"], "agent-a");
+    const s = await Story.findBy({ id: "s1" });
+    expect(s!.assignee).toBe("agent-a");
+    expect(s!.claim_at).not.toBeNull();
+    await expect(claim(["s1"], "agent-b")).rejects.toMatchObject({ code: 2 });
   });
 
   it("records exactly one claim event for one successful claim", async () => {
@@ -276,6 +285,22 @@ describe("a status move clears what the old status owned", () => {
 });
 
 describe("statusSet over several ids", () => {
+  it.each(["claimed", "in-progress"] as const)(
+    "refuses %s, which validate requires a holder on, naming the verb",
+    async (status) => {
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await expect(statusSet(["s1"], status)).rejects.toMatchObject({ code: 1 });
+        expect(error.mock.lastCall?.[0]).toContain(
+          status === "claimed" ? "tasks claim" : "tasks in-progress",
+        );
+      } finally {
+        error.mockRestore();
+      }
+      expect((await Story.findBy({ id: "s1" }))!.status).toBe("draft");
+    },
+  );
+
   beforeEach(async () => {
     await Story.where({ id: ["s1", "s2"] }).updateAll({ status: "draft" });
   });

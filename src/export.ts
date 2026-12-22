@@ -20,6 +20,7 @@ import { join } from "node:path";
 import { Rfc, Story } from "./models/index.js";
 import { resolveTasksDir } from "./db-path.js";
 import { editFrontmatter } from "./frontmatter.js";
+import { quietGit, rebaseOntoOriginMain } from "./sync.js";
 
 export interface ExportResult {
   changed: string[];
@@ -208,12 +209,31 @@ export async function exportState(
   if (rfcsChanged.length)
     parts.push(`${rfcsChanged.length} rfc${rfcsChanged.length === 1 ? "" : "s"}`);
   git(["commit", "-q", "-m", `state: sync ${parts.join(", ")}`]);
-  pushMain(git, "export");
+  pushMain(tasksDir, "export");
   return { changed, committed: true, sha: git(["rev-parse", "HEAD"]) };
 }
 
 /**
- * Push main, rebasing once if origin moved.
+ * Push HEAD to origin's main, rebasing once if origin moved. Returns why it
+ * could not, or null once the push has landed.
+ */
+export function tryPushMain(dir: string): string | null {
+  const push = (): unknown => quietGit(dir, ["push", "--quiet", "origin", "HEAD:main"]);
+  try {
+    push();
+  } catch {
+    try {
+      rebaseOntoOriginMain(dir);
+      push();
+    } catch (e) {
+      return (e as Error).message;
+    }
+  }
+  return null;
+}
+
+/**
+ * Push main, for a commit made on the main checkout.
  *
  * Without this, commits pile up locally: github.com never sees them (which
  * defeats the point of exporting state back to markdown at all), and local main
@@ -226,18 +246,11 @@ export async function exportState(
  * Best-effort — the commit is the durable part, so a failed push warns rather
  * than throwing.
  */
-export function pushMain(git: (args: string[]) => string, who: string): void {
-  try {
-    git(["push", "--quiet", "origin", "HEAD:main"]);
-  } catch {
-    try {
-      git(["pull", "--rebase", "--autostash", "--quiet", "origin", "main"]);
-      git(["push", "--quiet", "origin", "HEAD:main"]);
-    } catch (e) {
-      console.error(
-        `warning: ${who} committed locally but could not push: ${(e as Error).message}\n` +
-          `  the work is on local main; push it or the next run will.`,
-      );
-    }
-  }
+export function pushMain(dir: string, who: string): void {
+  const why = tryPushMain(dir);
+  if (why === null) return;
+  console.error(
+    `warning: ${who} committed locally but could not push: ${why}\n` +
+      `  the work is on local main; push it or the next run will.`,
+  );
 }

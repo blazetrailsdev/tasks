@@ -145,6 +145,25 @@ describe("newStory", () => {
     expect(git(origin, ["log", "--format=%s", "main"])).toBe("seed");
   });
 
+  // port-command-recorder-test-cases was filed into 0016 six weeks after 0016
+  // was superseded, and nothing named where it should have gone.
+  it("refuses a superseded RFC, naming its successor", async () => {
+    await Rfc.create({
+      id: "0016-old",
+      status: "superseded",
+      superseded_by: "0030-new",
+      title: "O",
+    });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(newStory("0016-old", "story-one", { body })).rejects.toMatchObject({ code: 1 });
+      expect(error.mock.lastCall?.[0]).toContain("superseded by 0030-new");
+    } finally {
+      error.mockRestore();
+    }
+    expect(git(origin, ["log", "--format=%s", "main"])).toBe("seed");
+  });
+
   it("points a closed RFC's refusal at the package RFCs", async () => {
     await Rfc.create({ id: "0023-surfaced-deviations", status: "closed", title: "C" });
     await Rfc.create({ id: "0099-done", status: "closed", title: "D" });

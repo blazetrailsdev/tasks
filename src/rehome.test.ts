@@ -199,6 +199,45 @@ describe("rehome", () => {
     });
   });
 
+  describe("prose citing the moved story", () => {
+    const cite = (rel: string, body: string): void => {
+      writeFileSync(join(dir, rel), `---\nclosed-reason: "0001-from/s1"\n---\n${body}`);
+    };
+    const notes = storyPath("0123-holding", "notes");
+
+    it("is repointed in the move's commit, frontmatter and other stories left alone", async () => {
+      cite(notes, "`s1` (RFC 0001) but not `s2` (RFC 0001)\n\nrfcs/0001-from/stories/s1.md\n");
+      git(["add", "-A"]);
+      git(["commit", "-q", "-m", "notes"]);
+
+      await rehome(["s1"], "0123-holding");
+
+      expect(git(["show", `HEAD:${notes}`])).toBe(
+        '---\nclosed-reason: "0001-from/s1"\n---\n' +
+          "`s1` (RFC 0123) but not `s2` (RFC 0001)\n\nrfcs/0123-holding/stories/s1.md",
+      );
+      expect(git(["status", "--porcelain"])).toBe("");
+    });
+
+    it("is printed as file:line when unsafe, or when the file has uncommitted edits", async () => {
+      cite(notes, "x\n\nRFC 0001's `s1`\n");
+      cite("dirty.md", "x\n");
+      git(["add", "-A"]);
+      git(["commit", "-q", "-m", "notes"]);
+      cite("dirty.md", "`s1` (RFC 0001)\n");
+      const error = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        await rehome(["s1"], "0123-holding", { commit: false });
+        const report = error.mock.calls.flat().join("\n");
+        expect(report).toContain(`  ${notes}:6`);
+        expect(report).toContain("  dirty.md:4");
+      } finally {
+        error.mockRestore();
+      }
+      expect(git(["diff", "--cached", "--name-only", "--", "dirty.md"])).toBe("");
+    });
+  });
+
   it("closes the source RFC when the move leaves only terminal stories behind", async () => {
     const rel = storyPath("0001-from", "s2");
     writeFileSync(

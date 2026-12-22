@@ -114,7 +114,7 @@ export async function rfcStatusSet(
   git(["add", "--", rel]);
   const reason = opts.reason?.trim();
   git(["commit", "-q", "-m", `rfc(${id}): ${from} -> ${target}${reason ? `\n\n${reason}` : ""}`]);
-  pushMain(git, "tasks rfc-status");
+  pushMain(tasksDir, "tasks rfc-status");
   // Ingest reads git, so it runs after the commit.
   await ingest();
   await Event.create({

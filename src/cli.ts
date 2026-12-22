@@ -44,6 +44,7 @@ import { NEW_USAGE, newStory } from "./authoring.js";
 import { rehome } from "./rehome.js";
 import { rfcStatusSet } from "./rfc-status.js";
 import { setDeps } from "./set-deps.js";
+import { staleBlockers } from "./stale-blockers.js";
 import { normalizePrRef, PR_REF_USAGE } from "./pr-ref.js";
 import { trailsCitationReport } from "./trails-citations.js";
 import type { StoryStatus } from "./models/index.js";
@@ -57,6 +58,7 @@ Read:
   list [--status S] [--rfc R] [--json]
   show <id>
   touching <path>
+  stale-blockers [--json]          blocked stories whose named PRs have all merged
 
 Author:
   new <rfc> <slug> [--title T] [--status S] [--cluster C] [--est-loc N]
@@ -75,12 +77,14 @@ Mutate:
   close <id> <reason|--reason R>
   status-set <id...> <status> [--from STATUS]   (the last positional is the status;
                                    --from refuses the batch unless every id is in STATUS)
+                                   (claimed and in-progress are refused: use their own verbs)
                                    (done, close, and status-set to done or closed list, on stderr,
                                    where trails still names the story)
   priority <id> <n|clear>
   stage <id> <drafting|self>        the stage the agent reports (cleared by status changes but blocked/claimed)
   rfc-priority <rfc> <n|clear>
   rehome <id...> --to <rfc> [--reason R] [--no-commit]
+                                   (repoints prose citing the ids by their old RFC)
   rfc-status <rfc> <draft|active|postponed|closed> [--reason R] [--no-commit]
   set-deps <id> <csv> | set-deps <id> [--add a,b] [--remove a,b]   [--no-commit]
   set-deps-rfc <id> (same forms as set-deps, for deps-rfc)
@@ -270,6 +274,23 @@ async function main(): Promise<number> {
       const rows = storiesTouching(await loadIndex(), pos[0], { all: flags.all === true });
       if (json) console.log(JSON.stringify(rows, null, 2));
       else for (const s of rows) console.log(row(s));
+      return 0;
+    }
+
+    case "stale-blockers": {
+      const rows = await staleBlockers();
+      if (rows === null) {
+        console.error("notice: could not read PR states through `gh`; blockers not checked");
+        return 0;
+      }
+      if (json) console.log(JSON.stringify(rows, null, 2));
+      else {
+        console.log(`${rows.length} blocked stories name only merged PRs; re-verify each blocker`);
+        for (const r of rows) {
+          const prs = r.prs.map((p) => `${p.ref} (merged ${p.mergedAt.slice(0, 10)})`);
+          console.log(`  ${r.id}  ${prs.join(", ")}`);
+        }
+      }
       return 0;
     }
 
@@ -548,7 +569,13 @@ try {
 // `process.exit` discards whatever stdout still holds, and a write to a pipe
 // is asynchronous where a write to a file is not — so `tasks list --json | jq`
 // used to get the first 64 KiB and a truncated document. Drain before exiting.
-await new Promise<void>((resolve) => {
-  process.stdout.write("", () => resolve());
+// A reader that left early got a cut document, so that is not a success either.
+const unwritten = await new Promise<Error | null | undefined>((resolve) => {
+  process.stdout.once("error", resolve);
+  process.stdout.write("", resolve);
 });
+if (unwritten) {
+  console.error(`error: output cut short: ${unwritten.message}`);
+  process.exitCode ||= 1;
+}
 process.exit(process.exitCode ?? 0);

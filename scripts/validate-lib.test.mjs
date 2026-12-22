@@ -229,6 +229,25 @@ test("closed RFC with an un-done story is rejected", () => {
   expectError(errors, "status: closed but story");
 });
 
+for (const [status, over] of [
+  ["closed", true],
+  ["superseded", true],
+  ["draft", false],
+  ["postponed", false],
+]) {
+  test(`${status} RFC with an unfinished story is ${over ? "rejected" : "clean"}`, () => {
+    const { errors } = validate({
+      rfcs: [
+        rfc({}, { status, ...(status === "superseded" && { "superseded-by": "0002-beta" }) }),
+        rfc({ dir: "0002-beta" }, { rfc: "0002-beta" }),
+      ],
+      stories: [story({}, { status: "draft" })],
+    });
+    if (over) expectError(errors, `status: ${status} but story "story-a" is "draft"`);
+    else expectClean(errors);
+  });
+}
+
 test("closed RFC with all stories done is clean", () => {
   expectClean(
     validate({
