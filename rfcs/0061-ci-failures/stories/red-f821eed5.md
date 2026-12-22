@@ -1,6 +1,6 @@
 ---
 title: "Trailties Tests (2) failing on main @f821eed5"
-status: ready
+status: in-progress
 updated: 2026-12-22
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11693
+claim: "2026-12-22T00:23:46Z"
+assignee: "red-f821eed5"
 blocked-by: null
 closed-reason: null
 ---

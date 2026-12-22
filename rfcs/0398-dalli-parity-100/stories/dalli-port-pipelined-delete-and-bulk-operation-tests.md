@@ -1,7 +1,7 @@
 ---
 title: "dalli: port pipelined-delete and the remaining set_multi/delete_multi tests"
 status: ready
-updated: 2026-12-21
+updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]

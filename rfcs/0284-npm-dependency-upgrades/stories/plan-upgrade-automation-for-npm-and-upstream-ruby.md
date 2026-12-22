@@ -1,7 +1,7 @@
 ---
 title: "Plan upgrade automation for npm dependencies and upstream Ruby sources"
-status: claimed
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation
 packages: ["scripts"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11695
 claim: "2026-12-21T23:04:34Z"
 assignee: "chat-bench-daily-and-release-workflows"
 blocked-by: null
