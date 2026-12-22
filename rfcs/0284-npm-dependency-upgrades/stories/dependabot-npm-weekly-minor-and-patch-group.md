@@ -1,0 +1,31 @@
+---
+title: "Dependabot opens one weekly npm PR of minor and patch bumps"
+status: draft
+updated: 2026-12-22
+rfc: "0284-npm-dependency-upgrades"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC 0284 § "Automation" (decided 2026-12-21). `.github/dependabot.yml`'s npm entry has
+`open-pull-requests-limit: 0` and one `security-updates` group, so nothing proposes an ordinary
+bump. It ignores only the three `typescript` entries.
+
+## Acceptance criteria
+
+- [ ] The npm entry opens one weekly grouped PR of minor and patch updates (`applies-to: version-updates`, `versioning-strategy: increase`, `rebase-strategy: disabled`, limit 1), on a different day from github-actions
+- [ ] Majors are ignored for version updates; `prettier` and every coupled or held package in the RFC's table is ignored at every update type
+- [ ] Each ignore entry has a comment naming the story, RFC or vendored ref that holds it, and a test fails on an entry without one
+- [ ] It is checked, and stated in the PR, whether each `ignore` form also suppresses security updates; one that does is changed so security PRs still open
+- [ ] The existing `npm-security` group is kept
