@@ -1,7 +1,7 @@
 ---
 title: "devise-passwordless: port the install generator"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-generators
 packages: ["devise-passwordless"]

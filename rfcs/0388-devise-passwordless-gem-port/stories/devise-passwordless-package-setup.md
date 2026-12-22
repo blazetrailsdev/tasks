@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/devise-passwordless, registered and parity-enrolled"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-setup
 packages: ["devise-passwordless"]

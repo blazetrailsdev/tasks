@@ -1,7 +1,7 @@
 ---
 title: "tasks close and done list the trails citations that name the story"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0403-agent-dev-loop-round-2"
 cluster: ci-blast-radius
 packages: [scripts]

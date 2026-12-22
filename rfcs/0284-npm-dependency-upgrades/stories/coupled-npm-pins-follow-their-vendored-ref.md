@@ -1,6 +1,6 @@
 ---
 title: "Coupled npm pins move with their vendored ref, by test"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation

@@ -1,6 +1,6 @@
 ---
 title: "redis: ssl_params applies verify_callback, verify_depth and the store's verify settings"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null

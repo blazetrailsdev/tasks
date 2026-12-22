@@ -1,6 +1,6 @@
 ---
 title: "rbObjDup copies an Array through property descriptors"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: copies

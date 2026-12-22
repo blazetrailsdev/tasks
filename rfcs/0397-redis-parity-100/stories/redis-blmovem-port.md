@@ -1,7 +1,7 @@
 ---
 title: "redis: port blmovem (client + Distributed)"
-status: draft
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T15:44:48Z"
+assignee: "redis-blmovem-port"
 blocked-by: null
 closed-reason: null
 ---

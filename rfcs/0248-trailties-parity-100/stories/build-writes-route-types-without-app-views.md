@@ -1,6 +1,6 @@
 ---
 title: "build-writes-route-types-without-app-views"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0248-trailties-parity-100"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "The drift report dry-runs each new Ruby tag"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation

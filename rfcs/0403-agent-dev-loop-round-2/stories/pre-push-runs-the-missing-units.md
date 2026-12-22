@@ -1,7 +1,7 @@
 ---
 title: "The pre-push hook runs the units parity:changed has not passed, instead of refusing"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: [parity]

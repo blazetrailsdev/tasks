@@ -1,6 +1,6 @@
 ---
 title: "Weekly upstream drift report: newer Ruby tags and npm majors"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation

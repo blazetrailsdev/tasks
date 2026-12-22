@@ -1,9 +1,9 @@
 ---
 rfc: "0378-release-experience"
 title: "A daily trails release that tells its operator what it needs, and when"
-status: active
+status: closed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-22
 owner: "@deanmarano"
 packages:
   - scripts

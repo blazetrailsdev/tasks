@@ -1,7 +1,7 @@
 ---
 title: "Smoke: a Share app guest's refused socket closes with 1006, and the chat share step runs on Firefox"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

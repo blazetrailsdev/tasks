@@ -1,6 +1,6 @@
 ---
 title: "redis: himport fieldset registry must not read Object.prototype for a caller-supplied name"
-status: draft
+status: claimed
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T15:44:48Z"
+assignee: "redis-blmovem-port"
 blocked-by: null
 closed-reason: null
 ---

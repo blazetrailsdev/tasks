@@ -1,6 +1,6 @@
 ---
 title: "Chat's SQLite time: statements per request against Rails"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: database

@@ -1,6 +1,6 @@
 ---
 title: "HTML5 fragments: parse and dup per message body"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: html

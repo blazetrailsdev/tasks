@@ -1,7 +1,7 @@
 ---
 title: "app-package-entries-include-asset-pipeline-entry"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

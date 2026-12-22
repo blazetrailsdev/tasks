@@ -1,6 +1,6 @@
 ---
 title: "Unit Tests (2) failing on main @f589c20b"
-status: ready
+status: closed
 updated: 2026-12-22
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T15:01:14Z"
+assignee: "red-f589c20b"
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11706 (64c3e5edd5), merged 11s after f589c20b. Root cause: trails#11702 made nokogiri register a viii libxml2 callback that vite-plugin-trails did not precompile, so the Worker bundle threw at boot; f589c20b (#11704) is unrelated. Verified at 64c3e5edd5: vite-plugin-trails, tzinfo and nokogiri tests all pass locally (1401 passed), including the failing cloudflare-worker test."
 ---
 
 ## Context

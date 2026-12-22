@@ -1,6 +1,6 @@
 ---
 title: "engine-build-boot-loaded-constant-stays-in-manifest"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0248-trailties-parity-100"
 cluster: null

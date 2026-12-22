@@ -1,7 +1,7 @@
 ---
 title: "devise-passwordless: port the passwordless module, LoginToken and both tokenizers"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-core
 packages: ["devise-passwordless"]

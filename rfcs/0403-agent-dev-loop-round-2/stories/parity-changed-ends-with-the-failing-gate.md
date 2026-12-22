@@ -1,7 +1,7 @@
 ---
 title: "parity:changed ends with each failing gate, its first rows and its rerun command"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: [parity]

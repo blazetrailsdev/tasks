@@ -1,6 +1,6 @@
 ---
 title: "release-perf: a branch name as old_ref is not resolved to a SHA"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: 2
-pr: null
+pr: trails#11707
 claim: "2026-12-22T13:30:54Z"
 assignee: "conduit-build-sh-generates-tzinfo-data"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "ConcurrentMigrationError uses Rails' DEFAULT_MESSAGE"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0396-package-parity-true-up"
 cluster: null

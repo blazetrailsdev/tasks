@@ -1,7 +1,7 @@
 ---
 title: "devise-passwordless: port the Engine and Mapper#devise_magic_link"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-web
 packages: ["devise-passwordless"]

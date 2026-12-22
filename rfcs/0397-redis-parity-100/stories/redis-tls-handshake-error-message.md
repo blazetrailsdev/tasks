@@ -1,7 +1,7 @@
 ---
 title: "redis: a failed TLS handshake raises with its own message"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []

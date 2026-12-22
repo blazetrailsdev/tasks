@@ -1,7 +1,7 @@
 ---
 title: "Vendor devise-passwordless v1.1.0 as a vendor source"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-setup
 packages: ["devise-passwordless"]

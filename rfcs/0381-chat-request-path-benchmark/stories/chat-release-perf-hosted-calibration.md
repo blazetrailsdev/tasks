@@ -1,6 +1,6 @@
 ---
 title: "Chat's release checks: calibrate the hosted runner and set a gate"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 5
-pr: null
+pr: trails#11707
 claim: "2026-12-22T13:30:54Z"
 assignee: "conduit-build-sh-generates-tzinfo-data"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "sendOrRead: what is left after the first fix"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: copies

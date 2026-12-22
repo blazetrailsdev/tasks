@@ -1,6 +1,6 @@
 ---
 title: "pnpm deps:finish: papers, generator templates and ci.yml for a Dependabot PR"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation

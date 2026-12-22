@@ -1,17 +1,17 @@
 ---
 title: "class-paths --check cold run under 60s: cache walkConstants parses"
-status: draft
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 120
-priority: null
+priority: 2
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T15:39:17Z"
+assignee: "parity-perf-measure-after-11675"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "bench rig: copy each pass's results back as it finishes"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: 3
-pr: null
+pr: trails#11707
 claim: "2026-12-22T13:30:54Z"
 assignee: "conduit-build-sh-generates-tzinfo-data"
 blocked-by: null
