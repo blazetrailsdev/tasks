@@ -43,6 +43,7 @@ import {
   StoryRfcDep,
 } from "./models/index.js";
 import { currentBranch, headSha, mainWorktree } from "./db-path.js";
+import { rebaseOntoOriginMain } from "./sync.js";
 import { closeRfcIfComplete, withDeferredAutoClose } from "./rfc-close.js";
 // @ts-expect-error — ported JS module, no type declarations
 import { extractStoryPaths, RFC_DIR_RE } from "../scripts/lib.mjs";
@@ -153,15 +154,12 @@ const RFC_PATH = /^rfcs\/([^/]+)\/README\.md$/;
  * invisible until someone happens to pull — which is exactly how a findings
  * story sat on origin with no row tonight.
  *
- * --rebase --autostash because local export commits are unpushed, so the two
+ * A rebase with autostash because local export commits are unpushed, so the two
  * sides genuinely diverge rather than fast-forward.
  */
 function syncMain(tasksDir: string): void {
   try {
-    execFileSync("git", ["fetch", "--quiet", "origin", "main"], { cwd: tasksDir });
-    execFileSync("git", ["pull", "--rebase", "--autostash", "--quiet", "origin", "main"], {
-      cwd: tasksDir,
-    });
+    rebaseOntoOriginMain(tasksDir);
   } catch (e) {
     // Non-fatal: ingest what we have rather than skipping the run entirely.
     console.error(`warning: could not sync main before ingest: ${(e as Error).message}`);

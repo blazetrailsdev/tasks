@@ -34,7 +34,12 @@ import {
   type RfcEntry,
   type StoryEntry,
 } from "./ranking.js";
-import { editFrontmatter, removeFrontmatterKey, setFrontmatterList } from "./frontmatter.js";
+import {
+  appendFrontmatterListItems,
+  editFrontmatter,
+  removeFrontmatterKey,
+  setFrontmatterList,
+} from "./frontmatter.js";
 
 function story(over: Partial<StoryEntry>): StoryEntry {
   return {
@@ -699,6 +704,18 @@ Body text.
     expect(readFileSync(file, "utf8")).toBe(`---\ndeps:\n  - c\nstatus: ready\n---\nbody\n`);
   });
 
+  it("replaces and appends to a flow list prettier wrapped", () => {
+    const wrapped = `---\ndeps:\n  [\n    "a",\n    "b",\n  ]\nstatus: ready\n---\nbody\n`;
+    const set = writeStory(wrapped);
+    setFrontmatterList(set, "deps", ["c"]);
+    expect(readFileSync(set, "utf8")).toBe(`---\ndeps:\n  - c\nstatus: ready\n---\nbody\n`);
+    const append = writeStory(wrapped);
+    appendFrontmatterListItems(append, "deps", ["c"]);
+    expect(readFileSync(append, "utf8")).toBe(
+      `---\ndeps:\n  - "a"\n  - "b"\n  - "c"\nstatus: ready\n---\nbody\n`,
+    );
+  });
+
   it("inserts an absent key in its canonical position", () => {
     const file = writeStory(`---\nstatus: ready\ndeps: []\npr: null\n---\nbody\n`);
     setFrontmatterList(file, "deps-rfc", ["0024-x"]);
@@ -732,8 +749,11 @@ Body text.
     );
   });
 
-  it("refuses a nested/multi-level structure", () => {
-    const file = writeStory(`---\ndeps:\n  - name: a\n    version: 1\nstatus: ready\n---\nbody\n`);
+  it.each([
+    ["block", "\n  - name: a\n    version: 1"],
+    ["wrapped flow", "\n  [\n    { name: a },\n  ]"],
+  ])("refuses a nested/multi-level structure (%s)", (_form, value) => {
+    const file = writeStory(`---\ndeps:${value}\nstatus: ready\n---\nbody\n`);
     vi.spyOn(process, "exit").mockImplementation(((code?: number) => {
       throw new Error(`exit ${code}`);
     }) as never);

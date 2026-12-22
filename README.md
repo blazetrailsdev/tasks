@@ -76,10 +76,18 @@ count is the race resolution:
 
 ```sql
 UPDATE stories SET status='claimed', assignee=?, claim_at=?
- WHERE id=? AND status='ready'
+ WHERE id=? AND status=? AND assignee IS NULL
 ```
 
-Zero rows affected means another agent won; the CLI exits 2.
+`status` is `ready`, or `claimed` for a row nobody holds. Zero rows affected
+means another agent won the race; the CLI exits 3. A story already held when the
+claim starts exits 2.
+
+## Rechecking blocked stories
+
+`tasks stale-blockers` lists each blocked story whose `blocked-by` names only
+merged PRs. It changes nothing: a merged PR may be cited as evidence rather than
+as the blocker, so check each story before you ready it.
 
 ## Package RFCs: the `backlog` status
 

@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 import { Rfc } from "./models/index.js";
 import { resolveTasksDir } from "./db-path.js";
 import { VerbExit } from "./db.js";
-import { pushMain } from "./export.js";
+import { tryPushMain } from "./export.js";
 import { appendFrontmatterListItems } from "./frontmatter.js";
 import { FIND_PACKAGE_RFC, refuseRetiredBucket } from "./retired-buckets.js";
 // @ts-expect-error — ported JS module, no type declarations
@@ -29,8 +29,11 @@ import { validateStoryFile as validateStoryFileUntyped } from "../scripts/valida
 import { parseMaxEstLoc as parseMaxEstLocUntyped } from "../scripts/validate-lib.mjs";
 // @ts-expect-error — ported JS module, no type declarations
 import { checkDepGraph as checkDepGraphUntyped } from "../scripts/validate-lib.mjs";
+// @ts-expect-error — ported JS module, no type declarations
+import { rfcIsOver as rfcIsOverUntyped } from "../scripts/validate-lib.mjs";
 import type { StoryStatus } from "./models/index.js";
 
+export const rfcIsOver = rfcIsOverUntyped as (status: string) => boolean;
 const parseMaxEstLoc = parseMaxEstLocUntyped as (raw: string | undefined) => number;
 
 export interface LoadedRfc {
@@ -352,11 +355,14 @@ export async function newStory(
   // story broke validate on main.
   //
   // Reopen the RFC first if the work genuinely belongs to it, or pick another.
-  if (rfc.status === "closed" || rfc.status === "superseded") {
+  if (rfcIsOver(rfc.status)) {
     console.error(
       `error: RFC ${rfcSlug} is ${rfc.status} — it cannot take new stories.\n` +
         `  A ${rfc.status} RFC holding an unfinished story fails \`pnpm validate\`, which is a\n` +
-        `  CI failure on main. Reopen it if this work belongs there, or file under the\n` +
+        `  CI failure on main. ` +
+        (rfc.superseded_by
+          ? `It is superseded by ${rfc.superseded_by}: file there, or under the\n`
+          : `Reopen it if this work belongs there, or file under the\n`) +
         `  best-fit active RFC, else ${FIND_PACKAGE_RFC}.`,
     );
     throw new VerbExit(1);
@@ -420,7 +426,14 @@ export async function newStory(
     git(["add", "--", rel, ...(readme ? [readme] : [])]);
     git(["commit", "-q", "-m", `new: ${rfcSlug}/${storySlug}`]);
     // Push, or the story exists only in a worktree that is about to vanish.
-    pushMain(git, "tasks new");
+    const why = tryPushMain(dir);
+    if (why !== null) {
+      console.error(
+        `error: ${rel} could not be pushed (${why}) — story not written.\n` +
+          `  Nothing was kept, so it is safe to run the same command again.`,
+      );
+      throw new VerbExit(1);
+    }
     return { path: rel, committed: true };
   });
 }

@@ -28,12 +28,14 @@ import { VerbExit } from "./db.js";
 import { editFrontmatter } from "./frontmatter.js";
 import { pushMain } from "./export.js";
 import { ingest } from "./ingest.js";
+import { rewriteCitations } from "./citations.js";
 import { closeRfcIfComplete } from "./rfc-close.js";
 import { refuseRetiredBucket } from "./retired-buckets.js";
 import {
   applyRfcWidening,
   loadAll,
   planRfcWidening,
+  rfcIsOver,
   stringList,
   validateStoryFile,
   type RfcWidening,
@@ -45,8 +47,8 @@ export interface RehomeResult {
 }
 
 /**
- * Move stories under a new RFC: git mv the files, rewrite `rfc:`, commit, and
- * ingest.
+ * Move stories under a new RFC: git mv the files, rewrite `rfc:`, repoint the
+ * prose that cites them by their old RFC (see citations.ts), commit, and ingest.
  *
  * All-or-nothing on validation (an unknown story or a terminal destination
  * refuses the whole batch), because a half-moved sunset leaves the operator
@@ -78,7 +80,7 @@ export async function rehome(
   // A terminal RFC cannot take work: `pnpm validate` rejects a closed RFC that
   // holds an unfinished story, which is a red CI on main for everyone. Same
   // guard `tasks new` carries, for the same failure.
-  if (dest.status === "closed" || dest.status === "superseded") {
+  if (rfcIsOver(dest.status)) {
     console.error(
       `error: RFC ${toRfc} is ${dest.status} — it cannot take stories.\n` +
         `  Reopen it, or pick an active RFC.`,
@@ -119,6 +121,8 @@ export async function rehome(
   if (planned.length === 0) return { moved: [], committed: false };
 
   const widening = assertMovesValidate(tasksDir, planned, toRfc);
+  // Read before the moves, which would make every moved file look edited.
+  const dirty = new Set(git(["diff", "--name-only", "-z", "HEAD"]).split("\0").filter(Boolean));
 
   for (const m of planned) {
     mkdirSync(dirname(join(tasksDir, m.to)), { recursive: true });
@@ -129,6 +133,21 @@ export async function rehome(
     git(["add", "--", m.to]);
     console.log(`rehomed ${m.id} -> ${toRfc}`);
   }
+  const { rewritten, unsafe } = rewriteCitations(
+    tasksDir,
+    planned.map((m, i) => ({ id: m.id, from: sources[i], to: toRfc })),
+    dirty,
+  );
+  for (let i = 0; i < rewritten.length; i += 200) {
+    git(["add", "--", ...rewritten.slice(i, i + 200)]);
+  }
+  if (rewritten.length > 0) console.log(`repointed citations in ${rewritten.length} file(s)`);
+  if (unsafe.length > 0) {
+    console.error(
+      `warning: these still cite a moved story by its old RFC; fix them by hand:\n` +
+        unsafe.map((u) => `  ${u}`).join("\n"),
+    );
+  }
   const readme = applyRfcWidening(tasksDir, toRfc, widening);
   if (readme) git(["add", "--", readme]);
 
@@ -137,7 +156,7 @@ export async function rehome(
     const what = planned.length === 1 ? planned[0].id : `${planned.length} stories`;
     const reason = opts.reason?.trim();
     git(["commit", "-q", "-m", `rehome: ${what} -> ${toRfc}${reason ? `\n\n${reason}` : ""}`]);
-    pushMain(git, "tasks rehome");
+    pushMain(tasksDir, "tasks rehome");
     committed = true;
     // Project the move into the DB the same way a merged PR would. Ingest
     // reads git, so it has to run AFTER the commit.

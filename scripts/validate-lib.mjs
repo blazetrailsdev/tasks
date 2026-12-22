@@ -152,6 +152,10 @@ export function checkDepGraph({ storyIds, rfcIds, depsOf, depsRfcOf, seeds }) {
 // settled.
 const isTerminal = (status) => status === "done" || status === "closed";
 
+// An RFC whose status says its work is over: it may hold no unfinished story.
+// `draft`, `postponed` and `backlog` RFCs hold work that is not yet scheduled.
+export const rfcIsOver = (status) => status === "closed" || status === "superseded";
+
 // Every rule that judges one story file on its own, given its parent RFC and
 // the file already holding its id, if another one does. Shared by the whole-tree
 // validate() below and validateStoryFile(), the CLI's authoring guard, so the
@@ -439,23 +443,25 @@ export function validate({ rfcs, stories, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
     err(storyById.get(cycle[cycle.length - 1]).file, `dep cycle detected: ${cycle.join(" → ")}`);
   }
 
-  // A `closed` RFC asserts its work is complete. An *open* story under a closed
-  // RFC is a drift the per-field checks miss — either the RFC was closed
-  // prematurely or the story outlived it. A story counts as terminal-complete
+  // A `closed` or `superseded` RFC asserts its work is over. An *open* story
+  // under one is a drift the per-field checks miss — either the RFC was ended
+  // prematurely or the story outlived it — and effectiveStoryStatus makes that
+  // story unclaimable without a word. A story counts as terminal-complete
   // when it is `done` (shipped) OR `closed` (abandoned/superseded); both are
-  // legitimate final states under a closed RFC. Group stories by parent and
-  // flag any closed RFC with a still-open child.
+  // legitimate final states there. Group stories by parent and flag any such
+  // RFC with a still-open child.
   const storiesByRfc = new Map();
   for (const s of storyById.values()) {
     (storiesByRfc.get(s.rfc) ?? storiesByRfc.set(s.rfc, []).get(s.rfc)).push(s);
   }
   for (const r of rfcs) {
-    if (r.frontmatter?.status !== "closed") continue;
+    const status = r.frontmatter?.status;
+    if (!rfcIsOver(status)) continue;
     const open = (storiesByRfc.get(r.dir) ?? []).filter((s) => !isTerminal(s.frontmatter?.status));
     for (const s of open) {
       err(
         r.file,
-        `status: closed but story "${s.id}" is "${s.frontmatter?.status}", not done or closed`,
+        `status: ${status} but story "${s.id}" is "${s.frontmatter?.status}", not done or closed`,
       );
     }
   }

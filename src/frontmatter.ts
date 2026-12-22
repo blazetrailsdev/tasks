@@ -8,6 +8,7 @@
  * export after cutover is a no-op diff rather than a 7,137-file reformat.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { parse as parseYaml } from "yaml";
 
 // Canonical frontmatter key order, mirrors buildStoryContent. Used by
 // setFrontmatterList to insert an absent key in its conventional slot rather
@@ -88,16 +89,41 @@ export function removeFrontmatterKey(file: string, key: string): void {
   writeFileSync(file, open + lines.join("\n") + close + body);
 }
 
+// Reads a flow list spread over several lines, the form prettier gives one too
+// long for a single line (`deps:\n  [\n    "a",\n  ]`). `end` is the line after
+// it. Null for any other value, and for a list this cannot re-render without
+// loss: one holding a comment, a nested list or a map.
+function wrappedFlowList(lines: string[], idx: number): { items: string[]; end: number } | null {
+  let end = idx + 1;
+  while (end < lines.length && /^(?:[ \t]|\]\s*$)/.test(lines[end])) end++;
+  if (end === idx + 1) return null;
+  const value = lines
+    .slice(idx, end)
+    .join("\n")
+    .replace(/^[\w-]+:/, "")
+    .trim();
+  if (!value.startsWith("[") || /(?:^|\s)#/.test(value)) return null;
+  let items: unknown;
+  try {
+    items = parseYaml(value);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(items) || items.some((it) => it === null || typeof it === "object"))
+    return null;
+  return { items: items.map(String), end };
+}
+
 // Sets a **list-valued** frontmatter key, the array-block counterpart to
-// editFrontmatter's scalar editor. Replaces the key's existing value whether
-// it is inline flow (`deps: [a, b]`) or an indented block list, rendering an
-// empty list inline (`[]`) and a non-empty list as a block. Inserts the key in
-// its canonical position (per FRONTMATTER_KEY_ORDER) when absent. Every other
-// line — sibling keys, inline comments, blank lines, body — is preserved
-// byte-for-byte. Refuses anything deeper than a simple list (a nested map, or
-// list items with their own indented children) for the same defensive reason
-// editFrontmatter refuses lists: it cannot safely rewrite structure it does
-// not model.
+// editFrontmatter's scalar editor. Replaces the key's existing value whether it
+// is inline flow (`deps: [a, b]`, on one line or wrapped) or an indented block
+// list, rendering an empty list inline (`[]`) and a non-empty list as a block.
+// Inserts the key in its canonical position (per FRONTMATTER_KEY_ORDER) when
+// absent. Every other line — sibling keys, inline comments, blank lines, body —
+// is preserved byte-for-byte. Refuses anything deeper than a simple list (a
+// nested map, or list items with their own indented children) for the same
+// defensive reason editFrontmatter refuses lists: it cannot safely rewrite
+// structure it does not model.
 export function setFrontmatterList(file: string, key: string, items: string[]): void {
   const { open, lines, close, body } = splitFrontmatter(file);
   const rendered =
@@ -118,6 +144,12 @@ export function setFrontmatterList(file: string, key: string, items: string[]): 
     }
     lines.splice(insertAt, 0, ...rendered);
   } else {
+    const flow = wrappedFlowList(lines, idx);
+    if (flow) {
+      lines.splice(idx, flow.end - idx, ...rendered);
+      writeFileSync(file, open + lines.join("\n") + close + body);
+      return;
+    }
     // Consume the key line plus any immediately following indented child lines
     // (the existing block list). A child that is not a `- scalar` item is a
     // nested map or multi-level structure we refuse to rewrite.
@@ -152,7 +184,11 @@ export function appendFrontmatterListItems(file: string, key: string, items: str
     lines.push(`${key}:`, ...added);
   } else {
     const inline = lines[idx].slice(key.length + 1).trim();
-    if (inline.startsWith("[")) {
+    const flow = wrappedFlowList(lines, idx);
+    if (flow) {
+      const existing = flow.items.map((it) => `  - ${JSON.stringify(it)}`);
+      lines.splice(idx, flow.end - idx, `${key}:`, ...existing, ...added);
+    } else if (inline.startsWith("[")) {
       // Package and cluster names are bare scalars, so a split is a full parse.
       const existing = inline
         .replace(/^\[|\]$/g, "")

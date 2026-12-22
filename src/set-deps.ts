@@ -132,7 +132,7 @@ export async function setDeps(
   // Stage only the story file — never `git add -A` (see rehome).
   git(["add", "--", rel]);
   git(["commit", "-q", "-m", `${cmd}: ${id}`]);
-  pushMain(git, `tasks ${cmd}`);
+  pushMain(tasksDir, `tasks ${cmd}`);
   // Ingest reads git, so it runs after the commit.
   await ingest();
   return { from, to, committed: true };

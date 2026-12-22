@@ -103,6 +103,23 @@ describe("set-deps", () => {
     expect(read("a")).toContain("deps: []\n");
   });
 
+  it("edits a list prettier wrapped, in every form of the verb", async () => {
+    const wrapped = read("a").replace(/deps: \["b"\]\n/, 'deps:\n  [\n    "b",\n    "c",\n  ]\n');
+    expect(wrapped).toContain('  [\n    "b",');
+    for (const [edit, want] of [
+      [{ remove: ["b"] }, "deps:\n  - c\n"],
+      [{ set: [] }, "deps: []\n"],
+      [{ set: ["c"] }, "deps:\n  - c\n"],
+    ] as const) {
+      writeFileSync(join(dir, storyPath("a")), wrapped);
+      git(["add", "-A"]);
+      git(["commit", "-q", "--allow-empty", "-m", "wrapped"]);
+      await setDeps("a", "deps", edit as never, { commit: false });
+      expect(read("a")).toContain(want);
+      expect(read("a")).not.toContain("[\n");
+    }
+  });
+
   it("sets deps-rfc and commits as set-deps-rfc: <id>", async () => {
     await setDeps("a", "deps-rfc", { add: ["0002-y"] });
     expect(read("a")).toContain("deps-rfc:\n  - 0002-y\n");
