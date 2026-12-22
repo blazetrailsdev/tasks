@@ -2,7 +2,7 @@
 title: "Solid Cache writes: serializing and upserting an entry"
 status: draft
 updated: 2026-12-22
-rfc: "0000-chat-request-path-cost"
+rfc: "0404-chat-request-path-cost"
 cluster: database
 packages: [solid-cache, activesupport, activerecord]
 deps: []

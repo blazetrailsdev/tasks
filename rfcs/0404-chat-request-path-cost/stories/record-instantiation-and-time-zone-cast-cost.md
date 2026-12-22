@@ -2,7 +2,7 @@
 title: "Record instantiation and time zone casts"
 status: draft
 updated: 2026-12-22
-rfc: "0000-chat-request-path-cost"
+rfc: "0404-chat-request-path-cost"
 cluster: database
 packages: [activerecord, activemodel, date]
 deps: []

@@ -2,7 +2,7 @@
 title: "Masked CSRF tokens: Base64 and HMAC cost per form"
 status: draft
 updated: 2026-12-22
-rfc: "0000-chat-request-path-cost"
+rfc: "0404-chat-request-path-cost"
 cluster: forms
 packages: [actionpack, ruby-compat]
 deps: []

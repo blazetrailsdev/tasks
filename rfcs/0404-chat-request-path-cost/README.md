@@ -1,5 +1,5 @@
 ---
-rfc: "0000-chat-request-path-cost"
+rfc: "0404-chat-request-path-cost"
 title: "Chat request path: the cost of a rendered page"
 status: draft
 created: 2026-12-22
@@ -26,9 +26,7 @@ clusters:
   - database
 ---
 
-<!-- Unnumbered until merge -->
-
-# RFC — Chat request path: the cost of a rendered page
+# RFC 0404 — Chat request path: the cost of a rendered page
 
 ## Summary
 

@@ -2,7 +2,7 @@
 title: "A button's default label throws and catches on each missing translation"
 status: draft
 updated: 2026-12-22
-rfc: "0000-chat-request-path-cost"
+rfc: "0404-chat-request-path-cost"
 cluster: forms
 packages: [i18n, activemodel, actionview]
 deps: []
