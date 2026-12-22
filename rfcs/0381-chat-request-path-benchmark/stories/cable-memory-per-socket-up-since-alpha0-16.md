@@ -1,0 +1,41 @@
+---
+title: "Cable memory per socket is up since v0.1.0-alpha0.16"
+status: draft
+updated: 2026-12-22
+rfc: "0381-chat-request-path-benchmark"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+The hosted `chat-alloc` job's cable pass reads more web memory per socket on trails
+`main` than on `v0.1.0-alpha0.16`, in every round so far. The difference is
+`memory_bytes_per_socket` in `scripts/bench/chat/cable.mjs`:
+
+| Dispatched run | Rounds            |
+| -------------- | ----------------- |
+| 50943296969    | +27.6% and +32.6% |
+| 50954017746    | +23.9% and +40.7% |
+
+An A/A on the AWS rig swings −15 to +19% in one round and averages +2.9%
+(`scripts/bench/chat/README.md`), and the hosted runner has no A/A for this pass yet
+(`chat-release-perf-hosted-calibration`). Four rounds in one direction make a regression
+likely, not proven. trails still uses less than half of Rails' memory per socket on the
+rig (about 194 KB against 432 KB). CPU per delivery was also up, 4.6% and 7.7%, in the
+second run.
+
+## Acceptance criteria
+
+- [ ] A paired cable pass of `v0.1.0-alpha0.16` against `main` with enough rounds to clear the A/A noise confirms or rejects the rise
+- [ ] If it is real, the commit or the retained objects behind it are named, with the Rails counterpart's behavior
+- [ ] It is fixed, or a story is filed against the package that holds the cause; if it is noise, this story closes `FALSIFIED:` with the figures
