@@ -1,6 +1,6 @@
 ---
 title: "playground-firefox-webkit-analyze-images"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11718
 claim: "2026-12-22T17:25:06Z"
 assignee: "playground-firefox-webkit-analyze-images"
 blocked-by: null

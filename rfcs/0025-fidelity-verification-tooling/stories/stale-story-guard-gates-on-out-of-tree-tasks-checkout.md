@@ -1,7 +1,7 @@
 ---
 title: "stale-story-references gates on the tasks checkout, which no trails path filter can see"
-status: draft
-updated: 2026-08-24
+status: closed
+updated: 2026-12-22
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: [activerecord]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Superseded by tasks-close-reports-live-trails-citations (tasks#454: close and done list the trails citations of the story) and stale-story-references-judges-only-the-prs-citations (the failure names the story transition)."
 ---
 
 ## Context

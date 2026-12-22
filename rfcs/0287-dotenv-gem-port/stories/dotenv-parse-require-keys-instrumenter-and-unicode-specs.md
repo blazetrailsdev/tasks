@@ -1,6 +1,6 @@
 ---
 title: "Port Dotenv.require_keys and the instrumenter, require keys, parse and Unicode specs"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core

@@ -1,6 +1,6 @@
 ---
 title: "tasks close and done list the trails citations that name the story"
-status: ready
+status: done
 updated: 2026-12-22
 rfc: "0403-agent-dev-loop-round-2"
 cluster: ci-blast-radius
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 90
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#454
+claim: "2026-12-22T18:04:40Z"
+assignee: "coupled-npm-pins-follow-their-vendored-ref"
 blocked-by: null
 ---
 

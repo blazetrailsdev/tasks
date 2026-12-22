@@ -1,6 +1,6 @@
 ---
 title: "Smoke: a Share app guest's refused socket closes with 1006, and the chat share step runs on Firefox"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11718
 claim: "2026-12-22T17:25:06Z"
 assignee: "playground-firefox-webkit-analyze-images"
 blocked-by: null

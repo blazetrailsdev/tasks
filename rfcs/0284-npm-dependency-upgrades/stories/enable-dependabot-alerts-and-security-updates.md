@@ -1,6 +1,6 @@
 ---
 title: "Turn on Dependabot alerts and security updates"
-status: ready
+status: blocked
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-22T18:04:40Z"
+assignee: "coupled-npm-pins-follow-their-vendored-ref"
+blocked-by: "Operator: turn on Dependabot alerts and Dependabot security updates (Settings, Advanced Security). Then check the alerts API answers 200, the dependency graph lists pnpm-lock.yaml's packages, and triage the first day's alerts. The one-document lockfile check is in trails#11719."
 closed-reason: null
 ---
 

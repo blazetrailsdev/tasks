@@ -1,6 +1,6 @@
 ---
 title: "Measure ts-api, rails-private and gate-phase targets on CI after trails#11675"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

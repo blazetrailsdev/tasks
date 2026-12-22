@@ -1,6 +1,6 @@
 ---
 title: "Weekly upstream drift report: newer Ruby tags and npm majors"
-status: ready
+status: in-progress
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11719
+claim: "2026-12-22T18:04:40Z"
+assignee: "coupled-npm-pins-follow-their-vendored-ref"
 blocked-by: null
 closed-reason: null
 ---
