@@ -56,5 +56,11 @@ controllers, a gem's controllers, and classes a test defines.
 - Subclasses the autoloader does not load still get the helpers, and `Base.testRoutes`
   keeps Rails' include order.
 - `"barUrl" in controller` is false in an isolated engine's controller.
+- A class below a namespaced one that defines a method itself and also includes a module
+  defining it runs them in Ruby's order: the class, the module, the url helpers, then the
+  superclass. Today the url helpers run before the module (`inherited` in
+  `routes-helpers.ts` reseats only a chain whose top method came from a module), and the
+  test `inherited seats the url helpers under the modules a class body included` asserts
+  that case without its order.
 - `isolated engine routes and helpers are isolated to that engine` (`engine.test.ts`) and
   `routes-helpers.trails.test.ts` stay green.
