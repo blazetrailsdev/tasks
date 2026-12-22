@@ -1,6 +1,6 @@
 ---
 title: "A button's default label throws and catches on each missing translation"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: forms
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11725
 claim: "2026-12-22T19:20:18Z"
 assignee: "button-default-label-translation-cost"
 blocked-by: null

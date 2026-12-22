@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: reparenting across documents copies the node, so Node#document follows it"
-status: draft
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11723
+claim: "2026-12-22T20:11:42Z"
+assignee: "nokogiri-reparent-copies-across-documents"
 blocked-by: null
 closed-reason: null
 ---

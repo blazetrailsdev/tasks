@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: port lib/devise/monkeypatch.rb (add_module, Mapping#routes, after_magic_link_sent_path_for)"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-core

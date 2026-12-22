@@ -1,6 +1,6 @@
 ---
 title: "Tag and dispatch the release failing on main @7152dbd7"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0061-ci-failures"
 cluster: null

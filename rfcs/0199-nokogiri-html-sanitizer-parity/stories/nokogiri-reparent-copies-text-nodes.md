@@ -1,6 +1,6 @@
 ---
 title: "Port reparent_node_with's text-node copy arm and type guards"
-status: draft
+status: in-progress
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11723
+claim: "2026-12-22T20:11:39Z"
+assignee: "nokogiri-reparent-copies-text-nodes"
 blocked-by: null
 closed-reason: null
 ---
