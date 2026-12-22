@@ -60,6 +60,6 @@ export async function trailsCitationReport(
   return [
     `warning: trails origin/main (as last fetched in ${dir}) still names ${ids.length > 1 ? "these stories" : "this story"}:`,
     ...places,
-    "trails main will fail stale-story-references until the citations that promise work are repointed or removed.",
+    `trails main will fail stale-story-references if any of these promises work in ${ids.length > 1 ? "them" : "it"}, until that citation is repointed or removed.`,
   ].join("\n");
 }

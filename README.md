@@ -63,8 +63,8 @@ cannot conflict.
 ## Closing a story that trails still cites
 
 trails' CI fails on a comment that promises work in a story that is `done` or
-`closed`. So `tasks done` and `tasks close` list on stderr each `file:line` where
-trails' `origin/main` names the story. The list is a warning: the verb has already
+`closed`. So `tasks done`, `tasks close` and `tasks status-set` to either status
+list on stderr each `file:line` where trails' `origin/main` names the story. The list is a warning: the verb has already
 completed, and its exit status does not change. Repoint or remove the citations
 that promise work; a history note may stay. The checkout searched is `$TRAILS_DIR`,
 else the one around the cwd, else `~/github/blazetrailsdev/trails`, as last fetched.

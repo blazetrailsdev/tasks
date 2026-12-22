@@ -73,9 +73,10 @@ Mutate:
   record-spawn --rfc R --source S [--pane P]      (RFC-scoped, e.g. a refine)
   block <id> <reason|--reason R>
   close <id> <reason|--reason R>
-                                   (done and close list, on stderr, where trails still names the story)
   status-set <id...> <status> [--from STATUS]   (the last positional is the status;
                                    --from refuses the batch unless every id is in STATUS)
+                                   (done, close, and status-set to done or closed list, on stderr,
+                                   where trails still names the story)
   priority <id> <n|clear>
   stage <id> <drafting|self>        the stage the agent reports (cleared by status changes but blocked/claimed)
   rfc-priority <rfc> <n|clear>
@@ -410,7 +411,10 @@ async function main(): Promise<number> {
       if (pos.length < 2) return usage();
       const from = flags.from;
       if (from === true) return usage();
-      await statusSet([...new Set(pos.slice(0, -1))], pos[pos.length - 1] as StoryStatus, {
+      const ids = [...new Set(pos.slice(0, -1))];
+      const status = pos[pos.length - 1] as StoryStatus;
+      if (status === "done" || status === "closed") citations = trailsCitationReport(ids);
+      await statusSet(ids, status, {
         from: (from as StoryStatus | undefined) ?? null,
       });
       break;

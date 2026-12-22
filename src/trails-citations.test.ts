@@ -46,7 +46,9 @@ describe("trailsCitationReport", () => {
   it("lists each line that names the story, and not a longer id", async () => {
     const report = await trailsCitationReport(["port-the-thing"], trails);
     expect(report.split("\n").filter((l) => l.startsWith("  "))).toEqual(["  packages/a/x.ts:2"]);
-    expect(report).toContain("trails main will fail");
+    expect(report).toContain(
+      "will fail stale-story-references if any of these promises work in it",
+    );
   });
 
   it("says nothing when trails does not name the story", async () => {
@@ -79,6 +81,15 @@ describe("the CLI", () => {
     promisify(execFile)(join(root, "bin", "tasks"), args, {
       env: { ...process.env, TASKS_DB: database, TASKS_DIR: tmp, TRAILS_DIR: dir },
     });
+
+  it("status-set reports for done and closed only", async () => {
+    const drafted = await tasks(trails, "status-set", "port-the-thing", "draft");
+    expect(drafted.stderr).not.toContain("x.ts");
+    for (const status of ["done", "closed"]) {
+      const set = await tasks(trails, "status-set", "port-the-thing", status);
+      expect(set.stderr).toContain("  packages/a/x.ts:2");
+    }
+  }, 120_000);
 
   it("close reports on stderr and exits 0, and so does done", async () => {
     const closed = await tasks(trails, "close", "port-the-thing", "--reason", "PERMANENT: x");
