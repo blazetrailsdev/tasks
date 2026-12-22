@@ -1,5 +1,5 @@
 ---
-title: "dalli: port key-regularizer, ring, deadline and instrumentation unit tests"
+title: "dalli: port key-regularizer, ring and instrumentation unit tests"
 status: ready
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
@@ -7,7 +7,7 @@ cluster: dalli-tests
 packages: ["dalli"]
 deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
-est-loc: 430
+est-loc: 310
 priority: null
 pr: null
 claim: null
@@ -18,10 +18,16 @@ closed-reason: null
 
 ## Context
 
-Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
+- `test_instrumentation.rb` (1)
+  - uses socket path for server.address on Unix sockets and omits server.port
+- `test_ring.rb` (3)
+  - return the server when it's alive
+  - return an alive server when at least one is alive
+  - detect when a dead server is up again
 - `protocol/test_key_regularizer.rb` (18)
   - flags exactly the ASCII bytes that are control characters or whitespace
   - returns false for simple ASCII keys
@@ -41,25 +47,8 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - encode then decode returns original mixed content key
   - encode then decode returns original key with an embedded NUL byte
   - encode then decode returns original key with a non-NUL control byte
-- `test_ring.rb` (3)
-  - return the server when it's alive
-  - return an alive server when at least one is alive
-  - detect when a dead server is up again
-- `test_deadline.rb` (6)
-  - yields the client, returns the block's value and clears the deadline afterwards
-  - sets no deadline for Float::INFINITY, keeping an outer one
-  - clears the deadline when the block raises
-  - keeps the earlier deadline when nested
-  - leaves an outer deadline alone when given an invalid one
-  - applies only to the calling thread or fiber and to other clients not at all
-- `test_instrumentation.rb` (5)
-  - uses socket path for server.address on Unix sockets and omits server.port
-  - includes multiple keys for set_multi with :include
-  - includes keys for delete_multi with :include
-  - includes server.address and server.port
-  - includes server.address and server.port
 
 ## Acceptance criteria
 
-- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

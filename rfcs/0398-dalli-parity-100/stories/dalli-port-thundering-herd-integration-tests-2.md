@@ -1,11 +1,11 @@
 ---
-title: "dalli: port thundering-herd integration tests (2/2)"
+title: "dalli: port the get_with_metadata tests in test_thundering_herd.rb"
 status: ready
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
-deps: ["dalli-client-fetch-with-lock-add-emulation", "dalli-exclude-wire-layer-from-parity"]
+deps: ["dalli-client-get-with-metadata-partial", "dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 300
 priority: null
@@ -18,11 +18,28 @@ closed-reason: null
 
 ## Context
 
-Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+The rest of `test_thundering_herd.rb`: the `get_with_metadata` tests, and the tests that build or send meta requests directly ("formats meta\_…", `get_with_recache`, `delete_stale`). The second group exercises the excluded wire layer and becomes `PERMANENT-SKIP`, as do tests that need `hit_before`, `last_access`, `ttl_remaining` or early recache.
 
-- `integration/test_thundering_herd.rb` (17)
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
+
+- `integration/test_thundering_herd.rb` (27)
+  - returns value and recache status for existing key
+  - returns nil value for non-existent key without vivify
+  - vivifies on miss with N flag and returns won_recache
+  - returns stale and lost_recache for second client during vivify
+  - marks item as stale instead of deleting
+  - formats meta_get with N flag
+  - formats meta_get with R flag
+  - formats meta_get with both N and R flags
+  - formats meta_delete with I (stale) flag
+  - formats meta_get with h (hit status) flag
+  - formats meta_get with l (last access) flag
+  - formats meta_get with u (skip LRU bump) flag
+  - formats meta_get with all metadata flags combined
+  - returns value and metadata for existing key
+  - returns nil value for non-existent key
   - raises ArgumentError for a non-Integer vivify_ttl without closing the connection
   - raises ArgumentError for a non-Integer recache_ttl without closing the connection
   - supports recache_ttl option for early recache
@@ -35,13 +52,8 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - reports a miss for a key that does not exist
   - does not report a stored value as a miss
   - distinguishes a stored nil from a miss
-  - regenerates value on cache miss
-  - returns cached value without calling block
-  - requires a block
-  - works with complex values
-  - only allows one client to regenerate
 
 ## Acceptance criteria
 
-- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.

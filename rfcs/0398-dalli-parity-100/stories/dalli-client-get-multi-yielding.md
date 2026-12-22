@@ -1,14 +1,14 @@
 ---
-title: "dalli-client-get-multi-yielding"
+title: "dalli: port Client#get_multi_yielding over memjs"
 status: ready
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
-cluster: null
-packages: []
+cluster: dalli-api
+packages: ["dalli"]
 deps:
-  - dalli-api-pipelined-getter
+  - dalli-exclude-wire-layer-from-parity
 deps-rfc: []
-est-loc: null
+est-loc: 150
 priority: null
 pr: null
 claim: null
@@ -19,7 +19,7 @@ closed-reason: null
 
 ## Context
 
-`Client#get_multi` with a block calls `get_multi_yielding` (vendor/dalli/v5.5.0/lib/dalli/client.rb:869-878). That method yields each hit inside `Instrumentation.trace_with_result('get_multi', ...)`, counts the hits as it yields, and records them through `record_hit_miss_metrics`. The trails `Client#getMulti` (packages/dalli/lib/client.ts:81) instead builds the whole hash through `getMultiHash` and then runs the block outside the span. `get_multi_yielding` runs through `PipelinedGetter#process` (vendor/dalli/v5.5.0/lib/dalli/pipelined_getter.rb), which is not ported.
+`Client#get_multi` with a block calls `get_multi_yielding` (vendor/dalli/v5.5.0/lib/dalli/client.rb:869-878). That method yields each hit inside `Instrumentation.trace_with_result('get_multi', ...)`, counts the hits as it yields, and records them through `record_hit_miss_metrics`. The trails `Client#getMulti` (packages/dalli/lib/client.ts:81) instead builds the whole hash through `getMultiHash` and then runs the block outside the span. Upstream, `get_multi_yielding` runs through `PipelinedGetter#process` (vendor/dalli/v5.5.0/lib/dalli/pipelined_getter.rb). Under RFC 0398 that file is excluded from parity (dalli stays a memjs wrapper), so the port reads the keys through memjs and yields each hit as it arrives.
 
 Found in the review of trails#11606.
 

@@ -1,11 +1,17 @@
 ---
-title: "dalli: route keys by routing token in the Ring and port the routing-token tests"
+title: "dalli: accept routing tokens on every client method and port the routing-token tests"
 status: ready
 updated: 2026-12-21
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
-deps: ["dalli-exclude-wire-layer-from-parity"]
+deps:
+  [
+    "dalli-exclude-wire-layer-from-parity",
+    "dalli-client-quiet-multi-over-memjs",
+    "dalli-client-fetch-with-lock-add-emulation",
+    "dalli-tombstone-tests-permanent-skip",
+  ]
 deps-rfc: []
 est-loc: 480
 priority: null
@@ -18,11 +24,11 @@ closed-reason: null
 
 ## Context
 
-Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs's binary operations, and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
+Operator ruling 2026-12-21 (RFC 0398 rewrite): `@blazetrails/dalli` stays a wrapper over npm `memjs`. dalli's wire layer is not ported; client methods that need the meta protocol are emulated over memjs with binary-protocol operations (`protocol/base.ts` already builds its own frames), and an assertion that only the meta wire can satisfy is a `PERMANENT-SKIP` citing the `docs/porting/out-of-scope.md` section added by `dalli-exclude-wire-layer-from-parity`.
 
-Routing tokens choose a server on the client side, so they work over memjs. Port that routing through `Ring` / `KeyManager`. This replaces the 0371 story `dalli-routing-token-and-tombstone-upstream-tests-remainder`, which is being closed.
+`p_token` / `l_token` are opaque meta `P` / `L` flags that dalli sends for a proxy to route on (`protocol/base.rb:409-421`); they do not select a server in the `Ring`. The binary protocol has no field for them, so the port validates and accepts them but cannot send them. Port the tests on validation and unchanged return shapes. Tests that assert the tokens on the wire, or their threading into an excluded class, become `PERMANENT-SKIP`: "puts P and L tokens on the wire…", "puts P and L tokens on every line…", "quiet_get_request includes routing tokens" (`RequestFormatter`), and the "threads req_options into…" tests. Record the unsent tokens in the out-of-scope section. This replaces the closed 0371 story `dalli-routing-token-and-tombstone-upstream-tests-remainder`. The slug predates this correction: nothing here changes key routing except the two `Ring::Entry` readers.
 
-Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4d4aa45b` (`vendor/dalli/v5.5.0/test/`):
+Missing per `pnpm parity:test --package dalli --missing --cached` on trails `f6b0aa36fe` (`vendor/dalli/v5.5.0/test/`):
 
 - `integration/test_routing_tokens.rb` (12)
   - returns nil on a miss with routing tokens
@@ -37,6 +43,10 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - fetch_with_lock threads routing tokens into every request it issues
   - puts P and L tokens on the wire for get, set, and incr
   - lets lock_ttl win over a colliding :vivify_ttl in req_options
+- `integration/test_cache_result.rb` (1)
+  - forwards req_options to #get_multi_with_metadata
+- `integration/test_encoding.rb` (1)
+  - writes binary values with a non-ASCII routing token
 - `integration/test_routing_tokens_bulk.rb` (19)
   - accepts routing tokens on the pipelined path without changing the result
   - accepts routing tokens on the single-server fast path
@@ -58,7 +68,7 @@ Missing per `pnpm parity:test --package dalli --missing --cached` on trails `db4
   - quiet_get_request includes routing tokens
   - puts P and L tokens on every line of a multi-get, multi-set, and multi-delete
 
-API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `db4d4aa45b`:
+API members missing per `pnpm parity:api --package dalli --missing --arity --inheritance` on a clean build of `f6b0aa36fe`:
 
 - `protocol/base.rb`: `routing_token_kwargs`
 - `protocol/base.rb`: `routing_tokens?`
@@ -67,6 +77,6 @@ API members missing per `pnpm parity:api --package dalli --missing --arity --inh
 
 ## Acceptance criteria
 
-- [ ] Each listed member is implemented over memjs with the upstream behaviour, and `pnpm parity:api --package dalli --missing` no longer lists it.
-- [ ] Each listed test is ported, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
+- [ ] Each listed member is implemented over memjs with the upstream behaviour, apart from any difference the Context states, and `pnpm parity:api --package dalli --missing` no longer lists it.
+- [ ] Each listed test is ported and running, or parked under a `PERMANENT-SKIP:` line whose reason cites `docs/porting/out-of-scope.md` or `docs/porting/runtime-facts.md`.
 - [ ] `pnpm parity:test --package dalli --missing` no longer lists any of them.
