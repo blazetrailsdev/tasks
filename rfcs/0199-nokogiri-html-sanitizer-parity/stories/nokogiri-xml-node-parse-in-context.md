@@ -8,6 +8,7 @@ packages: []
 deps:
   - nokogiri-libxml2-wasm-export-missing-c-functions
   - nokogiri-xml-document-fragment-native-new
+  - nokogiri-libxml2-wasm-export-free-and-hash-scan
 deps-rfc: []
 est-loc: 200
 priority: null
