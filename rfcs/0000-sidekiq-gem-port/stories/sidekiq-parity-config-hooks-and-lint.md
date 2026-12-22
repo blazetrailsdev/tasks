@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The repository gets the same local workflow as trails (operator, 2026-12-22), from the published `@blazetrails/parity`. Nothing is copied from trails' `scripts/` or `eslint/`: if something has to be copied, that is a gap in the package.
+The repository gets the same local workflow as trails (operator, 2026-12-22), from the published `@blazetrails/parity`. No parity tooling, hook logic or lint rule is copied from trails: if one has to be, that is a gap in the package.
 
 ## Acceptance criteria
 

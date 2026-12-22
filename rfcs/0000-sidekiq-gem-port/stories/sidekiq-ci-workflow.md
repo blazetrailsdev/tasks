@@ -25,7 +25,7 @@ One package needs none of trails' lane planning or sharding.
 ## Acceptance criteria
 
 - [ ] Every PR and every push to `main` runs typecheck, lint with violation counts, promise counts, Prettier, tests against a real Redis, and the full parity stack through the one command.
-- [ ] Preflight checks match trails': merge conflicts, control bytes, `Closes-story` citations, and no Claude attribution in the PR body or commits.
+- [ ] Preflight checks match trails': merge conflicts, control bytes, `Closes-story` citations, and no Claude attribution in the PR body or commits. These are not parity tooling, so the repository keeps its own copies, as trailmap does with `scripts/ci/gh-api-retry.sh`. Control bytes use the parity command.
 - [ ] A push to `main` uploads `parity-outputs-<sha>` with `package-summary.json`. The job is named `Rails API/Test Comparison`.
 - [ ] The licence files, the NOTICE and the unported-file list are checked, so a PR cannot drop them.
 - [ ] A PR that breaks a parity gate on purpose turns CI red with a file and line. The run is linked in the PR.

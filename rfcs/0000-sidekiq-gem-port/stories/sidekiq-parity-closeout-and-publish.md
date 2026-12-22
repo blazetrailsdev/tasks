@@ -15,7 +15,7 @@ deps:
     sidekiq-job-retry-tests,
     sidekiq-processor-and-middleware-tests,
     sidekiq-tracks-new-trails-releases,
-    trailmap-package-pages-read-their-own-repository,
+    trailmap-syncs-the-sidekiq-repository,
   ]
 deps-rfc: []
 est-loc: 250

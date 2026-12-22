@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0136-trailmap"
 cluster: null
 packages: [activerecord]
-deps: []
+deps: [sidekiq-repo-and-license]
 deps-rfc: []
 est-loc: 40
 priority: null

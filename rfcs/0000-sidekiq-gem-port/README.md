@@ -71,8 +71,10 @@ The repository works as trails does, using the published `@blazetrails/parity`:
   (`parity pre-push`), and lint of files rewritten by a merge or rebase.
 - **CI:** preflight, typecheck, lint, tests, and the full parity stack, which
   uploads the artifact trailmap reads.
-- **Nothing is copied from trails.** If something has to be, that is a gap in
-  the parity package.
+- **No parity tooling, hook logic or lint rule is copied from trails.** If one
+  has to be, that is a gap in the parity package. General PR checks (merge
+  conflicts, `Closes-story` citations, attribution) are not parity tooling, and
+  this repository keeps its own copies.
 
 The repository is also the test of parity outside the monorepo (operator,
 2026-12-22), so what it teaches goes back into parity in three ways:
@@ -99,8 +101,9 @@ already work for any repository. These do not:
 - **trailmap's stats use the bare PR number as a key**, so syncing `sidekiq#12`
   would overwrite `trails#12`.
 
-The three operator stories (`sidekiq-repo-and-license` and the two `ringo-`
-stories) start as `blocked` so that no worker picks them up. The four
+The four operator stories (`sidekiq-repo-and-license`, the two `ringo-` stories
+and `trailmap-syncs-the-sidekiq-repository`) start as `blocked` so that no worker
+picks them up. The other four
 `trailmap-` stories are filed in RFC 0136, because ringo picks the repository by
 RFC and that one routes to trailmap:
 `trailmap-lists-the-sidekiq-repository`,
@@ -207,9 +210,10 @@ The first three were left out by the operator on 2026-12-22.
 7. **Web UI:** `sidekiq-web-router-action-and-config`,
    `sidekiq-web-helpers-and-locales`, `sidekiq-web-views-and-assets`,
    `sidekiq-web-application`.
-8. **Closeout:** `sidekiq-ruby-interop`, `sidekiq-parity-closeout-and-publish`.
+8. **Closeout:** `sidekiq-ruby-interop`,
+   `trailmap-syncs-the-sidekiq-repository`, `sidekiq-parity-closeout-and-publish`.
 
-The 42 stories are estimated at about 19,400 lines in total.
+The 43 stories are estimated at about 19,400 lines in total.
 
 ## Verification
 
