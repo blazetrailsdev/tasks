@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-parse-in-context"
-status: claimed
+status: ready
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,8 +13,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: "2026-12-22T10:50:38Z"
-assignee: "nokogiri-libxml2-wasm-export-free-and-hash-scan"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

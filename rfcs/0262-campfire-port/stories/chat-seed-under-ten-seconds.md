@@ -1,6 +1,6 @@
 ---
 title: "chat-seed-under-ten-seconds"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 9
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T11:30:33Z"
+assignee: "chat-seed-under-ten-seconds"
 blocked-by: null
 closed-reason: null
 ---
