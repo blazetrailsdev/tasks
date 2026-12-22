@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port Devise::Models::Invitable"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-models
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-invitable-invitation-records"]
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:09:24Z"
+assignee: "devise-invitable-models"
 blocked-by: null
 closed-reason: null
 ---

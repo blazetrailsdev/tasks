@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-node-get-calls-xml-get-prop"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

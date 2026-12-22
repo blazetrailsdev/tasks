@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: port the dummy app (models, routes, initializer, migrations)"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-tests

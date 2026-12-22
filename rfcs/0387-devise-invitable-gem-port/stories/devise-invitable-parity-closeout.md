@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: parity close-out and permanent rows"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-tests
 packages: ["devise-invitable"]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: ["0273-devise-gem-port"]
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:09:37Z"
+assignee: "devise-invitable-parity-closeout"
 blocked-by: null
 closed-reason: null
 ---

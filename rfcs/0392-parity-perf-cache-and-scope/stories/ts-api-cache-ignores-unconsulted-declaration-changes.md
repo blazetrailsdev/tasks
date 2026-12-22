@@ -1,6 +1,6 @@
 ---
 title: "ts-api-cache-ignores-unconsulted-declaration-changes"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

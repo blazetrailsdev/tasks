@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port Mailer, InvitationDelivery and InvitationDeliveryJob"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-controllers-mailer
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-invitable-models", "devise-invitable-engine-and-mapping"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:09:17Z"
+assignee: "devise-invitable-mailer-delivery-and-job"
 blocked-by: null
 closed-reason: null
 ---

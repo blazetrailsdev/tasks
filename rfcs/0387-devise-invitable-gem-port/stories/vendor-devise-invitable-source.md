@@ -1,7 +1,7 @@
 ---
 title: "Vendor devise_invitable v3.1.0 as a vendor source"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-setup
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:09:54Z"
+assignee: "vendor-devise-invitable-source"
 blocked-by: null
 closed-reason: null
 ---

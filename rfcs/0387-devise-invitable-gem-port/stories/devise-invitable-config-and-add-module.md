@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port lib/devise_invitable.rb (Devise config accessors, add_module :invitable)"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-models
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-invitable-package-setup"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:08:36Z"
+assignee: "devise-invitable-config-and-add-module"
 blocked-by: null
 closed-reason: null
 ---

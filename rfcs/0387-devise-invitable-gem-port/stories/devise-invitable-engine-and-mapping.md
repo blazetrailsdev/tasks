@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port the Engine, Mapping, ParameterSanitizer and Controllers::Helpers"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-controllers-mailer
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-invitable-config-and-add-module"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:08:48Z"
+assignee: "devise-invitable-engine-and-mapping"
 blocked-by: null
 closed-reason: null
 ---

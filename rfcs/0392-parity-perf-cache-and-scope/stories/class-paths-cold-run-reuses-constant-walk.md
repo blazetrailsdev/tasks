@@ -1,6 +1,6 @@
 ---
 title: "class-paths --check cold run under 60s: cache walkConstants parses"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-document-url-encoding-from-c-doc"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

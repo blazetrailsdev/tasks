@@ -1,6 +1,6 @@
 ---
 title: "Port reparent_node_with's text-node copy arm and type guards"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

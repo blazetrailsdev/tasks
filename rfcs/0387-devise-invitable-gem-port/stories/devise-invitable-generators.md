@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port the install, views and active_record generators"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-generators
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-invitable-views-and-locales"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:08:54Z"
+assignee: "devise-invitable-generators"
 blocked-by: null
 closed-reason: null
 ---

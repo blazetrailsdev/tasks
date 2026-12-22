@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port the integration suites"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-tests
 packages: ["devise-invitable"]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:08:59Z"
+assignee: "devise-invitable-integration-and-functional-tests"
 blocked-by: null
 closed-reason: null
 ---

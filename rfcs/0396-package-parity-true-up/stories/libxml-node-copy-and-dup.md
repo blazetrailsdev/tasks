@@ -1,6 +1,6 @@
 ---
 title: "libxml-node-copy-and-dup"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0396-package-parity-true-up"
 cluster: null

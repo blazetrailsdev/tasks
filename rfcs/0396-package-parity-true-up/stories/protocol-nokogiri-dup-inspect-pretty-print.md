@@ -1,6 +1,6 @@
 ---
 title: "nokogiri ports dup, inspect and pretty_print and joins both protocol enrollments"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0396-package-parity-true-up"
 cluster: protocol

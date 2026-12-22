@@ -1,7 +1,7 @@
 ---
 title: "devise_invitable: port the test/rails_app fixture app onto the devise test-app boot"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-tests
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-invitable-package-setup"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11727
+claim: "2026-12-22T21:09:48Z"
+assignee: "devise-invitable-test-rails-app"
 blocked-by: null
 closed-reason: null
 ---

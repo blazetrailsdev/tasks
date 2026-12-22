@@ -1,6 +1,6 @@
 ---
 title: "rake: app frames of a failing task survive backtrace suppression"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0396-package-parity-true-up"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "rack-etag-digests-to-ary-response-bodies"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0396-package-parity-true-up"
 cluster: null
