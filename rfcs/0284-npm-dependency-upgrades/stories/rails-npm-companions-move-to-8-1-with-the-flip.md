@@ -1,6 +1,6 @@
 ---
 title: "Move the @rails/* npm pins to 8.1 with the Rails flip"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: rails-line
@@ -9,7 +9,7 @@ deps: ["flip-the-rails-ref-to-v8-1-4-1"]
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11705
 claim: "2026-12-22T12:50:30Z"
 assignee: "rails-npm-companions-move-to-8-1-with-the-flip"
 blocked-by: null
