@@ -36,6 +36,15 @@ trails' `doXinclude` lives on `XmlDocument`
 `safeCopy` keyword since the 1.19.7 burn-down, and always takes the
 `process_xincludes` arm.
 
+Hazard found in review of trails#11702: `processXincludes` now passes its
+flags to `xmlXIncludeProcessTreeFlags`, so `doXinclude(NOXINCNODE)` frees
+the `<xi:include>` node while an existing wrapper still points at it, and
+that wrapper answers from freed memory. The default `safe_copy: true` arm
+prevents this in Ruby. `xmlReplaceNode`, which
+`noko_xml_node__safe_process_xinclude`
+(`vendor/nokogiri/v1.19.7/ext/nokogiri/xml_node.c:2265`) needs, is exported
+by trails#11702.
+
 ## Acceptance criteria
 
 - [ ] `doXinclude` moves to `XmlNode` at its Rails file, with the
@@ -44,3 +53,5 @@ trails' `doXinclude` lives on `XmlDocument`
 - [ ] The `@missingRailsCall` receipt on `doXinclude` is removed.
 - [ ] The `test/xml/test_xinclude.rb` v1.19.7 tests that turn on
       `safe_copy` are ported.
+- [ ] A wrapper of an `<xi:include>` node taken before
+      `doXinclude(NOXINCNODE)` is still valid after it, with a test.
