@@ -7,6 +7,7 @@ cluster: null
 packages: []
 deps:
   - nokogiri-libxml2-wasm-export-missing-c-functions
+  - nokogiri-xml-document-fragment-native-new
 deps-rfc: []
 est-loc: 200
 priority: null
