@@ -1,13 +1,13 @@
 ---
-title: "dalli-port-strict-warnings-tests"
+title: "dalli: port strict-warnings tests over a ruby-compat Warning hook"
 status: draft
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
-cluster: null
-packages: []
+cluster: dalli-tests
+packages: ["dalli"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 230
 priority: null
 pr: null
 claim: null
