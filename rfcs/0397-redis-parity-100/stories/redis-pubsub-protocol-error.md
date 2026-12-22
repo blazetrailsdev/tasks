@@ -1,6 +1,6 @@
 ---
 title: "redis-pubsub-protocol-error"
-status: draft
+status: in-progress
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11711
+claim: "2026-12-22T16:55:13Z"
+assignee: "redis-pubsub-protocol-error"
 blocked-by: null
 closed-reason: null
 ---

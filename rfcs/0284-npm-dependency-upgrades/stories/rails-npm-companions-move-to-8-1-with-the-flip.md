@@ -1,6 +1,6 @@
 ---
 title: "Move the @rails/* npm pins to 8.1 with the Rails flip"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: rails-line

@@ -1,7 +1,7 @@
 ---
 title: "dalli: port client-options and strict-warnings tests"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 380
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T16:24:30Z"
+assignee: "dalli-client-set-multi-delete-multi-get-multi-cas"
 blocked-by: null
 closed-reason: null
 ---

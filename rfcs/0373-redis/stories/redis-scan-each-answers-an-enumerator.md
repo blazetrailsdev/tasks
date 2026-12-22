@@ -1,7 +1,7 @@
 ---
 title: "redis-scan-each-answers-an-enumerator"
-status: draft
-updated: 2026-12-14
+status: in-progress
+updated: 2026-12-22
 rfc: "0373-redis"
 cluster: null
 packages: ["redis"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11711
+claim: "2026-12-22T16:18:37Z"
+assignee: "redis-scan-each-answers-an-enumerator"
 blocked-by: null
 closed-reason: null
 ---

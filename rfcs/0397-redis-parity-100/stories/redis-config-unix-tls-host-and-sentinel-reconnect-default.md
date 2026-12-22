@@ -1,6 +1,6 @@
 ---
 title: "redis: Config has no host on a unix socket, and sentinels default to 2 reconnect attempts"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11711
 claim: "2026-12-22T15:44:48Z"
 assignee: "redis-blmovem-port"
 blocked-by: null

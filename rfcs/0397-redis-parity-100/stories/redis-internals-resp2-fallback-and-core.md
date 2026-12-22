@@ -1,6 +1,6 @@
 ---
 title: "redis: port internals_test RESP2 fallback and core tests"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,7 +9,7 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11711
 claim: "2026-12-22T15:44:48Z"
 assignee: "redis-blmovem-port"
 blocked-by: null

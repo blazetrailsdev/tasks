@@ -1,7 +1,7 @@
 ---
 title: "tzinfo-datetime-with-offset-tests"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html4-document"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 200
 priority: 4
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T16:45:03Z"
+assignee: "nokogiri-html4-document"
 blocked-by: null
 closed-reason: null
 ---

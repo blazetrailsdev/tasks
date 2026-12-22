@@ -1,6 +1,6 @@
 ---
 title: "DataTimezone, LinkedTimezone and TimezoneProxy accept DateTime and Timestamp in period_for and transitions_up_to"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null

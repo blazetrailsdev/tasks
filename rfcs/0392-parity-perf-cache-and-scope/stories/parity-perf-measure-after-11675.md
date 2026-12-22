@@ -1,6 +1,6 @@
 ---
 title: "Measure ts-api, rails-private and gate-phase targets on CI after trails#11675"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 0
 priority: 1
-pr: null
+pr: trails#11712
 claim: "2026-12-22T15:39:17Z"
 assignee: "parity-perf-measure-after-11675"
 blocked-by: null

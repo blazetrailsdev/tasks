@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: port the Engine and Mapper#devise_magic_link"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-web
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T16:35:13Z"
+assignee: "devise-passwordless-f72a"
 blocked-by: null
 closed-reason: null
 ---

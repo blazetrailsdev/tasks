@@ -1,6 +1,6 @@
 ---
 title: "Vendor devise-passwordless v1.1.0 as a vendor source"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-setup
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T16:35:39Z"
+assignee: "devise-passwordless-f72a"
 blocked-by: null
 closed-reason: null
 ---

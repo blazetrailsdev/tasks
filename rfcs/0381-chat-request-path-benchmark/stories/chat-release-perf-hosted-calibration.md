@@ -1,6 +1,6 @@
 ---
 title: "Chat's release checks: calibrate the hosted runner and set a gate"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null

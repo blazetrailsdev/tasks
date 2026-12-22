@@ -1,6 +1,6 @@
 ---
 title: "Cable memory per socket is up since v0.1.0-alpha0.16"
-status: in-progress
+status: closed
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11707
 claim: "2026-12-22T13:30:54Z"
 assignee: "conduit-build-sh-generates-tzinfo-data"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: no rise in cable memory per socket since v0.1.0-alpha0.16. Live heap per socket after a forced GC is 135 KB on both builds: +0.18% over 10 hosted rounds and +0.54% over 4 rounds on one rig boot (2026-12-22); memory_bytes_per_socket, read after a GC, is -8.9% hosted and -17.9% on the rig. The earlier +24 to +41% measured heap growth from an unsettled baseline: main's web process starts about 6 MB smaller, so it read as growing more. trails#11707 makes the pass collect garbage first and records heap_bytes_per_socket."
 ---
 
 ## Context

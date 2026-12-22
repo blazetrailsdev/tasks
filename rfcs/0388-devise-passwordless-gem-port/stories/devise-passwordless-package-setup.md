@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/devise-passwordless, registered and parity-enrolled"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-setup
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T16:35:28Z"
+assignee: "devise-passwordless-f72a"
 blocked-by: null
 closed-reason: null
 ---

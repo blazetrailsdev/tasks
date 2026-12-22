@@ -1,6 +1,6 @@
 ---
 title: "release-perf: a branch name as old_ref is not resolved to a SHA"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
