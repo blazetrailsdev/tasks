@@ -1,9 +1,9 @@
 ---
 rfc: "0389-devise-security-gem-port"
 title: "@blazetrails/devise-security: port devise-security 0.18.0 (password expiry/history, session limits, paranoid verification)"
-status: draft
+status: active
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-22
 owner: "@deanmarano"
 packages:
   - devise-security
