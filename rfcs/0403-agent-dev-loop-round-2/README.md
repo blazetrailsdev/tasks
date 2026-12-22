@@ -1,9 +1,9 @@
 ---
 rfc: "0403-agent-dev-loop-round-2"
 title: "Agent dev loop, round 2: test startup, gates that answer first time, and CI reds a PR did not cause"
-status: draft
+status: active
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-22
 owner: "@deanmarano"
 packages: [parity, scripts, actionview, activesupport, trailties]
 clusters:
