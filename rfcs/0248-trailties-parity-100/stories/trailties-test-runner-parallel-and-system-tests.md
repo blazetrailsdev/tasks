@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-runner-parallel-and-system-tests"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-22
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T14:50:30Z"
+assignee: "trailties-test-runner-parallel-and-system-tests"
 blocked-by: null
 closed-reason: null
 ---

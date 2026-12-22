@@ -1,7 +1,7 @@
 ---
 title: "rake: app frames of a failing task survive backtrace suppression"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0396-package-parity-true-up"
 cluster: null
 packages: ["trailties"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T14:10:33Z"
+assignee: "installed-package-engine-models-seat-without-initializer"
 blocked-by: null
 closed-reason: null
 ---
