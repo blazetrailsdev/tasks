@@ -1,7 +1,7 @@
 ---
 title: "Vendor devise-security v0.18.0 as a vendor source"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-setup
 packages: ["devise-security"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11715
+claim: "2026-12-22T17:38:51Z"
+assignee: "vendor-devise-security-source"
 blocked-by: null
 closed-reason: null
 ---

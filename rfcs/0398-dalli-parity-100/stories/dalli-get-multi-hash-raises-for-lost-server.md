@@ -1,6 +1,6 @@
 ---
 title: "dalli-get-multi-hash-raises-for-lost-server"
-status: draft
+status: done
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11714
+claim: "2026-12-22T17:27:54Z"
+assignee: "dalli-get-multi-hash-raises-for-lost-server"
 blocked-by: null
 closed-reason: null
 ---

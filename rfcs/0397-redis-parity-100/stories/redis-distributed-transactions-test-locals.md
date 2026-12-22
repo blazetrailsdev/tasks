@@ -1,6 +1,6 @@
 ---
 title: "redis: distributed transactions test uses Ruby's locals and no extra helper"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null

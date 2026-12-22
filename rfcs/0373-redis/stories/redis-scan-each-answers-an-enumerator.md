@@ -1,6 +1,6 @@
 ---
 title: "redis-scan-each-answers-an-enumerator"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0373-redis"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "devise-security: port PasswordComplexityValidator and Models::SecureValidatable"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-models
 packages: ["devise-security"]
@@ -9,9 +9,9 @@ deps: ["devise-security-config-add-module-and-compatibility", "rails-email-valid
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11715
+claim: "2026-12-22T17:39:06Z"
+assignee: "devise-security-password-complexity-and-secure-validatable"
 blocked-by: null
 closed-reason: null
 ---

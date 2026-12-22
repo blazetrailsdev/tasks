@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/devise-security, registered and parity-enrolled"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-setup
 packages: ["devise-security"]
@@ -9,9 +9,9 @@ deps: ["vendor-devise-security-source"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11715
+claim: "2026-12-22T17:38:54Z"
+assignee: "devise-security-package-setup"
 blocked-by: null
 closed-reason: null
 ---

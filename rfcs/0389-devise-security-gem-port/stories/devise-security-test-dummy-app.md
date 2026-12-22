@@ -1,7 +1,7 @@
 ---
 title: "devise-security: port the test/dummy fixture app"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-tests
 packages: ["devise-security"]
@@ -9,9 +9,9 @@ deps: ["devise-security-package-setup"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11715
+claim: "2026-12-22T17:39:36Z"
+assignee: "devise-security-test-dummy-app"
 blocked-by: null
 closed-reason: null
 ---

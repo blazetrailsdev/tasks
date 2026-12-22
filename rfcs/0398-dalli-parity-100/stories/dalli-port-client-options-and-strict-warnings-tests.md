@@ -1,6 +1,6 @@
 ---
 title: "dalli: port client-options and strict-warnings tests"
-status: claimed
+status: done
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
@@ -9,7 +9,7 @@ deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
+pr: trails#11714
 claim: "2026-12-22T16:24:30Z"
 assignee: "dalli-client-set-multi-delete-multi-get-multi-cas"
 blocked-by: null

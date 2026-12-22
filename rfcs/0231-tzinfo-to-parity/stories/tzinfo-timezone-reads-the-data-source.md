@@ -1,7 +1,7 @@
 ---
 title: "Timezone's local-time and current-time members"
-status: ready
-updated: 2026-11-10
+status: claimed
+updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
@@ -17,8 +17,8 @@ deps-rfc: []
 est-loc: 450
 priority: 10
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T17:44:37Z"
+assignee: "tzinfo-timezone-reads-the-data-source"
 blocked-by: null
 closed-reason: null
 ---

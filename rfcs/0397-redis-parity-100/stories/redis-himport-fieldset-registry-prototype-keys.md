@@ -1,6 +1,6 @@
 ---
 title: "redis: himport fieldset registry must not read Object.prototype for a caller-supplied name"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null

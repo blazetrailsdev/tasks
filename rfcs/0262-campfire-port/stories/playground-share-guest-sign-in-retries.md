@@ -1,6 +1,6 @@
 ---
 title: "Share app: a failed guest sign-in is retried on the guest's next request"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T17:25:06Z"
+assignee: "playground-firefox-webkit-analyze-images"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "TimeZone.load_country_zones reads TZInfo::Country, deleting the Intl lookup and its tables"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T17:44:37Z"
+assignee: "tzinfo-timezone-reads-the-data-source"
 blocked-by: null
 closed-reason: null
 ---

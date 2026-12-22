@@ -1,7 +1,7 @@
 ---
 title: "devise-security: port the integration workflows"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-tests
 packages: ["devise-security"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11715
+claim: "2026-12-22T17:39:40Z"
+assignee: "devise-security-controller-and-integration-tests"
 blocked-by: null
 closed-reason: null
 ---

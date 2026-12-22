@@ -1,7 +1,7 @@
 ---
 title: "devise-security: parity close-out and permanent rows"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-tests
 packages: ["devise-security"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: ["0273-devise-gem-port"]
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11715
+claim: "2026-12-22T17:39:44Z"
+assignee: "devise-security-parity-closeout"
 blocked-by: null
 closed-reason: null
 ---

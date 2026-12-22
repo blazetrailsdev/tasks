@@ -1,7 +1,7 @@
 ---
 title: "Port Dotenv.require_keys and the instrumenter, require keys, parse and Unicode specs"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-22
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core
 packages: ["dotenv"]
@@ -9,9 +9,9 @@ deps: ["dotenv-load-and-overwrite"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11716
+claim: "2026-12-22T17:05:57Z"
+assignee: "dotenv-parse-require-keys-instrumenter-and-unicode-specs"
 blocked-by: null
 closed-reason: null
 ---

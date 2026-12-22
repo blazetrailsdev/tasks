@@ -1,6 +1,6 @@
 ---
 title: "dalli: port strict-warnings tests over a ruby-compat Warning hook"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
