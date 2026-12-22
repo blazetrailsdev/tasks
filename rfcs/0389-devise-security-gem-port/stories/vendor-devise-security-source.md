@@ -1,6 +1,6 @@
 ---
 title: "Vendor devise-security v0.18.0 as a vendor source"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-setup

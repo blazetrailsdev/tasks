@@ -1,6 +1,6 @@
 ---
 title: "devise-security: port the Engine, Controllers::Helpers, routes and controller patches"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-web

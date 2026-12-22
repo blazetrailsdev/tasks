@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: port MagicLinksController, Passwordless::SessionsController and Passwordless::Mailer"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-web
@@ -9,7 +9,7 @@ deps: ["devise-passwordless-model-strategy-and-hook", "devise-passwordless-engin
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11721
 claim: "2026-12-22T16:34:50Z"
 assignee: "devise-passwordless-f72a"
 blocked-by: null

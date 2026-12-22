@@ -1,6 +1,6 @@
 ---
 title: "A published range is never wider than what CI installs, by test"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation

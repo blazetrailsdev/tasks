@@ -1,6 +1,6 @@
 ---
 title: "devise-security: port lib/devise-security.rb, Compatibility and the DatabaseAuthenticatable patch"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-models

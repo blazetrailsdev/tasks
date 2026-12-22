@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: port the dummy app (models, routes, initializer, migrations)"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-tests
@@ -9,7 +9,7 @@ deps: ["devise-passwordless-controllers-and-mailer"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11721
 claim: "2026-12-22T16:35:01Z"
 assignee: "devise-passwordless-f72a"
 blocked-by: null

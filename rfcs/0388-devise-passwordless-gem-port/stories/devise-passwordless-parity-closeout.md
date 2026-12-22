@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: parity close-out and permanent rows"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-tests
@@ -9,7 +9,7 @@ deps: ["devise-passwordless-system-specs", "devise-passwordless-install-generato
 deps-rfc: ["0273-devise-gem-port"]
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11721
 claim: "2026-12-22T16:35:31Z"
 assignee: "devise-passwordless-f72a"
 blocked-by: null

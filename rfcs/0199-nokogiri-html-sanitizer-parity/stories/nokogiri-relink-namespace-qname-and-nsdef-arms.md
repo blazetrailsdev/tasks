@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-relink-namespace-qname-and-nsdef-arms"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11723
 claim: "2026-12-22T16:45:03Z"
 assignee: "nokogiri-html4-document"
 blocked-by: null

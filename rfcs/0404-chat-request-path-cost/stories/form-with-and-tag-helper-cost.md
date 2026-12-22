@@ -1,6 +1,6 @@
 ---
 title: "form_with and tag helpers: per-tag cost"
-status: ready
+status: claimed
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: forms
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T19:20:18Z"
+assignee: "button-default-label-translation-cost"
 blocked-by: null
 closed-reason: null
 ---

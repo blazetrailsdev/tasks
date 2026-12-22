@@ -1,6 +1,6 @@
 ---
 title: "devise-security: port the integration workflows"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-tests

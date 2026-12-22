@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-libxml2-wasm-nsdef-write-and-create-int-subset"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["nokogiri-libxml2-wasm-export-free-and-hash-scan"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11723
 claim: "2026-12-22T16:45:03Z"
 assignee: "nokogiri-html4-document"
 blocked-by: null

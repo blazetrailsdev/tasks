@@ -1,6 +1,6 @@
 ---
 title: "Vendor and port rails_email_validator 0.1.4 as @blazetrails/rails-email-validator"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0389-devise-security-gem-port"
 cluster: security-setup

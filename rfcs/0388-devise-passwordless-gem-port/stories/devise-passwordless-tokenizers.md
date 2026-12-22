@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: port the passwordless module, LoginToken and both tokenizers"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0388-devise-passwordless-gem-port"
 cluster: passwordless-core
@@ -9,7 +9,7 @@ deps: ["devise-passwordless-package-setup"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11721
 claim: "2026-12-22T16:35:37Z"
 assignee: "devise-passwordless-f72a"
 blocked-by: null
