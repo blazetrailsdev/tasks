@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-redis-client-gem-port"
 cluster: redis-client-extras
 packages: [redis-client]
-deps: [redis-client-errors-common-and-call]
+deps: [redis-client-common-and-call]
 deps-rfc: []
 est-loc: 400
 priority: null

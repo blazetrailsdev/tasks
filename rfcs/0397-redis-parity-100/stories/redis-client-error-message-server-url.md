@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
-deps: []
+deps: [port-redis-client-and-rebase-redis-on-it]
 deps-rfc: []
 est-loc: null
 priority: null

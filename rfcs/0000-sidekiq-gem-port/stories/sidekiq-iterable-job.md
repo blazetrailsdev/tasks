@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-jobs
 packages: [sidekiq]
-deps: [sidekiq-fetch-and-processor]
+deps: [sidekiq-iterable-enumerators, sidekiq-testing]
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -23,5 +23,5 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] The files are ported, and a job resumes from its cursor after a shutdown.
-- [ ] The 34 tests of `iterable_test.rb` are ported under their Ruby names and pass.
+- [ ] The 28 tests of `iterable_test.rb` are ported under their Ruby names and pass.
 - [ ] `parity:api` lists no missing member in these files.

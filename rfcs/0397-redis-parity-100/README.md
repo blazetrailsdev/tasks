@@ -67,15 +67,15 @@ Every test-porting story depends on it.
 
 ### Gap owned by open stories elsewhere (RFC 0373-redis)
 
-| Gap                                                                                                                                                                    | Owner                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `commands/modules/json.rb` + JSON in `commands`/`redis`/`pipeline`/`distributed`; `modules/commands_on_json_test.rb` (9), `distributed/commands_on_json_test.rb` (1)   | redis-commands-json-module                                            |
-| `commands/modules/search/*` (261); `modules/search_offline_test.rb` (80)                                                                                               | redis-commands-search-module                                          |
-| `commands/streams.rb` (21), `_xread`; `redis/commands_on_streams_test.rb` (2)                                                                                          | redis-commands-streams-module                                         |
-| `commands/vector_sets.rb` (13); `redis/commands_on_vector_sets_test.rb` (1)                                                                                            | redis-commands-vector-sets-module                                     |
-| `commands/server.rb` (12), `scripting.rb#function`, hotkeys/waitaof; `remote_server_control_commands_test.rb` (34 + 8), `persistence_control_commands_test.rb` (3 + 3) | redis-server-and-function-commands                                    |
-| `lmovem`/`blmovem`/`zmove`/`bzmove`/`zmovemember`                                                                                                                      | redis-multi-element-move-commands                                     |
-| `subscribe.rb` (3), `Client < RedisClient` inheritance                                                                                                                 | port-redis-client-and-rebase-redis-on-it (0000-redis-client-gem-port) |
+| Gap                                                                                                                                                                    | Owner                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `commands/modules/json.rb` + JSON in `commands`/`redis`/`pipeline`/`distributed`; `modules/commands_on_json_test.rb` (9), `distributed/commands_on_json_test.rb` (1)   | redis-commands-json-module                                           |
+| `commands/modules/search/*` (261); `modules/search_offline_test.rb` (80)                                                                                               | redis-commands-search-module                                         |
+| `commands/streams.rb` (21), `_xread`; `redis/commands_on_streams_test.rb` (2)                                                                                          | redis-commands-streams-module                                        |
+| `commands/vector_sets.rb` (13); `redis/commands_on_vector_sets_test.rb` (1)                                                                                            | redis-commands-vector-sets-module                                    |
+| `commands/server.rb` (12), `scripting.rb#function`, hotkeys/waitaof; `remote_server_control_commands_test.rb` (34 + 8), `persistence_control_commands_test.rb` (3 + 3) | redis-server-and-function-commands                                   |
+| `lmovem`/`blmovem`/`zmove`/`bzmove`/`zmovemember`                                                                                                                      | redis-multi-element-move-commands                                    |
+| `subscribe.rb` (3), `Client < RedisClient` inheritance                                                                                                                 | port-redis-client-and-rebase-redis-on-it (redis-client gem port RFC) |
 
 The JSON/search/streams/vector/server members appear four times in the API
 report (once each in `commands.rb`, `redis.rb`, `pipeline.rb`, `distributed.rb`).

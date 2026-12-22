@@ -22,7 +22,6 @@ clusters:
 related-rfcs:
   - "0373-redis"
   - "0397-redis-parity-100"
-  - "0000-sidekiq-gem-port"
 ---
 
 # RFC — `@blazetrails/redis-client`: port redis-client
@@ -36,7 +35,7 @@ extend it, as redis-rb does, and drop ioredis from `@blazetrails/redis`.
 
 This RFC also holds every other trails change that Sidekiq needs. When it
 closes, all of Sidekiq's dependencies are ready, and the
-`0000-sidekiq-gem-port` RFC can become active.
+`sidekiq-gem-port` RFC can become active.
 
 ## Motivation
 
@@ -109,14 +108,18 @@ the port itself is split into the stories below.
 ### Stories this replaces
 
 These RFC 0397 stories fix differences between ioredis and redis-client. The
-rebase should settle them, so hold them until it lands, then re-check each one:
+rebase should settle most of them, so each now has
+`port-redis-client-and-rebase-redis-on-it` in its `deps` and cannot be claimed
+before it. The rebase story then closes or rewrites each one:
 
 - `redis-config-url-config-fidelity`
 - `redis-client-error-message-server-url`
 - `redis-ioredis-stderr-warnings-and-info-ready-check`
 - `redis-tls-handshake-error-message`
-- `redis-ssl-params-verify-callback-and-depth` (the ruby-compat half of this
-  one remains real work: `node:tls` has no verify callback)
+- `redis-ssl-params-verify-callback-and-depth`: the ruby-compat half stays real
+  work, because `node:tls` has no verify callback. The whole story is held
+  anyway: its call site moves from ioredis to `OpenSSL::SSL::SSLSocket` in the
+  rebase, so doing it now would mean doing it twice.
 
 ## Non-goals
 
@@ -143,21 +146,22 @@ rebase should settle them, so hold them until it lands, then re-check each one:
    `ssl-context-setup-applies-cert-key-ciphers-verify-hostname`,
    `ruby-compat-handle-interrupt-masks`,
    `parity-tooling-runs-outside-the-monorepo`.
-2. **Core:** `redis-client-resp3-and-buffered-io`,
+2. **Core:** `redis-client-errors-middlewares-circuit-breaker-and-pid-cache`,
+   which everything else uses. Then `redis-client-resp3-and-buffered-io` and
    `redis-client-config-url-config-and-command-builder`, then
-   `redis-client-errors-common-and-call`,
-   `redis-client-pipelined-multi-and-pubsub` and
+   `redis-client-common-and-call`, `redis-client-pipelined-multi-and-pubsub` and
    `redis-client-ruby-connection`.
-3. **Extras:** `redis-client-middlewares-decorator-circuit-breaker-hash-ring`,
-   `redis-client-pooled-and-pid-cache`, `redis-client-sentinel-config`.
+3. **Extras:** `redis-client-decorator-and-hash-ring`, `redis-client-pooled`,
+   `redis-client-sentinel-config`.
 4. **Tests:** `redis-client-test-servers-and-ci-lane`, then
    `redis-client-shared-client-tests`,
    `redis-client-client-pubsub-and-extras-tests`,
    `redis-client-connection-tests` and `redis-client-sentinel-tests`.
 5. **Rebase:** `port-redis-client-and-rebase-redis-on-it`.
-6. **Release:** `redis-client-first-npm-release`.
+6. **Release:** `redis-client-first-npm-release`, which depends on every other
+   story here, directly or through another.
 
-The 20 stories are estimated at about 9,300 lines in total.
+The 21 stories are estimated at about 9,600 lines in total.
 
 ## Verification
 

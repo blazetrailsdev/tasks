@@ -5,7 +5,14 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-server
 packages: [sidekiq]
-deps: [sidekiq-manager-and-launcher, sidekiq-test-helper-and-dummy-app]
+deps:
+  [
+    sidekiq-manager-and-launcher,
+    sidekiq-embedded-and-systemd,
+    sidekiq-iterable-job,
+    sidekiq-metrics,
+    sidekiq-active-job-and-rails,
+  ]
 deps-rfc: []
 est-loc: 700
 priority: null
@@ -18,7 +25,7 @@ closed-reason: null
 
 ## Context
 
-`cli.rb` (436 lines) and `bin/sidekiq`: options, the YAML config file, booting the app, and signal handling through a self-pipe.
+`cli.rb` (436 lines) and `bin/sidekiq`: options, the YAML config file, booting the app, and signal handling through a self-pipe. Loading it installs the metrics middleware and the iterable interrupt handler (`cli.rb:434-436`).
 
 ## Acceptance criteria
 

@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-server
 packages: [sidekiq]
-deps: [sidekiq-logger-ring-buffer-and-deploy, sidekiq-job]
+deps: [sidekiq-job-retry]
 deps-rfc: []
 est-loc: 350
 priority: null
@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`job_logger.rb` (59 lines) and the error-handler paths in `config.rb`.
+`job_logger.rb` (59 lines), which rescues `JobRetry::Skip`, and the error-handler paths in `config.rb`.
 
 ## Acceptance criteria
 

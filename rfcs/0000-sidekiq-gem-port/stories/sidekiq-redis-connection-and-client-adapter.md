@@ -7,7 +7,7 @@ cluster: sidekiq-core
 packages: [sidekiq]
 deps: [sidekiq-repo-and-license]
 deps-rfc: []
-est-loc: 450
+est-loc: 300
 priority: null
 pr: null
 claim: null
@@ -23,5 +23,9 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] Both files are ported, including the sentinel options and the ArgumentError for `namespace`.
-- [ ] The 26 tests of `redis_connection_test.rb` are ported under their Ruby names and pass.
 - [ ] `parity:api` lists no missing member in these files.
+- [ ] A focused test runs commands through `CompatClient` against a real Redis.
+
+## Notes
+
+`redis_connection_test.rb` calls `reset!`, which builds a `Sidekiq::Config`, so it is ported in `sidekiq-test-helper-and-config-tests`.

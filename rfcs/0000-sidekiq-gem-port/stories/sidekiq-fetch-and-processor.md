@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-server
 packages: [sidekiq]
-deps: [sidekiq-job-retry]
+deps: [sidekiq-job-logger-and-exception-handling]
 deps-rfc: []
-est-loc: 700
+est-loc: 550
 priority: null
 pr: null
 claim: null
@@ -22,8 +22,12 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- [ ] Both files are ported.
-- [ ] `fetch_test.rb` (4) and `processor_test.rb` (21) are ported under their Ruby names and pass.
-- [ ] A test force-stops a processor while its job awaits: the job is not acknowledged and is put back on its queue.
+- [ ] Both files are ported, with focused tests for success, failure and an invalid payload.
+- [ ] A test force-stops a processor while its job awaits: the job is not acknowledged, and `BasicFetch#bulk_requeue` puts it back on its queue.
 - [ ] A job with `profile` set raises the same missing-library error Ruby raises without the vernier gem.
 - [ ] `parity:api` lists no missing member in these files.
+
+## Notes
+
+`processor_test.rb` requires the CLI, so the upstream tests are ported in
+`sidekiq-processor-and-middleware-tests`.

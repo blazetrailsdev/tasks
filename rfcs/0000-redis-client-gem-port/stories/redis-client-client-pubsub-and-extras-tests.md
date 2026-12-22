@@ -1,5 +1,5 @@
 ---
-title: "redis-client: port the client, pub/sub, middleware, decorator, pool and hash-ring tests"
+title: "redis-client: port the client, pub/sub, middleware, decorator, pool, hash-ring and circuit-breaker tests"
 status: draft
 updated: 2026-12-22
 rfc: "0000-redis-client-gem-port"
@@ -7,7 +7,7 @@ cluster: redis-client-tests
 packages: [redis-client]
 deps: [redis-client-shared-client-tests]
 deps-rfc: []
-est-loc: 600
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-The tests each file adds beyond the shared module: `redis_client_test.rb` (20), `subscriptions_test.rb` (8), `middlewares_test.rb` (11), `decorator_test.rb` (2), `pooled_test.rb` (3), `hash_ring_test.rb` (4), `ractor_test.rb` (2).
+The tests each file adds beyond the shared module: `redis_client_test.rb` (20), `subscriptions_test.rb` (8), `middlewares_test.rb` (11), `decorator_test.rb` (2), `pooled_test.rb` (3), `hash_ring_test.rb` (4), `circuit_breaker_test.rb` (5), `ractor_test.rb` (2).
 
 ## Acceptance criteria
 
-- [ ] The 48 tests outside `ractor_test.rb` are ported under their Ruby names; `pnpm parity:test --package redis-client --missing` no longer lists them.
+- [ ] The 53 tests outside `ractor_test.rb` are ported under their Ruby names; `pnpm parity:test --package redis-client --missing` no longer lists them.
 - [ ] The 2 Ractor tests are `PERMANENT-SKIP` with a `docs/porting/runtime-facts.md` reason.

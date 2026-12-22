@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-server
 packages: [sidekiq]
-deps: [sidekiq-job-logger-and-exception-handling]
+deps: [sidekiq-job]
 deps-rfc: []
-est-loc: 700
+est-loc: 450
 priority: null
 pr: null
 claim: null
@@ -23,5 +23,9 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] The file is ported.
-- [ ] `retry_test.rb` (36) and `retry_exhausted_test.rb` (12) are ported under their Ruby names and pass.
+- [ ] Focused tests cover the backoff, exhaustion and the dead set.
 - [ ] `parity:api` lists no missing member in these files.
+
+## Notes
+
+The upstream tests for this code need the API or Active Job, so they are ported in `sidekiq-job-retry-tests`.

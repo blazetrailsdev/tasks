@@ -10,11 +10,10 @@ deps:
     sidekiq-ruby-interop,
     sidekiq-web-application,
     sidekiq-monitor,
-    sidekiq-embedded-and-systemd,
-    sidekiq-iterable-enumerators,
-    sidekiq-testing,
-    sidekiq-active-job-and-rails,
-    sidekiq-transactional-client,
+    sidekiq-client-tests,
+    sidekiq-job-tests,
+    sidekiq-job-retry-tests,
+    sidekiq-processor-and-middleware-tests,
   ]
 deps-rfc: []
 est-loc: 250

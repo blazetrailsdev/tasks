@@ -6,11 +6,7 @@ rfc: "0000-redis-client-gem-port"
 cluster: redis-client-tests
 packages: [redis-client]
 deps:
-  [
-    redis-client-test-servers-and-ci-lane,
-    redis-client-middlewares-decorator-circuit-breaker-hash-ring,
-    redis-client-pooled-and-pid-cache,
-  ]
+  [redis-client-test-servers-and-ci-lane, redis-client-decorator-and-hash-ring, redis-client-pooled]
 deps-rfc: []
 est-loc: 700
 priority: null

@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`web.rb` (140 lines), `web/router.rb` (91), `web/action.rb` (178) and `web/config.rb` (117), on `@blazetrails/rack`.
+`web.rb` (140 lines), `web/router.rb` (91), `web/action.rb` (178) and `web/config.rb` (117), on `@blazetrails/rack`. `web.rb:138-140` also requires the application and, through it, the helpers; the stories that port those add the imports.
 
 ## Acceptance criteria
 

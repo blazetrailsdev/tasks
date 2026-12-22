@@ -53,4 +53,4 @@ its id because 44 receipts in `packages/redis` and two RFC 0397 stories name it.
 - [ ] ioredis is not a dependency of `@blazetrails/redis`, and `packages/browser-runtime/vite.ts` no longer names it.
 - [ ] The existing suites of redis, actioncable's Redis adapter, `RedisCacheStore` and rack-attack pass with no new skips.
 - [ ] A benchmark of `GET`, a 1,000-command pipeline and a 1 MB reply, before and after, is in the PR. A slowdown over 20% has a filed story.
-- [ ] The RFC 0397 stories listed in this RFC's README under "Stories this replaces" are re-checked, then closed or rewritten.
+- [ ] The RFC 0397 stories listed in this RFC's README under "Stories this replaces" are re-checked, then closed or rewritten. They depend on this story, so they become claimable when it is done.

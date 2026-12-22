@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-api
 packages: [sidekiq]
-deps: [sidekiq-job-logger-and-exception-handling]
+deps: [sidekiq-job-retry]
 deps-rfc: []
-est-loc: 550
+est-loc: 500
 priority: null
 pr: null
 claim: null
@@ -18,10 +18,13 @@ closed-reason: null
 
 ## Context
 
-`metrics/{query,shared,tracking}.rb` (451 lines): execution histograms packed into Redis bitfields.
+`metrics/{query,shared,tracking}.rb` (451 lines): execution histograms packed into Redis bitfields. `api.rb` requires `metrics/query`, so this comes before the API.
 
 ## Acceptance criteria
 
 - [ ] The three files are ported.
-- [ ] The 9 tests of `metrics_test.rb` are ported under their Ruby names and pass.
 - [ ] `parity:api` lists no missing member in these files.
+
+## Notes
+
+The upstream tests are ported in `sidekiq-api-stats-and-queues`.

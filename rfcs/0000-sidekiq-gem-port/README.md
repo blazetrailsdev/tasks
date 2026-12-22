@@ -17,7 +17,6 @@ clusters:
   - sidekiq-web
   - sidekiq-closeout
 related-rfcs:
-  - "0000-redis-client-gem-port"
   - "0169-activejob-package-port"
   - "0196-solid-stack"
 ---
@@ -32,8 +31,10 @@ and Active Job adapter. The port lives in its own repository because Sidekiq is
 LGPL-3.0 and trails is MIT.
 
 **Gate.** This RFC stays `draft`, so none of its stories can be claimed, until
-the `0000-redis-client-gem-port` RFC is closed. That RFC holds every
-missing dependency found in the audit.
+the `redis-client-gem-port` RFC is closed. That RFC holds every missing
+dependency found in the audit. The dependency graph says the same:
+`sidekiq-repo-and-license` depends on `redis-client-first-npm-release`, the last
+story of that RFC.
 
 ## Motivation
 
@@ -67,12 +68,21 @@ measured parity counts.
 
 | Part                                              | Ruby lines | Tests |
 | ------------------------------------------------- | ---------: | ----: |
-| Library outside the terminal UI                   |      9,597 |   764 |
+| Library outside the terminal UI                   |      9,597 |   748 |
 | of which out of scope (profiler, CSV enumerator)  |        120 |    12 |
 | Terminal UI, out of scope                         |      1,284 |    16 |
 | Web UI: 22 ERB views, 30 locale files, JS and CSS |          — |     — |
 
-752 of the 780 upstream tests are in scope.
+736 of the 764 upstream tests are in scope.
+
+### Story order
+
+Stories follow the gem's `require` graph. Upstream's tests do not: most check
+their results through `Sidekiq::Queue` and the job sets, and some need the CLI.
+Where a file's tests need code from a later story, the source story has focused
+tests of its own, and the upstream file is ported in a named test story once its
+dependencies exist. Every in-scope test file is named in exactly one story,
+except `api_test.rb`, which is split across the three API stories.
 
 ### Concurrency
 
@@ -126,28 +136,30 @@ The first three were left out by the operator on 2026-12-22.
 
 ## Rollout
 
-1. **Gate:** `0000-redis-client-gem-port` closes, and the open questions below
+1. **Gate:** the `redis-client-gem-port` RFC closes, and the open questions below
    are settled. Then this RFC moves to `active`.
-2. **Setup:** `sidekiq-repo-and-license`, then
-   `sidekiq-test-helper-and-dummy-app` once Config exists.
-3. **Core:** `sidekiq-redis-connection-and-client-adapter`,
-   `sidekiq-config-capsule-component`, `sidekiq-logger-ring-buffer-and-deploy`,
-   `sidekiq-middleware`, `sidekiq-job-util`, `sidekiq-client`, `sidekiq-job`,
-   `sidekiq-transactional-client`.
-4. **Server:** `sidekiq-job-logger-and-exception-handling`, `sidekiq-job-retry`,
-   `sidekiq-fetch-and-processor`, `sidekiq-scheduled`, `sidekiq-metrics`,
-   `sidekiq-manager-and-launcher`, `sidekiq-cli`,
-   `sidekiq-embedded-and-systemd`.
-5. **API and jobs:** `sidekiq-api-stats-and-queues`, `sidekiq-api-sets`,
-   `sidekiq-api-processes-and-work`, `sidekiq-monitor`, `sidekiq-iterable-job`,
-   `sidekiq-iterable-enumerators`, `sidekiq-testing`,
-   `sidekiq-active-job-and-rails`.
+2. **Core:** `sidekiq-repo-and-license`,
+   `sidekiq-redis-connection-and-client-adapter`,
+   `sidekiq-logger-ring-buffer-and-deploy`, `sidekiq-middleware`,
+   `sidekiq-config-capsule-component`, `sidekiq-test-helper-and-config-tests`,
+   `sidekiq-job-util`, `sidekiq-client`, `sidekiq-job`,
+   `sidekiq-transactional-client`, `sidekiq-active-job-and-rails`.
+3. **API:** `sidekiq-job-retry`, `sidekiq-metrics`,
+   `sidekiq-api-stats-and-queues`, `sidekiq-api-sets`,
+   `sidekiq-api-processes-and-work`, `sidekiq-monitor`.
+4. **Tests that need the API:** `sidekiq-client-tests`, `sidekiq-job-tests`,
+   `sidekiq-testing`.
+5. **Server and iterable jobs:** `sidekiq-job-logger-and-exception-handling`,
+   `sidekiq-scheduled`, `sidekiq-job-retry-tests`, `sidekiq-fetch-and-processor`,
+   `sidekiq-manager-and-launcher`, `sidekiq-embedded-and-systemd`,
+   `sidekiq-iterable-enumerators`, `sidekiq-iterable-job`, `sidekiq-cli`,
+   `sidekiq-processor-and-middleware-tests`.
 6. **Web UI:** `sidekiq-web-router-action-and-config`,
    `sidekiq-web-helpers-and-locales`, `sidekiq-web-views-and-assets`,
    `sidekiq-web-application`.
 7. **Closeout:** `sidekiq-ruby-interop`, `sidekiq-parity-closeout-and-publish`.
 
-The 32 stories are estimated at about 16,100 lines in total.
+The 36 stories are estimated at about 18,200 lines in total.
 
 ## Verification
 

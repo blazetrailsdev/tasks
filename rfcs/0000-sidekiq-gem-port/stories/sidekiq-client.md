@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]
-deps: [sidekiq-middleware, sidekiq-job-util]
+deps: [sidekiq-job-util]
 deps-rfc: []
-est-loc: 650
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -23,6 +23,9 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] The file is ported.
-- [ ] The 59 tests of `client_test.rb` are ported under their Ruby names and pass.
 - [ ] The JSON written to Redis has the same keys and value types as Ruby Sidekiq's.
 - [ ] `parity:api` lists no missing member in these files.
+
+## Notes
+
+The upstream tests for this code need the API or Active Job, so they are ported in `sidekiq-client-tests`.

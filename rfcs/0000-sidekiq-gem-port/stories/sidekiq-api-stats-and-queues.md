@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-api
 packages: [sidekiq]
-deps: [sidekiq-job]
+deps: [sidekiq-metrics, sidekiq-active-job-and-rails]
 deps-rfc: []
-est-loc: 550
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -23,5 +23,5 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] Lines 1-589 are ported.
-- [ ] The `api_test.rb` tests for these classes, and the 5 of `api_utils_test.rb`, are ported under their Ruby names and pass.
+- [ ] The `api_test.rb` tests for these classes, the 5 of `api_utils_test.rb` and the 9 of `metrics_test.rb` are ported under their Ruby names and pass.
 - [ ] `Queue#each` and the other iterators are async iterables.

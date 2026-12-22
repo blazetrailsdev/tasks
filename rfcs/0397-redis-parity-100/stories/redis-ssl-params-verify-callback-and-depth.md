@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
-deps: []
+deps: [port-redis-client-and-rebase-redis-on-it]
 deps-rfc: []
 est-loc: 180
 priority: null
@@ -22,7 +22,7 @@ redis-client hands its whole `SSLContext` to the socket (gem 0.24.0 `lib/redis_c
 
 `node:tls` has no option for any of these. `Config#sslContext` in `packages/redis/lib/client.ts` therefore raises `NotImplementedError` for `verifyCallback`, `verifyDepth` and a store with `flags`, `purpose` or `time` (trails#11687). Raising is safe, but Ruby connects.
 
-`StoreContext` in `packages/ruby-compat/lib/openssl.ts` already verifies a chain against a store and honors `flags`, `purpose` and `time`. `tls.connect` with `rejectUnauthorized: false`, then `getPeerCertificate(true)` before the first command is written, gives it the peer chain. `ssl-context-setup-applies-cert-key-ciphers-verify-hostname` (RFC 0348) covers the rest of `_setup` for `Net::HTTP`.
+`StoreContext` in `packages/ruby-compat/lib/openssl.ts` already verifies a chain against a store and honors `flags`, `purpose` and `time`. `tls.connect` with `rejectUnauthorized: false`, then `getPeerCertificate(true)` before the first command is written, gives it the peer chain. `ssl-context-setup-applies-cert-key-ciphers-verify-hostname` (the redis-client gem port RFC) covers the rest of `_setup` for `Net::HTTP`.
 
 ## Acceptance criteria
 

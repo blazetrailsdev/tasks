@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]
-deps: [sidekiq-client]
+deps: [sidekiq-client, sidekiq-test-helper-and-config-tests]
 deps-rfc: []
-est-loc: 600
+est-loc: 450
 priority: null
 pr: null
 claim: null
@@ -23,5 +23,9 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] Both files are ported.
-- [ ] `job_test.rb` (20), `scheduling_test.rb` (3) and `sharding_test.rb` (4) are ported under their Ruby names and pass.
+- [ ] Focused tests enqueue with `perform_async`, `perform_in`, `perform_bulk` and `set`.
 - [ ] `parity:api` lists no missing member in these files.
+
+## Notes
+
+The upstream tests for this code need the API or Active Job, so they are ported in `sidekiq-job-tests`.

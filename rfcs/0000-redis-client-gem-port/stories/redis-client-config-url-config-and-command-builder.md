@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-redis-client-gem-port"
 cluster: redis-client-core
 packages: [redis-client]
-deps: [redis-client-vendor-and-package-skeleton]
+deps: [redis-client-errors-middlewares-circuit-breaker-and-pid-cache]
 deps-rfc: []
 est-loc: 650
 priority: null

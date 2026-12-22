@@ -8,7 +8,7 @@ packages: [redis-client]
 deps:
   [
     redis-client-resp3-and-buffered-io,
-    redis-client-errors-common-and-call,
+    redis-client-common-and-call,
     ruby-compat-unix-socket-and-socket-tcp,
     ssl-context-setup-applies-cert-key-ciphers-verify-hostname,
   ]

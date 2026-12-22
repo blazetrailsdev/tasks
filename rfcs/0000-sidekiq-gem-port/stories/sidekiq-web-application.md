@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-web
 packages: [sidekiq]
-deps: [sidekiq-web-views-and-assets, sidekiq-metrics, sidekiq-job-retry]
+deps: [sidekiq-web-views-and-assets]
 deps-rfc: []
 est-loc: 700
 priority: null

@@ -7,7 +7,7 @@ cluster: sidekiq-core
 packages: [sidekiq]
 deps: [sidekiq-job]
 deps-rfc: []
-est-loc: 150
+est-loc: 100
 priority: null
 pr: null
 claim: null
@@ -23,5 +23,8 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] The file is ported; the pre-7.2 arm is a `PERMANENT` receipt, not a new package.
-- [ ] The 4 tests of `transaction_aware_client_test.rb` are ported under their Ruby names and pass.
 - [ ] `parity:api` lists no missing member in these files.
+
+## Notes
+
+The upstream tests for this code need the API or Active Job, so they are ported in `sidekiq-job-tests`.

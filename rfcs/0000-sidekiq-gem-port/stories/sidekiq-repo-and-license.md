@@ -5,8 +5,8 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
-deps: []
-deps-rfc: ["0000-redis-client-gem-port"]
+deps: [redis-client-first-npm-release]
+deps-rfc: []
 est-loc: 400
 priority: null
 pr: null

@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-These tests need a Sentinel topology (`test/support/sentinel-config`) and sentinel support in the client (`Helper::Sentinel`, the `sentinels:`/`role:` options). The CI lane has a single `redis:7`. Decide between adding a sentinel compose to the lane and porting, or skipping with a documented reason. Sentinel client support may depend on `port-redis-client-and-rebase-redis-on-it` (0373).
+These tests need a Sentinel topology (`test/support/sentinel-config`) and sentinel support in the client (`Helper::Sentinel`, the `sentinels:`/`role:` options). The CI lane has a single `redis:7`. Decide between adding a sentinel compose to the lane and porting, or skipping with a documented reason. Sentinel client support may depend on `port-redis-client-and-rebase-redis-on-it` (the redis-client gem port RFC).
 
 Measured on trails `origin/main` `cecb4e18b0` with `pnpm parity:test --package redis --missing` after a clean `pnpm build`.
 

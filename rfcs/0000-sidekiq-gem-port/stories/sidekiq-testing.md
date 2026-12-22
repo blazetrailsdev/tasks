@@ -1,13 +1,13 @@
 ---
-title: "Port the fake and inline testing modes"
+title: "Port the fake and inline testing modes, and the Active Job tests"
 status: draft
 updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-jobs
 packages: [sidekiq]
-deps: [sidekiq-job]
+deps: [sidekiq-api-sets]
 deps-rfc: []
-est-loc: 500
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -23,6 +23,6 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] The files are ported.
-- [ ] `testing_test.rb` (8), `testing_fake_test.rb` (18) and `testing_inline_test.rb` (4) are ported under their Ruby names and pass.
+- [ ] `testing_test.rb` (8), `testing_fake_test.rb` (18), `testing_inline_test.rb` (4), `active_job_adapter_test.rb` (12) and `rails_test.rb` (3) are ported under their Ruby names and pass.
 - [ ] A block-scoped mode does not leak into code running concurrently.
 - [ ] `parity:api` lists no missing member in these files.

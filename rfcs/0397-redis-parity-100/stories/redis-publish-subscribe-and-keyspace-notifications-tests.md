@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The keyspace-notifications classes are ported and unit-tested (trails#11604, #11617, #11622, #11633). Their server-backed integration tests are not, and neither is pub/sub. This story also takes the one `manager_test.rb` test left out of trails#11622, `test_owned_client_never_runs_the_source_clients_transport_retries` (`manager_test.rb:1098`); `Redis#keyspaceNotifications` now exists for it. `subscribe.rb`'s three missing members (guarded_read, data_ready?, writer_priority_wait) belong to `port-redis-client-and-rebase-redis-on-it` (0373).
+The keyspace-notifications classes are ported and unit-tested (trails#11604, #11617, #11622, #11633). Their server-backed integration tests are not, and neither is pub/sub. This story also takes the one `manager_test.rb` test left out of trails#11622, `test_owned_client_never_runs_the_source_clients_transport_retries` (`manager_test.rb:1098`); `Redis#keyspaceNotifications` now exists for it. `subscribe.rb`'s three missing members (guarded_read, data_ready?, writer_priority_wait) belong to `port-redis-client-and-rebase-redis-on-it` (the redis-client gem port RFC).
 
 Measured on trails `origin/main` `cecb4e18b0` with `pnpm parity:test --package redis --missing` after a clean `pnpm build`.
 

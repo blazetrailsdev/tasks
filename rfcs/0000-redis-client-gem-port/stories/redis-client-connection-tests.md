@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-redis-client-gem-port"
 cluster: redis-client-tests
 packages: [redis-client]
-deps: [redis-client-test-servers-and-ci-lane]
+deps: [redis-client-test-servers-and-ci-lane, redis-client-pipelined-multi-and-pubsub]
 deps-rfc: []
 est-loc: 700
 priority: null

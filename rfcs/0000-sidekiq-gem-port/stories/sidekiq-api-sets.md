@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-api
 packages: [sidekiq]
-deps: [sidekiq-api-stats-and-queues, sidekiq-job-retry]
+deps: [sidekiq-api-stats-and-queues]
 deps-rfc: []
 est-loc: 550
 priority: null
@@ -23,4 +23,4 @@ closed-reason: null
 ## Acceptance criteria
 
 - [ ] Lines 590-985 are ported.
-- [ ] The `api_test.rb` tests for these classes, and the 2 of `dead_set_test.rb`, are ported under their Ruby names and pass.
+- [ ] The `api_test.rb` tests for these classes, and the 3 of `dead_set_test.rb`, are ported under their Ruby names and pass.
