@@ -44,8 +44,12 @@ ports sanitize 7.0.4 to `@blazetrails/sanitize`.
 
 It is a large port: 82 stories, about 37,000 estimated lines. A usable product
 comes much sooner: an app that stores its flags in its database and checks them
-takes 24 of those stories, about 10,800 lines (`flipper-setup-generator` and
-everything it depends on).
+takes 26 of those stories, about 11,600 lines. That is
+`flipper-setup-generator`, `flipper-active-record-adapter-specs` (the database
+adapter's own suite, on all three databases) and everything they depend on.
+Another 12 specs-only stories, about 5,100 lines, port the rest of upstream's
+specs for that code (features, gates, expressions, the engine). With those it is
+38 stories and about 16,700 lines.
 
 ## Motivation
 
@@ -267,7 +271,8 @@ on: `ruby-compat-option-parser-order-and-permute`.
    `flipper-cache-adapters` (the `Memoizer` specs use it), `flipper-middleware`,
    `flipper-instrumentation`, `flipper-engine`,
    `flipper-active-record-generator`, `flipper-setup-generator`, `flipper-cli`,
-   and their specs
+   and their specs. The database adapter counts as usable only once
+   `flipper-active-record-adapter-specs` passes.
 4. **Other adapters** — `flipper-dalli-adapter`, `flipper-redis-adapters`,
    `flipper-pstore-adapter`, `flipper-http-adapter`,
    `flipper-poller-and-poll-adapter`
@@ -318,7 +323,8 @@ These are for the operator, and must be answered before the RFC goes `active`.
    once a day, to show a "new version" badge, and it shows a Flipper Cloud
    advertisement. In trails the badge would advertise Ruby gem releases.
    Recommendation: keep both options, but default `version_check_enabled` to
-   `false`, recorded as a deliberate difference.
+   `false`, recorded as a deliberate difference. `flipper-ui-core` and
+   `flipper-ui-core-specs` carry this.
 5. **What does the HTTP adapter call itself?** Upstream sends
    `client-language: ruby` and the Ruby version to the server, Flipper Cloud
    included. Recommendation: send `typescript` and the Node version, so the

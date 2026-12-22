@@ -19,7 +19,8 @@ closed-reason: null
 ## Context
 
 RFC § Design 9. The files under `ui/public` (Bootstrap 5, Popper, the logo and
-Flipper's own CSS and JS) ship unchanged.
+Flipper's own CSS and JS) ship unchanged. RFC Open question 4 recommends
+turning the version check off by default; upstream has it on.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
@@ -41,6 +42,9 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
+- [ ] `version_check_enabled` defaults to `false`, recorded in
+      `packages/flipper/CLAUDE.md` as a deliberate difference (or `true`, if
+      the operator rules that way on Open question 4).
 - [ ] The files under `ui/public` are byte-identical to upstream and excluded
       from formatting: the layout's `integrity` hashes come from
       `sources.json`.

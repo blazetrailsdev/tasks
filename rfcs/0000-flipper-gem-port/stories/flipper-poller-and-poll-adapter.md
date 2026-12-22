@@ -32,4 +32,6 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] The polling Thread does not keep the process alive.
+- [ ] `spec_helper.rb` calls `Flipper::Poller.reset` before and after each
+      example.
 - [ ] `Flipper.instance` stays synchronous over a `Poll` adapter.

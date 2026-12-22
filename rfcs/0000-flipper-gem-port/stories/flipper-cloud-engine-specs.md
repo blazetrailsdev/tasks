@@ -7,7 +7,7 @@ cluster: flipper-cloud
 packages: ["flipper"]
 deps: ["flipper-cloud-entry", "flipper-engine-specs"]
 deps-rfc: []
-est-loc: 120
+est-loc: 290
 priority: null
 pr: null
 claim: null
@@ -18,10 +18,13 @@ closed-reason: null
 
 ## Context
 
-The engine with a Cloud token from the environment and from credentials.
+Named Cloud instances in the `cloudless` context (webhook paths, collisions,
+credentials), then the engine with a Cloud token from the environment and from
+credentials.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
+- `spec/flipper/engine_spec.rb:355-567`
 - `spec/flipper/engine_spec.rb:610-748`
 
 ## Acceptance criteria

@@ -31,3 +31,5 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
+- [ ] The write-failure example of `failover_spec.rb` (`:92-105`), left out of
+      `flipper-wrapping-adapters`, ported and passing.

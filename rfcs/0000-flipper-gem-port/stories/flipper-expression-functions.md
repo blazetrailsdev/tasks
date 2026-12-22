@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
-deps: ["flipper-package-setup"]
+deps: ["flipper-typecast-serializers-and-sync-version"]
 deps-rfc: []
 est-loc: 660
 priority: null

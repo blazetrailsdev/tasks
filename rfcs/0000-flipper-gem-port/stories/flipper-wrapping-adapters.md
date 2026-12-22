@@ -19,7 +19,11 @@ closed-reason: null
 ## Context
 
 Each `rescue *@errors` must wrap an awaited call, or a rejected promise gets
-past `Failsafe` and `Failover`.
+past `Failsafe` and `Failover`. `failover_spec.rb` raises
+`Redis::ConnectionError` and `Dalli::NetworkError`, so `@blazetrails/redis`
+and `@blazetrails/dalli` are dev dependencies from here on; no server is
+needed. Its write-failure example raises `PStore::Error`
+(`failover_spec.rb:92-105`) and moves to `flipper-pstore-adapter`.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 

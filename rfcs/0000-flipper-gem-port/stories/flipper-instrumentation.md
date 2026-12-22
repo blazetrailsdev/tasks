@@ -34,3 +34,5 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
+- [ ] The `#statsd` examples of `configuration_spec.rb` (`:34-49`) ported and
+      passing.

@@ -39,3 +39,5 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] The pool and timer Threads do not keep the process alive, and `at_exit`
       still posts what is left.
+- [ ] `spec_helper.rb` stubs the telemetry endpoint and calls
+      `Telemetry.reset` before and after each example.

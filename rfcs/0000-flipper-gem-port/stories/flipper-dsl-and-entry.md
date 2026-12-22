@@ -22,7 +22,8 @@ RFC § Design 3, 4 and 5. Upstream's entry file requires the whole gem; here it
 gains each later part (named instances, middleware, poller, engine) in the
 story that ports it. `Flipper.instance` stays synchronous and is stored on
 `Thread.current`. `spec_helpers.rb` starts here; its `build_app` and
-`build_api` arrive with the UI and API.
+`build_api` arrive with the UI and API. The `#statsd` examples of
+`configuration_spec.rb` (`:34-49`) move to `flipper-instrumentation`.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
@@ -36,6 +37,8 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
+- [ ] `spec_helper.rb` resets groups and configuration before each example
+      (`Flipper.unregister_groups`, `Flipper.configuration = nil`).
 - [ ] `Flipper.isEnabled(name, actor)` works on the Memory adapter from a
       plain script.
 - [ ] `if (Flipper.isEnabled("x"))` without `await` is a type error; a type

@@ -32,3 +32,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported by name and passing.
+- [ ] The default-value example for `version_check_enabled`
+      (`configuration_spec.rb:77-79`) expects `false` and keeps its upstream
+      name, with a comment citing the ruling on RFC Open question 4 (or stays
+      as upstream, if the operator keeps the check on).

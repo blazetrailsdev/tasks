@@ -30,3 +30,5 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - [ ] Every file above ported by name and passing.
 - [ ] Examples that assert on state after a `fork` are parked with a
       `PERMANENT-SKIP:` line.
+- [ ] The header example in `submitter_spec.rb` (`:49-50`) expects the
+      `client-language` values ruled on in RFC Open question 5.

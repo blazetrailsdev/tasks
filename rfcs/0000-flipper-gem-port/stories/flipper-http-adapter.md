@@ -35,3 +35,5 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] Tokens and basic-auth passwords never reach `debug_output`.
+- [ ] `client-language` and `client-language-version` follow the ruling on RFC
+      Open question 5 (recommended: `typescript` and the Node version).
