@@ -1,11 +1,11 @@
 ---
-title: "Run parity:api and parity:test from a repository outside trails"
+title: "Every parity command finds its root and config from the repository it runs in"
 status: draft
 updated: 2026-12-22
 rfc: "0000-redis-client-gem-port"
-cluster: sidekiq-prerequisites
+cluster: parity-outside-monorepo
 packages: [parity]
-deps: []
+deps: [parity-vendored-sources-load-from-the-consumer]
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -18,13 +18,20 @@ closed-reason: null
 
 ## Context
 
-The Sidekiq port lives in its own repository, because Sidekiq is LGPL-3.0. That repository needs the same `parity:api`, `parity:test` and lint gates (`@blazetrails/parity/eslint`), but `@blazetrails/parity` is `private: true` and `packages/parity/lib/config.ts` imports `vendor/sources.ts` by a relative path. RFC 0394's `app-migration-trailmap-adopter` covers the published app-parity CLI, not these gem gates.
+The Sidekiq port lives in its own repository, because Sidekiq is LGPL-3.0, and needs the same gates. RFC 0272 taught the config file to describe another repository, and `packages/parity/test/fixtures/parity-config/` compares a fixture gem. The commands still assume trails:
+
+- `bin/parity.js` sets `ROOT` to three directories above `lib/` and `chdir`s there. From `node_modules` that is `node_modules` itself.
+- 19 non-test modules import `../../../../parity.config.js` statically.
+- `lib/output-dir.ts` writes inside the package, and `class-paths.ts` and `staged.ts` keep `constant-residue.json` there. An installed package must not write to itself.
+- Paths such as `packages/<dir>/lib` are spelled out, as in `changed.ts`'s `FOLDER_RE` and `pre-push.ts`'s `COMPARED_RE`. A one-gem repository has `lib/` and `test/` at its root.
+
+RFC 0394's `app-migration-trailmap-adopter` covers the app-parity CLI, not these gem gates. RFC 0285 keeps the existing commands' output fixed until its cutover, so this changes where they look and nothing they print in trails.
 
 ## Acceptance criteria
 
-- [ ] A repository with its own `parity.config.ts`, vendored gem and `packages/`-free layout can run `parity:api` and `parity:test` from an installed package.
-- [ ] The vendored source list comes from that repository, not from trails' `vendor/sources.ts`.
-- [ ] The `@blazetrails/parity/eslint` rules load from the installed package and read the manifests of the repository they run in, through `configureParityPlugin`. The root `eslint/` rules that cover only trails' own packages stay private.
-- [ ] `@blazetrails/parity` is no longer `private`: it has a build, a `files` list and a publishable version, and the release workflow includes it. Its first publication is in `redis-client-first-npm-release`.
-- [ ] A CI test packs the package, installs it in a temporary directory outside the workspace, and runs both commands and the lint rules on a small fixture gem.
-- [ ] No Sidekiq source or fixture is added to the trails repository.
+- [ ] The root is found by walking up from the working directory to `parity.config.ts`, as `findParityConfig` does. No command derives it from the package's own location.
+- [ ] No module imports the root config by relative path; each takes the loaded one.
+- [ ] Generated output and `constant-residue.json` live in the consuming repository, at paths the config names. Trails keeps its current paths.
+- [ ] A repository with `lib/`, `test/` and `parity.config.ts` at its root, and no `packages/`, runs `parity:api`, `parity:test` and every ratchet gate. A command that only makes sense in trails (`pipeline:*`, `stats:sync`, `guards`) says so and exits non-zero.
+- [ ] The rows of trails' `parity/conventions.ts` that describe Ruby in general (hooks, protocol names) are exported for other repositories to use. Rows about a trails package stay in trails.
+- [ ] `pnpm parity:api` and `pnpm parity:test` numbers in trails are unchanged.

@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]
-deps: [sidekiq-repo-and-license]
+deps: [sidekiq-parity-setup-findings]
 deps-rfc: []
 est-loc: 450
 priority: null

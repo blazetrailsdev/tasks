@@ -13,7 +13,7 @@ deps:
     redis-client-connection-tests,
     redis-client-sentinel-tests,
     ruby-compat-handle-interrupt-masks,
-    parity-tooling-runs-outside-the-monorepo,
+    parity-package-publishes-and-matches-the-monorepo,
   ]
 deps-rfc: []
 est-loc: 40

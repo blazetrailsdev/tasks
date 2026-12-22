@@ -11,6 +11,7 @@ packages:
   - ruby-compat
   - browser-runtime
   - parity
+  - scripts
 clusters:
   - redis-client-setup
   - redis-client-core
@@ -19,9 +20,12 @@ clusters:
   - redis-client-tests
   - redis-rebase
   - sidekiq-prerequisites
+  - parity-outside-monorepo
 related-rfcs:
   - "0373-redis"
   - "0397-redis-parity-100"
+  - "0272-parity-package-engine-and-per-package-registers"
+  - "0285-parity-rearchitecture"
 ---
 
 # RFC — `@blazetrails/redis-client`: port redis-client
@@ -67,7 +71,7 @@ Checked on 2026-12-22 against trails `2201c76739`.
 | `Thread.handle_interrupt`                    | runs its block with **no mask**                      | `ruby-compat-handle-interrupt-masks`                         |
 | `UNIXSocket`, `Socket.tcp`, `setsockopt`     | **missing**; only `TCPSocket.open`                   | `ruby-compat-unix-socket-and-socket-tcp`                     |
 | TLS client certificates                      | `SSLContext#_setup` **drops** `cert` and `key`       | `ssl-context-setup-applies-cert-key-ciphers-verify-hostname` |
-| parity gates in a separate repository        | `@blazetrails/parity` is **private to the monorepo** | `parity-tooling-runs-outside-the-monorepo`                   |
+| parity gates in a separate repository        | `@blazetrails/parity` is **private to the monorepo** | the six `parity-` stories, below                             |
 | Unix datagram socket (systemd notifications) | **missing**, and not in Node's standard library      | open question in the Sidekiq RFC                             |
 | after_commit_everywhere (optional)           | missing                                              | none; only used before ActiveRecord 7.2                      |
 | csv, vernier, ratatui_ruby (optional)        | missing                                              | none; those features are out of scope (Sidekiq RFC)          |
@@ -104,6 +108,30 @@ far slower than ioredis.
 `port-redis-client-and-rebase-redis-on-it` moves here from RFC 0373 and keeps
 its id, because receipts and other stories name it. It is now only the rebase;
 the port itself is split into the stories below.
+
+### Parity outside the monorepo
+
+The Sidekiq repository is the first to use `@blazetrails/parity` from outside
+trails, with the same hooks, lint and CI as trails (operator, 2026-12-22). A
+copy of the package run from outside trails on 2026-12-22 failed on all eight
+commands tried, `--help` included.
+
+| Gap                                                                             | Story                                               |
+| ------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 24 modules import trails' `vendor/sources.ts`                                   | `parity-vendored-sources-load-from-the-consumer`    |
+| The root is found from the package's own location; 19 modules import its config | `parity-tooling-runs-outside-the-monorepo`          |
+| The list of gates lives in a trails shell script and `ci.yml`                   | `parity-comparison-stack-runs-as-one-command`       |
+| The hooks call trails' scripts and expect `packages/<dir>/lib`                  | `parity-git-hooks-run-in-any-repository`            |
+| Lint rules that any port needs are in trails' root `eslint/`                    | `parity-port-wide-lint-rules-ship-in-the-plugin`    |
+| The package is private, and nothing shows its numbers are right outside trails  | `parity-package-publishes-and-matches-the-monorepo` |
+
+The last story runs trails' own connection-pool port in both places and requires
+equal numbers. That finds hidden assumptions on an MIT gem with a known answer,
+before Sidekiq depends on the tool, and it stays in trails' CI afterwards.
+
+RFC 0285 is rebuilding the engine and keeps today's commands and output fixed
+until its cutover. These stories change where a command looks, and add one; they
+do not change what any gate reports in trails.
 
 ### Stories this replaces
 
@@ -145,7 +173,13 @@ before it. The rebase story then closes or rewrites each one:
    `ruby-compat-unix-socket-and-socket-tcp`,
    `ssl-context-setup-applies-cert-key-ciphers-verify-hostname`,
    `ruby-compat-handle-interrupt-masks`,
-   `parity-tooling-runs-outside-the-monorepo`.
+   `parity-vendored-sources-load-from-the-consumer`. The other parity stories
+   follow that one, independently of the redis-client work:
+   `parity-tooling-runs-outside-the-monorepo`, then
+   `parity-comparison-stack-runs-as-one-command` and
+   `parity-port-wide-lint-rules-ship-in-the-plugin`, then
+   `parity-git-hooks-run-in-any-repository`, then
+   `parity-package-publishes-and-matches-the-monorepo`.
 2. **Core:** `redis-client-errors-middlewares-circuit-breaker-and-pid-cache`,
    which everything else uses. Then `redis-client-resp3-and-buffered-io` and
    `redis-client-config-url-config-and-command-builder`, then
@@ -161,7 +195,7 @@ before it. The rebase story then closes or rewrites each one:
 6. **Release:** `redis-client-first-npm-release`, which depends on every other
    story here, directly or through another.
 
-The 21 stories are estimated at about 9,600 lines in total.
+The 26 stories are estimated at about 12,100 lines in total.
 
 ## Verification
 
@@ -171,6 +205,7 @@ The 21 stories are estimated at about 9,600 lines in total.
   `port-redis-client-and-rebase-redis-on-it` receipt.
 - The benchmark in the rebase story shows no slowdown over 20% against ioredis,
   or a filed story for each one.
+- connection-pool's parity numbers are the same inside and outside the monorepo.
 - A project outside the monorepo installs the published package and talks to
   Redis.
 
@@ -186,3 +221,5 @@ The 21 stories are estimated at about 9,600 lines in total.
 - 2026-12-22: initial RFC. Takes `port-redis-client-and-rebase-redis-on-it` from
   RFC 0373, and `ruby-compat-handle-interrupt-masks` and
   `ssl-context-setup-applies-cert-key-ciphers-verify-hostname` from RFC 0348.
+- 2026-12-22: split the parity story into six, so the Sidekiq repository gets the
+  same hooks, lint and CI as trails.

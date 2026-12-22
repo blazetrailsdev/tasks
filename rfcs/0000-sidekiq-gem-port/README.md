@@ -19,6 +19,8 @@ clusters:
 related-rfcs:
   - "0169-activejob-package-port"
   - "0196-solid-stack"
+  - "0136-trailmap"
+  - "0332-parity"
 ---
 
 # RFC — `@blazetrails/sidekiq`: port Sidekiq
@@ -60,6 +62,51 @@ story of that RFC.
   notices.
 - Only the open-source gem is ported. Sidekiq Pro and Enterprise are
   commercial, and none of their code or documentation is used as a source.
+
+### Workflow
+
+The repository works as trails does, using the published `@blazetrails/parity`:
+
+- **Local hooks:** pre-commit (lint-staged, `parity staged`), pre-push
+  (`parity pre-push`), and lint of files rewritten by a merge or rebase.
+- **CI:** preflight, typecheck, lint, tests, and the full parity stack, which
+  uploads the artifact trailmap reads.
+- **Nothing is copied from trails.** If something has to be, that is a gap in
+  the parity package.
+
+The repository is also the test of parity outside the monorepo (operator,
+2026-12-22), so what it teaches goes back into parity in three ways:
+
+1. A parity bug is fixed in trails and released, never worked around here, as
+   trailmap does for framework bugs. Its story goes in the `parity` backlog RFC,
+   with a reproduction that contains no Sidekiq code.
+2. `sidekiq-parity-setup-findings` comes before the first port story. It files
+   what the setup found and waits for the fixes that affect this port's numbers.
+3. `sidekiq-tracks-new-trails-releases` runs this repository's CI on every trails
+   release, so a parity change that breaks other repositories is seen at once.
+
+### trailmap and ringo
+
+Both were read on 2026-12-22. PR references (`sidekiq#N`), cleanup and review
+already work for any repository. These do not:
+
+- **ringo sends every RFC it has no route for to trails.** If this RFC became
+  active without a route, workers would commit LGPL code to the MIT repository.
+  Every code story therefore depends on `ringo-routes-sidekiq-stories`, and
+  `ringo-supports-a-second-gated-repository` makes ringo refuse instead.
+- **ringo files every CI fixer in an RFC that routes to trails**, whichever
+  repository is red.
+- **trailmap's stats use the bare PR number as a key**, so syncing `sidekiq#12`
+  would overwrite `trails#12`.
+
+The three operator stories (`sidekiq-repo-and-license` and the two `ringo-`
+stories) start as `blocked` so that no worker picks them up. The four
+`trailmap-` stories are filed in RFC 0136, because ringo picks the repository by
+RFC and that one routes to trailmap:
+`trailmap-lists-the-sidekiq-repository`,
+`trailmap-stats-tables-carry-a-repository`,
+`trailmap-stats-sync-reads-several-repositories` and
+`trailmap-package-pages-read-their-own-repository`.
 
 ### Size
 
@@ -138,32 +185,39 @@ The first three were left out by the operator on 2026-12-22.
 
 1. **Gate:** the `redis-client-gem-port` RFC closes, and the open questions below
    are settled. Then this RFC moves to `active`.
-2. **Core:** `sidekiq-repo-and-license`,
-   `sidekiq-redis-connection-and-client-adapter`,
+2. **Setup:** `sidekiq-repo-and-license`,
+   `ringo-supports-a-second-gated-repository`, `ringo-routes-sidekiq-stories`,
+   `sidekiq-parity-config-hooks-and-lint`, `sidekiq-ci-workflow`,
+   `sidekiq-parity-setup-findings`, `sidekiq-tracks-new-trails-releases`.
+3. **Core:** `sidekiq-redis-connection-and-client-adapter`,
    `sidekiq-logger-ring-buffer-and-deploy`, `sidekiq-middleware`,
    `sidekiq-config-capsule-component`, `sidekiq-test-helper-and-config-tests`,
    `sidekiq-job-util`, `sidekiq-client`, `sidekiq-job`,
    `sidekiq-transactional-client`, `sidekiq-active-job-and-rails`.
-3. **API:** `sidekiq-job-retry`, `sidekiq-metrics`,
+4. **API:** `sidekiq-job-retry`, `sidekiq-metrics`,
    `sidekiq-api-stats-and-queues`, `sidekiq-api-sets`,
    `sidekiq-api-processes-and-work`, `sidekiq-monitor`.
-4. **Tests that need the API:** `sidekiq-client-tests`, `sidekiq-job-tests`,
+5. **Tests that need the API:** `sidekiq-client-tests`, `sidekiq-job-tests`,
    `sidekiq-testing`.
-5. **Server and iterable jobs:** `sidekiq-job-logger-and-exception-handling`,
+6. **Server and iterable jobs:** `sidekiq-job-logger-and-exception-handling`,
    `sidekiq-scheduled`, `sidekiq-job-retry-tests`, `sidekiq-fetch-and-processor`,
    `sidekiq-manager-and-launcher`, `sidekiq-embedded-and-systemd`,
    `sidekiq-iterable-enumerators`, `sidekiq-iterable-job`, `sidekiq-cli`,
    `sidekiq-processor-and-middleware-tests`.
-6. **Web UI:** `sidekiq-web-router-action-and-config`,
+7. **Web UI:** `sidekiq-web-router-action-and-config`,
    `sidekiq-web-helpers-and-locales`, `sidekiq-web-views-and-assets`,
    `sidekiq-web-application`.
-7. **Closeout:** `sidekiq-ruby-interop`, `sidekiq-parity-closeout-and-publish`.
+8. **Closeout:** `sidekiq-ruby-interop`, `sidekiq-parity-closeout-and-publish`.
 
-The 36 stories are estimated at about 18,200 lines in total.
+The 42 stories are estimated at about 19,400 lines in total.
 
 ## Verification
 
 - `parity:api` and `parity:test` read 100% outside the unported files.
+- A commit, a push and a PR that break a gate are each refused, by the same gates
+  as in trails.
+- trailmap's `/packages/sidekiq` shows the numbers CI reports, and trails' stats
+  rows are unchanged by the sync.
 - Ruby Sidekiq 8.1.8 and the port process each other's jobs on one Redis in CI.
 - A trails app with `queueAdapter = "sidekiq"` runs jobs under `npx sidekiq` and
   shows them in the Web UI.
@@ -191,3 +245,4 @@ All of these are settled before this RFC moves to `active`.
 
 - 2026-12-22: initial RFC, with the operator's rulings on the repository, scope
   and gate.
+- 2026-12-22: added the workflow, parity feedback, and trailmap and ringo stories.
