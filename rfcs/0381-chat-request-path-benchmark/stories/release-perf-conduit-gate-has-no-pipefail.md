@@ -1,0 +1,32 @@
+---
+title: "release-perf: conduit's allocation gate cannot fail (no pipefail)"
+status: draft
+updated: 2026-12-22
+rfc: "0381-chat-request-path-benchmark"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`.github/workflows/release-perf.yml`'s `alloc` job runs
+`node new/scripts/bench/paired.mjs perf-out | tee perf-out/paired.json` with no `shell:`. GitHub runs
+that as `/usr/bin/bash -e {0}`, without `pipefail` (run 50685692789's log shows it), so the step takes
+`tee`'s status. `paired.mjs` exits 1 above +3% allocated bytes per request, and the job stays green:
+conduit's release gate has never been able to fail. RFC 0381 leaves conduit's job unchanged, so the
+chat PR did not touch it; the chat job sets `shell: bash`, which turns `pipefail` on.
+
+## Acceptance criteria
+
+- [ ] The operator has agreed to the change, since it alters what conduit's release job reports
+- [ ] The step fails when `paired.mjs` exits non-zero, shown by a dispatch with `MAX_ALLOC_PCT` set below zero
+- [ ] `perf/release-paired.jsonl` is read for past releases whose `failed` list is not empty, and the finding is recorded
