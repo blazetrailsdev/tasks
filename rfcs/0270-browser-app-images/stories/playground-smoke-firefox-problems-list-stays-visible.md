@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-firefox-problems-list-stays-visible"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0270-browser-app-images"
 cluster: null

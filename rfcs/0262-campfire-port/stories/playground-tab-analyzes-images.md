@@ -1,7 +1,7 @@
 ---
 title: "An image uploaded in a playground tab is analyzed, so chat shows its thumbnail"
-status: claimed
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: 7
-pr: null
+pr: trails#11696
 claim: "2026-12-21T22:19:34Z"
 assignee: "playground-firefox-reload-loses-opfs-db"
 blocked-by: null

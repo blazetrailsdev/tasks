@@ -1,7 +1,7 @@
 ---
 title: "chat-seed-under-ten-seconds"
-status: claimed
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 9
 pr: null
-claim: "2026-12-21T22:19:34Z"
-assignee: "playground-firefox-reload-loses-opfs-db"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
