@@ -1,6 +1,6 @@
 ---
 title: "rack-openid integration tests against a TS test OpenID provider"
-status: ready
+status: claimed
 updated: 2026-12-21
 rfc: "0399-omniauth-openid-via-npm"
 cluster: oid-rack
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T23:19:40Z"
+assignee: "rack-openid-integration-tests"
 blocked-by: null
 closed-reason: null
 ---

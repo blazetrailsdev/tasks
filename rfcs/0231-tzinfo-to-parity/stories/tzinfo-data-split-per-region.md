@@ -1,6 +1,6 @@
 ---
 title: "tzinfo: load each zone definition on first use"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11690
 claim: "2026-12-21T22:34:43Z"
 assignee: "tzinfo-data-split-per-region"
 blocked-by: null

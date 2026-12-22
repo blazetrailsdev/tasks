@@ -1,6 +1,6 @@
 ---
 title: "Port Dotenv.load, load!, overwrite, overwrite!, parse and update, with their specs"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-core
@@ -9,7 +9,7 @@ deps: ["dotenv-environment", "dotenv-diff", "ruby-compat-env-update-and-replace"
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11691
 claim: "2026-12-21T22:04:32Z"
 assignee: "dotenv-load-and-overwrite"
 blocked-by: null

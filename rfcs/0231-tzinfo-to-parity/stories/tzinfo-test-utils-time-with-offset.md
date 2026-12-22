@@ -1,6 +1,6 @@
 ---
 title: "Port test_utils.rb's time_with_offset helpers and assert_equal_with_offset_and_timezone_offset"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11690
 claim: "2026-12-21T22:34:43Z"
 assignee: "tzinfo-data-split-per-region"
 blocked-by: null

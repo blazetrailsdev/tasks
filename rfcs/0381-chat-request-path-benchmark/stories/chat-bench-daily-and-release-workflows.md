@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: add chat to the release workflow and drop the daily run"
-status: ready
-updated: 2026-12-20
+status: claimed
+updated: 2026-12-21
 rfc: "0381-chat-request-path-benchmark"
 cluster: cutover
 packages: [examples, scripts]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-21T23:04:34Z"
+assignee: "chat-bench-daily-and-release-workflows"
 blocked-by: null
 closed-reason: null
 ---

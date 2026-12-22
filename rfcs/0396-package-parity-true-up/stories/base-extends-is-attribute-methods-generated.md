@@ -1,6 +1,6 @@
 ---
 title: "Extend isAttributeMethodsGenerated onto Base (attribute_methods_generated?)"
-status: claimed
+status: in-progress
 updated: 2026-12-21
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
+pr: trails#11692
 claim: "2026-12-21T22:49:35Z"
 assignee: "mysql2-gem-port-on-npm-mysql2-3-26"
 blocked-by: null
