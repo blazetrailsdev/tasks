@@ -2,7 +2,7 @@
 title: "ringo-release-pushes-without-admin-bypass"
 status: blocked
 updated: 2026-12-17
-rfc: "0378-release-experience"
+rfc: "0136-trailmap"
 cluster: null
 packages: []
 deps: []
