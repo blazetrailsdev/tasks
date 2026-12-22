@@ -45,6 +45,7 @@ import { rehome } from "./rehome.js";
 import { rfcStatusSet } from "./rfc-status.js";
 import { setDeps } from "./set-deps.js";
 import { normalizePrRef, PR_REF_USAGE } from "./pr-ref.js";
+import { trailsCitationReport } from "./trails-citations.js";
 import type { StoryStatus } from "./models/index.js";
 import { Story } from "./models/index.js";
 
@@ -72,6 +73,7 @@ Mutate:
   record-spawn --rfc R --source S [--pane P]      (RFC-scoped, e.g. a refine)
   block <id> <reason|--reason R>
   close <id> <reason|--reason R>
+                                   (done and close list, on stderr, where trails still names the story)
   status-set <id...> <status> [--from STATUS]   (the last positional is the status;
                                    --from refuses the batch unless every id is in STATUS)
   priority <id> <n|clear>
@@ -182,6 +184,8 @@ async function main(): Promise<number> {
   await connect();
   await checkPendingMigrations();
   const json = flags.json === true;
+  // Runs beside the mutation and its publish, so the search adds little time.
+  let citations: Promise<string> | null = null;
 
   switch (cmd) {
     case "ready": {
@@ -370,6 +374,7 @@ async function main(): Promise<number> {
         return 1;
       }
       if (cmd === "in-progress" && pr === null) return usage();
+      if (cmd === "done") citations = trailsCitationReport(ids);
       await markTracking(ids, cmd, pr, str(flags, "actor"));
       break;
     }
@@ -394,6 +399,7 @@ async function main(): Promise<number> {
       const id = pos[0];
       const reason = str(flags, "reason") ?? (pos.length > 1 ? pos.slice(1).join(" ") : null);
       if (!id || !reason) return usage();
+      if (cmd === "close") citations = trailsCitationReport([id]);
       await (cmd === "block" ? block(id, reason) : close(id, reason));
       break;
     }
@@ -509,6 +515,8 @@ async function main(): Promise<number> {
 
   // Every mutation republishes the read-models btwhooks consumes.
   await publishReadModels();
+  const report = await citations;
+  if (report) console.error(report);
   return 0;
 }
 
