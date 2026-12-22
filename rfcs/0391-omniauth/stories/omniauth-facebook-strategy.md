@@ -5,7 +5,8 @@ updated: 2026-12-21
 rfc: "0391-omniauth"
 cluster: null
 packages: []
-deps: []
+deps:
+  - omniauth-oauth2-strategy
 deps-rfc: []
 est-loc: null
 priority: null
@@ -31,10 +32,10 @@ without the strategies `StrategyNotFound` is raised at boot.
 
 omniauth-facebook builds on omniauth-oauth2 (and the oauth2 gem).
 
-**Parked:** this story waits until the operator rules on porting
-`omniauth-oauth2` and `oauth2`. It has no deps or est-loc until then, because
-those stories do not exist yet. When the ruling is made, file them and add
-them to `deps`.
+Both are ported by the `omniauth-oauth2-gem-port` RFC, and this story depends on its
+`omniauth-oauth2-strategy`. The omniauth-facebook 11.0.0 gem ships its tests: 243
+library lines and 698 test lines, so measure it against the LOC ceiling and split it
+if needed.
 
 ## Acceptance criteria
 
