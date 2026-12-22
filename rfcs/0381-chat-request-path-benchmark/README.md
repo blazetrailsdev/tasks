@@ -3,7 +3,7 @@ rfc: "0381-chat-request-path-benchmark"
 title: "Benchmark the chat app beside conduit"
 status: active
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-22
 owner: "@deanmarano"
 packages:
   - "examples"
@@ -139,3 +139,20 @@ RFC that follows `chat-bench-first-profile`, since no figure exists yet.
   does not remove or alter the conduit benchmark; `retire-conduit-bench-harness`
   is closed. Performance runs on releases only: the daily run is removed for
   both benches
+- 2026-12-22: the first profile (`chat-bench-first-profile`). One c7i.4xlarge boot,
+  trails `fd602ef16f` beside Campfire on the Solid stack, two rounds of each pass.
+  Plain, 25 users: web CPU per request 143 and 155 ms against 79 and 72 ms (1.97×),
+  p95 7.1 and 7.1 s against 4.5 and 3.8 s. Cable, 100 sockets: web CPU per delivery
+  805 and 788 µs against 641 and 614 µs (1.27×), delivery p95 156 and 135 ms against
+  173 and 171 ms, memory per socket 195 and 193 KB against 415 and 450 KB.
+  CPU by package: `ruby-compat` 19.8%, `sqlite3` 14.6%, `activesupport` 9.2%,
+  `activerecord` 8.3%, `node:internal` 8.2%, `actionview` 6.7%, `nokogiri` 5.4%,
+  garbage collection 5.1%, `actionpack` 4.6%, the app 3.3%, `i18n` 2.0%.
+  Top self-time functions: SQLite's first row 9.3%, later rows 3.2%, zlib 2.3%,
+  microtasks 1.7%, `prepareStatement` 1.1%, `Hmac` 1.0%, `rbObjDup` 1.0%.
+  Allocation, 51 MB per request: `ruby-compat` 28.4%, `actionview` 8.7%,
+  `activesupport` 8.1%, `nokogiri` 6.8%, `activerecord` 5.1%; top functions
+  `packUnpackInternal` 12.5%, iterator `next` 3.6%, `isBlank` 3.1%, `join` 2.8%,
+  `rbObjDup` 2.0%.
+  Each framework site over 1% has a story, or its reason for staying, in the
+  `chat-request-path-cost` RFC, which also proposes chat's targets
