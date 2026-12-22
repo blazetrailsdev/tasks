@@ -1,6 +1,6 @@
 ---
 title: "Chat bench: add chat to the release workflow and drop the daily run"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: cutover

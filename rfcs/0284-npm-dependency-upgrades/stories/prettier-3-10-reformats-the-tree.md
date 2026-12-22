@@ -1,6 +1,6 @@
 ---
 title: "Bump prettier to 3.10 and reformat the tree in one mechanical commit"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: toolchain

@@ -1,6 +1,6 @@
 ---
 title: "Plan upgrade automation for npm dependencies and upstream Ruby sources"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation

@@ -1,7 +1,7 @@
 ---
 title: "dalli: add append/prepend/gat over memjs and port the basic-operations integration tests"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 260
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T06:10:51Z"
+assignee: "dalli-client-append-prepend-gat-over-memjs"
 blocked-by: null
 closed-reason: null
 ---
