@@ -1,0 +1,30 @@
+---
+title: "flipper: port the Cloud and webhook middleware specs"
+status: draft
+updated: 2026-12-22
+rfc: "0000-flipper-gem-port"
+cluster: flipper-cloud
+packages: ["flipper"]
+deps: ["flipper-cloud-entry"]
+deps-rfc: []
+est-loc: 540
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Specs only.
+
+Upstream files, in `vendor/flipper/v1.5.1/`:
+
+- `spec/flipper/cloud_spec.rb` (268 lines, 19 examples)
+- `spec/flipper/cloud/middleware_spec.rb` (385 lines, 16 examples)
+
+## Acceptance criteria
+
+- [ ] Every file above ported by name and passing.

@@ -1,0 +1,31 @@
+---
+title: "ruby-compat: port PStore"
+status: draft
+updated: 2026-12-22
+rfc: "0000-flipper-gem-port"
+cluster: flipper-setup
+packages: ["ruby-compat"]
+deps: []
+deps-rfc: []
+est-loc: 450
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`Flipper::Adapters::PStore` is built on Ruby's `pstore`, which ruby-compat
+does not have. Source: `vendor/ruby/v3.3.11/lib/pstore.rb` (736 lines, mostly
+documentation). `Marshal` and `File` are already ported.
+
+## Acceptance criteria
+
+- [ ] `PStore` ported: `transaction` (read-only and read-write), `[]`, `[]=`,
+      `fetch`, `delete`, `key?`, `keys`, `commit`, `abort`, `ultra_safe`.
+- [ ] The 13 tests in `vendor/ruby/v3.3.11/test/test_pstore.rb` ported by
+      name; any that needs a second process's heap is parked with a
+      `PERMANENT-SKIP:` line.

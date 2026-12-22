@@ -1,0 +1,29 @@
+---
+title: "flipper: port the CLI specs"
+status: draft
+updated: 2026-12-22
+rfc: "0000-flipper-gem-port"
+cluster: flipper-app
+packages: ["flipper"]
+deps: ["flipper-cli"]
+deps-rfc: []
+est-loc: 320
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Specs only; the `cloud` examples move to `flipper-cloud-migrate`.
+
+Upstream files, in `vendor/flipper/v1.5.1/`:
+
+- `spec/flipper/cli_spec.rb` (396 lines, 63 examples)
+
+## Acceptance criteria
+
+- [ ] Every file above ported by name and passing.
