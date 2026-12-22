@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-ui
 packages: ["flipper"]
-deps: ["flipper-ui-features"]
+deps: ["flipper-ui-feature-page"]
 deps-rfc: []
-est-loc: 530
+est-loc: 540
 priority: null
 pr: null
 claim: null
@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-Specs only.
+Specs only. Some examples open a single feature's page, so this follows it.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
@@ -26,6 +26,8 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `spec/flipper/ui/configuration_spec.rb` (229 lines, 37 examples)
 - `spec/flipper/ui/action_spec.rb` (96 lines, 7 examples)
 - `spec/flipper/ui/decorators/feature_spec.rb` (74 lines, 8 examples)
+- `spec/support/actor_names.yml` (1 lines)
+- `spec/support/descriptions.yml` (1 lines)
 
 ## Acceptance criteria
 

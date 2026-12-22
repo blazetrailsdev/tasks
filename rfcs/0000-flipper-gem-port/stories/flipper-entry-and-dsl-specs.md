@@ -19,7 +19,8 @@ closed-reason: null
 ## Context
 
 Specs only, with the `a DSL feature` shared examples from
-`spec/spec_helper.rb`.
+`spec/spec_helper.rb`. The one example that builds a Cloud configuration
+(`flipper_spec.rb:258`) moves to `flipper-cloud-entry`.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 

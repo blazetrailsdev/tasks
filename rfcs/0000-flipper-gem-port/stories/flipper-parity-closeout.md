@@ -26,7 +26,6 @@ deps:
     "flipper-active-record-adapter-specs",
     "flipper-dalli-adapter",
     "flipper-redis-adapters",
-    "flipper-pstore-adapter",
     "flipper-http-adapter-specs",
     "flipper-poller-specs",
     "flipper-setup-generator",

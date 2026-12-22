@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]
-deps: ["flipper-shared-adapter-tests", "ruby-compat-pstore"]
+deps: ["flipper-wrapping-adapters", "ruby-compat-pstore"]
 deps-rfc: []
-est-loc: 210
+est-loc: 280
 priority: null
 pr: null
 claim: null
@@ -18,12 +18,14 @@ closed-reason: null
 
 ## Context
 
-On ruby-compat's `PStore`.
+On ruby-compat's `PStore`. `adapter_builder_spec.rb` is here because it builds
+a PStore adapter.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
 - `lib/flipper/adapters/pstore.rb` (240 lines)
 - `spec/flipper/adapters/pstore_spec.rb` (17 lines, 40 examples)
+- `spec/flipper/adapter_builder_spec.rb` (88 lines, 7 examples)
 - `test/adapters/pstore_test.rb` (17 lines)
 
 ## Acceptance criteria

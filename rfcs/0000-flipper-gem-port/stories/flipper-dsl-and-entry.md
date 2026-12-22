@@ -7,7 +7,7 @@ cluster: flipper-core
 packages: ["flipper"]
 deps: ["flipper-feature", "ruby-compat-gaps-for-flipper"]
 deps-rfc: []
-est-loc: 590
+est-loc: 620
 priority: null
 pr: null
 claim: null
@@ -18,8 +18,11 @@ closed-reason: null
 
 ## Context
 
-RFC § Design 3, 4 and 5. Named instances land in `flipper-named-instances`.
-`Flipper.instance` stays synchronous and is stored on `Thread.current`.
+RFC § Design 3, 4 and 5. Upstream's entry file requires the whole gem; here it
+gains each later part (named instances, middleware, poller, engine) in the
+story that ports it. `Flipper.instance` stays synchronous and is stored on
+`Thread.current`. `spec_helpers.rb` starts here; its `build_app` and
+`build_api` arrive with the UI and API.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
@@ -28,7 +31,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `lib/flipper/configuration.rb` (162 lines)
 - `lib/flipper/adapter_builder.rb` (55 lines)
 - `spec/flipper/configuration_spec.rb` (50 lines, 6 examples)
-- `spec/flipper/adapter_builder_spec.rb` (88 lines, 7 examples)
+- `spec/support/spec_helpers.rb` (133 lines)
 
 ## Acceptance criteria
 

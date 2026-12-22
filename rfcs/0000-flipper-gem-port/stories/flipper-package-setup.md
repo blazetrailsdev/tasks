@@ -32,6 +32,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `lib/flipper/instrumenters/noop.rb` (9 lines)
 - `spec/flipper/instrumenters/memory_spec.rb` (43 lines, 3 examples)
 - `spec/flipper/instrumenters/noop_spec.rb` (27 lines, 3 examples)
+- `spec/support/fail_on_output.rb` (8 lines)
 
 ## Acceptance criteria
 

@@ -20,8 +20,9 @@ closed-reason: null
 
 RFC § Design 3 and 4: every adapter method is async, Memory's included, so all
 adapters have one shape. `sync_version=` becomes `setSyncVersion`. `Strict` is
-here because `Feature#add` calls `Strict.adding`. `Adapter#import` uses the
-synchronizer, which lands in `flipper-sync-adapter`.
+here because `Feature#add` calls `Strict.adding`. Two calls reach forward: the
+default `Adapter#get_all` builds `Feature` objects (`flipper-feature`), and
+`Adapter#import` uses the synchronizer (`flipper-sync-adapter`).
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 

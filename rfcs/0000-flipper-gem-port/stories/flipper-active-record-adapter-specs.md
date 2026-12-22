@@ -5,12 +5,7 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]
-deps:
-  [
-    "flipper-active-record-adapter",
-    "flipper-active-record-generator",
-    "flipper-memory-adapter-specs",
-  ]
+deps: ["flipper-active-record-generator", "flipper-memory-adapter-specs", "flipper-sync-adapter"]
 deps-rfc: []
 est-loc: 510
 priority: null

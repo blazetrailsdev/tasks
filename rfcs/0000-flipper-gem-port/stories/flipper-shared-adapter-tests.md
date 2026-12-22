@@ -7,7 +7,7 @@ cluster: flipper-core
 packages: ["flipper"]
 deps: ["flipper-dsl-and-entry"]
 deps-rfc: []
-est-loc: 600
+est-loc: 610
 priority: null
 pr: null
 claim: null
@@ -26,6 +26,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `lib/flipper/spec/shared_adapter_specs.rb` (403 lines)
 - `lib/flipper/test/shared_adapter_test.rb` (348 lines)
 - `test/adapters/memory_test.rb` (9 lines)
+- `test/test_helper.rb` (7 lines)
 
 ## Acceptance criteria
 

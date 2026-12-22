@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-app
 packages: ["flipper"]
-deps: ["flipper-entry-and-dsl-specs"]
+deps: ["flipper-entry-and-dsl-specs", "flipper-sync-adapter", "flipper-cache-adapters"]
 deps-rfc: []
 est-loc: 590
 priority: null

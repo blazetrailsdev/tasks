@@ -7,7 +7,7 @@ cluster: flipper-ui
 packages: ["flipper"]
 deps: ["flipper-ui-core", "flipper-sync-adapter"]
 deps-rfc: []
-est-loc: 600
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -40,6 +40,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `spec/flipper/ui/actions/home_spec.rb` (14 lines, 1 example)
 - `spec/flipper/ui/actions/import_spec.rb` (110 lines, 7 examples)
 - `spec/flipper/ui/actions/settings_spec.rb` (43 lines, 6 examples)
+- `spec/fixtures/flipper_pstore_1679087600.json` (46 lines)
 
 ## Acceptance criteria
 

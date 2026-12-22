@@ -5,9 +5,9 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]
-deps: ["flipper-http-adapter", "flipper-api-features"]
+deps: ["flipper-http-adapter", "flipper-api-gates", "flipper-pstore-adapter"]
 deps-rfc: []
-est-loc: 560
+est-loc: 590
 priority: null
 pr: null
 claim: null
@@ -24,6 +24,7 @@ this follows the API actions.
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
 - `spec/flipper/adapters/http_spec.rb` (692 lines, 104 examples)
+- `spec/fixtures/feature.json` (31 lines)
 
 ## Acceptance criteria
 

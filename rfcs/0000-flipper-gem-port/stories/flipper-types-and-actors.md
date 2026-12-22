@@ -7,7 +7,7 @@ cluster: flipper-core
 packages: ["flipper"]
 deps: ["flipper-typecast-serializers-and-sync-version"]
 deps-rfc: []
-est-loc: 400
+est-loc: 490
 priority: null
 pr: null
 claim: null
@@ -20,7 +20,9 @@ closed-reason: null
 
 RFC § Design 5 and 8. `Types::Actor` overrides `respond_to?` and defines
 `method_missing`, so it is a Proxy on the prototype chain with `isRespondTo`.
-`Types::Group` reads the block's arity.
+`Types::Group` reads the block's arity. `spec/spec_helper.rb` starts here with
+its `a percentage` examples and per-example reset; its requires and resets for
+the adapters, API, UI and Cloud are added by the stories that port them.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
@@ -41,6 +43,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `spec/flipper/types/percentage_of_actors_spec.rb` (5 lines, 5 examples)
 - `spec/flipper/types/percentage_of_time_spec.rb` (5 lines, 5 examples)
 - `spec/flipper/types/percentage_spec.rb` (46 lines, 12 examples)
+- `spec/spec_helper.rb` (114 lines)
 
 ## Acceptance criteria
 

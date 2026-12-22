@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
-deps: ["flipper-shared-adapter-tests"]
+deps: ["flipper-guard-adapters"]
 deps-rfc: []
 est-loc: 520
 priority: null

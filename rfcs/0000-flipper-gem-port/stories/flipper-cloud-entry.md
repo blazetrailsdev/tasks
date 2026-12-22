@@ -19,7 +19,8 @@ closed-reason: null
 ## Context
 
 Turns on the Cloud branches left out of `NamedConfiguration` and the engine.
-`Cloud::DSL` is a `SimpleDelegator`, which ruby-compat has.
+`Cloud::DSL` is a `SimpleDelegator`, which ruby-compat has. `Cloud.migrate`
+and `Cloud.push` land in `flipper-cloud-migrate`.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
@@ -37,6 +38,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] Webhook signatures are compared in constant time and expire after
       `signature_tolerance`.
-- [ ] The Cloud examples of `named_instances_spec.rb` ported and passing.
+- [ ] The Cloud examples of `flipper_spec.rb`, `named_instances_spec.rb` and
+      `test_help_spec.rb` ported and passing.
 - [ ] The webhook route mounts only when both the token and the sync secret
       are set.

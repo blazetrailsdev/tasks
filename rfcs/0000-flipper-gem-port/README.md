@@ -20,6 +20,10 @@ clusters:
   - flipper-ui
   - flipper-cloud
   - flipper-close
+related-rfcs:
+  - "0199-nokogiri-html-sanitizer-parity"
+  - "0315-html-sanitizer"
+  - "0348-ruby-compat"
 ---
 
 # RFC — `@blazetrails/flipper`: port the flipper gem
@@ -38,9 +42,10 @@ the web UI, the JSON API and the Flipper Cloud client.
 The UI needs the `sanitize` gem, which trails does not have, so this RFC also
 ports sanitize 7.0.4 to `@blazetrails/sanitize`.
 
-It is a large port: 81 stories, about 36,000 estimated lines. The order puts a
-usable product first: after phase 3 of the [Rollout](#rollout), an app can store
-flags in its database and check them.
+It is a large port: 82 stories, about 37,000 estimated lines. A usable product
+comes much sooner: an app that stores its flags in its database and checks them
+takes 24 of those stories, about 10,800 lines (`flipper-setup-generator` and
+everything it depends on).
 
 ## Motivation
 
@@ -218,6 +223,8 @@ HTML, so sanitize is ported and not approximated. Version 7.0.4 requires
 `PStore`, `Concurrent::Map#put_if_absent`, a writable
 `TimerTask#execution_interval`, `RUBY_PATCHLEVEL` and `RUBY_RELEASE_DATE`.
 `ruby-compat-pstore` and `ruby-compat-gaps-for-flipper` cover them.
+`OptionParser` also lacks `order` and `permute`, which the command line is built
+on: `ruby-compat-option-parser-order-and-permute`.
 
 ## Non-goals
 
@@ -248,23 +255,33 @@ HTML, so sanitize is ported and not approximated. Version 7.0.4 requires
 
 ## Rollout
 
-1. **Setup** — `vendor-flipper-source`, `flipper-package-setup`,
-   `ruby-compat-gaps-for-flipper`, `ruby-compat-pstore`
-2. **Core** — the `flipper-core` cluster, in the order values and expressions,
-   gates, Memory adapter, `Feature`, entry module. Its spec stories can run in
-   parallel once `flipper-dsl-and-entry` lands.
+1. **Setup** — `vendor-flipper-source`, `flipper-package-setup` and
+   `ruby-compat-gaps-for-flipper`. `ruby-compat-pstore` and
+   `ruby-compat-option-parser-order-and-permute` can wait for phase 4 and the
+   command line.
+2. **Core** — the `flipper-core` cluster: values and expressions, gates, the
+   Memory adapter, `Feature`, the entry module, the shared adapter tests, then
+   the wrapping, guard and sync adapters and named instances. Most of its spec
+   stories can run in parallel once `flipper-dsl-and-entry` lands.
 3. **Usable in an app** — `flipper-active-record-adapter`,
-   `flipper-middleware`, `flipper-instrumentation`, `flipper-engine`,
+   `flipper-cache-adapters` (the `Memoizer` specs use it), `flipper-middleware`,
+   `flipper-instrumentation`, `flipper-engine`,
    `flipper-active-record-generator`, `flipper-setup-generator`, `flipper-cli`,
    and their specs
-4. **Other adapters** — caches, Dalli, Redis, PStore, HTTP, polling
-5. **API** — the `flipper-api` cluster
+4. **Other adapters** — `flipper-dalli-adapter`, `flipper-redis-adapters`,
+   `flipper-pstore-adapter`, `flipper-http-adapter`,
+   `flipper-poller-and-poll-adapter`
+5. **API** — the `flipper-api` cluster, then `flipper-http-adapter-specs`,
+   which run the adapter against it
 6. **sanitize, then UI** — the `flipper-sanitize` and `flipper-ui` clusters
-7. **Cloud** — the `flipper-cloud` cluster
+7. **Cloud** — the `flipper-cloud` cluster, after phase 4's HTTP and polling
+   adapters. `flipper-cloud-migrate` also needs the UI and the command line.
 8. **Close** — `flipper-parity-closeout`
 
-Phases 4 to 6 do not wait for each other, except that
-`flipper-http-adapter-specs` needs the API.
+Phases 4, 5 and 6 can run side by side after phase 2 and `flipper-middleware`.
+
+Upstream's files `require` each other in circles, so some stories leave a branch
+for a later one, mostly the Cloud branches. Each says which story completes it.
 
 ## Verification
 

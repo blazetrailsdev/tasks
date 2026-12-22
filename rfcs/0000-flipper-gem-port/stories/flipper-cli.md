@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-app
 packages: ["flipper"]
-deps: ["flipper-engine"]
+deps: ["flipper-engine", "ruby-compat-option-parser-order-and-permute"]
 deps-rfc: []
 est-loc: 430
 priority: null

@@ -23,6 +23,7 @@ Specs only; the `cloud` examples move to `flipper-cloud-migrate`.
 Upstream files, in `vendor/flipper/v1.5.1/`:
 
 - `spec/flipper/cli_spec.rb` (396 lines, 63 examples)
+- `spec/fixtures/environment.rb` (1 lines)
 
 ## Acceptance criteria
 

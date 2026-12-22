@@ -5,7 +5,7 @@ updated: 2026-12-22
 rfc: "0000-flipper-gem-port"
 cluster: flipper-cloud
 packages: ["flipper"]
-deps: ["flipper-cloud-telemetry"]
+deps: ["flipper-cloud-configuration"]
 deps-rfc: []
 est-loc: 370
 priority: null
