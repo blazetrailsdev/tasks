@@ -53,6 +53,12 @@ describe("trailsCitationReport", () => {
     expect(await trailsCitationReport(["cited-nowhere-at-all"], trails)).toBe("");
   });
 
+  it("reads an id with regexp characters literally", async () => {
+    const report = await trailsCitationReport(["const a = 1;", "missingRailsCall ("], trails);
+    expect(report).toContain("  packages/a/x.ts:1");
+    expect(await trailsCitationReport(["("], trails)).toBe("");
+  });
+
   it("says it could not search without a checkout, or without origin/main", async () => {
     expect(await trailsCitationReport(["port-the-thing"], null)).toContain("no trails checkout");
     const bare = join(tmp, "no-ref");

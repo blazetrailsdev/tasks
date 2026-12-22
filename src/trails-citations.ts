@@ -50,7 +50,8 @@ export async function trailsCitationReport(
     return `warning: could not search trails at ${dir} for citations: ${why}`;
   }
   // An id can be part of a longer one, so match it whole.
-  const whole = new RegExp(`(?<![a-z0-9-])(?:${ids.join("|")})(?![a-z0-9-])`);
+  const escaped = ids.map((id) => id.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&"));
+  const whole = new RegExp(`(?<![a-z0-9-])(?:${escaped.join("|")})(?![a-z0-9-])`);
   const places = out.split("\n").flatMap((l) => {
     const match = /^origin\/main:(.+?):(\d+):(.*)$/.exec(l);
     return match && whole.test(match[3]) ? [`  ${match[1]}:${match[2]}`] : [];
