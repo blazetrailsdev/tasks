@@ -1,6 +1,6 @@
 ---
 title: "An image uploaded in a playground tab is analyzed, so chat shows its thumbnail"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null

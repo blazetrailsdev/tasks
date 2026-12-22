@@ -1,7 +1,7 @@
 ---
 title: "Make the mysql2 port and adapter work on npm mysql2 3.26"
-status: in-progress
-updated: 2026-12-21
+status: done
+updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: runtime-libs
 packages: ["mysql2", "activerecord"]

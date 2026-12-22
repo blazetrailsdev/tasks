@@ -1,7 +1,7 @@
 ---
 title: "Port test_utils.rb's time_with_offset helpers and assert_equal_with_offset_and_timezone_offset"
-status: in-progress
-updated: 2026-12-21
+status: done
+updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []

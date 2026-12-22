@@ -1,7 +1,7 @@
 ---
 title: "tzinfo: record the zoneinfo reader files as permanently unported"
-status: in-progress
-updated: 2026-12-21
+status: done
+updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []

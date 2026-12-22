@@ -1,7 +1,7 @@
 ---
 title: "Port the TimestampWithOffset members of TimezoneTransition and TimezonePeriod"
-status: in-progress
-updated: 2026-12-21
+status: done
+updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:

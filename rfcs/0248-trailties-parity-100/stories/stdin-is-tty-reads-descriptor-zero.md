@@ -1,7 +1,7 @@
 ---
 title: "stdin-is-tty-reads-descriptor-zero"
-status: in-progress
-updated: 2026-12-21
+status: done
+updated: 2026-12-22
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

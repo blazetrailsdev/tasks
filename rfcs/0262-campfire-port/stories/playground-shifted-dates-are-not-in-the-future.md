@@ -1,6 +1,6 @@
 ---
 title: "playground-shifted-dates-are-not-in-the-future"
-status: ready
+status: draft
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null

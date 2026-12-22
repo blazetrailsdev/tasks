@@ -1,7 +1,7 @@
 ---
 title: "redis: port ssl_params and a TLS RedisMock for ssl_test"
-status: in-progress
-updated: 2026-12-21
+status: done
+updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []

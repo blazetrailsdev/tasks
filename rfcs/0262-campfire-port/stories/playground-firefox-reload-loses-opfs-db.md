@@ -1,6 +1,6 @@
 ---
 title: "playground-firefox-reload-loses-opfs-db"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null
