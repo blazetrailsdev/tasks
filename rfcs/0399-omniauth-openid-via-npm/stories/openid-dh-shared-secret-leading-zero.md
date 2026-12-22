@@ -1,6 +1,6 @@
 ---
 title: "OpenID DH association derives the wrong MAC key when the shared secret has a leading zero byte"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0399-omniauth-openid-via-npm"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Vendor devise-i18n v1.12.1 as a vendor source"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-setup
 packages: ["devise-i18n"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11728
+claim: "2026-12-22T22:38:36Z"
+assignee: "vendor-devise-i18n-source"
 blocked-by: null
 closed-reason: null
 ---

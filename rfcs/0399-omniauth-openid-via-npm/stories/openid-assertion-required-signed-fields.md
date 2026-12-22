@@ -1,6 +1,6 @@
 ---
 title: "Refuse an OpenID assertion whose required fields are missing or unsigned"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0399-omniauth-openid-via-npm"
 cluster: null

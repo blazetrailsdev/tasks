@@ -1,9 +1,9 @@
 ---
 rfc: "0399-omniauth-openid-via-npm"
 title: "@blazetrails/omniauth-openid: port omniauth-openid and rack-openid over the npm openid package, which stands in for ruby-openid"
-status: active
+status: closed
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-22
 owner: "@deanmarano"
 packages:
   - omniauth-openid

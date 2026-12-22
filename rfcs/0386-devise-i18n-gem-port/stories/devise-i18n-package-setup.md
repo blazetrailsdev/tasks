@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/devise-i18n, registered and parity-enrolled"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-setup
 packages: ["devise-i18n"]
@@ -9,9 +9,9 @@ deps: ["vendor-devise-i18n-source"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11728
+claim: "2026-12-22T22:38:38Z"
+assignee: "devise-i18n-package-setup"
 blocked-by: null
 closed-reason: null
 ---

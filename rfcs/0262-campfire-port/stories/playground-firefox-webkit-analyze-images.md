@@ -1,6 +1,6 @@
 ---
 title: "playground-firefox-webkit-analyze-images"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null

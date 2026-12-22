@@ -1,6 +1,6 @@
 ---
 title: "Share app: a failed guest sign-in is retried on the guest's next request"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "devise-i18n: port DeviseI18n::Engine and the 14 translated views"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-views
 packages: ["devise-i18n"]
@@ -9,9 +9,9 @@ deps: ["devise-i18n-package-setup"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11728
+claim: "2026-12-22T22:38:43Z"
+assignee: "devise-i18n-engine-views-and-helper"
 blocked-by: null
 closed-reason: null
 ---

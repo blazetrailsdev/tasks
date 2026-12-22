@@ -1,7 +1,7 @@
 ---
 title: "devise-i18n: parity close-out and permanent rows"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-22
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-tests
 packages: ["devise-i18n"]
@@ -9,9 +9,9 @@ deps: ["devise-i18n-specs", "devise-i18n-generators"]
 deps-rfc: ["0273-devise-gem-port"]
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11728
+claim: "2026-12-22T22:38:53Z"
+assignee: "devise-i18n-parity-closeout"
 blocked-by: null
 closed-reason: null
 ---
