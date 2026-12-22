@@ -36,6 +36,7 @@ packages:
   - "activejob"
 clusters:
   - "website-docs"
+  - "ringo-runner"
 priority: 7
 ---
 

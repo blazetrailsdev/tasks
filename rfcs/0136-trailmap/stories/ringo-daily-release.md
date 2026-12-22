@@ -2,7 +2,7 @@
 title: "ringo starts a trails release every day at 18:00 America/New_York"
 status: blocked
 updated: 2026-12-16
-rfc: "0378-release-experience"
+rfc: "0136-trailmap"
 cluster: ringo-runner
 packages: [scripts]
 deps: [ringo-release-red-checks-spawn-an-agent, ringo-release-posts-operator-events]
