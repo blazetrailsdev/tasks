@@ -1,6 +1,6 @@
 ---
 title: "trailties-test-railties-engine-rest"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11700
 claim: "2026-12-22T03:44:33Z"
 assignee: "trailties-test-plugin-test-runner-and-engine"
 blocked-by: null

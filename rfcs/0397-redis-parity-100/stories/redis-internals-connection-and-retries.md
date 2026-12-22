@@ -1,7 +1,7 @@
 ---
 title: "redis: port internals_test connection and retry tests"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-22
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages: ["redis"]
@@ -9,9 +9,9 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11699
+claim: "2026-12-22T04:24:31Z"
+assignee: "redis-himport-tests"
 blocked-by: null
 closed-reason: null
 ---
