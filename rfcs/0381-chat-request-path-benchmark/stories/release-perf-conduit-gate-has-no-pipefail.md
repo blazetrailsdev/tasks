@@ -1,6 +1,6 @@
 ---
 title: "release-perf: conduit's allocation gate cannot fail (no pipefail)"
-status: draft
+status: blocked
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Operator decision: its first acceptance criterion needs the operator's agreement, because RFC 0381 (ruling of 2026-12-20) leaves conduit's release job and gate unchanged. The defect is still on origin/main 944b94a280."
 closed-reason: null
 ---
 

@@ -1,14 +1,14 @@
 ---
 title: "bench rig: copy each pass's results back as it finishes"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 30
-priority: null
+priority: 3
 pr: null
 claim: null
 assignee: null

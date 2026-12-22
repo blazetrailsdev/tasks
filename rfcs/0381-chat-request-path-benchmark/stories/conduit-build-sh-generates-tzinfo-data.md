@@ -1,6 +1,6 @@
 ---
 title: "examples/conduit/build.sh fails on a fresh checkout: tzinfo data is not generated"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

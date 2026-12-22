@@ -1,7 +1,7 @@
 ---
 title: "chat-plain-pass-web-cpu-twice-rails"
-status: draft
-updated: 2026-12-21
+status: closed
+updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Delivered by trails#11695 (c1b41cb0f0): the rig CPU profile is in RFC 0381's Changelog, scripts/bench/chat/README.md records trails/Rails web CPU per request at VUS=25 and VUS=2 (169 vs 79 ms), and RFC 0404 holds a story per framework site over 1% with a target for the ratio. The k6 mix has no think time, so one web core is saturated at any user count; the 2-VU round shows the ratio is not queueing."
 ---
 
 ## Context

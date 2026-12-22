@@ -1,6 +1,6 @@
 ---
 title: "Cable memory per socket is up since v0.1.0-alpha0.16"
-status: draft
+status: ready
 updated: 2026-12-22
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 4
 pr: null
 claim: null
 assignee: null

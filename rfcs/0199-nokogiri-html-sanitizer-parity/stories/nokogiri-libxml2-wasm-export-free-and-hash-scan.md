@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: export the remaining C functions from the vendored libxml2-wasm in one batch"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T10:50:38Z"
+assignee: "nokogiri-libxml2-wasm-export-free-and-hash-scan"
 blocked-by: null
 closed-reason: null
 ---
