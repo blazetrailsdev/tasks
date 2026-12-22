@@ -25,3 +25,11 @@ Final story; waits for the `0273-devise-gem-port` RFC to close.
 - [ ] `parity:api` and `parity:test` at 100% for `devise-i18n`.
 - [ ] simple_form templates and `SimpleFormForGenerator` recorded as permanent
       unported-files rows (RFC Open question 2).
+
+## Outcome
+
+The second criterion is not met as written: no parity row records simple_form.
+`unportedFiles` matches whole `.rb` and spec files, the templates are `.erb`,
+and `SimpleFormForGenerator` sits inside the ported
+`lib/generators/devise/i18n/views_generator.rb:67`, so a row would match
+nothing. RFC Open question 2 is the record (trails#11728).
