@@ -45,6 +45,7 @@ import { rehome } from "./rehome.js";
 import { rfcStatusSet } from "./rfc-status.js";
 import { setDeps } from "./set-deps.js";
 import { normalizePrRef, PR_REF_USAGE } from "./pr-ref.js";
+import { trailsCitationReport } from "./trails-citations.js";
 import type { StoryStatus } from "./models/index.js";
 import { Story } from "./models/index.js";
 
@@ -74,6 +75,8 @@ Mutate:
   close <id> <reason|--reason R>
   status-set <id...> <status> [--from STATUS]   (the last positional is the status;
                                    --from refuses the batch unless every id is in STATUS)
+                                   (done, close, and status-set to done or closed list, on stderr,
+                                   where trails still names the story)
   priority <id> <n|clear>
   stage <id> <drafting|self>        the stage the agent reports (cleared by status changes but blocked/claimed)
   rfc-priority <rfc> <n|clear>
@@ -182,6 +185,8 @@ async function main(): Promise<number> {
   await connect();
   await checkPendingMigrations();
   const json = flags.json === true;
+  // Runs beside the mutation and its publish, so the search adds little time.
+  let citations: Promise<string> | null = null;
 
   switch (cmd) {
     case "ready": {
@@ -370,6 +375,7 @@ async function main(): Promise<number> {
         return 1;
       }
       if (cmd === "in-progress" && pr === null) return usage();
+      if (cmd === "done") citations = trailsCitationReport(ids);
       await markTracking(ids, cmd, pr, str(flags, "actor"));
       break;
     }
@@ -394,6 +400,7 @@ async function main(): Promise<number> {
       const id = pos[0];
       const reason = str(flags, "reason") ?? (pos.length > 1 ? pos.slice(1).join(" ") : null);
       if (!id || !reason) return usage();
+      if (cmd === "close") citations = trailsCitationReport([id]);
       await (cmd === "block" ? block(id, reason) : close(id, reason));
       break;
     }
@@ -404,7 +411,10 @@ async function main(): Promise<number> {
       if (pos.length < 2) return usage();
       const from = flags.from;
       if (from === true) return usage();
-      await statusSet([...new Set(pos.slice(0, -1))], pos[pos.length - 1] as StoryStatus, {
+      const ids = [...new Set(pos.slice(0, -1))];
+      const status = pos[pos.length - 1] as StoryStatus;
+      if (status === "done" || status === "closed") citations = trailsCitationReport(ids);
+      await statusSet(ids, status, {
         from: (from as StoryStatus | undefined) ?? null,
       });
       break;
@@ -509,6 +519,8 @@ async function main(): Promise<number> {
 
   // Every mutation republishes the read-models btwhooks consumes.
   await publishReadModels();
+  const report = await citations;
+  if (report) console.error(report);
   return 0;
 }
 
