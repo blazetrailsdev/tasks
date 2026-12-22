@@ -1,6 +1,6 @@
 ---
 title: "dalli: port server up/down state on Protocol::Base and network tests (1/2)"
-status: claimed
+status: in-progress
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
@@ -9,7 +9,7 @@ deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11701
 claim: "2026-12-22T06:10:51Z"
 assignee: "dalli-client-append-prepend-gat-over-memjs"
 blocked-by: null
