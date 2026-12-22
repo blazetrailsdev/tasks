@@ -1,6 +1,6 @@
 ---
 title: "dalli: port encoding and compressor integration tests"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests

@@ -1,6 +1,6 @@
 ---
 title: "dalli: port server up/down state on Protocol::Base and network tests (1/2)"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

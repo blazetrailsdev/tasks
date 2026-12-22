@@ -1,7 +1,7 @@
 ---
 title: "Timezone.get and all_identifiers read the DataSource"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-22
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages:
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11704
+claim: "2026-12-22T12:10:30Z"
+assignee: "tzinfo-timezone-get-over-data-source"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Move the @rails/* npm pins to 8.1 with the Rails flip"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
 cluster: rails-line
 packages: ["actioncable", "actiontext", "lexxy", "browser-runtime"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-22T12:50:30Z"
+assignee: "rails-npm-companions-move-to-8-1-with-the-flip"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "dalli: add append/prepend/gat over memjs and port the basic-operations integration tests"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

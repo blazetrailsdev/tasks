@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-libxml2-wasm-xinclude-flags-and-read-io"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
