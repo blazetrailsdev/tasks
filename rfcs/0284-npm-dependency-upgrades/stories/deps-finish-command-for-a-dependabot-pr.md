@@ -3,11 +3,11 @@ title: "pnpm deps:finish: papers, generator templates and ci.yml for a Dependabo
 status: draft
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
-cluster: null
-packages: []
+cluster: automation
+packages: [scripts]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: null

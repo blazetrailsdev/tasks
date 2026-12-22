@@ -3,11 +3,11 @@ title: "The drift report dry-runs each new Ruby tag"
 status: draft
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
-cluster: null
-packages: []
-deps: []
+cluster: automation
+packages: [scripts]
+deps: [weekly-upstream-drift-report]
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null

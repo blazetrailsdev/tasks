@@ -109,46 +109,121 @@ Moved, with build, typecheck, examples typecheck and targeted tests green:
   breaks the port, narrow the range in the same PR that discovers it and file
   the adaptation here.
 
-### Automation: a plan for npm and for upstream Ruby
+### Automation: npm and upstream Ruby
 
-Both kinds of upgrade are found by hand today, and both sat unnoticed until
-someone looked.
+Operator decisions, 2026-12-21: npm uses Dependabot version updates; npm majors
+are reported, not opened; upstream Ruby is report-only, and a person starts
+every flip; the operator turns on Dependabot alerts and security updates.
 
-- **npm.** `.github/dependabot.yml` opens npm PRs for security advisories only
-  (`open-pull-requests-limit: 0`) and ignores the three `typescript` entries.
-  Nothing reports ordinary drift; this RFC exists because a manual
-  `pnpm outdated -r` found 67 entries.
-- **Upstream Ruby.** `vendor/sources.ts` pins about 160 sources (Rails, the
-  gems it locks, MRI) to exact refs. A bump is a manual procedure,
-  `vendor/README.md` § "Upgrading a source": `pnpm vendor:fetch --source --ref`,
-  `pnpm parity:bump:dry-run`, the flip, then `pnpm parity:bump:stories` to
-  generate the burn-down. Nothing watches upstream for a new tag, and nothing
-  runs the dry-run until a person decides to. The `rails-8-1-upgrade-workflow`
-  RFC found sixteen gem sources behind the 8.1 lock by reading a `Gemfile.lock`.
+**State found on 2026-12-21.** `pnpm outdated -r` lists 50 packages (12 patch,
+26 minor, 12 major). `vendor/sources.ts` holds 88 sources; `git ls-remote --tags`
+on all of them takes 9 seconds and shows 42 with a newer tag (8 major, 17 minor,
+17 patch), before the holds below. Dependabot alerts and security updates are off in the
+repository's settings, so the `npm-security` group in `.github/dependabot.yml`
+has never been able to open a PR.
 
-Story `plan-upgrade-automation-for-npm-and-upstream-ruby` writes the plan into
-this section and files the stories that build it. The plan answers, for each
-side:
+#### npm
 
-1. **Detection.** What notices a new version, and how often: a scheduled
-   workflow, dependabot or Renovate version updates for npm, a tag watcher over
-   `vendor/sources.ts` origins for Ruby.
-2. **Triage without a person.** Which bumps are applied automatically. For npm
-   the sweep suggests a rule: in-range and patch bumps that pass CI open one
-   grouped PR; a bump that fails CI or changes a published range is filed as a
-   story with the failing output. For Ruby: the dry-run report sizes the bump,
-   and a source whose report is empty flips without a burn-down.
-3. **What a bot may not do.** Widen a published range past what CI installs,
-   reseed a ratchet, add a bump-ledger row by hand, or re-pin a body nobody
-   re-read (`vendor/README.md`); a major on a published peer range stays a
-   human-approved story.
-4. **Where the output goes.** One grouped PR per cadence, or stories in a
-   standing RFC, and how duplicates of an already-filed story are avoided.
-5. **Coupled pins.** `@rails/*` npm packages follow the vendored Rails ref,
-   `@37signals/lexxy` and lexxy's `trix` follow `vendor/lexxy`, and the
-   `typescript` aliases follow the `typescript-7-ground-floor` RFC. The
-   automation must move each pair together or leave both.
-6. **Cost.** CI minutes per cadence, and the PR volume the review loop absorbs.
+- **Tool and cadence.** The npm entry in `.github/dependabot.yml` runs weekly,
+  on the day after the github-actions entry, with one group of `minor` and
+  `patch` updates and `open-pull-requests-limit: 1`. `versioning-strategy:
+increase`, never `widen`. The default 3-day cooldown stays.
+- **What opens unattended.** That one PR. Dependabot has no automerge; a person
+  or an agent merges it. Majors are ignored in the config and listed by the
+  drift report below; each is a story in this RFC before anyone bumps it.
+- **What Dependabot cannot do.** It runs no script of ours, so its PR reds
+  Papers whenever a license or dependency moves, and leaves the generator
+  templates behind. `pnpm deps:finish` does both in one command, and whoever
+  picks the PR up runs it and pushes one commit whose message carries
+  `[dependabot skip]`, so Dependabot may still rebase over it. No workflow holds
+  a write token over a Dependabot branch: that PR runs code nobody has read.
+- **A bump that fails CI.** The person or agent on the PR adds an `ignore` entry
+  for that package to `.github/dependabot.yml`, in a PR from main, and files a
+  story here with the failing output. The entry's comment is the story id. That
+  is also the duplicate check: an ignored package is not proposed again, and a
+  guard fails an entry that names no open story. The CLI's database is on the
+  operator's machine, so no workflow files a story.
+- **Generator templates.** `packages/trailties/lib/generators/trails/app/templates/package.json.tt`
+  and `packages/activerecord-cli/lib/init.ts` write ranges `pnpm outdated`
+  cannot see. `app-generator.trails.test.ts` and `init.test.ts` hold them to the
+  workspace manifests, so a bump that moves a manifest without them is red;
+  `pnpm deps:finish` moves them. prettier's version is also spelled in `ci.yml`.
+- **prettier is left out of the group.** A minor reformats the tree (3.10: 232
+  files), and that commit ships alone.
+
+#### Upstream Ruby
+
+- **Detection.** A weekly workflow runs `git ls-remote --tags` for every entry of
+  `vendor/sources.ts` and compares versions. It clones nothing. A source pinned
+  to a commit (`surfguard`) is listed as unwatched.
+- **What holds a source back.** The report prints a newer tag as _held_, with the
+  reason, when the pin follows something else: the gems Rails' `Gemfile.lock`
+  resolves (`vendor/README.md`, the dependent-source rule), `lexxy` and the
+  other gems Campfire's lock sets, and `ruby`, which follows the MRI version
+  the port cites.
+- **Dry run.** Each tag that is new since the last report and not held gets
+  `pnpm parity:bump:dry-run --source <name> --ref <tag>` in a matrix job of its
+  own, at most 5 a week, smallest version step first. The rest wait for the next
+  week and are listed as waiting.
+- **Where it goes.** One standing GitHub issue, "Upstream drift", whose body is
+  replaced each week: npm majors, Ruby tags, held sources, and each dry run's
+  counts with a link to its report. The report JSON is a workflow artifact; the
+  person who starts the flip commits it under `vendor/<source>/bump-ledger/reports/`.
+  The jobs that run repository code have `contents: read`; a separate job that
+  runs none of it has `issues: write`.
+- **Which reports flip without a burn-down RFC.** The issue labels each one:
+  - _empty_: no seed row, and every gate green on the candidate. One PR.
+  - _one PR_: a seed whose rows and the fix for every red gate fit the PR
+    ceiling (`vendor/README.md` § "Minor and patch bumps"). One PR, no ledger.
+  - _ledger_: anything larger. A flip PR with a ledger, and a burn-down RFC.
+
+  The label is a size estimate for the person who starts the flip. No label
+  starts one.
+
+#### Coupled pins
+
+Dependabot ignores each of these at every update type, and the drift report
+lists them under what they follow:
+
+| Pin                                                                                  | Moves with                                                     |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| `@rails/actioncable`, `actiontext`, `activestorage`                                  | the `rails` ref in `vendor/sources.ts`                         |
+| `@37signals/lexxy` and `trix` in `packages/lexxy`                                    | the `lexxy` ref                                                |
+| `trix` in `packages/actiontext`                                                      | by hand: Dependabot ignores by name, so lexxy's hold covers it |
+| `typescript`, `typescript-5`, `typescript-6`                                         | the `typescript-7-ground-floor` RFC                            |
+| `expo`, `expo-*`, `babel-preset-expo`, `react-native`                                | the example's Expo SDK line                                    |
+| `playwright`, `playwright-core`, `mysql2`, `websocket-driver`, `parse5`, `wasm-vips` | the open story here that holds each                            |
+
+#### Rules the automation enforces
+
+1. No published range is wider than what CI installs. Enforced by a test over
+   every published manifest, not by review.
+2. No ratchet reseed. No automation job runs a `--write` gate command.
+3. No hand-added bump-ledger row, and no re-pin of a body nobody re-read. The
+   Ruby jobs have no write access to the repository, so they can do neither.
+4. A coupled pair moves together or not at all. Enforced by a test.
+5. A major on a published peer range is a story a person approved.
+
+#### Cost
+
+One npm PR a week. Dependabot PRs are not drafts, so each push runs the full
+suite: recent full runs took 160 to 300 job-minutes, against 20 to 45 for a
+draft. `rebase-strategy: disabled` keeps that to about two runs, the PR and its
+`deps:finish` commit. The drift listing takes under a minute of work; the dry
+runs are capped at 5 jobs. The repository is public, so hosted minutes are free
+and the limit is runner concurrency.
+
+#### Stories
+
+| Story                                           | Piece                                         |
+| ----------------------------------------------- | --------------------------------------------- |
+| `dependabot-npm-weekly-minor-and-patch-group`   | the config, the ignores and their guard       |
+| `deps-finish-command-for-a-dependabot-pr`       | papers, templates and `ci.yml` in one command |
+| `enable-dependabot-alerts-and-security-updates` | the two repository settings, by the operator  |
+| `published-ranges-no-wider-than-ci-installs`    | rule 1's test                                 |
+| `coupled-npm-pins-follow-their-vendored-ref`    | rule 4's test                                 |
+| `weekly-upstream-drift-report`                  | detection for Ruby tags and npm majors        |
+| `upstream-drift-dry-runs-new-ruby-tags`         | the capped dry runs and their labels          |
 
 ## Non-goals
 
@@ -180,8 +255,11 @@ side:
    `website-moves-to-sveltekit-3-and-shiki-4`, which needs its vite.
 3. `prettier-3-10-reformats-the-tree`, when the open-PR queue is short.
 4. `rails-npm-companions-move-to-8-1-with-the-flip`, after the Rails 8.1 flip.
-5. `plan-upgrade-automation-for-npm-and-upstream-ruby`, independent of the
-   rest; the stories it files join this RFC.
+5. The automation stories (§ "Automation", "Stories"):
+   `dependabot-npm-weekly-minor-and-patch-group` after
+   `deps-finish-command-for-a-dependabot-pr`, and
+   `upstream-drift-dry-runs-new-ruby-tags` after `weekly-upstream-drift-report`;
+   the rest in any order.
 
 ## Verification
 
@@ -198,7 +276,8 @@ reports no issue (today: `vite` 6.4.6 against actionpack's `>=7.0.0`, and
    when agents start on toolchain majors: `pnpm tasks rfc-status <this rfc> active`.
 
 3. **Which tool detects npm drift, and what watches upstream Ruby tags?**
-   Deferred to story `plan-upgrade-automation-for-npm-and-upstream-ruby`.
+   Resolved 2026-12-21 by the operator: Dependabot version updates for npm
+   (majors reported only), and a weekly report for Ruby that starts no flip.
 
 ## Changelog
 
@@ -210,3 +289,5 @@ reports no issue (today: `vite` 6.4.6 against actionpack's `>=7.0.0`, and
 - 2026-12-08: added `website-playground-webkit-smoke-on-playwright-1-65`; the
   website's playwright is held at 1.60.0
 - 2026-12-08: added `mysql2-gem-port-on-npm-mysql2-3-26`; mysql2 is held below 3.20
+- 2026-12-21: § "Automation" holds the decided plan, with seven stories filed
+  from it; the operator's answers are recorded there

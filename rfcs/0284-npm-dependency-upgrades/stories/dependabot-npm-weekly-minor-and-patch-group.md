@@ -3,11 +3,11 @@ title: "Dependabot opens one weekly npm PR of minor and patch bumps"
 status: draft
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
-cluster: null
-packages: []
-deps: []
+cluster: automation
+packages: [scripts]
+deps: [deps-finish-command-for-a-dependabot-pr]
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null

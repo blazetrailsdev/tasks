@@ -3,11 +3,11 @@ title: "Coupled npm pins move with their vendored ref, by test"
 status: draft
 updated: 2026-12-22
 rfc: "0284-npm-dependency-upgrades"
-cluster: null
-packages: []
+cluster: automation
+packages: [scripts]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
