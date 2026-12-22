@@ -27,7 +27,7 @@ It misses when the changed package sits under `activesupport`:
 
 The re-extracted packages did not change. `packages/parity/lib/api-compare/extract-ts-api.ts` serves an entry only while `readSetMatches` holds (`packages/parity/lib/shared-cache.ts`), and the read-set is every file of `program.getSourceFiles()`. `packages/activesupport/lib/cache/redis-cache-store.ts:3-4` imports `@blazetrails/redis`, so `redis/dist/*.d.ts` is in the program of every package that loads activesupport, whether or not its extracted surface depends on it. Changing one return type in `redis/lib/commands/hashes.ts` re-extracts them all.
 
-The same run shape follows from a `pnpm-lock.yaml` change, because `dependencyKey` hashes the whole lockfile: PR run 51093743529 served 2 packages from the cache and took 183.0s.
+The same happens for `ruby-compat`, which nearly every package reads: PR run 51093743529 (trails#11691, dotenv plus five `packages/ruby-compat/lib` files) served 2 packages from the cache and took 183.0s.
 
 ## Acceptance criteria
 
