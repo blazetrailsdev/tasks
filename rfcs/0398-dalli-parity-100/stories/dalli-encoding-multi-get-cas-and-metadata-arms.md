@@ -5,7 +5,9 @@ updated: 2026-12-22
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - dalli-client-set-multi-delete-multi-get-multi-cas
+  - dalli-client-get-with-metadata-partial
 deps-rfc: []
 est-loc: null
 priority: null
