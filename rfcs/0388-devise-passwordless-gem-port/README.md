@@ -1,9 +1,9 @@
 ---
 rfc: "0388-devise-passwordless-gem-port"
 title: "@blazetrails/devise-passwordless: port devise-passwordless 1.1.0 (magic-link login)"
-status: draft
+status: active
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-22
 owner: "@deanmarano"
 packages:
   - devise-passwordless
