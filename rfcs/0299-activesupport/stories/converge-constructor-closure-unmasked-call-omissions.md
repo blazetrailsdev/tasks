@@ -1,5 +1,5 @@
 ---
-title: "Converge the four call omissions unmasked by the constructor-closure fix"
+title: "Cache::Entry#compressed calls the compressed? predicate"
 status: draft
 updated: 2026-08-14
 rfc: "0299-activesupport"
@@ -28,13 +28,19 @@ One is left. `Entry#compressed` tests the field where Rails calls the predicate:
 
 - trails `packages/activesupport/lib/cache/entry.ts:114` is
   `if (this._compressed) return this;`
-- Rails `activesupport/lib/active_support/cache/entry.rb` opens `compressed`
-  with `return self if compressed?`
+- Rails `vendor/rails/v8.1.4.1/activesupport/lib/active_support/cache/entry.rb:77`
+  is `return self if compressed?`
+
+No baseline row under `packages/activesupport/parity/` covers it any more.
 
 ## Acceptance criteria
 
 - [ ] `compressed` calls `this.isCompressed()`.
-- [ ] If a baseline row covers the omission, it is deleted and the mark tightened
-      with `pnpm parity:api:calls:tighten`.
+- [ ] No baseline row is added.
+
+## Verification
+
+In trails: `pnpm parity:api:calls`, and
+`pnpm vitest run packages/activesupport/test/cache/cache-entry.test.ts`.
 
 _Moved from RFC 0084, which RFC 0106 superseded with this story still open._
