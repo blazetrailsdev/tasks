@@ -29,7 +29,9 @@ passing port of both was written on the PR branch, commit `1ffdb06c37`
 `packages/tzinfo/test/datetime-with-offset.test.ts`); `git show 1ffdb06c37:<path>`
 restores it, checked against `pnpm parity:test --package tzinfo`.
 
+`tc_datetime_with_offset.rb` did not fit under the LOC ceiling of trails#11690 and is
+out of this story's scope: `tzinfo-datetime-with-offset-tests` owns it.
+
 ## Acceptance criteria
 
 - [ ] `packages/tzinfo/test/timestamp-with-offset.test.ts` ports `tc_timestamp_with_offset.rb` by name, 21 OK.
-- [ ] `packages/tzinfo/test/datetime-with-offset.test.ts` ports `tc_datetime_with_offset.rb` by name, 43 OK.
