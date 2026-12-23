@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the ActiveRecord adapter specs on SQLite, PostgreSQL and MySQL"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters

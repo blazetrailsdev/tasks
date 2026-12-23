@@ -1,6 +1,6 @@
 ---
 title: "parity:api:naming-shape builds a stale dist before it labels"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

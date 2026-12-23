@@ -1,7 +1,7 @@
 ---
 title: "submit-default-value-still-over-cpu-target"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "Port dotenv/autorestore, its Minitest file and the railtie's autorestore specs"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
@@ -9,7 +9,7 @@ deps: ["dotenv-trails-railtie", "dotenv-save-restore-modify"]
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
+pr: trails#11733
 claim: "2026-12-23T00:41:44Z"
 assignee: "dotenv-trails-railtie"
 blocked-by: null

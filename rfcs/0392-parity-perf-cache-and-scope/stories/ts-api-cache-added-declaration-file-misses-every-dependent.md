@@ -1,7 +1,7 @@
 ---
 title: "ts-api cache: adding a declaration file re-extracts every dependent"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
 packages: []

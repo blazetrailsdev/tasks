@@ -1,6 +1,6 @@
 ---
 title: "The release run page follows a release that was finished outside its run"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null

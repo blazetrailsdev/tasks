@@ -1,6 +1,6 @@
 ---
 title: "Vendor redis-client v0.32.0 and add the @blazetrails/redis-client package"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: redis-client-setup

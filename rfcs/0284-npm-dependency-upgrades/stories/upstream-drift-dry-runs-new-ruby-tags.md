@@ -1,7 +1,7 @@
 ---
 title: "The drift report dry-runs each new Ruby tag"
-status: ready
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [weekly-upstream-drift-report]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11737
+claim: "2026-12-23T01:26:25Z"
+assignee: "stale-story-references-judges-only-the-prs-citations"
 blocked-by: null
 closed-reason: null
 ---

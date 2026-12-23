@@ -26,6 +26,7 @@ related-rfcs:
   - "0397-redis-parity-100"
   - "0272-parity-package-engine-and-per-package-registers"
   - "0285-parity-rearchitecture"
+priority: 5
 ---
 
 # RFC 0408 — `@blazetrails/redis-client`: port redis-client

@@ -1,6 +1,6 @@
 ---
 title: "The parity pre-commit and pre-push hooks run in any repository"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo

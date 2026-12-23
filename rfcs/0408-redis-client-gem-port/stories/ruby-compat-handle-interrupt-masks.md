@@ -1,7 +1,7 @@
 ---
 title: "Thread.handleInterrupt honours its mask in checkInts and blockingRegion"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites
 packages: [ruby-compat]

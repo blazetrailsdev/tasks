@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the Flipper module, DSL, Configuration and AdapterBuilder"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core

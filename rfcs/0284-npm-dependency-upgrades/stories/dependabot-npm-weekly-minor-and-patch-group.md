@@ -1,7 +1,7 @@
 ---
 title: "Dependabot opens one weekly npm PR of minor and patch bumps"
-status: ready
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: automation
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [deps-finish-command-for-a-dependabot-pr]
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11737
+claim: "2026-12-23T01:26:25Z"
+assignee: "stale-story-references-judges-only-the-prs-citations"
 blocked-by: null
 closed-reason: null
 ---

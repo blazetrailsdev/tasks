@@ -1,6 +1,6 @@
 ---
 title: "flipper: port feature_spec.rb:1036-1410"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core

@@ -1,6 +1,6 @@
 ---
 title: "The release run page says a runner died, and offers a way on"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Vitest: chunky-png and dotenv, and any other package that can, move to the runtime project"
-status: ready
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11737
+claim: "2026-12-23T01:26:25Z"
+assignee: "stale-story-references-judges-only-the-prs-citations"
 blocked-by: null
 ---
 

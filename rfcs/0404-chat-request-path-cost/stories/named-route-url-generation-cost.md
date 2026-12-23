@@ -1,7 +1,7 @@
 ---
 title: "Named route helpers: URL generation cost"
-status: ready
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: forms
 packages: [actionpack]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11735
+claim: "2026-12-23T01:03:49Z"
+assignee: "csrf-token-encoding-and-hmac-cost"
 blocked-by: null
 closed-reason: null
 ---

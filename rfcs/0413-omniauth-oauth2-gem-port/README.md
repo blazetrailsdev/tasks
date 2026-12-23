@@ -17,6 +17,7 @@ related-rfcs:
   - "0390-hashie"
   - "0391-omniauth"
   - "0273-devise-gem-port"
+priority: 5
 ---
 
 # RFC 0413 — OAuth 2 for OmniAuth: `oauth2` over `fetch`, and `omniauth-oauth2`

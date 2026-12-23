@@ -1,6 +1,6 @@
 ---
 title: "Release pages: the first seconds of a run, live clocks, and what one npm approval covers"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: UNIXSocket, Socket.tcp and the setsockopt options redis-client sets"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites

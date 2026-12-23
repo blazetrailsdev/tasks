@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/flipper, registered and parity-enrolled"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup

@@ -1,6 +1,6 @@
 ---
 title: "Ruby extractor resolves a superclass held in a local variable"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11732
 claim: "2026-12-23T00:24:39Z"
 assignee: "concurrent-migration-error-default-message"
 blocked-by: null

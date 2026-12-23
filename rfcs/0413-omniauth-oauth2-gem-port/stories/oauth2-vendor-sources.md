@@ -1,6 +1,6 @@
 ---
 title: "Vendor oauth2, omniauth-oauth2, snaky_hash and auth-sanitizer"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-setup
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11736
 claim: "2026-12-23T00:50:19Z"
 assignee: "oauth2-vendor-sources"
 blocked-by: null

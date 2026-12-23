@@ -1,7 +1,7 @@
 ---
 title: "sendOrRead: what is left after the first fix"
-status: ready
-updated: 2026-12-22
+status: claimed
+updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: copies
 packages: [activesupport]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T01:45:10Z"
+assignee: "delegation-send-or-read-second-pass"
 blocked-by: null
 closed-reason: null
 ---

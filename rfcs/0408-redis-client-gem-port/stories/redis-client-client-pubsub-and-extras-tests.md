@@ -1,6 +1,6 @@
 ---
 title: "redis-client: port the client, pub/sub, middleware, decorator, pool, hash-ring and circuit-breaker tests"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: redis-client-tests
