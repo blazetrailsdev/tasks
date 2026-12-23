@@ -1,14 +1,14 @@
 ---
 title: "chat-plain-pass-counts-timed-out-requests"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

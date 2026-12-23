@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html4-document-and-fragment"
-status: claimed
+status: ready
 updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -14,8 +14,8 @@ deps-rfc: []
 est-loc: 600
 priority: 5
 pr: null
-claim: "2026-12-23T03:44:48Z"
-assignee: "nokogiri-xml-sax-parser-and-context"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
