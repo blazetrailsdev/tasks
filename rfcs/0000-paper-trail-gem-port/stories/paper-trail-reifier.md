@@ -32,6 +32,7 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
 ## Acceptance criteria
 
+- [ ] `frameworks/active_record.rb` loads the reifier.
 - [ ] Both are ported. `dup` and `unversionedAttributes` (`"nil"` or `"preserve"`) work as in the gem; the association options are accepted and, as in the gem, do nothing.
 - [ ] Tests reify a live record, a deleted record and an STI record with and without `item_subtype`.
 - [ ] A stored attribute with no column is skipped and logged with the gem's message.

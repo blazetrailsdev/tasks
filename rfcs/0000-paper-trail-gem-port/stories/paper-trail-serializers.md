@@ -7,7 +7,7 @@ cluster: paper-trail-core
 packages: ["paper-trail"]
 deps:
   [
-    "paper-trail-config-and-request-store",
+    "paper-trail-package-setup",
     "psych-dumps-a-whole-valued-float-as-a-number-object",
     "respond-to-on-a-delegate-class-instance-raises-from-temporal-tag",
   ]
@@ -22,7 +22,9 @@ blocked-by: null
 
 ## Context
 
-RFC § Design 5. The YAML serializer is the default and loads safely.
+RFC § Design 5. The YAML serializer is the default and loads safely. `Config` names it as
+its default (`lib/paper_trail/config.rb:4,27`), so this story comes before
+`paper-trail-config-and-request-store`. Neither serializer reads `Config`.
 
 - Psych: `packages/ruby-compat/lib/psych.ts` (`safeLoad` `:363`, `unsafeLoad` `:283`).
 - Settings: `useYamlUnsafeLoad` and `yamlColumnPermittedClasses`

@@ -27,7 +27,8 @@ Without the cleanup, the next request on a reused thread records the last user's
 - The Node pool clears `Thread` locals only (`_ThreadPool` in
   `packages/rackup/lib/handler/node.ts`).
 - Deprecators: `packages/actioncable/lib/engine.ts:41`.
-- The compatibility check reads `Trails.RAILS_VERSION` (RFC § Design 7).
+- The compatibility check reads `ActiveRecord.gemVersion()`
+  (`packages/activerecord/lib/gem-version.ts:3`), as the gem does.
 
 Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
@@ -37,9 +38,9 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
 ## Acceptance criteria
 
-- [ ] The trailtie runs before `load_config_initializers`, includes the model module on `active_record` load, and registers the deprecator.
+- [ ] The trailtie runs before `load_config_initializers`, loads `frameworks/active_record.rb` from `onLoad("active_record")`, and registers the deprecator. `Base` includes the model module once, whether or not the trailtie is used.
 - [ ] It registers `executor.toComplete` to delete the `paper_trail` key.
 - [ ] In a `*.trails.test.ts` file, on one reused thread: a second request sees no `whodunnit`, no `controllerInfo`, `enabled` true and every model enabled, also after a first request that raised.
 - [ ] The same holds for a second job. Both tests fail if the hook is removed.
 - [ ] A job performed inline inside a request leaves the request's `whodunnit` in place.
-- [ ] The compatibility check is ported with its message and `PT_SILENCE_AR_COMPAT_WARNING`, and its spec passes.
+- [ ] The compatibility check is ported and called from `frameworks/active_record.rb`, which completes that file. It keeps its message and `PT_SILENCE_AR_COMPAT_WARNING`, and its spec passes.

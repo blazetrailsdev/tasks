@@ -1,13 +1,13 @@
 ---
-title: "paper-trail: attribute serializers, enums and PostgreSQL arrays"
+title: "paper-trail: per-attribute serializers, enums and PostgreSQL arrays"
 status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-core
 packages: ["paper-trail"]
-deps: ["paper-trail-serializers"]
+deps: ["paper-trail-package-setup"]
 deps-rfc: []
-est-loc: 330
+est-loc: 240
 priority: null
 pr: null
 claim: null
@@ -24,18 +24,20 @@ type, so enums and encrypted attributes come out right.
   `definedEnums` (`packages/activerecord/lib/enum.ts:233`).
 - PostgreSQL arrays: `OID.Array`
   (`packages/activerecord/lib/connection-adapters/postgresql/oid/array.ts:21`).
-- `object_attribute_spec.rb` has a PostgreSQL-only arm.
+
+`ObjectAttribute` and `ObjectChangesAttribute` ask `Model.paperTrail` for the version
+class (`object_attribute.rb:44`, `object_changes_attribute.rb:47`), so they come with
+`paper-trail-model-config`.
 
 Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
-- `lib/paper_trail/attribute_serializers/*.rb` (4 files, 191 lines)
+- `lib/paper_trail/attribute_serializers/attribute_serializer_factory.rb` (41 lines)
+- `lib/paper_trail/attribute_serializers/cast_attribute_serializer.rb` (51 lines)
 - `lib/paper_trail/type_serializers/postgres_array_serializer.rb` (35 lines)
 - `spec/paper_trail/type_serializers/postgres_array_serializer_spec.rb` (3 examples)
-- `spec/paper_trail/attribute_serializers/object_attribute_spec.rb` (4 examples)
 
 ## Acceptance criteria
 
-- [ ] The five files are ported.
-- [ ] The array serializer spec passes. `object_attribute_spec.rb` needs `PostgresUser` and is ported in `paper-trail-json-column-specs`.
+- [ ] The three files are ported, and the spec passes.
 - [ ] A trails-only test covers an enum in both directions, including an old row that stored the label instead of the number.
 - [ ] A PostgreSQL array round-trips with nulls and nested arrays.

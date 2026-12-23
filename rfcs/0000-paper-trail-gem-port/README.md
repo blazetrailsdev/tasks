@@ -269,10 +269,9 @@ ported as it is, and no MySQL json arm is added.
 - `PaperTrail.deprecator` is registered with `app.deprecators`
   (precedent: `packages/actioncable/lib/engine.ts:41`).
 - **`compatibility.rb` is ported.** `Gem.Version` and `Gem.Requirement` exist
-  (`packages/ruby-compat/lib/gem/version.ts:19`, `requirement.ts:28`). It asks which
-  Active Record it runs on, so it reads the mirrored version,
-  `Trails.RAILS_VERSION`, by the ruling in trails `packages/trailties/CLAUDE.md`
-  § "A ported gem's Rails-version probe reads the mirrored version".
+  (`packages/ruby-compat/lib/gem/version.ts:19`, `requirement.ts:28`). As in the gem, it
+  is passed `ActiveRecord.gemVersion()` (`packages/activerecord/lib/gem-version.ts:3`),
+  which answers the Rails version trails mirrors, 8.1.4.1. It needs no trailties.
 - The generators are `paper-trail:install` (`--with-changes`, `--uuid`) and
   `paper-trail:update-item-subtype`. Templates are `.ts.tt` files, as
   `packages/devise/lib/generators/active-record/devise-generator.ts` has them.
@@ -333,16 +332,16 @@ ported as it is, and no MySQL json arm is added.
 ## Rollout
 
 34 stories, about 14,500 lines with tests. The first phase is 16 of them, about 6,000
-lines, and is mostly one chain: the longest run of dependent stories is 14.
+lines, and is mostly one chain: the longest run of dependent stories is 13.
 
 1. **Smallest useful slice.** A model with `hasPaperTrail` records versions with the
    right `whodunnit`, and `reify` works:
    1. Setup: `paper-trail-vendor-source`, `paper-trail-package-setup`,
       `paper-trail-dummy-schema`
-   2. Core: `paper-trail-config-and-request-store`,
-      `paper-trail-serializers`, `paper-trail-attribute-serializers`,
-      `paper-trail-version-model`, `paper-trail-model-config`, `paper-trail-events`,
-      `paper-trail-reifier`, `paper-trail-record-trail`, `paper-trail-vitest-helpers`,
+   2. Core: `paper-trail-serializers`, `paper-trail-config-and-request-store`,
+      `paper-trail-attribute-serializers`, `paper-trail-version-model`,
+      `paper-trail-model-config`, `paper-trail-events`, `paper-trail-reifier`,
+      `paper-trail-record-trail`, `paper-trail-vitest-helpers`,
       `paper-trail-dummy-models-core`
    3. Rails: `paper-trail-trailtie-and-request-cleanup`,
       `paper-trail-controller-integration`,
