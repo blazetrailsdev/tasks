@@ -2,9 +2,9 @@
 title: "SSLContext#_setup hands the handshake cert, key, ciphers, verify_depth and verify_hostname"
 status: draft
 updated: 2026-12-07
-rfc: "0348-ruby-compat"
-cluster: null
-packages: ["ruby-compat"]
+rfc: "0000-redis-client-gem-port"
+cluster: sidekiq-prerequisites
+packages: [ruby-compat]
 deps: []
 deps-rfc: []
 est-loc: 180
