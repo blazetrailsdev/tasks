@@ -5,7 +5,12 @@ updated: 2026-12-23
 rfc: "0000-pundit-gem-port"
 cluster: pundit-close
 packages: ["pundit"]
-deps: ["pundit-generators-and-trailtie", "generated-app-lints-unawaited-promises"]
+deps:
+  [
+    "pundit-generators-and-trailtie",
+    "generated-app-lints-unawaited-promises",
+    "views-reject-a-promise-used-as-a-condition",
+  ]
 deps-rfc: []
 est-loc: 150
 priority: null
@@ -31,6 +36,9 @@ runs Pundit through routing, callbacks, views and ActiveRecord together.
   - `GET /posts/authorize` and `GET /posts/skipAuthorization` find no action
   - `policyScope(Post).where(...)` runs one query
   - `afterAction(":verifyAuthorized")` raises for an action that forgot
+  - `GET /posts/punditUser` finds no action when `ApplicationController`
+    overrides it
   - a view shows a link only when `await policy(post).isEdit()` is true
-- [ ] The README covers naming, `await`, the lint rules, and why `resolve()` must not
+- [ ] The README covers naming, `await` in controllers and views, the lint rules,
+      how to type `policy`, reserved action names, and why `resolve()` must not
       be `async`. It opens with the `await` rule.

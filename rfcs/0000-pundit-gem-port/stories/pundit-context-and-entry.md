@@ -41,7 +41,7 @@ module with statics does that (`docs/porting/modules.md`).
 - [ ] `policyScope` is not `async`, and `authorize(relation)` resolves to a relation.
       A test asserts that neither runs a query.
 - [ ] `InvalidConstructorError` follows RFC § Design 7, with a test for each rule and
-      for both limits.
+      for all three limits.
 - [ ] Policies are built with `rbClassNewInstance`, so a stubbed `new` is called.
 - [ ] `include(klass, Pundit)` warns with upstream's text and includes
       `Authorization`. That module is a stub until `pundit-authorization` fills it.

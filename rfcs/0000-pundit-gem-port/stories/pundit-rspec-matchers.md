@@ -25,15 +25,21 @@ RFC § Design 9. Upstream files, in `vendor/pundit/v2.5.2/`:
 - `spec/policies/post_policy_spec.rb` (38 code lines, 5 examples)
 
 Precedent for a gem's RSpec matchers on Vitest:
-`packages/vitest-matchers/lib/i18n-spec`. Vitest has no suite metadata option, so the
-list that `permissions` receives has to be found from the running test's suite. Check
-which Vitest API gives that.
+`packages/vitest-matchers/lib/i18n-spec`. Vitest has no suite metadata option, and
+`this.task` is undefined inside a matcher.
+What works, checked on Vitest 3.2.4: a `beforeEach` in the `permissions` block stores
+the list under `ctx.expect.getState().currentTestName`, and the matcher reads
+`this.currentTestName` before its first `await`. The innermost `beforeEach` runs last,
+so the innermost list wins.
 
 ## Acceptance criteria
 
 - [ ] `@blazetrails/pundit/rspec` exports `permissions`, the `permit` matcher object,
       `Matchers.description` and its writer, and `PolicyExampleGroup`. Importing it
       registers `toPermit`.
+- [ ] `permissions` calls `describe(description, metadata, block)` on its host. The
+      first two DSL examples assert those arguments on a fake host, with
+      `{ permissions, caller }` and with `focus: true` added.
 - [ ] All 12 examples pass under their upstream names, message text included.
 - [ ] `.not.toPermit` fails when any one of the permissions is granted.
 - [ ] Both forms await async predicates.

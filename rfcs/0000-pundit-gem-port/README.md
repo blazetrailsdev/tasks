@@ -10,6 +10,7 @@ packages:
   - actionpack
   - ruby-compat
   - trailties
+  - trails-tsc
 clusters:
   - pundit-framework
   - pundit-core
@@ -33,8 +34,8 @@ controller calls `authorize`, and a policy scope limits which records a user
 sees.
 
 The target is 100% on `parity:api` and all 155 upstream examples, with no
-exclusions. The work is 10 stories, about 3,300 estimated lines. Three of them
-fix trails itself: porting Pundit as it stands would let some authorization
+exclusions. The work is 11 stories, about 3,500 estimated lines. Four of them fix
+trails itself: porting Pundit as it stands would let some authorization
 mistakes pass silently.
 
 ## Motivation
@@ -112,15 +113,33 @@ soon as a predicate became async.
   `null`, `undefined` and `false` refuse, as in Ruby.
 - `verifyAuthorized`, `verifyPolicyScoped`, the `skip*` methods, `policy`,
   `policyScope` and `punditResetBang` stay synchronous.
-- The generated `ApplicationPolicy` declares every predicate `async`, and
-  `policy(record)` is typed so that `is*()` returns `Promise<boolean>`. Then
-  TypeScript rejects `if (policy(post).isEdit())` (TS2801). Checked: it does
-  **not** reject it when the type is `boolean | Promise<boolean>` or `any`, and
-  it never rejects the negated form.
-- So lint has to cover the rest: a negated check, and an `authorize` call that
+- The generated `ApplicationPolicy` declares every predicate `async`.
+- The policy class is found by name at run time, so TypeScript cannot infer it from
+  the record. `policy` therefore has this type, in controllers and views:
+
+  ```ts
+  interface Policy {
+    [query: `is${string}`]: () => Promise<boolean>;
+  }
+  policy<P = Policy>(record: unknown): P;
+  ```
+
+  TypeScript then rejects `if (policy(post).isEdit())` (TS2801). Checked: it does
+  **not** reject it when the type is `boolean | Promise<boolean>` or `any`, and it
+  never rejects the negated form.
+
+- That type has a cost. A misspelled predicate compiles and fails at run time,
+  and any other member needs the class: `policy<PostPolicy>(post).user`. Naming the
+  class also checks spelling.
+- So lint has to cover the rest in TypeScript files: a negated check, and an
+  `authorize` call that
   nobody awaits, which would let the action carry on.
   `generated-app-lints-unawaited-promises` turns on `no-floating-promises` and
   `no-misused-promises` in new apps. Flipper (RFC 0407) needs the same rules.
+- **Views need their own check.** ESLint reads neither `.tse` files nor
+  `.trails/`, so `<% if (!policy(post).isEdit()) { %>` would never render and
+  nothing would say so. `trails build` already type-checks compiled views, so
+  `views-reject-a-promise-used-as-a-condition` reports it there.
 
 ### 4. Relations must not be loaded by accident
 
@@ -145,8 +164,11 @@ could then call them.
 
 `action-methods-skip-protected-module-methods` makes `actionMethods()` leave out
 names that an included module declares protected or private. `defineModule`
-already records them. A controller that overrides such a method publicly makes it
-an action, as in Rails.
+already records them. An override in a controller **stays excluded**. Overriding
+`punditUser` is documented Pundit usage, normally under `private`, and trails
+cannot see at run time whether an override is private. The cost is that a
+controller which includes Pundit cannot have an action named `authorize` or
+`policies`: it gets `ActionNotFound`, where Rails would run it.
 
 ### 6. Finding policies
 
@@ -173,9 +195,11 @@ chain:
   relies on that.
 - An `ArgumentError` raised inside the constructor converts, as in Ruby.
 
-Two limits follow. `constructor(user)` is accepted, because JS cannot tell it
-from `constructor(user, record = null)`. A policy whose chain has only optional
-or rest parameters is refused, though Ruby accepts it.
+Three limits follow. `constructor(user)` is accepted, because JS cannot tell it
+from `constructor(user, record = null)`. A policy whose chain has only optional or
+rest parameters is refused, though Ruby accepts it. So is `constructor(user,
+record, options?)`, because TypeScript erases the `?` and `length` is 3; `options
+= {}` works.
 
 ### 8. The policy cache
 
@@ -200,6 +224,13 @@ describe("PostPolicy", () => {
   });
 });
 ```
+
+`permissions` calls `describe(description, metadata, block)` on its host, as
+upstream does, with `{ permissions, caller, focus }` as the metadata. Upstream's
+first two DSL examples pass a fake host and assert those arguments; they port the
+same way. The real host opens a Vitest `describe` (`describe.only` for focus) and
+records the metadata for each test under its `currentTestName`, which the matcher
+reads back. Checked on Vitest 3.2.4 for nested and concurrent tests.
 
 `.not.toPermit` passes only when **every** listed permission is refused. Vitest's
 own negation would pass when just one is, so the matcher reads `isNot`.
@@ -243,6 +274,7 @@ asked for by name or when the app sets that framework. The trailtie registers
 |     1 | `action-methods-skip-protected-module-methods` | actionpack: § 5                                    |     120 |        — |
 |     1 | `static-nested-classes-take-their-owners-path` | ruby-compat: § 6                                   |     150 |        — |
 |     1 | `generated-app-lints-unawaited-promises`       | trailties: § 3                                     |     120 |        — |
+|     1 | `views-reject-a-promise-used-as-a-condition`   | trails-tsc: § 3                                    |     200 |        — |
 |     2 | `pundit-policy-finder`                         | `PolicyFinder`, the spec models and policies       |     600 |       22 |
 |     3 | `pundit-context-and-entry`                     | `Context`, the `Pundit` module                     |     650 |       73 |
 |     4 | `pundit-authorization`                         | `Authorization`, `Helper`                          |     550 |       46 |
@@ -250,7 +282,7 @@ asked for by name or when the app sets that framework. The trailtie registers
 |     5 | `pundit-generators-and-trailtie`               | Four generators, `Trailtie`                        |     300 |        2 |
 |     6 | `pundit-parity-closeout`                       | Real-app test, README, final parity                |     150 |        — |
 
-The four phase 1 stories are independent. The three framework fixes are useful
+The five phase 1 stories are independent. The four framework fixes are useful
 without Pundit.
 
 ## Verification
@@ -268,13 +300,16 @@ These are for the operator, before the RFC goes `active`.
 1. **May `actionMethods()` read a module's protected section?**
    `docs/porting/visibility.md` rules out a general runtime record of
    visibility, but keeps `defineModule`'s for bodies that list
-   `public_instance_methods`, which `action_methods` does. Recommendation: yes.
-   Otherwise Pundit needs its own exclusion list in actionpack.
+   `public_instance_methods`, which `action_methods` does. Recommendation: yes,
+   with an override of such a name excluded too (§ 5). Otherwise Pundit needs its
+   own exclusion list in actionpack.
 2. **Should every new trails app get the two promise lint rules?** They need type
    information, so linting gets slower. Recommendation: yes. The alternative is
-   for `pundit:install` to print the instruction, which is easy to miss.
+   for `pundit:install` to print the instruction, which is easy to miss. Views are
+   covered separately, at build time, and add no lint cost.
 3. **Is the constructor check in § 7 acceptable?** It refuses a policy whose
-   constructors take only optional or rest parameters. Recommendation: yes; it
+   constructors take only optional or rest parameters, and one with a third
+   parameter marked `?`. Recommendation: yes; it
    fails closed and the message names the class.
 
 ## Changelog

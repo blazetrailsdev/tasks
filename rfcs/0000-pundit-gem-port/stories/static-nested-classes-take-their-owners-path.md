@@ -40,7 +40,13 @@ ones.
       of its own capitalised static properties, at any depth.
 - [ ] An inherited static keeps its first owner's name: with no `Scope` of its own,
       `FooPolicy.Scope` is `ApplicationPolicy::Scope`.
-- [ ] A class that already has a permanent path keeps it, so
-      `static Model = Post` does not rename `Post`.
+- [ ] Only a class whose own `name` equals the property's is named, so
+      `static Scope = class {}` is and `static Model = Post` is not.
+- [ ] The path is temporary, so a later seat of the class replaces it. That covers
+      `static Post = Post`, which JS cannot tell from a class defined there. (A
+      plain `constSet(Owner, …)` gives a permanent path, which `TopLevel` does not
+      overwrite, so it cannot be used as it is.)
+- [ ] Both statics are tested with the policy seated before `Post` and after it.
+      `Post` is named `Post` in the end each time.
 - [ ] Static getters are not called while naming.
 - [ ] A test covers a class loaded by the autoloader from `app/`.

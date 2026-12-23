@@ -28,7 +28,8 @@ this.authorize(post); // never awaited: the action carries on
 if (!policy(post).isEdit()) return; // a promise: never returns
 ```
 
-RFC 0407 (flipper) § Design 3 needs the same rules.
+RFC 0407 (flipper) § Design 3 needs the same rules. Views are not in scope: ESLint
+does not read them, and `views-reject-a-promise-used-as-a-condition` covers them.
 
 ## Acceptance criteria
 

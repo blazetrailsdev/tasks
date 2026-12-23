@@ -36,6 +36,7 @@ RFC § Design 2 to 5. Upstream files, in `vendor/pundit/v2.5.2/`:
 - [ ] `permittedAttributes` awaits the policy's list and prefers
       `permittedAttributesFor<Action>`.
 - [ ] `policyScope` in a controller returns a relation that can still be chained.
-- [ ] `policy(record)` is typed so that `if (policy(post).isEdit())` fails to
-      compile (TS2801), in a controller and in a `.tse` view. A type test pins it.
+- [ ] `policy` has the type in RFC § Design 3, in a controller and in a `.tse` view.
+      Type tests pin that `if (policy(post).isEdit())` fails (TS2801),
+      `policy(post).user` fails, and `policy<PostPolicy>(post).user` compiles.
 - [ ] In a view, `policyScope` does not mark the request as scoped.

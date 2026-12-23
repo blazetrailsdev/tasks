@@ -47,8 +47,11 @@ because it does not read the record once the module is included in a class.
       module declares protected or private, also in a subclass and for a module
       extended with `Concern`.
 - [ ] A public method of an included module is still an action.
-- [ ] A controller that defines the same name itself has it as an action, as in
-      Rails.
+- [ ] An override of such a name in a controller stays excluded. Tests override
+      `punditUser` plainly, with `protected` and in a subclass, and
+      `GET /posts/punditUser` finds no action each time.
+- [ ] The cost is documented: an action cannot share a name with a protected
+      method of an included module, though Rails allows it.
 - [ ] A request test with a dynamic `:action` segment gets `ActionNotFound` for a
       protected module method.
 - [ ] Decide in the PR whether the fix belongs in `publicInstanceMethods`, which
