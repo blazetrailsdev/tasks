@@ -1,5 +1,5 @@
 ---
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 title: "@blazetrails/pundit: port pundit 2.5.2 (policy-object authorization) to full API and test parity"
 status: draft
 created: 2026-12-23
@@ -22,7 +22,7 @@ related-rfcs:
   - "0407-flipper-gem-port"
 ---
 
-# RFC — `@blazetrails/pundit`: port the pundit gem
+# RFC 0416 — `@blazetrails/pundit`: port the pundit gem
 
 ## Summary
 

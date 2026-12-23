@@ -2,7 +2,7 @@
 title: "trails-tsc: type-checking an app reports a promise used as a condition in a view"
 status: draft
 updated: 2026-12-23
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 cluster: pundit-framework
 packages: ["trails-tsc", "trailties"]
 deps: []

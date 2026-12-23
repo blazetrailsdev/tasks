@@ -2,7 +2,7 @@
 title: "Prove Pundit in a real app and close its parity"
 status: draft
 updated: 2026-12-23
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 cluster: pundit-close
 packages: ["pundit"]
 deps:

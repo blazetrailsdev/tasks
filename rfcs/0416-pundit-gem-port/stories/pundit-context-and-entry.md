@@ -2,7 +2,7 @@
 title: "Port Pundit::Context and the Pundit module methods"
 status: draft
 updated: 2026-12-23
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 cluster: pundit-core
 packages: ["pundit"]
 deps: ["pundit-policy-finder"]

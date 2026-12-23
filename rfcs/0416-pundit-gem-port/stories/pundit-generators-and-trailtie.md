@@ -2,7 +2,7 @@
 title: "Port Pundit's generators and trailtie"
 status: draft
 updated: 2026-12-23
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 cluster: pundit-app
 packages: ["pundit"]
 deps: ["pundit-authorization", "pundit-rspec-matchers"]

@@ -2,7 +2,7 @@
 title: "Port Pundit::Authorization and Pundit::Helper"
 status: draft
 updated: 2026-12-23
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 cluster: pundit-app
 packages: ["pundit"]
 deps: ["pundit-context-and-entry", "action-methods-skip-protected-module-methods"]

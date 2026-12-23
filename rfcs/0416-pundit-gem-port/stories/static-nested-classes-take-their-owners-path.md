@@ -2,7 +2,7 @@
 title: "ruby-compat: a class held in a static property is named Owner::Name"
 status: draft
 updated: 2026-12-23
-rfc: "0000-pundit-gem-port"
+rfc: "0416-pundit-gem-port"
 cluster: pundit-framework
 packages: ["ruby-compat"]
 deps: []
