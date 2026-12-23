@@ -1,6 +1,6 @@
 ---
 title: "Named route helpers: URL generation cost"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: forms

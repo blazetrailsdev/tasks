@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xml-sax-parser-and-context"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: 3
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T03:44:48Z"
+assignee: "nokogiri-xml-sax-parser-and-context"
 blocked-by: null
 closed-reason: null
 ---

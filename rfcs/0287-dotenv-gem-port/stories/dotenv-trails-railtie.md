@@ -1,6 +1,6 @@
 ---
 title: "Port Dotenv::Rails (the railtie) and ReplayLogger, with the railtie's file, load, root, logger and Spring specs"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails

@@ -1,6 +1,6 @@
 ---
 title: "Delete the invented LOAD_DEFAULTS_VERSION constant"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null

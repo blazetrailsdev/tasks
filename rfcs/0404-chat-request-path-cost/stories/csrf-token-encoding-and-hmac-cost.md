@@ -1,6 +1,6 @@
 ---
 title: "Masked CSRF tokens: Base64 and HMAC cost per form"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: forms

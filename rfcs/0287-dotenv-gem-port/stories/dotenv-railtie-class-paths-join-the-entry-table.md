@@ -1,6 +1,6 @@
 ---
 title: "Seat Dotenv.Trails and ReplayLogger in the package entry's class-path table"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "dalli: add quiet/multi blocks and port integration/test_quiet.rb"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-23
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 490
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11742
+claim: "2026-12-23T03:04:44Z"
+assignee: "dalli-client-get-with-metadata-partial"
 blocked-by: null
 closed-reason: null
 ---

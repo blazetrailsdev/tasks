@@ -1,6 +1,6 @@
 ---
 title: "Port StringDeduper, RubyCoreSupport.untaint and TZInfo.eager_load!, with the version, Ruby-Time and city-zone tests"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0231-tzinfo-to-parity"
 cluster: null

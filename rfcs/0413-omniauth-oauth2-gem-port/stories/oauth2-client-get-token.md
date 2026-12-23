@@ -1,6 +1,6 @@
 ---
 title: "Port OAuth2::Client#get_token and #revoke_token"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client

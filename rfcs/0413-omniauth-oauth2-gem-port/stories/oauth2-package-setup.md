@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/oauth2: parity config, configuration, Error, snaky_hash, FilteredAttributes"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-setup

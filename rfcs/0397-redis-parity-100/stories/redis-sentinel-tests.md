@@ -1,6 +1,6 @@
 ---
 title: "redis: port sentinel tests"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,7 +9,7 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11741
 claim: "2026-12-23T02:44:33Z"
 assignee: "redis-scripting-tests"
 blocked-by: null

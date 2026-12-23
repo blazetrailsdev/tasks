@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-new-york-city-zone-test"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 12
 pr: null
 claim: null
 assignee: null

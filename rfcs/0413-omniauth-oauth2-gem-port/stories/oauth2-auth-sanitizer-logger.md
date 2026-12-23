@@ -1,6 +1,6 @@
 ---
 title: "Port Auth::Sanitizer.sanitize, ValueSanitizer and SanitizedLogger"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client
