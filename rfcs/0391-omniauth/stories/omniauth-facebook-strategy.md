@@ -6,7 +6,7 @@ rfc: "0391-omniauth"
 cluster: null
 packages: []
 deps:
-  - omniauth-oauth2-strategy
+  - omniauth-oauth2-callback-phase
 deps-rfc: []
 est-loc: null
 priority: null
