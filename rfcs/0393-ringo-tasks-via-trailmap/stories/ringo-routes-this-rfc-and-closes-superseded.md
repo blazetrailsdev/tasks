@@ -1,7 +1,7 @@
 ---
 title: "Route this RFC's trailmap stories, close 0136's superseded story, promote trailmap stories"
-status: blocked
-updated: 2026-12-18
+status: done
+updated: 2026-12-23
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cutover
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator-only: a dokku config:set on btwhooks and a handful of tasks commands, run by hand after this RFC is numbered. Not loop work."
+blocked-by: null
 closed-reason: null
 ---
 

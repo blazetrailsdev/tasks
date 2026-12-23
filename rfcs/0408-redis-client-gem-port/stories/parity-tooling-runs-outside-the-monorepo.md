@@ -1,6 +1,6 @@
 ---
 title: "Every parity command finds its root and config from the repository it runs in"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
@@ -9,7 +9,7 @@ deps: [parity-vendored-sources-load-from-the-consumer]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#11768
 claim: "2026-12-23T16:01:13Z"
 assignee: "parity-tooling-runs-outside-the-monorepo"
 blocked-by: null
