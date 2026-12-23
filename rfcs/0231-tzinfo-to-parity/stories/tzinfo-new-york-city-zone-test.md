@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-new-york-city-zone-test"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 12
-pr: null
-claim: null
-assignee: null
+pr: trails#11748
+claim: "2026-12-23T11:04:31Z"
+assignee: "tzinfo-new-york-city-zone-test"
 blocked-by: null
 closed-reason: null
 ---

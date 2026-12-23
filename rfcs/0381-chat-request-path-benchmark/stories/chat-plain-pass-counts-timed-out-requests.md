@@ -1,6 +1,6 @@
 ---
 title: "chat-plain-pass-counts-timed-out-requests"
-status: ready
+status: claimed
 updated: 2026-12-23
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T11:44:32Z"
+assignee: "chat-plain-pass-counts-timed-out-requests"
 blocked-by: null
 closed-reason: null
 ---

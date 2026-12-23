@@ -1,6 +1,6 @@
 ---
 title: "Port Auth::Sanitizer.sanitize, ValueSanitizer and SanitizedLogger"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client
@@ -9,7 +9,7 @@ deps: ["oauth2-package-setup"]
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
+pr: trails#11747
 claim: "2026-12-23T10:44:30Z"
 assignee: "oauth2-auth-sanitizer-logger"
 blocked-by: null

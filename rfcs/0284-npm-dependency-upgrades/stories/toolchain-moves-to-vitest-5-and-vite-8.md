@@ -1,7 +1,7 @@
 ---
 title: "Move the test toolchain to vitest 5 and vite 8"
-status: ready
-updated: 2026-12-09
+status: claimed
+updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: toolchain
 packages: ["scripts", "actionpack", "trailties", "vitest-matchers", "browser-runtime", "website"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T11:24:29Z"
+assignee: "toolchain-moves-to-vitest-5-and-vite-8"
 blocked-by: null
 closed-reason: null
 ---
