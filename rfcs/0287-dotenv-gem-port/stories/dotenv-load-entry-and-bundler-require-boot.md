@@ -1,7 +1,7 @@
 ---
 title: "Port dotenv/load and the railtie require, and prove .env loads at boot through Bundler.require"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv", "trailties"]
@@ -9,9 +9,9 @@ deps: ["dotenv-trails-railtie"]
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11744
+claim: "2026-12-23T04:05:05Z"
+assignee: "dotenv-load-entry-and-bundler-require-boot"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Port Dotenv::LogSubscriber and log_subscriber_spec.rb"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv"]
@@ -9,9 +9,9 @@ deps: ["dotenv-trails-railtie", "dotenv-save-restore-modify"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11744
+claim: "2026-12-23T04:05:05Z"
+assignee: "dotenv-load-entry-and-bundler-require-boot"
 blocked-by: null
 closed-reason: null
 ---

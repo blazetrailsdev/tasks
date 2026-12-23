@@ -1,6 +1,6 @@
 ---
 title: "Seat Dotenv.Trails and ReplayLogger in the package entry's class-path table"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 25
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11744
+claim: "2026-12-23T04:46:21Z"
+assignee: "dotenv-railtie-class-paths-join-the-entry-table"
 blocked-by: null
 closed-reason: null
 ---

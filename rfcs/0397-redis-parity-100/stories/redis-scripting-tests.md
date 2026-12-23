@@ -1,6 +1,6 @@
 ---
 title: "redis: port scripting tests"
-status: in-progress
+status: ready
 updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,9 +9,9 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: trails#11741
-claim: "2026-12-23T02:44:33Z"
-assignee: "redis-scripting-tests"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

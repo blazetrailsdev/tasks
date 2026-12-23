@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-sax-parser-context"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-sax-parser-and-context"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["nokogiri-libxml2-wasm-sax-handler"]
 deps-rfc: []
 est-loc: 250
 priority: 3
-pr: null
+pr: trails#11743
 claim: "2026-12-23T03:44:48Z"
 assignee: "nokogiri-xml-sax-parser-and-context"
 blocked-by: null
