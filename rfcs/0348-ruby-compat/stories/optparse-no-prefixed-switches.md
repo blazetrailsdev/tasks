@@ -20,7 +20,7 @@ closed-reason: null
 
 `OptionParser#on` in `packages/ruby-compat/lib/optparse.ts` (`_makeSwitch`, after trails#11758)
 matches only `--name` and `-x`. MRI's `make_switch` also has arms for `--no-name`
-(`vendor/ruby/v3.3.11/lib/optparse.rb:1446-1456`) and `--[no-]name` (`:1457-1471`), which
+(`vendor/ruby/v3.3.11/lib/optparse.rb:1451-1461`) and `--[no-]name` (`:1462-1474`), which
 register the negated name in `nolong` and convert it through the `not_pattern` / `not_conv`
 pair, using the `TrueClass` and `FalseClass` acceptors (`:2071`, `:2075`). `List#update`
 (`:865-871`) takes that `nolong` list as its last argument; trails' takes none.
