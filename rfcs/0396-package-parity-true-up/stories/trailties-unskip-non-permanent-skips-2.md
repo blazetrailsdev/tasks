@@ -1,7 +1,7 @@
 ---
 title: "trailties: un-skip 22 non-permanent skipped tests"
-status: ready
-updated: 2026-12-21
+status: done
+updated: 2026-12-23
 rfc: "0396-package-parity-true-up"
 cluster: trailties-tests
 packages:
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 330
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11710
+claim: "2026-12-23T02:04:43Z"
+assignee: "trailties-unskip-non-permanent-skips"
 blocked-by: null
 closed-reason: null
 ---

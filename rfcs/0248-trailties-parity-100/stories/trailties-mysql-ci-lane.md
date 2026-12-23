@@ -1,6 +1,6 @@
 ---
 title: "trailties-mysql-ci-lane"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11740
+claim: "2026-12-23T02:24:31Z"
+assignee: "isolated-engine-route-helpers-scoped-to-namespace"
 blocked-by: null
 closed-reason: null
 ---

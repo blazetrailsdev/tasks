@@ -1,6 +1,6 @@
 ---
 title: "new_framework_defaults initializer: name and port it for RAILS_VERSION 8.1"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 140
 priority: null
-pr: null
+pr: trails#11738
 claim: "2026-12-23T00:25:01Z"
 assignee: "app-package-entries-include-asset-pipeline-entry"
 blocked-by: null
