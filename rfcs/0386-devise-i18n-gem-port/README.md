@@ -1,7 +1,7 @@
 ---
 rfc: "0386-devise-i18n-gem-port"
 title: "@blazetrails/devise-i18n: port devise-i18n 1.12.1 (devise locales and translated views)"
-status: active
+status: closed
 created: 2026-12-16
 updated: 2026-12-23
 owner: "@deanmarano"

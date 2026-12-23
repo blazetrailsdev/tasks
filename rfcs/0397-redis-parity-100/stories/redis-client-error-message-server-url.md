@@ -1,7 +1,7 @@
 ---
 title: "redis-client-error-message-server-url"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []

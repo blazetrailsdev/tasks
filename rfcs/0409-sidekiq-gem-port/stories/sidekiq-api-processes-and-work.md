@@ -1,7 +1,7 @@
 ---
 title: "Port the API: ProcessSet, WorkSet and ProfileSet"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-api
 packages: [sidekiq]

@@ -1,7 +1,7 @@
 ---
 title: "parity:promises lints the changed packages by default, in a pool"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: [parity]

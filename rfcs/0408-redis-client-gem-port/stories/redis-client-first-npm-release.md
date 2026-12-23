@@ -1,7 +1,7 @@
 ---
 title: "Publish @blazetrails/redis-client and @blazetrails/parity to npm"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites
 packages: [redis-client]

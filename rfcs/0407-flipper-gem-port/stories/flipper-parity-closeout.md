@@ -1,7 +1,7 @@
 ---
 title: "flipper: parity close-out, README and the example app"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-close
 packages: ["flipper"]

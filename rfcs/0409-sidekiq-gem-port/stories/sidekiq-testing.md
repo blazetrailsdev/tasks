@@ -1,7 +1,7 @@
 ---
 title: "Port the fake and inline testing modes, and the Active Job tests"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-jobs
 packages: [sidekiq]

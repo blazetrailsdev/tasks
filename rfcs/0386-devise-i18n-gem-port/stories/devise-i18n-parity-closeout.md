@@ -1,7 +1,7 @@
 ---
 title: "devise-i18n: parity close-out and permanent rows"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-tests
 packages: ["devise-i18n"]

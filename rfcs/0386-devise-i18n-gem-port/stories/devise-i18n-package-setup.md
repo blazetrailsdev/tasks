@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/devise-i18n, registered and parity-enrolled"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-setup
 packages: ["devise-i18n"]

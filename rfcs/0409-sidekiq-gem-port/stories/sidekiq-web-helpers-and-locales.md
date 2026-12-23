@@ -1,7 +1,7 @@
 ---
 title: "Port the Web UI helpers and locales"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-web
 packages: [sidekiq]

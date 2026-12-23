@@ -1,7 +1,7 @@
 ---
 title: "build-writes-route-types-without-app-views"
-status: ready
-updated: 2026-12-22
+status: claimed
+updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T00:25:01Z"
+assignee: "app-package-entries-include-asset-pipeline-entry"
 blocked-by: null
 closed-reason: null
 ---

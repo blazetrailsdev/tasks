@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Concurrent::Map#put_if_absent, a writable TimerTask interval, RUBY_PATCHLEVEL and RUBY_RELEASE_DATE"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
 packages: ["ruby-compat"]

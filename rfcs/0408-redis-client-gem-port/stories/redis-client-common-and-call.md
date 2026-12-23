@@ -1,7 +1,7 @@
 ---
 title: "redis-client: port Common, the constructors and the call methods"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: redis-client-core
 packages: [redis-client]

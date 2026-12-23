@@ -1,7 +1,7 @@
 ---
 title: "Every parity command finds its root and config from the repository it runs in"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
 packages: [parity]

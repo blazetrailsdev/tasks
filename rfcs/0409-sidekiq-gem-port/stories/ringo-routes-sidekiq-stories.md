@@ -1,7 +1,7 @@
 ---
 title: "Route this RFC to the Sidekiq repository in ringo and trailmap"
 status: blocked
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]

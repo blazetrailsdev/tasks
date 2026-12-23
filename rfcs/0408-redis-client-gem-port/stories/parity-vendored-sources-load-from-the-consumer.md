@@ -1,7 +1,7 @@
 ---
 title: "The vendored-source engine ships in @blazetrails/parity; the source list stays in the repository"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
 packages: [parity]

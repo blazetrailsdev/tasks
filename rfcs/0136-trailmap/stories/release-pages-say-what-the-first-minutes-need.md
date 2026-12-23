@@ -1,6 +1,6 @@
 ---
 title: "Release pages: the first seconds of a run, live clocks, and what one npm approval covers"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#289
+claim: "2026-12-23T00:38:05Z"
+assignee: "release-pages-say-what-the-first-minutes-need"
 blocked-by: null
 closed-reason: null
 ---

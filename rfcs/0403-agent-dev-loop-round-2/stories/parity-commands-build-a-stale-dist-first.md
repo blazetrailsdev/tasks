@@ -1,7 +1,7 @@
 ---
 title: "Local parity commands build a stale dist instead of stopping"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: [parity]

@@ -1,7 +1,7 @@
 ---
 title: "trailties-test-test-parallel-enum-uses-missing-parallelize"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

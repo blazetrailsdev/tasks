@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the feature, features, actors, import and clear actions"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api
 packages: ["flipper"]

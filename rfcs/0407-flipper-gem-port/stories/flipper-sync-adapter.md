@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Sync adapter and synchronizers"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]

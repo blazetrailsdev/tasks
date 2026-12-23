@@ -1,7 +1,7 @@
 ---
 title: "trailmap: list the Sidekiq repository in the hub and the spawn dialog"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
 packages: [activerecord]

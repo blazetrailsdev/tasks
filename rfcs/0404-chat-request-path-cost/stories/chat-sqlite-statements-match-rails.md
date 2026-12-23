@@ -1,7 +1,7 @@
 ---
 title: "Chat's SQLite time: statements per request against Rails"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: database
 packages: [activerecord, sqlite3, solid-cache]

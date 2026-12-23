@@ -1,7 +1,7 @@
 ---
 title: "Set up parity, the git hooks and lint in the Sidekiq repository"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]

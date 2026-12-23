@@ -1,7 +1,7 @@
 ---
 title: "Vendor sanitize v7.0.4 and create @blazetrails/sanitize with its configs"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]

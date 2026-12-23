@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the stats tables record which repository a row came from"
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
 packages: [activerecord]

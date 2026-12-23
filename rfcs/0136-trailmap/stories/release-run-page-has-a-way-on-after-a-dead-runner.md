@@ -1,6 +1,6 @@
 ---
 title: "The release run page says a runner died, and offers a way on"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#289
+claim: "2026-12-23T00:37:57Z"
+assignee: "release-run-page-has-a-way-on-after-a-dead-runner"
 blocked-by: null
 closed-reason: null
 ---

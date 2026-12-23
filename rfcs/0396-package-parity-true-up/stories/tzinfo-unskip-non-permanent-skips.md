@@ -1,7 +1,7 @@
 ---
 title: "tzinfo: un-skip 3 non-permanent skipped tests"
-status: ready
-updated: 2026-12-21
+status: done
+updated: 2026-12-23
 rfc: "0396-package-parity-true-up"
 cluster: tzinfo-tests
 packages:
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 45
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11717
+claim: "2026-12-23T00:24:39Z"
+assignee: "concurrent-migration-error-default-message"
 blocked-by: null
 closed-reason: null
 ---

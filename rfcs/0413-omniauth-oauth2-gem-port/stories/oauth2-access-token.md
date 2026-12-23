@@ -1,7 +1,7 @@
 ---
 title: "Port OAuth2::AccessToken, the AuthCode strategy and Client#get_token"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client
 packages: ["oauth2"]

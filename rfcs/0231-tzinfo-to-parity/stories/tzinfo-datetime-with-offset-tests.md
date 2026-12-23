@@ -1,7 +1,7 @@
 ---
 title: "tzinfo-datetime-with-offset-tests"
-status: ready
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 rfc: "0231-tzinfo-to-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11731
+claim: "2026-12-23T00:26:35Z"
+assignee: "tzinfo-small-files-and-city-zone-tests"
 blocked-by: null
 closed-reason: null
 ---

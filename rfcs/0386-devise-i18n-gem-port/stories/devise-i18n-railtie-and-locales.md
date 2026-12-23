@@ -1,7 +1,7 @@
 ---
 title: "devise-i18n: port DeviseI18n::Railtie and ship the 72 locales"
-status: in-progress
-updated: 2026-12-22
+status: done
+updated: 2026-12-23
 rfc: "0386-devise-i18n-gem-port"
 cluster: devise-i18n-locales
 packages: ["devise-i18n"]

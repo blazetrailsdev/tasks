@@ -1,6 +1,6 @@
 ---
 title: "The release run page follows a release that was finished outside its run"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#289
+claim: "2026-12-23T00:38:01Z"
+assignee: "release-run-page-follows-a-release-finished-elsewhere"
 blocked-by: null
 closed-reason: null
 ---
