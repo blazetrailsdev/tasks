@@ -32,17 +32,14 @@ ignores `.trails/` and does not read `.tse` files, and the template compiler add
 The check does not belong in `build-views`, which prints type diagnostics only when
 emit is skipped (`emitViews`, `packages/trails-tsc/lib/build-views.ts`). View type
 errors come from type-checking the app's `tsconfig.json`, which includes
-`.trails/views`. Two commands do that, and they are separate:
-
-- `trails build`, in its `typecheck` step
-  (`packages/trailties/lib/commands/build.ts`), skipped with `--no-check`
-- a new app's `build` script, which runs `trails-tsc --schema db/schema.ts` and not
-  `trails build`
+`.trails/views`. `trails build` does that in its `typecheck` step
+(`packages/trailties/lib/commands/build.ts`), unless given `--no-check`. A new app's
+`build` script runs `trails build` (`templates/package.json.tt`).
 
 ## Acceptance criteria
 
 - [ ] Both `trails build` and the `build` script of a generated app fail on the
-      example above, each with its own test. `trails build --no-check` skips it, as
+      example above, with a test that runs the generated script. `trails build --no-check` skips it, as
       it skips every type error.
 - [ ] The check reports a promise used as the condition of `if`, `while` or
       `?:`, or as an operand of `!`, or on the left of `&&` and `||`. The error

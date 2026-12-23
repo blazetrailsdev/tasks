@@ -139,8 +139,9 @@ soon as a predicate became async.
 - **Views need their own check.** ESLint reads neither `.tse` files nor
   `.trails/`, so `<% if (!policy(post).isEdit()) { %>` would never render and
   nothing would say so. Compiled views are type-checked as part of the
-  app's `tsconfig.json`, both by `trails build` and by a new app's `build` script
-  (`trails-tsc`). `views-reject-a-promise-used-as-a-condition` makes both report it.
+  app's `tsconfig.json`, by `trails build`, which a new
+  app's `build` script runs. `views-reject-a-promise-used-as-a-condition` makes that
+  step report it.
 
 ### 4. Relations must not be loaded by accident
 
