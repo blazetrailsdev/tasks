@@ -5,7 +5,7 @@ updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
 packages: []
-deps: ["ringo-restart-does-not-end-a-running-release"]
+deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
