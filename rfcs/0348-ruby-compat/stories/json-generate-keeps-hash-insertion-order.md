@@ -1,6 +1,6 @@
 ---
 title: "json-generate-keeps-hash-insertion-order"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0348-ruby-compat"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11761
+claim: "2026-12-23T14:52:43Z"
+assignee: "json-generate-keeps-hash-insertion-order"
 blocked-by: null
 closed-reason: null
 ---

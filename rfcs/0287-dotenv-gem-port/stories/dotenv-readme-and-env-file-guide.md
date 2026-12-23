@@ -1,6 +1,6 @@
 ---
 title: "Write the @blazetrails/dotenv README: install, cascade, and when node --env-file is enough"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails

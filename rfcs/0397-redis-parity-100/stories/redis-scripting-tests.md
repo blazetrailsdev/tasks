@@ -1,6 +1,6 @@
 ---
 title: "redis: port scripting tests"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: redis-tests

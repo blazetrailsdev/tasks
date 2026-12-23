@@ -1,6 +1,6 @@
 ---
 title: "pnpm typecheck generates the tzinfo data a fresh worktree lacks"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

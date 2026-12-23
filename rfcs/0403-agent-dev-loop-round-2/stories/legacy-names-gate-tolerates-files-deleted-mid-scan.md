@@ -1,6 +1,6 @@
 ---
 title: "The legacy-names gate does not fail on a file deleted while it scans"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

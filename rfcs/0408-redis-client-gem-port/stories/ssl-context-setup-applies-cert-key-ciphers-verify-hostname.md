@@ -1,6 +1,6 @@
 ---
 title: "SSLContext#_setup hands the handshake cert, key, ciphers, verify_depth and verify_hostname"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11758
+claim: "2026-12-23T14:04:42Z"
+assignee: "chat-seed-fewer-calls-per-message"
 blocked-by: null
 closed-reason: null
 ---

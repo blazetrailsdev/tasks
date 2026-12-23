@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: OptionParser#order, #permute, #search and typed arguments"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11758
+claim: "2026-12-23T14:04:42Z"
+assignee: "chat-seed-fewer-calls-per-message"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Port do_xinclude's safe_copy arm onto XML::Node"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -14,7 +14,7 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11759
 claim: "2026-12-23T13:25:40Z"
 assignee: "nokogiri-html4-document"
 blocked-by: null

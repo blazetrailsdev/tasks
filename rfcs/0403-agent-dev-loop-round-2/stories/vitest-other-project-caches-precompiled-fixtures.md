@@ -1,6 +1,6 @@
 ---
 title: "Vitest: the other project skips the precompiled view fixtures when they are unchanged"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup

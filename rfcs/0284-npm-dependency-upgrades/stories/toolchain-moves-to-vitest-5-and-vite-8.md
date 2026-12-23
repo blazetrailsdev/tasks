@@ -1,6 +1,6 @@
 ---
 title: "Move the test toolchain to vitest 5 and vite 8"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: toolchain
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11760
 claim: "2026-12-23T11:24:29Z"
 assignee: "toolchain-moves-to-vitest-5-and-vite-8"
 blocked-by: null
