@@ -200,19 +200,21 @@ ceiling, so those four are split.
 - `Devise::OmniAuth::Config#strategy_class` resolves `:facebook` once
   `omniauth-facebook-strategy` lands on top.
 
-## Open questions
+## Open questions (settled)
 
-1. **`connection_build` and the Faraday block.** Options: (a) the block receives
-   the connection object, with `request` and `adapter` accepted and an adapter
-   being a `fetch`-shaped function, which is the recommendation because the gem's
-   tests stub HTTP through this block; (b) raise if a block is given.
-2. **The `:xml` response parser.** `response.rb:175-179` calls `MultiXml`.
-   Options: (a) parse with ActiveSupport's `XmlMini` port, which is the
-   recommendation if its output matches on the gem's own examples; (b) port
-   `multi_xml`. `oauth2-client-and-response` decides after reading those examples.
+1. **`connection_build` and the Faraday block.** Settled: option (a). The block
+   receives the `Connection`, which answers `request`, `response` and `adapter`.
+   An adapter is a `fetch`-shaped function, `(url, init) => { status, headers,
+arrayBuffer() }`; the gem's Faraday stubs are ported as one. The default
+   adapter is `fetch`, which has no per-request TLS or proxy settings, so `ssl` or
+   `proxy` options with the default adapter raise `NotImplementedError`.
+2. **The `:xml` response parser.** Settled: option (a). `Response` parses XML with
+   ActiveSupport's `Hash.from_xml` port (`fromXml`), whose output matches
+   `MultiXml` on the gem's own examples.
 
 ## Changelog
 
 - 2026-12-22: initial RFC.
 - 2026-12-22: `oauth2-vendor-sources` measured the suites, pinned `snaky_hash` and
   `auth-sanitizer`, corrected the estimates and split four stories into twelve.
+- 2026-12-23: both open questions settled by the port.
