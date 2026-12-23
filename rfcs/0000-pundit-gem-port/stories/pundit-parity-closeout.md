@@ -1,0 +1,36 @@
+---
+title: "Prove Pundit in a real app and close its parity"
+status: draft
+updated: 2026-12-23
+rfc: "0000-pundit-gem-port"
+cluster: pundit-close
+packages: ["pundit"]
+deps: ["pundit-generators-and-trailtie", "generated-app-lints-unawaited-promises"]
+deps-rfc: []
+est-loc: 150
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC § Verification. The upstream specs use a stand-in controller, so nothing yet
+runs Pundit through routing, callbacks, views and ActiveRecord together.
+
+## Acceptance criteria
+
+- [ ] `pnpm parity:api --package pundit` is 100% with no `unportedFiles` row, and
+      `pnpm parity:test --package pundit` is 155 of 155 with no skips.
+- [ ] A test in a booted trails app with a dynamic `:action` route covers:
+  - an async predicate that loads an association and answers `false` gives a 403
+    through `rescueResponses`
+  - `GET /posts/authorize` and `GET /posts/skipAuthorization` find no action
+  - `policyScope(Post).where(...)` runs one query
+  - `afterAction(":verifyAuthorized")` raises for an action that forgot
+  - a view shows a link only when `await policy(post).isEdit()` is true
+- [ ] The README covers naming, `await`, the lint rules, and why `resolve()` must not
+      be `async`. It opens with the `await` rule.
