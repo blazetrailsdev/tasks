@@ -1,6 +1,6 @@
 ---
 title: "Port the remaining OAuth2 grants; close out parity"
-status: ready
+status: claimed
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client
@@ -13,8 +13,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T12:39:16Z"
+assignee: "oauth2-and-omniauth-oauth2-rfc-is-writte-bae8"
 blocked-by: null
 closed-reason: null
 ---

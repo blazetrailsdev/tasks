@@ -1,7 +1,7 @@
 ---
 title: "Solid Cache writes: serializing and upserting an entry"
-status: ready
-updated: 2026-12-22
+status: claimed
+updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: database
 packages: [solid-cache, activesupport, activerecord]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T12:34:02Z"
+assignee: "masked-csrf-token-unattributed-cost"
 blocked-by: null
 closed-reason: null
 ---

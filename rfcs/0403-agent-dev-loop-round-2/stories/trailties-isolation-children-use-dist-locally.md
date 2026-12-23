@@ -1,7 +1,7 @@
 ---
 title: "trailties: isolation children run on dist by default on a developer host"
-status: ready
-updated: 2026-12-22
+status: claimed
+updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup
 packages: [trailties, activesupport, scripts]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 90
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T12:04:33Z"
+assignee: "legacy-names-gate-tolerates-files-deleted-mid-scan"
 blocked-by: null
 ---
 

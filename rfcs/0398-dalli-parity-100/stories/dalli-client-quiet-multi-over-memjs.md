@@ -1,6 +1,6 @@
 ---
 title: "dalli: add quiet/multi blocks and port integration/test_quiet.rb"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

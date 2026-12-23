@@ -1,6 +1,6 @@
 ---
 title: "redis: port pipelining_commands tests"
-status: ready
+status: claimed
 updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T12:45:02Z"
+assignee: "redis-pipelining-commands-tests"
 blocked-by: null
 closed-reason: null
 ---

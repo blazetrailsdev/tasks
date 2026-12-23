@@ -1,7 +1,7 @@
 ---
 title: "HTML5 fragments: parse and dup per message body"
-status: ready
-updated: 2026-12-22
+status: claimed
+updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: html
 packages: [nokogiri, html-sanitizer, actiontext]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 180
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T12:24:47Z"
+assignee: "html5-fragment-parse-and-dup-per-message"
 blocked-by: null
 closed-reason: null
 ---

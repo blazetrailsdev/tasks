@@ -1,7 +1,7 @@
 ---
 title: "Verify the upstream drift workflow's first runs on GitHub"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
 packages: []

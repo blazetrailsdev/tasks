@@ -1,6 +1,6 @@
 ---
 title: "isolated-engine-route-helpers-scoped-to-namespace"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null

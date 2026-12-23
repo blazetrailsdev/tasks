@@ -1,6 +1,6 @@
 ---
 title: "The vendored-source engine ships in @blazetrails/parity; the source list stays in the repository"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11749
 claim: "2026-12-23T10:04:35Z"
 assignee: "parity-vendored-sources-load-from-the-consumer"
 blocked-by: null

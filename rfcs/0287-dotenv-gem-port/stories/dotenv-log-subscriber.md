@@ -1,6 +1,6 @@
 ---
 title: "Port Dotenv::LogSubscriber and log_subscriber_spec.rb"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails

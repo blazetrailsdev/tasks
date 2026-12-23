@@ -1,6 +1,6 @@
 ---
 title: "tzinfo-new-york-city-zone-test"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0231-tzinfo-to-parity"
 cluster: null

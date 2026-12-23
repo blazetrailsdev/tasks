@@ -1,6 +1,6 @@
 ---
 title: "Vitest: chunky-png and dotenv, and any other package that can, move to the runtime project"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup

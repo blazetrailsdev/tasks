@@ -1,6 +1,6 @@
 ---
 title: "CI: a PR fails stale-story-references only for a citation it adds"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: ci-blast-radius

@@ -1,6 +1,6 @@
 ---
 title: "Port dotenv/load and the railtie require, and prove .env loads at boot through Bundler.require"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails

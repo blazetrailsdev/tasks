@@ -1,6 +1,6 @@
 ---
 title: "chat-seed-under-ten-seconds"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0262-campfire-port"
 cluster: null
