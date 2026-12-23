@@ -1,9 +1,9 @@
 ---
 rfc: "0407-flipper-gem-port"
 title: "@blazetrails/flipper: port flipper 1.5.1 (feature flags, storage adapters, UI, API and Cloud client)"
-status: draft
+status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 owner: "@deanmarano"
 packages:
   - flipper
