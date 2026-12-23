@@ -1,6 +1,6 @@
 ---
 title: "A button's default label throws and catches on each missing translation"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: forms

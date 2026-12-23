@@ -1,7 +1,7 @@
 ---
 title: "tasks set-deps refuses a deps list prettier wrapped onto several lines"
-status: draft
-updated: 2026-10-01
+status: done
+updated: 2026-12-22
 rfc: "0091-tasks-backlog-integrity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#457
+claim: "2026-12-22T23:35:27Z"
+assignee: "cli-json-output-truncated-at-64kib-when-piped"
 blocked-by: null
 closed-reason: null
 ---

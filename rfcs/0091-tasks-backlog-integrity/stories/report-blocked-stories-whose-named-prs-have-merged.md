@@ -1,16 +1,16 @@
 ---
 title: "Nothing re-checks a blocked story's named PR; 8 of 19 were stale"
-status: ready
-updated: 2026-08-07
+status: done
+updated: 2026-12-22
 rfc: "0091-tasks-backlog-integrity"
 cluster: null
 deps: []
 deps-rfc: []
 est-loc: 130
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#457
+claim: "2026-12-22T23:35:27Z"
+assignee: "cli-json-output-truncated-at-64kib-when-piped"
 blocked-by: null
 closed-reason: null
 ---

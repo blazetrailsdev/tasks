@@ -1,7 +1,7 @@
 ---
 rfc: "0387-devise-invitable-gem-port"
 title: "@blazetrails/devise-invitable: port devise_invitable 3.1.0 (invite-by-email)"
-status: active
+status: closed
 created: 2026-12-16
 updated: 2026-12-22
 owner: "@deanmarano"

@@ -1,16 +1,16 @@
 ---
 title: "A superseded RFC's open stories are silently unclaimable and never flagged"
-status: ready
-updated: 2026-08-07
+status: done
+updated: 2026-12-22
 rfc: "0091-tasks-backlog-integrity"
 cluster: null
 deps: []
 deps-rfc: []
 est-loc: 90
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: tasks#457
+claim: "2026-12-22T23:35:27Z"
+assignee: "cli-json-output-truncated-at-64kib-when-piped"
 blocked-by: null
 closed-reason: null
 ---

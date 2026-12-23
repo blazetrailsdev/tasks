@@ -1,6 +1,6 @@
 ---
 title: "Chat's SQLite time: statements per request against Rails"
-status: ready
+status: in-progress
 updated: 2026-12-22
 rfc: "0404-chat-request-path-cost"
 cluster: database
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11729
+claim: "2026-12-22T23:33:24Z"
+assignee: "chat-sqlite-statements-match-rails"
 blocked-by: null
 closed-reason: null
 ---

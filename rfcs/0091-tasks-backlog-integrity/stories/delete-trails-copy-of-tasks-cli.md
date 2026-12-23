@@ -1,7 +1,7 @@
 ---
 title: "delete-trails-copy-of-tasks-cli"
 status: ready
-updated: 2026-08-17
+updated: 2026-12-22
 rfc: "0091-tasks-backlog-integrity"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "devise_invitable: port separate_invitations_test.rb and models_test.rb"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-tests

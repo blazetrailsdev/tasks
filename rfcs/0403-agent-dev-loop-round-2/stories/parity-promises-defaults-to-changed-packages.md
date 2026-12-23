@@ -1,6 +1,6 @@
 ---
 title: "parity:promises lints the changed packages by default, in a pool"
-status: ready
+status: in-progress
 updated: 2026-12-22
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 110
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11730
+claim: "2026-12-22T23:33:16Z"
+assignee: "parity-changed-ends-with-the-failing-gate"
 blocked-by: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "devise_invitable: port test/models/invitable_test.rb"
-status: in-progress
+status: done
 updated: 2026-12-22
 rfc: "0387-devise-invitable-gem-port"
 cluster: invitable-tests
