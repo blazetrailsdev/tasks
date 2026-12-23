@@ -37,6 +37,7 @@ packages:
   - "activemodel"
   - "website"
   - "browser-runtime"
+  - "activesupport"
 clusters:
   - campfire-deps
   - campfire-app
