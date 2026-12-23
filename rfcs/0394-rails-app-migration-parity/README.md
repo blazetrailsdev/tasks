@@ -1,9 +1,9 @@
 ---
 rfc: "0394-rails-app-migration-parity"
 title: "Rails app migration parity: a per-level report for porting a Rails app to trails"
-status: draft
+status: active
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-23
 owner: "@deanmarano"
 packages:
   - parity
