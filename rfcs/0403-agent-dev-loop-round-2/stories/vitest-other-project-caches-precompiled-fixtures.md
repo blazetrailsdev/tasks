@@ -1,6 +1,6 @@
 ---
 title: "Vitest: the other project skips the precompiled view fixtures when they are unchanged"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 90
 priority: null
-pr: null
+pr: trails#11753
 claim: "2026-12-23T12:04:33Z"
 assignee: "legacy-names-gate-tolerates-files-deleted-mid-scan"
 blocked-by: null

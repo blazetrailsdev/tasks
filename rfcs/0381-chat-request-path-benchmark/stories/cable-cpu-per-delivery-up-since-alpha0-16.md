@@ -1,6 +1,6 @@
 ---
 title: "cable-cpu-per-delivery-up-since-alpha0-16"
-status: claimed
+status: closed
 updated: 2026-12-23
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-23T11:44:32Z"
 assignee: "chat-plain-pass-counts-timed-out-requests"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: no rise in web CPU per cable delivery since v0.1.0-alpha0.16. Ten paired rounds against 59e0fdb734 on one c7i.4xlarge boot (2026-12-23) average -0.02% at 100 messages (single rounds -5.9 to +8.5%) and -0.45% at 300 messages (-4.3 to +2.7%); the A/A control averages -0.03% (-2.0 to +1.8%). CPU profiles of both builds differ by less than 0.35% of busy CPU in every function's self time. The earlier +3.48% came from four 100-message rounds. Figures are in scripts/bench/chat/README.md."
 ---
 
 ## Context

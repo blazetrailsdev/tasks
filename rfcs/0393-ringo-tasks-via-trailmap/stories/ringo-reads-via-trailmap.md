@@ -1,7 +1,7 @@
 ---
 title: "ringo: read the index, events, bundles and prompt story bodies from trailmap"
-status: blocked
-updated: 2026-12-18
+status: done
+updated: 2026-12-23
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cutover
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator-worked: lands in deanmarano/btwebooks, which has no GitHub remote and lands by commit to main plus dokku deploy. Unblock only to work it in an operator session."
+blocked-by: null
 closed-reason: null
 ---
 

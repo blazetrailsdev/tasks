@@ -1,6 +1,6 @@
 ---
 title: "submit-default-value-still-over-cpu-target"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11752
 claim: "2026-12-23T12:34:02Z"
 assignee: "masked-csrf-token-unattributed-cost"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Write the @blazetrails/dotenv README: install, cascade, and when node --env-file is enough"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: dotenv-trails
 packages: ["dotenv"]
@@ -9,9 +9,9 @@ deps: ["dotenv-load-entry-and-bundler-require-boot"]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11755
+claim: "2026-12-23T13:46:10Z"
+assignee: "dotenv-readme-and-env-file-guide"
 blocked-by: null
 closed-reason: null
 ---

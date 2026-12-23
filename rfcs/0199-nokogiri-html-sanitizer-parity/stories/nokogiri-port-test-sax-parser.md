@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-port-test-sax-parser"
-status: ready
-updated: 2026-11-29
+status: claimed
+updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: 4
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T13:25:40Z"
+assignee: "nokogiri-html4-document"
 blocked-by: null
 closed-reason: null
 ---

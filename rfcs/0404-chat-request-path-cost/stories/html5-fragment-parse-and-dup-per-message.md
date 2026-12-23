@@ -1,6 +1,6 @@
 ---
 title: "HTML5 fragments: parse and dup per message body"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: html
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
+pr: trails#11756
 claim: "2026-12-23T12:24:47Z"
 assignee: "html5-fragment-parse-and-dup-per-message"
 blocked-by: null

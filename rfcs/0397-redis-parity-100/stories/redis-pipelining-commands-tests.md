@@ -1,6 +1,6 @@
 ---
 title: "redis: port pipelining_commands tests"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
@@ -9,7 +9,7 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11751
 claim: "2026-12-23T12:45:02Z"
 assignee: "redis-pipelining-commands-tests"
 blocked-by: null

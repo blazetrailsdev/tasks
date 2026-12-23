@@ -1,6 +1,6 @@
 ---
 title: "The legacy-names gate does not fail on a file deleted while it scans"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#11753
 claim: "2026-12-23T12:04:33Z"
 assignee: "legacy-names-gate-tolerates-files-deleted-mid-scan"
 blocked-by: null

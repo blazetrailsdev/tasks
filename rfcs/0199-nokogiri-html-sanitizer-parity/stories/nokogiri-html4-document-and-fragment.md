@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html4-document-and-fragment"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 600
 priority: 5
-pr: null
+pr: trails#11756
 claim: "2026-12-23T12:24:47Z"
 assignee: "html5-fragment-parse-and-dup-per-message"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "dalli: port key-regularizer, ring and instrumentation unit tests"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-23
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -9,9 +9,9 @@ deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 310
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11754
+claim: "2026-12-23T13:05:51Z"
+assignee: "dalli-client-fetch-with-lock-add-emulation"
 blocked-by: null
 closed-reason: null
 ---

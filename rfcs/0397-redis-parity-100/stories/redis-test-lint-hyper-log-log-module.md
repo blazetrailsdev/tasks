@@ -1,6 +1,6 @@
 ---
 title: "redis: extract Lint::HyperLogLog into test/lint/hyper-log-log.ts"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11751
 claim: "2026-12-23T12:45:02Z"
 assignee: "redis-pipelining-commands-tests"
 blocked-by: null
