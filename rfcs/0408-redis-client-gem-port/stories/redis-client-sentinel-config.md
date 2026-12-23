@@ -20,6 +20,8 @@ closed-reason: null
 
 `sentinel_config.rb` (261 lines): resolving the master or a replica, refreshing the sentinel list, and retrying after a failover.
 
+trails#11741 ports this class as `SentinelConfig` in `packages/redis/lib/client.ts`, over ioredis, because `test/sentinel/sentinel_test.rb` needs it. Start from that copy: move it to `packages/redis-client`, then delete it from `packages/redis`. It differs from the gem in three ways. It extends `Config` instead of including `Config::Common`. `config` is an awaited method. `host` and `port` report the master name and the default port until it resolves.
+
 ## Acceptance criteria
 
 - [ ] The file is ported, including the default of 2 reconnect attempts and the sentinel credentials options.

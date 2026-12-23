@@ -24,6 +24,8 @@ Measured on trails `origin/main` `cecb4e18b0` with `pnpm parity:test --package r
 
 - `vendor/redis/v6.1.1/test/redis/scripting_test.rb` — 21 missing
 
+The port is already written and passes on RESP2 and RESP3 with no source change. It was left out of trails#11741 only for size. Take it from there: `git fetch origin pull/11741/head && git show be95c5ae2c:packages/redis/test/redis/scripting.test.ts`.
+
 ## Acceptance criteria
 
 - [ ] Port every Ruby test listed above into its convention TS file (`packages/redis/test/...`), keeping the Ruby names verbatim.
