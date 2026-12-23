@@ -8,7 +8,7 @@ packages: ["oauth2"]
 deps:
   - oauth2-vendor-sources
 deps-rfc: []
-est-loc: 600
+est-loc: 900
 priority: null
 pr: null
 claim: "2026-12-23T00:50:19Z"

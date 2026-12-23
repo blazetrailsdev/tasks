@@ -60,16 +60,15 @@ Devise's test app needs.
 The published `oauth2` and `omniauth-oauth2` gems ship no tests, so each source
 is vendored from its Git tag.
 
-| Source            | Version  | Library read from the published gem | Port                                  |
-| ----------------- | -------- | ----------------------------------- | ------------------------------------- |
-| `oauth2`          | `2.1.0`  | 16 files, 2,100 lines with comments | `@blazetrails/oauth2`                 |
-| `omniauth-oauth2` | `1.10.2` | 3 files, 265 lines with comments    | `@blazetrails/omniauth-oauth2`        |
-| `snaky_hash`      | `~> 2.0` | not measured                        | second source of the `oauth2` package |
-| `auth-sanitizer`  | `~> 0.2` | not measured                        | third source of the `oauth2` package  |
+| Source            | Version  | Library, lines with comments | Specs, lines with comments | Port                                  |
+| ----------------- | -------- | ---------------------------: | -------------------------: | ------------------------------------- |
+| `oauth2`          | `2.1.0`  |                        2,100 |                      5,900 | `@blazetrails/oauth2`                 |
+| `omniauth-oauth2` | `1.10.2` |                          265 |                        920 | `@blazetrails/omniauth-oauth2`        |
+| `snaky_hash`      | `2.0.9`  |                          479 |                        740 | second source of the `oauth2` package |
+| `auth-sanitizer`  | `0.2.7`  |                          622 |                        750 | third source of the `oauth2` package  |
 
-`oauth2-vendor-sources` picks the exact `snaky_hash` and `auth-sanitizer`
-versions, measures them and the four test suites, and corrects the estimates
-below. `snaky_hash` 2.0.9 requires `hashie < 6`, which the vendored hashie 5.2.0
+`oauth2` 2.1.0 requires `snaky_hash` `~> 2.0, >= 2.0.9` and `auth-sanitizer`
+`~> 0.2, >= 0.2.5`. `snaky_hash` 2.0.9 requires `hashie < 6`, which the vendored hashie 5.2.0
 meets (RFC 0376 § 1).
 
 `oauth2`'s other runtime dependencies:
@@ -164,21 +163,31 @@ at load.
 
 ## Rollout
 
-| Phase | Story                        | Scope                                                                                    | est-loc | deps                         |
-| ----: | ---------------------------- | ---------------------------------------------------------------------------------------- | ------: | ---------------------------- |
-|     1 | `oauth2-vendor-sources`      | Vendor the four sources; measure the test suites                                         |      80 | —                            |
-|     2 | `oauth2-package-setup`       | Package, parity config, config, `Error`, `snaky_hash`, `FilteredAttributes`              |     600 | `oauth2-vendor-sources`      |
-|     3 | `oauth2-client-and-response` | Connection over `fetch`, `Client` requests and redirects, `Authenticator`, `Response`    |     700 | `oauth2-package-setup`       |
-|     4 | `oauth2-access-token`        | `AccessToken`, `AuthCode`, `Client#get_token` and `revoke_token`                         |     700 | `oauth2-client-and-response` |
-|     5 | `omniauth-oauth2-strategy`   | The `omniauth-oauth2` package, strategy and spec                                         |     700 | `oauth2-access-token`        |
-|     5 | `oauth2-remaining-grants`    | `Implicit`, `Password`, `ClientCredentials`, `Assertion`, debug logging, parity closeout |     500 | `oauth2-access-token`        |
+| Phase | Story                                 | Scope                                                                                          | est-loc | deps                                                                                          |
+| ----: | ------------------------------------- | ---------------------------------------------------------------------------------------------- | ------: | --------------------------------------------------------------------------------------------- |
+|     1 | `oauth2-vendor-sources`               | Vendor the four sources; measure the test suites                                               |      80 | —                                                                                             |
+|     2 | `oauth2-package-setup`                | Package, parity config, config, `Error`, `StringKeyed` and `SymbolKeyed`, `FilteredAttributes` |     900 | `oauth2-vendor-sources`                                                                       |
+|     3 | `oauth2-client-and-response`          | Connection over `fetch`, `Client` construction and URLs, `Authenticator`                       |     900 | `oauth2-package-setup`                                                                        |
+|     3 | `oauth2-response`                     | `Response`, and the `Error` spec                                                               |     900 | `oauth2-package-setup`                                                                        |
+|     3 | `oauth2-auth-sanitizer-logger`        | `Sanitizer.sanitize`, `ValueSanitizer`, `SanitizedLogger`                                      |     700 | `oauth2-package-setup`                                                                        |
+|     4 | `oauth2-client-request`               | `Client#request`, redirects, error mapping                                                     |     650 | `oauth2-client-and-response`, `oauth2-response`                                               |
+|     4 | `oauth2-snaky-hash-serializer`        | `SnakyHash::Serializer` and `Extensions`                                                       |     850 | `oauth2-response`                                                                             |
+|     5 | `oauth2-access-token`                 | `AccessToken` construction, expiry, `to_hash`                                                  |     900 | `oauth2-client-request`                                                                       |
+|     5 | `oauth2-debug-logging`                | `OAUTH_DEBUG`, `SanitizedLogFormatter`                                                         |     600 | `oauth2-client-request`, `oauth2-auth-sanitizer-logger`                                       |
+|     6 | `oauth2-client-get-token`             | `Client#get_token` and `revoke_token`                                                          |     850 | `oauth2-access-token`                                                                         |
+|     7 | `oauth2-token-requests-and-auth-code` | `AccessToken` requests, `refresh`, `revoke`; `AuthCode`                                        |     650 | `oauth2-client-get-token`                                                                     |
+|     8 | `omniauth-oauth2-strategy`            | The `omniauth-oauth2` package, options, PKCE, request phase                                    |     800 | `oauth2-token-requests-and-auth-code`                                                         |
+|     8 | `oauth2-remaining-grants`             | `Implicit`, `Password`, `ClientCredentials`, `Assertion`, parity closeout                      |     550 | `oauth2-token-requests-and-auth-code`, `oauth2-debug-logging`, `oauth2-snaky-hash-serializer` |
+|     9 | `omniauth-oauth2-callback-phase`      | The callback phase and its spec                                                                |     700 | `omniauth-oauth2-strategy`                                                                    |
 
 `omniauth-facebook-strategy` stays in RFC 0391 and now depends on
 `omniauth-oauth2-strategy`.
 
-The estimates come from the library line counts. They do not include measured
-test sizes; `oauth2-vendor-sources` splits any story its measurement puts over
-the ceiling.
+The estimates count the ported library and its specs, measured in code lines
+without comments at the vendored tags. `client_spec.rb` (1,567), `access_token_spec.rb`
+(1,040), the omniauth-oauth2 strategy spec (737), `response_spec.rb` (595) and
+`error_spec.rb` (512) put four of the original stories over the 1,000-line
+ceiling, so those four are split.
 
 ## Verification
 
@@ -204,3 +213,5 @@ the ceiling.
 ## Changelog
 
 - 2026-12-22: initial RFC.
+- 2026-12-22: `oauth2-vendor-sources` measured the suites, pinned `snaky_hash` and
+  `auth-sanitizer`, corrected the estimates and split four stories into twelve.
