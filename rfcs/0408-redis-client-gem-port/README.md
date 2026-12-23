@@ -12,6 +12,7 @@ packages:
   - browser-runtime
   - parity
   - scripts
+  - "net-smtp"
 clusters:
   - redis-client-setup
   - redis-client-core
