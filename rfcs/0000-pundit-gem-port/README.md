@@ -138,8 +138,9 @@ soon as a predicate became async.
   `no-misused-promises` in new apps. Flipper (RFC 0407) needs the same rules.
 - **Views need their own check.** ESLint reads neither `.tse` files nor
   `.trails/`, so `<% if (!policy(post).isEdit()) { %>` would never render and
-  nothing would say so. `trails build` already type-checks compiled views, so
-  `views-reject-a-promise-used-as-a-condition` reports it there.
+  nothing would say so. Compiled views are type-checked as part of the
+  app's `tsconfig.json`, both by `trails build` and by a new app's `build` script
+  (`trails-tsc`). `views-reject-a-promise-used-as-a-condition` makes both report it.
 
 ### 4. Relations must not be loaded by accident
 
