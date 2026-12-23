@@ -1,5 +1,5 @@
 ---
-rfc: "0000-omniauth-oauth2-gem-port"
+rfc: "0413-omniauth-oauth2-gem-port"
 title: "@blazetrails/oauth2 and @blazetrails/omniauth-oauth2: port the OAuth 2 client over Node fetch, and the base strategy the provider gems extend"
 status: draft
 created: 2026-12-22
@@ -19,9 +19,7 @@ related-rfcs:
   - "0273-devise-gem-port"
 ---
 
-<!-- Unnumbered until merge -->
-
-# RFC — OAuth 2 for OmniAuth: `oauth2` over `fetch`, and `omniauth-oauth2`
+# RFC 0413 — OAuth 2 for OmniAuth: `oauth2` over `fetch`, and `omniauth-oauth2`
 
 ## Summary
 

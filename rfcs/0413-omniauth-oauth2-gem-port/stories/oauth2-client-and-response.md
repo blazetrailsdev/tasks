@@ -2,7 +2,7 @@
 title: "Port OAuth2::Client requests, Authenticator and Response over fetch"
 status: draft
 updated: 2026-12-22
-rfc: "0000-omniauth-oauth2-gem-port"
+rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client
 packages: ["oauth2"]
 deps:

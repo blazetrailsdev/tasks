@@ -2,7 +2,7 @@
 title: "Port OmniAuth::Strategies::OAuth2 as @blazetrails/omniauth-oauth2"
 status: draft
 updated: 2026-12-22
-rfc: "0000-omniauth-oauth2-gem-port"
+rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-strategy
 packages: ["omniauth-oauth2"]
 deps:
