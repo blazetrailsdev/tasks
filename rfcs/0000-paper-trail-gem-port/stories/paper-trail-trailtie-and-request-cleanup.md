@@ -31,7 +31,7 @@ Without the cleanup, the next request on a reused thread records the last user's
 
 Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
-- `lib/paper_trail/frameworks/rails/railtie.rb` (34 lines)
+- `lib/paper_trail/frameworks/rails.rb`, `frameworks/rails/railtie.rb` (36 lines)
 - `lib/paper_trail/compatibility.rb` (51 lines)
 - `spec/paper_trail/compatibility_spec.rb` (2 examples)
 
