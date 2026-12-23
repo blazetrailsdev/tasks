@@ -295,25 +295,23 @@ without Pundit.
   answers `false` gives a 403, `authorize` cannot be called as an action, and
   `policyScope(Post)` returns a relation that can still be chained.
 
-## Open questions
+## Open questions (settled)
 
-These are for the operator, before the RFC goes `active`.
+The operator settled all three on 2026-12-23.
 
-1. **May `actionMethods()` read a module's protected section?**
-   `docs/porting/visibility.md` rules out a general runtime record of
-   visibility, but keeps `defineModule`'s for bodies that list
-   `public_instance_methods`, which `action_methods` does. Recommendation: yes,
-   with an override of such a name excluded too (§ 5). Otherwise Pundit needs its
-   own exclusion list in actionpack.
-2. **Should every new trails app get the two promise lint rules?** They need type
-   information, so linting gets slower. Recommendation: yes. The alternative is
-   for `pundit:install` to print the instruction, which is easy to miss. Views are
-   covered separately, at build time, and add no lint cost.
-3. **Is the constructor check in § 7 acceptable?** It refuses a policy whose
-   constructors take only optional or rest parameters, and one with a third
-   parameter marked `?`. Recommendation: yes; it
-   fails closed and the message names the class.
+1. **May `actionMethods()` read a module's protected section?** Settled: yes. An
+   override of such a name in a controller is excluded too (§ 5), so a controller
+   that includes Pundit cannot have an action named `authorize` or `policies`.
+   This is within `docs/porting/visibility.md`, which keeps `defineModule`'s record
+   for bodies that list `public_instance_methods`, as `action_methods` does.
+2. **Should every new trails app get the two promise lint rules?** Settled: yes,
+   although they need type information and make linting slower. Views are covered
+   separately, at build time, and add no lint cost.
+3. **Is the constructor check in § 7 acceptable?** Settled: yes. It refuses a policy
+   whose constructors take only optional or rest parameters, and one with a third
+   parameter marked `?`. It fails closed, and the message names the class.
 
 ## Changelog
 
 - 2026-12-23: initial RFC
+- 2026-12-23: the operator settled all three open questions.
