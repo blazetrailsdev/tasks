@@ -1,6 +1,6 @@
 ---
 title: "trailties: a new app's ESLint config rejects unawaited and misused promises"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0416-pundit-gem-port"
 cluster: pundit-framework
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11770
+claim: "2026-12-23T20:17:16Z"
+assignee: "generated-app-lints-unawaited-promises"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a class held in a static property is named Owner::Name"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0416-pundit-gem-port"
 cluster: pundit-framework
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11770
+claim: "2026-12-23T20:17:36Z"
+assignee: "static-nested-classes-take-their-owners-path"
 blocked-by: null
 closed-reason: null
 ---

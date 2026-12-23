@@ -1,6 +1,6 @@
 ---
 title: "Port Pundit's generators and trailtie"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0416-pundit-gem-port"
 cluster: pundit-app
@@ -9,9 +9,9 @@ deps: ["pundit-authorization", "pundit-rspec-matchers"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11770
+claim: "2026-12-23T20:17:23Z"
+assignee: "pundit-generators-and-trailtie"
 blocked-by: null
 closed-reason: null
 ---

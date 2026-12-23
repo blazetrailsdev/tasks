@@ -1,6 +1,6 @@
 ---
 title: "Port Pundit::Authorization and Pundit::Helper"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0416-pundit-gem-port"
 cluster: pundit-app
@@ -9,9 +9,9 @@ deps: ["pundit-context-and-entry", "action-methods-skip-protected-module-methods
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11770
+claim: "2026-12-23T20:17:18Z"
+assignee: "pundit-authorization"
 blocked-by: null
 closed-reason: null
 ---

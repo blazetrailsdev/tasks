@@ -1,6 +1,6 @@
 ---
 title: "Port Pundit::PolicyFinder and the spec models and policies"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0416-pundit-gem-port"
 cluster: pundit-core
@@ -9,9 +9,9 @@ deps: ["pundit-package-setup", "static-nested-classes-take-their-owners-path"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11770
+claim: "2026-12-23T20:17:31Z"
+assignee: "pundit-policy-finder"
 blocked-by: null
 closed-reason: null
 ---

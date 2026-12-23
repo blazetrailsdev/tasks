@@ -1,6 +1,6 @@
 ---
 title: "Port Pundit::Context and the Pundit module methods"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0416-pundit-gem-port"
 cluster: pundit-core
@@ -9,9 +9,9 @@ deps: ["pundit-policy-finder"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11770
+claim: "2026-12-23T20:17:21Z"
+assignee: "pundit-context-and-entry"
 blocked-by: null
 closed-reason: null
 ---
