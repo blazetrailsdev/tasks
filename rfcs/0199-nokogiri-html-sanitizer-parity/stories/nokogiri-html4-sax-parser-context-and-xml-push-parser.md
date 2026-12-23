@@ -33,6 +33,8 @@ Split from `nokogiri-html4-document-and-fragment` for the LOC ceiling. That stor
   (`ext/nokogiri/html4_sax_push_parser.c:92-93`), which is not ported
   (`lib/nokogiri/xml/sax/push_parser.rb`, `ext/nokogiri/xml_sax_push_parser.c`). It supplies
   `options`, `options=`, `replace_entities` and `replace_entities=`.
+  `packages/nokogiri/parity.config.ts` still lists `/xml/sax/push_parser.rb` as `NOT_CALLED`; a
+  ported subclass now needs it, so that row goes with the port.
 
 ## Acceptance criteria
 
