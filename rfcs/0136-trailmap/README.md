@@ -34,6 +34,7 @@ packages:
   - "solid-cable"
   - "web-push"
   - "activejob"
+  - "lograge"
 clusters:
   - "website-docs"
   - "ringo-runner"
