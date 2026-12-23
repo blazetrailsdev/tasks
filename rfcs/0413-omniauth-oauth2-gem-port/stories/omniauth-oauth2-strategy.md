@@ -8,7 +8,7 @@ packages: ["omniauth-oauth2"]
 deps:
   - oauth2-token-requests-and-auth-code
 deps-rfc: []
-est-loc: 700
+est-loc: 800
 priority: null
 pr: null
 claim: null
@@ -19,19 +19,18 @@ closed-reason: null
 
 ## Context
 
-RFC § Design 5. `lib/omniauth/strategies/oauth2.rb` (258 lines) and its spec. The
-hooks it needs are in `packages/omniauth/lib/strategy/sign-ins.ts`.
+RFC § Design 5. `lib/omniauth/strategies/oauth2.rb` (180 code lines) and its spec
+(737). This story takes the package, the options, `client`, PKCE and the request
+phase; `omniauth-oauth2-callback-phase` takes the rest. The hooks both need are in
+`packages/omniauth/lib/strategy/sign-ins.ts`. The source is already vendored, with
+`compareApi` and `compareTests` off in `vendor/sources.ts`.
 
 ## Acceptance criteria
 
 - [ ] `packages/omniauth-oauth2` exists and is enrolled in CI and the parity
-      gates. `parity:api` is 100%.
-- [ ] A callback whose `state` is missing or wrong fails with `csrf_detected`
-      unless `provider_ignores_state` is set.
-- [ ] Several sign-ins in progress at once each keep their own state, redirect URI
-      and PKCE verifier, up to `MAX_STORED_SIGN_INS`.
-- [ ] A sign-in against a local HTTP provider passes with PKCE on, for a JSON and
-      a form-encoded token response.
-- [ ] A subclass can define its own `uid`, `info` and `extra`, as the provider
-      gems do.
-- [ ] The package has a README that shows a provider subclass.
+      gates, and the two exclusions in `vendor/sources.ts` are gone.
+- [ ] The request phase stores the state and the PKCE verifier, and the matching
+      examples pass.
+- [ ] What the callback phase still misses is recorded against
+      `omniauth-oauth2-callback-phase`.
+- [ ] The package has a README.
