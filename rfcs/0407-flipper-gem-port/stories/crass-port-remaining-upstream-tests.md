@@ -2,7 +2,7 @@
 title: "html-sanitizer: port the rest of crass 1.0.10's test files"
 status: draft
 updated: 2026-12-23
-rfc: "0315-html-sanitizer"
+rfc: "0407-flipper-gem-port"
 cluster: null
 packages: []
 deps: []
