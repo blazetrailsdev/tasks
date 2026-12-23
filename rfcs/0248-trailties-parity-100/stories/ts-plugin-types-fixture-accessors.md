@@ -28,10 +28,7 @@ on a generated scaffold test that `bin/trails build` accepts. This holds for app
 engines. Rails defines the accessor in `setup_fixture_accessors`
 (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/test_fixtures.rb`).
 
-`packages/trailties/test/generators/engine-scaffold-typecheck.trails.test.ts` `editorDiagnostics`
-filters that one message out.
-
 ## Acceptance criteria
 
 - The ts-plugin types fixture accessors from `test/fixtures`, as `trails build` does.
-- The filter in `editorDiagnostics` is deleted and the test passes.
+- A test drives the ts-plugin on a scaffold test that reads a fixture accessor and gets no diagnostic.
