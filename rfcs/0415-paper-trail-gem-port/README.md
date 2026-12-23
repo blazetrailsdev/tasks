@@ -127,7 +127,6 @@ One gem spec also clears it by hand (`spec/controllers/widgets_controller_spec.r
 (`packages/activesupport/lib/isolated-execution-state.ts`):
 
 ```ts
-/** @missingRailsCall store — PERMANENT */
 store(): Record<string, unknown> {
   if (!IsolatedExecutionState.isKey("paper_trail")) {
     IsolatedExecutionState.set("paper_trail", { enabled: true });
@@ -177,26 +176,33 @@ block"), with precedents in `packages/activerecord/lib/no-touching.ts:42` and
 **`fork`'s copy is not deep enough on its own.** It copies the value with
 `rbObjDup`, which is shallow, so a change to a nested `controllerInfo` inside the
 block reached the caller (probed). Ruby restores a `deep_dup` afterwards, so there
-the caller never sees the change. The port's first step inside the fork is
-therefore `set(toH())`, a deep copy made with the gem's own helpers. Options passed
-to the block are merged after that, so they are used as given.
+the caller never sees the change. The port therefore merges
+`toH()`, the gem's own deep copy, into the fork before the options. The options
+themselves are used as given.
 
-**How the deviation is recorded.** Every receipt is a JSDoc tag with no prose:
+**How the deviation is recorded.**
 
-| where           | tag                                   | why                                                                                             |
-| --------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `Request.store` | `@missingRailsCall store — PERMANENT` | the body never calls `RequestStore.store`, which `pnpm parity:api:calls` reports as missing     |
-| `Request.with`  | `@inventedArm fork — PERMANENT`       | the body makes a call Ruby's does not; `pnpm parity:api:arms:throws` reds if the tag goes stale |
+| where           | receipt                          | why                                                                                             |
+| --------------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `Request.store` | `packages/paper-trail/CLAUDE.md` | `pnpm parity:api:calls` does not flag the missing `RequestStore.store` call, so a tag is stale  |
+| `Request.with`  | `@inventedArm fork — PERMANENT`  | the body makes a call Ruby's does not; `pnpm parity:api:arms:throws` reds if the tag goes stale |
 
-`parity:api:calls` fails on a missing call unless it is converged, receipted or
-baselined. This package adds no baseline row (trails `docs/parity-gates.md` § "A
-ported method body"). The ruling itself goes in `packages/paper-trail/CLAUDE.md`.
+The gate skips the call by design, for two reasons in `significantMissingCalls`
+(trails `packages/parity/lib/api-compare/compare.ts`). It skips a call that has the
+name of the method it is in, which it reads as recursion. It also flags a call only
+where a ported method of that name takes an argument, because Ruby records a
+zero-argument reader as a call. The second reason is why lograge's four calls are
+not flagged either. This package adds no baseline row (trails
+`docs/parity-gates.md` § "A ported method body").
 
 **What this costs.** An app that calls `RequestStore` itself has nothing to import
 in trails and moves to `CurrentAttributes`. If demand appears, a thin
 `request_store` wrapper over the same state can be added later without changing
-paper_trail. `lograge` also uses `request_store`, for two entries; it is not ported
-and is out of scope here.
+paper_trail.
+
+**Precedent.** `lograge` also uses `request_store`, for two entries. It is ported
+(trails#11767), with the same mapping and the same `executor.toComplete` cleanup
+(trails `packages/lograge/CLAUDE.md` § "`request_store` is mapped, not ported").
 
 An app that runs without the trailtie also runs without the cleanup hook, as a
 Rack app does in Ruby if it leaves out request_store's middleware. The README says
@@ -303,7 +309,8 @@ ported as it is, and no MySQL json arm is added.
 ## Non-goals
 
 - **`request_store`:** not a package (operator, 2026-12-23; § Design 3).
-- **`lograge`:** a separate gem that also uses `request_store`.
+- **`lograge`:** a separate gem that also uses `request_store`, ported on its own
+  (trails#11767).
 - **Cucumber helpers:** `frameworks/cucumber.rb` (operator, 2026-12-23); trails has no
   Cucumber, and the gem has no Cucumber tests of its own.
 - **`paper_trail-association_tracking`:** a separate gem; paper_trail's README

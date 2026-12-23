@@ -40,7 +40,7 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 ## Acceptance criteria
 
 - [ ] The three files are ported, except what needs a file a later story adds. `enabled_for_model?` comes with `paper-trail-model-config`, `extend PaperTrail::Cleaner` with `paper-trail-cleaner-and-version-limit`, and the `require`s of `record_history`, `compatibility` and `frameworks/*` with the stories that port those files. `PaperTrail.request()` answers `Request`; with options and a block it runs `Request.with`.
-- [ ] `Request.store` reads the `paper_trail` key, defaults to `{ enabled: true }`, and carries `@missingRailsCall store — PERMANENT`.
+- [ ] `Request.store` reads the `paper_trail` key and defaults to `{ enabled: true }`. `parity:api:calls` does not flag the missing `RequestStore.store` call, so the receipt is `packages/paper-trail/CLAUDE.md`, as in lograge.
 - [ ] `Request.with` runs its body in `IsolatedExecutionState.fork`, starts with a deep copy, and carries `@inventedArm fork — PERMANENT`. No baseline row is added.
 - [ ] In a `*.trails.test.ts` file: two overlapping `request({ whodunnit })` blocks each read their own value after an `await`, and the caller's value is unchanged throughout.
 - [ ] In the same file: changing a nested key of `controllerInfo` inside a block does not reach the caller. The test fails if the deep copy is removed.
