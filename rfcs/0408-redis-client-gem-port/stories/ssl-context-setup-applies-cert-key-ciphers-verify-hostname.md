@@ -1,6 +1,6 @@
 ---
 title: "SSLContext#_setup hands the handshake cert, key, ciphers, verify_depth and verify_hostname"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites

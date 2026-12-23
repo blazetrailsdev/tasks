@@ -1,6 +1,6 @@
 ---
 title: "json-generate-keeps-hash-insertion-order"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0348-ruby-compat"
 cluster: null

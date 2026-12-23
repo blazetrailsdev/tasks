@@ -1,6 +1,6 @@
 ---
 title: "Port the remaining OAuth2 grants; close out parity"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-client

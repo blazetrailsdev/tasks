@@ -1,6 +1,6 @@
 ---
 title: "dalli: emulate fetch_with_lock with an add-based lock key"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

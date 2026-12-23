@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: OptionParser#order, #permute, #search and typed arguments"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup

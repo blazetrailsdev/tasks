@@ -1,6 +1,6 @@
 ---
 title: "The lint rules that apply to any port ship in the parity ESLint plugin"
-status: ready
+status: claimed
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T16:01:13Z"
+assignee: "parity-tooling-runs-outside-the-monorepo"
 blocked-by: null
 closed-reason: null
 ---

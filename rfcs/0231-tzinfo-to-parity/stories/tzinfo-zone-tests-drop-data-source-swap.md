@@ -1,6 +1,6 @@
 ---
 title: "Zone tests drop the data source swap Ruby does not have"
-status: draft
+status: done
 updated: 2026-12-23
 rfc: "0231-tzinfo-to-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11764
+claim: "2026-12-23T16:02:59Z"
+assignee: "tzinfo-zone-tests-drop-data-source-swap"
 blocked-by: null
 closed-reason: null
 ---

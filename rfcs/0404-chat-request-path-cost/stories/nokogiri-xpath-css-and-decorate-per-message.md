@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xpath-css-and-decorate-per-message"
-status: ready
+status: claimed
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-23T16:41:54Z"
+assignee: "nokogiri-xpath-css-and-decorate-per-message"
 blocked-by: null
 closed-reason: null
 ---

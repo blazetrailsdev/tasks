@@ -1,6 +1,6 @@
 ---
 title: "Vitest: packages that fail in the runtime project import the state they need"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11765
+claim: "2026-12-23T16:03:33Z"
+assignee: "vitest-runtime-project-takes-packages-that-import-their-setup"
 blocked-by: null
 closed-reason: null
 ---

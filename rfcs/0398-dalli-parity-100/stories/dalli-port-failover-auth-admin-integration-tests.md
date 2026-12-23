@@ -1,6 +1,6 @@
 ---
 title: "dalli: port failover, authentication, fork and fiber integration tests"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
