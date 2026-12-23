@@ -1,6 +1,6 @@
 ---
 title: "The lint rules that apply to any port ship in the parity ESLint plugin"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo

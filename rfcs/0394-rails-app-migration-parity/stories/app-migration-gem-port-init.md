@@ -1,7 +1,7 @@
 ---
 title: "trails-parity gem init: start a gem port as a package with parity config and stubs"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-23
 rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]

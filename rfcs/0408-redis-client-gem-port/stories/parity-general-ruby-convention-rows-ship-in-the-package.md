@@ -1,6 +1,6 @@
 ---
 title: "parity-general-ruby-convention-rows-ship-in-the-package"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: null

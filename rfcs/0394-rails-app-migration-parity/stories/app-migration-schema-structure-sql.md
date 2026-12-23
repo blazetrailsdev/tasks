@@ -1,7 +1,7 @@
 ---
 title: "Schema level: compare a structure.sql app by static SQL DDL parsing"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-23
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [app-parity]

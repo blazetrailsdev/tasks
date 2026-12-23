@@ -1,7 +1,7 @@
 ---
 title: "Campfire port (examples/chat) adopts the per-level report"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-23
 rfc: "0394-rails-app-migration-parity"
 cluster: app-adopters
 packages: [app-parity]

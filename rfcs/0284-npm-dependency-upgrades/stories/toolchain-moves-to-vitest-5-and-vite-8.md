@@ -1,6 +1,6 @@
 ---
 title: "Move the test toolchain to vitest 5 and vite 8"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: toolchain

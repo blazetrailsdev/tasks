@@ -1,7 +1,7 @@
 ---
 title: "playground-seed-image-hits-database-is-locked"
-status: draft
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-23
 rfc: "0368-website"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11766
+claim: "2026-12-23T19:41:04Z"
+assignee: "playground-seed-image-hits-database-is-locked"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Gem parity for a user's gem port, from the published CLI"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-23
 rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]

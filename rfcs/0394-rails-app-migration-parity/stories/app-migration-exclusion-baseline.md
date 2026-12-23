@@ -1,7 +1,7 @@
 ---
 title: "Opt-in generated exclusion baseline for burndown, sharded and merge-safe"
-status: draft
-updated: 2026-12-18
+status: ready
+updated: 2026-12-23
 rfc: "0394-rails-app-migration-parity"
 cluster: app-tooling
 packages: [app-parity]
