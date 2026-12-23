@@ -1,0 +1,46 @@
+---
+title: "paper-trail: PaperTrail entry point, Config, and Request on IsolatedExecutionState"
+status: draft
+updated: 2026-12-23
+rfc: "0000-paper-trail-gem-port"
+cluster: paper-trail-core
+packages: []
+deps: ["paper-trail-package-setup"]
+deps-rfc: []
+est-loc: 560
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+The heart of the `request_store` decision; RFC § Design 3 has the mapping, the code and
+the receipts.
+
+- The one `RequestStore` call is `lib/paper_trail/request.rb:129-133`; `with` is `:80-88`.
+- `IsolatedExecutionState.fork` copies with `rbObjDup`, which is shallow
+  (`packages/activesupport/lib/isolated-execution-state.ts`). Precedent for the call and
+  its receipt: `packages/activerecord/lib/no-touching.ts:42`.
+- `Config` is a `Singleton` (`packages/ruby-compat/lib/singleton.ts:25`) and is
+  process-wide, unlike `Request`.
+- `enabled_for_#{model}` keys become `enabledFor` plus the class name
+  (`enabledForWidget`), in the store and in the options of `with`.
+
+Upstream files, in `vendor/paper-trail/v17.0.1/`:
+
+- `lib/paper_trail.rb` (138 lines)
+- `lib/paper_trail/config.rb` (41 lines)
+- `lib/paper_trail/request.rb` (163 lines)
+
+## Acceptance criteria
+
+- [ ] The three files are ported. `PaperTrail.request()` answers `Request`; with options and a block it runs `Request.with`.
+- [ ] `Request.store` reads the `paper_trail` key, defaults to `{ enabled: true }`, and carries `@missingRailsCall store — PERMANENT`.
+- [ ] `Request.with` runs its body in `IsolatedExecutionState.fork`, starts with a deep copy, and carries `@inventedArm fork — PERMANENT`. No baseline row is added.
+- [ ] In a `*.trails.test.ts` file: two overlapping `request({ whodunnit })` blocks each read their own value after an `await`, and the caller's value is unchanged throughout.
+- [ ] In the same file: changing a nested key of `controllerInfo` inside a block does not reach the caller. The test fails if the deep copy is removed.
+- [ ] A callable `whodunnit` survives the deep copy and is not called until `whodunnit` is read.
+- [ ] An invalid option raises `InvalidOption` with the gem's message, and the caller's store afterwards follows the ruling on RFC Open question 3.

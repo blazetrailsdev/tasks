@@ -1,0 +1,47 @@
+---
+title: "paper-trail: YAML and JSON serializers"
+status: draft
+updated: 2026-12-23
+rfc: "0000-paper-trail-gem-port"
+cluster: paper-trail-core
+packages: []
+deps:
+  [
+    "paper-trail-config-and-request-store",
+    "psych-dumps-a-whole-valued-float-as-a-number-object",
+    "respond-to-on-a-delegate-class-instance-raises-from-temporal-tag",
+  ]
+deps-rfc: []
+est-loc: 420
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC § Design 5. The YAML serializer is the default and loads safely.
+
+- Psych: `packages/ruby-compat/lib/psych.ts` (`safeLoad` `:363`, `unsafeLoad` `:283`).
+- Settings: `useYamlUnsafeLoad` and `yamlColumnPermittedClasses`
+  (`packages/activerecord/lib/active-record.ts:463,479`).
+- The two ruby-compat stories in `deps` are real blockers: without them a whole float is
+  lost and any `time` column raises.
+- `YAML.where_object_condition` puts the value into a `LIKE` pattern with Ruby's
+  `to_s` (`lib/paper_trail/serializers/yaml.rb`), so a Float `1.0` must render as `1.0`.
+
+Upstream files, in `vendor/paper-trail/v17.0.1/`:
+
+- `lib/paper_trail/serializers/yaml.rb` (68 lines)
+- `lib/paper_trail/serializers/json.rb` (36 lines)
+- `spec/paper_trail/serializers/*_spec.rb` (206 lines, 13 examples)
+- `spec/support/custom_json_serializer.rb`
+
+## Acceptance criteria
+
+- [ ] Both serializers and the four spec files are ported, and the examples pass.
+- [ ] Loading a class that is not permitted raises `Psych::DisallowedClass`.
+- [ ] A trails-only test dumps and loads one value of each: whole float, decimal, date, `time`, `TimeWithZone`, null, and strings that look like booleans.
+- [ ] A decimal is compared by value. Its text may differ from MRI in the precision prefix (`27:` for `18:`).

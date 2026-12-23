@@ -1,0 +1,33 @@
+---
+title: "paper-trail: Article, Book, Document and NoObject specs"
+status: draft
+updated: 2026-12-23
+rfc: "0000-paper-trail-gem-port"
+cluster: paper-trail-specs
+packages: []
+deps: ["paper-trail-dummy-models"]
+deps-rfc: []
+est-loc: 520
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+`Article` covers `ignore`, `skip`, `only`, and `meta` with functions, method names and
+literals. `Document` renames the association. `NoObject` has no `object` column.
+
+Upstream files, in `vendor/paper-trail/v17.0.1/`:
+
+- `spec/models/article_spec.rb` (263 lines, 30 examples)
+- `spec/models/book_spec.rb` (69 lines, 5 examples)
+- `spec/models/document_spec.rb` (51 lines, 5 examples)
+- `spec/models/no_object_spec.rb` (69 lines, 3 examples)
+
+## Acceptance criteria
+
+- [ ] Every spec file above is ported under its upstream test names and passes on SQLite, PostgreSQL and MariaDB.
+- [ ] `Article`'s `meta` uses `":name"` for a method and a plain string for a literal, and both are asserted.
