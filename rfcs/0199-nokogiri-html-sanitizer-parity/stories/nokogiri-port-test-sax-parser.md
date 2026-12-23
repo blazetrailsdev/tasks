@@ -25,6 +25,9 @@ shared trails clone, not pushed): 60/60 on `parity:test` with the assertion ratc
 from the PR of `nokogiri-html4-document` for the LOC ceiling, since it is about 920 changed lines alone.
 Cherry-pick that one commit onto `main`, run the pre-PR checks and open the PR. It rewrites
 `packages/nokogiri/test/support/doc.ts` to `test/helper.rb:446-539`, with members `null` until called.
+That commit deletes the 7 trails-only tests now on `main` in `test-parser.test.ts` ("emits start and end document
+callbacks" and the 6 after it). Move them to `packages/nokogiri/test/xml/sax/parser.trails.test.ts` instead
+(about 100 lines), or name the ported test that covers each one you drop.
 The `_xmlReadIO` blocker is gone, so no test is skipped for it.
 
 ## Acceptance criteria
