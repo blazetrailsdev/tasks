@@ -18,14 +18,13 @@ closed-reason: null
 
 ## Context
 
-`nokogiri-xpath-css-and-decorate-per-message` made `css` and `xpath` on a message fragment 1.7x to
-1.9x faster, chat's `SanitizeTags` selector 3x, a decorated `dup` 1.6x and the selector cache key
-5.9x. `PASS=cpu` of `scripts/bench/chat/run.sh` (`VUS=2 ITERATIONS=80 WARMUP_ITERATIONS=30`, a shared
-developer machine) read `nokogiri` 5.94% of busy CPU before and 5.21% and 5.38% after. The target
-was under 4%.
+`nokogiri-xpath-css-and-decorate-per-message` (trails#11769) made `css` and `xpath` on a message
+fragment 1.5x to 1.8x faster and the selector cache key 5.4x. `PASS=cpu` of
+`scripts/bench/chat/run.sh` (`VUS=2 ITERATIONS=80 WARMUP_ITERATIONS=30`, a shared developer machine)
+read `nokogiri` 5.94% of busy CPU before and 5.44% after. The target was under 4%, and the operator
+ruled on 2026-12-23 that this story carries it.
 
-No function is above 0.21% of busy CPU now, so per-call fast paths have little left to give. By
-caller, `nokogiri` self time is:
+No function but `decorate` (0.32%) is above 0.22% of busy CPU. By caller, `nokogiri` self time is:
 
 - 1.4% `css` from `Fragment#replace` (`packages/actiontext/lib/fragment.ts:45-52`) and 0.4% from
   `Fragment#findAll` (`:35-37`). `NodeSet#css` (`packages/nokogiri/lib/xml/node-set.ts`) makes an
@@ -35,8 +34,9 @@ caller, `nokogiri` self time is:
 - 0.7% `toHtml`: `serialize`, `writeTo` and `toFormat` (`packages/nokogiri/lib/xml/node.ts`), each
   child through its own `StringIO`.
 
-`Document#decorate` (`packages/nokogiri/lib/xml/document.ts`) is 0.20%: the store of a method on
-each wrapper costs about 200 ns whichever way it is written.
+`Document#decorate` (`packages/nokogiri/lib/xml/document.ts`) defines each method on each wrapper. A
+plain store is about 2x faster than `Object.defineProperty`, but makes the method enumerable, so it
+reads as an instance variable (`rbObjInstanceVariables`), which Ruby's `extend` does not do.
 
 ## Acceptance criteria
 
