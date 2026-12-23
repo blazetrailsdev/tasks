@@ -17,8 +17,8 @@ blocked-by: null
 
 ## Context
 
-RFC Open question 1, option (a). If the operator picks (b), the same code stays in this
-package's `test/` directory and is not exported.
+The operator ruled that the RSpec helpers are ported as a Vitest entry and the Cucumber
+helper is not ported (RFC Open question 1).
 
 The RSpec file turns versioning off before each test, resets the request state, and
 turns versioning on for tests marked `versioning: true`. Custom matchers have a

@@ -285,10 +285,10 @@ ported as it is, and no MySQL json arm is added.
   `*.trails.test.ts` files.
 - **Test helpers.** trails has no RSpec or Cucumber, so neither helper file can be
   ported as it stands. The behaviour is still needed: the gem's own specs turn
-  versioning on with it, and so do apps. Proposal (Open question 1): port
-  `frameworks/rspec.rb` and `frameworks/rspec/helpers.rb` as a Vitest entry,
-  `@blazetrails/paper-trail/vitest`, and record `frameworks/cucumber.rb` as a
-  `PERMANENT` unported file.
+  versioning on with it, and so do apps. So `frameworks/rspec.rb` and
+  `frameworks/rspec/helpers.rb` are ported as a Vitest entry,
+  `@blazetrails/paper-trail/vitest`, and `frameworks/cucumber.rb` is a `PERMANENT`
+  unported file (Open question 1).
 - **Two memory specs are skipped.** `spec/models/widget_spec.rb:701,734` measure
   allocated kilobytes with `memory_profiler`. Node reports no such count (trails
   `docs/porting/runtime-facts.md`, "Allocated-object count"), so both are
@@ -307,7 +307,8 @@ ported as it is, and no MySQL json arm is added.
 
 - **`request_store`:** not a package (operator, 2026-12-23; § Design 3).
 - **`lograge`:** a separate gem that also uses `request_store`.
-- **Cucumber helpers:** `frameworks/cucumber.rb`; trails has no Cucumber.
+- **Cucumber helpers:** `frameworks/cucumber.rb` (operator, 2026-12-23); trails has no
+  Cucumber, and the gem has no Cucumber tests of its own.
 - **`paper_trail-association_tracking`:** a separate gem; paper_trail's README
   points to it for restoring associations.
 - **json queries on MySQL and MariaDB:** upstream has none.
@@ -375,36 +376,29 @@ queue, so they have to be spawned by hand. Phases 2 to 4 can run side by side.
 
 ## Open questions
 
-Each has a recommendation the stories already follow. A different answer changes only the
-stories named.
+All resolved by the operator on 2026-12-23:
 
-1. **RSpec and Cucumber helpers.** Options: (a) port the RSpec file as a Vitest
-   entry, `@blazetrails/paper-trail/vitest`, with `withVersioning`, `beVersioned`,
-   `haveAVersionWith` and `haveAVersionWithChanges`, and leave Cucumber out for good;
-   (b) leave both out, and keep the helper private to this package's tests.
-   Recommendation: (a). Apps need it to test their own models, and the port's specs
-   need it either way. (`paper-trail-vitest-helpers`,
-   and the matchers in `paper-trail-where-object-queries`)
-2. **Default serializer.** Options: (a) keep upstream's YAML; (b) default to JSON.
-   With YAML, an app that has a `text` column and permits no classes gets
+1. **RSpec and Cucumber helpers.** Port the RSpec file as a Vitest entry,
+   `@blazetrails/paper-trail/vitest`, with `withVersioning`, `beVersioned`,
+   `haveAVersionWith` and `haveAVersionWithChanges`. Apps need it to test their own
+   models, and the port's specs need it too. The Cucumber helper is not ported.
+   (`paper-trail-vitest-helpers`, `paper-trail-where-object-queries`)
+2. **Default serializer.** Keep upstream's YAML, so rows from an existing Rails app read
+   correctly. An app that has a `text` column and permits no classes gets
    `Psych::DisallowedClass` on the first `reify`, because `created_at` is a
-   `TimeWithZone`. That is also what Ruby does. Recommendation: (a), so rows from an
-   existing Rails app read correctly, with the README recommending json columns and
-   listing the classes to permit.
-   (`paper-trail-serializers`)
-3. **An upstream bug in `Request.with`.** With an invalid option, or options and no
-   block, Ruby's `ensure` runs before `before` is set and empties the store
-   (`lib/paper_trail/request.rb:80-88`). `enabled?` is then false and nothing is
-   recorded for the rest of that request (confirmed by running the gem). Options: (a)
-   keep the whole body inside the fork, so the damage ends with the call; (b) copy the
-   bug. Recommendation: (a). It is what the fork gives without extra code, and
-   silently losing audit rows is the worse outcome. Report it upstream.
-   (`paper-trail-config-and-request-store`)
-4. **Runtimes without Node's async context.** The fallback adapter runs `fork`'s block
-   without isolating it, so overlapping `request(...)` blocks there share a
-   `whodunnit`. Every use of `fork` in trails has this limit. Recommendation: document
-   it, and add nothing here. (`paper-trail-parity-closeout`)
+   `TimeWithZone`; Ruby does the same. The README recommends json columns and lists the
+   classes to permit. (`paper-trail-serializers`)
+3. **An upstream bug in `Request.with`.** Do not copy it. With an invalid option, or
+   options and no block, Ruby's `ensure` runs before `before` is set and empties the store
+   (`lib/paper_trail/request.rb:80-88`), so nothing is recorded for the rest of that
+   request (confirmed by running the gem). The port keeps the whole body inside the fork,
+   so the caller's store is untouched. (`paper-trail-config-and-request-store`)
+4. **Runtimes without Node's async context.** Document the limit and add nothing. The
+   fallback adapter runs `fork`'s block without isolating it, so overlapping
+   `request(...)` blocks there share a `whodunnit`, as every use of `fork` in trails
+   does. (`paper-trail-parity-closeout`)
 
 ## Changelog
 
 - 2026-12-23: initial RFC
+- 2026-12-23: open questions resolved by the operator

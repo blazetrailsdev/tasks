@@ -47,4 +47,4 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 - [ ] A callable `whodunnit` survives the deep copy and is not called until `whodunnit` is read.
 - [ ] A synchronous block's value is answered directly, as in Ruby; an async block answers a promise.
 - [ ] `PaperTrail.serializer` is the YAML serializer by default and can be set to the JSON one.
-- [ ] An invalid option raises `InvalidOption` with the gem's message, and the caller's store afterwards follows the ruling on RFC Open question 3.
+- [ ] An invalid option raises `InvalidOption` with the gem's message, and leaves the caller's store as it was: `enabled` stays true and `whodunnit` is kept. So does a call with options and no block. The gem empties the store in both cases, and the operator ruled not to copy that (RFC Open question 3).
