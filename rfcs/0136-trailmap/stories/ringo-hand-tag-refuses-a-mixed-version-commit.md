@@ -24,6 +24,8 @@ closed-reason: null
 
 On 2026-12-22 at 19:32:12 UTC `release-tag.yml` refused 7152dbd754 for v0.1.0-alpha0.17, because `packages/devise-security` and `packages/rails-email-validator` were at alpha0.16. At 19:33:56 the hand tag was pushed on that same commit. `release.yml` failed on it, and the tag had to be deleted before the release could go on. `docs/releasing.md` now says not to tag such a commit by hand, but the button still does it.
 
+trailmap#289 does the page's half: it reads `release-tag.yml`'s refusal and shows the recovery instead of the button. ringo's check is still to do.
+
 ## Acceptance criteria
 
 - `releaseTagScript` runs the same version check as `release-tag.yml` on the commit it is about to tag. If a package differs, it pushes nothing, fails the Tag step, and names the packages in a `::release-error`.
