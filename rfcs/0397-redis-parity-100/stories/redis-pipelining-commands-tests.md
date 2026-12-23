@@ -24,6 +24,8 @@ Measured on trails `origin/main` `cecb4e18b0` with `pnpm parity:test --package r
 
 - `vendor/redis/v6.1.1/test/redis/pipelining_commands_test.rb` — 32 missing
 
+The port is already written. The trails branch `redis-pipelining-commands-port` holds one commit with all 32 tests passing, plus the `Future` fixes in `packages/redis/lib/pipeline.ts`. It was left out of trails#11734 for size. Start from it: rebase it on main, check it, and open its PR.
+
 ## Acceptance criteria
 
 - [ ] Port every Ruby test listed above into its convention TS file (`packages/redis/test/...`), keeping the Ruby names verbatim.
