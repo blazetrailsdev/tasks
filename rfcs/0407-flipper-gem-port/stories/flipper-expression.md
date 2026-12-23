@@ -1,0 +1,39 @@
+---
+title: "flipper: port Expression, Constant and the builder"
+status: draft
+updated: 2026-12-22
+rfc: "0407-flipper-gem-port"
+cluster: flipper-core
+packages: ["flipper"]
+deps: ["flipper-expression-functions"]
+deps-rfc: []
+est-loc: 200
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC § Design 3. `Expression#evaluate` is async because `FeatureEnabled` reads
+the adapter. Its specs build expressions through `Flipper`, so they are in
+`flipper-expression-specs`.
+
+Upstream files, in `vendor/flipper/v1.5.1/`:
+
+- `lib/flipper/expression.rb` (175 lines)
+- `lib/flipper/expression/builder.rb` (73 lines)
+- `lib/flipper/expression/constant.rb` (31 lines)
+
+## Acceptance criteria
+
+- [ ] Every file above ported.
+- [ ] `Expression.build` finds functions in the `Expressions` namespace only,
+      never on a JS global or prototype (`{ constructor: [] }` raises
+      `UnknownFunction`).
+- [ ] `==` and `hash` work through ruby-compat's `rbEqual` / `rbHash`, which
+      `remove_expression` relies on.
+- [ ] A trails smoke test builds, evaluates and prunes one nested expression.

@@ -1,0 +1,29 @@
+---
+title: "flipper: port feature_spec.rb:464-1035"
+status: draft
+updated: 2026-12-22
+rfc: "0407-flipper-gem-port"
+cluster: flipper-core
+packages: ["flipper"]
+deps: ["flipper-dsl-and-entry"]
+deps-rfc: []
+est-loc: 480
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`#state`, the group and value readers, `#gate_values`, and adding expressions.
+
+Upstream files, in `vendor/flipper/v1.5.1/`:
+
+- `spec/flipper/feature_spec.rb:464-1035`
+
+## Acceptance criteria
+
+- [ ] Every file above ported by name and passing.
