@@ -6,7 +6,7 @@ rfc: "0413-omniauth-oauth2-gem-port"
 cluster: oa2-strategy
 packages: ["omniauth-oauth2"]
 deps:
-  - oauth2-access-token
+  - oauth2-token-requests-and-auth-code
 deps-rfc: []
 est-loc: 700
 priority: null
