@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: bring the crass port from 1.0.6 to 1.0.10"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11745
 claim: "2026-12-23T04:44:27Z"
 assignee: "crass-security-bump"
 blocked-by: null
