@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-core
-packages: []
-deps: ["paper-trail-attribute-serializers", "paper-trail-model-config"]
+packages: ["paper-trail"]
+deps: ["paper-trail-model-config"]
 deps-rfc: []
 est-loc: 480
 priority: null

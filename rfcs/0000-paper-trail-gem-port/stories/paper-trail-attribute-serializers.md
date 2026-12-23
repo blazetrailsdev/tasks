@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-core
-packages: []
+packages: ["paper-trail"]
 deps: ["paper-trail-serializers"]
 deps-rfc: []
 est-loc: 330
@@ -36,6 +36,6 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 ## Acceptance criteria
 
 - [ ] The five files are ported.
-- [ ] The array serializer spec passes. `object_attribute_spec.rb` needs the dummy models and is ported in `paper-trail-json-column-specs`.
+- [ ] The array serializer spec passes. `object_attribute_spec.rb` needs `PostgresUser` and is ported in `paper-trail-json-column-specs`.
 - [ ] A trails-only test covers an enum in both directions, including an old row that stored the label instead of the number.
 - [ ] A PostgreSQL array round-trips with nulls and nested arrays.

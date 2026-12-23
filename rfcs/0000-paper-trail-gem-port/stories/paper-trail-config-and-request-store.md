@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-core
-packages: []
+packages: ["paper-trail"]
 deps: ["paper-trail-package-setup"]
 deps-rfc: []
 est-loc: 560
@@ -37,10 +37,11 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
 ## Acceptance criteria
 
-- [ ] The three files are ported. `PaperTrail.request()` answers `Request`; with options and a block it runs `Request.with`.
+- [ ] The three files are ported, except what needs a file a later story adds: `enabled_for_model?` comes with `paper-trail-model-config`, and `extend PaperTrail::Cleaner` with `paper-trail-cleaner-and-version-limit`. `PaperTrail.request()` answers `Request`; with options and a block it runs `Request.with`.
 - [ ] `Request.store` reads the `paper_trail` key, defaults to `{ enabled: true }`, and carries `@missingRailsCall store — PERMANENT`.
 - [ ] `Request.with` runs its body in `IsolatedExecutionState.fork`, starts with a deep copy, and carries `@inventedArm fork — PERMANENT`. No baseline row is added.
 - [ ] In a `*.trails.test.ts` file: two overlapping `request({ whodunnit })` blocks each read their own value after an `await`, and the caller's value is unchanged throughout.
 - [ ] In the same file: changing a nested key of `controllerInfo` inside a block does not reach the caller. The test fails if the deep copy is removed.
 - [ ] A callable `whodunnit` survives the deep copy and is not called until `whodunnit` is read.
+- [ ] A synchronous block's value is answered directly, as in Ruby; an async block answers a promise.
 - [ ] An invalid option raises `InvalidOption` with the gem's message, and the caller's store afterwards follows the ruling on RFC Open question 3.

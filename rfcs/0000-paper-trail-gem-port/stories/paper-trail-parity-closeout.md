@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-close
-packages: []
+packages: ["paper-trail"]
 deps:
   [
     "paper-trail-overlapping-requests-acceptance",
@@ -16,7 +16,8 @@ deps:
     "paper-trail-sti-and-item-subtype-specs",
     "paper-trail-on-option-and-event-specs",
     "paper-trail-small-model-specs",
-    "paper-trail-request-config-and-serializer-specs",
+    "paper-trail-request-and-entry-specs",
+    "paper-trail-config-and-serializer-specs",
     "paper-trail-reads-rows-written-by-ruby",
   ]
 deps-rfc: []

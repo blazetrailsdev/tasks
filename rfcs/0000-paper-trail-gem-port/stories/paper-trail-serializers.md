@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-core
-packages: []
+packages: ["paper-trail"]
 deps:
   [
     "paper-trail-config-and-request-store",
@@ -12,7 +12,7 @@ deps:
     "respond-to-on-a-delegate-class-instance-raises-from-temporal-tag",
   ]
 deps-rfc: []
-est-loc: 420
+est-loc: 340
 priority: null
 pr: null
 claim: null
@@ -36,12 +36,12 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 
 - `lib/paper_trail/serializers/yaml.rb` (68 lines)
 - `lib/paper_trail/serializers/json.rb` (36 lines)
-- `spec/paper_trail/serializers/*_spec.rb` (206 lines, 13 examples)
+- `spec/paper_trail/serializers/custom_json_serializer_spec.rb`, `custom_yaml_serializer_spec.rb` (67 lines, 4 examples)
 - `spec/support/custom_json_serializer.rb`
 
 ## Acceptance criteria
 
-- [ ] Both serializers and the four spec files are ported, and the examples pass.
+- [ ] Both serializers are ported, and the two spec files pass. `yaml_spec.rb` and `json_spec.rb` read `PaperTrail::Version`, so they are ported in `paper-trail-config-and-serializer-specs`.
 - [ ] Loading a class that is not permitted raises `Psych::DisallowedClass`.
 - [ ] A trails-only test dumps and loads one value of each: whole float, decimal, date, `time`, `TimeWithZone`, null, and strings that look like booleans.
 - [ ] A decimal is compared by value. Its text may differ from MRI in the precision prefix (`27:` for `18:`).

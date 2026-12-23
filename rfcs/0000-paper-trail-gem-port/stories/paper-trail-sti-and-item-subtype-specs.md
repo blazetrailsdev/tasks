@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-specs
-packages: []
-deps: ["paper-trail-dummy-models", "paper-trail-update-item-subtype-generator"]
+packages: ["paper-trail"]
+deps: ["paper-trail-dummy-models-rest", "paper-trail-update-item-subtype-generator"]
 deps-rfc: []
 est-loc: 520
 priority: null

@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-23
 rfc: "0000-paper-trail-gem-port"
 cluster: paper-trail-core
-packages: []
-deps: ["paper-trail-version-model"]
+packages: ["paper-trail"]
+deps: ["paper-trail-dummy-models-core"]
 deps-rfc: []
-est-loc: 440
+est-loc: 520
 priority: null
 pr: null
 claim: null
@@ -18,7 +18,7 @@ blocked-by: null
 ## Context
 
 RFC § Design 6 has the table of column types. All five classes answer a relation and do
-not query, so they are synchronous.
+not query, so they are synchronous. The two test matchers built on them come here too.
 
 - An `object_changes_adapter` with the matching method replaces the query
   (`where_object_changes.rb:26-30`).
@@ -33,11 +33,13 @@ Upstream files, in `vendor/paper-trail/v17.0.1/`:
 - `lib/paper_trail/queries/versions/*.rb` (5 files, 302 lines)
 - `lib/paper_trail/version_concern.rb:71-163`
 - `spec/support/custom_object_changes_adapter.rb`
+- `lib/paper_trail/frameworks/rspec.rb:26-42` (`have_a_version_with`, `have_a_version_with_changes`)
 
 ## Acceptance criteria
 
 - [ ] The five classes and the five `VersionConcern` methods are ported.
 - [ ] Trails-only tests check the SQL of each arm on the database that has the column type.
+- [ ] `haveAVersionWith` and `haveAVersionWithChanges` are added to `@blazetrails/paper-trail/vitest` as async matchers, and tested on a real model.
 - [ ] A `text` column raises `UnsupportedColumnType` with the gem's message, except in `whereObject`.
 - [ ] A non-hash argument raises `ArgumentError`. The caller's hash is not changed.
-- [ ] A value holding `%`, `_` or a quote matches only itself in the json arm.
+- [ ] In the json arm a `%`, `_` or quote in a value is matched literally, not as a pattern.

@@ -39,7 +39,7 @@ decision, 2026-12-23). paper_trail uses it in one method, and that method is
 mapped onto `IsolatedExecutionState`, which trails already has (§ Design 3).
 
 The smallest useful slice, a model that records versions with the right
-`whodunnit` under concurrent requests, is 16 of the 32 stories (§ Rollout).
+`whodunnit` under concurrent requests, is 16 of the 34 stories (§ Rollout).
 
 ## Motivation
 
@@ -51,13 +51,15 @@ Measured on the pinned commit:
 
 | tree                        | size                           | notes                                             |
 | --------------------------- | ------------------------------ | ------------------------------------------------- |
-| `lib/**/*.rb`               | 3,443 lines (about 1,900 code) | the rest is comments and blanks                   |
+| `lib/**/*.rb`               | 3,443 lines (about 1,950 code) | the rest is comments and blanks                   |
 | `lib/generators/**`         | 2 generators, 4 templates      | `install`, `update_item_subtype`                  |
 | `spec/**` run on SQLite     | 450 examples, 0 failures       | Rails 8.1.4.1, ruby 3.3.11                        |
 | `spec/**` run on PostgreSQL | 521 examples, 0 failures       | 71 more: json / jsonb columns, arrays, encryption |
 | `spec/dummy_app/**`         | 67 model files, 1 migration    | upstream's own tables                             |
 
-MySQL was not run: the `mysql2` gem would not build on the machine used.
+MySQL was not run: the `mysql2` gem would not build on the machine used. Upstream's CI
+runs it on MySQL 8.0. trails' third lane is MariaDB, which upstream does not test, so a
+spec that fails only there is a finding to file, not a reason to change the port.
 
 **Prior art.** A search of `rfcs/` and `archive/` for `paper_trail`,
 `paper-trail`, `request_store` and `RequestStore` finds nothing. Neither gem is
@@ -249,10 +251,10 @@ to wrap requests in an executor or delete the key at the end of each one.
 `where_attribute_changes` each switch on the column type
 (`lib/paper_trail/queries/versions/*.rb`):
 
-| column  | `where_object` | `where_object_changes`         | `_from`, `_to`, `where_attribute_changes` |
+| column  | `where_object` | `where_object_changes`         | `_from`, `_to`; `where_attribute_changes` |
 | ------- | -------------- | ------------------------------ | ----------------------------------------- |
-| `jsonb` | `@>`           | `@>`                           | `->>` SQL                                 |
-| `json`  | `->>`          | `->>` with `ILIKE`             | `->>` SQL                                 |
+| `jsonb` | `@>`           | `@>`                           | `->>` with `ILIKE`; `->`                  |
+| `json`  | `->>`          | `->>` with `ILIKE`             | `->>` with `ILIKE`; `->`                  |
 | `text`  | `LIKE`         | raises `UnsupportedColumnType` | raises `UnsupportedColumnType`            |
 
 Upstream runs the json arms on PostgreSQL only, and so does the port. The SQL is
@@ -288,7 +290,7 @@ ported as it is, and no MySQL json arm is added.
   `frameworks/rspec.rb` and `frameworks/rspec/helpers.rb` as a Vitest entry,
   `@blazetrails/paper-trail/vitest`, and record `frameworks/cucumber.rb` as a
   `PERMANENT` unported file.
-- **Two memory specs are skipped.** `spec/models/widget_spec.rb:705,738` measure
+- **Two memory specs are skipped.** `spec/models/widget_spec.rb:701,734` measure
   allocated kilobytes with `memory_profiler`. Node reports no such count (trails
   `docs/porting/runtime-facts.md`, "Allocated-object count"), so both are
   `PERMANENT-SKIP`.
@@ -330,17 +332,18 @@ ported as it is, and no MySQL json arm is added.
 
 ## Rollout
 
-32 stories, about 13,900 lines with tests. The first phase is 16 of them, about 6,300
-lines.
+34 stories, about 14,500 lines with tests. The first phase is 16 of them, about 6,000
+lines, and is mostly one chain: the longest run of dependent stories is 14.
 
 1. **Smallest useful slice.** A model with `hasPaperTrail` records versions with the
    right `whodunnit`, and `reify` works:
    1. Setup: `paper-trail-vendor-source`, `paper-trail-package-setup`,
       `paper-trail-dummy-schema`
-   2. Core: `paper-trail-config-and-request-store`, `paper-trail-vitest-helpers`,
+   2. Core: `paper-trail-config-and-request-store`,
       `paper-trail-serializers`, `paper-trail-attribute-serializers`,
-      `paper-trail-model-config`, `paper-trail-version-model`, `paper-trail-events`,
-      `paper-trail-reifier`, `paper-trail-record-trail`, `paper-trail-dummy-models`
+      `paper-trail-version-model`, `paper-trail-model-config`, `paper-trail-events`,
+      `paper-trail-reifier`, `paper-trail-record-trail`, `paper-trail-vitest-helpers`,
+      `paper-trail-dummy-models-core`
    3. Rails: `paper-trail-trailtie-and-request-cleanup`,
       `paper-trail-controller-integration`,
       `paper-trail-overlapping-requests-acceptance`
@@ -348,16 +351,18 @@ lines.
    `paper-trail-cleaner-and-version-limit`
 3. **Generators:** `paper-trail-install-generator`,
    `paper-trail-update-item-subtype-generator`
-4. **Upstream specs:** `paper-trail-text-query-specs`, `paper-trail-json-column-specs`,
+4. **Upstream specs:** `paper-trail-dummy-models-rest`, `paper-trail-text-query-specs`, `paper-trail-json-column-specs`,
    `paper-trail-widget-specs-recording`, `paper-trail-widget-specs-reify-and-navigation`,
    `paper-trail-article-book-and-document-specs`,
    `paper-trail-person-and-translation-specs`, `paper-trail-sti-and-item-subtype-specs`,
    `paper-trail-on-option-and-event-specs`, `paper-trail-small-model-specs`,
-   `paper-trail-request-config-and-serializer-specs`
+   `paper-trail-request-and-entry-specs`,
+   `paper-trail-config-and-serializer-specs`
 5. **Close:** `paper-trail-reads-rows-written-by-ruby`, `paper-trail-parity-closeout`
 
-The two `0348-ruby-compat` stories come first. `paper-trail-serializers` depends on
-both.
+The two `0348-ruby-compat` stories come first: `paper-trail-serializers`, and so the
+first phase, depends on both. That RFC is a backlog whose stories never enter the ready
+queue, so they have to be spawned by hand. Phases 2 to 4 can run side by side.
 
 ## Verification
 
@@ -371,18 +376,23 @@ both.
 
 ## Open questions
 
+Each has a recommendation the stories already follow. A different answer changes only the
+stories named.
+
 1. **RSpec and Cucumber helpers.** Options: (a) port the RSpec file as a Vitest
    entry, `@blazetrails/paper-trail/vitest`, with `withVersioning`, `beVersioned`,
    `haveAVersionWith` and `haveAVersionWithChanges`, and leave Cucumber out for good;
    (b) leave both out, and keep the helper private to this package's tests.
    Recommendation: (a). Apps need it to test their own models, and the port's specs
-   need it either way.
+   need it either way. (`paper-trail-vitest-helpers`,
+   and the matchers in `paper-trail-where-object-queries`)
 2. **Default serializer.** Options: (a) keep upstream's YAML; (b) default to JSON.
    With YAML, an app that has a `text` column and permits no classes gets
    `Psych::DisallowedClass` on the first `reify`, because `created_at` is a
    `TimeWithZone`. That is also what Ruby does. Recommendation: (a), so rows from an
    existing Rails app read correctly, with the README recommending json columns and
    listing the classes to permit.
+   (`paper-trail-serializers`)
 3. **An upstream bug in `Request.with`.** With an invalid option, or options and no
    block, Ruby's `ensure` runs before `before` is set and empties the store
    (`lib/paper_trail/request.rb:80-88`). `enabled?` is then false and nothing is
@@ -390,10 +400,11 @@ both.
    keep the whole body inside the fork, so the damage ends with the call; (b) copy the
    bug. Recommendation: (a). It is what the fork gives without extra code, and
    silently losing audit rows is the worse outcome. Report it upstream.
+   (`paper-trail-config-and-request-store`)
 4. **Runtimes without Node's async context.** The fallback adapter runs `fork`'s block
    without isolating it, so overlapping `request(...)` blocks there share a
    `whodunnit`. Every use of `fork` in trails has this limit. Recommendation: document
-   it, and add nothing here.
+   it, and add nothing here. (`paper-trail-parity-closeout`)
 
 ## Changelog
 
