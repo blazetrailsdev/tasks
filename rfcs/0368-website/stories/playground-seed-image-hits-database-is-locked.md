@@ -1,6 +1,6 @@
 ---
 title: "playground-seed-image-hits-database-is-locked"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0368-website"
 cluster: null

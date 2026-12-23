@@ -1,6 +1,6 @@
 ---
 title: "One owner table for the dependency ranges the generators write"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11775
+claim: "2026-12-23T22:14:33Z"
+assignee: "one-owner-table-for-generated-dependency-ranges"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Vitest: trails-tsc's tests move to the runtime project"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

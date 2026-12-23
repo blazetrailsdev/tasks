@@ -1,6 +1,6 @@
 ---
 title: "The comparison gate stack is one parity command, for one package or the whole repository"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
@@ -9,7 +9,7 @@ deps: [parity-tooling-runs-outside-the-monorepo]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11772
 claim: "2026-12-23T21:59:24Z"
 assignee: "parity-comparison-stack-runs-as-one-command"
 blocked-by: null

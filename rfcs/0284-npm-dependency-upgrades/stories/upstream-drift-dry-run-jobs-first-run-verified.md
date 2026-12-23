@@ -1,6 +1,6 @@
 ---
 title: "Verify the upstream drift workflow's Ruby dry-run jobs on GitHub"
-status: ready
+status: blocked
 updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Waits for trails#11773 to merge: it fixes the ENOENT that failed every dry run of run 51450936046, which also spent that week's limit of 5. The next runs that can start one are from Monday 2026-12-28."
 closed-reason: null
 ---
 

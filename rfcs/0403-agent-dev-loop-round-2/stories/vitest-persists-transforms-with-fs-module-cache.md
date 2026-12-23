@@ -1,6 +1,6 @@
 ---
 title: "Vitest: transforms persist on disk between runs"
-status: claimed
+status: in-progress
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup
@@ -9,7 +9,7 @@ deps: [toolchain-moves-to-vitest-5-and-vite-8]
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11772
 claim: "2026-12-23T21:59:24Z"
 assignee: "parity-comparison-stack-runs-as-one-command"
 blocked-by: null

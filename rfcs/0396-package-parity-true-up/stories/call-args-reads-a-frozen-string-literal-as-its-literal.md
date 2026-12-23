@@ -1,6 +1,6 @@
 ---
 title: "parity: call-args reads a frozen String literal as its literal"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0396-package-parity-true-up"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11776
+claim: "2026-12-23T22:40:02Z"
+assignee: "call-args-reads-a-frozen-string-literal-as-its-literal"
 blocked-by: null
 closed-reason: null
 ---

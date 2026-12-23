@@ -1,6 +1,6 @@
 ---
 title: "Dry run libyaml 0.2.7 failing on main @785fb28a"
-status: ready
+status: in-progress
 updated: 2026-12-23
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11773
+claim: "2026-12-23T22:30:46Z"
+assignee: "red-785fb28a"
 blocked-by: null
 closed-reason: null
 ---

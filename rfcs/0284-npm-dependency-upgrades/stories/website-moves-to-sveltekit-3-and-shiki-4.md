@@ -1,7 +1,7 @@
 ---
 title: "Move the website to SvelteKit 3, vite-plugin-svelte 7 and shiki 4"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
 packages: ["website"]
@@ -9,9 +9,9 @@ deps: ["toolchain-moves-to-vitest-5-and-vite-8"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11775
+claim: "2026-12-23T22:14:33Z"
+assignee: "one-owner-table-for-generated-dependency-ranges"
 blocked-by: null
 closed-reason: null
 ---

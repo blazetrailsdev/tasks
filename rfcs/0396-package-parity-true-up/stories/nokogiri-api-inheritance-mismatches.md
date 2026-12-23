@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: add 1 missing API members in Inheritance mismatches"
-status: ready
-updated: 2026-12-21
+status: done
+updated: 2026-12-23
 rfc: "0396-package-parity-true-up"
 cluster: nokogiri-api
 packages:
@@ -10,9 +10,9 @@ deps: ["nokogiri-html4-document"]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11759
+claim: "2026-12-23T22:40:02Z"
+assignee: "call-args-reads-a-frozen-string-literal-as-its-literal"
 blocked-by: null
 closed-reason: null
 ---

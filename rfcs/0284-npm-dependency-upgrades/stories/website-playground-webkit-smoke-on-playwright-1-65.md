@@ -1,7 +1,7 @@
 ---
 title: "Move the workspace to playwright 1.65 with the WebKit playground smoke green"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
 packages: ["website", "browser-runtime", "actiontext"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11775
+claim: "2026-12-23T22:14:33Z"
+assignee: "one-owner-table-for-generated-dependency-ranges"
 blocked-by: null
 closed-reason: null
 ---

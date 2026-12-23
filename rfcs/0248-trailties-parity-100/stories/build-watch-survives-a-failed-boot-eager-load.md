@@ -1,6 +1,6 @@
 ---
 title: "build-watch-survives-a-failed-boot-eager-load"
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0248-trailties-parity-100"
 cluster: null
