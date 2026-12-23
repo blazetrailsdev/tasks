@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-**Repo:** trailmap. `eslint.config.ts` has no `ignores`, so `pnpm lint` also walks `public/vite-test/assets/`, which a test run empties and rebuilds (`test/global-setup.ts`, `ViteAssets.instance().builder().build()`).
+**Repo:** trailmap. `eslint.config.mjs` has no `ignores`, so `pnpm lint` also walks `public/vite-test/assets/`, which a test run empties and rebuilds (`test/global-setup.ts`, `ViteAssets.instance().builder().build()`).
 
 Linting while tests run can crash, as it did on 2026-12-22 during trailmap#289:
 
