@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: port the rest of crass 1.0.10's test files"
-status: claimed
+status: done
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
+pr: trails#11762
 claim: "2026-12-23T14:28:29Z"
 assignee: "crass-port-remaining-upstream-tests"
 blocked-by: null

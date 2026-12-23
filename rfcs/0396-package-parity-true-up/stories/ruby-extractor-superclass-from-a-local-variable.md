@@ -1,6 +1,6 @@
 ---
 title: "Ruby extractor resolves a superclass held in a local variable"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0396-package-parity-true-up"
 cluster: null

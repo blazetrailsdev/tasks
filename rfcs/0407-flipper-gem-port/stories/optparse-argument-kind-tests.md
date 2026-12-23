@@ -1,6 +1,6 @@
 ---
 title: "optparse-argument-kind-tests"
-status: draft
+status: closed
 updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the tests did not need a separate PR. The operator approved the extra lines, so trails#11758 ports all of them except test_conv and test_pattern, which are optparse-regexp-argument."
 ---
 
 ## Context

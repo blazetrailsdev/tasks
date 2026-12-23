@@ -1,6 +1,6 @@
 ---
 title: "Port do_xinclude's safe_copy arm onto XML::Node"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

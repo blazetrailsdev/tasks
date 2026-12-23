@@ -1,6 +1,6 @@
 ---
 title: "Solid Cache writes: serializing and upserting an entry"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: database

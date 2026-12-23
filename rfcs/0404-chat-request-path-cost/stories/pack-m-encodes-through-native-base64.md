@@ -1,6 +1,6 @@
 ---
 title: 'pack("m") encodes through the native Base64 encoder'
-status: draft
+status: ready
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: null

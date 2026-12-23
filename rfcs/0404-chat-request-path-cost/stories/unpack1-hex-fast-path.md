@@ -1,6 +1,6 @@
 ---
 title: 'unpack1 "H*" appends one character at a time'
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0404-chat-request-path-cost"
 cluster: copies

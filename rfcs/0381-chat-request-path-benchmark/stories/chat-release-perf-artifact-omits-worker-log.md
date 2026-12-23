@@ -1,6 +1,6 @@
 ---
 title: "chat-release-perf-artifact-omits-worker-log"
-status: claimed
+status: done
 updated: 2026-12-23
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 2
-pr: null
+pr: trails#11763
 claim: "2026-12-23T11:44:32Z"
 assignee: "chat-plain-pass-counts-timed-out-requests"
 blocked-by: null
