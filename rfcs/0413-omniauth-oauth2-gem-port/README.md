@@ -1,9 +1,9 @@
 ---
 rfc: "0413-omniauth-oauth2-gem-port"
 title: "@blazetrails/oauth2 and @blazetrails/omniauth-oauth2: port the OAuth 2 client over Node fetch, and the base strategy the provider gems extend"
-status: draft
+status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 owner: "@deanmarano"
 packages:
   - oauth2
