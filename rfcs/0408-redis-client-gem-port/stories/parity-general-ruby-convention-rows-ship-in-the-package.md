@@ -1,6 +1,6 @@
 ---
 title: "parity-general-ruby-convention-rows-ship-in-the-package"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11768
+claim: "2026-12-23T18:49:22Z"
+assignee: "parity-general-ruby-convention-rows-ship-in-the-package"
 blocked-by: null
 closed-reason: null
 ---

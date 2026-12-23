@@ -1,6 +1,6 @@
 ---
 title: "Vitest: packages that fail in the runtime project import the state they need"
-status: in-progress
+status: done
 updated: 2026-12-23
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
