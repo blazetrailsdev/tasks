@@ -5,7 +5,8 @@ updated: 2026-12-23
 rfc: "0287-dotenv-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - dotenv-load-entry-and-bundler-require-boot
 deps-rfc: []
 est-loc: 25
 priority: null
