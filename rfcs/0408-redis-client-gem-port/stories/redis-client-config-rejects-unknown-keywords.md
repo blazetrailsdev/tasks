@@ -5,7 +5,8 @@ updated: 2026-12-23
 rfc: "0408-redis-client-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - redis-client-sentinel-config
 deps-rfc: []
 est-loc: 80
 priority: null

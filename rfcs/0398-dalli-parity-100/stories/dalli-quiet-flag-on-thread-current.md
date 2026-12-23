@@ -5,7 +5,8 @@ updated: 2026-12-23
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []
-deps: []
+deps:
+  - thread-aref-is-fiber-local
 deps-rfc: []
 est-loc: 60
 priority: null
