@@ -18,7 +18,17 @@ closed-reason: null
 
 ## Context
 
-"Playground smoke (firefox)" failed once on trails#11766 (commit f328c65d44, run 51421674215, job 158891763154, 2026-12-23). Chromium and WebKit passed in the same run. The PR's diff is not the cause: its loader change takes effect only through a Node or Bun resolve hook, and its playground change only sets a lock timeout while starter images are built.
+"Playground smoke (firefox)" fails intermittently on `main`. It failed on trails#11766 (commit f328c65d44, run 51421674215, 2026-12-23) in job 158891763154 and again in its re-run, job 158911599709, at the same step. Chromium and WebKit passed.
+
+It reproduces without that PR. Local Firefox runs up to this step, 2026-12-23, each a fresh start:
+
+| Tree                                                         | Failed |
+| ------------------------------------------------------------ | ------ |
+| `main` at 0b822204cc (vite 8)                                | 1 of 3 |
+| the same commit with trails#11766 merged                     | 1 of 3 |
+| trails#11766 alone, before the vite 8 upgrade (trails#11760) | 0 of 3 |
+
+Whether vite 8 matters is unknown: three passes are too few to say, and Firefox passed in CI on trails#11767, which had it. To reproduce: `BROWSER=firefox PORT=<port> FAILURE_DIR=<dir> node scripts/smoke.mjs` in `packages/website/playground`, about 4 minutes to reach the step.
 
 `packages/website/playground/scripts/smoke.mjs:603`, the second `see("h1", "Edited posts")` of the type-error step, timed out:
 
@@ -29,9 +39,9 @@ locator.waitFor: Timeout 30000ms exceeded.
 
 The heading was on screen. The trace's last screenshot, about 0.1s before the timeout, shows "Edited posts" in the preview, the reverted view in the editor and the status "Running". The console shows run 7 answering `GET /posts` with 200. The same lookup had passed 18s earlier in the step (`smoke.mjs:589`), before the restart.
 
-In the trace, `#status` reached "Running" and the wait on the preview frame began about 20ms later. A likely cause, not confirmed: the preview iframe was navigating to the restarted app when the lookup entered it, and the lookup stayed on the old document.
+In both CI traces the wait on the preview frame began within about 0.4s of `#status` reaching "Running", and it logged no resolved element in 30s. The cause is not known. The preview frame is also missing from the trace's snapshots, but that is not evidence by itself: in the first run it was missing from 85s on, and later lookups in it passed.
 
-The trace and console are in the run's artifact `playground-smoke-failure-firefox` (ID 17700452562, expires 2027-03-23T19:41:33Z).
+The trace and console are in the run's artifact `playground-smoke-failure-firefox` (IDs 17700452562 and 17702293407 for the re-run; the first expires 2027-03-23T19:41:33Z).
 
 Not a duplicate of `playground-webkit-smoke-reboot-flake`, `playground-webkit-smoke-typing-hangs-during-restart` or `playground-smoke-firefox-module-reload`: in those the app did not boot or the page hung; here the app restarted and rendered, and only the lookup failed.
 
