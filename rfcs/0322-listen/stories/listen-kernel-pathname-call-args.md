@@ -2,7 +2,7 @@
 title: "listen-kernel-pathname-call-args"
 status: draft
 updated: 2026-12-15
-rfc: "0280-package-owned-parity-config"
+rfc: "0322-listen"
 cluster: null
 packages: []
 deps: []
