@@ -17,8 +17,8 @@ blocked-by: null
 
 ## Context
 
-RFC § Design 2 and 3. **Part of the smallest useful slice.** It waits for the operator's
-answer to RFC Open question 1, because its PR adds about 34,000 generated lines.
+RFC § Design 2 and 3. **Part of the smallest useful slice.** Its PR adds about
+34,000 generated lines, which the operator exempted from the size limit on 2026-12-23.
 `est-loc` counts only the script and tests.
 
 Precedent: `scripts/generate-devise-i18n-locales.ts`, its test, and the CI step at
@@ -53,4 +53,6 @@ Input, in `vendor/rails-i18n/v8.1.2/rails/`: `locale/*.yml` (123),
       `precision` keys are numbers; the `significant` and `strip_insignificant_zeros`
       keys are booleans; Tatar's `errors.template.body` is `":"`.
 - [ ] The `iso-639-2` modules are not in the published package.
-- [ ] If the operator grants the exemption, `docs/parity-gates.md` § Size records it.
+- [ ] `docs/parity-gates.md` § Size, its `git diff` command included, and the Size bullet in
+      `CLAUDE.md` exempt generated locale files that a CI test regenerates: this package's
+      and devise-i18n's. The 7 files ported by hand still count.

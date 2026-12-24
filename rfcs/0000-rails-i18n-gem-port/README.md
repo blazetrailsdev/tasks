@@ -120,6 +120,10 @@ object, `export { locale as "pt-BR" }`, Prettier) move to one module.
 - **CI detects drift** the way it does for devise-i18n: a test regenerates every
   module and compares it with the committed file, as a step in the job that
   fetches the vendored sources (`.github/workflows/ci.yml:2393-2394`).
+- **Generated files do not count toward the PR size limit** (operator, 2026-12-23), as
+  long as a CI test regenerates and checks them. They are about 34,000 lines, which
+  nobody can usefully review by hand. The alternative was more than 30 batched PRs. The 7
+  files ported by hand still count.
 - **Two more tests check the data.** Regenerating proves only that the output is
   current. One test imports the 178 modules made from YAML and compares every key and
   value with the parsed source, allowing the one change in § 3 and nothing else. The
@@ -411,20 +415,15 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 
 ## Open questions
 
-1. **How do about 34,000 generated lines pass the size ceiling?** Recommended: exempt
-   `packages/*/lib/rails/**` from the size count in trails'
-   `docs/parity-gates.md` § Size, only where a CI test regenerates the files.
-   Nobody can usefully review them by hand, and the test proves them equal to the
-   source. The alternative is batches of locales: more than 30 PRs, each needing
-   the generator's test to accept a partial tree. devise-i18n's 13,000 generated
-   lines shipped in one PR (trails#11728) by the operator's one-time decision.
-   `trails-i18n-locale-generator` waits for this answer.
+None. The operator settled all four on 2026-12-23: the package name (§ 1), the size
+exemption (§ 2), the one-bundle fix (§ 7) and the devise-i18n bump (§ 9).
 
 ## Changelog
 
 - 2026-12-23: initial RFC
 - 2026-12-23: self-review added `test-compare-reads-the-rails-i18n-specs`
 - 2026-12-23: added `date-order-accepts-symbols-from-yaml` at the operator's request
+- 2026-12-23: the operator exempted generated locale files from the size limit
 - 2026-12-23: the operator named the package `@blazetrails/trails-i18n`, and kept the
   devise-i18n bump and the one-bundle fix in this RFC
 - 2026-12-23: review: picked the one-bundle mechanism, bounded the data checks and the
