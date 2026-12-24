@@ -31,14 +31,14 @@ RFC § Design 2 and 3. `secureValidatable`, `passwordExpirable`, `passwordArchiv
 
 ## Acceptance criteria
 
-- [ ] `db/seeds.ts` creates one `Admin`. The strict page shows its email and password.
+- [ ] `db/seeds.ts` creates one `Admin`. The strict page shows its email
+      and password. In production the seeds create no `Admin`, and a test covers that.
 - [ ] "Reset this account" puts it back as seeded: password, password history, lock,
       expiry dates and session id. It works while signed out or locked out, since every
       step below can leave the visitor unable to sign in. Seeding and the button share one
       method.
 - [ ] The button clears the password history before it sets the password, or
       `passwordArchivable` refuses the original one. Its route is not drawn in production.
-
 - [ ] Weak passwords, a password equal to the email, the current password and the last 5
       passwords are each refused with the gem's message. The page lists the rules.
 - [ ] "Expire my password" sends the next page to the password-expired form. A new
@@ -46,9 +46,10 @@ RFC § Design 2 and 3. `secureValidatable`, `passwordExpirable`, `passwordArchiv
 - [ ] While the password is expired, every other gallery page still works.
 - [ ] "Sign in on another device" ends this session on the next click, with the gem's
       message. The page says this signs out the other account types as well.
-- [ ] "Expire my account" signs out, and the next sign-in is refused. "Reset this account" brings it back.
+- [ ] "Expire my account" signs out, and the next sign-in is refused. "Reset this account"
+      brings it back.
 - [ ] Seeded accounts sign in on the day the playground image is opened, however old the
       image is.
 - [ ] Integration tests cover each rule, and a reset after a changed password, a lock and
-      an expiry. The session test uses two separate sessions as
-      well as the button.
+      an expiry. The session test uses two separate sessions as well as the
+      button.

@@ -47,8 +47,8 @@ related-rfcs:
 ## Summary
 
 Add `examples/devise-gallery`, an app with one page per ported Devise plugin. Each
-page has its own account type, explains what the plugin adds, and lets a visitor go
-through the whole flow. It runs on Node with `bin/trails server` and in the website
+page explains what the plugin adds and lets a visitor go through the whole flow, using one
+of four account types. It runs on Node with `bin/trails server` and in the website
 playground, where nothing needs installing.
 
 Most of these flows go through email. When the app sends a message, it opens in a new
@@ -105,9 +105,13 @@ One model cannot hold every module: `secureValidatable` replaces Devise's
 **How a visitor gets each account.** `User` and `Member` have a sign-up page. The first
 `Teammate` is seeded and invites the rest. `Admin` has no sign-up page, and devise-security
 ships no screen for choosing a security question, so one `Admin` is seeded with its question
-and answer set. The two pages show the seeded logins, and the strict page shows the answer. The flows there change
-the password, lock the account and expire it, so a "Reset this account" button puts it back
-as seeded, and works while signed out.
+and answer set. Each page
+shows its seeded login, and the strict page also shows the answer.
+
+The strict page's flows change the password, lock the account and expire it. A "Reset this
+account" button on both pages puts the seeded account back, and works while signed out. A
+password printed on a page must not exist in production, so the seeds create neither account
+there.
 
 Running several scopes in one app needs these settings, each found by reading the
 ported code:
@@ -135,7 +139,9 @@ ported code:
 
 Session timeout, password expiry (3 months), account expiry (90 days) and automatic unlock
 all wait for time to pass. The gallery keeps realistic settings and adds demo buttons that
-change the signed-in account's own data. Devise's code then does the rest. The buttons'
+change the visitor's own account. Devise's code then does the rest. Two of them work while
+signed out: "Let the lock run out", on the account just locked, and "Reset this account", on
+the seeded one. The buttons'
 routes are not drawn in production, so copying the app does not copy a way to expire an
 account.
 
@@ -147,6 +153,9 @@ account.
 | Let the lock run out      | `locked_at`                                                            | Allows the next sign-in                  |
 | Sign in on another device | `unique_session_id`, through `updateUniqueSessionIdBang`               | Signs this session out on the next click |
 | Ask me for a code         | Generates a paranoid verification code and shows it, as an admin would | Asks for the code on the next page       |
+| Make an expired link      | Builds a magic link that is already out of date                        | Refuses the link                         |
+| Age this invitation       | The invitation's dates, past `inviteFor`                               | Refuses the link                         |
+| Reset this account        | Puts a seeded account back as seeded                                   | Allows the next sign-in                  |
 
 "Sign in on another device" is needed because a playground tab keeps one cookie jar for
 all its previews (`packages/browser-runtime/lib/cookie-jar.ts`), so a second window is
@@ -369,8 +378,8 @@ find out. Any port bug they turn up is its own story in that package's RFC.
    development. Rails does not. Recommendation: **no**. Document it in the mailer guide
    instead.
 3. **What if WebKit usually blocks the new tab?** Its limit after a click may be
-   shorter than other browsers'. `devise-gallery-in-the-playground` measures it after a real sign-up.
-   Recommendation: **accept the notice as WebKit's normal path** rather than opening an
+   shorter than other browsers'. `devise-gallery-in-the-playground` measures it
+   after a real sign-up. Recommendation: **accept the notice as WebKit's normal path** rather than opening an
    empty tab in advance.
 
 ## Changelog

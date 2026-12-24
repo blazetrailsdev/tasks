@@ -24,8 +24,8 @@ invitation views are `packages/devise-invitable/app/views/devise/invitations`.
 ## Acceptance criteria
 
 - [ ] `db/seeds.ts` creates the first `Teammate`, and the page shows its email and password.
-      A "Reset this account" button restores its password and invitation limit while signed
-      out. Its route is not drawn in production.
+      In production the seeds do not create it. A "Reset this account" button restores its password
+      and invitation limit while signed out. Its route is not drawn in production.
 - [ ] A signed-in teammate invites an email address. The message opens, and accepting it
       sets a password and signs in.
 - [ ] The page lists sent invitations as pending, accepted or expired, with a resend.

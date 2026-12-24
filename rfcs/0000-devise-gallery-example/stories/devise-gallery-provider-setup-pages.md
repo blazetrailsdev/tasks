@@ -34,7 +34,9 @@ type-checked, not run.
       OpenID Connect.
 - [ ] Each page says why there is no live demo.
 - [ ] The code shown is type-checked, not only text in a template. It lives outside the
-      autoload paths, and the app never imports it.
+      autoload paths, and the app never imports it. It has a type check
+      of its own in CI, because the app builds with `--no-check` until
+      `devise-gallery-type-checks`.
 - [ ] Both packages are in `package.json` and out of the gallery's package list in the
       playground. The editor's type checker gets their declarations without their code.
 - [ ] Both pages open in a tab, and no chunk of either package is requested.
