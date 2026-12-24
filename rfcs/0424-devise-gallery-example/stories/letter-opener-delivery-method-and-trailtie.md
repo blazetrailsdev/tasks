@@ -1,6 +1,6 @@
 ---
 title: "letter-opener: port DeliveryMethod, the trailtie, the rake task, and write the README"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: letter-opener

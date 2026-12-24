@@ -1,6 +1,6 @@
 ---
 title: "Body pins follow a package's registerDir like the other registers"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: null

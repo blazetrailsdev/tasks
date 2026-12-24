@@ -1,6 +1,6 @@
 ---
 title: "paper-trail-specs-inline-invented-helpers"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11824
+claim: "2026-12-24T22:51:38Z"
+assignee: "paper-trail-specs-inline-invented-helpers"
 blocked-by: null
 closed-reason: null
 ---

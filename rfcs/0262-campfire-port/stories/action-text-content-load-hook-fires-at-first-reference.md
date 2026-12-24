@@ -1,7 +1,7 @@
 ---
 title: "action-text-content-load-hook-fires-at-first-reference"
 status: blocked
-updated: 2026-12-11
+updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-11T13:12:32Z"
 assignee: "action-text-content-load-hook-fires-at-first-reference"
-blocked-by: "operator decision: ESM imports are eager, so a module-eval run_load_hooks in content.ts fires before to_prepare (breaks lexxy ordering); needs a ruling on first-reference semantics or on ratifying the afterInitialize arm in packages/actiontext/CLAUDE.md"
+blocked-by: "Operator decision, now narrowed: ratify the afterInitialize arm (packages/actiontext/lib/engine.ts:172) in packages/actiontext/CLAUDE.md, or name another firing point. First-reference semantics look ruled out by packages/trailties/CLAUDE.md, 'A framework's load hooks have run by the end of boot' (trails adds no lazy loader). A module-eval run_load_hooks in content.ts still fires before to_prepare, which breaks lexxy's ordering."
 closed-reason: null
 ---
 

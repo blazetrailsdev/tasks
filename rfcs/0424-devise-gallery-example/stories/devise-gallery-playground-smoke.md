@@ -1,6 +1,6 @@
 ---
 title: "Playground: smoke-test every page of the Devise gallery"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground

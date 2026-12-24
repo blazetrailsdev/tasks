@@ -1,6 +1,6 @@
 ---
 title: "parity:api:extra:gate does not run the STALE or REDUNDANT @noRailsEquivalent checks that CI runs"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null

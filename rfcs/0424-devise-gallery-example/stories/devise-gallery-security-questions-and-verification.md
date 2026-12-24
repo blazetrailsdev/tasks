@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: security questions, a captcha and paranoid verification"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery

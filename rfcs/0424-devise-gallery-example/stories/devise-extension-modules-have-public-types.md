@@ -1,6 +1,6 @@
 ---
 title: "devise-invitable, devise-passwordless and devise-security: public types for their model and controller members"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery

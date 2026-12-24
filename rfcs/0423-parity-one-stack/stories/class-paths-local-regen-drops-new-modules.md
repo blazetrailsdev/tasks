@@ -1,6 +1,6 @@
 ---
 title: "Local parity:class-paths regeneration drops a package's newly merged modules"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11825
+claim: "2026-12-24T22:14:58Z"
+assignee: "class-paths-local-regen-drops-new-modules"
 blocked-by: null
 closed-reason: null
 ---

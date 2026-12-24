@@ -1,6 +1,6 @@
 ---
 title: "Playground: give each starter its own package list instead of one for chat"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime

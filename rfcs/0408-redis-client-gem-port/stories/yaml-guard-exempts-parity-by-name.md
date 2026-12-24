@@ -1,6 +1,6 @@
 ---
 title: "The yaml import guard exempts parity by name"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: null

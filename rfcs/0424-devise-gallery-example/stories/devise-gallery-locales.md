@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: switch every Devise page and email between five languages"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery

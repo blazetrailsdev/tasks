@@ -1,6 +1,6 @@
 ---
 title: "playground-dev-server-reloads-during-first-chat-boot"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-dup-and-stringio-cost-per-fragment"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0404-chat-request-path-cost"
 cluster: null

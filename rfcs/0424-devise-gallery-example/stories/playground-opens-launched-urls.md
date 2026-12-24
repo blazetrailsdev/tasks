@@ -1,6 +1,6 @@
 ---
 title: "Playground: open a letter_opener message in a new tab, with a notice when blocked"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime

@@ -1,6 +1,6 @@
 ---
 title: "Arm-throw gate refuses to pass on stale call skeletons"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null

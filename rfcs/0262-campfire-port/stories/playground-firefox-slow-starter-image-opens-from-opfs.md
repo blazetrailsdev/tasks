@@ -1,6 +1,6 @@
 ---
 title: "playground-firefox-slow-starter-image-opens-from-opfs"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null

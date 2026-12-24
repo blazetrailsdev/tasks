@@ -1,6 +1,6 @@
 ---
 title: "devise-i18n: bump to 1.16.1, which requires rails-i18n"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-consumers

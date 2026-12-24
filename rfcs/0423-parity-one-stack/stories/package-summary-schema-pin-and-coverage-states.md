@@ -1,7 +1,7 @@
 ---
 title: "`package-summary` says whether a package is enrolled, not enrolled or not run, per gate"
-status: ready
-updated: 2026-12-09
+status: in-progress
+updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: stats
 packages: [parity, website]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11825
+claim: "2026-12-24T22:14:58Z"
+assignee: "class-paths-local-regen-drops-new-modules"
 blocked-by: null
 closed-reason: null
 ---

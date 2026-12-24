@@ -1,7 +1,7 @@
 ---
 title: "Campfire's involvements broadcast test expects turbo-rails' pre-2.0.17 cumulative capture"
 status: blocked
-updated: 2026-12-16
+updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: ["turbo"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-12T13:37:56Z"
 assignee: "addressable-uri-idna-normalize-origin-and-equality"
-blocked-by: "Operator decided 2026-12-16: the Campfire port stays on turbo-rails v2.0.23 (no vendoring of 30cd8fcc). Test stays it.skip until upstream Campfire ships a version whose involvements test targets turbo-rails 2.0.17+ (count: 1); then vendor that Campfire release and un-skip with the Rails body unchanged."
+blocked-by: "Needs an operator go-ahead and scope for a Campfire v1.5.13 -> v1.7.0 upgrade. The 2026-12-16 decision (stay on turbo-rails v2.0.23; keep it.skip until a Campfire release targets 2.0.17+ with count: 1, then vendor it and un-skip) has its release: v1.7.0 has turbo-rails 2.0.23 and count: 1. But vendoring it also brings v1.6.0 and v1.7.0's features (password reset, custom emoji, voice notes, Slack/Discord import), and the chat unit is held by the parity gates, so it is far more than this story's est-loc 40."
 closed-reason: null
 ---
 

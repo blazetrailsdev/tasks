@@ -1,6 +1,6 @@
 ---
 title: "letter-opener: Launchy.open over the npm open package"
-status: draft
+status: claimed
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: letter-opener
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T22:41:11Z"
+assignee: "letter-opener-package-setup"
 blocked-by: null
 closed-reason: null
 ---

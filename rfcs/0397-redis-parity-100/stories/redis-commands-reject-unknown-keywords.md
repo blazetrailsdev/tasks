@@ -1,6 +1,6 @@
 ---
 title: "redis: command methods raise on an unknown keyword"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0397-redis-parity-100"
 cluster: null

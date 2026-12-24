@@ -1,6 +1,6 @@
 ---
 title: "ts-api-loads-programs-for-packages-it-then-serves-from-cache"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

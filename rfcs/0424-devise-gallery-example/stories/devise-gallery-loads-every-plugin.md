@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: install Devise and its plugins together, with a first account"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery

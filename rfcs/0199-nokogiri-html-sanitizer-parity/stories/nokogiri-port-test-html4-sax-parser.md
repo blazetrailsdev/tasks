@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-html4-sax-parser"
-status: claimed
+status: done
 updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["nokogiri-html4-sax-parser-context-and-xml-push-parser"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11823
 claim: "2026-12-24T21:44:29Z"
 assignee: "nokogiri-port-test-html4-document-fragment-rest"
 blocked-by: null

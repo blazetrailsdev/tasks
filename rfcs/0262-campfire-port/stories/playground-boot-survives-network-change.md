@@ -1,6 +1,6 @@
 ---
 title: "playground-boot-survives-network-change"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Open the version-bump PR on main when a release tags a late package"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

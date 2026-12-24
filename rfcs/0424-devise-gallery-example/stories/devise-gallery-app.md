@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a new app with the index page, plugin page layout and letter_opener"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery

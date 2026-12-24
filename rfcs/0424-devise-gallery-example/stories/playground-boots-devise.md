@@ -1,6 +1,6 @@
 ---
 title: "Playground: boot the Devise gallery in a tab"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime

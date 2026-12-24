@@ -1,6 +1,6 @@
 ---
 title: "parity:api:extra does not check rails-api.json for staleness, only ts-api.json"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 packages: [scripts]

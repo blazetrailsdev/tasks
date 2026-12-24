@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: two-factor sign-in"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground

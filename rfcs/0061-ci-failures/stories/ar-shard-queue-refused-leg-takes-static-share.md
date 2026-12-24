@@ -1,6 +1,6 @@
 ---
 title: "AR shard queue: a leg refused partway takes its static share, not every remaining batch"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

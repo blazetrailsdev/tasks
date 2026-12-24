@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: build with type checking on, and show no problems in the playground's editor"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: gallery
