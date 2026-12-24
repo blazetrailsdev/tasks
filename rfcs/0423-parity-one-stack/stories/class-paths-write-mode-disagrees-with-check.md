@@ -2,7 +2,7 @@
 title: "class-paths write mode disagrees with --check"
 status: draft
 updated: 2026-11-29
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps: []

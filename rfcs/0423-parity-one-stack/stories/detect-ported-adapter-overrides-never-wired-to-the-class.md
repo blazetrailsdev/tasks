@@ -2,7 +2,7 @@
 title: "A ported adapter override that is never exported/assigned is silently dead; nothing detects it"
 status: ready
 updated: 2026-08-28
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps: []

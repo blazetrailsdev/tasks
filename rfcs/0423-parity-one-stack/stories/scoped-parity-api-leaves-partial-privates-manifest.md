@@ -2,7 +2,7 @@
 title: "A scoped parity:api run leaves a partial rails-api.json, and the privates manifest built from it reds unbacked-internal-needs-receipt"
 status: draft
 updated: 2026-12-03
-rfc: "0025-fidelity-verification-tooling"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps: []

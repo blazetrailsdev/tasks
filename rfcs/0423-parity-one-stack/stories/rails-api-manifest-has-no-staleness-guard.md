@@ -2,7 +2,7 @@
 title: "parity:api:extra does not check rails-api.json for staleness, only ts-api.json"
 status: ready
 updated: 2026-07-30
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 packages: [scripts]
 cluster: null
 deps: []

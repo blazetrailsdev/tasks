@@ -2,7 +2,7 @@
 title: "Detect when both rubyMethodToTs spellings are defined (dead-override guard)"
 status: ready
 updated: 2026-08-28
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 deps: []
 deps-rfc: []

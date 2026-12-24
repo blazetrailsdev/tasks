@@ -2,7 +2,7 @@
 title: "Delete the writer half of trails' dormant copy of the stats sync"
 status: draft
 updated: 2026-12-17
-rfc: "0332-parity"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps:

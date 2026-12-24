@@ -2,7 +2,7 @@
 title: "test:compare --check passes when an enforced package collapses to 0 matched"
 status: draft
 updated: 2026-11-15
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: ["activerecord"]
 deps: []

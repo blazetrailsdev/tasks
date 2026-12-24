@@ -2,7 +2,7 @@
 title: "Arm-throw gate refuses to pass on stale call skeletons"
 status: draft
 updated: 2026-10-08
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
 deps: []

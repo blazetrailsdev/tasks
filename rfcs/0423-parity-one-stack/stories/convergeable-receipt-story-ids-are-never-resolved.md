@@ -2,7 +2,7 @@
 title: "gate: a CONVERGEABLE receipt's story id is never checked against the tasks DB"
 status: ready
 updated: 2026-08-28
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
 deps: []

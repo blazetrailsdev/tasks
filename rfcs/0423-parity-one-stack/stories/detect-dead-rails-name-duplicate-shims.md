@@ -2,7 +2,7 @@
 title: "Detect dead Rails-name duplicate shims that satisfy the matcher with no callers"
 status: ready
 updated: 2026-07-27
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 packages: [scripts]
 cluster: null
 deps: []

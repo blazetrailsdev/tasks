@@ -2,7 +2,7 @@
 title: "parity:api:extra:gate does not run the STALE or REDUNDANT @noRailsEquivalent checks that CI runs"
 status: draft
 updated: 2026-08-31
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
 deps: []

@@ -2,7 +2,7 @@
 title: "body-pins-gate-flaps-on-activemodel-api-initialize"
 status: draft
 updated: 2026-12-19
-rfc: "0332-parity"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps: []

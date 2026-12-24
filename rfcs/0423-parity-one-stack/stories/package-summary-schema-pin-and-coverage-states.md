@@ -2,7 +2,7 @@
 title: "`package-summary` says whether a package is enrolled, not enrolled or not run, per gate"
 status: ready
 updated: 2026-12-09
-rfc: "0285-parity-rearchitecture"
+rfc: "0423-parity-one-stack"
 cluster: stats
 packages: [parity, website]
 deps:

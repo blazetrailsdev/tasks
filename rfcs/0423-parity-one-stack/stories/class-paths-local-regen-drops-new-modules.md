@@ -2,7 +2,7 @@
 title: "Local parity:class-paths regeneration drops a package's newly merged modules"
 status: draft
 updated: 2026-11-17
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps: []

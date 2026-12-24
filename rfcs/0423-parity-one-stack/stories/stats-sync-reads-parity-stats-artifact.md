@@ -2,7 +2,7 @@
 title: "trailmap: the stats sync reads `parity-stats.v1.json` first, records coverage, and keeps the log parsers as the historic fallback"
 status: ready
 updated: 2026-12-09
-rfc: "0285-parity-rearchitecture"
+rfc: "0423-parity-one-stack"
 cluster: stats
 packages: []
 deps:

@@ -2,7 +2,7 @@
 title: "Emit `parity-stats.v1.json`, with explicit coverage, from the existing comparison jobs"
 status: ready
 updated: 2026-12-09
-rfc: "0285-parity-rearchitecture"
+rfc: "0423-parity-one-stack"
 cluster: stats
 packages: [parity, scripts]
 deps:

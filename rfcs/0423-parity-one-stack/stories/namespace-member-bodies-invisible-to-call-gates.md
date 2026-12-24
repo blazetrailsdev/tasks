@@ -2,7 +2,7 @@
 title: "Namespace member bodies are invisible to the call gates"
 status: draft
 updated: 2026-10-05
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
 deps: []

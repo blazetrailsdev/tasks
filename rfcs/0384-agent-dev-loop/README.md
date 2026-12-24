@@ -93,7 +93,7 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 - **Dropping or changing a rule.** Part 1 moves, condenses and deletes provenance. Every instruction survives, possibly reworded (Design step 5).
 - **Slimming the package CLAUDE.md files.** They load only when a session works in that package; revisit after Part 1 lands.
 - **Restructuring `parity:changed`.** RFC 0285 owns that. Part 2 changes only what a rerun skips.
-- **Manifest query commands to replace ad-hoc python.** The audit found the 26.5h of `python3` calls are mostly file edits, not queries. Lookups are covered by RFC 0285 `parity-explain-absorbs-rails-find`.
+- **Manifest query commands to replace ad-hoc python.** The audit found the 26.5h of `python3` calls are mostly file edits, not queries. Lookups are covered by RFC 0423 `parity-explain-absorbs-rails-find`.
 - **Host concurrency limits.** Agent spawning lives in btwhooks, outside trails and tasks. Part 3 reduces the load at its source instead.
 
 ## Alternatives considered

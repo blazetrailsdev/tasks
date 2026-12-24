@@ -2,7 +2,7 @@
 title: "Add a raise-message parity signal to parity:api"
 status: ready
 updated: 2026-08-28
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 packages: [scripts]
 cluster: null
 deps: []

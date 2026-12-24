@@ -18,6 +18,8 @@ clusters:
   - stack
   - config
   - signals
+  - "default-on"
+  - "runner"
 related-rfcs:
   - "0025-fidelity-verification-tooling"
   - "0097-parity-output-sharding"

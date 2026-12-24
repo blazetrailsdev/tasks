@@ -2,7 +2,7 @@
 title: "Only-shrink marks accept an upward hand-edit"
 status: draft
 updated: 2026-09-17
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
 deps: []

@@ -37,7 +37,7 @@ hyphenated. So every total summed from the two api tables silently leaves out `r
 
 This is an existing defect, found while auditing coverage for this RFC. It has no dependencies and
 should land before the contract fixtures, which then pin the corrected values. Related, not
-duplicated: `sync-stats-compare-parse-hygiene` (RFC 0025, draft) covers the zero-parse guard and the
+duplicated: `sync-stats-compare-parse-hygiene` (RFC 0423, draft) covers the zero-parse guard and the
 whole-log parse.
 
 ## Acceptance criteria
