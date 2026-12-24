@@ -2,7 +2,7 @@
 title: "activesupport: un-skip 3 non-permanent skipped tests"
 status: blocked
 updated: 2026-12-19
-rfc: "0396-package-parity-true-up"
+rfc: "0299-activesupport"
 cluster: activesupport-tests
 packages:
   - "activesupport"

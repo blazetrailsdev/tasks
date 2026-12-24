@@ -17,6 +17,7 @@ packages:
 clusters:
   - "packages"
   - "factory-returned"
+  - "activesupport-tests"
 ---
 
 # RFC 0299 — activesupport
