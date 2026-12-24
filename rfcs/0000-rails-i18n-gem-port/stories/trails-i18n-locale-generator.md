@@ -1,11 +1,11 @@
 ---
-title: "rails-i18n: generate the locale modules from the vendored YAML, with a CI drift check"
+title: "trails-i18n: generate the locale modules from the vendored YAML, with a CI drift check"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-core
-packages: ["rails-i18n"]
-deps: ["rails-i18n-pluralization-rules"]
+cluster: trails-i18n-core
+packages: ["trails-i18n"]
+deps: ["trails-i18n-pluralization-rules"]
 deps-rfc: []
 est-loc: 450
 priority: null
@@ -18,7 +18,7 @@ blocked-by: null
 ## Context
 
 RFC § Design 2 and 3. **Part of the smallest useful slice.** It waits for the operator's
-answer to RFC Open question 2, because its PR adds about 34,000 generated lines.
+answer to RFC Open question 1, because its PR adds about 34,000 generated lines.
 `est-loc` counts only the script and tests.
 
 Precedent: `scripts/generate-devise-i18n-locales.ts`, its test, and the CI step at
@@ -30,8 +30,8 @@ Input, in `vendor/rails-i18n/v8.1.2/rails/`: `locale/*.yml` (123),
 
 ## Acceptance criteria
 
-- [ ] `scripts/generate-rails-i18n-locales.ts` writes one module per input file under
-      `packages/rails-i18n/lib/rails/`, keeping the directories and file names. The code
+- [ ] `scripts/generate-trails-i18n-locales.ts` writes one module per input file under
+      `packages/trails-i18n/lib/rails/`, keeping the directories and file names. The code
       it shares with the devise-i18n script is in one module that both use, and the
       devise-i18n output does not change.
 - [ ] A pluralization file that matches neither known shape fails the script. So does any
@@ -47,7 +47,7 @@ Input, in `vendor/rails-i18n/v8.1.2/rails/`: `locale/*.yml` (123),
 - [ ] A third test covers the 112 pluralization modules, which have no YAML. For each, the
       locale is the file's name, `keys` equals the list the vendored file or its
       `with_locale` gives, and `rule` answers as the rule that the vendored file names does,
-      for the counts in `rails-i18n-pluralization-rules`. It reads the vendored file itself
+      for the counts in `trails-i18n-pluralization-rules`. It reads the vendored file itself
       and shares no parsing code with the generator.
 - [ ] The second test also pins: month names have 13 entries with `null` first; the
       `precision` keys are numbers; the `significant` and `strip_insignificant_zeros`

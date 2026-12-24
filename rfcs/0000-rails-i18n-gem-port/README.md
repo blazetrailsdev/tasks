@@ -1,12 +1,12 @@
 ---
 rfc: "0000-rails-i18n-gem-port"
-title: "@blazetrails/rails-i18n: port rails-i18n 8.1.2 (123 locales, plural rules, ordinals, transliteration)"
+title: "@blazetrails/trails-i18n: port rails-i18n 8.1.2 (123 locales, plural rules, ordinals, transliteration)"
 status: draft
 created: 2026-12-23
 updated: 2026-12-23
 owner: "@deanmarano"
 packages:
-  - rails-i18n
+  - trails-i18n
   - ruby-compat
   - i18n
   - pagy
@@ -15,11 +15,11 @@ packages:
   - trails-tsc
   - parity
 clusters:
-  - rails-i18n-setup
-  - rails-i18n-core
-  - rails-i18n-specs
-  - rails-i18n-consumers
-  - rails-i18n-close
+  - trails-i18n-setup
+  - trails-i18n-core
+  - trails-i18n-specs
+  - trails-i18n-consumers
+  - trails-i18n-close
 related-rfcs:
   - "0386-devise-i18n-gem-port"
   - "0410-devise-i18n"
@@ -32,13 +32,13 @@ related-rfcs:
 <!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
      assigned number. -->
 
-# RFC — `@blazetrails/rails-i18n`: port the rails-i18n gem
+# RFC — `@blazetrails/trails-i18n`: port the rails-i18n gem
 
 ## Summary
 
 Port [rails-i18n](https://github.com/svenfuchs/rails-i18n) 8.1.2 (tag `v8.1.2`,
 commit `b49ac83fa703287d36070a1c26118f84a7f0b596`, MIT) to a new published
-package, `@blazetrails/rails-i18n`. The gem supplies what Rails leaves out:
+package, `@blazetrails/trails-i18n`. The gem supplies what Rails leaves out:
 translated validation errors, date and number formats and "3 days ago" in 123
 locales, plus the plural rules, ordinals and transliteration those languages need.
 
@@ -86,17 +86,22 @@ is the closest precedent: a locale gem whose YAML is converted by a script.
 
 `vendor/sources.ts` gets `rails-i18n` at `ref: "v8.1.2"`,
 `libPath: "lib/rails_i18n"`, `libEntryFile: "lib/rails_i18n.rb"`,
-`testPath: "spec"`. The gem is not in Rails' `Gemfile.lock`, so this RFC is the
+`testPath: "spec"`, and a `packages` entry named `trails-i18n`, as `vite_ruby`'s has
+`vite-trails`. The gem is not in Rails' `Gemfile.lock`, so this RFC is the
 pin's authority.
 
-| Ruby                                       | trails                                      |
-| ------------------------------------------ | ------------------------------------------- |
-| gem `rails-i18n`                           | `@blazetrails/rails-i18n` (Open question 1) |
-| `RailsI18n`                                | `TrailsI18n`                                |
-| `lib/rails_i18n/railtie.rb`                | `lib/trails-i18n/trailtie.ts`               |
-| `lib/rails_i18n/common_pluralizations/`    | `lib/trails-i18n/common-pluralizations/`    |
-| `config.rails_i18n.enabled_modules = [..]` | `config.trailsI18n.enabledModules = [..]`   |
-| `rails/{locale,pluralization,…}/`          | `lib/rails/{locale,pluralization,…}/`       |
+| Ruby                                       | trails                                    |
+| ------------------------------------------ | ----------------------------------------- |
+| gem `rails-i18n`                           | `@blazetrails/trails-i18n`                |
+| `RailsI18n`                                | `TrailsI18n`                              |
+| `lib/rails_i18n/railtie.rb`                | `lib/trails-i18n/trailtie.ts`             |
+| `lib/rails_i18n/common_pluralizations/`    | `lib/trails-i18n/common-pluralizations/`  |
+| `config.rails_i18n.enabled_modules = [..]` | `config.trailsI18n.enabledModules = [..]` |
+| `rails/{locale,pluralization,…}/`          | `lib/rails/{locale,pluralization,…}/`     |
+
+The package is `@blazetrails/trails-i18n` (operator, 2026-12-23). Like
+`@blazetrails/vite-trails`, it applies the token table to the gem's own name. This RFC says
+rails-i18n for the gem and trails-i18n for the port.
 
 Identifiers and source paths follow the token table in
 `docs/ruby-ts-conventions.md:157-159`. The data directories keep `rails/`, as
@@ -104,7 +109,7 @@ devise-i18n's do (`packages/devise-i18n/lib/rails/locales`).
 
 ### 2. Locale files are generated
 
-`scripts/generate-rails-i18n-locales.ts` reads `vendor/rails-i18n/v8.1.2/rails`
+`scripts/generate-trails-i18n-locales.ts` reads `vendor/rails-i18n/v8.1.2/rails`
 and writes one `.ts` module per file. It follows
 `scripts/generate-devise-i18n-locales.ts`; the parts the two share (YAML tree to
 object, `export { locale as "pt-BR" }`, Prettier) move to one module.
@@ -273,7 +278,8 @@ both cases none reached the generated boot table.
 - The list is the one for the environment the build runs in. An app that sets
   `availableLocales` per environment must build with that environment.
 
-`one-bundle-targets-carry-trailtie-locales` does this for both packages.
+`one-bundle-targets-carry-trailtie-locales` does this for both packages. It is part of this
+RFC, outside the slice (operator, 2026-12-23).
 
 ### 8. pagy
 
@@ -295,7 +301,8 @@ latest, but the project had moved to `github.com/devise-i18n/devise-i18n`, where
 2026-09-14. That version requires `rails-i18n` and `devise >= 5.0.0`; trails ports
 devise 5.0.4. The dependency arrived in 1.13.0, and 1.15.0 began loading it at
 boot because plurals were broken in languages such as Japanese. The change is
-therefore a version bump, not an added dependency (Open question 3).
+therefore a version bump, not an added dependency. It is part of this RFC, outside the
+slice (operator, 2026-12-23).
 
 ### 10. Tests
 
@@ -344,24 +351,24 @@ All five spec files are ported under their upstream names, 2,310 examples.
 
 ## Rollout
 
-| Phase | Story                                           | Scope                                           | est-loc |            Examples |
-| ----: | ----------------------------------------------- | ----------------------------------------------- | ------: | ------------------: |
-|     1 | `big-decimal-modulo-and-round-mode-check` ★     | ruby-compat: § 4                                |     140 |                   — |
-|     1 | `rails-i18n-package-setup` ★                    | Vendor pin, package, `enabledModules`           |     300 |                   — |
-|     1 | `is-symbol-refuses-a-lone-colon`                | ruby-compat: § 3                                |     100 |                   — |
-|     2 | `test-compare-reads-the-rails-i18n-specs`       | parity: § 10                                    |     250 |                   — |
-|     2 | `rails-i18n-pluralization-rules` ★              | All 19 rules                                    |     600 |                   — |
-|     3 | `rails-i18n-locale-generator` ★                 | Script, CI check, generated files               |     450 |                   — |
-|     4 | `rails-i18n-trailtie` ★                         | Loading, plural backend, boot tests             |     450 |                   — |
-|     4 | `rails-i18n-pluralization-specs-shared-rules`   | Shared examples and the languages that use them |     420 | 1,265 with the next |
-|     4 | `rails-i18n-locale-specs`                       | Two spec files, two matchers                    |     350 |                 987 |
-|     4 | `pagy-localizes-through-the-rails-i18n-package` | pagy: § 8                                       |     120 |                   — |
-|     5 | `rails-i18n-ordinals`                           | 5 Ruby ordinal files and their spec             |     220 |                   4 |
-|     5 | `rails-i18n-transliteration`                    | Russian, Ukrainian and their spec               |     620 |                  54 |
-|     5 | `rails-i18n-pluralization-specs-own-rules`      | Languages with their own examples               |     450 |             (above) |
-|     5 | `devise-i18n-1-16-1-requires-rails-i18n`        | devise-i18n: § 9                                |     500 |                   — |
-|     5 | `one-bundle-targets-carry-trailtie-locales`     | vite-plugin-trails: § 7                         |     250 |                   — |
-|     6 | `rails-i18n-parity-closeout`                    | README, final parity                            |     150 |                   — |
+| Phase | Story                                            | Scope                                           | est-loc |            Examples |
+| ----: | ------------------------------------------------ | ----------------------------------------------- | ------: | ------------------: |
+|     1 | `big-decimal-modulo-and-round-mode-check` ★      | ruby-compat: § 4                                |     140 |                   — |
+|     1 | `trails-i18n-package-setup` ★                    | Vendor pin, package, `enabledModules`           |     300 |                   — |
+|     1 | `is-symbol-refuses-a-lone-colon`                 | ruby-compat: § 3                                |     100 |                   — |
+|     2 | `test-compare-reads-the-rails-i18n-specs`        | parity: § 10                                    |     250 |                   — |
+|     2 | `trails-i18n-pluralization-rules` ★              | All 19 rules                                    |     600 |                   — |
+|     3 | `trails-i18n-locale-generator` ★                 | Script, CI check, generated files               |     450 |                   — |
+|     4 | `trails-i18n-trailtie` ★                         | Loading, plural backend, boot tests             |     450 |                   — |
+|     4 | `trails-i18n-pluralization-specs-shared-rules`   | Shared examples and the languages that use them |     420 | 1,265 with the next |
+|     4 | `trails-i18n-locale-specs`                       | Two spec files, two matchers                    |     350 |                 987 |
+|     4 | `pagy-localizes-through-the-trails-i18n-package` | pagy: § 8                                       |     120 |                   — |
+|     5 | `trails-i18n-ordinals`                           | 5 Ruby ordinal files and their spec             |     220 |                   4 |
+|     5 | `trails-i18n-transliteration`                    | Russian, Ukrainian and their spec               |     620 |                  54 |
+|     5 | `trails-i18n-pluralization-specs-own-rules`      | Languages with their own examples               |     450 |             (above) |
+|     5 | `devise-i18n-1-16-1-requires-rails-i18n`         | devise-i18n: § 9                                |     500 |                   — |
+|     5 | `one-bundle-targets-carry-trailtie-locales`      | vite-plugin-trails: § 7                         |     250 |                   — |
+|     6 | `trails-i18n-parity-closeout`                    | README, final parity                            |     150 |                   — |
 
 ★ is the smallest useful slice, 5 stories and about 1,940 lines. An app with
 `availableLocales: ["en", "fr", "ru"]` then gets translated validation errors,
@@ -376,14 +383,14 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 123 locales and 3,000 for the rest.
 
 **Every file in `lib`:** `rails-i18n.rb` and `rails_i18n.rb` are in
-`rails-i18n-package-setup`; the nine `common_pluralizations/*.rb` and
-`pluralization.rb` in `rails-i18n-pluralization-rules`; `railtie.rb` in
-`rails-i18n-trailtie`; `transliteration.rb` in `rails-i18n-transliteration`.
+`trails-i18n-package-setup`; the nine `common_pluralizations/*.rb` and
+`pluralization.rb` in `trails-i18n-pluralization-rules`; `railtie.rb` in
+`trails-i18n-trailtie`; `transliteration.rb` in `trails-i18n-transliteration`.
 
 ## Verification
 
-- `pnpm parity:api --package rails-i18n` at 100%, with no `unportedFiles` row.
-- `pnpm parity:test --package rails-i18n` matches 1,342 of 1,342 cases, and the port
+- `pnpm parity:api --package trails-i18n` at 100%, with no `unportedFiles` row.
+- `pnpm parity:test --package trails-i18n` matches 1,342 of 1,342 cases, and the port
   runs 2,310 examples.
 - All 178 modules made from YAML equal their source, with `date.order` as the only
   change. The 112 pluralization modules have the locale, keys and rule their source names.
@@ -401,30 +408,20 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 
 ## Open questions
 
-1. **What is the package called?** Recommended: `@blazetrails/rails-i18n`, with
-   `TrailsI18n` in code. Packages that port a gem with "rails" in its name keep
-   it when it is part of the gem's identity (`rails-email-validator`,
-   `omniauth-rails-csrf-protection`), and pagy already uses exactly this split.
-   The alternative, `@blazetrails/trails-i18n`, applies the token table to the
-   package too, but is easy to confuse with `@blazetrails/i18n`.
-2. **How do about 34,000 generated lines pass the size ceiling?** Recommended: exempt
+1. **How do about 34,000 generated lines pass the size ceiling?** Recommended: exempt
    `packages/*/lib/rails/**` from the size count in trails'
    `docs/parity-gates.md` § Size, only where a CI test regenerates the files.
    Nobody can usefully review them by hand, and the test proves them equal to the
    source. The alternative is batches of locales: more than 30 PRs, each needing
    the generator's test to accept a partial tree. devise-i18n's 13,000 generated
    lines shipped in one PR (trails#11728) by the operator's one-time decision.
-   `rails-i18n-locale-generator` waits for this answer.
-3. **Should this RFC carry the devise-i18n bump to 1.16.1?** Recommended: yes, as its
-   own story outside the slice. The alternative is the package's backlog, RFC 0410.
-   Leaving devise-i18n at 1.12.1 breaks nothing.
-4. **Should this RFC carry the one-bundle fix (§ 7)?** Recommended: yes. Without it an
-   app on Cloudflare Workers gets English and no error. It is outside the slice,
-   and it also fixes devise-i18n. The alternative is `0379-vite-plugin-trails`.
+   `trails-i18n-locale-generator` waits for this answer.
 
 ## Changelog
 
 - 2026-12-23: initial RFC
 - 2026-12-23: self-review added `test-compare-reads-the-rails-i18n-specs`
+- 2026-12-23: the operator named the package `@blazetrails/trails-i18n`, and kept the
+  devise-i18n bump and the one-bundle fix in this RFC
 - 2026-12-23: review: picked the one-bundle mechanism, bounded the data checks and the
   lone-colon story, and made the parity story depend on RFC 0332's

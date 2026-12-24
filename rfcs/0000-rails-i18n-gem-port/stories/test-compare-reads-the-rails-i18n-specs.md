@@ -3,9 +3,9 @@ title: "parity:test: count the examples in rails-i18n's specs"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-setup
+cluster: trails-i18n-setup
 packages: ["parity"]
-deps: ["rails-i18n-package-setup", "test-compare-counts-undescribed-rspec-examples"]
+deps: ["trails-i18n-package-setup", "test-compare-counts-undescribed-rspec-examples"]
 deps-rfc: []
 est-loc: 250
 priority: null
@@ -54,7 +54,7 @@ depends on has to be started by hand.
 
 ## Acceptance criteria
 
-- [ ] `parity:test` reports the "Real cases" column for `rails-i18n`: 1,342 in total.
+- [ ] `parity:test` reports the "Real cases" column for `trails-i18n`: 1,342 in total.
 - [ ] `#{count.inspect}` renders integers, floats, `nil` and strings as Ruby does.
 - [ ] An extractor test covers each of the three causes and fails without the change.
 - [ ] No other package's total drops. Any that rises is listed in the PR, and its new
@@ -62,4 +62,4 @@ depends on has to be started by hand.
 
 ## Definition of done
 
-Adding rails-i18n rows to a skip or unported register does not close this story.
+Adding trails-i18n rows to a skip or unported register does not close this story.

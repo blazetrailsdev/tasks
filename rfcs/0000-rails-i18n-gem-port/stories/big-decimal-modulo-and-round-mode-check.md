@@ -3,7 +3,7 @@ title: "ruby-compat: add BigDecimal#% and raise on an unknown BigDecimal#round m
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-setup
+cluster: trails-i18n-setup
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []

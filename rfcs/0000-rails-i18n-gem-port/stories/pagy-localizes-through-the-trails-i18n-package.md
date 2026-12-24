@@ -1,11 +1,11 @@
 ---
-title: "pagy: find rails-i18n by its npm package and load its locale modules"
+title: "pagy: find trails-i18n by its npm package and load its locale modules"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-consumers
-packages: ["pagy", "rails-i18n"]
-deps: ["rails-i18n-locale-generator"]
+cluster: trails-i18n-consumers
+packages: ["pagy", "trails-i18n"]
+deps: ["trails-i18n-locale-generator"]
 deps-rfc: []
 est-loc: 120
 priority: null
@@ -29,7 +29,7 @@ Precedent for finding a package: `packages/et-orbi/lib/info.ts:80-86`, from
 
 ## Acceptance criteria
 
-- [ ] The method finds `@blazetrails/rails-i18n` through its `package.json` and adds its
+- [ ] The method finds `@blazetrails/trails-i18n` through its `package.json` and adds its
       `rails/locale/<locale>` modules. It does not read `Gem.loadedSpecs`.
 - [ ] The package is an optional peer of pagy. Without it, `TrailsI18nLoadError` is
       raised, and the message names the npm package.

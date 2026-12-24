@@ -1,11 +1,11 @@
 ---
-title: "rails-i18n: port the pluralization specs of the languages with their own examples"
+title: "trails-i18n: port the pluralization specs of the languages with their own examples"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-specs
-packages: ["rails-i18n"]
-deps: ["rails-i18n-pluralization-specs-shared-rules"]
+cluster: trails-i18n-specs
+packages: ["trails-i18n"]
+deps: ["trails-i18n-pluralization-specs-shared-rules"]
 deps-rfc: []
 est-loc: 450
 priority: null

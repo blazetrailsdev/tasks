@@ -1,11 +1,11 @@
 ---
-title: "rails-i18n: port the Trailtie, load the available locales and install the plural backend"
+title: "trails-i18n: port the Trailtie, load the available locales and install the plural backend"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-core
-packages: ["rails-i18n"]
-deps: ["rails-i18n-locale-generator"]
+cluster: trails-i18n-core
+packages: ["trails-i18n"]
+deps: ["trails-i18n-locale-generator"]
 deps-rfc: []
 est-loc: 450
 priority: null
@@ -33,7 +33,7 @@ In trails:
 
 ## Acceptance criteria
 
-- [ ] The four methods and the initializer are ported. `config.trailsI18n` is
+- [ ] The four methods and the initializer are ported, the initializer as `trails-i18n`. `config.trailsI18n` is
       `TrailsI18n`, and an empty `enabledModules` becomes all four modules.
 - [ ] The initializer awaits the import of the files it adds. A test shows that
       `I18n.t` works in an app's own `config/initializers` file.

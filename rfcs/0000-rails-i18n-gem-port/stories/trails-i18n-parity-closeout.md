@@ -1,16 +1,16 @@
 ---
-title: "rails-i18n: write the README and close parity"
+title: "trails-i18n: write the README and close parity"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-close
-packages: ["rails-i18n"]
+cluster: trails-i18n-close
+packages: ["trails-i18n"]
 deps:
   [
-    "rails-i18n-ordinals",
-    "rails-i18n-transliteration",
-    "rails-i18n-pluralization-specs-own-rules",
-    "rails-i18n-locale-specs",
+    "trails-i18n-ordinals",
+    "trails-i18n-transliteration",
+    "trails-i18n-pluralization-specs-own-rules",
+    "trails-i18n-locale-specs",
     "is-symbol-refuses-a-lone-colon",
   ]
 deps-rfc: []
@@ -29,8 +29,8 @@ hold this one up.
 
 ## Acceptance criteria
 
-- [ ] `pnpm parity:api --package rails-i18n` is 100% with no `unportedFiles` row.
-- [ ] `pnpm parity:test --package rails-i18n` matches 1,342 of 1,342 cases, and the
+- [ ] `pnpm parity:api --package trails-i18n` is 100% with no `unportedFiles` row.
+- [ ] `pnpm parity:test --package trails-i18n` matches 1,342 of 1,342 cases, and the
       port runs 2,310 examples.
 - [ ] `I18n.t("errors.template.body", { locale: "tt" })` is `":"`.
 - [ ] The README opens with setting `availableLocales` and the boot cost of leaving it

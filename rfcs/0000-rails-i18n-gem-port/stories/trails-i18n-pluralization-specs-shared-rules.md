@@ -1,11 +1,11 @@
 ---
-title: "rails-i18n: port the shared pluralization examples and the languages that use only them"
+title: "trails-i18n: port the shared pluralization examples and the languages that use only them"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-specs
-packages: ["rails-i18n"]
-deps: ["rails-i18n-locale-generator", "test-compare-reads-the-rails-i18n-specs"]
+cluster: trails-i18n-specs
+packages: ["trails-i18n"]
+deps: ["trails-i18n-locale-generator", "test-compare-reads-the-rails-i18n-specs"]
 deps-rfc: []
 est-loc: 420
 priority: null
@@ -30,4 +30,4 @@ Czech, Romanian, Russian and Japanese. Hebrew uses only "an ordinary pluralizati
 - [ ] Each of these languages passes against its generated module, with the counts in the
       test names spelled as RSpec prints them (`0.5`, `nil`, `"abc"`).
 - [ ] Languages with their own examples are recorded against
-      `rails-i18n-pluralization-specs-own-rules`.
+      `trails-i18n-pluralization-specs-own-rules`.

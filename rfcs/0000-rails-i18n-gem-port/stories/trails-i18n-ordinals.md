@@ -1,11 +1,11 @@
 ---
-title: "rails-i18n: port the French and Scottish Gaelic ordinals and ordinals_spec"
+title: "trails-i18n: port the French and Scottish Gaelic ordinals and ordinals_spec"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-specs
-packages: ["rails-i18n"]
-deps: ["rails-i18n-trailtie"]
+cluster: trails-i18n-specs
+packages: ["trails-i18n"]
+deps: ["trails-i18n-trailtie"]
 deps-rfc: []
 est-loc: 220
 priority: null

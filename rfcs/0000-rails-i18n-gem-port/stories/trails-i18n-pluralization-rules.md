@@ -1,11 +1,11 @@
 ---
-title: "rails-i18n: port the 19 plural rules"
+title: "trails-i18n: port the 19 plural rules"
 status: draft
 updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
-cluster: rails-i18n-core
-packages: ["rails-i18n"]
-deps: ["rails-i18n-package-setup", "big-decimal-modulo-and-round-mode-check"]
+cluster: trails-i18n-core
+packages: ["trails-i18n"]
+deps: ["trails-i18n-package-setup", "big-decimal-modulo-and-round-mode-check"]
 deps-rfc: []
 est-loc: 600
 priority: null
