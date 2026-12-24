@@ -344,27 +344,27 @@ async function main(): Promise<number> {
       //
       // Bound it, and say plainly which half landed. Exit 0 either way: the
       // story exists, which is the opposite of what exit 1 communicates.
+      //
+      // Ask for the row itself. Ingest survives a failed sync and reads the
+      // checkout as it was, so its counts can be all about other stories.
       if (r.committed) {
+        let why = "main could not be synced, or does not have the commit yet";
         try {
           const ing = await withTimeout(ingest(), NEW_INGEST_TIMEOUT_MS);
-          if (ing.created === 0 && ing.updated === 0) {
-            console.log(
-              `  note: index unchanged — the commit is not on main yet, so the story is not\n` +
-                `  queryable. Push it to main (or re-run \`tasks ingest\` once it lands).`,
-            );
-          } else {
+          if (await Story.exists({ id: pos[1] })) {
             console.log(`  ingest: ${ing.created} created, ${ing.updated} updated`);
+            break;
           }
         } catch (e) {
-          const why = (e as Error).message.includes("timed out")
+          why = (e as Error).message.includes("timed out")
             ? "the shared tasks database was busy"
             : (e as Error).message;
-          console.error(
-            `\nwarning: story file created and committed, but the index was NOT updated (${why}).\n` +
-              `  DO NOT re-run \`tasks new\` — it would duplicate the story or collide on the slug.\n` +
-              `  Reconcile with:  tasks ingest`,
-          );
         }
+        console.error(
+          `\nwarning: story file created and committed, but it is NOT in the database (${why}).\n` +
+            `  DO NOT re-run \`tasks new\` — it would duplicate the story or collide on the slug.\n` +
+            `  Finish with:  tasks ingest`,
+        );
       }
       break;
     }
