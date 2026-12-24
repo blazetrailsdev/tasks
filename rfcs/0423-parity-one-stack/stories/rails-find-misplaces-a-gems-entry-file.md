@@ -30,7 +30,7 @@ story that added it froze the output of `rails:find`, so the lookup was left alo
 ## Acceptance criteria
 
 - [ ] `pnpm rails:find discard_current_connection` and `parity explain
-    discard_current_connection` print `lib/connection_pool.rb` with its line.
+discard_current_connection` print `lib/connection_pool.rb` with its line.
 - [ ] One function resolves the path for the lookup and for a finding.
 - [ ] A test covers a method and a constant of an entry file, and one of a file
       that has the entry file's basename inside the lib directory.
