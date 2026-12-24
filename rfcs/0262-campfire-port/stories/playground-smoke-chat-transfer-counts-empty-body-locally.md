@@ -44,7 +44,10 @@ and the smoke timed out waiting for `Running`. It was not investigated.
 
 ## Acceptance criteria
 
-- [ ] The reason `/images/chat.sqlite` reads as empty on a developer machine is identified.
+- [ ] ~~The reason `/images/chat.sqlite` reads as empty on a developer machine is identified.~~
+      Waived by the operator on 2026-12-24, for trails#11813. The empty read could not be reproduced:
+      the image read in full in every run that reached it, on main with Playwright 1.66 and 1.60 and
+      in shortened runs on 59e0fdb734. A failed or empty read now logs its reason.
 - [ ] A failed or empty body read reports its URL and error, and is not counted as 20 bytes.
 - [ ] `playground:smoke` gets past the transfer check locally on Linux and still enforces
       `CHAT_BUDGET` in CI.
