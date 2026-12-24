@@ -1,0 +1,37 @@
+---
+title: "rails-i18n: port the Russian and Ukrainian transliteration and transliteration_spec"
+status: draft
+updated: 2026-12-23
+rfc: "0000-rails-i18n-gem-port"
+cluster: rails-i18n-specs
+packages: ["rails-i18n"]
+deps: ["rails-i18n-trailtie"]
+deps-rfc: []
+est-loc: 620
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+Upstream, in `vendor/rails-i18n/v8.1.2/`:
+
+- `lib/rails_i18n/transliteration.rb` (191 lines), `rails/transliteration/{ru,uk}.rb`
+- `spec/unit/transliteration_spec.rb` (73 lines), `spec/unit/transliteration/*.rb` (221)
+  and `spec/support/{transliteration_file,ruby_content,traverse_path}.rb`; 54 examples
+
+The backend calls a function rule with the string
+(`packages/i18n/lib/backend/transliterator.ts:35`). The other 16 files are YAML and come
+from the generator.
+
+## Acceptance criteria
+
+- [ ] `Russian` and `Ukrainian` are ported with their private helpers and upstream names.
+- [ ] `/./` in Ruby matches everything but `\n`; in JS it also skips `\r`, U+2028 and
+      U+2029. A test covers a string with `\r` and one with an emoji.
+- [ ] Both rules answer `""` for `null`.
+- [ ] The 54 examples pass under their upstream names.
+- [ ] In a booted app, `parameterize("Привет мир")` in `ru` is `privet-mir`.

@@ -1,0 +1,43 @@
+---
+title: "Vendor rails-i18n 8.1.2 and create @blazetrails/rails-i18n with TrailsI18n.enabledModules"
+status: draft
+updated: 2026-12-23
+rfc: "0000-rails-i18n-gem-port"
+cluster: rails-i18n-setup
+packages: ["rails-i18n"]
+deps: []
+deps-rfc: []
+est-loc: 300
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC § Design 1 and Open question 1 (the package name). **Part of the smallest useful
+slice.** Nearest precedent: `packages/devise-i18n` (its `package.json`,
+`parity.config.ts` and CI entries) and the `devise-i18n` entry at
+`vendor/sources.ts:1689`.
+
+Upstream files, in `vendor/rails-i18n/v8.1.2/`:
+
+- `lib/rails-i18n.rb` (1 line)
+- `lib/rails_i18n.rb` (11 lines): `enabled_modules`, `enabled_modules=`
+
+## Acceptance criteria
+
+- [ ] `vendor/sources.ts` and `sources.lock.json` pin `rails-i18n` at `v8.1.2`, commit
+      `b49ac83fa703287d36070a1c26118f84a7f0b596`, with the paths in RFC § Design 1.
+- [ ] `packages/rails-i18n` exists, is published, and depends on `@blazetrails/i18n`,
+      `activesupport`, `ruby-compat` and `trailties`. It is in CI, the parity gates and
+      `vitest.config.ts`; `pnpm guards` is green.
+- [ ] `exports` includes `./package.json`, which
+      `pagy-localizes-through-the-rails-i18n-package` reads.
+- [ ] `TrailsI18n.enabledModules` starts as an empty `Set`, and assigning an array makes
+      it a `Set` of that array.
+- [ ] `NOTICE` carries the gem's MIT notice.
+- [ ] `parity:api` and `parity:test` report the package. Files not ported yet are
+      recorded against the story that ports them.

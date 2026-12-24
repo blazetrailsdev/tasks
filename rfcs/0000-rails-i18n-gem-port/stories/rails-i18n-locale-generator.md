@@ -1,0 +1,50 @@
+---
+title: "rails-i18n: generate the locale modules from the vendored YAML, with a CI drift check"
+status: draft
+updated: 2026-12-23
+rfc: "0000-rails-i18n-gem-port"
+cluster: rails-i18n-core
+packages: ["rails-i18n"]
+deps: ["rails-i18n-pluralization-rules"]
+deps-rfc: []
+est-loc: 450
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC § Design 2 and 3. **Part of the smallest useful slice.** It waits for the operator's
+answer to RFC Open question 2, because its PR adds about 34,000 generated lines.
+`est-loc` counts only the script and tests.
+
+Precedent: `scripts/generate-devise-i18n-locales.ts`, its test, and the CI step at
+`.github/workflows/ci.yml:2393-2394`.
+
+Input, in `vendor/rails-i18n/v8.1.2/rails/`: `locale/*.yml` (123),
+`locale/iso-639-2/*.yml` (6), `ordinals/*.yml` (33), `transliteration/*.yml` (16) and
+`pluralization/*.rb` (112: 102 call `with_locale`, 10 spell out the hash).
+
+## Acceptance criteria
+
+- [ ] `scripts/generate-rails-i18n-locales.ts` writes one module per input file under
+      `packages/rails-i18n/lib/rails/`, keeping the directories and file names. The code
+      it shares with the devise-i18n script is in one module that both use, and the
+      devise-i18n output does not change.
+- [ ] A pluralization file that matches neither known shape fails the script. So does any
+      other Ruby file, except the 7 it lists by name as ported by hand
+      (`ordinals/{fr,fr-CA,fr-CH,fr-FR,gd}.rb`, `transliteration/{ru,uk}.rb`).
+- [ ] A test regenerates everything and compares it with the committed files. CI runs it
+      in the job that has the vendored sources, and
+      `packages/parity/lib/bump-dry-run/steps.ts` lists it, as for devise-i18n.
+- [ ] A second test, in the same CI job, imports every module and compares each key and value with the parsed
+      YAML. The only difference it allows is `date.order`, written as `"year"` where the
+      YAML has `:year`.
+- [ ] That test also pins: month names have 13 entries with `null` first; the
+      `precision` keys are numbers; the `significant` and `strip_insignificant_zeros`
+      keys are booleans; Tatar's `errors.template.body` is `":"`.
+- [ ] The `iso-639-2` modules are not in the published package.
+- [ ] If the operator grants the exemption, `docs/parity-gates.md` § Size records it.
