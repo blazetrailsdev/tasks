@@ -2,7 +2,7 @@
 title: "Restore PERMANENT-SKIP markers stripped by the connection-adapters sweep"
 status: draft
 updated: 2026-08-28
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0296-activerecord"
 cluster: null
 packages: [activerecord]
 deps: []

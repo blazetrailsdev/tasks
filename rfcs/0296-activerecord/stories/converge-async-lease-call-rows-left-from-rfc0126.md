@@ -2,7 +2,7 @@
 title: "converge-async-lease-call-rows-left-from-rfc0126"
 status: blocked
 updated: 2026-11-17
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0296-activerecord"
 cluster: null
 packages: []
 deps: []

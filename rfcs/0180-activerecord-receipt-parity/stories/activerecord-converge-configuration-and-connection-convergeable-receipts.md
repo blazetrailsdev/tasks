@@ -20,7 +20,7 @@ closed-reason: null
 
 CLAUDE.md admits two receipt shapes, `PERMANENT` and `CONVERGEABLE <story-id>`. These receipts say
 `CONVERGEABLE` and then carry prose instead of a story id, so nothing tracks them
-(`name-stories-for-activerecord-malformed-deviation-receipts`, RFC 0127, counts 92 such sites repo-wide;
+(`name-stories-for-activerecord-malformed-deviation-receipts`, RFC 0296, counts 92 such sites repo-wide;
 `convergeable-tag-story-id`, RFC 0120, makes the shape an error). This story is the convergence the
 prose promises, for:
 

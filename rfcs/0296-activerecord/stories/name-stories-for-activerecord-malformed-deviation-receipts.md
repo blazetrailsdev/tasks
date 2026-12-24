@@ -2,7 +2,7 @@
 title: "Give activerecord's 92 malformed deviation receipts a legal shape"
 status: draft
 updated: 2026-08-29
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0296-activerecord"
 cluster: null
 packages: []
 deps: []

@@ -2,7 +2,7 @@
 title: "timestamp-current-time-reads-time-now"
 status: draft
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0296-activerecord"
 cluster: null
 packages: []
 deps: []

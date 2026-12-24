@@ -2,7 +2,7 @@
 title: "drop-bespoke-models-from-moved-autosave-trails-tests"
 status: ready
 updated: 2026-07-27
-rfc: "0025-fidelity-verification-tooling"
+rfc: "0296-activerecord"
 cluster: null
 deps: []
 deps-rfc: []

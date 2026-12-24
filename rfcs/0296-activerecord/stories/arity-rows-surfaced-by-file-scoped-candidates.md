@@ -2,7 +2,7 @@
 title: "arity-rows-surfaced-by-file-scoped-candidates"
 status: draft
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0296-activerecord"
 cluster: null
 packages: []
 deps: []
