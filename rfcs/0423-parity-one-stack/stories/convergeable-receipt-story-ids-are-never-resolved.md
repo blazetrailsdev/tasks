@@ -45,8 +45,10 @@ outlived its convergence and should have come off with it.
   and the id.
 - A receipt naming a `done`/`closed` story is reported the way
   `stale-story-references.ts` reports a landed story with a pending citation.
-- The check no-ops (rather than failing) where no tasks checkout is reachable,
-  as the private-methods manifest lints already do.
+- The check fails where no tasks checkout is reachable, as the rest of
+  `scripts/stale-story-references.test.ts` does ("refuses to pass without a tasks
+  checkout"). Amended in trails#11805: this asked for a no-op, which would let CI
+  pass with nothing checked.
 - Unit tests cover: resolving id, missing id, closed id, no-tasks-checkout.
 
 ## Partly shipped, 2026-12-24
