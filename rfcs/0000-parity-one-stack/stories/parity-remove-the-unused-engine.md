@@ -8,7 +8,7 @@ packages: [parity, scripts]
 deps:
   - parity-scoped-verdicts-equal-full-verdicts
 deps-rfc: []
-est-loc: 0
+est-loc: 3300
 priority: null
 pr: null
 claim: null
@@ -32,5 +32,4 @@ What landed is `packages/parity/lib/engine/` (2,322 lines) and `packages/parity/
 
 ## Notes
 
-This is a deletion of about 3,000 lines, which is over the line ceiling. Ask the operator for the
-exception before opening the PR, or split it by directory. The `est-loc` of 0 means no new code.
+Nearly all of the 3,300 lines are deletions, and the RFC's `max-est-loc` exists for this story alone.

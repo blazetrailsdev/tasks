@@ -5,7 +5,8 @@ updated: 2026-12-24
 rfc: "0000-parity-one-stack"
 cluster: stats
 packages: [parity, scripts]
-deps: []
+deps:
+  - stats-sync-parsers-in-their-own-modules
 deps-rfc: []
 est-loc: 350
 priority: null
@@ -24,12 +25,12 @@ contract suite in trails (`packages/parity/test/sync-stats/contract.test.ts`) te
 `classify-compare-step.ts` differs today, while `parse-test-compare.ts` and `parse-call-summaries.ts`
 are still equal. So a change to a CI step can pass trails' tests and still empty a stats table.
 
-This is the first story of the `stats` cluster. No other story in this RFC may change the full
-comparison job before it lands.
+No other story in this RFC may change the full comparison job before this one lands. It follows
+`stats-sync-parsers-in-their-own-modules`, which gives trailmap's parsers files that can be compared.
 
 ## Acceptance criteria
 
-- [ ] The parsers the contract suite imports are byte-equal to trailmap's at a commit recorded beside them. A test fails when a file no longer matches its recorded hash.
+- [ ] The step reader, the step classifier and the three parsers the contract suite imports are byte-equal to trailmap's at a commit recorded beside them. A test fails when a file no longer matches its recorded hash.
 - [ ] The weekly `upstream-drift` workflow, or an equivalent scheduled check, reports when trailmap's `main` has moved past the recorded commit for one of those files. No PR check reaches the network.
 - [ ] A test reads the steps of the job `rails-comparison` from `.github/workflows/ci.yml` and asserts that trailmap's classifier finds exactly the steps `api_compare`, `api_compare_privates`, `api_calls` and `test_compare`, each once, and classifies no other step.
 - [ ] A test asserts what the parsers need besides the classifier: the job's exact name `Rails API/Test Comparison`, the artifact name `parity-outputs-<sha>`, the path `packages/parity/lib/output/package-summary.json`, and the text `compare.ts --privates` in a step's command.

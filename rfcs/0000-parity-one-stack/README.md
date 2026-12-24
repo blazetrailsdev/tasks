@@ -11,6 +11,7 @@ packages:
   - website
   - activerecord
   - activesupport
+max-est-loc: 3300 # only for deleting the second engine, see § One stack
 clusters:
   - trust
   - stats
@@ -94,11 +95,12 @@ looking healthy.
 
 **The order in which it thaws.**
 
-1. `stats-feed-pinned-to-the-parsers-trailmap-runs`: trails' tests check the CI steps against the parsers trailmap runs. Today they check a copy that nothing runs.
-2. `parity-stats-v1-artifact-with-coverage`: the full job also writes its numbers to `parity-stats.v1.json`. No existing step changes.
-3. `stats-sync-reads-parity-stats-artifact` (trailmap): the sync reads that file for commits that have it.
-4. `stats-artifact-soak-before-the-ci-job-changes`: seven days and at least 50 commits on the live database, with the file and the log giving the same rows.
-5. `full-ci-job-runs-parity-comparison`: only now does the full job change.
+1. `stats-sync-parsers-in-their-own-modules` (trailmap): the parsers move out of the sync into files of their own, unchanged.
+2. `stats-feed-pinned-to-the-parsers-trailmap-runs`: trails' tests check the CI steps against those parsers. Today they check a copy that nothing runs.
+3. `parity-stats-v1-artifact-with-coverage`: the full job also writes its numbers to `parity-stats.v1.json`. No existing step changes.
+4. `stats-sync-reads-parity-stats-artifact` (trailmap): the sync reads that file, and no longer expects step logs for the commits it read that way. `sync-stats-compare-parse-hygiene` (trailmap) makes a log with no recognised step a loud warning.
+5. `stats-artifact-soak-before-the-ci-job-changes`: seven days and at least 50 commits on the live database, with the file and the log giving the same rows.
+6. `full-ci-job-runs-parity-comparison`: only now does the full job change.
 
 **Rules that stay after that.**
 
@@ -109,7 +111,7 @@ looking healthy.
 - A new signal reaches the database as a new key under `marks` in `package-summary.json`. Trailmap stores any key there, so no table or parser changes.
 
 **What may change now.** The scoped CI job has a different name and the sync never reads it. New gates
-that follow the last rule are safe too, once step 1 has landed.
+that follow the last rule are safe too, once step 2 has landed.
 
 ### Trust
 
@@ -124,7 +126,7 @@ The scoped CI job moves to `parity comparison --package` first, and `scoped-comp
 The full job follows after the soak. Gates keep their own modules and their own output. There is no
 new framework for them to be ported to.
 
-The engine and the `parity-next` bin are deleted. The parts still in use are moved out first: the CI
+The engine and the `parity-next` bin are deleted. That is about 3,200 lines in one PR, nearly all deletions, and it is the only reason for this RFC's `max-est-loc`. Every other story keeps to the usual ceiling. The parts still in use are moved out first: the CI
 step reader that `comparison.test.ts` imports and, if it fits, the verdict differ. RFC 0394 named the
 engine's fact index as a source of facts, and the PR that adds this RFC makes it name the api-compare
 manifests instead.
@@ -164,18 +166,20 @@ sample is mostly false reports stays a report and does not become a gate.
 
 ## Alternatives considered
 
-- **Finish 0285.** One extraction and one runner would be tidier. It needs about 10,000 lines before any gate improves, and two complete stacks have to agree in the meantime. The operator dropped it on 2026-12-24.
+- **Finish 0285.** One extraction and one runner would be tidier. Its open stories come to about 16,100 lines, and the first 10,000 rebuild gates that already work, while two complete stacks have to agree. This RFC is about 8,600 lines without the deletion, and each story improves something by itself. The operator dropped it on 2026-12-24.
 - **Keep the drafts and order them.** They would still disagree about where a gate is changed, and nobody could tell which of 258 stories comes next.
 - **Move the CI job first and fix trailmap's parsers after.** Three series would stop until the fix landed, and it is not certain that those commits would all be read again.
 - **Teach the parsers the new log layout.** It is quicker, and it leaves the database depending on printed text.
 
 ## Rollout
 
-- **First, at the same time:** `parity-scoped-verdicts-equal-full-verdicts`, `stats-feed-pinned-to-the-parsers-trailmap-runs`, and the trust stories, which do not depend on each other.
-- **Then:** the scoped CI job, the stats file and its reader, the config story, the signals, and deleting the engine.
+- **First, at the same time:** `parity-scoped-verdicts-equal-full-verdicts`, `stats-sync-parsers-in-their-own-modules`, the config story, and the trust stories, which do not depend on each other.
+- **Then:** the pinned parsers. After them the scoped CI job, the stats file and its reader, the signals, and deleting the engine.
 - **After the soak:** the full CI job.
 
-Merging this RFC adds seven stories and moves none. The moves and closures in
+The work is 38 stories, about 11,900 lines by their estimates, 3,300 of them the engine's deletion. Four are trailmap PRs: `stats-sync-parsers-in-their-own-modules`, `stats-sync-reads-parity-stats-artifact`, `sync-stats-compare-parse-hygiene` and `parity-stats-api-misplaced-new-format`. If the work has to stop early, the RFC is still worth having after the trust stories and the first three stats steps: verdicts are checked, and the stats feed cannot be broken unnoticed.
+
+Merging this RFC adds eight stories and moves none. The moves and closures in
 [disposition.md](disposition.md) are separate commands, run after the merge, and the old RFCs are
 retired in a second PR.
 
@@ -193,7 +197,7 @@ retired in a second PR.
 None open. Two were decided on the way:
 
 1. **Does the second engine go on?** No (operator, 2026-12-24).
-2. **Do new signals wait for the CI change?** No. They need only the first stats story, since they reach the database through `marks`.
+2. **Do new signals wait for the CI change?** No. They need only the first two stats steps, since they reach the database through `marks`.
 
 ## Changelog
 

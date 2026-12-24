@@ -73,3 +73,12 @@ The sync that runs is trailmap's `lib/stats-sync/sync.ts`. **Repo: trailmap.** I
 there (`zeroParseTestCompare`, `:1328-1480`) and the `api_compare` guards are still missing. Add the same
 guard for a commit whose job log exists but in which no step is classified at all: that is what a CI job
 with one `parity comparison` step would produce, and today it is silent.
+
+Two of the criteria above change, because stored logs are parsed again and an old log must keep giving
+the rows it gives today:
+
+- Do not remove the `convention-compare.ts` branch. A historic log may still need it.
+- Read the test numbers from the `test_compare` step when the log has one, and from the whole log only
+  when it does not, as the public API numbers are read today.
+- Parsing a sample of stored logs from each year gives the same rows before and after, or the PR body
+  explains each difference.
