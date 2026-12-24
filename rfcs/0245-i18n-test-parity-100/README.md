@@ -150,7 +150,7 @@ unported-files rows in `scripts/parity/unported-files/i18n.ts`
 and `baseline.json` in the same PR.
 The `test/api/*_test.rb` mounts for cascade, memoize and pluralization are
 ported, and their rows retired, by `i18n-api-tests-port-missing-api-test-files`
-(RFC 0156). `api/lazy_loadable_test.rb` belongs to
+(RFC 0316). `api/lazy_loadable_test.rb` belongs to
 `i18n-port-backend-lazy-loadable`, so that the three other suites do not wait
 on Open question 4.
 
@@ -188,7 +188,7 @@ Where it should live so that i18n can import it is Open question 3.
 3. **Phase 3, backend mixins:** `i18n-port-backend-cascade`,
    `i18n-port-backend-memoize`, `i18n-port-backend-pluralization`,
    `i18n-port-backend-lazy-loadable`, `i18n-port-backend-cache-file`.
-   Then `i18n-api-tests-port-missing-api-test-files` (RFC 0156) mounts the
+   Then `i18n-api-tests-port-missing-api-test-files` (RFC 0316) mounts the
    cascade, memoize and pluralization api files. The lazy-loadable story mounts its own.
 4. **Phase 4, gettext:** `i18n-port-gettext-helpers`, then
    `i18n-port-gettext-po-parser-and-backend`.

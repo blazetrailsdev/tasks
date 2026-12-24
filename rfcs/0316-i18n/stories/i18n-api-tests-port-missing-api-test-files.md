@@ -2,7 +2,7 @@
 title: "i18n: port the cascade, lazy_loadable, memoize and pluralization api suites"
 status: draft
 updated: 2026-11-17
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0316-i18n"
 cluster: null
 packages: [i18n]
 deps:
