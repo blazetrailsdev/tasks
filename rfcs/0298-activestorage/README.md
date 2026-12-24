@@ -9,6 +9,7 @@ packages:
   - "activestorage"
 clusters:
   - "packages"
+  - "activestorage-tests"
 ---
 
 # RFC 0298 — activestorage

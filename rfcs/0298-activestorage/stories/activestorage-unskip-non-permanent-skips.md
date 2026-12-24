@@ -2,7 +2,7 @@
 title: "activestorage: un-skip 5 non-permanent skipped tests"
 status: ready
 updated: 2026-12-21
-rfc: "0396-package-parity-true-up"
+rfc: "0298-activestorage"
 cluster: activestorage-tests
 packages:
   - "activestorage"
