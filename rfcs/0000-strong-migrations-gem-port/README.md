@@ -213,8 +213,8 @@ migrations are TypeScript", holding the table above (Open question 2).
    the table's replacements to each and requires the result to equal the trails
    message, so a changed word fails.
 2. **The code.** For each message with a migration class, the test makes a real
-   migration fail, cuts the sample out of the error, type-checks it, loads it from a temporary file and
-   runs it with every check on. A sample that does not compile, does not run or is
+   migration fail, cuts the sample out of the error, type-checks it, loads it from a
+   temporary file and runs it with every check on. A sample that does not compile, does not run or is
    itself stopped fails the test. The test adds the imports and models a real app would
    have, and swaps the literal `"..."` in `addColumnDefaultCallable` for the failing
    migration's own default. `lockOption` cannot be reached before Active Record
@@ -264,8 +264,9 @@ Migrations for several databases run one after another
 (`packages/activerecord/lib/tasks/database-tasks.ts:644-668`), so they do not overlap.
 
 - **The checker's other state stays on the instance,** as in Ruby. Overlapping statements
-  in one migration share its connection and transaction, so at worst a timeout is set
-  twice.
+  in one migration share its connection and transaction. The effects are small: a timeout
+  set twice, a statement that is not retried, or a second `COMMIT`, which PostgreSQL
+  answers with a warning. None of them lets an unsafe statement through.
 - **`catch(:safe)` / `throw :safe`** are `kernelCatch` / `kernelThrow`
   (`packages/ruby-compat/lib/kernel-catch.ts`). A throw after an `await` was probed and
   ends only that statement.
