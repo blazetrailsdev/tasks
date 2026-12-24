@@ -5,7 +5,8 @@ updated: 2026-12-23
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
 packages: []
-deps: []
+deps:
+  - ts-api-cache-ambient-entry-module-misses-every-dependent
 deps-rfc: []
 est-loc: 0
 priority: null
