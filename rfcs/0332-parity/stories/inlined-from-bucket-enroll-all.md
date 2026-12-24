@@ -30,4 +30,4 @@ zero. Measure with `pnpm parity:api:extra`.
 
 - [ ] Every unit already at zero loses its `inlinedFromBucket` exemption in one PR.
 - [ ] Each remaining unit is converged, or held at a mark where the gate has one, and its exemption is deleted. Split by package.
-- [ ] No exemption is widened or moved to another receipt, and the count pinned in `packages/parity/test/config.test.ts` ("the set only shrinks") goes down in each PR.
+- [ ] No exemption is widened or moved to another receipt, and the units each PR enrolls are added to the names `HELD` pins in `packages/parity/test/config.test.ts` ("the set only grows").

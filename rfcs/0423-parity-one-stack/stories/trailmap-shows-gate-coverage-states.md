@@ -22,7 +22,7 @@ This is a PR in the **trailmap** repo. Its package pages read trails'
 `package-summary.json`. A package outside a gate's enrollment reads `0` or blank there,
 the same as one that is enrolled and clean, or one whose gate did not run. Story
 `package-summary-schema-pin-and-coverage-states` added the missing fact to the file, in
-`packages/parity/lib/package-summary.ts` (`coverageOf`, `COVERED_GATES`) and
+`packages/parity/lib/package-summary.ts` (`coverageOf`, `CoveredGate`) and
 `packages/parity/lib/package-summary.schema.json`, and the trails site shows it
 (`covered`, `packages/website/src/lib/parity.ts`).
 
