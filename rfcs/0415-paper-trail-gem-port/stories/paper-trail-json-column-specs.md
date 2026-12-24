@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: json, jsonb, array and encryption specs on PostgreSQL"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-specs
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-text-query-specs"]
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:13Z"
+assignee: "paper-trail-json-column-specs"
 blocked-by: null
 ---
 

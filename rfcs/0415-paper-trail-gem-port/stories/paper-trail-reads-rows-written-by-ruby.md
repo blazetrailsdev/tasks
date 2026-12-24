@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: read and reify a versions table written by the Ruby gem"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-close
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-where-object-queries"]
 deps-rfc: []
 est-loc: 280
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:29Z"
+assignee: "paper-trail-reads-rows-written-by-ruby"
 blocked-by: null
 ---
 

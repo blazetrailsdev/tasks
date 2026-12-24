@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: trailtie, request cleanup and the version compatibility check"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-rails
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-dummy-models-core"]
 deps-rfc: []
 est-loc: 360
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:51Z"
+assignee: "paper-trail-trailtie-and-request-cleanup"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: dummy app models, part 1 (Widget, Article, Animal and Bicycle families)"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-core
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-record-trail", "paper-trail-vitest-helpers"]
 deps-rfc: []
 est-loc: 340
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:01Z"
+assignee: "paper-trail-dummy-models-core"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: reconcile the request_store receipt and RFC text with what lograge shipped"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:39Z"
+assignee: "paper-trail-request-store-receipt-and-lograge-precedent"
 blocked-by: null
 closed-reason: null
 ---

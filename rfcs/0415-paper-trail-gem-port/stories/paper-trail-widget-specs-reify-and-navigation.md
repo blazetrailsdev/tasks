@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: Widget specs, part 2 (navigation, callbacks, touch)"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-specs
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-widget-specs-recording"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:10:07Z"
+assignee: "paper-trail-widget-specs-reify-and-navigation"
 blocked-by: null
 ---
 

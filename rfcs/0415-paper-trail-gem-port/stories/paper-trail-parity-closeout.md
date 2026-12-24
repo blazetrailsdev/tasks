@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: parity close-out and README"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-close
 packages: ["paper-trail"]
@@ -23,9 +23,9 @@ deps:
 deps-rfc: []
 est-loc: 240
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:25Z"
+assignee: "paper-trail-parity-closeout"
 blocked-by: null
 ---
 

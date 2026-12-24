@@ -1,9 +1,9 @@
 ---
 rfc: "0231-tzinfo-to-parity"
 title: "tzinfo to parity: port the gem behind the Intl stand-in"
-status: active
+status: closed
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - "tzinfo"

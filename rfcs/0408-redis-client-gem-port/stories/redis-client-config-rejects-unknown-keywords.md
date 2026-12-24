@@ -1,7 +1,7 @@
 ---
 title: "redis-client: Config and SentinelConfig raise on an unknown keyword"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: null
 packages: []

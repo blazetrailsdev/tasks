@@ -1,7 +1,7 @@
 ---
 title: "Playground smoke counts chat's image as an empty body outside CI"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

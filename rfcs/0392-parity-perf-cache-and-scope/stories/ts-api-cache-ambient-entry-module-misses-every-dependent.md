@@ -1,6 +1,6 @@
 ---
 title: "ts-api-cache-ambient-entry-module-misses-every-dependent"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
-claim: null
-assignee: null
+pr: trails#11780
+claim: "2026-12-24T01:19:22Z"
+assignee: "ts-api-cache-ambient-entry-module-misses-every-dependent"
 blocked-by: null
 closed-reason: null
 ---

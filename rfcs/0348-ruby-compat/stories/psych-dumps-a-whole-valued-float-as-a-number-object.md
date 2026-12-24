@@ -1,7 +1,7 @@
 ---
 title: "psych-dumps-a-whole-valued-float-as-a-number-object"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0348-ruby-compat"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:10:10Z"
+assignee: "psych-dumps-a-whole-valued-float-as-a-number-object"
 blocked-by: null
 closed-reason: null
 ---

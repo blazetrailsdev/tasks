@@ -1,7 +1,7 @@
 ---
 title: "parity's messages name the register path they wrote in a one-gem repository"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: null
 packages: []

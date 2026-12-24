@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: Widget specs, part 1 (recording)"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-specs
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-where-object-queries"]
 deps-rfc: []
 est-loc: 590
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:10:05Z"
+assignee: "paper-trail-widget-specs-recording"
 blocked-by: null
 ---
 

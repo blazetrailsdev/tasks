@@ -1,7 +1,7 @@
 ---
 title: "Vendor paper_trail v17.0.1 as a vendor source"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-setup
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:56Z"
+assignee: "paper-trail-vendor-source"
 blocked-by: null
 ---
 

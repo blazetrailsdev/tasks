@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: per-attribute serializers, enums and PostgreSQL arrays"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-core
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-package-setup"]
 deps-rfc: []
 est-loc: 240
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:08:49Z"
+assignee: "paper-trail-attribute-serializers"
 blocked-by: null
 ---
 

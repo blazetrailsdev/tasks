@@ -1,7 +1,7 @@
 ---
 title: "Two ESLint configs in one process each read their own parity manifests"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: null
 packages: []

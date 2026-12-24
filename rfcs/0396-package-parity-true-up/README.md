@@ -1,9 +1,9 @@
 ---
 rfc: "0396-package-parity-true-up"
 title: "Post-Rails-upgrade true-up: every package back to 100% parity"
-status: active
+status: closed
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - "activemodel"

@@ -1,7 +1,7 @@
 ---
 title: "Chat: the seed's per-message call count comes down until db:seed runs in under 10 seconds"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
 packages: ["activerecord", "activesupport", "ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T01:17:15Z"
+assignee: "chat-seed-fewer-calls-per-message"
 blocked-by: null
 closed-reason: null
 ---

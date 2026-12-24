@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: controller callbacks (setPaperTrailWhodunnit, userForPaperTrail, infoForPaperTrail)"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-rails
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-trailtie-and-request-cleanup"]
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:08:59Z"
+assignee: "paper-trail-controller-integration"
 blocked-by: null
 ---
 

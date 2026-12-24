@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: Vitest helpers in place of the RSpec file (withVersioning, beVersioned)"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-core
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-model-config"]
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:10:00Z"
+assignee: "paper-trail-vitest-helpers"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 'pack("m") encodes through the native Base64 encoder'
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0404-chat-request-path-cost"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11781
+claim: "2026-12-24T01:44:30Z"
+assignee: "pack-m-encodes-through-native-base64"
 blocked-by: null
 closed-reason: null
 ---

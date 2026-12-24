@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: Article, Book, Document and NoObject specs"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-specs
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-dummy-models-rest", "paper-trail-where-object-queries"]
 deps-rfc: []
 est-loc: 520
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:08:47Z"
+assignee: "paper-trail-article-book-and-document-specs"
 blocked-by: null
 ---
 

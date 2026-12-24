@@ -1,7 +1,7 @@
 ---
 title: "paper-trail: Version, VersionConcern and RecordHistory"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-core
 packages: ["paper-trail"]
@@ -9,9 +9,9 @@ deps: ["paper-trail-config-and-request-store", "paper-trail-dummy-schema"]
 deps-rfc: []
 est-loc: 430
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11779
+claim: "2026-12-24T01:09:58Z"
+assignee: "paper-trail-version-model"
 blocked-by: null
 ---
 
