@@ -2,7 +2,7 @@
 title: "Prove the S3 suites against real S3"
 status: blocked
 updated: 2026-12-03
-rfc: "0265-activestorage-azure-service"
+rfc: "0298-activestorage"
 cluster: as-cloud-real
 packages: [activestorage]
 deps: [activestorage-real-backend-configurations]

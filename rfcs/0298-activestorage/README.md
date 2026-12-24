@@ -10,6 +10,7 @@ packages:
 clusters:
   - "packages"
   - "activestorage-tests"
+  - "as-cloud-real"
 ---
 
 # RFC 0298 — activestorage
