@@ -1,9 +1,9 @@
 ---
 rfc: "0422-rails-i18n-gem-port"
 title: "@blazetrails/trails-i18n: port rails-i18n 8.1.2 (123 locales, plural rules, ordinals, transliteration)"
-status: draft
+status: active
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - trails-i18n
