@@ -39,3 +39,9 @@ Tried in trails#11798 and dropped, so do not repeat without new evidence: a shar
   `WARMUP_ITERATIONS`, two rounds or more, and quoted here.
 - It is under 4%, or the operator records another target from that figure.
 - If a further reduction is ruled worth it, each change is measured alone before it is kept.
+
+## Result
+
+Bench rig (one c7i.4xlarge boot), 2026-12-24, three paired `PASS=cpu` rounds at the README's default
+`ITERATIONS` and `WARMUP_ITERATIONS`. `nokogiri` share of busy CPU: main 3.83%, 3.83%, 3.72%;
+trails#11817 3.83%, 3.81%, 3.76%. Both are under 4%. trails#11817 does not change the share.
