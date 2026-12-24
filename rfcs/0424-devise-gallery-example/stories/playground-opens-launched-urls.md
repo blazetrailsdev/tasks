@@ -29,6 +29,8 @@ which answers the preview's requests; and the message switch in
 
 - [ ] In the playground, `Launchy.open(path)` for a file under `/tmp/letter-opener/` opens
       `/preview/<tab>/tmp/letter-opener/…` in a new tab.
+- [ ] The stand-in for `open` resolves to an object with an `exitCode`, such as
+      `{ exitCode: 0 }`. `packages/letter-opener/lib/launchy.ts` reads it (trails#11826).
 - [ ] That URL serves the message, its text version and its attachments with the right
       content types. No other path in the virtual filesystem is served, and `..` cannot
       reach one.
