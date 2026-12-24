@@ -8,6 +8,7 @@ owner: "@deanmarano"
 packages:
   - trails-i18n
   - ruby-compat
+  - actionview
   - i18n
   - pagy
   - devise-i18n
@@ -44,7 +45,7 @@ locales, plus the plural rules, ordinals and transliteration those languages nee
 
 The locale files are generated from the vendored YAML by a script, so a version
 bump is a re-run. The code is small: 665 lines of Ruby in `lib`. The work is
-16 stories, about 5,370 estimated hand-written lines. The smallest useful slice
+17 stories, about 5,410 estimated hand-written lines. The smallest useful slice
 is the first five, about 1,940 lines.
 
 ## Motivation
@@ -163,7 +164,8 @@ The 13 render the same text, because the `one` form is used only for a count of 
   the order with plain `"year"`, `"month"` and `"day"`
   (`packages/actionview/lib/helpers/date-helper.ts:592-600`), so `":year"` would
   raise in `date_select`. The script writes the bare name, as
-  `packages/activesupport/lib/locale/en.ts:44` does. There are no other Symbols.
+  `packages/activesupport/lib/locale/en.ts:44` does. There are no other Symbols. An app's own `.yml` file hits the same error, which
+  `date-order-accepts-symbols-from-yaml` fixes.
 - **Month names start with a null** in all 123 files. It must survive.
 - **Unquoted `no`, `yes` and `on`:** none is read as a boolean, as a key or as a
   value. The only booleans are number-format flags.
@@ -356,6 +358,7 @@ All five spec files are ported under their upstream names, 2,310 examples.
 |     1 | `big-decimal-modulo-and-round-mode-check` ★      | ruby-compat: § 4                                |     140 |                   — |
 |     1 | `trails-i18n-package-setup` ★                    | Vendor pin, package, `enabledModules`           |     300 |                   — |
 |     1 | `is-symbol-refuses-a-lone-colon`                 | ruby-compat: § 3                                |     100 |                   — |
+|     1 | `date-order-accepts-symbols-from-yaml`           | actionview: § 3                                 |      40 |                   — |
 |     2 | `test-compare-reads-the-rails-i18n-specs`        | parity: § 10                                    |     250 |                   — |
 |     2 | `trails-i18n-pluralization-rules` ★              | All 19 rules                                    |     600 |                   — |
 |     3 | `trails-i18n-locale-generator` ★                 | Script, CI check, generated files               |     450 |                   — |
@@ -421,6 +424,7 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 
 - 2026-12-23: initial RFC
 - 2026-12-23: self-review added `test-compare-reads-the-rails-i18n-specs`
+- 2026-12-23: added `date-order-accepts-symbols-from-yaml` at the operator's request
 - 2026-12-23: the operator named the package `@blazetrails/trails-i18n`, and kept the
   devise-i18n bump and the one-bundle fix in this RFC
 - 2026-12-23: review: picked the one-bundle mechanism, bounded the data checks and the
