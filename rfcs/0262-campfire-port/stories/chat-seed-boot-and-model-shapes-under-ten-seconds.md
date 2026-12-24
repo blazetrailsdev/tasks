@@ -5,9 +5,7 @@ updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
 packages: ["activerecord", "activesupport", "ruby-compat"]
-deps:
-  - boot-template-enables-compile-cache
-  - activestorage-boot-loads-only-configured-services
+deps: []
 deps-rfc: []
 est-loc: null
 priority: null
