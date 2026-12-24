@@ -23,6 +23,10 @@ trails#11268 added an `uncaughtException` guard, `isPlaywright160FirefoxWorkerCo
 
 The guard matches on the error message and on `FFSession` in the stack, so it goes stale silently when Playwright changes either.
 
+Checked on Playwright 1.66.1 by trails#11794, which kept the guard. The handler still has no null check. Without the guard, two smoke runs, 26 playground boots and about 2,000 workers logging at startup did not trigger the race, but the same probes did not trigger it on 1.60.0 either.
+
+A possible cause, read from Juggler's `SimpleChannel.js`, `PageAgent.js` and `PageHandler.js` and not observed: worker messages buffered before the worker's `WorkerData` exists reach the browser side ahead of `pageWorkerCreated`. `WorkerHandler`'s constructor then delivers `executionContextCreated` before `Page.workerCreated` is emitted, and the client drops it as an unknown worker's. In 1.66.1 `WorkerMain.js` still emits the context before `ready` when the worker's script is already loaded.
+
 ## Acceptance criteria
 
 - [ ] On the next Playwright bump, check whether the worker `Runtime.console` handler guards a null execution context. If it does, delete `isPlaywright160FirefoxWorkerConsoleRace` and its `uncaughtException` handler from both smokes.
