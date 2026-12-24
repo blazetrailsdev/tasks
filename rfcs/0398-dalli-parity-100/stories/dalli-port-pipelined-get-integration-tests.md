@@ -1,7 +1,7 @@
 ---
 title: "dalli: port integration/test_pipelined_get.rb"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11822
+claim: "2026-12-24T21:14:31Z"
+assignee: "dalli-port-pipelined-delete-and-bulk-operation-tests"
 blocked-by: null
 closed-reason: null
 ---

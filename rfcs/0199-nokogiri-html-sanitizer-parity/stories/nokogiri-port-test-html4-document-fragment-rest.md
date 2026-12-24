@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-html4-document-fragment-rest"
-status: ready
+status: claimed
 updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 560
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T21:44:29Z"
+assignee: "nokogiri-port-test-html4-document-fragment-rest"
 blocked-by: null
 closed-reason: null
 ---
