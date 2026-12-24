@@ -37,7 +37,7 @@ export function quietGit(dir: string, args: string[]): { stdout: string; stderr:
   return { stdout: r.stdout, stderr: r.stderr };
 }
 
-/** A younger directory may belong to a rebase in a container, which /proc here does not list. */
+/** Inside a container /proc lists no host process, so a younger directory may be a live rebase's. */
 const LEFTOVER_AFTER_MS = 60_000;
 
 /** Is a `git rebase` running in `dir`? Without /proc there is no telling, so yes. */

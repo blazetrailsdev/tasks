@@ -201,7 +201,9 @@ error.
 
 Prefer a worktree (`scripts/start-worktree.sh <name>`) for anything non-trivial.
 If you do edit here, commit in the same breath, and check `git stash list` if a
-change seems to have evaporated.
+change seems to have evaporated. An edit caught in a rebase that was killed is
+put there too, by the next `tasks` sync that recovers from it, as
+`tasks sync: autostash <sha> of an interrupted rebase`.
 
 ## Requirements
 
