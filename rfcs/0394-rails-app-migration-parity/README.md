@@ -54,8 +54,7 @@ them. The 0263 surfaces become levels of this taxonomy.
   report should use it.
 - No tool says whether the trails **framework** is ready for an app. A model
   can be fully ported and still call an unported Rails API. The facts to answer
-  that exist (`packages/parity/lib/engine/index/fact-index.ts:52`, the
-  api-compare manifests), but nothing reads an app's call sites against them.
+  that exist (the api-compare manifests), but nothing reads an app's call sites against them.
 - `parity:app` re-extracts the whole app on every run and needs `vendor/rails`
   for the Rails side; neither works for an outside user.
 
@@ -159,7 +158,7 @@ the 0263 `schemaVersion` report with a `levels` key.
 ### Readiness, behavior and planning
 
 - **Readiness.** Scan the app's Ruby for calls into Rails, resolve each against
-  the api-compare manifests and the engine fact index, and list per level the
+  the api-compare manifests, and list per level the
   Rails APIs the app uses that trails has not ported.
 - **Query behavior.** Feed the app's scopes and relation chains through the
   `lib/pipeline/query` runner (`node/dump.ts`, `ruby/dump.rb`, `diff.ts`) and

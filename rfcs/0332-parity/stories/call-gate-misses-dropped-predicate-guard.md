@@ -36,3 +36,12 @@ guard has no receipt it will accept.
   crediting `usingNode` from elsewhere in the class.
 - The gate flags a missing predicate call, so `nodeVersion` can carry
   `@missingRailsCall using_node? — PERMANENT`.
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count of the new rows on `main` first and put it in the PR body.
+- This makes the existing call gates see more. It adds no entry to `GATES`, no CI step and no new mark, so it
+  does not wait for the stats stories. New rows are converged, or go in the call gates' own baseline with
+  a reviewed reason.
+- **Stats database.** The `Calls (advisory)` and `Call args (advisory)` lines keep their text. Their totals step
+  up on this commit, and trailmap stores them, so the PR body gives the totals before and after.

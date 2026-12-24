@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: 6
 pr: null
 claim: null
@@ -50,15 +50,14 @@ resolves story ids cited in code against the tasks DB, and
 
 - `classifyReason` (or a companion) validates the _whole_ reason against the
   two shapes: `PERMANENT` followed by nothing (trailing punctuation/whitespace
-  tolerated), or `CONVERGEABLE` followed by exactly one story id that exists
-  in the tasks DB and is not `done`/`closed`. Anything else — a bare
-  `CONVERGEABLE`, a `CONVERGEABLE` with prose, a `PERMANENT` with prose, a
-  story id that does not resolve — is `malformed`.
+  tolerated), or `CONVERGEABLE` followed by exactly one story id. Anything else — a bare
+  `CONVERGEABLE`, a `CONVERGEABLE` with prose, or a `PERMANENT` with prose — is
+  `malformed`.
 - `extra-surface.ts` fails the run on any `malformed` tag, the way it fails
   on `unclassified` today (hard 0, no ratchet, no reseed), naming file:line
   and which shape was violated. `missing-rails-call-tags.ts` and
   `missing-rails-args-tags.ts` apply the same check to their tags.
-- Unit tests pin all six cases above.
+- Unit tests pin each case above.
 - CLAUDE.md's four "reason" sentences are rewritten to describe the two
   shapes, so a bare `PERMANENT` is documented as complete and a
   `CONVERGEABLE` is documented as "the story id, nothing else".
@@ -67,3 +66,12 @@ resolves story ids cited in code against the tasks DB, and
   `CONVERGEABLE` tags, not of prose; `Mirrors:` lines are a separate
   decision. On landing, the run is red at every `CONVERGEABLE` tag that lost
   its story id in #7132 and at no `PERMANENT` tag.
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- `lintBareConvergeable` (`packages/parity/lib/api-compare/lint-missing-rails-call-reasons.ts`) already rejects
+  a `CONVERGEABLE` with no story id. What is left is `PERMANENT` with prose, and `CONVERGEABLE` with prose.
+- Whether the id exists and is open belongs to `scripts/stale-story-references.ts` and the story
+  `convergeable-receipt-story-ids-are-never-resolved`. A gate that must run without a tasks checkout does not check it.
+- This changes the verdict of gates that exist. It adds no entry to `GATES`, no CI step and no mark, since
+  the check is a hard zero, so it does not wait for the stats stories.

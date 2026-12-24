@@ -76,3 +76,13 @@ generated ESLint manifests. Worth pairing with
 `detect-ported-adapter-overrides-never-wired-to-the-class`: both detect a ported
 body that no caller reaches, by different mechanisms. Kept separate because the
 detection differs (symbol-pair collision vs never-assigned export).
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count on `main` first and put it in the PR body.
+- The check is one more entry in the `GATES` table of `packages/parity/lib/comparison.ts`, with a per-package
+  count that only shrinks and is never reseeded. If the count is zero, the gate holds zero and needs no mark.
+- **Stats database.** The count reaches it only as a new key under `marks` in `package-summary.json`. The
+  gate prints no line in the shape of a compare summary, and its CI command is classified as no compare
+  step. This story waits for `stats-feed-pinned-to-the-parsers-trailmap-runs`, which tests that.
+- Paths under `scripts/api-compare/` are now under `packages/parity/lib/api-compare/`.

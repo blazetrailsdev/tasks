@@ -7,7 +7,7 @@ packages: [scripts]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 350
 priority: 7
 pr: null
 claim: null
@@ -34,14 +34,9 @@ partial-scope determinism guard.
 
 ## Acceptance criteria
 
-- A committed baseline seeds the current 83 arity mismatches (keyed like the
-  call baselines: package + tsFile + rubyName), each row carrying a seeded
-  default reason.
-- `pnpm parity:api:arity` (or a sibling lint) fails CI on any NEW arity mismatch
-  absent from the baseline and on any STALE baseline row (only-shrink).
-- The existing `arity-exclude.json` semantics (reasoned, hand-written, no
-  `--write`) are preserved or explicitly folded into the new baseline with the
-  reason retained.
+- A committed per-package mark starts at the count taken on `main` when this is worked (83, then 99,
+  when it was last measured), and only shrinks.
+- `pnpm parity:api:arity` fails CI when a package is above its mark, and names the new mismatches.
 - The partial-scope guard aborts gating/reseeding from a `--package`-filtered
   artifact, matching `lint-call-mismatches.ts`.
 
@@ -56,3 +51,14 @@ Still valid; **numbers refreshed** against a full rebuild +
 So the gap widened and the one exclusion that existed has been retired.
 `lint-arity-excludes.ts:9-10` still states explicitly that it is NOT a ratchet.
 Title was a slug placeholder; set to a real title.
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count on `main` first and put it in the PR body. The counts above are months old, and
+  paths under `scripts/api-compare/` are now under `packages/parity/lib/api-compare/`.
+- `arity-exclude.json` and `lint-arity-excludes.ts` no longer exist. `compare.ts` still prints `arity: a/b` in its summary lines: do not change that text.
+- The gate is one more entry in the `GATES` table of `packages/parity/lib/comparison.ts`.
+- **Stats database.** The count reaches the stats database only as a new key under `marks` in
+  `package-summary.json`, which trailmap stores without a change. The gate prints no line that has the
+  shape of a compare summary, its CI command is classified as no compare step, and it changes no
+  existing summary line.

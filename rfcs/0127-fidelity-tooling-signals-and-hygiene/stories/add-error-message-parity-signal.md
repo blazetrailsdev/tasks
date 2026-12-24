@@ -7,7 +7,7 @@ packages: [scripts]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 550
 priority: 7
 pr: null
 claim: null
@@ -51,3 +51,14 @@ Still valid. `ls scripts/api-compare/` shows no error/message/raise extractor â€
 dimension remains unbuilt. `literals.ts` still compares only default/constant
 values (698 compared, 1 differing on the 2026-08-17 run, up from 587).
 Title was a slug placeholder; set to a real title.
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count on `main` first and put it in the PR body. The counts above are months old, and
+  paths under `scripts/api-compare/` are now under `packages/parity/lib/api-compare/`.
+- Report the class and the message fragments as two counts, so that a noisy one can stay report-only.
+- The gate is one more entry in the `GATES` table of `packages/parity/lib/comparison.ts`.
+- **Stats database.** The count reaches the stats database only as a new key under `marks` in
+  `package-summary.json`, which trailmap stores without a change. The gate prints no line that has the
+  shape of a compare summary, its CI command is classified as no compare step, and it changes no
+  existing summary line.

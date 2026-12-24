@@ -81,3 +81,15 @@ Known limitation, to state in the tool's README section: TS `private` is erased
 at runtime, so no runtime check can substitute for this compare-time gate —
 that is the whole reason the gate is the enforcement mechanism rather than an
 assertion inside `publicInstanceMethods` (see the 0082 sibling story).
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count on `main` first and put it in the PR body. The counts above are months old, and
+  paths under `scripts/api-compare/` are now under `packages/parity/lib/api-compare/`.
+- Keep per-package counts that only shrink, as the other marks do. Say in the PR body what this finds that
+  `extra-surface-internal-mark.json` and `privates-surface.ts` do not, and leave out what they already count.
+- The gate is one more entry in the `GATES` table of `packages/parity/lib/comparison.ts`.
+- **Stats database.** The count reaches the stats database only as a new key under `marks` in
+  `package-summary.json`, which trailmap stores without a change. The gate prints no line that has the
+  shape of a compare summary, its CI command is classified as no compare step, and it changes no
+  existing summary line.
