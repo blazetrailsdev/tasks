@@ -5,13 +5,15 @@
  * in the middle of our fetch, so each interleaving happens every time.
  */
 import { beforeEach, describe, expect, it } from "vitest";
-import { execFile, execFileSync } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import {
   chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -136,5 +138,94 @@ describe("syncing main beside another git process", () => {
     expect(git(dir, ["log", "--format=%s"]).split("\n")).toEqual(["ours", "theirs", "seed"]);
     expect(existsSync(join(dir, "theirs.md"))).toBe(true);
     expect(readFileSync(join(dir, README), "utf8")).toBe("# A, being edited\n");
+  }, 60_000);
+});
+
+describe("syncing main after a rebase died holding an autostash", () => {
+  const state = (): string => join(dir, ".git", "rebase-merge");
+  const autostash = (): string => join(state(), "autostash");
+  const stashes = (): string => git(dir, ["stash", "list", "--format=%H %gs"]);
+  let sha: string;
+
+  /** What git leaves when killed between writing `autostash` and `head-name`. */
+  beforeEach(() => {
+    writeFileSync(join(dir, README), "# A, being edited\n");
+    sha = git(dir, ["stash", "create"]);
+    git(dir, ["checkout", "-q", "--", README]);
+    mkdirSync(state());
+    writeFileSync(autostash(), `${sha}\n`);
+    utimesSync(autostash(), new Date(0), new Date(0));
+
+    const other = join(tmp, "clone");
+    git(tmp, ["clone", "-q", origin, other]);
+    git(other, ["config", "user.email", "o@example.com"]);
+    git(other, ["config", "user.name", "o"]);
+    git(other, ["commit", "-q", "--allow-empty", "-m", "theirs"]);
+    git(other, ["push", "-q", "origin", "main"]);
+  });
+
+  const newStory = (): ReturnType<typeof run> => {
+    const body = join(tmp, "body.md");
+    writeFileSync(body, "## Context\n\nAt src/x.ts:1.\n\n## Acceptance criteria\n\n- It works.\n");
+    return run(["new", "0001-a", "story-one", "--body-file", body]);
+  };
+
+  it("stashes the edit, moves the directory aside, and syncs", async () => {
+    const r = await run(["ingest"]);
+
+    expect(r.code).toBe(0);
+    expect(r.stderr).not.toContain("could not sync");
+    expect(git(dir, ["log", "--format=%s"]).split("\n")).toEqual(["theirs", "seed"]);
+    expect(stashes()).toBe(
+      `${sha} tasks sync: autostash ${sha.slice(0, 9)} of an interrupted rebase`,
+    );
+    const aside = readdirSync(join(dir, ".git")).filter((f) => f.startsWith("rebase-merge"));
+    expect(aside).toEqual([expect.stringMatching(/^rebase-merge\.stale-\d+$/)]);
+    expect(readFileSync(join(dir, ".git", aside[0], "autostash"), "utf8")).toBe(`${sha}\n`);
+  }, 60_000);
+
+  it("leaves a rebase that recorded its branch alone", async () => {
+    writeFileSync(join(state(), "head-name"), "refs/heads/main\n");
+    const r = await run(["ingest"]);
+    expect(r.stderr).toContain("could not sync");
+    expect(existsSync(autostash())).toBe(true);
+    expect(stashes()).toBe("");
+  }, 60_000);
+
+  it("leaves a directory written moments ago alone", async () => {
+    utimesSync(autostash(), new Date(), new Date());
+    const r = await run(["ingest"]);
+    expect(r.stderr).toContain("could not sync");
+    expect(existsSync(autostash())).toBe(true);
+    expect(stashes()).toBe("");
+  }, 60_000);
+
+  it("leaves the directory alone while a git rebase runs in the checkout", async () => {
+    const live = spawn(process.execPath, ["-e", "setTimeout(() => {}, 60_000)", "rebase"], {
+      cwd: dir,
+      argv0: "git",
+    });
+    try {
+      const r = await run(["ingest"]);
+      expect(r.stderr).toContain("could not sync");
+      expect(existsSync(autostash())).toBe(true);
+      expect(stashes()).toBe("");
+    } finally {
+      live.kill();
+    }
+  }, 60_000);
+
+  it("says a story is not in the database, and how to finish, when main could not sync", async () => {
+    writeFileSync(join(state(), "head-name"), "refs/heads/main\n");
+    const r = await newStory();
+    expect(git(origin, ["log", "-1", "--format=%s", "main"])).toBe("new: 0001-a/story-one");
+    expect(r.stderr).toContain("NOT in the database");
+    expect(r.stderr).toContain("Finish with:  tasks ingest");
+  }, 60_000);
+
+  it("puts a new story in the database once recovered", async () => {
+    const r = await newStory();
+    expect(r.stderr).not.toContain("NOT in the database");
+    expect(r.stdout).toContain("ingest: 1 created");
   }, 60_000);
 });
