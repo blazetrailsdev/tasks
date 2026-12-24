@@ -41,6 +41,12 @@ A secondary artifact: the `<entry>.lock` file is transiently visible to
 `searchDir`, so `cleanup` / `deleteMatched` can observe a path that decodes to a
 bogus key.
 
+A third failure mode: taking the lock creates `<path>.lock`, so it needs a writable directory, which
+`flock(2)` does not. `PStore#transaction(true)` (`packages/ruby-compat/lib/pstore.ts`,
+`vendor/ruby/v3.3.11/lib/pstore.rb:628`) takes `File::LOCK_SH`, so reading a store in a read-only
+directory raises EACCES (reproduced 2026-12-24), and a leftover lock file blocks every later reader.
+Any fix must also give `LOCK_SH` a lock that readers share and that needs no write access.
+
 ## Converged shape
 
 Release the lock on holder death the way the kernel does — e.g. hold the
