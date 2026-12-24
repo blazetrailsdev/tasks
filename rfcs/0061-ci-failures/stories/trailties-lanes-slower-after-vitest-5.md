@@ -5,7 +5,8 @@ updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
-deps: []
+deps:
+  - mountable-engine-loads-twice-when-the-framework-is-external
 deps-rfc: []
 est-loc: 60
 priority: null
