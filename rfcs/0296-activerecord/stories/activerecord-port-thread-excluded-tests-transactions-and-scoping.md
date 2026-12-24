@@ -1,5 +1,5 @@
 ---
-title: "activerecord: port the 10 Thread-excluded transaction, scoping, locking and selector tests"
+title: "activerecord: port the 9 Thread-excluded transaction, scoping, locking and selector tests"
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
@@ -31,11 +31,8 @@ the shape):
   reason: Spawns concurrent Ruby Threads to assert write-prevention state is thread-isolated (database_selector_test.rb:226-244). GVL / shared-memory Thread semantics have no Node.js equivalent.
 - `encryption/concurrency_test.rb` — (whole file)
   reason: Encrypts/decrypts records across concurrent Ruby Threads to assert the encryption context is thread-local. The entire file is a Thread.new concurrency test with no single-threaded JS equivalent.
-- `adapters/abstract_mysql_adapter/transaction_test.rb` — "raises Deadlocked when a deadlock is encountered"
-  reason: Provokes a MySQL deadlock across two Ruby Threads (transaction_test.rb:38-60). A deadlock requires genuine concurrency; single-threaded JS cannot reproduce it.
 
-`drop-stale-deadlock-unported-file-exclusions` (RFC 0127) already retires the deadlock entries whose PG
-siblings are ported.
+The exclusions are in `parity/unscoped.ts`.
 
 ## Acceptance criteria
 
@@ -44,5 +41,5 @@ siblings are ported.
 ## Verification
 
 ```bash
-pnpm parity:test --package activerecord --missing && pnpm vitest run scripts/parity/unported-files.test.ts scripts/parity/unported-live-test.test.ts
+pnpm parity:test --package activerecord --missing && pnpm vitest run packages/parity/test/unported-files.test.ts packages/parity/test/unported-live-test.test.ts
 ```

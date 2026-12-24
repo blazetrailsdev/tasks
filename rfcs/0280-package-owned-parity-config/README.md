@@ -15,7 +15,7 @@ clusters:
 
 # RFC 0280 — Package-owned parity config
 
-> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** the package-owned config shipped. What was left moved there or to the parity backlog, 0332.
+> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** the package-owned config shipped. What was left moved there, to the parity backlog (0332) or to a package backlog.
 
 ## Summary
 
