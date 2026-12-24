@@ -1,6 +1,6 @@
 ---
 title: "class-paths write mode disagrees with --check"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null

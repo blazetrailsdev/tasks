@@ -1,6 +1,6 @@
 ---
 title: "actionview: accept a date.order of Symbols, as Rails' YAML locale files write it"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11816
+claim: "2026-12-24T19:22:20Z"
+assignee: "date-order-accepts-symbols-from-yaml"
 blocked-by: null
 ---
 

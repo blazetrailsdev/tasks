@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-cpu-share-target-on-the-bench-rig"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0404-chat-request-path-cost"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11817
+claim: "2026-12-24T19:14:32Z"
+assignee: "nokogiri-cpu-share-target-on-the-bench-rig"
 blocked-by: null
 closed-reason: null
 ---

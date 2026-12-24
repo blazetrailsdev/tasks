@@ -1,6 +1,6 @@
 ---
 title: "parity:api:extra --package reports valid private receipts in other packages as STALE"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null

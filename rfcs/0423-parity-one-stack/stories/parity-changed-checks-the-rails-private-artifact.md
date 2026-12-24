@@ -1,6 +1,6 @@
 ---
 title: "parity:changed misses a stale rails-private-methods artifact that CI fails on"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null

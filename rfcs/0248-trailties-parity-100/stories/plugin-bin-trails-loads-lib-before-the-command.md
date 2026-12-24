@@ -1,6 +1,6 @@
 ---
 title: "Generated plugin bin/trails loads lib/<name>.ts before the command runs"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11814
 claim: "2026-12-24T15:44:34Z"
 assignee: "global-skip-groups-score-or-receipt-trailties-definitions"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "playground-dev-server-reloads-during-first-chat-boot"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11813
 claim: "2026-12-24T17:16:05Z"
 assignee: "playground-dev-server-reloads-during-first-chat-boot"
 blocked-by: null

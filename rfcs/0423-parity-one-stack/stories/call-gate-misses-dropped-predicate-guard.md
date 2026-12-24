@@ -1,6 +1,6 @@
 ---
 title: "Call gate does not flag a dropped Ruby predicate guard (using_node?)"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "A package's trailing-slash vitest alias shadows its root import"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11815
 claim: "2026-12-24T18:45:37Z"
 assignee: "tasks-ingest-to-refuses-a-commit-ahead-of-the-checkout"
 blocked-by: null

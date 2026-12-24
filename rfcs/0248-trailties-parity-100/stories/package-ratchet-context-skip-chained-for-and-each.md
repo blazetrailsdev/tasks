@@ -1,6 +1,6 @@
 ---
 title: "package-ratchet: read a context skip behind a chained .for, and not in .each"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#11814
 claim: "2026-12-24T15:44:34Z"
 assignee: "global-skip-groups-score-or-receipt-trailties-definitions"
 blocked-by: null

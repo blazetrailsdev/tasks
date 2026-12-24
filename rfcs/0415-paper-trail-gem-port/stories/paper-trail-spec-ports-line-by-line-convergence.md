@@ -1,6 +1,6 @@
 ---
 title: "Read the paper_trail spec ports against the gem line by line and converge the drift the gates miss"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11818
+claim: "2026-12-24T19:22:02Z"
+assignee: "paper-trail-spec-ports-line-by-line-convergence"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "test:compare --check passes when an enforced package collapses to 0 matched"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
