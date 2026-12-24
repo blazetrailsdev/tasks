@@ -1,7 +1,7 @@
 ---
 title: "resolve-skipped-composite-fk-nullify-regression-guard"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -11,7 +11,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Resolved by deletion, which the story allows: the skipped test is gone, and nullifying a composite foreign key is covered on canonical models by has-one-associations.test.ts:418-423 (CpkOrderWithNullifiedBook, both key columns become null)."
 ---
 
 ## Context

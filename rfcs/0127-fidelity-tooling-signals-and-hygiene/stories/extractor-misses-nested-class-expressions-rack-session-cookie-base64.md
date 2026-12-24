@@ -1,7 +1,7 @@
 ---
 title: "extractor-misses-nested-class-expressions-rack-session-cookie-base64"
-status: draft
-updated: 2026-11-04
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped in trails#9729: the nested paths are rows in packages/rack-session/lib/constants.generated.ts:14-16."
 ---
 
 ## Context

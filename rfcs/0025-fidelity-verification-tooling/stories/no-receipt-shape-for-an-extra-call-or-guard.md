@@ -1,7 +1,7 @@
 ---
 title: "No receipt shape exists for an extra call or guard a TS body adds"
-status: draft
-updated: 2026-08-30
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: @inventedArm is that receipt (docs/parity-gates.md:92-107)."
 ---
 
 ## Context

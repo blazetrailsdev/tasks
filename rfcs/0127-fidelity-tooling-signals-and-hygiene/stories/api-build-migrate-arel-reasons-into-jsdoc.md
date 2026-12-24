@@ -1,7 +1,7 @@
 ---
 title: "parity:api:build rollout step 1: migrate arel wide-baseline reasons into @missingRailsCall JSDoc"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone: arel has no call-mismatches-exclude rows and no @missingRails* tags left to migrate."
 ---
 
 ## Context

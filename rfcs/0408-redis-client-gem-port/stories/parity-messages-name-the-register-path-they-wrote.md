@@ -1,6 +1,6 @@
 ---
 title: "parity's messages name the register path they wrote in a one-gem repository"
-status: ready
+status: done
 updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11792
+claim: "2026-12-24T11:14:34Z"
+assignee: "parity-eslint-manifest-dir-is-per-config"
 blocked-by: null
 closed-reason: null
 ---

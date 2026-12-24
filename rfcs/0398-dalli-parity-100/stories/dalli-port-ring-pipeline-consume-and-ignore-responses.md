@@ -1,7 +1,7 @@
 ---
 title: "dalli: port Ring#pipeline_consume_and_ignore_responses and drop its skip row"
-status: draft
-updated: 2026-12-21
+status: done
+updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11788
+claim: "2026-12-24T04:41:00Z"
+assignee: "dalli-port-ring-pipeline-consume-and-ignore-responses"
 blocked-by: null
 closed-reason: null
 ---

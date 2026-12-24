@@ -1,7 +1,7 @@
 ---
 title: "ts-plugin-remaps-every-positional-language-service-method"
-status: ready
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11786
+claim: "2026-12-24T03:01:56Z"
+assignee: "build-watch-survives-a-failed-boot-eager-load"
 blocked-by: null
 closed-reason: null
 ---

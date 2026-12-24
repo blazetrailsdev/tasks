@@ -1,7 +1,7 @@
 ---
 title: "Widen the extra-surface ratchet past arel, one burned-down package at a time"
-status: draft
-updated: 2026-08-23
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: GATED_PACKAGES (extra-surface-mark.ts:226) holds about 60 packages."
 ---
 
 ## Context

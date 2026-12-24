@@ -1,7 +1,7 @@
 ---
 title: "tasks: pre-commit hook stderr is swallowed on successful mutations"
-status: ready
-updated: 2026-07-30
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the code it cites is trails' superseded scripts/tasks/cli.ts, which nothing invokes. The live CLI (tasks repo, src/authoring.ts:164-167) runs markdownlint itself and shows its output."
 ---
 
 ## Context

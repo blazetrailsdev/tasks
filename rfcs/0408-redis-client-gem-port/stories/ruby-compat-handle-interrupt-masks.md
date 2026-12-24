@@ -1,7 +1,7 @@
 ---
 title: "Thread.handleInterrupt honours its mask in checkInts and blockingRegion"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites
 packages: [ruby-compat]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11793
+claim: "2026-12-24T12:38:11Z"
+assignee: "ruby-compat-handle-interrupt-masks"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "wide ratchet reseed reorders entries that share a rubyName"
-status: ready
-updated: 2026-07-30
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: entries are written in one total order (compareKeys, packages/parity/lib/api-compare/call-mismatch-baseline.ts:227-235), with a byte-identical test in lint-call-mismatches.test.ts:275. The wide tree is gone."
 ---
 
 ## Context

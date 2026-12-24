@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: a lone colon is a String, not a Symbol"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
 packages: ["ruby-compat", "i18n"]

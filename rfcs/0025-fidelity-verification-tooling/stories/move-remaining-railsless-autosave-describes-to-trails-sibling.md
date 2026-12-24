@@ -1,7 +1,7 @@
 ---
 title: "Move the 3 Rails-less autosave describes (13 tests) to the trails sibling file"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -11,7 +11,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: the describes are gone from autosave-association.test.ts and are in autosave-association.trails.test.ts:330-395."
 ---
 
 ## Context

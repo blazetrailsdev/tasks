@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: port PStore"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11793
+claim: "2026-12-24T12:38:08Z"
+assignee: "ruby-compat-pstore"
 blocked-by: null
 closed-reason: null
 ---

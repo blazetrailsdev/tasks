@@ -1,7 +1,7 @@
 ---
 title: "i18n: port I18n::Tests::Interpolation and ::Link into the api suites"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: [i18n]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: testsInterpolation and testsLink are in packages/i18n/test/support/tests, listed in REQUIRED_TEST_MODULES, and mounted in all seven test/api files."
 ---
 
 ## Context

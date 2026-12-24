@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: dummy app models, part 2 (the rest, and the version classes)"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-specs

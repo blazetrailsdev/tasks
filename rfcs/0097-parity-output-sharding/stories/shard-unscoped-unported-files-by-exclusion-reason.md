@@ -1,7 +1,7 @@
 ---
 title: "Shard unported-files/unscoped.ts by exclusion reason"
-status: ready
-updated: 2026-08-10
+status: closed
+updated: 2026-12-24
 rfc: "0097-parity-output-sharding"
 cluster: api-compare
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the section banners it would shard by are gone, and parity/unscoped.ts has shrunk from 106 entries to 46 as registers moved into packages/<pkg>/."
 ---
 
 ## Context

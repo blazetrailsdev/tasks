@@ -1,7 +1,7 @@
 ---
 title: "parity:api pairs an instance-level def new action with a TS new() method, not the constructor"
-status: ready
-updated: 2026-11-16
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: packages/parity/lib/conventions.ts:773 offers both constructor and new, tested at conventions.test.ts:321-323."
 ---
 
 ## Context

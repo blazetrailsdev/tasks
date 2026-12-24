@@ -1,6 +1,6 @@
 ---
 title: "playground-smoke-firefox-problems-list-stays-visible"
-status: ready
+status: done
 updated: 2026-12-24
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11796
+claim: "2026-12-24T11:44:28Z"
+assignee: "playground-smoke-firefox-problems-list-stays-visible"
 blocked-by: null
 closed-reason: null
 ---

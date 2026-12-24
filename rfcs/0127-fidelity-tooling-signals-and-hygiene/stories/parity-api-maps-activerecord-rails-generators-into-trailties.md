@@ -1,7 +1,7 @@
 ---
 title: "parity:api maps activerecord/lib/rails/generators onto trailties/src/generators"
-status: draft
-updated: 2026-09-30
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [trailties]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: the generators/active_record*.rb files are compared under trailties and all match."
 ---
 
 ## Context

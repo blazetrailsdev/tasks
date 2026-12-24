@@ -1,7 +1,7 @@
 ---
 title: "redis: port transactions tests"
-status: ready
-updated: 2026-12-20
+status: done
+updated: 2026-12-24
 rfc: "0397-redis-parity-100"
 cluster: redis-tests
 packages: ["redis"]
@@ -9,9 +9,9 @@ deps: ["redis-test-helper-harness"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11785
+claim: "2026-12-24T03:16:08Z"
+assignee: "redis-sorting-blocking-value-types-tests"
 blocked-by: null
 closed-reason: null
 ---

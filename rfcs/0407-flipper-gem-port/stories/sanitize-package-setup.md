@@ -1,7 +1,7 @@
 ---
 title: "Vendor sanitize v7.0.4 and create @blazetrails/sanitize with its configs"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11791
+claim: "2026-12-24T10:14:34Z"
+assignee: "sanitize-package-setup"
 blocked-by: null
 closed-reason: null
 ---

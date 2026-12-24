@@ -1,7 +1,7 @@
 ---
 title: "no-conditional-in-test allows only an adapter branch, forcing disables on Rails' in_memory_db? arm"
-status: draft
-updated: 2026-09-20
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: eslint/no-conditional-in-test.mjs:41 accepts the arm, with a test at :19, and no disable is left in the sqlite3 adapter tests."
 ---
 
 ## Context

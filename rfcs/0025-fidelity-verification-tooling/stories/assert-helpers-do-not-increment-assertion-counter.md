@@ -1,7 +1,7 @@
 ---
 title: "ActiveSupport assert() helpers don't bump the assertion counter, so faithful ports warn as assertion-less"
-status: draft
-updated: 2026-08-17
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: assert() counts (activesupport/lib/testing/assertions.ts:723) and autorun.ts:188,250 adds the count to the test case, resetting it per test (:172)."
 ---
 
 ## Context

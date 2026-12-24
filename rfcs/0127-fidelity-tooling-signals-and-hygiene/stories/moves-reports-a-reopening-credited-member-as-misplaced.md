@@ -1,7 +1,7 @@
 ---
 title: "parity:api:moves reports a member ported in its reopening's own file as misplaced"
-status: draft
-updated: 2026-10-02
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: packages/parity/lib/api-compare/compare.ts:4003, tested at compare.test.ts:3889 and :3976."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Flag Mirrors: anchors that name no real Rails method"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [activerecord]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: Mirrors: comments are no longer kept. The no-freeform-comments rule deletes them, so there is no anchor to check."
 ---
 
 ## Context

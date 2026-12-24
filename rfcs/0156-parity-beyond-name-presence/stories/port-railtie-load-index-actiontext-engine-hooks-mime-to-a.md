@@ -1,7 +1,7 @@
 ---
 title: "port-railtie-load-index-actiontext-engine-hooks-mime-to-a"
-status: ready
-updated: 2026-11-16
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: parity:api reports railtie.rb 29/29, actiontext engine.rb 3/3 and http/mime_type.rb 41/41 (trails 0975b70f54)."
 ---
 
 ## Context

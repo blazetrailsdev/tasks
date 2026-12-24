@@ -1,7 +1,7 @@
 ---
 title: "declaration-only-mysql2-client-readers-and-struct-attributes-writer"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: parity:api reports no declaration-only row for either file: mysql2 client.rb 10/10 and solid-queue configuration.rb 45/45 (trails 0975b70f54)."
 ---
 
 ## Context

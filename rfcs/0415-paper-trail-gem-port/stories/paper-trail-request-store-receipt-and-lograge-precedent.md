@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: reconcile the request_store receipt and RFC text with what lograge shipped"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: null

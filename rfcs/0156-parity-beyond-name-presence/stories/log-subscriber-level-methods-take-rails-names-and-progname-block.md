@@ -1,7 +1,7 @@
 ---
 title: "ActiveSupport::LogSubscriber level methods take Rails' names and (progname, &block)"
-status: ready
-updated: 2026-11-16
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped in trails#8590: activesupport/lib/log-subscriber.ts:178-200, and ActiveRecord's debug calls super.debug(progname, block) (activerecord/lib/log-subscriber.ts:119)."
 ---
 
 ## Context

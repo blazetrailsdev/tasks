@@ -1,7 +1,7 @@
 ---
 title: "trails-i18n: write the README and close parity"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-close
 packages: ["trails-i18n"]

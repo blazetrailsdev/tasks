@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: controller callbacks (setPaperTrailWhodunnit, userForPaperTrail, infoForPaperTrail)"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-rails

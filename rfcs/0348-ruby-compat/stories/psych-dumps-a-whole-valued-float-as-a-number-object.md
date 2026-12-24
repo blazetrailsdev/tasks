@@ -1,6 +1,6 @@
 ---
 title: "psych-dumps-a-whole-valued-float-as-a-number-object"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0348-ruby-compat"
 cluster: null

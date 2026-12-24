@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: dummy app models, part 1 (Widget, Article, Animal and Bicycle families)"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-core

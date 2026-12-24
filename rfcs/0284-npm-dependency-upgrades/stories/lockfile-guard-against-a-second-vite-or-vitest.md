@@ -1,6 +1,6 @@
 ---
 title: "A lockfile with a second vite or vitest instance fails one named test"
-status: ready
+status: done
 updated: 2026-12-24
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11794
+claim: "2026-12-24T12:14:45Z"
+assignee: "lockfile-guard-against-a-second-vite-or-vitest"
 blocked-by: null
 closed-reason: null
 ---

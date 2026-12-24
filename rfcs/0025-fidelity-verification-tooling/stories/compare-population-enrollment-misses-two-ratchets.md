@@ -1,7 +1,7 @@
 ---
 title: "Enrolling a gem in the compare population silently misses two population-keyed ratchets"
-status: draft
-updated: 2026-09-03
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: ENROLLED_PACKAGES is derived with enrolledUnits() from parity.config.ts, so there is no list to miss; the mark file is gone."
 ---
 
 ## Context

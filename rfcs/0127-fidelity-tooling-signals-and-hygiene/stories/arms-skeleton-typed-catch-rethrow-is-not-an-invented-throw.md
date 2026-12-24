@@ -1,7 +1,7 @@
 ---
 title: "arms skeleton: the rethrow closing a typed catch is Ruby's implicit re-raise, not an invented throw"
-status: draft
-updated: 2026-10-01
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: packages/parity/lib/api-compare/extract-ts-api.ts (about :7725-7755), tested in extract-ts-api.test.ts:1364-1470."
 ---
 
 ## Context

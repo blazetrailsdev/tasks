@@ -1,6 +1,6 @@
 ---
 title: "Vendor paper_trail v17.0.1 as a vendor source"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-setup

@@ -1,6 +1,6 @@
 ---
 title: "promise-counts-narrow-triggers-and-split-rest-shard"
-status: draft
+status: done
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11795
+claim: "2026-12-24T12:23:30Z"
+assignee: "parity-perf-measure-after-11780"
 blocked-by: null
 closed-reason: null
 ---

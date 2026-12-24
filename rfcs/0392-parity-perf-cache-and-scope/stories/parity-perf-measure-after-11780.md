@@ -1,6 +1,6 @@
 ---
 title: "Measure ts-api on a redis-only or tzinfo-only main push after trails#11780"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

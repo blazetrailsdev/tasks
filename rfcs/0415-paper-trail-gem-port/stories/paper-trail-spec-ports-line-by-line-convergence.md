@@ -1,6 +1,6 @@
 ---
 title: "Read the paper_trail spec ports against the gem line by line and converge the drift the gates miss"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: null

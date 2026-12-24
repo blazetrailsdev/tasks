@@ -1,7 +1,7 @@
 ---
 title: "parity:api:build phase 3: opt-in stub generation with @nie throws and stubbed reporting column"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the api:build plan was archived in trails#10437, and CLAUDE.md forbids empty stubs."
 ---
 
 ## Context

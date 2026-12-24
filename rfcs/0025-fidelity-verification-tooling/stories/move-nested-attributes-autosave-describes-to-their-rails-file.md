@@ -1,7 +1,7 @@
 ---
 title: "Move the two nested_attributes_test.rb autosave describes out of autosave-association.test.ts"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -11,7 +11,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: both describes are in activerecord/test/cases/nested-attributes.test.ts:1376 and :1453."
 ---
 
 ## Context

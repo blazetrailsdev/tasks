@@ -1,7 +1,7 @@
 ---
 title: "LogSubscriber level helpers forward &block and return nil without a logger"
-status: ready
-updated: 2026-11-16
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: activesupport/lib/log-subscriber.ts:178-200 forwards progname and block. The path is exercised by activerecord strict-loading.test.ts:709,755; there is no dedicated test in log-subscriber.test.ts."
 ---
 
 ## Context

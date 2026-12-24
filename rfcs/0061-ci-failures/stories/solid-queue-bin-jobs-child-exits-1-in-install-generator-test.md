@@ -1,6 +1,6 @@
 ---
 title: "solid-queue bin/jobs child exits 1 in the install generator test"
-status: claimed
+status: blocked
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: "2026-12-24T02:42:07Z"
-assignee: "ar-i18n-test-leaks-replaced-backend"
-blocked-by: null
+claim: "2026-12-24T13:44:36Z"
+assignee: "playground-firefox-smoke-misses-visible-preview-heading"
+blocked-by: "Waits for the next failing CI run of this test, whose assertion prints the child's output since trails#11789. Not reproduced in 181 more starts (trails#11800); a boot writes only queue.sqlite3 and log/test.log, so a race over another file is ruled out."
 closed-reason: null
 ---
 

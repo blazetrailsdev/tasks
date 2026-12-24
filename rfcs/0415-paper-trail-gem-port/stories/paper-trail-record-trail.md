@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: RecordTrail, which records versions and walks history"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-core

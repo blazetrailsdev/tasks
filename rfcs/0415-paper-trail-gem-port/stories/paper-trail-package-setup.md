@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/paper-trail, registered and parity-enrolled"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-setup

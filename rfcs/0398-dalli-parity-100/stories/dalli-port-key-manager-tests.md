@@ -1,7 +1,7 @@
 ---
 title: "dalli: port test_key_manager.rb"
-status: ready
-updated: 2026-12-21
+status: done
+updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -9,9 +9,9 @@ deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11788
+claim: "2026-12-24T03:44:57Z"
+assignee: "dalli-client-with-deadline-and-ttl-integration-tests"
 blocked-by: null
 closed-reason: null
 ---

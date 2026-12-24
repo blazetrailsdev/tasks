@@ -1,7 +1,7 @@
 ---
 title: "Seed the body-pins whole-surface floor at first release"
-status: ready
-updated: 2026-11-27
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 packages: [scripts]
 cluster: null
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: the floor is pinned (activerecord 4658, activesupport 1705, trailties 1299 pins); policy at packages/parity/lib/api-compare/body-pins.ts:38."
 ---
 
 ## Context

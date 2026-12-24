@@ -1,6 +1,6 @@
 ---
 title: "respond-to-on-a-delegate-class-instance-raises-from-temporal-tag"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0348-ruby-compat"
 cluster: null

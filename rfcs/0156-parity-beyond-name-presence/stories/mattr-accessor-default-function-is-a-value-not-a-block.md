@@ -1,7 +1,7 @@
 ---
 title: "mattr-accessor-default-function-is-a-value-not-a-block"
-status: ready
-updated: 2026-11-16
+status: closed
+updated: 2026-12-24
 rfc: "0156-parity-beyond-name-presence"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: activesupport module-ext.ts:49-59 takes the block as its own argument, and actionview/lib/base.ts:105 passes the fieldErrorProc function as the default value."
 ---
 
 ## Context

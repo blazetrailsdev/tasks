@@ -1,7 +1,7 @@
 ---
 title: "CLAUDE.md truthiness rule teaches the open-coded guard instead of isRubyTruthy"
-status: draft
-updated: 2026-08-03
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: ruby-truthy.ts, which the rule would cite, no longer exists."
 ---
 
 ## Context

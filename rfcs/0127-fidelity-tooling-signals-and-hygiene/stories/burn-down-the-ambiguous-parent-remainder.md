@@ -1,7 +1,7 @@
 ---
 title: "Burn the 19-name ambiguous-parent remainder to zero"
-status: draft
-updated: 2026-09-02
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: ambiguous-parents.json is empty and parity:api reports 0 ambiguous parents; the mark file is gone."
 ---
 
 ## Context

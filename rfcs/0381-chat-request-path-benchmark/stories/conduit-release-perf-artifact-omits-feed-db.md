@@ -1,7 +1,7 @@
 ---
 title: "Conduit's release-perf artifact uploads four copies of the 249 MB feed database"
-status: draft
-updated: 2026-12-23
+status: blocked
+updated: 2026-12-24
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Operator decision: its first acceptance criterion needs the operator to confirm conduit's upload may change, because RFC 0381 (ruling of 2026-12-20) leaves conduit's release job unchanged. Still live on origin/main 13bdaa042d: run 51442022459 (v0.1.0-alpha0.18) uploaded a 373 MB conduit artifact, chat's was 28 MB."
 closed-reason: null
 ---
 

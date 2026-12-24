@@ -1,6 +1,6 @@
 ---
 title: "A release PR can merge without bumping a package added to main after its CI ran"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: "2026-12-24T02:42:07Z"
-assignee: "ar-i18n-test-leaks-replaced-backend"
+pr: trails#11800
+claim: "2026-12-24T13:44:36Z"
+assignee: "playground-firefox-smoke-misses-visible-preview-heading"
 blocked-by: null
 closed-reason: null
 ---

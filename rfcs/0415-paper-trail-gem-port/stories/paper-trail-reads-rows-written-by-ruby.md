@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: read and reify a versions table written by the Ruby gem"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-close

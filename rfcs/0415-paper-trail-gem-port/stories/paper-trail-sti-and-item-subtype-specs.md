@@ -1,6 +1,6 @@
 ---
 title: "paper-trail: STI and item_subtype specs"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0415-paper-trail-gem-port"
 cluster: paper-trail-specs

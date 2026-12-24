@@ -1,7 +1,7 @@
 ---
 title: "dalli: apply with_deadline to memjs operations and port ttl, deadline, idle and defer-drain tests"
-status: ready
-updated: 2026-12-21
+status: done
+updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11788
+claim: "2026-12-24T03:44:57Z"
+assignee: "dalli-client-with-deadline-and-ttl-integration-tests"
 blocked-by: null
 closed-reason: null
 ---

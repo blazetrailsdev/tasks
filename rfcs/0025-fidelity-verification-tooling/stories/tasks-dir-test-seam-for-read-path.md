@@ -1,7 +1,7 @@
 ---
 title: "tasks CLI: add a TASKS_DIR test seam so the read path is testable without a real checkout"
-status: ready
-updated: 2026-07-30
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the code it cites is trails' superseded scripts/tasks/cli.ts. The live CLI reads TASKS_DIR at call time (tasks repo, src/db-path.ts:50), its tests set it (new-story.test.ts:52), and reads come from the DB, so there is no offline index."
 ---
 
 ## Context

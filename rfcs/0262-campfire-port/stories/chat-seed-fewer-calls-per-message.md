@@ -1,6 +1,6 @@
 ---
 title: "Chat: the seed's per-message call count comes down until db:seed runs in under 10 seconds"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null

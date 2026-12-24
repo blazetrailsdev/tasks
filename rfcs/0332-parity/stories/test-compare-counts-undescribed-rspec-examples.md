@@ -1,7 +1,7 @@
 ---
 title: "parity:test: count RSpec examples with no description (it { should ... })"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T13:43:50Z"
+assignee: "test-compare-counts-undescribed-rspec-examples"
 blocked-by: null
 closed-reason: null
 ---

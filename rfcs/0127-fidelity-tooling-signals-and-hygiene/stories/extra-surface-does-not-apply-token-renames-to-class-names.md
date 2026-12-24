@@ -1,7 +1,7 @@
 ---
 title: "extra-surface-does-not-apply-token-renames-to-class-names"
-status: draft
-updated: 2026-09-08
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: packages/parity/lib/api-compare/extra-surface.ts:538-541, tested at extra-surface.test.ts:1833."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "walkTsFiles follows node_modules symlinks and swallows walk errors"
-status: draft
-updated: 2026-10-01
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped except one criterion that was wrong: the walk prunes skipDirs as it descends, stops at cycles and raises real errors (ts-file-walk.test.ts:93-138). It still follows symlinked directories on purpose, because fixtures/all/admin mirrors a Rails symlink."
 ---
 
 ## Context

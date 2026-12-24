@@ -1,7 +1,7 @@
 ---
 title: "Shorten the rails-comparison critical path (ts-api → API comparison; eslint-excludes → method-order) now that Ruby extraction is cached"
-status: draft
-updated: 2026-09-30
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Superseded, as the story allows: both superseding stories shipped (trails#11560, trails#11554)."
 ---
 
 ## Context

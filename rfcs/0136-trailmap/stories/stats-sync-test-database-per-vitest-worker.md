@@ -1,7 +1,7 @@
 ---
 title: "stats-sync-test-database-per-vitest-worker"
-status: draft
-updated: 2026-12-22
+status: done
+updated: 2026-12-24
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trailmap#289
 claim: null
 assignee: null
 blocked-by: null

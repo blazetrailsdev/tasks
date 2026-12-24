@@ -1,6 +1,6 @@
 ---
 title: "bg-gates-summary-fails-a-cancelled-comparison-job"
-status: claimed
+status: done
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11789
 claim: "2026-12-24T02:42:07Z"
 assignee: "ar-i18n-test-leaks-replaced-backend"
 blocked-by: null

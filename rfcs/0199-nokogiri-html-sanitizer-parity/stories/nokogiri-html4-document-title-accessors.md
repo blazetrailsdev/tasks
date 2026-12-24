@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html4-document-title-accessors"
 status: ready
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]

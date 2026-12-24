@@ -1,7 +1,7 @@
 ---
 title: "parity:api:build --emit-baselines/--check: derive exclude JSON from @missingRailsCall tags"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the api:build plan is archived. docs/infrastructure/curation-register-split.md has tags suppress a row directly, so no baseline is generated from them."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "parity:test: count the examples in rails-i18n's specs"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
 packages: ["parity"]

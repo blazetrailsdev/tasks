@@ -1,7 +1,7 @@
 ---
 title: "The parity pre-commit and pre-push hooks run in any repository"
-status: ready
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
 packages: [parity, scripts]
@@ -9,9 +9,9 @@ deps: [parity-comparison-stack-runs-as-one-command]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11792
+claim: "2026-12-24T11:14:34Z"
+assignee: "parity-eslint-manifest-dir-is-per-config"
 blocked-by: null
 closed-reason: null
 ---

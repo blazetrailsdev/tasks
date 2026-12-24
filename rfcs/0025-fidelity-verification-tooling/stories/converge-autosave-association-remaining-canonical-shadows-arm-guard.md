@@ -1,7 +1,7 @@
 ---
 title: "converge-autosave-association-remaining-canonical-shadows-arm-guard"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -11,7 +11,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped: every canonical name seated in activerecord/test/cases/autosave-association.test.ts is now the canonical model, and bespoke models have their own names. The guard to arm (guardCanonicalNameShadow) has been removed from the repo."
 ---
 
 ## Context

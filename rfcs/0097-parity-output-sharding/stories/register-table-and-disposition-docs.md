@@ -1,7 +1,7 @@
 ---
 title: "Register table, path-convention doc, and the not-sharded disposition record"
-status: ready
-updated: 2026-08-10
+status: closed
+updated: 2026-12-24
 rfc: "0097-parity-output-sharding"
 cluster: api-compare
 packages: [scripts]
@@ -20,7 +20,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: it documents RFC 0097's layout, but registers now live in packages/<pkg>/parity/, which the README table already describes."
 ---
 
 ## Context

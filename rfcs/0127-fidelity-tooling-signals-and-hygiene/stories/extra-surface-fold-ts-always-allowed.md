@@ -1,7 +1,7 @@
 ---
 title: "extra-surface: give TS_ALWAYS_ALLOWED reasoned, stale-checked entries"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone: TS_ALWAYS_ALLOWED and its allow file no longer exist."
 ---
 
 ## Context

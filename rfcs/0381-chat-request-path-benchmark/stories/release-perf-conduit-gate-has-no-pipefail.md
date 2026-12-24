@@ -1,7 +1,7 @@
 ---
 title: "release-perf: conduit's allocation gate cannot fail (no pipefail)"
 status: blocked
-updated: 2026-12-22
+updated: 2026-12-24
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator decision: its first acceptance criterion needs the operator's agreement, because RFC 0381 (ruling of 2026-12-20) leaves conduit's release job and gate unchanged. The defect is still on origin/main 944b94a280."
+blocked-by: "Operator decision: its first acceptance criterion needs the operator's agreement, because RFC 0381 (ruling of 2026-12-20) leaves conduit's release job and gate unchanged. Still live on origin/main 13bdaa042d, and it has hidden a real breach: v0.1.0-alpha0.15 recorded alloc_bytes_per_req +7.56% (limit 3%) in perf/release-paired.jsonl, and run 50417672107's alloc job was green."
 closed-reason: null
 ---
 

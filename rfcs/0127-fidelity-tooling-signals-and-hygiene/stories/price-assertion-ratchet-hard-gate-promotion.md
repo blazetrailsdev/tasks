@@ -1,7 +1,7 @@
 ---
 title: "Measure the assertion-mismatch burn rate and price promoting the ratchet to a hard gate"
-status: ready
-updated: 2026-08-01
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone: the mark file whose history the spike was to price is retired; the gate compares with main's CI artifact instead."
 ---
 
 ## Context

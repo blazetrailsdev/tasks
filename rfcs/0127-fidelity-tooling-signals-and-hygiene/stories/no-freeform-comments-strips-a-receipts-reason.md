@@ -1,7 +1,7 @@
 ---
 title: "no-freeform-comments strips the reason off a single-line @noRailsEquivalent / @missingRailsCall receipt"
-status: draft
-updated: 2026-09-01
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: stripping the prose is intended. CLAUDE.md: "Receipts have exactly two shapes and no prose".'
 ---
 
 ## Context
