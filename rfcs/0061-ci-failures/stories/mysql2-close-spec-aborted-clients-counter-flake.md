@@ -1,6 +1,6 @@
 ---
 title: "mysql2 close spec flakes when another connection moves the server-wide Aborted_clients counter"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11820
+claim: "2026-12-24T20:14:52Z"
+assignee: "ar-shard-queue-refused-leg-takes-static-share"
 blocked-by: null
 closed-reason: null
 ---

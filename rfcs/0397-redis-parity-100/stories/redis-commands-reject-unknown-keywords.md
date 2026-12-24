@@ -1,6 +1,6 @@
 ---
 title: "redis: command methods raise on an unknown keyword"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11821
+claim: "2026-12-24T20:44:33Z"
+assignee: "redis-commands-reject-unknown-keywords"
 blocked-by: null
 closed-reason: null
 ---

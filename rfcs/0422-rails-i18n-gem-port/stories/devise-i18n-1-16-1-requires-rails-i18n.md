@@ -1,6 +1,6 @@
 ---
 title: "devise-i18n: bump to 1.16.1, which requires rails-i18n"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-consumers
@@ -9,7 +9,7 @@ deps: ["trails-i18n-trailtie"]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11819
 claim: "2026-12-24T19:45:01Z"
 assignee: "devise-i18n-1-16-1-requires-rails-i18n"
 blocked-by: null
