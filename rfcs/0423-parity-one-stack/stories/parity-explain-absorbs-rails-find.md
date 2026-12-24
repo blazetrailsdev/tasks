@@ -5,8 +5,7 @@ updated: 2026-12-09
 rfc: "0423-parity-one-stack"
 cluster: runner
 packages: [parity, scripts]
-deps:
-  - parity-check-cli-beside-the-old-bin
+deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
