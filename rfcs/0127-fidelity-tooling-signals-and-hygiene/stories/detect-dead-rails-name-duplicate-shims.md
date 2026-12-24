@@ -56,7 +56,7 @@ incentive for this shape, and should probably land first.
   call sites in the repo outside its own declaration.
 - Run it across `activerecord` and inventory the hits. Report the count
   before fixing — that number is the finding.
-- For each hit decide: port Rails' real shape and re-point callers (as
+- For each hit, in this PR if it fits and otherwise in a story per package, decide: port Rails' real shape and re-point callers (as
   #5343 did), or delete if a faithful port already exists elsewhere.
 - Per [[project_dead_extra_surface_duplicates_encode_correct_rule]], check
   each dead copy for a rule the live path lost before deleting it; if a
@@ -74,3 +74,14 @@ moved `conventions.ts`, `types.ts`, `shared-cache.ts` and `write-json-manifest.t
 to `scripts/parity/`, and RFC 0084 folded `call-mismatches-wide-exclude/` and
 `lint-call-mismatches-wide.ts` into the single `call-mismatches-exclude/` tree.
 Re-check any such reference before starting.
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count on `main` first and put it in the PR body.
+- The check is one more entry in the `GATES` table of `packages/parity/lib/comparison.ts`, with a per-package
+  count that only shrinks and is never reseeded. This story ships the detector, the inventory and the mark.
+  Fixing the hits is port work: file it per package, unless it fits the PR.
+- **Stats database.** The count reaches it only as a new key under `marks` in `package-summary.json`. The
+  gate prints no line in the shape of a compare summary, and its CI command is classified as no compare
+  step. This story waits for `stats-feed-pinned-to-the-parsers-trailmap-runs`, which tests that.
+- Paths under `scripts/api-compare/` are now under `packages/parity/lib/api-compare/`.

@@ -1,16 +1,16 @@
 # Where each open story goes
 
-This file goes with the RFC in this directory. It covers the 258 stories that were open on 2026-12-24 in RFCs 0025, 0097, 0127, 0156, 0280 and 0285, and the 6 stories of the 0332 backlog that the RFC takes up. Nothing here has happened yet: merging the file moves and closes nothing. The commands are at the end.
+This file goes with the RFC in this directory. It covers the 258 stories that were open on 2026-12-24 in RFCs 0025, 0097, 0127, 0156, 0280 and 0285, and 6 stories of the 0332 backlog: 5 that the RFC takes up and one that has shipped. Nothing here has happened yet: merging the file moves and closes nothing. The commands are at the end.
 
 Two rules decided each row. A story is closed only where its premise was checked on `main` (trails 2198674e0d) and found gone, or because the engine it belongs to was dropped. A story that was not checked goes to a backlog RFC, which never feeds the ready queue, so nothing is lost and nothing is spawned by mistake.
 
 | result                             | stories |
 | ---------------------------------- | ------: |
-| taken up by this RFC               |      30 |
+| taken up by this RFC               |      29 |
 | to the parity backlog, 0332        |     150 |
 | to another package's backlog       |      34 |
 | closed with the engine             |      27 |
-| closed because the premise is gone |      23 |
+| closed because the premise is gone |      24 |
 
 ## Taken up by this RFC
 
@@ -40,7 +40,6 @@ Two rules decided each row. A story is closed only where its premise was checked
 | `promote-arity-mismatches-to-ratchet`                        | 0127 |
 | `rails-api-manifest-has-no-staleness-guard`                  | 0127 |
 | `receipt-gates-require-permanent-bare-or-convergeable-story` | 0127 |
-| `scoped-comparison-enrolls-actionpack`                       | 0332 |
 | `scoped-parity-api-leaves-partial-privates-manifest`         | 0025 |
 | `stats-sync-reads-parity-stats-artifact`                     | 0285 |
 | `sync-stats-compare-parse-hygiene`                           | 0025 |
@@ -49,31 +48,32 @@ Two rules decided each row. A story is closed only where its premise was checked
 
 ## Closed: the premise is gone
 
-| story                                                              | from | what was found on `main`                                                                                                            |
-| ------------------------------------------------------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `assertion-mark-reseed-rewrites-unrelated-packages`                | 0127 | the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`) |
-| `ci-comparison-gate-misses-scripts-parity-inputs`                  | 0025 | the files moved to `parity/`, which `scripts/ci/plan.mjs:84` matches                                                                |
-| `drop-stale-deadlock-unported-file-exclusions`                     | 0127 | no register names a deadlock or `transaction_nested` test any more                                                                  |
-| `drop-stale-defineschema-rfc-0059-note-from-claude-md`             | 0127 | the note is gone from `CLAUDE.md`                                                                                                   |
-| `fix-dangling-claude-md-citation-in-virtual-source-files-plan`     | 0127 | the document is no longer in trails                                                                                                 |
-| `fix-stale-unported-files-path-references`                         | 0097 | nothing on `main` names either old path any more                                                                                    |
-| `parity-changed-actionview-scope-false-reds`                       | 0127 | a scoped run of actionview passes every gate on `main` at 2198674e0d, where this story reports it red                               |
-| `parity-changed-scoped-run-disagrees-with-ci-and-unscoped-gates`   | 0127 | a scoped run of activerecord passes every gate on `main` at 2198674e0d, where this story reports it red                             |
-| `parity-changed-scoped-run-drops-cross-package-block-tail-padding` | 0127 | a scoped run of actionmailer, and of mail, passes every gate on `main` at 2198674e0d, where this story reports it red               |
-| `park-body-pins-gate-until-pin-floor`                              | 0025 | the gate is no longer empty: 41 packages have pins                                                                                  |
-| `prune-stale-lint-ratchet-allowlists`                              | 0127 | both allowlists are gone; trails#9135 made them per-file counts compared with `origin/main`                                         |
-| `rails-file-structure-manifest-package-dirs-drift`                 | 0127 | the map is derived from the parity config (`api-compare/config.ts:269`), and the hand-kept copy is gone                             |
-| `rehome-the-five-tooling-stories-left-in-0023`                     | 0127 | three of the five are done and the other two are listed here                                                                        |
-| `scoped-call-args-disagrees-with-unscoped-on-actiontext-render`    | 0127 | a scoped run of actiontext passes every gate on `main` at 2198674e0d, where this story reports it red                               |
-| `scoped-call-args-disagrees-with-unscoped-on-mail-logger-delivery` | 0127 | a scoped run of mail passes every gate on `main` at 2198674e0d, where this story reports it red                                     |
-| `shard-arity-exclude`                                              | 0097 | `arity-exclude.json` no longer exists                                                                                               |
-| `shard-assertion-mismatch-mark-per-test-file`                      | 0097 | the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`) |
-| `shard-body-pins-and-inheritance-exclude`                          | 0097 | body pins are one file per package (`packages/<pkg>/parity/body-pins.json`, 41 files), and `inheritance-exclude` no longer exists   |
-| `tighten-assertion-mark-actionpack-and-rack-slack`                 | 0127 | the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`) |
-| `tighten-stale-trailties-arm-throw-mark`                           | 0025 | the mark is 0                                                                                                                       |
-| `vendor-i18n-gem-for-fidelity-verification`                        | 0025 | i18n is vendored (`vendor/sources.ts:1051`)                                                                                         |
-| `website-eslint-ignore-generated-svelte-kit`                       | 0025 | `eslint.config.mjs:157` ignores it                                                                                                  |
-| `wire-extra-surface-into-ci`                                       | 0025 | CI runs both halves in `api-compare/post-compare-gates.ts`                                                                          |
+| story                                                              | from | what was found on `main`                                                                                                                                                                                                                |
+| ------------------------------------------------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assertion-mark-reseed-rewrites-unrelated-packages`                | 0127 | the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`)                                                                                                     |
+| `ci-comparison-gate-misses-scripts-parity-inputs`                  | 0025 | the files moved to `parity/`, which `scripts/ci/plan.mjs:84` matches                                                                                                                                                                    |
+| `drop-stale-deadlock-unported-file-exclusions`                     | 0127 | no register names a deadlock or `transaction_nested` test any more                                                                                                                                                                      |
+| `drop-stale-defineschema-rfc-0059-note-from-claude-md`             | 0127 | the note is gone from `CLAUDE.md`                                                                                                                                                                                                       |
+| `fix-dangling-claude-md-citation-in-virtual-source-files-plan`     | 0127 | the document is no longer in trails                                                                                                                                                                                                     |
+| `fix-stale-unported-files-path-references`                         | 0097 | nothing on `main` names either old path any more                                                                                                                                                                                        |
+| `parity-changed-actionview-scope-false-reds`                       | 0127 | a scoped run of actionview passes every gate on `main` at 2198674e0d, where this story reports it red                                                                                                                                   |
+| `parity-changed-scoped-run-disagrees-with-ci-and-unscoped-gates`   | 0127 | a scoped run of activerecord passes every gate on `main` at 2198674e0d, where this story reports it red                                                                                                                                 |
+| `parity-changed-scoped-run-drops-cross-package-block-tail-padding` | 0127 | a scoped run of actionmailer, and of mail, passes every gate on `main` at 2198674e0d, where this story reports it red                                                                                                                   |
+| `park-body-pins-gate-until-pin-floor`                              | 0025 | the gate is no longer empty: 41 packages have pins                                                                                                                                                                                      |
+| `prune-stale-lint-ratchet-allowlists`                              | 0127 | both allowlists are gone; trails#9135 made them per-file counts compared with `origin/main`                                                                                                                                             |
+| `rails-file-structure-manifest-package-dirs-drift`                 | 0127 | the map is derived from the parity config (`api-compare/config.ts:269`), and the hand-kept copy is gone                                                                                                                                 |
+| `rehome-the-five-tooling-stories-left-in-0023`                     | 0127 | three of the five are done and the other two are listed here                                                                                                                                                                            |
+| `scoped-call-args-disagrees-with-unscoped-on-actiontext-render`    | 0127 | a scoped run of actiontext passes every gate on `main` at 2198674e0d, where this story reports it red                                                                                                                                   |
+| `scoped-call-args-disagrees-with-unscoped-on-mail-logger-delivery` | 0127 | a scoped run of mail passes every gate on `main` at 2198674e0d, where this story reports it red                                                                                                                                         |
+| `scoped-comparison-enrolls-actionpack`                             | 0332 | `parity changed` runs an actionpack file under its four units (`packages/parity/lib/changed.ts:96`), with a test (`packages/parity/test/changed.test.ts:71-75`); `parity-scoped-verdicts-equal-full-verdicts` checks that each is green |
+| `shard-arity-exclude`                                              | 0097 | `arity-exclude.json` no longer exists                                                                                                                                                                                                   |
+| `shard-assertion-mismatch-mark-per-test-file`                      | 0097 | the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`)                                                                                                     |
+| `shard-body-pins-and-inheritance-exclude`                          | 0097 | body pins are one file per package (`packages/<pkg>/parity/body-pins.json`, 41 files), and `inheritance-exclude` no longer exists                                                                                                       |
+| `tighten-assertion-mark-actionpack-and-rack-slack`                 | 0127 | the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`)                                                                                                     |
+| `tighten-stale-trailties-arm-throw-mark`                           | 0025 | the mark is 0                                                                                                                                                                                                                           |
+| `vendor-i18n-gem-for-fidelity-verification`                        | 0025 | i18n is vendored (`vendor/sources.ts:1051`)                                                                                                                                                                                             |
+| `website-eslint-ignore-generated-svelte-kit`                       | 0025 | `eslint.config.mjs:157` ignores it                                                                                                                                                                                                      |
+| `wire-extra-surface-into-ci`                                       | 0025 | CI runs both halves in `api-compare/post-compare-gates.ts`                                                                                                                                                                              |
 
 ## Closed: part of the second engine
 
@@ -308,7 +308,7 @@ Run these once the RFC has its number and has been ingested; `<rfc>` is its full
 1. Move the stories.
 
    ```bash
-   tasks rehome add-error-message-parity-signal add-visibility-parity-gate arm-throw-gate-reports-ok-on-stale-call-skeletons body-pins-gate-flaps-on-activemodel-api-initialize call-gate-misses-dropped-predicate-guard class-paths-local-regen-drops-new-modules class-paths-write-mode-disagrees-with-check convergeable-receipt-story-ids-are-never-resolved detect-dead-rails-name-duplicate-shims detect-dual-spelling-dead-overrides detect-ported-adapter-overrides-never-wired-to-the-class extra-surface-gate-omits-the-stale-tag-check extra-surface-package-filter-flags-private-receipts-stale mark-registers-accept-an-upward-hand-edit namespace-member-bodies-invisible-to-call-gates package-summary-schema-pin-and-coverage-states parity-changed-checks-the-rails-private-artifact parity-explain-absorbs-rails-find parity-gate-package-lists-read-package-config parity-stats-api-misplaced-new-format parity-stats-v1-artifact-with-coverage promote-arity-mismatches-to-ratchet rails-api-manifest-has-no-staleness-guard receipt-gates-require-permanent-bare-or-convergeable-story scoped-comparison-enrolls-actionpack scoped-parity-api-leaves-partial-privates-manifest stats-sync-reads-parity-stats-artifact sync-stats-compare-parse-hygiene test-compare-check-misses-enforced-package-collapse trails-sync-stats-copy-is-dormant --to <rfc>
+   tasks rehome add-error-message-parity-signal add-visibility-parity-gate arm-throw-gate-reports-ok-on-stale-call-skeletons body-pins-gate-flaps-on-activemodel-api-initialize call-gate-misses-dropped-predicate-guard class-paths-local-regen-drops-new-modules class-paths-write-mode-disagrees-with-check convergeable-receipt-story-ids-are-never-resolved detect-dead-rails-name-duplicate-shims detect-dual-spelling-dead-overrides detect-ported-adapter-overrides-never-wired-to-the-class extra-surface-gate-omits-the-stale-tag-check extra-surface-package-filter-flags-private-receipts-stale mark-registers-accept-an-upward-hand-edit namespace-member-bodies-invisible-to-call-gates package-summary-schema-pin-and-coverage-states parity-changed-checks-the-rails-private-artifact parity-explain-absorbs-rails-find parity-gate-package-lists-read-package-config parity-stats-api-misplaced-new-format parity-stats-v1-artifact-with-coverage promote-arity-mismatches-to-ratchet rails-api-manifest-has-no-staleness-guard receipt-gates-require-permanent-bare-or-convergeable-story scoped-parity-api-leaves-partial-privates-manifest stats-sync-reads-parity-stats-artifact sync-stats-compare-parse-hygiene test-compare-check-misses-enforced-package-collapse trails-sync-stats-copy-is-dormant --to <rfc>
    tasks rehome tasks-commit-hook-stderr-lost-on-success tasks-dir-test-seam-for-read-path --to 0091-tasks-backlog-integrity
    tasks rehome serializable-attributes-drops-module-owned-method-names --to 0295-activemodel
    tasks rehome arity-rows-surfaced-by-file-scoped-candidates converge-async-lease-call-rows-left-from-rfc0126 converge-autosave-association-remaining-canonical-shadows-arm-guard declaration-only-mysql2-client-readers-and-struct-attributes-writer drop-bespoke-models-from-moved-autosave-trails-tests move-nested-attributes-autosave-describes-to-their-rails-file move-remaining-railsless-autosave-describes-to-trails-sibling name-stories-for-activerecord-malformed-deviation-receipts resolve-skipped-composite-fk-nullify-regression-guard restore-permanent-skip-markers-lost-to-connection-adapters-sweep timestamp-current-time-reads-time-now --to 0296-activerecord
@@ -331,13 +331,17 @@ Run these once the RFC has its number and has been ingested; `<rfc>` is its full
    tasks set-deps add-visibility-parity-gate --add stats-feed-pinned-to-the-parsers-trailmap-runs
    tasks set-deps add-error-message-parity-signal --add stats-feed-pinned-to-the-parsers-trailmap-runs
    tasks set-deps promote-arity-mismatches-to-ratchet --add stats-feed-pinned-to-the-parsers-trailmap-runs
+   tasks set-deps detect-dual-spelling-dead-overrides --add stats-feed-pinned-to-the-parsers-trailmap-runs
+   tasks set-deps detect-dead-rails-name-duplicate-shims --add stats-feed-pinned-to-the-parsers-trailmap-runs
+   tasks set-deps detect-ported-adapter-overrides-never-wired-to-the-class --add stats-feed-pinned-to-the-parsers-trailmap-runs
+   tasks set-deps trails-sync-stats-copy-is-dormant --add stats-feed-pinned-to-the-parsers-trailmap-runs
    tasks set-deps parity-explain-absorbs-rails-find --remove parity-check-cli-beside-the-old-bin
    ```
 
 3. Make the drafts this RFC takes up ready, or they never reach the queue. `trails-sync-stats-copy-is-dormant` still waits on its own dependency.
 
    ```bash
-   for id in arm-throw-gate-reports-ok-on-stale-call-skeletons body-pins-gate-flaps-on-activemodel-api-initialize call-gate-misses-dropped-predicate-guard class-paths-local-regen-drops-new-modules class-paths-write-mode-disagrees-with-check extra-surface-gate-omits-the-stale-tag-check extra-surface-package-filter-flags-private-receipts-stale mark-registers-accept-an-upward-hand-edit namespace-member-bodies-invisible-to-call-gates parity-changed-checks-the-rails-private-artifact scoped-comparison-enrolls-actionpack scoped-parity-api-leaves-partial-privates-manifest sync-stats-compare-parse-hygiene test-compare-check-misses-enforced-package-collapse trails-sync-stats-copy-is-dormant; do
+   for id in arm-throw-gate-reports-ok-on-stale-call-skeletons body-pins-gate-flaps-on-activemodel-api-initialize call-gate-misses-dropped-predicate-guard class-paths-local-regen-drops-new-modules class-paths-write-mode-disagrees-with-check extra-surface-gate-omits-the-stale-tag-check extra-surface-package-filter-flags-private-receipts-stale mark-registers-accept-an-upward-hand-edit namespace-member-bodies-invisible-to-call-gates parity-changed-checks-the-rails-private-artifact scoped-parity-api-leaves-partial-privates-manifest sync-stats-compare-parse-hygiene test-compare-check-misses-enforced-package-collapse trails-sync-stats-copy-is-dormant; do
      tasks status-set "$id" ready
    done
    ```
@@ -345,5 +349,7 @@ Run these once the RFC has its number and has been ingested; `<rfc>` is its full
 4. Close the stories in the two "Closed" sections with `tasks close <id> "<reason>"`, using the reason given there.
 
 5. Open a second tasks PR that sets 0097, 0127, 0156, 0280 and 0285 to `superseded` with `superseded-by: "<rfc>"`, and 0025 to `closed`. It also points the READMEs of 0380, 0384, 0403 and 0408 at this RFC where they defer to 0285. `pnpm validate` refuses the closed status while an open story is left in the RFC.
+
+`stats-artifact-soak-before-the-ci-job-changes` needs no command now. It is created `blocked`; its body says when to release it and how to close it.
 
 RFC 0392 is not in this list. It stays active until its own open stories are done.

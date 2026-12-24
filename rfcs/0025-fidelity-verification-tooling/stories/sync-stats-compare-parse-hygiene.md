@@ -48,37 +48,18 @@ matching summary line in the whole log wins. Any second step emitting the same
 `pkg — N/M tests (P%) | … files | … misplaced` shape silently overwrites the
 real numbers — the api side already had to be fixed for exactly this.
 
-Dead code found while reviewing: `extractStepLogs` maps
-`test-compare/convention-compare.ts` to the `test_compare` step name, but that
-file no longer exists in `scripts/test-compare/`.
-
 Both feeds are trails-internal tooling — no Rails counterpart, so this is not a
 convergence story.
 
 ## Acceptance criteria
 
-- `syncCompareStats` warns per-log and in the run summary when an
-  `api_compare` (and `api_compare_privates`) step is present but parses zero
-  packages, matching the existing `test_compare` guard.
-- Test stats are parsed from `stepLogs.get("test_compare")`, not the whole raw
-  job log.
-- The dead `convention-compare.ts` branch in `extractStepLogs` is removed.
-- A test covers each: a log whose api summary format changed parses zero and
-  warns; a log with a second step emitting the test-compare shape does not
-  overwrite the real numbers.
+**Repo: trailmap.** The sync that runs is trailmap's `lib/stats-sync/sync.ts` (`syncCompareStats`), so the PR
+lands there (`tasks done … --pr trailmap#N`). Its `test_compare` guard is already there
+(`zeroParseTestCompare`, `:1328-1480`).
 
-## Correction, 2026-12-24
-
-The sync that runs is trailmap's `lib/stats-sync/sync.ts`. **Repo: trailmap.** Its `test_compare` guard is
-there (`zeroParseTestCompare`, `:1328-1480`) and the `api_compare` guards are still missing. Add the same
-guard for a commit whose job log exists but in which no step is classified at all: that is what a CI job
-with one `parity comparison` step would produce, and today it is silent.
-
-Two of the criteria above change, because stored logs are parsed again and an old log must keep giving
-the rows it gives today:
-
-- Do not remove the `convention-compare.ts` branch. A historic log may still need it.
-- Read the test numbers from the `test_compare` step when the log has one, and from the whole log only
-  when it does not, as the public API numbers are read today.
-- Parsing a sample of stored logs from each year gives the same rows before and after, or the PR body
-  explains each difference.
+- [ ] The sync warns per log and in the run summary when an `api_compare` or `api_compare_privates` step is present but parses to zero packages, as the `test_compare` guard does.
+- [ ] It warns the same way when a stored log of a successful `Rails API/Test Comparison` job holds no step the classifier recognises. That is what a job with one `parity comparison` step looks like, and today it is silent. A commit read from `parity-stats.v1.json` does not warn.
+- [ ] Test numbers come from the `test_compare` step when the log has one, and from the whole log only when it does not, as the public API numbers are read today.
+- [ ] The `convention-compare.ts` branch of the step classifier stays, because a historic log may need it.
+- [ ] Parsing a sample of stored logs from each year gives the same rows before and after, or the PR body explains each difference.
+- [ ] Tests cover a changed api summary line (zero rows, a warning), a log with no recognised step (a warning), and a log with a second step in the test-compare shape (the real numbers win).

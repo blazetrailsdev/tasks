@@ -99,8 +99,44 @@ looking healthy.
 2. `stats-feed-pinned-to-the-parsers-trailmap-runs`: trails' tests check the CI steps against those parsers. Today they check a copy that nothing runs.
 3. `parity-stats-v1-artifact-with-coverage`: the full job also writes its numbers to `parity-stats.v1.json`. No existing step changes.
 4. `stats-sync-reads-parity-stats-artifact` (trailmap): the sync reads that file, and no longer expects step logs for the commits it read that way. `sync-stats-compare-parse-hygiene` (trailmap) makes a log with no recognised step a loud warning.
-5. `stats-artifact-soak-before-the-ci-job-changes`: seven days and at least 50 commits on the live database, with the file and the log giving the same rows.
+5. `stats-artifact-soak-before-the-ci-job-changes`: seven days and at least 50 commits on the live database, with the file and the log giving the same rows. It is created `blocked`, and the operator releases it when the window has passed.
 6. `full-ci-job-runs-parity-comparison`: only now does the full job change.
+
+**What `parity-stats.v1.json` holds.** This is the stats design of RFC 0285, which stays as it was. The file
+says what a run covered as well as what it measured:
+
+```json
+{
+  "version": 1,
+  "sha": "…",
+  "coverage": {
+    "scope": "full",
+    "packages": ["activerecord", "arel"],
+    "excluded": [{ "package": "website", "reason": "not-enrolled" }],
+    "gates": {
+      "api:compare": { "packages": ["activerecord", "arel"] },
+      "api:calls:args:naming": {
+        "packages": ["arel"],
+        "enrollment": "callArgsNaming",
+        "enrollmentHash": "…"
+      }
+    }
+  },
+  "gates": { "api:compare": { "packages": { "arel": { "matched": 0, "total": 0 } } } }
+}
+```
+
+- `scope` is `full`, `scoped` or `changed`. The scoped CI job writes the file too, as `scoped`, under another artifact name.
+- `packages` and `excluded` together are every package in the workspace. The reason for an exclusion is `not-enrolled`, `out-of-scope`, `ts-only` or `exempt`.
+- Each gate lists the packages it ran on, and the set that enrolled them with a hash of that set.
+
+The sync stores it by these rules:
+
+- Each row of the five compare tables gains `scope` and `coverage_hash`. Rows from historic logs become `scope = 'full'` with `coverage_hash = NULL`, which means the population is not known. Nobody backfills the hash.
+- A total, or an `all` row, is written only from a `full` run. A `scoped` or `changed` file writes rows for the packages it covered, under its own scope, and changes no `full` row.
+- Two runs are compared only when their hashes are equal. A change of hash is reported as a change of coverage, not as progress or loss.
+- A commit whose full job did not run gets a coverage row with `scope = 'not-run'` and the reason.
+- Every page and chart reads `full` rows only. If the new columns or the wider unique index break a reader, they move to a side table keyed by row id.
 
 **Rules that stay after that.**
 
@@ -152,9 +188,12 @@ modules. No gate covers more or fewer packages after it than before.
 | a receipt with a wrong shape, or a story that does not exist | `receipt-gates-require-permanent-bare-or-convergeable-story`, `convergeable-receipt-story-ids-are-never-resolved` |
 | calls in namespace members, and dropped predicate guards     | `namespace-member-bodies-invisible-to-call-gates`, `call-gate-misses-dropped-predicate-guard`                     |
 
-Each starts from a count taken on `main` when the story is worked, not from the number in its body. Each
-is a mark that only shrinks, is never reseeded, and is one entry in the `GATES` table. A signal whose
-sample is mostly false reports stays a report and does not become a gate.
+Every story starts from a count taken on `main` when it is worked, not from the number in its body.
+
+- **New gates:** the first six rows. Each is one entry in the `GATES` table with a mark that only shrinks and is never reseeded, or a hard zero. Each waits for `stats-feed-pinned-to-the-parsers-trailmap-runs`.
+- **Changes to checks that exist:** the last two rows. The receipt stories make existing checks stricter, at a hard zero. The call-gate stories make the call gates see more, and use the baseline those gates have. They add no gate, CI step or mark, so they do not wait. The call totals that trailmap stores step up when the call-gate stories land, and their PRs give both totals.
+
+A signal whose sample is mostly false reports stays a report and does not become a gate.
 
 ## Non-goals
 
@@ -166,7 +205,7 @@ sample is mostly false reports stays a report and does not become a gate.
 
 ## Alternatives considered
 
-- **Finish 0285.** One extraction and one runner would be tidier. Its open stories come to about 16,100 lines, and the first 10,000 rebuild gates that already work, while two complete stacks have to agree. This RFC is about 8,600 lines without the deletion, and each story improves something by itself. The operator dropped it on 2026-12-24.
+- **Finish 0285.** One extraction and one runner would be tidier. Its open stories come to about 16,100 lines, and the first 10,000 rebuild gates that already work, while two complete stacks have to agree. This RFC is about 8,400 lines without the deletion, and each story improves something by itself. The operator dropped it on 2026-12-24.
 - **Keep the drafts and order them.** They would still disagree about where a gate is changed, and nobody could tell which of 258 stories comes next.
 - **Move the CI job first and fix trailmap's parsers after.** Three series would stop until the fix landed, and it is not certain that those commits would all be read again.
 - **Teach the parsers the new log layout.** It is quicker, and it leaves the database depending on printed text.
@@ -177,7 +216,7 @@ sample is mostly false reports stays a report and does not become a gate.
 - **Then:** the pinned parsers. After them the scoped CI job, the stats file and its reader, the signals, and deleting the engine.
 - **After the soak:** the full CI job.
 
-The work is 38 stories, about 11,900 lines by their estimates, 3,300 of them the engine's deletion. Four are trailmap PRs: `stats-sync-parsers-in-their-own-modules`, `stats-sync-reads-parity-stats-artifact`, `sync-stats-compare-parse-hygiene` and `parity-stats-api-misplaced-new-format`. If the work has to stop early, the RFC is still worth having after the trust stories and the first three stats steps: verdicts are checked, and the stats feed cannot be broken unnoticed.
+The work is 37 stories, about 11,800 lines by their estimates, 3,300 of them the engine's deletion. Four are trailmap PRs: `stats-sync-parsers-in-their-own-modules`, `stats-sync-reads-parity-stats-artifact`, `sync-stats-compare-parse-hygiene` and `parity-stats-api-misplaced-new-format`. If the work has to stop early, the RFC is still worth having after the trust stories and the first three stats steps: verdicts are checked, and the stats feed cannot be broken unnoticed.
 
 Merging this RFC adds eight stories and moves none. The moves and closures in
 [disposition.md](disposition.md) are separate commands, run after the merge, and the old RFCs are
