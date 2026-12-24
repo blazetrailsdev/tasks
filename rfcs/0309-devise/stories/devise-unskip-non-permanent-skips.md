@@ -2,7 +2,7 @@
 title: "devise: un-skip 1 non-permanent skipped tests"
 status: blocked
 updated: 2026-12-20
-rfc: "0396-package-parity-true-up"
+rfc: "0309-devise"
 cluster: devise-tests
 packages:
   - "devise"

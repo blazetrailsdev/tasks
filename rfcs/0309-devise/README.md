@@ -9,6 +9,7 @@ packages:
   - "devise"
 clusters:
   - "packages"
+  - "devise-tests"
 ---
 
 # RFC 0309 — devise

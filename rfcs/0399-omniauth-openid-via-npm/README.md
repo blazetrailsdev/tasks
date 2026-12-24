@@ -40,7 +40,7 @@ UI extensions). The ported code is only the Rack and OmniAuth glue around it.
   (RFC 0273) depended on RFC 0391's combined
   `omniauth-facebook-and-openid-strategies`. This RFC splits it, and the story
   now depends on `omniauth-facebook-strategy` and `omniauth-openid-strategy`.
-  `devise-unskip-non-permanent-skips` (RFC 0396) waits on it
+  `devise-unskip-non-permanent-skips` (RFC 0309) waits on it
   through its `deps` edge to `devise-test-app-initializer-omniauth-providers`.
   It needs no edge of its own, because the routes test it un-skips needs the
   `:facebook` provider, which comes from `omniauth-facebook-strategy`.
