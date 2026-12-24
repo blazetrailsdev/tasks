@@ -49,11 +49,11 @@ in order of importance:
 4. **Config.** Which gates cover a package is set in that package's `parity.config.ts`, not in lists inside the gates.
 5. **Signals.** New measurements of fidelity: visibility, error messages, arity, dead overrides, receipts that say nothing true, and bodies the call gates cannot see.
 
-Every open story of the six RFCs has a destination in [disposition.md](disposition.md).
+Every story that was open in the six RFCs has been moved or closed; [disposition.md](disposition.md) says where each went.
 
 ## Motivation
 
-- **The plan is spread over six RFCs that disagree.** They hold 258 open stories. 0127 alone holds 139. 0285 would rebuild every gate that 0127 and 0280 would change in place.
+- **The plan was spread over six RFCs that disagreed.** They held 258 open stories, 139 of them in 0127 alone. 0285 would have rebuilt every gate that 0127 and 0280 would change in place.
 - **The rebuild costs more than what is left of its benefit.** Its 14 gate stories were estimated at 8,250 lines, and its cutover at 1,800 more. Two of the things it promised have since shipped without it: one command for all gates (`packages/parity/lib/comparison.ts`, trails#11772), and one process with one manifest load for the gates that run after the compare (RFC 0392). The 2,322 lines of engine that landed are used by no gate.
 - **The gate list exists three times**: in `comparison.ts`, in the steps of `ci.yml`, and in `scripts/ci/scoped-comparison.sh`. A test keeps them equal by hand-written exception lists.
 - **A local verdict could not be relied on.** Five stories reported a scoped run that was red on a green tree. None of the five reproduces on 2026-12-24 (trails 2198674e0d), but no check would show it if one came back, and other stories report gates that pass on stale or partial input.
@@ -218,9 +218,8 @@ A signal whose sample is mostly false reports stays a report and does not become
 
 The work is 37 stories, about 11,800 lines by their estimates, 3,300 of them the engine's deletion. Four are trailmap PRs: `stats-sync-parsers-in-their-own-modules`, `stats-sync-reads-parity-stats-artifact`, `sync-stats-compare-parse-hygiene` and `parity-stats-api-misplaced-new-format`. If the work has to stop early, the RFC is still worth having after the trust stories and the first three stats steps: verdicts are checked, and the stats feed cannot be broken unnoticed.
 
-Merging this RFC adds eight stories and moves none. The moves and closures in
-[disposition.md](disposition.md) are separate commands, run after the merge, and the old RFCs are
-retired in a second PR.
+This RFC added eight stories (tasks#468). The moves and closures in [disposition.md](disposition.md)
+followed on 2026-12-24, and the old RFCs were retired in tasks#470.
 
 ## Verification
 
@@ -241,3 +240,4 @@ None open. Two were decided on the way:
 ## Changelog
 
 - 2026-12-24: written, from RFCs 0025, 0097, 0127, 0156, 0280 and 0285.
+- 2026-12-24: the open stories of those six were moved or closed, and the six were retired.

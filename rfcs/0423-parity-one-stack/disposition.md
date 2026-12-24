@@ -1,6 +1,6 @@
 # Where each open story goes
 
-This file goes with the RFC in this directory. It covers the 258 stories that were open on 2026-12-24 in RFCs 0025, 0097, 0127, 0156, 0280 and 0285, and 6 stories of the 0332 backlog: 5 that the RFC takes up and one that has shipped. Merging the file moves and closes nothing. 41 stories were closed separately on 2026-12-24 and have a section of their own. Nothing else here has happened yet; the commands are at the end.
+This file goes with the RFC in this directory. It covers the 258 stories that were open on 2026-12-24 in RFCs 0025, 0097, 0127, 0156, 0280 and 0285, and 6 stories of the 0332 backlog: 5 that the RFC takes up and one that has shipped. All of it was carried out on 2026-12-24: every story below has been moved or closed.
 
 Two rules decided each row. A story is closed only where its premise was checked on `main` (trails 2198674e0d) and found gone, or because the engine it belongs to was dropped. A story that could not be shown to be done goes to a backlog RFC, which never feeds the ready queue, so nothing is lost and nothing is spawned by mistake.
 
@@ -11,7 +11,7 @@ Two rules decided each row. A story is closed only where its premise was checked
 | to another package's backlog       |      21 |
 | closed with the engine             |      27 |
 | closed because the premise is gone |      24 |
-| already closed on 2026-12-24       |      41 |
+| closed before tasks#468 merged     |      41 |
 
 ## Taken up by this RFC
 
@@ -108,9 +108,9 @@ All are from 0285. The reason is the same for each: the operator dropped the sec
 - `parity-remove-old-paths-and-collapse-cli`
 - `parity-warm-index-watch-mode`
 
-## Already closed on 2026-12-24
+## Closed before tasks#468 merged
 
-These were on their way to a backlog. A check against trails `main` (bbbcd8c50f) found each one shipped, or its premise gone. `tasks show <id>` gives the reason and the evidence. They need no command below.
+These were on their way to a backlog. A check against trails `main` (bbbcd8c50f) found each one shipped, or its premise gone. `tasks show <id>` gives the reason and the evidence. They were closed first, before the rest.
 
 | story                                                                  | from |
 | ---------------------------------------------------------------------- | ---- |
@@ -309,55 +309,16 @@ These were on their way to a backlog. A check against trails `main` (bbbcd8c50f)
 | `when-list-fold-credits-per-clause-by-class-names`                             | 0156 |
 | `written-receipt-deduped-behind-mixin-copy-escapes-gates`                      | 0025 |
 
-## After the merge
+## What was done
 
-Run these once the RFC has its number and has been ingested; `<rfc>` is its full id. `tasks rehome` adds a story's packages and cluster to the destination README itself. A story claimed or finished since 2026-12-24 is skipped by hand.
+On 2026-12-24, after tasks#468 merged:
 
-1. Move the stories.
+1. 172 stories were moved with `tasks rehome`: 29 to this RFC, 122 to 0332 and 21 to other packages' backlogs.
+2. The 51 stories in "Closed: the premise is gone" and "Closed: part of the second engine" were closed with the reason given there.
+3. Ten stories now depend on `stats-feed-pinned-to-the-parsers-trailmap-runs`, and `parity-explain-absorbs-rails-find` no longer depends on a closed engine story.
+4. The 14 drafts this RFC takes up were made ready.
+5. 0097, 0127, 0156, 0280 and 0285 became `superseded`, and 0025 `closed`.
 
-   ```bash
-   tasks rehome add-error-message-parity-signal add-visibility-parity-gate arm-throw-gate-reports-ok-on-stale-call-skeletons body-pins-gate-flaps-on-activemodel-api-initialize call-gate-misses-dropped-predicate-guard class-paths-local-regen-drops-new-modules class-paths-write-mode-disagrees-with-check convergeable-receipt-story-ids-are-never-resolved detect-dead-rails-name-duplicate-shims detect-dual-spelling-dead-overrides detect-ported-adapter-overrides-never-wired-to-the-class extra-surface-gate-omits-the-stale-tag-check extra-surface-package-filter-flags-private-receipts-stale mark-registers-accept-an-upward-hand-edit namespace-member-bodies-invisible-to-call-gates package-summary-schema-pin-and-coverage-states parity-changed-checks-the-rails-private-artifact parity-explain-absorbs-rails-find parity-gate-package-lists-read-package-config parity-stats-api-misplaced-new-format parity-stats-v1-artifact-with-coverage promote-arity-mismatches-to-ratchet rails-api-manifest-has-no-staleness-guard receipt-gates-require-permanent-bare-or-convergeable-story scoped-parity-api-leaves-partial-privates-manifest stats-sync-reads-parity-stats-artifact sync-stats-compare-parse-hygiene test-compare-check-misses-enforced-package-collapse trails-sync-stats-copy-is-dormant --to <rfc>
-   tasks rehome serializable-attributes-drops-module-owned-method-names --to 0295-activemodel
-   tasks rehome arity-rows-surfaced-by-file-scoped-candidates converge-async-lease-call-rows-left-from-rfc0126 drop-bespoke-models-from-moved-autosave-trails-tests name-stories-for-activerecord-malformed-deviation-receipts restore-permanent-skip-markers-lost-to-connection-adapters-sweep timestamp-current-time-reads-time-now --to 0296-activerecord
-   tasks rehome activesupport-arms-on-top-level-functions-remainder assertion-default-messages-evaluate-on-the-passing-path module-member-arm-rows-activesupport-actionview stub-const-async-arm-and-rejection-tests verify-time-zone-mapping-and-country-zone-tables-against-source xmlmini-engine-subclasses-per-file --to 0299-activesupport
-   tasks rehome arel-select-manager-substring-assertions --to 0301-arel
-   tasks rehome lint-tz-stub-requires-local-zone-memo-reset --to 0308-date
-   tasks rehome uri-gid-hash-and-eql-follow-uri-generic --to 0314-globalid
-   tasks rehome i18n-api-tests-port-missing-api-test-files --to 0316-i18n
-   tasks rehome listen-kernel-pathname-call-args --to 0322-listen
-   tasks rehome activerecord-gate-report-only-arm-tokens add-eslint-exclude-baseline-generators-to-pre-pr-checklist allow-no-rails-equivalent-tags-on-private-members ancestor-chain-cannot-cross-a-package-boundary api-build-unmatched-expectation-attribution ar-dump-prewarm-should-fail-fast arm-throw-marks-left-above-their-measurement assert-empty-table-disagrees-with-kind-gate assertion-ratchet-report-mode assertion-value-loose-pairing-is-greedy attribute-on-load-include-to-hook-target-class audit-loop-try-rescue-arm-strata-for-gating block-param-marks-left-above-their-measurement body-pins-cover-only-the-first-def-of-a-multiply-defined-name body-pins-pin-scopes-by-package-and-takes-reason call-arg-gate-drops-negated-constants call-args-walker-folds-fail-new-like-raise-new call-gate-prepend-credit-proves-an-array-receiver capture-hash-keys-from-paren-less-const-update chat-call-args-naming-converge ci-filter-gate-guard-covers-every-gated-job ci-suite-coverage-guard-ignores-vitest-include complete-call-arg-descriptor-grammar-both-sides cross-package-include-twin-names-are-one-level-and-fqn-only decide-get-prefix-candidate-for-ruby-readers declare-class-property-is-not-extracted-as-bodyless detect-duplicated-guard-from-rebase-automerge errinfo-exemption-is-keyed-by-package-not-class-path extra-surface-ratchet-cli-has-no-tests extract-ts-api-cache-key-wiring-untested extract-ts-api-worker-dispatch-runs-before-module-consts extractor-conflates-included-block-extend-with-body-extend extractor-does-not-model-private-class-method extractor-schema-entity-level-fields extractor-schema-token-hashes-imported-modules fix-epipe-gate-inversion-in-gate-trace full-lint-heap-footprint-grows-with-the-tree gate-the-wrong-file-moves-population guard-sibling-generated-manifests-against-truncation include-arm-compares-against-the-includers-declaration-not-the-defining-body invented-arm-receipt-is-rejected-on-declarations-the-comparison-omits invented-arms-on-class-owned-and-shared-body-pairs journey-scanner-last-segment-collision-drops-order lib-test-modules-enrollment-single-source-and-import-resolved lint-all-re-vendor-arm-matches-only-rule-inputs literal-constants-cannot-carry-a-no-rails-equivalent-receipt make-new-package-registration-self-maintaining make-parity-schema-dump-importable-and-test-index-mapping map-rails-helper-twin-assertion-kinds method-order-manifest-omits-initialize-copy-so-copy-hooks-sort-last missing-rails-args-receipt-inert-on-interface-resolved-pair moves-residue-stories-cite-the-pre-8412-population nested-entity-privacy-unreachable-for-class-methods no-freeform-comments-keeps-a-receipts-continuation-lines no-freeform-comments-leaves-orphaned-comment-fragments no-freeform-comments-rejects-a-lone-multiline-norailsequivalent no-freeform-comments-strips-structured-skip-annotation object-literal-initialize-hook-is-not-extracted on-demand-lint-rewritten-command operator-wording-outside-claude-md optional-call-where-rails-calls-unconditionally-is-unmeasured order-stream-drops-zero-arg-hash-construction param-names-and-arity-duplicate-the-trailing-callback-set parity-query-baseline-drift predicate-kind-mounted-helpers-default-url-options-extractor-false-positive private-declarations-cannot-carry-a-no-rails-equivalent-receipt rails-file-structure-lint-step-reruns-full-ruleset rails-file-structure-order-non-class-declarations rails-private-jsdoc-registered-against-empty-manifest rails-test-name-parity-rollout-abstractcontroller rails-test-name-parity-rollout-actioncontroller rails-test-name-parity-rollout-actiondispatch rails-test-name-parity-rollout-activemodel rails-test-name-parity-rollout-activerecord rails-test-name-parity-rollout-activesupport rails-test-name-parity-rollout-rack rails-test-name-parity-rollout-trailties raises-assertion-compares-exception-class ratified-claude-md-section-needs-a-decision-history-entry record-call-gate-stats-per-package registered-permanent-skip-stubs-score-as-extra-ts-only remaining-eslint-exclude-lists-become-counts report-distinguish-unenforceable-mixin-shapes retire-receipts-covering-nothing-outside-activerecord reviewer-seed-fidelity-checklist-and-justified-bar ruby-extractor-class-methods-block-leaks-private ruby-extractor-emits-mixin-tests-per-includer ruby-extractor-reads-defs-inside-conditionals run-check-call-args-for-same-name-second-owners run-twitter-clone-typecheck-in-ci schema-compare-baseline-canonical-encoding-check scope-delegate-lookup-by-accessor-return-type score-private-surface-in-parity-api-extra shard-api-compare-comparison-artifacts shard-api-compare-extraction-manifests shared-shard-helper significant-missing-calls-positional-parameter-sprawl speed-up-lint-deps-and-detached-jsdoc-gates stale-tag-gate-blind-to-unharvested-declarations stamp-define-module-visibility-on-inline-section-members start-worktree-branch-must-not-track-main story-citations-name-an-rfc-nothing-verifies string-inflections-pair-with-inflector-bodies-through-the-file-override structural-duplicates-report-erases-regex-literal-source sweep-the-tooling-trees-in-no-freeform-comments sync-stats-backfill-job-log-backlog sync-stats-reparse-logs-scope test-compare-deliberate-gate-deviation-marker test-compare-drops-enclosing-module-from-describe test-compare-rspec-context-and-top-level-constant-describe triage-generic-seed-wide-baseline-by-call-cluster triage-no-counterpart-extra-surface-population ts-assertion-extractor-counts-one-ruby-version-arm ts-extractor-arity-pairing-nondeterministic-reader-writer ts-extractor-lambda-argument-vs-block-order ts-member-claim-resolves-by-rank-not-file-order unported-live-test-guard-is-red-with-vendor-populated unreachable-rails-arm-has-no-receipt-vehicle void-return-report-credits-reads-of-homonym-methods walk-constants-walks-plain-object-modules when-list-fold-credits-per-clause-by-class-names written-receipt-deduped-behind-mixin-copy-escapes-gates --to 0332-parity
-   tasks rehome sqlite3-perform-query-batch-arm-drops-execute-batch2-result --to 0352-sqlite3
-   tasks rehome website-is-outside-pnpm-typecheck website-typedoc-backslash-angle-double-escaped --to 0368-website
-   ```
-
-2. Set the dependencies that change.
-
-   ```bash
-   tasks set-deps parity-stats-v1-artifact-with-coverage --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps add-visibility-parity-gate --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps add-error-message-parity-signal --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps promote-arity-mismatches-to-ratchet --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps detect-dual-spelling-dead-overrides --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps detect-dead-rails-name-duplicate-shims --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps detect-ported-adapter-overrides-never-wired-to-the-class --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps trails-sync-stats-copy-is-dormant --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps parity-stats-api-misplaced-new-format --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps sync-stats-compare-parse-hygiene --add stats-feed-pinned-to-the-parsers-trailmap-runs
-   tasks set-deps parity-explain-absorbs-rails-find --remove parity-check-cli-beside-the-old-bin
-   ```
-
-3. Make the drafts this RFC takes up ready, or they never reach the queue. `trails-sync-stats-copy-is-dormant` still waits on its own dependency.
-
-   ```bash
-   for id in arm-throw-gate-reports-ok-on-stale-call-skeletons body-pins-gate-flaps-on-activemodel-api-initialize call-gate-misses-dropped-predicate-guard class-paths-local-regen-drops-new-modules class-paths-write-mode-disagrees-with-check extra-surface-gate-omits-the-stale-tag-check extra-surface-package-filter-flags-private-receipts-stale mark-registers-accept-an-upward-hand-edit namespace-member-bodies-invisible-to-call-gates parity-changed-checks-the-rails-private-artifact scoped-parity-api-leaves-partial-privates-manifest sync-stats-compare-parse-hygiene test-compare-check-misses-enforced-package-collapse trails-sync-stats-copy-is-dormant; do
-     tasks status-set "$id" ready
-   done
-   ```
-
-4. Close the stories in "Closed: the premise is gone" and "Closed: part of the second engine" with `tasks close <id> "<reason>"`, using the reason given there.
-
-5. Open a second tasks PR that sets 0097, 0127, 0156, 0280 and 0285 to `superseded` with `superseded-by: "<rfc>"`, and 0025 to `closed`. It also points the READMEs of 0380, 0384, 0403 and 0408 at this RFC where they defer to 0285. `pnpm validate` refuses the closed status while an open story is left in the RFC.
-
-`stats-artifact-soak-before-the-ci-job-changes` needs no command now. It is created `blocked`; its body says when to release it and how to close it.
+`stats-artifact-soak-before-the-ci-job-changes` stays `blocked`; its body says when to release it and how to close it.
 
 RFC 0392 is not in this list. It stays active until its own open stories are done.

@@ -1,9 +1,10 @@
 ---
 rfc: "0097-parity-output-sharding"
 title: "Per-source-file sharding for parity registers and artifacts"
-status: draft
+status: superseded
+superseded-by: "0423-parity-one-stack"
 created: 2026-08-10
-updated: 2026-08-10
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - scripts
@@ -18,6 +19,8 @@ related-rfcs:
 ---
 
 # RFC 0097 — Per-source-file sharding for parity registers and artifacts
+
+> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** its registers now live in `packages/<pkg>/parity/`. The three artifact and helper stories still open moved to the parity backlog, 0332.
 
 ## Summary
 

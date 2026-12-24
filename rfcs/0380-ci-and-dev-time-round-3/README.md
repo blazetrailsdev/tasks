@@ -19,7 +19,7 @@ related-rfcs:
   - "0028-ci-cost-optimization"
   - "0157-ci-cost-round-2"
   - "0061-ci-failures"
-  - "0285-parity-rearchitecture"
+  - "0423-parity-one-stack"
 priority: 3
 ---
 
@@ -82,7 +82,8 @@ Four clusters. The first two and the last cut minutes per run. Only
   unsafe.
 - **Larger or self-hosted runners, and dropping adapter coverage:** rejected in
   RFC 0028, not reopened.
-- **Rewriting the parity runner:** RFC 0285 owns it.
+- **Rewriting the parity runner:** out of scope here. RFC 0285 planned one and was
+  superseded by RFC 0423, which improves the existing runner in place.
 - **The comparison job's critical path:**
   `rails-comparison-critical-path-is-ts-api-and-eslint-excludes` owns it.
 

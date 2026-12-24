@@ -1,9 +1,10 @@
 ---
 rfc: "0156-parity-beyond-name-presence"
 title: "Parity tooling beyond name presence — audit the denominator, then measure behaviour"
-status: draft
+status: superseded
+superseded-by: "0423-parity-one-stack"
 created: 2026-09-20
-updated: 2026-11-17
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - i18n
@@ -41,6 +42,8 @@ priority: 6
 ---
 
 # RFC 0156 — Parity tooling beyond name presence
+
+> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** its open stories moved there, to the parity backlog (0332) or to a package backlog, or were closed.
 
 ## Summary
 

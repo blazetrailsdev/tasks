@@ -26,7 +26,7 @@ related-rfcs:
   - "0373-redis"
   - "0397-redis-parity-100"
   - "0272-parity-package-engine-and-per-package-registers"
-  - "0285-parity-rearchitecture"
+  - "0423-parity-one-stack"
 priority: 5
 ---
 
@@ -131,9 +131,8 @@ The last story runs trails' own connection-pool port in both places and requires
 equal numbers. That finds hidden assumptions on an MIT gem with a known answer,
 before Sidekiq depends on the tool, and it stays in trails' CI afterwards.
 
-RFC 0285 is rebuilding the engine and keeps today's commands and output fixed
-until its cutover. These stories change where a command looks, and add one; they
-do not change what any gate reports in trails.
+RFC 0423, which superseded RFC 0285, improves the existing gates in place.
+These stories change where a command looks, and add one; they do not change what any gate reports in trails.
 
 ### Stories this replaces
 

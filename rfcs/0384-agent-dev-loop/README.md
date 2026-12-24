@@ -20,7 +20,7 @@ priority: 2
 Three fixes to the agent dev loop, both measured over the 250 most recent merged trails PRs with an agent session (trailmap audits `dev-tooling-time` and `claude-md`, 2026-12-16):
 
 - **Part 1 — CLAUDE.md.** The root `CLAUDE.md` is 2,206 lines (18,623 words, about 25k tokens), loaded whole by every session. Cut it to the rules every session needs (≤ 4,000 words), move narrow rulings to topic docs, delete ruling provenance and "Moved to" tombstones, and fix the comment-rule contradiction.
-- **Part 2 — `parity:changed`.** A rerun of `pnpm parity:changed`, which the pre-push hook requires, re-measures every changed package even when only one changed since the last pass. Record a pass per unit, with explicit invalidation, so that a rerun measures only what changed. The structural rewrite of the path belongs to RFC 0285, not to this RFC.
+- **Part 2 — `parity:changed`.** A rerun of `pnpm parity:changed`, which the pre-push hook requires, re-measures every changed package even when only one changed since the last pass. Record a pass per unit, with explicit invalidation, so that a rerun measures only what changed. The structural work on the path belongs to RFC 0423, not to this RFC.
 - **Part 3 — local tool overhead.** Agents spent about 253h of Bash wall time across the sample. Four tools have a fixed cost per call that dominates: vitest (50h), `pnpm build` (20h), the `tasks` CLI (15h) and `git commit` hooks (11h). Cut each one's per-call overhead.
 
 ## Motivation
@@ -40,7 +40,7 @@ Asked to push a 45-package change, an agent answered: "The pre-push hook refuses
 Prior work owns most of this problem:
 
 - RFC 0380 `parity-changed-slowdown-is-explained` (done, trails#11423) measured the per-package cost and partly fixed `class-paths`. It also tried sharing one whole Ruby extraction between packages and dropped the idea: every gate then parses a 55 MB manifest, and thor went from 14.5s to about 21.5s.
-- RFC 0285 `parity-check-changed-scopes-in-process` (ready, under a draft RFC) replaces `changed.ts` → `scoped-comparison.sh` with a one-process runner that computes the closure from a fact index and re-extracts only the affected shards. Its baseline stories (`parity-baseline-wall-time-and-memory`) own the per-gate measurement of a wide run.
+- RFC 0285 `parity-check-changed-scopes-in-process` (closed 2026-12-24 with the second engine; RFC 0423 improves the existing path in place) would have replaced `changed.ts` → `scoped-comparison.sh` with a one-process runner that computes the closure from a fact index and re-extracts only the affected shards. Its baseline stories (`parity-baseline-wall-time-and-memory`) owned the per-gate measurement of a wide run.
 
 What neither covers is the rerun. `parity:changed` writes one `Result` (`{ tree, failed }`), and `pre-push.ts` `unmeasured` compares each `packages/<dir>` with that one tree. So an agent that fixes one package re-measures every changed package, often several times per session (about 4 runs per session in the sample).
 
@@ -77,7 +77,7 @@ These wall times include contention: load average was 22–38 during measurement
 
 1. **A recorded pass per unit.** `Result` is keyed by the unit `plan()` runs. Each entry records a pass or a failure, and the inputs it was measured against: the unit's own `lib`/`test`/`parity` trees, its mixin closure, `ruby-compat` and `activesupport`, `packages/parity`, the `parity.config.ts` files, `vendor/sources.lock.json` and `vendor/sources.ts`, and the runner scripts `scripts/ci/scoped-comparison.sh` and `scripts/ci/bg-gates.mjs`. Only a pass whose inputs are unchanged is skipped. The repo-wide `reasons` and `legacy` gates, which `steps()` attaches to the first unit, still run whenever any unit runs or is skipped. `pre-push.ts` accepts a directory once every unit mapped to it has a valid pass. Story: `parity-changed-per-package-results`.
 
-This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unless the new runner adopts the same rule.
+This is an interim fix to the old path. It stays until RFC 0423 replaces `scoped-comparison.sh`, and is dropped then unless the new path adopts the same rule.
 
 ### Part 3 — local tool overhead
 
@@ -92,7 +92,7 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 
 - **Dropping or changing a rule.** Part 1 moves, condenses and deletes provenance. Every instruction survives, possibly reworded (Design step 5).
 - **Slimming the package CLAUDE.md files.** They load only when a session works in that package; revisit after Part 1 lands.
-- **Restructuring `parity:changed`.** RFC 0285 owns that. Part 2 changes only what a rerun skips.
+- **Restructuring `parity:changed`.** RFC 0423 owns that. Part 2 changes only what a rerun skips.
 - **Manifest query commands to replace ad-hoc python.** The audit found the 26.5h of `python3` calls are mostly file edits, not queries. Lookups are covered by RFC 0423 `parity-explain-absorbs-rails-find`.
 - **Host concurrency limits.** Agent spawning lives in btwhooks, outside trails and tasks. Part 3 reduces the load at its source instead.
 
@@ -101,7 +101,7 @@ This is an interim fix to the old path. It is dropped at RFC 0285's cutover, unl
 - **Keep the tombstones and delete only the provenance.** That leaves 33 sections that carry no instruction, and every later move adds more.
 - **Cite sections by URL.** URLs break when a file moves; a heading plus a resolving guard is checkable.
 - **Move sections verbatim without condensing.** That stops at about 9,900 words, since the always-loaded sections are the bulk.
-- **One `scoped-comparison.sh` call over a package set.** The shared artifacts (`ts-api.json`, `api-comparison*.json`, `call-mismatches*.json`) are not package-named, and `scopeOf`, `class-paths` and `scopeMismatch` assume one package. RFC 0380 also measured a shared whole extraction as slower per gate (thor 14.5s → about 21.5s). RFC 0285's in-process runner is the structural fix.
+- **One `scoped-comparison.sh` call over a package set.** The shared artifacts (`ts-api.json`, `api-comparison*.json`, `call-mismatches*.json`) are not package-named, and `scopeOf`, `class-paths` and `scopeMismatch` assume one package. RFC 0380 also measured a shared whole extraction as slower per gate (thor 14.5s → about 21.5s). RFC 0423 owns the structural fix.
 - **Fall back to CI's unscoped `rails-comparison` stack past N packages.** It exists (51 gates), but costs about 818s cold, more than most scoped runs it would replace.
 
 ## Rollout

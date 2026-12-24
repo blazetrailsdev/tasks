@@ -1,9 +1,10 @@
 ---
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 title: "Fidelity verification tooling — new signals, guards, and ratchet hygiene"
-status: draft
+status: superseded
+superseded-by: "0423-parity-one-stack"
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - actionpack
@@ -32,6 +33,8 @@ priority: 6
 ---
 
 # RFC 0127 — Fidelity verification tooling: new signals, guards, and ratchet hygiene
+
+> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** its signal stories moved there. The rest went to the parity backlog (0332) or to a package backlog, or were closed.
 
 ## Summary
 

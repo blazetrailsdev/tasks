@@ -22,7 +22,7 @@ This is the first real use of parity outside trails, and one purpose of the sepa
 
 ## Acceptance criteria
 
-- [ ] Each finding is a concrete story in the `parity` backlog RFC, or in RFC 0285 if it concerns the new engine, with a reproduction that contains no Sidekiq code. "Look into X" is not a story.
+- [ ] Each finding is a concrete story in the `parity` backlog RFC, with a reproduction that contains no Sidekiq code. "Look into X" is not a story.
 - [ ] These questions are answered in the PR, each with a number or a story id: what had to be copied from trails; which config rows were needed only because an engine default assumes trails; which gates report nothing or a wrong count here; how long the pre-commit hook, the pre-push hook and the CI job take beside trails' for a package of similar size.
 - [ ] Each finding that would make this port's numbers wrong is fixed in trails and released, and the version here is bumped, before this story is done.
 - [ ] The "using parity in another repository" section of parity's README is corrected by a trails PR where it was wrong or incomplete.

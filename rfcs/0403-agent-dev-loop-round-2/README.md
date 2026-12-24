@@ -84,7 +84,7 @@ The after cohort spent 55h in foreground Bash.
 ## Non-goals
 
 - **Parity on CI, `class-paths` and the shared caches:** RFC 0392 owns them, and trails#11675 is open.
-- **Restructuring the parity runner:** RFC 0285.
+- **Restructuring the parity runner:** RFC 0423, which superseded RFC 0285.
 - **More `CLAUDE.md` slimming:** the root file is at 3,968 words, inside 0384's limit.
 - **Host concurrency limits:** agents are spawned outside trails and tasks. Item 1 alone removes about 12 CPU-seconds and 450 MB of peak memory per run.
 - **Waiting on background jobs:** sleeps and polling take 6.7 minutes per session, mostly for the slow commands above. Measure again once those are faster.
