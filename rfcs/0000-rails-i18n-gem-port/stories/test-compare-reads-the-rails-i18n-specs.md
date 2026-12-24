@@ -5,9 +5,9 @@ updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
 cluster: rails-i18n-setup
 packages: ["parity"]
-deps: ["rails-i18n-package-setup"]
+deps: ["rails-i18n-package-setup", "test-compare-counts-undescribed-rspec-examples"]
 deps-rfc: []
-est-loc: 300
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -37,14 +37,20 @@ The causes:
 - **Shared examples in another directory.** They are in `spec/unit/pluralization/` and
   `spec/unit/transliteration/`. `package_test_files` (`:3238`) collects only spec file
   names, and the shared pass (`:3313`) only a directory called `shared`.
-- **`it { should be_parseable }`.** `generated_description` (`:911`) names only
-  `is_expected` and `expect(...)` bodies, so an example with `should` or
-  `locale_file.should` is dropped.
+- **An undescribed example on another receiver.**
+  `it { locale_file.should be_a_subset_of('rails/locale/en.yml') }`
+  (`spec/unit/translation_spec.rb:16`). The other 14 cases in that file are
+  `it { should … }` and `it { should_not … }`, which
+  `test-compare-counts-undescribed-rspec-examples` (RFC 0332) adds. This story depends on
+  it and names its case the same way.
 - **Loops over numbers.** `[2, 3].each { |count| it "… #{count.inspect} …" }` is named with
   `"2"` where RSpec prints `2`. A list that contains a float or `nil` collapses into one
   case with an empty value.
 
 Related, for another gem: `test-compare-expands-crass-behaves-like` (RFC 0332).
+
+RFC 0332 is a package backlog, so its stories never enter the ready queue. The one this
+depends on has to be started by hand.
 
 ## Acceptance criteria
 

@@ -44,7 +44,7 @@ locales, plus the plural rules, ordinals and transliteration those languages nee
 
 The locale files are generated from the vendored YAML by a script, so a version
 bump is a re-run. The code is small: 665 lines of Ruby in `lib`. The work is
-16 stories, about 5,380 estimated hand-written lines. The smallest useful slice
+16 stories, about 5,370 estimated hand-written lines. The smallest useful slice
 is the first five, about 1,940 lines.
 
 ## Motivation
@@ -114,9 +114,11 @@ object, `export { locale as "pt-BR" }`, Prettier) move to one module.
 - **CI detects drift** the way it does for devise-i18n: a test regenerates every
   module and compares it with the committed file, as a step in the job that
   fetches the vendored sources (`.github/workflows/ci.yml:2393-2394`).
-- **A second test checks the data.** Regenerating proves only that the output is
-  current. This one imports each module and compares every key and value with the
-  parsed YAML, allowing the one change in § 3 and nothing else.
+- **Two more tests check the data.** Regenerating proves only that the output is
+  current. One test imports the 178 modules made from YAML and compares every key and
+  value with the parsed source, allowing the one change in § 3 and nothing else. The
+  other checks each pluralization module's locale, keys and rule against the vendored
+  Ruby file, so they are covered before the pluralization specs are ported.
 - **What it covers:** all 129 locale files, the 33 ordinal and 16 transliteration
   YAML files, and the 112 pluralization files. The last are Ruby, but they have
   two shapes. The script matches those two and fails on any other. It writes both as
@@ -165,9 +167,10 @@ The 13 render the same text, because the `one` form is used only for a count of 
 - **A string that starts with a colon.** Tatar's `errors.template.body` is `":"`.
   trails takes any string with a leading colon for a Symbol
   (`packages/ruby-compat/lib/symbol.ts:27`), so the lookup returns the **whole
-  Tatar table** where Ruby returns `":"`. `is-symbol-refuses-a-lone-colon` fixes it.
+  Tatar table** where Ruby returns `":"`. `is-symbol-refuses-a-lone-colon` fixes it, and
+  gives up the empty Symbol `:""`, which is spelled the same way.
 
-ruby-compat's YAML parser and Ruby's agree on every value in all 172 YAML files.
+ruby-compat's YAML parser and Ruby's agree on every value in all 172 YAML files the gem ships.
 
 ### 4. Plural rules
 
@@ -250,12 +253,27 @@ before declarations and source maps, and 110 KB compressed.
 
 ### 7. One-bundle targets
 
-A Cloudflare Worker or Lambda bundle has no file system to glob. The Vite plugin
-carries the app's and the engines' `config/locales`
-(`packages/vite-plugin-trails/lib/plugin.ts:71`), but not files that a trailtie
-adds to `I18n.load_path` itself. This package would silently load nothing there, as
-devise-i18n does today. `one-bundle-targets-carry-trailtie-locales` fixes both and
-bundles only the available locales.
+A Cloudflare Worker or Lambda bundle has no file system to glob. The build carries the
+app's and the engines' `config/locales`, but not files that a trailtie adds to
+`I18n.load_path` itself. This package would silently load nothing there, as devise-i18n
+does today.
+
+**The build takes the list from `I18n.loadPath()`.** `buildAutoload` already runs the
+app's initializers, up to `setup_main_autoloader`
+(`packages/trails-tsc/lib/build-autoload.ts:87-91`), which is after every trailtie's. By
+then the trailties have pushed their files, already filtered by the app's
+`availableLocales`. A scratch app with a trailtie like § 6's showed this: with
+`["fr", "ru"]` the path held those two files and with no setting it held all 123, and in
+both cases none reached the generated boot table.
+
+- `writeBoot` adds the module files on that path to the boot table, and the Vite plugin
+  mounts the same files. The trailtie's own glob then finds them in the bundle.
+- No package declares anything, and neither tool names one.
+- With `availableLocales` unset, all locales are bundled, as they all load elsewhere.
+- The list is the one for the environment the build runs in. An app that sets
+  `availableLocales` per environment must build with that environment.
+
+`one-bundle-targets-carry-trailtie-locales` does this for both packages.
 
 ### 8. pagy
 
@@ -330,8 +348,8 @@ All five spec files are ported under their upstream names, 2,310 examples.
 | ----: | ----------------------------------------------- | ----------------------------------------------- | ------: | ------------------: |
 |     1 | `big-decimal-modulo-and-round-mode-check` ★     | ruby-compat: § 4                                |     140 |                   — |
 |     1 | `rails-i18n-package-setup` ★                    | Vendor pin, package, `enabledModules`           |     300 |                   — |
-|     1 | `is-symbol-refuses-a-lone-colon`                | ruby-compat: § 3                                |      60 |                   — |
-|     2 | `test-compare-reads-the-rails-i18n-specs`       | parity: § 10                                    |     300 |                   — |
+|     1 | `is-symbol-refuses-a-lone-colon`                | ruby-compat: § 3                                |     100 |                   — |
+|     2 | `test-compare-reads-the-rails-i18n-specs`       | parity: § 10                                    |     250 |                   — |
 |     2 | `rails-i18n-pluralization-rules` ★              | All 19 rules                                    |     600 |                   — |
 |     3 | `rails-i18n-locale-generator` ★                 | Script, CI check, generated files               |     450 |                   — |
 |     4 | `rails-i18n-trailtie` ★                         | Loading, plural backend, boot tests             |     450 |                   — |
@@ -350,6 +368,10 @@ All five spec files are ported under their upstream names, 2,310 examples.
 dates, numbers and `distanceOfTimeInWords`, with Russian plurals right for 1, 2, 5,
 11 and 21. The slice needs no ordinals and no transliteration.
 
+`test-compare-reads-the-rails-i18n-specs` also waits for
+`test-compare-counts-undescribed-rspec-examples` in RFC 0332, a backlog RFC, so that one
+has to be started by hand. The slice does not depend on either.
+
 The estimates count tests and leave out generated files: about 31,000 lines for the
 123 locales and 3,000 for the rest.
 
@@ -363,7 +385,8 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 - `pnpm parity:api --package rails-i18n` at 100%, with no `unportedFiles` row.
 - `pnpm parity:test --package rails-i18n` matches 1,342 of 1,342 cases, and the port
   runs 2,310 examples.
-- All 172 YAML files equal their modules, with `date.order` as the only change.
+- All 178 modules made from YAML equal their source, with `date.order` as the only
+  change. The 112 pluralization modules have the locale, keys and rule their source names.
 - These come from a real Rails 8.1.4.1 app. A scratch check got the same text from
   trails' built packages with the generated French and Russian modules, and with a
   stand-in Russian rule for the last row:
@@ -403,3 +426,5 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 
 - 2026-12-23: initial RFC
 - 2026-12-23: self-review added `test-compare-reads-the-rails-i18n-specs`
+- 2026-12-23: review: picked the one-bundle mechanism, bounded the data checks and the
+  lone-colon story, and made the parity story depend on RFC 0332's

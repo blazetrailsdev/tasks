@@ -7,7 +7,7 @@ cluster: rails-i18n-setup
 packages: ["ruby-compat", "i18n"]
 deps: []
 deps-rfc: []
-est-loc: 60
+est-loc: 100
 priority: null
 pr: null
 claim: null
@@ -27,9 +27,28 @@ and resolves it (`packages/i18n/lib/backend/simple.ts:109`), so
 returns `":"`. Nothing in trails reads that key, so the effect today is limited to an app
 that does, or that has a `":"` translation of its own.
 
+**The trade-off.** trails spells the empty Symbol `":"` too, so the two cannot both be
+right. This story chooses the String, because a colon is real text in a translation and an
+empty Symbol names nothing. One existing test asserts the other reading:
+`packages/ruby-compat/test/object.trails.test.ts:164`, where `":"` inspects as `:""`.
+
 ## Acceptance criteria
 
-- [ ] `isSymbol(":")` is false and `isSymbol(":a")` is true.
-- [ ] Every place that builds a Symbol from a name that may be empty has been checked, and
-      the PR says what was found.
-- [ ] A test in `packages/i18n` stores `":"` as a translation and reads it back.
+- [ ] `isSymbol(":")` is false and `isSymbol(":a")` is true. `packages/ruby-compat/README.md`
+      says the empty Symbol has no spelling.
+- [ ] `packages/i18n/lib/backend/flatten.ts:109` tests for a link with `isSymbol`, not
+      `startsWith(":")`.
+- [ ] A test in `packages/i18n` stores `":"` as a translation and passes it as a
+      `default:`. Both come back as `":"`, from the `Simple` and `KeyValue` backends.
+- [ ] The case at `object.trails.test.ts:164` is updated: `":"` inspects as a String.
+- [ ] These are the builders in `ruby-compat` and `i18n` that can be handed an empty name.
+      A test pins what each does with `""`, and none raises: `stringToSym`
+      (`symbol.ts:54`), `intern` and `toSym` (`string/method-table.ts:182-183`), JSON's
+      `symbolizeNames` (`json.ts:111`), Psych's (`psych/visitors/to-ruby.ts:405`,
+      `psych/class-loader.ts:60`), Marshal loading a Symbol (`marshal.ts:1529`, `:1534`),
+      and i18n's key symbolizing (`utils.ts:59`, `backend/key-value.ts:129`).
+
+## Definition of done
+
+No other package is audited. The list comes from searching those two packages' `lib` for
+`` `:${ `` and leaving out the matches whose name is never empty.
