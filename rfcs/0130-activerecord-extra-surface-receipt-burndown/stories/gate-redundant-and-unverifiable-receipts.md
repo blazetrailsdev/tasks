@@ -40,7 +40,7 @@ three receipt populations no gate examines:
    `staleCallTags` (`compare.ts:1934`) skips uncompared pairs by design.
 
 Prior art to extend rather than duplicate: `stale-tag-gate-blind-to-unharvested-declarations`
-(RFC 0025, draft) for (2); `convergeable-receipt-story-ids-are-never-resolved`
+(RFC 0332, draft) for (2); `convergeable-receipt-story-ids-are-never-resolved`
 (RFC 0423) for the dangling-story-id half the audit also measured (42
 `CONVERGEABLE` receipts name `done`/`closed` stories; ~54 carry prose instead of
 an id).

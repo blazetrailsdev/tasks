@@ -203,7 +203,7 @@ are already `done` or `closed`. No action is needed.
 - `website-is-outside-pnpm-typecheck` (0127, draft) and
   `website-eslint-ignore-generated-svelte-kit` (0025, ready). These are
   website hygiene and stay where they are.
-- `make-new-package-registration-self-maintaining` (0025, draft). Its website
+- `make-new-package-registration-self-maintaining` (0332, draft). Its website
   half is the three hand-kept alias tables. Frontiers removal deletes one of
   them (`vite.sw.config.ts`). The TypeDoc story generates its entry list, so
   TypeDoc is not a fourth table.

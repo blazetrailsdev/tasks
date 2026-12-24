@@ -49,7 +49,7 @@ failing names listed in `RECORDS_ARRAY_GAPS`).
 
 `parity:test` does not see the gap: the Ruby extractor emits a mixin module's
 tests once with no class ancestor
-(`ruby-extractor-emits-mixin-tests-per-includer`, RFC 0025), so the file reads
+(`ruby-extractor-emits-mixin-tests-per-includer`, RFC 0332), so the file reads
 48/49 with the third includer absent.
 
 ## Acceptance criteria

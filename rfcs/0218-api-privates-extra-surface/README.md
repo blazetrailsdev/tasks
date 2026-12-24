@@ -136,7 +136,7 @@ already lets a receipt override a JSDoc `@internal` (RFC 0121), the only
 receipts that reach this lane are those on a real `private` / `protected` /
 `#` member, a file-local helper, or a `_` name — exactly the shapes the public
 lane calls STALE today. The public lane's STALE check stops counting those
-shapes as stale once this lane reads them (that is the fix the RFC 0025
+shapes as stale once this lane reads them (that is the fix the RFC 0332
 `allow-no-rails-equivalent-tags-on-private-members` story asks for).
 
 ### `@perf` helpers

@@ -53,7 +53,7 @@ Two things follow. The member-order gate cannot see this file at all: its last
 segment collides with its parent's, so
 `build-rails-file-structure-manifest.ts` drops the bucket — the only such
 collision repo-wide, tracked by
-`journey-scanner-last-segment-collision-drops-order` (RFC 0025). And
+`journey-scanner-last-segment-collision-drops-order` (RFC 0332). And
 `parity:api` matches members file-wide, so `peekByte` sitting on the wrong host
 scores 8/8 and no gate reports the difference.
 

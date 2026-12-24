@@ -11,6 +11,9 @@ packages:
   - "ruby-compat"
   - "activerecord"
   - "activesupport"
+  - "activemodel"
+  - "arel"
+  - "website"
 clusters:
   - "packages"
   - "close"
@@ -18,6 +21,10 @@ clusters:
   - "enforcement"
   - "measurement"
   - "gate"
+  - "api-compare"
+  - "arm-parity-tooling"
+  - "lint"
+  - "arms"
 ---
 
 # RFC 0332 — parity

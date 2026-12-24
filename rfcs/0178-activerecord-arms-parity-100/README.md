@@ -122,7 +122,7 @@ These are 0174's, unchanged:
   leftovers filed on 2026-10-01 and 2026-10-02.
 - `activerecord-gate-report-only-arm-tokens` is the last story here: activerecord joins the missing-arm
   gate at 0. Its `deps` hold it there. It depends on `audit-loop-try-rescue-arm-strata-for-gating`
-  (RFC 0127, draft), which measures the noise floor, and on every open story that owns a row of the
+  (RFC 0332, draft), which measures the noise floor, and on every open story that owns a row of the
   missing-direction report. On 2026-10-02 that report has 38 pairs, owned as follows:
 
   | Pairs | Owner                                                                                 |
@@ -148,7 +148,7 @@ These are 0174's, unchanged:
 
 - **`active` from birth**, for 0174's reason: `claimable()` surfaces a story only when its own RFC is
   `active`. 33 stories here were claimable in 0174 and stay claimable.
-- **Edges out of this RFC:** `audit-loop-try-rescue-arm-strata-for-gating` (RFC 0127) and
+- **Edges out of this RFC:** `audit-loop-try-rescue-arm-strata-for-gating` (RFC 0332) and
   `parity-100-rehome-postponed-rfc-dependencies` (RFC 0174, done), from the stories as they moved. The gate
   story adds two, which own a missing-arm row each: `quoted-date-usec-arm-is-relocated-into-sql-datetime`
   (here since 2026-10-06) and `record-native-promise-decision-and-retire-promise-complete-rows` (RFC 0183

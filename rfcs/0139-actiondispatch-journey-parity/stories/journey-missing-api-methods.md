@@ -44,7 +44,7 @@ class that shares its last segment with its parent. `build-rails-file-structure-
 DROPS that file's member-order bucket for exactly that reason — the only such
 collision repo-wide — so `rails-file-structure-method-order` will not enforce
 where the new member sits. Place it as Rails does anyway; the missing gate is
-tracked by `journey-scanner-last-segment-collision-drops-order` (RFC 0025).
+tracked by `journey-scanner-last-segment-collision-drops-order` (RFC 0332).
 
 ## Acceptance criteria
 
