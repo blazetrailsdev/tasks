@@ -1,6 +1,6 @@
 ---
 title: "dalli: unskip large-multi-get and multi-key-lost-server integration tests"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11803
 claim: "2026-12-24T15:44:29Z"
 assignee: "dalli-port-large-multi-get-and-lost-server-integration-tests"
 blocked-by: null

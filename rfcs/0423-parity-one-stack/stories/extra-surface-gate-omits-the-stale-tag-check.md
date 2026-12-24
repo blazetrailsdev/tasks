@@ -1,7 +1,7 @@
 ---
 title: "parity:api:extra:gate does not run the STALE or REDUNDANT @noRailsEquivalent checks that CI runs"
-status: draft
-updated: 2026-08-31
+status: in-progress
+updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 70
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11805
+claim: "2026-12-24T16:04:31Z"
+assignee: "arm-throw-gate-reports-ok-on-stale-call-skeletons"
 blocked-by: null
 closed-reason: null
 ---

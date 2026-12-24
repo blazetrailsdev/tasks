@@ -1,7 +1,7 @@
 ---
 title: "test:compare --check passes when an enforced package collapses to 0 matched"
-status: draft
-updated: 2026-11-15
+status: claimed
+updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: ["activerecord"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T16:44:47Z"
+assignee: "body-pins-gate-flaps-on-activemodel-api-initialize"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "sync-stats: zero-parse guard for api_compare and isolated-step parse for test_compare"
-status: draft
-updated: 2026-08-17
+status: ready
+updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]

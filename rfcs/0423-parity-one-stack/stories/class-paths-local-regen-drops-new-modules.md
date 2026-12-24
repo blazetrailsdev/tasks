@@ -1,7 +1,7 @@
 ---
 title: "Local parity:class-paths regeneration drops a package's newly merged modules"
-status: draft
-updated: 2026-11-17
+status: claimed
+updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T16:44:47Z"
+assignee: "body-pins-gate-flaps-on-activemodel-api-initialize"
 blocked-by: null
 closed-reason: null
 ---

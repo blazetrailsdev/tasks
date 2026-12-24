@@ -1,6 +1,6 @@
 ---
 title: "Vendor rails-i18n 8.1.2 and create @blazetrails/trails-i18n with TrailsI18n.enabledModules"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup

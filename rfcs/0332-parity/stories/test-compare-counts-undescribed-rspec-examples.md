@@ -1,6 +1,6 @@
 ---
 title: "parity:test: count RSpec examples with no description (it { should ... })"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0332-parity"
 cluster: null

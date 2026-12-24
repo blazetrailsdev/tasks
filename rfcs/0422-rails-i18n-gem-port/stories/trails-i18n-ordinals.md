@@ -1,6 +1,6 @@
 ---
 title: "trails-i18n: port the French and Scottish Gaelic ordinals and ordinals_spec"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-specs

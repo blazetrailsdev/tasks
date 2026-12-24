@@ -1,6 +1,6 @@
 ---
 title: "Chat: db:seed runs in under 10 seconds, through boot time and per-class model shapes"
-status: claimed
+status: closed
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-24T15:47:18Z"
 assignee: "chat-seed-boot-and-model-shapes-under-ten-seconds"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the 10 s criterion cannot be met. A throwaway build with every boot lever on, including the compile and resolve caches ruled out with bootsnap, still took a median 13.0 s (15.0 s before, three interleaved seeds, 2026-12-24). The levers the ruling allows save about 0.3 s, and the time after boot has no hot spot to remove. The operator chose to close it on these numbers, which are recorded in the story."
 ---
 
 ## Context

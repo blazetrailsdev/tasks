@@ -1,7 +1,7 @@
 ---
 title: "parity:api:extra does not check rails-api.json for staleness, only ts-api.json"
-status: ready
-updated: 2026-07-30
+status: in-progress
+updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 packages: [scripts]
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: 8
-pr: null
-claim: null
-assignee: null
+pr: trails#11805
+claim: "2026-12-24T16:04:31Z"
+assignee: "arm-throw-gate-reports-ok-on-stale-call-skeletons"
 blocked-by: null
 closed-reason: null
 ---
