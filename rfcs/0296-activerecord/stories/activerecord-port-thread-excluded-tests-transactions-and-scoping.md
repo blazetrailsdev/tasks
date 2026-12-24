@@ -5,7 +5,7 @@ updated: 2026-09-30
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
-deps: ["drop-stale-deadlock-unported-file-exclusions"]
+deps: []
 deps-rfc: []
 est-loc: 550
 priority: null
