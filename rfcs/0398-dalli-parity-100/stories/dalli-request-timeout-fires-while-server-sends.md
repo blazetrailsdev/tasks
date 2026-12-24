@@ -1,5 +1,5 @@
 ---
-title: "dalli-request-timeout-fires-while-server-sends"
+title: "dalli: fail a request within socket_timeout while the server keeps sending"
 status: draft
 updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["dalli"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 150
 priority: null
 pr: null
 claim: null

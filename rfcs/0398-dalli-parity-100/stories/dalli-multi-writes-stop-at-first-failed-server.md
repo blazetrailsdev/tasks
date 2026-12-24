@@ -1,5 +1,5 @@
 ---
-title: "dalli-multi-writes-stop-at-first-failed-server"
+title: "dalli: a multi-key write stops at the first server that fails"
 status: draft
 updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["dalli"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
