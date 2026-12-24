@@ -2,7 +2,7 @@
 title: "globalid: URI::GID defines hash and eql? as URI::Generic does"
 status: ready
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0314-globalid"
 cluster: null
 packages: []
 deps: []
