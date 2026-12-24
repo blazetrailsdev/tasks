@@ -38,7 +38,8 @@ when it is unset (`packages/devise-i18n/lib/trailtie.ts`).
       gallery's own explanations stay in English.
 - [ ] devise-passwordless's strings are translated in the app, for the four languages it
       does not ship.
-- [ ] Missing general validation messages fall back to English. The page says why, and
-      links to rails-i18n's RFC.
+- [ ] General validation messages come from `@blazetrails/trails-i18n` (RFC 0422). If it
+      is published when this story starts, add it, and they are translated too. If not,
+      they fall back to English and the page says why.
 - [ ] A test fails when a Devise page or email in any of the five languages shows a
       missing translation.

@@ -34,6 +34,9 @@ related-rfcs:
   - "0386-devise-i18n-gem-port"
   - "0376-omniauth-gem-port"
   - "0419-devise-two-factor-gem-port"
+  - "0399-omniauth-openid-via-npm"
+  - "0422-rails-i18n-gem-port"
+  - "0262-campfire-port"
 ---
 
 <!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
@@ -53,7 +56,7 @@ browser tab, so the visitor follows the link as a real user would. To do that, p
 the `letter_opener` gem to `@blazetrails/letter-opener`, with the npm `open` package
 standing in for `launchy`. In the playground, the editor page opens the tab.
 
-The work is 21 stories, about 8,750 estimated lines. The first version covers the
+The work is 23 stories, about 9,550 estimated lines. The first version covers the
 plugins ported today. A two-factor page follows when RFC 0419 lands.
 
 ## Motivation
@@ -123,9 +126,11 @@ ported code:
 
 ### 3. Time and other devices
 
-Session timeout, password expiry (3 months), account expiry (90 days) and automatic
-unlock all wait for time to pass. The gallery keeps realistic settings and adds demo
-buttons that change the signed-in account's own data. Devise's code then does the rest.
+Session timeout, password expiry (3 months), account expiry (90 days) and automatic unlock
+all wait for time to pass. The gallery keeps realistic settings and adds demo buttons that
+change the signed-in account's own data. Devise's code then does the rest. The buttons'
+routes are not drawn in production, so copying the app does not copy a way to expire an
+account.
 
 | Button                    | What it changes                                                        | What Devise does next                    |
 | ------------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
@@ -153,9 +158,10 @@ SHA `f6a925b0232be166fabdb63e75509b03aa659c54`, MIT) to a new published package.
 221 lines of Ruby and two templates, with 70 upstream examples.
 
 - **Files:** `configuration.rb`, `delivery_method.rb`, `message.rb`, `railtie.rb`, the
-  `tmp:letter_opener` task, and the `default` and `light` templates.
+  `tmp:letter-opener` task, and the `default` and `light` templates.
 - **Name:** the delivery method is `letterOpener`. `addDeliveryMethod` builds an accessor
-  from the name (`letterOpenerSettings`), so it has to be an identifier.
+  from the name (`letterOpenerSettings`), so it has to be an identifier. The task and the
+  default directory, `tmp/letter-opener`, are names a user sees, so they are kebab-case.
 - **Templates:** compiled at build time by `trails-tsc-views build-templates`, since
   trails cannot evaluate a template string. `Message#template` therefore resolves a
   compiled template instead of reading the file.
@@ -180,7 +186,7 @@ A tab has no `file://` and no processes, so three pieces take the place of `open
    already swaps nodemailer's SMTP client for a shim. The same alias swaps `open` for
    one that posts the message's path to the editor page.
 2. **A URL for the message.** The runtime answers
-   `/preview/<tab>/tmp/letter_opener/…` from its virtual filesystem, so the message's
+   `/preview/<tab>/tmp/letter-opener/…` from its virtual filesystem, so the message's
    links to its text version and attachments work. The app's configuration is the same
    as on Node.
 3. **The editor page opens the tab.** It calls `window.open`. If the browser blocks
@@ -239,10 +245,10 @@ The switcher offers English, Spanish, French, German and Japanese. devise-i18n,
 devise-invitable and devise-security ship all five. devise-passwordless ships English
 only, so the app adds its few strings.
 
-- `config.i18n.availableLocales` lists the five, so the other locale files are not
-  loaded.
-- `config.i18n.fallbacks` is on. General validation messages come from rails-i18n,
-  which is not ported (RFC 0422 is a draft), so they stay in English.
+- `config.i18n.availableLocales` lists the five, so the other locale files are not loaded.
+- `config.i18n.fallbacks` is on. General validation messages come from rails-i18n, which
+  RFC 0422 is porting as `@blazetrails/trails-i18n`. They stay in English until the
+  gallery can add it.
 
 ### 9. Types
 
@@ -283,8 +289,11 @@ one for the plugin packages, and the gallery drops its workarounds when both lan
 
 ## Rollout
 
-Phase 2's first two stories can run alongside phase 1. The ★ stories are the smallest useful slice:
-sign up in the playground, watch the email open, and confirm the account.
+Phase 2's first two stories can run alongside phase 1. Phase 4's account pages wait for
+`playground-boots-devise`, because that is where the plan is most likely to change.
+
+The ★ stories are the smallest useful slice, 12 stories and about 5,500 lines: sign up in
+the playground, watch the email open, and confirm the account.
 
 | Phase | Story                                                | Scope                                                          | est-loc |
 | ----: | ---------------------------------------------------- | -------------------------------------------------------------- | ------: |
@@ -293,9 +302,11 @@ sign up in the playground, watch the email open, and confirm the account.
 |     1 | ★ `letter-opener-message-and-templates`              | `message.rb`, both templates, 33 examples                      |     650 |
 |     1 | ★ `letter-opener-delivery-method-and-trailtie`       | `delivery_method.rb`, trailtie, rake task, README, 37 examples |     650 |
 |     2 | ★ `playground-packages-per-starter`                  | A package list and lazy chunks per starter                     |     300 |
-|     2 | ★ `playground-seats-gem-engines`                     | Boot Action Mailer and the Devise engines in a tab             |     550 |
+|     2 | ★ `playground-seats-gem-engines`                     | Seat engines per starter, and boot Action Mailer               |     450 |
 |     2 | ★ `playground-opens-launched-urls`                   | npm `open` shim, message URL, new tab and notice               |     400 |
-|     3 | ★ `devise-gallery-app`                               | New app, gallery index, all plugins loaded, mail setup         |     550 |
+|     3 | ★ `devise-gallery-app`                               | New app, index, plugin page layout, mail setup                 |     600 |
+|     3 | ★ `devise-gallery-loads-every-plugin`                | All plugins installed together, with a first `User`            |     450 |
+|     3 | ★ `playground-boots-devise`                          | The first Devise app in a tab                                  |     400 |
 |     3 | ★ `devise-gallery-core-modules`                      | `User` with 9 Devise modules, and their time buttons           |     650 |
 |     4 | `devise-gallery-omniauth-developer`                  | `omniauthable` with the `developer` strategy                   |     300 |
 |     4 | `devise-gallery-passwordless`                        | `Member` with magic links                                      |     350 |
@@ -336,8 +347,8 @@ Dependencies outside this RFC:
 
 **Not yet checked.** This design comes from reading the code. No Devise app has been
 booted in a playground tab, and the five Devise packages have not been booted together.
-`devise-gallery-app` and `playground-seats-gem-engines` are early in the plan to find
-out. Any port bug they turn up is its own story in that package's RFC.
+`devise-gallery-loads-every-plugin` and `playground-boots-devise` are early in the plan to
+find out. Any port bug they turn up is its own story in that package's RFC.
 
 ## Open questions
 

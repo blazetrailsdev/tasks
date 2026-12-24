@@ -1,5 +1,5 @@
 ---
-title: "devise-gallery: the app, its layout, its index page and its mail setup"
+title: "devise-gallery: a new app with the index page, plugin page layout and letter_opener"
 status: draft
 updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
@@ -7,7 +7,7 @@ cluster: gallery
 packages: ["letter-opener"]
 deps: ["letter-opener-delivery-method-and-trailtie"]
 deps-rfc: []
-est-loc: 550
+est-loc: 600
 priority: null
 pr: null
 claim: null
@@ -18,35 +18,25 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 1, 2 and 4. Generate it with `trails new devise-gallery`, then
-`devise:install`, `devise-invitable:install`, `devise-security:install` and
-`devise:passwordless:install`. `examples/twitter-clone` is the nearest precedent for a
-Devise app, and `examples/chat` for one that runs in the playground.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 1 and 4. Generate the app
+with `trails new devise-gallery`. `examples/twitter-clone` is the nearest precedent for a
+Devise app, and `examples/chat` for one that runs in the playground. Outside its views,
+tests and Devise files, twitter-clone is about 900 lines, of which its own models and
+controllers are about a third. That is the basis for the estimate.
 
-This is the first app to load all five Devise packages together. Three of them patch Devise
-when they load.
+No Devise package is installed here. `devise-gallery-loads-every-plugin` does that.
 
 ## Acceptance criteria
 
-- [ ] `examples/devise-gallery` boots with `bin/trails server`, with all nine packages in
-      `package.json`.
+- [ ] `examples/devise-gallery` boots with `bin/trails server`.
 - [ ] The index lists every plugin in RFC § Design 1 with one line on what it adds, and
-      links to its page or says it is coming.
-- [ ] Each plugin page has the same parts: what the plugin adds, the flow to try, the demo
-      buttons, and the files to read. The layout is usable at phone width and in light and
-      dark.
-- [ ] The layout shows who is signed in for each scope, with a sign-out for each.
-- [ ] `config/initializers/devise.ts` sets `signOutAllScopes` to false and `mailer` to
-      `Devise::Passwordless::Mailer`.
-- [ ] Controllers outside the strict page override `isIgnorePasswordExpire` and
-      `isIgnoreParanoidVerificationCode`.
+      says which are still to come.
+- [ ] A shared layout gives each plugin page the same parts: what the plugin adds, the flow
+      to try, the demo buttons, and the files to read. It is usable at phone width and in
+      light and dark.
 - [ ] Development uses `letterOpener`. The test environment sets `LAUNCHY_DRY_RUN`, so no
       test opens a browser.
-- [ ] A README covers running it, what is where, and why there are four account types.
-- [ ] A test boots the app and loads every page. The new example is run by a CI job, and
-      `pnpm guards` passes.
-
-## Notes
-
-If the packages conflict when loaded together, file the bug in that package's RFC with the
-Ruby `file:line`. Do not work around it in the app without a story to remove the workaround.
+- [ ] A test helper reads the last message letter_opener wrote and returns its links. The
+      plugin stories use it.
+- [ ] A README covers running the app and what is where.
+- [ ] A test loads the index. The new example is run by a CI job, and `pnpm guards` passes.

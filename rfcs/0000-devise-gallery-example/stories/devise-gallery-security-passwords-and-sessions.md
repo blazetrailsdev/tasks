@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery
 packages: ["devise-security", "rails-email-validator"]
-deps: ["devise-gallery-app"]
+deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 600
 priority: null

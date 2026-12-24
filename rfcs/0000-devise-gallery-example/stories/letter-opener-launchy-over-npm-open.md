@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 4. letter_opener makes one call:
-`::Launchy.open("#{settings[:file_uri_scheme]}#{messages.first.filepath}")`
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 4. letter_opener makes one
+call: `::Launchy.open("#{settings[:file_uri_scheme]}#{messages.first.filepath}")`
 (`delivery_method.rb:26`). The first argument is a bare path by default, and may have a
 `file://` prefix. launchy's own `open` is `lib/launchy.rb:27-52`: it wraps any failure in
 `Launchy::Error`, or yields it when a block is given.

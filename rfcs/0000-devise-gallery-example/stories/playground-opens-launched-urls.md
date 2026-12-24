@@ -18,17 +18,17 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 5. The pieces to follow: the nodemailer alias in
-`packages/browser-runtime/vite.ts` (`resolve.alias`) with `lib/shims/smtp-connection.ts`;
-`handle` in `packages/browser-runtime/lib/main.ts:550`, which answers the preview's
-requests; and the message switch in `packages/website/playground/src/host/main.ts:1139`.
-Requests wait their turn in `serially`, so answer a message's URL before that queue,
-as module requests are.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 5. The pieces to follow:
+the nodemailer alias in `packages/browser-runtime/vite.ts` (`resolve.alias`) with
+`lib/shims/smtp-connection.ts`; `handle` in `packages/browser-runtime/lib/main.ts:550`,
+which answers the preview's requests; and the message switch in
+`packages/website/playground/src/host/main.ts:1139`. Requests wait their turn in
+`serially`, so answer a message's URL before that queue, as module requests are.
 
 ## Acceptance criteria
 
-- [ ] In the playground, `Launchy.open(path)` for a file under `/tmp/letter_opener/` opens
-      `/preview/<tab>/tmp/letter_opener/…` in a new tab.
+- [ ] In the playground, `Launchy.open(path)` for a file under `/tmp/letter-opener/` opens
+      `/preview/<tab>/tmp/letter-opener/…` in a new tab.
 - [ ] That URL serves the message, its text version and its attachments with the right
       content types. No other path in the virtual filesystem is served, and `..` cannot
       reach one.

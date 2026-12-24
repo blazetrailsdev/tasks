@@ -18,9 +18,10 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 6. `packages/browser-runtime/lib/package-names.ts` has `PACKAGE_NAMES` and
-`CHAT_PACKAGE_NAMES`. `trailsPackageUrls` in `packages/browser-runtime/vite.ts` resolves the
-second against `examples/chat` and collects `chatOnly` chunks, which `offlinePrecache`
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 6.
+`packages/browser-runtime/lib/package-names.ts` has `PACKAGE_NAMES` and
+`CHAT_PACKAGE_NAMES`. `trailsPackageUrls` in `packages/browser-runtime/vite.ts` resolves
+the second against `examples/chat` and collects `chatOnly` chunks, which `offlinePrecache`
 leaves out. `STARTER_SOURCES` in `packages/website/playground/vite.config.ts` names the
 output chunks, and `scripts/declarations.ts` builds the type checker's declarations from
 `PACKAGE_NAMES` alone.

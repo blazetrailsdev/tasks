@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery
 packages: ["devise-invitable"]
-deps: ["devise-gallery-app"]
+deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -28,7 +28,8 @@ invitation views are `packages/devise-invitable/app/views/devise/invitations`.
 - [ ] The page lists sent invitations as pending, accepted or expired, with a resend.
 - [ ] `invitationLimit` is set, the remaining count is shown, and inviting past it is
       refused with the gem's message.
-- [ ] The invited person can decline from the page the message links to, which removes the invitation.
+- [ ] The invited person can decline from the page the message links to, which removes the
+      invitation.
 - [ ] A demo button ages an invitation past `inviteFor`, and its link is then refused.
 - [ ] Accepting while signed in as the person who invited explains what happened, since
       both share one browser session.

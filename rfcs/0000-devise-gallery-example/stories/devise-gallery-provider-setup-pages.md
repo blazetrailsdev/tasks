@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth-oauth2", "omniauth-openid"]
-deps: ["devise-gallery-app"]
+deps: ["devise-gallery-loads-every-plugin"]
 deps-rfc: []
 est-loc: 150
 priority: null

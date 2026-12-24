@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth", "omniauth-rails-csrf-protection"]
-deps: ["devise-gallery-core-modules"]
+deps: ["devise-gallery-core-modules", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 300
 priority: null

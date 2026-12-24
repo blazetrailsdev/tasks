@@ -36,6 +36,7 @@ Ruby apps get from EasyCaptcha. That gem is not ported.
       pass it on. The next page asks for it, and the right code lets the visitor continue.
 - [ ] Wrong codes are counted, and the page shows that a new code replaces the old one
       after the configured number of attempts.
-- [ ] The page says security answers are stored in plain text by the gem.
+- [ ] The code is shown only by a demo action, which is not drawn in production. The page
+      says security answers are stored in plain text by the gem.
 - [ ] Integration tests cover a wrong answer, a wrong captcha, a right pair, and the code
       flow.

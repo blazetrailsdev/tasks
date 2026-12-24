@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery
 packages: ["devise"]
-deps: ["devise-gallery-app"]
+deps: ["devise-gallery-loads-every-plugin"]
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -18,9 +18,10 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 2 and 3. `User` has every Devise module; `omniauthable` is added by
-`devise-gallery-omniauth-developer`. `examples/twitter-clone` has working views, a
-migration and tests for the same modules.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 2 and 3.
+`devise-gallery-loads-every-plugin` adds `User` with three modules. This adds the rest;
+`omniauthable` is added by `devise-gallery-omniauth-developer`. `examples/twitter-clone`
+has working views, a migration and tests for the same modules.
 
 The timeout hook is `packages/devise/lib/hooks/timeoutable.ts`: it writes
 `last_request_at` before the action runs, and skips a remembered session.
@@ -38,6 +39,7 @@ The timeout hook is `packages/devise/lib/hooks/timeoutable.ts`: it writes
       while signed out, for the account just locked, and for no other.
 - [ ] The page shows the `trackable` columns for the signed-in account.
 - [ ] Demo actions live in `app/controllers/demo/`, accept only POST, and change only the
-      visitor's own account.
+      visitor's own account. Their routes are not drawn in production, and a test covers
+      that.
 - [ ] An integration test covers each flow by reading the message letter_opener wrote and
       following its link.

@@ -24,10 +24,10 @@ closed-reason: null
 
 ## Context
 
-RFC § Design 9. Until this lands the gallery follows `examples/twitter-clone`:
-`trails build --no-check`, and `declare` lines for what Devise adds. The playground checks an
-open app with its own scope rules (`packages/website/playground/src/host/type-check.ts`),
-and learns route helpers from the running app through the `booted` message.
+RFC § Design 9. Until this lands the gallery follows `examples/twitter-clone`: `trails
+build --no-check`, and `declare` lines for what Devise adds. The playground checks an open
+app with its own scope rules (`packages/website/playground/src/host/type-check.ts`), and
+learns route helpers from the running app through the `booted` message.
 
 ## Acceptance criteria
 

@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery-playground
 packages: ["website", "browser-runtime"]
-deps: ["playground-opens-launched-urls", "devise-gallery-core-modules"]
+deps: ["playground-opens-launched-urls", "devise-gallery-core-modules", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 450
 priority: null
@@ -18,12 +18,13 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 5 and 6. A starter needs an entry in each of: `EXAMPLES`
-(`packages/website/playground/src/host/examples.ts`), `EXAMPLES` in `src/host/templates.ts`,
-`STARTERS` in `scripts/images.ts`, and `STARTER_SOURCES` in `vite.config.ts`. In
-`scripts/images.ts` the `playground` flag also runs chat's Vite build and reads
-`storage/files`. Chat's `config/environments/playground.ts` and `config/database.ts` are the
-precedent for the app's side.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 5 and 6. A starter needs
+an entry in each of: `EXAMPLES` (`packages/website/playground/src/host/examples.ts`),
+`EXAMPLES` in `src/host/templates.ts`, `STARTERS` in `scripts/images.ts`, and
+`STARTER_SOURCES` in `vite.config.ts`. In `scripts/images.ts` the `playground` flag also
+runs chat's Vite build and reads `storage/files`. Chat's
+`config/environments/playground.ts` and `config/database.ts` are the precedent for the
+app's side.
 
 ## Acceptance criteria
 

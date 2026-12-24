@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 4. `lib/letter_opener/message.rb` (139 lines),
-`templates/default.html.erb` (138) and `templates/light.html.erb` (11), with
-`spec/letter_opener/message_spec.rb` (33 examples).
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 4.
+`lib/letter_opener/message.rb` (139 lines), `templates/default.html.erb` (138) and
+`templates/light.html.erb` (11), with `spec/letter_opener/message_spec.rb` (33 examples).
 
 `render` evaluates the template with `ERB.new(template).result(binding)`. trails compiles
 templates at build time: `packages/ruby-compat/lib/tse.ts` explains `TSE`, and
