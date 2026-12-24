@@ -5,7 +5,11 @@ updated: 2026-12-23
 rfc: "0000-strong-migrations-gem-port"
 cluster: strong-migrations-app
 packages: ["strong-migrations"]
-deps: ["strong-migrations-alphabetize-schema-and-trailtie"]
+deps:
+  [
+    "strong-migrations-alphabetize-schema-and-trailtie",
+    "strong-migrations-checks-indexes-removals-and-renames",
+  ]
 deps-rfc: []
 est-loc: 280
 priority: null

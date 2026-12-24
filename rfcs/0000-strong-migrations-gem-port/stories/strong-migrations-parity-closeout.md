@@ -32,6 +32,6 @@ a bad and a good example.
 
 - [ ] `pnpm parity:api --package strong-migrations` is 100% with one scoped skip and no baseline rows; `pnpm parity:test` matches all 239 tests.
 - [ ] 205 tests run on PostgreSQL and 117 on MariaDB; the 23 that need Active Record 8.2 skip on both.
-- [ ] The list of messages with no sample case holds only `lockOption`, which is type-checked but cannot be reached before Active Record 8.2.
+- [ ] The list of messages with no sample case is empty: 16 samples type-check and run, and `lockOption` is the only type-check-only case.
 - [ ] The suite passes once against `mysql:8`, run by hand, with the totals in the PR body.
 - [ ] The README covers each check in trails code, `safetyAssured`, `startAfter`, custom checks, the SQLite warning, and importing the package from `config/database.ts` for the `ar` command. Its code blocks are type-checked.

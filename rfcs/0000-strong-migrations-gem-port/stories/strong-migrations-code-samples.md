@@ -31,4 +31,5 @@ Precedent for type-checking code out of prose: `scripts/guides-typecheck/check.t
 - [ ] A shared test helper takes a migration that must be stopped, cuts the code out of the error (which may have text after the code), adds imports and models, type-checks it, loads it from a temporary file and runs it with every check on.
 - [ ] Each message with code must have a case in that helper's table. Messages with no case yet are listed, and a test fails if the list names one that has a case.
 - [ ] The helper replaces the literal `"..."` default of `addColumnDefaultCallable` with the failing migration's own.
-- [ ] A deliberately broken sample makes the helper fail.
+- [ ] The helper also has a type-check-only mode, which builds the sample from the template and `commandStr` without a failing migration. `lockOption` is its one case, and a wrong option in it fails.
+- [ ] The helper's own tests stop their migrations with a custom check, since no built-in check is ported yet. A deliberately broken sample makes it fail.

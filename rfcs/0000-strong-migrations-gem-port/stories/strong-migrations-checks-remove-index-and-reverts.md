@@ -10,6 +10,9 @@ deps:
     "strong-migrations-mysql-and-mariadb-adapters",
     "migration-forwarders-for-strong-migrations",
     "migration-option-types-for-strong-migrations",
+    "strong-migrations-checks-constraints-and-null",
+    "strong-migrations-checks-add-column-and-default",
+    "strong-migrations-checks-references-and-foreign-keys",
   ]
 deps-rfc: []
 est-loc: 620
@@ -25,6 +28,9 @@ blocked-by: null
 Upstream: `check_remove_index` (`checks.rb:459-480`), `check_rename_schema` and
 `check_rename_enum_value` (`:486-496`), `version_safe?` and `safe?`
 (`checker.rb:152-158`, `:219-221`), and `revert` (`migration.rb`). Upstream paths are in `vendor/strong-migrations/v3.0.0/`.
+
+`start_after_test.rb` needs `checkChangeColumnNull`, and the `check_down` and `revert` cases
+reuse `AddColumnDefault` and `AddReferenceNoIndex`, so this follows those three stories.
 
 Probed: running `change` downwards sends each statement through the hook twice, first
 with `isReverting()` true and then as the inverse.

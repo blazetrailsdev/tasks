@@ -29,6 +29,7 @@ how to port it. The `safe_by_default` arm is added by
 ## Acceptance criteria
 
 - [ ] The checks above are ported with Ruby's branches and order.
-- [ ] Ported tests: `add_index_test.rb` without its `auto_analyze` and `remove_invalid_indexes` cases (18 of 22), `remove_column_test.rb` (7), and from `misc_test.rb`: `execute_arbitrary_sql`, `rename_column`, `rename_table`, `create_table_force`, `create_join_table`, `create_join_table_force` (6).
+- [ ] Ported tests: `add_index_test.rb` without its `auto_analyze` and `remove_invalid_indexes` cases (18 of 22), `remove_column_test.rb` (7), and from `misc_test.rb`: `execute_arbitrary_sql`, `rename_column`, `rename_table`, `create_table_force`, `create_join_table`, `create_join_table_force`, `target_version_outside_developer_env`, `unsupported_adapter` (8).
+- [ ] `createTable` with `force: true` is stopped in a migration and runs in `Schema.define` and in a `Schema.get(8.1)` class.
 - [ ] The samples for `addIndex` and `removeColumn` pass the type-check-and-run test.
 - [ ] On PostgreSQL, each of: index without `concurrently`, removed column, renamed column, renamed table is stopped, and passes inside `safetyAssured`.

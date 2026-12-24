@@ -5,7 +5,12 @@ updated: 2026-12-23
 rfc: "0000-strong-migrations-gem-port"
 cluster: strong-migrations-timeouts
 packages: ["strong-migrations"]
-deps: ["strong-migrations-mysql-and-mariadb-adapters", "migration-forwarders-for-strong-migrations"]
+deps:
+  [
+    "strong-migrations-mysql-and-mariadb-adapters",
+    "migration-forwarders-for-strong-migrations",
+    "pg-error-classes-for-strong-migrations",
+  ]
 deps-rfc: []
 est-loc: 680
 priority: null

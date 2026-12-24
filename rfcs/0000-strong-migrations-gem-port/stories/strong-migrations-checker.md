@@ -36,13 +36,13 @@ on for every later migration.
 ## Acceptance criteria
 
 - [ ] `Checker.safe` is isolated per async block with `fork`, with the receipt in RFC § Design 4.
-- [ ] A test runs two overlapping `safetyAssured` blocks beside an unsafe statement: the statement is stopped, and `Checker.safe` is off afterwards. It fails with a class variable.
+- [ ] A test runs two overlapping `safetyAssured` blocks beside a statement that a custom check stops: it is still stopped, and `Checker.safe` is off afterwards. It fails with a class variable.
 - [ ] A custom check added with `addCheck` can be sync or async, sees the migration as `this`, and stops it with `stopBang`.
 - [ ] A statement inside `reversible`, `revert`, `transaction` and `execute` reaches the checks; a statement on the connection does not.
 - [ ] A block passed to `createTable` is not seen as an argument; a function default passed to `changeColumnNull` is.
-- [ ] Loading a schema runs no checks, tested for `Schema.define` and for a `Schema.get(8.1)` class, each with a `force: true` table.
+- [ ] Loading a schema runs no checks, tested for `Schema.define` and for a `Schema.get(8.1)` class with a custom check that stops the same statement in an ordinary migration.
 - [ ] `SAFETY_ASSURED=1` in the environment turns the checks off.
 - [ ] The unsupported-adapter warning names `StrongMigrations.skipDatabase("primary")` (RFC § Design 3).
 - [ ] `safetyAssured` and `stopBang` are typed on `Migration` by declaration merging.
-- [ ] Ported: `custom`, `unsupported_version`, `target_version_outside_developer_env` and `unsupported_adapter` from `test/misc_test.rb` (4).
+- [ ] Ported: `custom` and `unsupported_version` from `test/misc_test.rb` (2). `target_version_outside_developer_env` and `unsupported_adapter` need `checkExecute` and `checkCreateTable`, so `strong-migrations-checks-indexes-removals-and-renames` ports them.
 - [ ] A trails test on SQLite prints the "Unsupported adapter: SQLite" warning and still runs a custom check.

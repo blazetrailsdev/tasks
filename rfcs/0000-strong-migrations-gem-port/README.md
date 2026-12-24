@@ -148,8 +148,8 @@ that file. The README says so.
 
 ### 3. The messages: same words, TypeScript code
 
-Of the 37 messages (`lib/strong_migrations/error_messages.rb`), 16 contain migration
-classes, one contains a config line, and 20 are words only.
+Of the 37 messages (`lib/strong_migrations/error_messages.rb`), 17 contain migration
+classes, one contains a config line, and 19 are words only.
 
 **The rule.** Whatever the reader would type or paste is trails code. Every other word
 is Ruby's, byte for byte. This is the same call trails already made for the dumped
@@ -218,7 +218,7 @@ migrations are TypeScript", holding the table above (Open question 2).
    itself stopped fails the test. The test adds the imports and models a real app would
    have, and swaps the literal `"..."` in `addColumnDefaultCallable` for the failing
    migration's own default. `lockOption` cannot be reached before Active Record
-   8.2, so its sample is type-checked only.
+   8.2, so its sample is built from the template and `commandStr`, and only type-checked.
 
 **Type-checking already found gaps.** A hand-written copy of the samples was compiled
 against trails' types:
@@ -452,8 +452,8 @@ safely. The port prints the same steps.
   (`WrappedConnection#send`) and no baseline rows.
 - `pnpm parity:test` matches all 239 tests. On trails' lanes, 205 run on PostgreSQL and 117
   on MariaDB, the same as in Ruby.
-- All 16 migration samples type-check, and every one except `lockOption` also runs with the
-  checks on.
+- All 17 migration samples type-check, and 16 also run with the checks on; `lockOption`
+  cannot run before Active Record 8.2.
 - The overlapping-`safetyAssured` test fails if the flag is made a class variable.
 
 ## Open questions
@@ -465,7 +465,7 @@ safely. The port prints the same steps.
    `--database=postgresql` or `mysql` would avoid that, and is worth asking again once the
    port has been used.
 2. **Is the message rule in § 3 right?** "Same words, trails code" departs from "same
-   message string" for 16 samples, one config line and the names inside sentences.
+   message string" for 17 samples, one config line and the names inside sentences.
    **Recommendation: yes**, recorded once in the package's `CLAUDE.md`.
 3. **Is a hand-run enough for MySQL?** **Recommendation: yes.** Five short methods are
    MySQL only, and they also get tests with a stand-in connection. The alternative is a

@@ -5,7 +5,7 @@ updated: 2026-12-23
 rfc: "0000-strong-migrations-gem-port"
 cluster: strong-migrations-app
 packages: ["strong-migrations"]
-deps: ["strong-migrations-checker"]
+deps: ["strong-migrations-checker", "strong-migrations-checks-indexes-removals-and-renames"]
 deps-rfc: []
 est-loc: 220
 priority: null

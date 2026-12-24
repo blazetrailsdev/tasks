@@ -17,8 +17,8 @@ blocked-by: null
 
 ## Context
 
-RFC § Design 3. Upstream: `lib/strong_migrations/error_messages.rb` (368 lines): 16
-messages hold migration classes, one (`change_column_default`) a config line, and 20 are
+RFC § Design 3. Upstream: `lib/strong_migrations/error_messages.rb` (368 lines): 17
+messages hold migration classes, one (`change_column_default`) a config line, and 19 are
 words only. Upstream paths are in `vendor/strong-migrations/v3.0.0/`.
 
 The class shape to print is the one the trails generator writes:
