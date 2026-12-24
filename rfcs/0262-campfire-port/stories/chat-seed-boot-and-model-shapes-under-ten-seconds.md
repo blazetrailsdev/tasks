@@ -65,6 +65,26 @@ is a boot cache, and bootsnap is ruled "permanent: not ported" (`packages/trailt
   which is within the noise.
 - `--no-lazy-feedback-allocation`, `--max-lazy` and `--single-threaded-gc` did not help (one run each).
 
+### Second measurement on 2026-12-24: the target is out of reach
+
+Same box and Node version, `main` at trails `0e137c6d5e`. The operator chose to close the story on
+these numbers.
+
+- Ceiling: a throwaway build with Node's compile cache, a resolve cache answering nearly every
+  ESM resolve, no cloud SDKs loaded, and the `dist` change below. Three interleaved full seeds,
+  before and after: 15.45 / 14.27 / 14.98 s and 14.26 / 12.44 / 12.97 s, median 15.0 s and 13.0 s.
+  Boot alone was 2.3 to 2.8 s with it.
+- The levers the bootsnap ruling allows save about 0.3 s: `bin/trails runner null`, median of six
+  interleaved pairs, 4.50 s and 4.16 s with both of these on:
+  - Active Storage loads no cloud SDK (`activestorage-boot-loads-only-configured-services`).
+  - A `{"type":"module"}` `package.json` in the `dist` of 89 packages. Node 26 parses the nearest
+    `package.json`'s whole `exports` map again on every ESM resolve to a `.js` file (`getPackageScopeConfig`
+    in `internal/modules/package_json_reader`), and a boot makes about 16,300 resolves. Packages
+    that import themselves by name (`tzinfo`, `activestorage` and others) break under it, and its
+    effect on bundlers' `sideEffects` handling was not checked.
+- After boot a CPU profile holds 10.9 s of main-thread time. SQLite (step and prepare) is about
+  1.3 s and image variants about 0.7 s. No other function has more than 2% of it as self time.
+
 ## Acceptance criteria
 
 - [ ] `bin/trails db:seed` in `examples/chat` on a freshly loaded development schema finishes
