@@ -37,7 +37,7 @@ loaded schema (Node 26.13.0, shared 24-thread box, each pair started at a load u
   each model class and each relation class having its own hidden class, read on the class side
   (`packages/activerecord/lib/model-schema.ts`, `packages/activesupport/lib/class-attribute.ts`)
   and on the relation value readers (`packages/activerecord/lib/relation/query-methods.ts`).
-- About 53,000 JS calls per message remain. `AttributeSet#[]`
+- About 54,200 JS calls per message remain (54,658 before that work). `AttributeSet#[]`
   (`packages/activemodel/lib/attribute-set.ts`, Rails
   `vendor/rails/v8.1.4.1/activemodel/lib/active_model/attribute_set.rb:15-17`) makes 320 of them.
 - `Relation#clone` copies about 25 fields through `rbObjClone`
