@@ -141,6 +141,42 @@ describe("syncing main beside another git process", () => {
   }, 60_000);
 });
 
+describe("ingest --to", () => {
+  it("refuses a commit ahead of the checkout, so a later ingest still creates its stories", async () => {
+    const seed = git(dir, ["rev-parse", "HEAD"]);
+    expect((await run(["ingest"])).code).toBe(0);
+
+    const other = join(tmp, "clone");
+    git(tmp, ["clone", "-q", origin, other]);
+    mkdirSync(join(other, "rfcs", "0001-a", "stories"));
+    writeFileSync(
+      join(other, "rfcs", "0001-a", "stories", "story-one.md"),
+      "---\ntitle: One\nstatus: ready\nrfc: 0001-a\n---\n\nBody.\n",
+    );
+    git(other, ["add", "-A"]);
+    git(other, ["-c", "user.name=o", "-c", "user.email=o@x", "commit", "-q", "-m", "story"]);
+    git(other, ["push", "-q", "origin", "main"]);
+    git(dir, ["fetch", "-q", "origin"]);
+    const ahead = git(dir, ["rev-parse", "origin/main"]);
+
+    const refused = await run(["ingest", "--to", ahead]);
+    expect(refused.code).toBe(1);
+    expect(refused.stderr).toContain(ahead);
+    expect(refused.stderr).toContain(seed);
+    expect(refused.stderr).toContain("without --to");
+
+    // The range it prints starts at the stored watermark.
+    const later = await run(["ingest"]);
+    expect(later.stdout).toContain(`ingest ${seed.slice(0, 9)}..${ahead.slice(0, 9)}: 1 created`);
+  }, 60_000);
+
+  it("stores the sha of a ref, not its name", async () => {
+    expect((await run(["ingest", "--to", "HEAD"])).code).toBe(0);
+    const later = await run(["ingest"]);
+    expect(later.stdout).toContain(`ingest ${git(dir, ["rev-parse", "HEAD"]).slice(0, 9)}..`);
+  }, 60_000);
+});
+
 describe("syncing main after a rebase died holding an autostash", () => {
   const state = (): string => join(dir, ".git", "rebase-merge");
   const autostash = (): string => join(state(), "autostash");

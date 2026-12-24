@@ -92,6 +92,7 @@ Mutate:
 
 Sync:
   ingest [--to SHA]                git -> DB (markdown-owned fields); --to skips the pull of origin/main
+                                   and refuses a commit the checkout does not have
   export [--no-commit]             DB -> git (DB-owned fields)
   reindex                          republish index.json / events.json
   where                            print resolved paths
