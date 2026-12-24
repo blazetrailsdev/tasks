@@ -119,7 +119,11 @@ export function currentBranch(dir: string): string | null {
 
 /** Current HEAD of the tasks checkout — the ingest watermark. */
 export function headSha(tasksDir = resolveTasksDir()): string {
-  return execFileSync("git", ["rev-parse", "HEAD"], {
+  return commitSha(tasksDir, "HEAD");
+}
+
+export function commitSha(tasksDir: string, rev: string): string {
+  return execFileSync("git", ["rev-parse", "--verify", `${rev}^{commit}`], {
     cwd: tasksDir,
     encoding: "utf8",
   }).trim();

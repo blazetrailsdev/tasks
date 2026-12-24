@@ -42,7 +42,7 @@ import {
   StoryPath,
   StoryRfcDep,
 } from "./models/index.js";
-import { currentBranch, headSha, mainWorktree } from "./db-path.js";
+import { commitSha, currentBranch, headSha, mainWorktree } from "./db-path.js";
 import { rebaseOntoOriginMain } from "./sync.js";
 import { closeRfcIfComplete, withDeferredAutoClose } from "./rfc-close.js";
 // @ts-expect-error — ported JS module, no type declarations
@@ -232,7 +232,19 @@ export async function ingest(opts: { tasksDir?: string; to?: string } = {}): Pro
     throw new VerbExit(1);
   }
   if (!opts.to) syncMain(tasksDir);
-  const to = opts.to ?? headSha(tasksDir);
+  const head = headSha(tasksDir);
+  // Files are read from the working tree, so a commit it does not contain names
+  // stories that are not on disk: they would be skipped, and the watermark
+  // would still move past them.
+  if (opts.to && !isAncestor(tasksDir, opts.to)) {
+    console.error(
+      `error: ${opts.to} is not in the history of ${tasksDir}, which is at ${head} — refusing to ingest.\n` +
+        `  Update the checkout, or run \`tasks ingest\` without --to.`,
+    );
+    throw new VerbExit(1);
+  }
+  // A stored ref name would move with the checkout, so the watermark is a sha.
+  const to = opts.to ? commitSha(tasksDir, opts.to) : head;
 
   // A stored watermark that is no longer an ancestor of HEAD was rewritten out
   // of history — by a rebase, an autostash pull, or a force-push. Diffing from
