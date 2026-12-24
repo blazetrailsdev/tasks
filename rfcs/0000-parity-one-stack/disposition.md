@@ -335,6 +335,8 @@ Run these once the RFC has its number and has been ingested; `<rfc>` is its full
    tasks set-deps detect-dead-rails-name-duplicate-shims --add stats-feed-pinned-to-the-parsers-trailmap-runs
    tasks set-deps detect-ported-adapter-overrides-never-wired-to-the-class --add stats-feed-pinned-to-the-parsers-trailmap-runs
    tasks set-deps trails-sync-stats-copy-is-dormant --add stats-feed-pinned-to-the-parsers-trailmap-runs
+   tasks set-deps parity-stats-api-misplaced-new-format --add stats-feed-pinned-to-the-parsers-trailmap-runs
+   tasks set-deps sync-stats-compare-parse-hygiene --add stats-feed-pinned-to-the-parsers-trailmap-runs
    tasks set-deps parity-explain-absorbs-rails-find --remove parity-check-cli-beside-the-old-bin
    ```
 
