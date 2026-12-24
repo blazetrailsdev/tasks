@@ -5,7 +5,8 @@ updated: 2026-08-17
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
-deps: []
+deps:
+  - stats-feed-pinned-to-the-parsers-trailmap-runs
 deps-rfc: []
 est-loc: 250
 priority: null
