@@ -7,7 +7,7 @@ cluster: two-factor-framework
 packages: ["parity"]
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 180
 priority: null
 pr: null
 claim: null
@@ -18,13 +18,18 @@ blocked-by: null
 ## Context
 
 Part of the smallest useful slice (RFC § Rollout). RFC § Design 10. Of
-devise-two-factor's 28 examples, 25 are in
-`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/spec_helpers/*_shared_examples.rb`.
-`parity:test` already follows `it_behaves_like` to a shared body
-(`packages/parity/lib/test-compare/extract-ruby-tests.rb`, `define_shared_example` and
-`materialize_shared_example`), but it scans only files that match its test globs under
-`testPath` and `extraTestPaths`, such as `*_spec.rb`. Without this change, `parity:test`
-would not see those 25.
+devise-two-factor's 29 examples, 26 are in
+`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/spec_helpers/*_shared_examples.rb`,
+and `parity:test` credits none of them to the specs that use them. Three things in
+`packages/parity/lib/test-compare/extract-ruby-tests.rb` stand in the way:
+
+- **Files.** It reads only files that match its test globs, such as `*_spec.rb`, under
+  `testPath` and `extraTestPaths`.
+- **The receiver.** It knows `shared_examples` and `shared_examples_for` only when they
+  are called bare (`:393`). Upstream writes `RSpec.shared_examples '...'`, so nothing is
+  registered and the examples count where they are defined.
+- **Order.** A definition must be read before its caller. Only paths containing
+  `/shared/` go first.
 
 RFC 0407's `flipper-shared-adapter-tests` has the same need: flipper ships
 `lib/flipper/spec/shared_adapter_specs.rb`. If that story has landed a fix, close
@@ -38,5 +43,12 @@ this one as a duplicate.
       `describe`.
 - [ ] A TS test file that calls an imported function which opens a `describe` is
       credited the same way.
-- [ ] A parity unit test covers each point, and no other package's `parity:test`
-      count changes.
+- [ ] `RSpec.shared_examples` and `RSpec.shared_examples_for` register like the bare
+      forms.
+- [ ] Definition files are read before the specs that use them, whatever their folder.
+- [ ] Run over the real gem, the authenticatable spec is credited with 17 examples and the
+      backupable spec with 12, and `spec_helpers/` with none.
+- [ ] A parity unit test covers each point.
+- [ ] Every package's `parity:test` count is compared before and after. Other vendored
+      gems use the receiver form (hashie and rack-protection among them), so some counts
+      may change. The PR body lists each change and why the new count is right.

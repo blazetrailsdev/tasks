@@ -24,7 +24,8 @@ RFC § Design 7.
   `:34-50`
 - `lib/devise_two_factor/strategies/two_factor_backupable.rb` (27)
 - `lib/devise_two_factor/spec_helpers/two_factor_backupable_shared_examples.rb`
-  (117) and `spec/devise/models/two_factor_backupable_spec.rb` (32): 11 examples
+  (117) and `spec/devise/models/two_factor_backupable_spec.rb` (32): 12 examples,
+  one of which, `raises a meaningful error`, RSpec never runs
 
 A prototype saved an array changed in place on SQLite, PostgreSQL and MariaDB. Both
 column types compare with the raw database value
@@ -47,7 +48,14 @@ column types compare with the raw database value
 - [ ] Signing in through a request: a valid backup code with the right password works
       once; a used, wrong, empty or missing code, an array, and a valid code with a
       wrong password are all refused.
-- [ ] Both strategies together: a TOTP code and a backup code each sign in, and a
-      failed attempt with Lockable counts twice, as upstream does.
+- [ ] The test app's Warden block gains
+      `manager.defaultStrategies({ scope: "user" }).unshift("twoFactorBackupable")` after
+      the line for `twoFactorAuthenticatable`, as upstream's README describes. The order is
+      then `twoFactorBackupable`, `twoFactorAuthenticatable`, and a test checks it.
+- [ ] In that order, a TOTP code and a backup code each sign in. With Lockable, a failed
+      attempt counts twice. A TOTP sign-in counts one failure on the way, then resets the
+      count, so a user one failure short of the limit is locked out by a valid TOTP code. The
+      README says so.
 - [ ] The shared examples are exported from `spec-helpers`.
-- [ ] All 11 examples pass under their upstream names.
+- [ ] All 12 examples pass under their upstream names. `raises a meaningful error` runs
+      without its `unless:` filter.

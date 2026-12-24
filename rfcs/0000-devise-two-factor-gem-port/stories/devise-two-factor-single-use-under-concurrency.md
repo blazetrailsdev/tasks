@@ -18,14 +18,11 @@ blocked-by: null
 ## Context
 
 RFC § Design 5 and Open question 1. **Start only once the operator has answered the
-question with "lock".** If the answer is "match upstream", close this story.
+question with "yes".** If the answer is "no", close this story.
 
-`consume_otp!`
+The code to protect is `consumeOtpBang`
 (`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_authenticatable.rb:75-86`)
-and `invalidate_otp_backup_code!` (`two_factor_backupable.rb:34-50`) read, check and
-save without a lock. In a trails prototype, two concurrent find-and-validate calls with
-one code were both accepted 50 times out of 50, and 0 of 10 inside `withLock`. Both
-callers shared a connection in that run, so the row lock itself is unproven.
+and `invalidateOtpBackupCodeBang` (`two_factor_backupable.rb:34-50`).
 
 `withLock` is at `packages/activerecord/lib/locking/pessimistic.ts:31`. It reloads the
 record, and raises if the record has unsaved changes. trails opens SQLite transactions as
@@ -44,4 +41,3 @@ record, and raises if the record has unsaved changes. trails opens SQLite transa
 - [ ] A record with unsaved changes gets a clear answer, tested: no code is accepted
       without being recorded as used.
 - [ ] The deviation carries its receipt at the call site.
-- [ ] A report for upstream is drafted for the operator. The worker does not send it.

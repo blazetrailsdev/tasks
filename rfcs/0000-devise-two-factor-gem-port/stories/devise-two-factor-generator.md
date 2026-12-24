@@ -33,7 +33,8 @@ contents trails writes are at `packages/devise/lib/generators/devise/orm-helpers
 - [ ] `trails generate devise-two-factor User` creates the migration with
       `otp_secret:string`, `consumed_timestep:integer` and
       `otp_required_for_login:boolean`.
-- [ ] It adds the Warden block to `config/initializers/devise.ts`, for the right scope.
+- [ ] It adds the Warden block to `config/initializers/devise.ts`, for the right scope. The
+      block is the same as the one in `devise-two-factor-test-app`.
 - [ ] It adds `twoFactorAuthenticatable` to the model and removes
       `databaseAuthenticatable`. The result type-checks and its `devise()` call has no
       stray comma.

@@ -43,13 +43,13 @@ Port two gems to two new published packages:
   password.
 
 Both were the latest release on 2026-12-23. The target is 100% on `parity:api`
-and all 119 upstream examples (91 and 28). The work is 15 stories, about 5,120
+and all 120 upstream examples (91 and 29). The work is 15 stories, about 5,180
 estimated lines.
 
 This is authentication code, and upstream's own tests do not cover sign-in: they
 have no example for either Warden strategy, for encryption, or for a real
-database. The port adds those tests. Two things need the operator: whether to
-close a race that lets one code sign in twice (Open question 1), and how loudly
+database. The port adds those tests. Two things need the operator: whether to lock
+the user's row while a code is checked (Open question 1), and how loudly
 to report a setup that turns two-factor off (Open question 2).
 
 ## Motivation
@@ -67,13 +67,15 @@ to report a setup that turns two-factor off (Open question 2).
 | rotp `lib/` and `bin/`              |        538 |       91 |
 | devise-two-factor `lib/`            |        622 |        — |
 | — authenticatable spec and examples |        197 |       17 |
-| — backupable spec and examples      |        149 |       11 |
+| — backupable spec and examples      |        149 |       12 |
 
 The shared examples ship in `lib/devise_two_factor/spec_helpers/` (257 lines), so
 those lines are counted in both `lib/` and the last two rows.
 
 **The pins are healthy.** Both suites pass on ruby 3.3.11 with Rails 8.1.4.1 and
-Devise 5.0.4, the versions trails vendors: 91 and 28 examples, 0 failures.
+Devise 5.0.4, the versions trails vendors: 91 and 28 examples, 0 failures. The 29th,
+`raises a meaningful error`, never runs: RSpec skips an example whose `unless:` is a
+lambda. It passes when that filter is removed, so the port runs it.
 
 ## Design
 
@@ -149,11 +151,7 @@ Two more traps:
   wrong password uses up a valid code**. Checked: the same code then fails with the
   right password. This is upstream's behavior and it fails closed; the port keeps
   it and tests it.
-- **Paranoid mode.** The dummy hash runs only when no record was found. A known
-  user with a bad code runs no bcrypt at all, so response time still tells a known
-  email from an unknown one, and a right code from a wrong one. The port matches
-  upstream. The closeout story drafts a report
-  for the operator to send upstream.
+- **Paranoid mode.** Ports as written, including the dummy hash for an unknown user.
 - `params[scope]['otp_attempt']` is `params[scope]["otpAttempt"]`. `otp_attempt`
   is an `attr_accessor`, not a column, and trails camel-cases those:
   `rememberMe` is the precedent
@@ -190,34 +188,16 @@ Other ways in that never ask for a code, all documented in the README:
 HTTP Basic sign-in alone is refused for a user who needs a code: the code is read
 only from the request params.
 
-### 5. One code, two sign-ins
+### 5. A code is accepted once
 
-`validate_and_consume_otp!` reads `consumed_timestep`, checks the code, then saves.
-Nothing locks the row, so two requests that both read before either saves are both
-accepted.
+A TOTP code or a backup code signs in **once**, and a used backup code never works
+again. That has to hold when two sign-ins arrive at the same moment, because one Node
+process switches between requests at every query. RFC 6238 § 5.2 asks for the same.
 
-| Run                                                              | Both accepted |
-| ---------------------------------------------------------------- | ------------: |
-| Ruby, two copies loaded before either saves                      |      20 of 20 |
-| Ruby, two threads each doing find and validate                   |      0 of 100 |
-| trails, two concurrent find-and-validate calls, on each database |      50 of 50 |
-| trails, the same calls inside `withLock`, on each database       |       0 of 10 |
-
-So the race is upstream's, but **awaiting makes it far easier to hit**: in Ruby the
-gap is a few milliseconds on separate threads, while one Node process switches to
-the other request at every query.
-
-Backup codes are worse. Two requests with **different** codes each save their own
-copy of the list, and the later save puts the other's spent code back. Checked in
-Ruby: a used backup code worked again.
-
-An attacker needs the password and a live code at the same moment, as in a
-real-time phishing proxy. RFC 6238 § 5.2 says a verifier must not accept a second
-use of a code. This is Open question 1.
-
-The `withLock` run shared one connection between both callers, so it does not prove
-the row lock itself. `devise-two-factor-single-use-under-concurrency` must prove it
-on two connections.
+The proposed way is to check and save inside `withLock`
+(`packages/activerecord/lib/locking/pessimistic.ts:31`). A first run of that in the
+prototype worked, with both callers on one connection.
+`devise-two-factor-single-use-under-concurrency` must prove it on two.
 
 ### 6. The secret
 
@@ -268,9 +248,10 @@ on two connections.
   (`packages/activerecord/lib/type/serialized.ts:70`,
   `packages/activerecord/lib/connection-adapters/postgresql/oid/array.ts:121`).
 - `Array#delete` removes **every** equal element, not the first.
-- With both strategies on and Lockable, one failed sign-in counts as two attempts,
-  and signing in with a backup code first counts one failure. Upstream does the
-  same. The README says so, because it halves `maximumAttempts`.
+- With both strategies on and Lockable, one failed sign-in counts as two attempts.
+  Upstream's README adds the backup strategy with a second `unshift`, so it runs
+  first, and signing in with a TOTP code counts one failure on the way. Ported as it
+  is. The README says so, because it halves `maximumAttempts`.
 
 ### 8. rotp
 
@@ -304,7 +285,8 @@ on two connections.
 
 Upstream tests neither strategy. The strategy stories test them through a real
 Devise app, on all three databases. The gem ships no such app, so
-`devise-two-factor-test-app` builds a small one. For a user who needs a code, each of these
+`devise-two-factor-test-app` builds a small one, with the Warden block the generator
+writes, so the tests run in the order a real app has. For a user who needs a code, each of these
 **must fail to sign in** with the right password:
 
 - no code, an empty code, a blank code
@@ -328,9 +310,10 @@ And these must hold:
 - **Shared examples.** The gem ships its RSpec shared examples so an app can test
   its own user model. They port as functions exported from
   `@blazetrails/devise-two-factor/spec-helpers` that open a Vitest `describe`,
-  following flipper's shared adapter tests (RFC 0407). `parity:test` reads shared
-  examples only from files that match its test globs, and these are in `lib/`, so
-  `parity-credits-shared-examples-shipped-in-lib` comes first.
+  following flipper's shared adapter tests (RFC 0407). `parity:test` cannot
+  credit them today: it does not read these files, does not recognize
+  `RSpec.shared_examples`, and may read a spec before the definitions it uses.
+  `parity-credits-shared-examples-shipped-in-lib` fixes all three first.
 - **Required fields.** `required_fields` ports as `requiredFields`, which
   `Devise.Models.checkFieldsBang` reads.
 - **Demo.** `demo/` holds only links to two other repositories. There is nothing to
@@ -369,7 +352,7 @@ in to.
 | Phase | Story                                             | Scope                                        | est-loc | Examples |
 | ----: | ------------------------------------------------- | -------------------------------------------- | ------: | -------: |
 |     1 | ★ `rotp-package-setup`                            | Pin, package, version, `Base32`              |     350 |        9 |
-|     1 | ★ `parity-credits-shared-examples-shipped-in-lib` | parity: § 10                                 |     120 |        — |
+|     1 | ★ `parity-credits-shared-examples-shipped-in-lib` | parity: § 10                                 |     180 |        — |
 |     1 | `activerecord-db-encryption-init-task`            | activerecord: § 6                            |     100 |        — |
 |     2 | ★ `rotp-totp`                                     | `OTP`, `TOTP`                                |     550 |       22 |
 |     2 | ★ `devise-two-factor-package-setup`               | Pin, package, config, module list            |     300 |        — |
@@ -378,21 +361,21 @@ in to.
 |     4 | `rotp-cli`                                        | `CLI`, `Arguments`, `bin/rotp`               |     400 |       19 |
 |     5 | ★ `devise-two-factor-test-app`                    | A Devise app to sign in to, § 9              |     350 |        — |
 |     6 | ★ `devise-two-factor-authenticatable-strategy`    | Strategy and the § 9 tests                   |     550 |        — |
-|     7 | `devise-two-factor-backupable`                    | Backup-code model, strategy, shared examples |     550 |       11 |
+|     7 | `devise-two-factor-backupable`                    | Backup-code model, strategy, shared examples |     550 |       12 |
 |     7 | `devise-two-factor-generator`                     | § 10                                         |     300 |        — |
 |     8 | `devise-two-factor-reads-rows-written-by-rails`   | § 6, both directions                         |     150 |        — |
-|     8 | `devise-two-factor-single-use-under-concurrency`  | § 5, if Open question 1 is answered "lock"   |     200 |        — |
+|     8 | `devise-two-factor-single-use-under-concurrency`  | § 5, if Open question 1 is answered "yes"    |     200 |        — |
 |     9 | `devise-two-factor-parity-closeout`               | README, generated app, final parity          |     200 |        — |
 
-Phases follow `deps`; stories in one phase can run at the same time. If Open question 1
-is answered "match upstream" or Open question 3 "no", close that story and drop it
+Phases follow `deps`; stories in one phase can run at the same time. If Open question 1 or 3 is answered
+"no", close that story and drop it
 from the closeout story's `deps`.
 
 ## Verification
 
 - `pnpm parity:api --package rotp` and `--package devise-two-factor` at 100%, with
   no `unportedFiles` row.
-- `pnpm parity:test` at 91 of 91 and 28 of 28, with no skips.
+- `pnpm parity:test` at 91 of 91 and 29 of 29, with no skips.
 - The § 9 sign-in tests pass on SQLite, PostgreSQL and MariaDB.
 - `parity:promises` counts zero for both packages.
 - In a real trails app set up by the generator, a user with
@@ -400,16 +383,13 @@ from the closeout story's `deps`.
 
 ## Open questions
 
-1. **Should trails close the race in § 5, or match upstream?** Recommendation:
-   **close it**, by running the check and the save inside `withLock` when the record
-   has that method. The cost is one `SELECT … FOR UPDATE` and a transaction per
-   attempt with a code, and a deviation from upstream that needs a receipt. It also
-   fixes the returning backup code. SQLite has no row locks, but trails opens its
-   transactions as `IMMEDIATE`, which should serialize them; the story proves it. A
-   conditional `UPDATE` is cheaper but cannot protect the backup-code list. If the
-   answer is "match upstream", close
-   `devise-two-factor-single-use-under-concurrency` and document the race. Whether
-   and how to tell upstream is also the operator's call; this repository is public.
+1. **Should the check and the save run inside `withLock` (§ 5)?** Recommendation:
+   **yes**, when the record has that method. The cost is one `SELECT … FOR UPDATE` and
+   a transaction per attempt with a code, and an addition to upstream's code that
+   needs a receipt. SQLite has no row locks, but trails opens its transactions as
+   `IMMEDIATE`, which should serialize them; the story proves it. A conditional
+   `UPDATE` is cheaper but cannot protect the backup-code list. If the answer is "no",
+   close `devise-two-factor-single-use-under-concurrency`.
 2. **What should happen when a model lists both `databaseAuthenticatable` and
    `twoFactorAuthenticatable`?** Upstream allows it and warns only in the README.
    Recommendation: **keep the behavior and have the generator print a warning** when

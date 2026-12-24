@@ -33,6 +33,10 @@ the stock Devise views and no mailer.
 - [ ] A second model lists `databaseAuthenticatable` as well, for the bypass test in
       `devise-two-factor-authenticatable-strategy`.
 - [ ] Encryption keys come from the app's config, set before the models load.
+- [ ] `config/initializers/devise.ts` has the Warden block upstream's generator writes
+      (`devise_two_factor_generator.rb:28-36`):
+      `manager.defaultStrategies({ scope: "user" }).unshift("twoFactorAuthenticatable")`,
+      and the same for the bypass model's scope. A test reads the resulting order.
 - [ ] Its sessions controller permits `otpAttempt`, as upstream's README shows.
 - [ ] Smoke test: a page that needs no sign-in renders, and a saved `User` reads back its
       `otp_secret`, which is encrypted in the database.

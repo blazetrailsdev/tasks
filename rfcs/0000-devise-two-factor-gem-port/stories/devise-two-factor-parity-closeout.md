@@ -30,7 +30,7 @@ lives, so ours has to carry it.
 
 ## Acceptance criteria
 
-- [ ] `parity:api` is 100% and `parity:test` is 91 of 91 and 28 of 28, with no
+- [ ] `parity:api` is 100% and `parity:test` is 91 of 91 and 29 of 29, with no
       `unportedFiles` row and no skip. `parity:promises` is zero for both.
 - [ ] The devise-two-factor README covers: never list `databaseAuthenticatable` too;
       set `signInAfterResetPassword` to false; the other sign-in paths that skip the
@@ -43,5 +43,3 @@ lives, so ours has to carry it.
       refused sign-in, a sign-in and a backup code. The PR body shows it.
 - [ ] A test shows that the default log filter hides `otpAttempt` and that `inspect`
       hides `otp_secret`.
-- [ ] A report for upstream on the paranoid-mode timing difference (RFC § Design 3) is
-      drafted for the operator. The worker does not send it.
