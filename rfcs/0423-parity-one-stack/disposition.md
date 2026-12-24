@@ -11,7 +11,7 @@ Two rules decided each row. A story is closed only where its premise was checked
 | to another package's backlog       |      21 |
 | closed with the engine             |      27 |
 | closed because the premise is gone |      24 |
-| already closed on 2026-12-24       |      41 |
+| closed before tasks#468 merged     |      41 |
 
 ## Taken up by this RFC
 
@@ -108,7 +108,7 @@ All are from 0285. The reason is the same for each: the operator dropped the sec
 - `parity-remove-old-paths-and-collapse-cli`
 - `parity-warm-index-watch-mode`
 
-## Already closed on 2026-12-24
+## Closed before tasks#468 merged
 
 These were on their way to a backlog. A check against trails `main` (bbbcd8c50f) found each one shipped, or its premise gone. `tasks show <id>` gives the reason and the evidence. They were closed first, before the rest.
 

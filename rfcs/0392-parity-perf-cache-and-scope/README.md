@@ -50,7 +50,7 @@ Measured 2026-12-18:
   content, but anchors it in `.git` (`sharedCacheDir`, :44), so every CI run
   starts cold.
 
-**Prior art.** `0127-fidelity-tooling-signals-and-hygiene` has the draft story
+**Prior art.** `0127-fidelity-tooling-signals-and-hygiene` had the story
 `rails-comparison-critical-path-is-ts-api-and-eslint-excludes` (2026-09-30),
 which names caching `ts-api.json` and the eslint generator outputs as
 candidates. The stories `ts-api-shared-cache-persisted-on-ci` and
