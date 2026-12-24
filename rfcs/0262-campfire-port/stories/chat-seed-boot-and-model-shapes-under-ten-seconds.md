@@ -5,7 +5,9 @@ updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - boot-template-enables-compile-cache
+  - activestorage-boot-loads-only-configured-services
 deps-rfc: []
 est-loc: null
 priority: null
