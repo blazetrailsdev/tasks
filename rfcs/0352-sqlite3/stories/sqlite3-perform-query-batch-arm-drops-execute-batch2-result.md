@@ -2,7 +2,7 @@
 title: "sqlite3 perform_query's batch arm drops execute_batch2's result"
 status: ready
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0352-sqlite3"
 cluster: null
 packages: []
 deps: []
