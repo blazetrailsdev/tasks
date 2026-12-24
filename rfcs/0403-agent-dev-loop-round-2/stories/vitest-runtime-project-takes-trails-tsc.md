@@ -1,6 +1,6 @@
 ---
 title: "Vitest: trails-tsc's tests move to the runtime project"
-status: claimed
+status: done
 updated: 2026-12-24
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#11782
 claim: "2026-12-24T01:14:32Z"
 assignee: "tasks-sync-recovers-from-a-leftover-autostash-rebase"
 blocked-by: null

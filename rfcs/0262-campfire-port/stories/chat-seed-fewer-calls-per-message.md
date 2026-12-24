@@ -1,6 +1,6 @@
 ---
 title: "Chat: the seed's per-message call count comes down until db:seed runs in under 10 seconds"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11783
 claim: "2026-12-24T01:17:15Z"
 assignee: "chat-seed-fewer-calls-per-message"
 blocked-by: null

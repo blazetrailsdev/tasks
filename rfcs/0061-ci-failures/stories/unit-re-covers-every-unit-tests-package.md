@@ -1,7 +1,7 @@
 ---
 title: "unit-re-covers-every-unit-tests-package"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Prove the Azure token-credential arm against real Azure"
-status: ready
-updated: 2026-12-02
+status: closed
+updated: 2026-12-24
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real
 packages: [activestorage]
@@ -13,6 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
+closed-reason: "Nothing left to prove, the token-credential arm went with the service: trails#11486 (merged 2026-12-16, RFC 0377) deleted packages/activestorage/lib/service/azure-storage-service.ts, its tests, Azurite and the @azure/* deps when it followed Rails 8.1; origin/main has no Azure service"
 ---
 
 ## Context

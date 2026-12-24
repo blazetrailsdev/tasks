@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-per-child-css-dup-and-serialize"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0404-chat-request-path-cost"
 cluster: null
 packages: []

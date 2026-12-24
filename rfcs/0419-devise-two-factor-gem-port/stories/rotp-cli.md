@@ -1,7 +1,7 @@
 ---
 title: "rotp: port the command line tool"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: rotp
 packages: ["rotp"]

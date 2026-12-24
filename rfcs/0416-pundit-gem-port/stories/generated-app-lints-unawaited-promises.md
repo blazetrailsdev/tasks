@@ -1,7 +1,7 @@
 ---
 title: "trailties: a new app's ESLint config rejects unawaited and misused promises"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0416-pundit-gem-port"
 cluster: pundit-framework
 packages: ["trailties"]

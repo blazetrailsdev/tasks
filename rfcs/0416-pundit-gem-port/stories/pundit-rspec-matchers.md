@@ -1,7 +1,7 @@
 ---
 title: "Port Pundit's RSpec matcher and permissions DSL to Vitest"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0416-pundit-gem-port"
 cluster: pundit-app
 packages: ["pundit"]

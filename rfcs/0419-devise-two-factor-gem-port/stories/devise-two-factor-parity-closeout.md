@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor and rotp: README, real app and final parity"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-close
 packages: ["devise-two-factor", "rotp"]

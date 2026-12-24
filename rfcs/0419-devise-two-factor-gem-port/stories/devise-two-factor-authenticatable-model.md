@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: port the TwoFactorAuthenticatable model and its shared examples"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]

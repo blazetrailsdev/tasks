@@ -1,7 +1,7 @@
 ---
 title: "removeInvalidIndexes and autoAnalyze"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-timeouts
 packages: ["strong-migrations"]

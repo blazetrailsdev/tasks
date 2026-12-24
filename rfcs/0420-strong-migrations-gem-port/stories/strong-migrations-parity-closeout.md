@@ -1,7 +1,7 @@
 ---
 title: "Parity at 100%, README, and one run on MySQL"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-close
 packages: ["strong-migrations"]

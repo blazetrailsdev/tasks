@@ -1,7 +1,7 @@
 ---
 title: "The comparison gate stack is one parity command, for one package or the whole repository"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo
 packages: [parity, scripts]

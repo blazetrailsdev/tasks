@@ -1,7 +1,7 @@
 ---
 title: "Prove the Azure suites against real Azure"
-status: blocked
-updated: 2026-12-03
+status: closed
+updated: 2026-12-24
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-real
 packages: [activestorage]
@@ -12,7 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-03T01:26:45Z"
 assignee: "activestorage-real-azure-tests"
-blocked-by: "operator decision: needs real cloud credentials (Azure account+key / GCS service account with signBlob / S3 keys, private+public buckets) in the run environment; none present 2026-12-02"
+blocked-by: null
+closed-reason: "Nothing left to prove: trails#11486 (merged 2026-12-16, RFC 0377) deleted packages/activestorage/lib/service/azure-storage-service.ts, its tests, Azurite and the @azure/* deps when it followed Rails 8.1; origin/main has no Azure service"
 ---
 
 ## Context

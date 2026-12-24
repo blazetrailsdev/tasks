@@ -1,7 +1,7 @@
 ---
 title: "Vitest: transforms persist on disk between runs"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0403-agent-dev-loop-round-2"
 cluster: test-startup
 packages: [scripts]

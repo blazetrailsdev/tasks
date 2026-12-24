@@ -1,9 +1,9 @@
 ---
 rfc: "0265-activestorage-azure-service"
 title: "Port ActiveStorage's Azure service over the JavaScript SDK"
-status: active
+status: closed
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - activestorage

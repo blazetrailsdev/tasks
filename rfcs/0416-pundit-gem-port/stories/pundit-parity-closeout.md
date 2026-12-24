@@ -1,7 +1,7 @@
 ---
 title: "Prove Pundit in a real app and close its parity"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0416-pundit-gem-port"
 cluster: pundit-close
 packages: ["pundit"]

@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: port the sign-in strategy, with tests that every bad code is refused"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]

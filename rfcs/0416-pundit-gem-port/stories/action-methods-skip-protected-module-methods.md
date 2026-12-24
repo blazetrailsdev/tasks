@@ -1,7 +1,7 @@
 ---
 title: "actionpack: actionMethods() leaves out the protected and private methods of an included module"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0416-pundit-gem-port"
 cluster: pundit-framework
 packages: ["actionpack"]

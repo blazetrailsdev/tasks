@@ -1,7 +1,7 @@
 ---
 title: "trailmap: one lograge line per request in production, in both apps"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0136-trailmap"
 cluster: null
 packages: ["lograge"]

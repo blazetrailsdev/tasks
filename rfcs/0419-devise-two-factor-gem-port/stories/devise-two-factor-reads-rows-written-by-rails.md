@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: read and write rows shared with a Rails app"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-app
 packages: ["devise-two-factor"]

@@ -1,6 +1,6 @@
 ---
 title: "System Tests (chromium) is cancelled at its 20 minute limit on a slow runner"
-status: draft
+status: claimed
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T02:42:07Z"
+assignee: "ar-i18n-test-leaks-replaced-backend"
 blocked-by: null
 closed-reason: null
 ---

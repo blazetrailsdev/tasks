@@ -1,6 +1,6 @@
 ---
 title: "A lockfile with a second vite or vitest instance fails one named test"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0284-npm-dependency-upgrades"
 cluster: null

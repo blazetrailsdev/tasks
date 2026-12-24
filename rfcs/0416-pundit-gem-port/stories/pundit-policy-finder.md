@@ -1,7 +1,7 @@
 ---
 title: "Port Pundit::PolicyFinder and the spec models and policies"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0416-pundit-gem-port"
 cluster: pundit-core
 packages: ["pundit"]

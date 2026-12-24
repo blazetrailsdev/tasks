@@ -1,7 +1,7 @@
 ---
 title: "Check whether three Trailties CI lanes got slower with vitest 5"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

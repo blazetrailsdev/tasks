@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: a small Devise app for the sign-in tests"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]

@@ -1,7 +1,7 @@
 ---
 title: "removeIndex and addReference accept the options they already support"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-framework
 packages: ["activerecord"]

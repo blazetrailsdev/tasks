@@ -1,7 +1,7 @@
 ---
 title: "alphabetizeSchema, its rake task and the trailtie"
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-app
 packages: ["strong-migrations"]

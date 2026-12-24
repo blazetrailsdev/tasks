@@ -1,7 +1,7 @@
 ---
 title: "Keep the Azure service as a trails extension at the Rails 8.1 bump"
-status: blocked
-updated: 2026-12-05
+status: closed
+updated: 2026-12-24
 rfc: "0265-activestorage-azure-service"
 cluster: as-cloud-azure
 packages: [activestorage]
@@ -14,7 +14,8 @@ priority: null
 pr: null
 claim: "2026-12-05T09:22:39Z"
 assignee: "activestorage-azure-rails-8-1-extension-marker"
-blocked-by: "waiting on the vendored Rails bump to 8.1 (RFC 0191 bump ledger); vendor/rails is v8.0.5.2, azure_storage_service.rb still exists upstream"
+blocked-by: null
+closed-reason: "Its blocker (the 8.1 bump) cleared, but there is nothing left to mark: trails#11486 (merged 2026-12-16, RFC 0377) deleted packages/activestorage/lib/service/azure-storage-service.ts, its tests, Azurite and the @azure/* deps when it followed Rails 8.1; origin/main has no Azure service. That went against RFC 0265 decision 1 (keep it as a trails extension), with no recorded ruling found; restoring Azure is an owner decision needing a new story"
 ---
 
 ## Context

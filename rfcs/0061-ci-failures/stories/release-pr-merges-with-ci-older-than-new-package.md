@@ -1,7 +1,7 @@
 ---
 title: "A release PR can merge without bumping a package added to main after its CI ran"
-status: draft
-updated: 2026-12-22
+status: claimed
+updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T02:42:07Z"
+assignee: "ar-i18n-test-leaks-replaced-backend"
 blocked-by: null
 closed-reason: null
 ---

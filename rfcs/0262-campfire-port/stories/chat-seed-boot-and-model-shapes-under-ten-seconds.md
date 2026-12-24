@@ -1,6 +1,6 @@
 ---
 title: "Chat: db:seed runs in under 10 seconds, through boot time and per-class model shapes"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null

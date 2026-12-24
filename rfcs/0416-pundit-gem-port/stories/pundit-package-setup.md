@@ -1,7 +1,7 @@
 ---
 title: "Vendor pundit 2.5.2 and create @blazetrails/pundit with its errors and cache stores"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0416-pundit-gem-port"
 cluster: pundit-core
 packages: ["pundit"]
