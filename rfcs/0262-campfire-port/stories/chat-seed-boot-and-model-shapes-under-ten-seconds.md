@@ -43,6 +43,28 @@ loaded schema (Node 26.13.0, shared 24-thread box, each pair started at a load u
 - `Relation#clone` copies about 25 fields through `rbObjClone`
   (`packages/ruby-compat/lib/include.ts`), about 5% of a message.
 
+### Measured on 2026-12-24 (Node 26.13.0, shared 24-thread box)
+
+The operator handed this story back on 2026-12-24 with no code shipped: the one large lever found
+is a boot cache, and bootsnap is ruled "permanent: not ported" (`packages/trailties/CLAUDE.md`
+§ "A Gemfile is a package.json"). `boot-template-enables-compile-cache` meets the same ruling.
+
+- Prototype boot cache: Node's compile cache plus a `module.registerHooks` resolve hook that keys
+  relative specifiers by target URL and bare ones by the nearest `package.json` / `node_modules`
+  directory (4,328 of 15,625 resolves reach Node). Three interleaved full seeds, before and after:
+  15.80 / 13.65 / 14.12 s and 13.07 / 12.37 / 12.25 s, median 14.1 s and 12.3 s. The first after
+  run started with a cold compile cache. It still misses 10 s by about 2.3 s.
+- Boot alone (`bin/trails runner null`) was 4.1 to 4.8 s, and about 2.8 to 3.7 s with a similar hook
+  and a compile cache.
+- With that cache on, the profile after the first 5.5 s holds 8.3 s. The largest self times are
+  SQLite step 509 ms, SQLite prepare 306 ms, `_plainDataClone` 164 ms
+  (`packages/ruby-compat/lib/include.ts`) and `rbObjClass` 107 ms; everything else is under 100 ms
+  apart from V8's own `(program)` and garbage collection and one libvips function.
+- One bcrypt hash costs about 280 ms and image variants about 720 ms of the main thread.
+  `vips.concurrency(1)` cut user CPU by about 4.5 s and the wall time by 0.2 s in a single pair,
+  which is within the noise.
+- `--no-lazy-feedback-allocation`, `--max-lazy` and `--single-threaded-gc` did not help (one run each).
+
 ## Acceptance criteria
 
 - [ ] `bin/trails db:seed` in `examples/chat` on a freshly loaded development schema finishes
