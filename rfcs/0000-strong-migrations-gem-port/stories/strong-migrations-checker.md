@@ -1,0 +1,42 @@
+---
+title: "Checker, safetyAssured and the migration hook"
+status: draft
+updated: 2026-12-23
+rfc: "0000-strong-migrations-gem-port"
+cluster: strong-migrations-core
+packages: ["strong-migrations"]
+deps: ["strong-migrations-postgresql-adapter", "strong-migrations-error-messages"]
+deps-rfc: []
+est-loc: 650
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC § Design 2 and 4. Upstream: `lib/strong_migrations/checker.rb` (308 lines) without the
+timeout, retry and invalid-index parts, `lib/strong_migrations/migration.rb` (45), and
+`raise_error` (`checks.rb:532-545`). Upstream paths are in `vendor/strong-migrations/v3.0.0/`.
+
+trails APIs: `prepend` and `rbCallSuper` (`packages/ruby-compat/lib/include.ts:1960`,
+`:1321`), `kernelCatch` / `kernelThrow` (`packages/ruby-compat/lib/kernel-catch.ts`),
+`IsolatedExecutionState.fork`
+(`packages/activesupport/lib/isolated-execution-state.ts`), `Migration#methodMissing`,
+`revert` and `migrate` (`packages/activerecord/lib/migration.ts:1257`, `:874`, `:928`).
+
+Probed: a plain class variable for `safe` lets an unguarded statement through and stays
+on for every later migration.
+
+## Acceptance criteria
+
+- [ ] `Checker.safe` is isolated per async block with `fork`, with the receipt in RFC § Design 4.
+- [ ] A test runs two overlapping `safetyAssured` blocks beside an unsafe statement: the statement is stopped, and `Checker.safe` is off afterwards. It fails with a class variable.
+- [ ] A custom check added with `addCheck` can be sync or async, sees the migration as `this`, and stops it with `stopBang`.
+- [ ] A statement inside `reversible`, `revert`, `transaction` and `execute` reaches the checks; a statement on the connection does not.
+- [ ] A block passed to `createTable` is not seen as an argument; a function default passed to `changeColumnNull` is.
+- [ ] `safetyAssured` and `stopBang` are typed on `Migration` by declaration merging.
+- [ ] Ported: `custom`, `unsupported_version`, `target_version_outside_developer_env` and `unsupported_adapter` from `test/misc_test.rb` (4).
+- [ ] A trails test on SQLite prints the "Unsupported adapter: SQLite" warning and still runs a custom check.
