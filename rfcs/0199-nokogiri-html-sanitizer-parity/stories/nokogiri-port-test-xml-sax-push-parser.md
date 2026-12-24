@@ -1,0 +1,29 @@
+---
+title: "nokogiri-port-test-xml-sax-push-parser"
+status: draft
+updated: 2026-12-24
+rfc: "0199-nokogiri-html-sanitizer-parity"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`XML::SAX::PushParser` was ported at `packages/nokogiri/lib/xml/sax/push-parser.ts` with 7 of the 21 tests of
+`vendor/nokogiri/v1.19.7/test/xml/sax/test_push_parser.rb`, in
+`packages/nokogiri/test/xml/sax/test-push-parser.test.ts`. The others were left out for the LOC ceiling, among them
+`test_finish_should_rethrow_last_error` (`:71`), `test_should_throw_error_returned_by_document` (`:77`),
+`test_recover` (`:197`), `test_broken_encoding` (`:214`) and `test_untouched_entities` (`:253`).
+
+## Acceptance criteria
+
+- The remaining tests of `test_push_parser.rb` are ported under their names, and any port bug they show is fixed.
