@@ -1,6 +1,6 @@
 ---
 title: "safeByDefault for changeColumnNull, with the batched backfill"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-safe
@@ -9,9 +9,9 @@ deps: ["strong-migrations-safe-by-default-indexes-and-constraints"]
 deps-rfc: []
 est-loc: 260
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:29:30Z"
+assignee: "strong-migrations-safe-by-default-change-column-null"
 blocked-by: null
 ---
 

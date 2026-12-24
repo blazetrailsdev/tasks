@@ -1,6 +1,6 @@
 ---
 title: "MySQL and MariaDB adapters"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-core
@@ -13,9 +13,9 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:29:15Z"
+assignee: "strong-migrations-mysql-and-mariadb-adapters"
 blocked-by: null
 ---
 

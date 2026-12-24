@@ -1,6 +1,6 @@
 ---
 title: "safeByDefault for indexes, references, foreign keys and check constraints"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-safe
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:29:33Z"
+assignee: "strong-migrations-safe-by-default-indexes-and-constraints"
 blocked-by: null
 ---
 

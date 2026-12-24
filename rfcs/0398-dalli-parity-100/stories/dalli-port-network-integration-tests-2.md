@@ -1,6 +1,6 @@
 ---
 title: "dalli: port network integration tests (2/2)"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests

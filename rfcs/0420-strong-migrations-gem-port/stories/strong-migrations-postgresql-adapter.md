@@ -1,6 +1,6 @@
 ---
 title: "Abstract and PostgreSQL adapters"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-core
@@ -9,9 +9,9 @@ deps: ["strong-migrations-test-support"]
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:29:26Z"
+assignee: "strong-migrations-postgresql-adapter"
 blocked-by: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "The 37 messages, with TypeScript samples"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-core
@@ -9,9 +9,9 @@ deps: ["strong-migrations-config-and-entry"]
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:29:00Z"
+assignee: "strong-migrations-error-messages"
 blocked-by: null
 ---
 

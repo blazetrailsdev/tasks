@@ -1,6 +1,6 @@
 ---
 title: "rotp: vendor 6.4.0, create the package and port Base32"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: rotp

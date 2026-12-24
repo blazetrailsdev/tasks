@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html4-sax-parser-context-and-xml-push-parser"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

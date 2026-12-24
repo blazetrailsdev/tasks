@@ -1,6 +1,6 @@
 ---
 title: "dalli: unskip large-multi-get and multi-key-lost-server integration tests"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests

@@ -1,7 +1,7 @@
 ---
 title: "Vendor flipper v1.5.1 as a vendor source"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-24
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11810
+claim: "2026-12-24T18:15:36Z"
+assignee: "vendor-flipper-source"
 blocked-by: null
 closed-reason: null
 ---

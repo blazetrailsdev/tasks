@@ -1,6 +1,6 @@
 ---
 title: "Check removeIndex, reverts, startAfter and checkDown"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-checks
@@ -17,9 +17,9 @@ deps:
 deps-rfc: []
 est-loc: 620
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:28:50Z"
+assignee: "strong-migrations-checks-remove-index-and-reverts"
 blocked-by: null
 ---
 

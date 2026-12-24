@@ -1,6 +1,6 @@
 ---
 title: "rotp: port OTP and TOTP"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: rotp

@@ -1,6 +1,6 @@
 ---
 title: "Check references and foreign keys"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-checks
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:28:47Z"
+assignee: "strong-migrations-checks-references-and-foreign-keys"
 blocked-by: null
 ---
 

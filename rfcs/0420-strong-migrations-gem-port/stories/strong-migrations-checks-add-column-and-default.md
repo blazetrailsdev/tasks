@@ -1,6 +1,6 @@
 ---
 title: "Check addColumn and changeColumnDefault"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-checks
@@ -9,9 +9,9 @@ deps: ["strong-migrations-mysql-and-mariadb-adapters"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:28:31Z"
+assignee: "strong-migrations-checks-add-column-and-default"
 blocked-by: null
 ---
 

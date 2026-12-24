@@ -1,6 +1,6 @@
 ---
 title: "Check indexes, removed columns, renames, execute and forced tables"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-checks
@@ -9,9 +9,9 @@ deps: ["strong-migrations-code-samples"]
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:28:44Z"
+assignee: "strong-migrations-checks-indexes-removals-and-renames"
 blocked-by: null
 ---
 

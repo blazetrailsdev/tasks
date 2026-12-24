@@ -1,6 +1,6 @@
 ---
 title: "Migration forwards six more PostgreSQL statements"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-framework
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 130
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:27:56Z"
+assignee: "migration-forwarders-for-strong-migrations"
 blocked-by: null
 ---
 

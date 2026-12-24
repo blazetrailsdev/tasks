@@ -1,6 +1,6 @@
 ---
 title: "Measure ts-api on a redis-only or tzinfo-only main push after trails#11780"
-status: claimed
+status: ready
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 0
 priority: null
 pr: null
-claim: "2026-12-24T17:44:44Z"
-assignee: "parity-package-publishes-and-matches-the-monorepo"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

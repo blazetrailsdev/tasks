@@ -1,6 +1,6 @@
 ---
 title: "alphabetizeSchema, its rake task and the trailtie"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-app
@@ -9,9 +9,9 @@ deps: ["strong-migrations-checker"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:28:21Z"
+assignee: "strong-migrations-alphabetize-schema-and-trailtie"
 blocked-by: null
 ---
 

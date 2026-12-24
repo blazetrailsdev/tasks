@@ -1,6 +1,6 @@
 ---
 title: "Show the message first, without the wrapper's noise"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-app
@@ -9,9 +9,9 @@ deps: ["strong-migrations-checker", "strong-migrations-checks-indexes-removals-a
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11811
+claim: "2026-12-24T18:29:03Z"
+assignee: "strong-migrations-exception-cleanup"
 blocked-by: null
 ---
 
