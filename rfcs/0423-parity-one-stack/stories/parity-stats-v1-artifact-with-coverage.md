@@ -7,6 +7,7 @@ cluster: stats
 packages: [parity, scripts]
 deps:
   - parity-stats-contract-fixtures-and-summary-shape
+  - stats-feed-pinned-to-the-parsers-trailmap-runs
 deps-rfc: []
 est-loc: 550
 priority: null
