@@ -1,6 +1,6 @@
 ---
 title: "trailmap: one lograge line per request in production, in both apps"
-status: draft
+status: in-progress
 updated: 2026-12-23
 rfc: "0136-trailmap"
 cluster: null
@@ -9,9 +9,9 @@ deps: ["lograge-first-npm-release"]
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#290
+claim: "2026-12-23T23:04:37Z"
+assignee: "adopt-lograge-in-trailmap-production"
 blocked-by: null
 closed-reason: null
 ---

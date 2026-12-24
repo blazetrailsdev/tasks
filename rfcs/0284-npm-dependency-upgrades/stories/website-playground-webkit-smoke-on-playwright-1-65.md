@@ -1,6 +1,6 @@
 ---
 title: "Move the workspace to playwright 1.65 with the WebKit playground smoke green"
-status: in-progress
+status: blocked
 updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11775
 claim: "2026-12-23T22:14:33Z"
 assignee: "one-owner-table-for-generated-dependency-ranges"
-blocked-by: null
+blocked-by: "Waits for the operator to open the playground, chat example included, in a current Safari, in a normal and a private window. Playwright's WebKit 27.2 kills the page on pushManager.getSubscription(), which chat calls on load; trails#11775 removes pushManager in the smoke, so the smoke cannot answer whether Safari does the same."
 closed-reason: null
 ---
 

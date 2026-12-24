@@ -1,6 +1,6 @@
 ---
 title: "Verify the upstream drift workflow's first runs on GitHub"
-status: in-progress
+status: blocked
 updated: 2026-12-23
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11775
 claim: "2026-12-23T22:14:33Z"
 assignee: "one-owner-table-for-generated-dependency-ranges"
-blocked-by: null
+blocked-by: "Waits for trails#11773 to merge and for a green Upstream drift run after it. Run 51450936046 was red (all five dry runs failed on the bug #11773 fixes); run 51454993581 was green but started no dry run."
 closed-reason: null
 ---
 
