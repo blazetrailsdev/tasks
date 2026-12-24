@@ -7,6 +7,7 @@ cluster: null
 packages: []
 deps:
   - trailmap-stats-sync-records-no-bump-history
+  - stats-feed-pinned-to-the-parsers-trailmap-runs
 deps-rfc: []
 est-loc: 300
 priority: null
