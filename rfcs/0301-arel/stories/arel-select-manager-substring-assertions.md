@@ -2,7 +2,7 @@
 title: "select-manager.test.ts asserts SQL substrings where Rails must_be_like's the full statement"
 status: ready
 updated: 2026-07-31
-rfc: "0025-fidelity-verification-tooling"
+rfc: "0301-arel"
 cluster: null
 deps: []
 deps-rfc: []
