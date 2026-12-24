@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-24
 rfc: "0398-dalli-parity-100"
 cluster: null
-packages: []
+packages: ["dalli"]
 deps: []
 deps-rfc: []
 est-loc: null
