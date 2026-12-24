@@ -5,7 +5,7 @@ updated: 2026-09-30
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
-deps: ["prune-stale-lint-ratchet-allowlists"]
+deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
