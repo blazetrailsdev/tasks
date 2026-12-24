@@ -25,3 +25,11 @@ closed-reason: null
 - [ ] `reNew` reads an optional `|  N misplaced` cell, and a row without one stays 0.
 - [ ] The contract expectations for both `main-*` fixtures are updated, with the changed rows read against the log.
 - [ ] The PR body says to run `pnpm stats:sync --reparse-logs` to backfill.
+
+## Correction, 2026-12-24
+
+The sync that runs is trailmap's, so the fix belongs in trailmap's `lib/stats-sync/`, whose current-format
+row also stores `misplaced: 0`. **Repo: trailmap.** trails' copy of the parser follows through
+`stats-feed-pinned-to-the-parsers-trailmap-runs`. The backfill is a reparse in trailmap, not
+`pnpm stats:sync` in trails. It rewrites stored rows, so ask the operator before running it on the live
+database.

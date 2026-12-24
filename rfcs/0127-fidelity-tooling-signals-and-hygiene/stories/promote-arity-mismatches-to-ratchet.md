@@ -56,3 +56,15 @@ Still valid; **numbers refreshed** against a full rebuild +
 So the gap widened and the one exclusion that existed has been retired.
 `lint-arity-excludes.ts:9-10` still states explicitly that it is NOT a ratchet.
 Title was a slug placeholder; set to a real title.
+
+## Under the parity-one-stack RFC, 2026-12-24
+
+- Take a fresh count on `main` first and put it in the PR body. The counts above are months old, and
+  paths under `scripts/api-compare/` are now under `packages/parity/lib/api-compare/`.
+- `arity-exclude.json` and `lint-arity-excludes.ts` no longer exist, so the criterion about keeping them is
+  void. `compare.ts` still prints `arity: a/b` in its summary lines: do not change that text.
+- The gate is one more entry in the `GATES` table of `packages/parity/lib/comparison.ts`.
+- **Stats database.** The count reaches the stats database only as a new key under `marks` in
+  `package-summary.json`, which trailmap stores without a change. The gate prints no line that has the
+  shape of a compare summary, its CI command is classified as no compare step, and it changes no
+  existing summary line.

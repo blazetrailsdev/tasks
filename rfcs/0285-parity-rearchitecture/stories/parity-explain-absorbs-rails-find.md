@@ -1,5 +1,5 @@
 ---
-title: "`parity-next explain` resolves a finding, method or test to its Rails and TS locations"
+title: "`parity explain` resolves a finding, method or test to its Rails and TS locations"
 status: ready
 updated: 2026-12-09
 rfc: "0285-parity-rearchitecture"
@@ -24,13 +24,13 @@ its vendored Rails `file:line` by reading the test-compare and api-compare manif
 at `core.ts:106`, `findMethods` at `:141`) and falling back to a scoped grep (`grepVendor`, `:203`).
 A gate failure today prints its own ad hoc fix text.
 
-Side-by-side rule (RFC § "Side-by-side build, then cutover"): this story adds code under
-`packages/parity/lib/engine/` and tests only. It does not edit an existing `parity:*` script, an
-existing gate module's behaviour, a CI step command, or any printed summary line.
+The operator dropped the second engine on 2026-12-24, so this is a command of the `parity` bin that
+reads the manifests and gate outputs `rails:find` and the gates already use. It changes no gate, no CI
+step command and no printed summary line.
 
 ## Acceptance criteria
 
-- [ ] `parity-next explain <finding-id>` prints the finding's Ruby and TS `file:line`, the facts behind it, its ratchet state (in a mark, in a baseline row with its reason, or new) and the fix its gate definition declares.
-- [ ] `parity-next explain <method or test name>` answers what `rails:find` answers, from the index, tagging each result with its mode as `core.ts` does, including the vendor-grep fallback.
+- [ ] `parity explain <gate> <package> <ts file> <name>` prints the finding's Ruby and TS `file:line`, its ratchet state (in a mark, in a baseline row with its reason, or new) and the fix text of its gate.
+- [ ] `parity explain <method or test name>` answers what `rails:find` answers, tagging each result with its mode as `core.ts` does, including the vendor-grep fallback.
 - [ ] For every query in `scripts/rails-find/core.test.ts`, `explain --json` returns the same locations.
-- [ ] `pnpm rails:find` is unchanged; it is retired at cutover.
+- [ ] `pnpm rails:find` runs the same code, so there is one lookup. Its output does not change.

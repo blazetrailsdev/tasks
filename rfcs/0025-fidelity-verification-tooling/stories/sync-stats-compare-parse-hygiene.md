@@ -66,3 +66,10 @@ convergence story.
 - A test covers each: a log whose api summary format changed parses zero and
   warns; a log with a second step emitting the test-compare shape does not
   overwrite the real numbers.
+
+## Correction, 2026-12-24
+
+The sync that runs is trailmap's `lib/stats-sync/sync.ts`. **Repo: trailmap.** Its `test_compare` guard is
+there (`zeroParseTestCompare`, `:1328-1480`) and the `api_compare` guards are still missing. Add the same
+guard for a commit whose job log exists but in which no step is classified at all: that is what a CI job
+with one `parity comparison` step would produce, and today it is silent.

@@ -48,3 +48,9 @@ outlived its convergence and should have come off with it.
 - The check no-ops (rather than failing) where no tasks checkout is reachable,
   as the private-methods manifest lints already do.
 - Unit tests cover: resolving id, missing id, closed id, no-tasks-checkout.
+
+## Partly shipped, 2026-12-24
+
+`scripts/stale-story-references.ts` now reads `CONVERGEABLE` receipts (`RECEIPT_PHRASE`) and reports one
+whose story is done or closed. What is left is the first criterion: `staleStoryReferences` returns only
+done and closed stories, so an id that names no story still passes.
