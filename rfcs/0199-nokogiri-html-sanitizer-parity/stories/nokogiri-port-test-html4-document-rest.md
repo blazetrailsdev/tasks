@@ -4,10 +4,10 @@ status: draft
 updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
-packages: []
-deps: []
+packages: ["nokogiri"]
+deps: ["nokogiri-port-test-html4-document-and-fragment"]
 deps-rfc: []
-est-loc: null
+est-loc: 635
 priority: null
 pr: null
 claim: null
