@@ -2,7 +2,7 @@
 title: "stubConst: test the exists:false async arm and a rejecting block"
 status: ready
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0299-activesupport"
 cluster: null
 packages: []
 deps: []

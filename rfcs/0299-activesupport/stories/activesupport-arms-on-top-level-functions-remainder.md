@@ -2,7 +2,7 @@
 title: "activesupport-arms-on-top-level-functions-remainder"
 status: draft
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0299-activesupport"
 cluster: null
 packages: []
 deps: []

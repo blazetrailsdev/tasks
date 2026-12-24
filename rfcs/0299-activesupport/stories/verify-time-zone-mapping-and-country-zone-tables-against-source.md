@@ -2,7 +2,7 @@
 title: "Nothing checks TimeZone's MAPPING against vendored Rails, or the zone tables against tzdata"
 status: draft
 updated: 2026-08-13
-rfc: "0025-fidelity-verification-tooling"
+rfc: "0299-activesupport"
 cluster: null
 packages: []
 deps: []

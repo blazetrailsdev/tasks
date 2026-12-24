@@ -2,7 +2,7 @@
 title: "activesupport, actionview: newly measured module-member arm rows"
 status: ready
 updated: 2026-11-16
-rfc: "0156-parity-beyond-name-presence"
+rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport", "actionview"]
 deps: []

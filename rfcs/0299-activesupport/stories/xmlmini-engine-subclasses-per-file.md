@@ -2,7 +2,7 @@
 title: "Restore the per-file layout of Rails' XmlMini engine subclasses"
 status: draft
 updated: 2026-08-21
-rfc: "0025-fidelity-verification-tooling"
+rfc: "0299-activesupport"
 cluster: null
 packages: []
 deps: []
