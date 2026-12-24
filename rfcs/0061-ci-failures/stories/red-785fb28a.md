@@ -1,7 +1,7 @@
 ---
 title: "Dry run libyaml 0.2.7 failing on main @785fb28a"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

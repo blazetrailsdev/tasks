@@ -1,6 +1,6 @@
 ---
 title: "Remove the playground smoke's Playwright 1.65 browser workarounds"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0284-npm-dependency-upgrades"
 cluster: null

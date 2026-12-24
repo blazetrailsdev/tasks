@@ -1,7 +1,7 @@
 ---
 title: "One owner table for the dependency ranges the generators write"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
 packages: []

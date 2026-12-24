@@ -1,7 +1,7 @@
 ---
 title: "Move the website to SvelteKit 3, vite-plugin-svelte 7 and shiki 4"
-status: in-progress
-updated: 2026-12-23
+status: done
+updated: 2026-12-24
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
 packages: ["website"]

@@ -1,7 +1,7 @@
 ---
 title: "autorun-seats-bodies-with-settestfn-once-vitest-fixes-it"
-status: draft
-updated: 2026-12-23
+status: blocked
+updated: 2026-12-24
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Waits for a vitest release that fixes vitest-dev/vitest#11639 (open on 2026-12-24). vitest 5.1.2 (latest) and 5.2.0-beta.3 both still ship 'static setTestFn = getFn'. To re-check: npm pack vitest and grep setTestFn in dist."
 closed-reason: null
 ---
 

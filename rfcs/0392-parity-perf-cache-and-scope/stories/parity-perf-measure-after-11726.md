@@ -1,7 +1,7 @@
 ---
 title: "Measure ts-api on a redis-only or tzinfo-only main push after trails#11726"
 status: blocked
-updated: 2026-12-23
+updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps:
   - ts-api-cache-ambient-entry-module-misses-every-dependent
 deps-rfc: []
 est-loc: 0
-priority: null
+priority: 2
 pr: null
 claim: "2026-12-23T22:46:53Z"
 assignee: "parity-perf-measure-after-11726"
