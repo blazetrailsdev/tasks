@@ -24,8 +24,9 @@ blocked-by: null
 
 ## Context
 
-RFC § Verification. The last story. Upstream's README (`vendor/devise-two-factor/v6.4.1/README.md`, 301 lines) is
-where its security advice lives, so ours has to carry it.
+RFC § Verification. The last story. Upstream's README
+(`vendor/devise-two-factor/v6.4.1/README.md`, 301 lines) is where its security advice
+lives, so ours has to carry it.
 
 ## Acceptance criteria
 

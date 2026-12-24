@@ -21,11 +21,11 @@ RFC § Design 5 and Open question 1. **Start only once the operator has answered
 question with "lock".** If the answer is "match upstream", close this story.
 
 `consume_otp!`
-(`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_authenticatable.rb:75-86`) and
-`invalidate_otp_backup_code!` (`two_factor_backupable.rb:34-50`) read, check and save
-without a lock. In a trails prototype, two concurrent find-and-validate calls
-with one code were both accepted 50 times out of 50, and 0 of 10 inside `withLock`. Both callers shared a
-connection in that run, so the row lock itself is unproven.
+(`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_authenticatable.rb:75-86`)
+and `invalidate_otp_backup_code!` (`two_factor_backupable.rb:34-50`) read, check and
+save without a lock. In a trails prototype, two concurrent find-and-validate calls with
+one code were both accepted 50 times out of 50, and 0 of 10 inside `withLock`. Both
+callers shared a connection in that run, so the row lock itself is unproven.
 
 `withLock` is at `packages/activerecord/lib/locking/pessimistic.ts:31`. It reloads the
 record, and raises if the record has unsaved changes. trails opens SQLite transactions as

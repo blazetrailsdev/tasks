@@ -24,9 +24,9 @@ blocked-by: null
 
 Part of the smallest useful slice (RFC § Rollout). RFC § Design 6 and 10.
 
-- `vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_authenticatable.rb` (110 lines):
-  `included` `:9-12`, `otp_secret` `:14-20`, `validate_and_consume_otp!` `:36-51`,
-  `consume_otp!` `:75-86`, `ClassMethods` `:88-107`
+- `vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_authenticatable.rb`
+  (110 lines): `included` `:9-12`, `otp_secret` `:14-20`, `validate_and_consume_otp!`
+  `:36-51`, `consume_otp!` `:75-86`, `ClassMethods` `:88-107`
 - `lib/devise_two_factor/spec_helpers.rb` (8 lines) and
   `spec_helpers/two_factor_authenticatable_shared_examples.rb` (140)
 - `spec/devise/models/two_factor_authenticatable_spec.rb` (57 lines): 17 examples
@@ -56,6 +56,10 @@ encryption, assignment and saving.
 - [ ] `otpEncryptedAttributeOptions` works from `Devise`, from the `devise()` call,
       and when null.
 - [ ] `requiredFields` makes `checkFieldsBang` report a missing column.
+- [ ] `addModule` registers `twoFactorAuthenticatable` first in `Devise.ALL`, using the
+      existing `insertAt` (`packages/devise/lib/devise.ts:412-427`). Until
+      `devise-two-factor-authenticatable-strategy` lands, signing in raises for the
+      missing strategy; it never lets anyone in.
 - [ ] `cleanUpPasswords` clears `otpAttempt` and calls `super`.
 - [ ] `@blazetrails/devise-two-factor/spec-helpers` exports the shared examples as a
       function an app can call on its own model.

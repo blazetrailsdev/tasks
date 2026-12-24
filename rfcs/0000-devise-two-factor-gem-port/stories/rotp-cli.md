@@ -20,7 +20,8 @@ blocked-by: null
 RFC § Design 8 and Open question 3. If the operator rules the CLI out, close this
 story and record the exclusion in the RFC.
 
-- `vendor/rotp/v6.4.0/lib/rotp/cli.rb` (52 lines), `lib/rotp/arguments.rb` (99), `bin/rotp` (7)
+- `vendor/rotp/v6.4.0/lib/rotp/cli.rb` (52 lines), `lib/rotp/arguments.rb` (99),
+  `bin/rotp` (7)
 - `vendor/rotp/v6.4.0/spec/lib/rotp/arguments_spec.rb` (101 lines, 12 examples) and
   `cli_spec.rb` (68 lines, 7 examples)
 

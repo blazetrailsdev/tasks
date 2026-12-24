@@ -17,13 +17,14 @@ blocked-by: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 10. Of devise-two-factor's 28 examples, 25 are in
-`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/spec_helpers/*_shared_examples.rb`. `parity:test`
-already follows `it_behaves_like` to a shared body
-(`packages/parity/lib/test-compare/extract-ruby-tests.rb`,
-`define_shared_example` and `materialize_shared_example`), but it scans only files
-that match its test globs under `testPath` and `extraTestPaths`, such as
-`*_spec.rb`. Without this change, `parity:test` would not see those 25.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 10. Of
+devise-two-factor's 28 examples, 25 are in
+`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/spec_helpers/*_shared_examples.rb`.
+`parity:test` already follows `it_behaves_like` to a shared body
+(`packages/parity/lib/test-compare/extract-ruby-tests.rb`, `define_shared_example` and
+`materialize_shared_example`), but it scans only files that match its test globs under
+`testPath` and `extraTestPaths`, such as `*_spec.rb`. Without this change, `parity:test`
+would not see those 25.
 
 RFC 0407's `flipper-shared-adapter-tests` has the same need: flipper ships
 `lib/flipper/spec/shared_adapter_specs.rb`. If that story has landed a fix, close

@@ -17,7 +17,8 @@ blocked-by: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 8. The Devise model's `otp_provisioning_uri` needs `OTP::URI`.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 8. The Devise model's
+`otp_provisioning_uri` needs `OTP::URI`.
 
 - `vendor/rotp/v6.4.0/lib/rotp/hotp.rb` (31 lines): `verify` `:14-19`
 - `vendor/rotp/v6.4.0/lib/rotp/otp/uri.rb` (82 lines)

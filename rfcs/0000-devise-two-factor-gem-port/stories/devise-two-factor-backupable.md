@@ -19,8 +19,9 @@ blocked-by: null
 
 RFC § Design 7.
 
-- `vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_backupable.rb` (61 lines):
-  `generate_otp_backup_codes!` `:17-30`, `invalidate_otp_backup_code!` `:34-50`
+- `vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/models/two_factor_backupable.rb`
+  (61 lines): `generate_otp_backup_codes!` `:17-30`, `invalidate_otp_backup_code!`
+  `:34-50`
 - `lib/devise_two_factor/strategies/two_factor_backupable.rb` (27)
 - `lib/devise_two_factor/spec_helpers/two_factor_backupable_shared_examples.rb`
   (117) and `spec/devise/models/two_factor_backupable_spec.rb` (32): 11 examples
@@ -32,6 +33,8 @@ column types compare with the raw database value
 
 ## Acceptance criteria
 
+- [ ] `addModule` registers `twoFactorBackupable` after Devise's own modules, as
+      `lib/devise-two-factor.rb:39-40` does.
 - [ ] `generateOtpBackupCodesBang` returns the plain codes, assigns bcrypt hashes and
       does not save. The pepper is used.
 - [ ] `invalidateOtpBackupCodeBang` is async, awaits `saveBang`, and resolves to `true`

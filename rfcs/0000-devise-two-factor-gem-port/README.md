@@ -19,7 +19,9 @@ clusters:
 related-rfcs:
   - "0309-devise"
   - "0388-devise-passwordless-gem-port"
+  - "0389-devise-security-gem-port"
   - "0407-flipper-gem-port"
+  - "0415-paper-trail-gem-port"
   - "0416-pundit-gem-port"
 ---
 
@@ -41,7 +43,7 @@ Port two gems to two new published packages:
   password.
 
 Both were the latest release on 2026-12-23. The target is 100% on `parity:api`
-and all 119 upstream examples (91 and 28). The work is 14 stories, about 4,770
+and all 119 upstream examples (91 and 28). The work is 15 stories, about 5,120
 estimated lines.
 
 This is authentication code, and upstream's own tests do not cover sign-in: they
@@ -194,12 +196,12 @@ only from the request params.
 Nothing locks the row, so two requests that both read before either saves are both
 accepted.
 
-| Run                                                     | Both accepted |
-| ------------------------------------------------------- | ------------: |
-| Ruby, two copies loaded before either saves             |      20 of 20 |
-| Ruby, two threads each doing find and validate          |      0 of 100 |
-| trails, the same as two concurrent calls, each database |      50 of 50 |
-| trails, the same inside `withLock`                      |       0 of 10 |
+| Run                                                              | Both accepted |
+| ---------------------------------------------------------------- | ------------: |
+| Ruby, two copies loaded before either saves                      |      20 of 20 |
+| Ruby, two threads each doing find and validate                   |      0 of 100 |
+| trails, two concurrent find-and-validate calls, on each database |      50 of 50 |
+| trails, the same calls inside `withLock`, on each database       |       0 of 10 |
 
 So the race is upstream's, but **awaiting makes it far easier to hit**: in Ruby the
 gap is a few milliseconds on separate threads, while one Node process switches to
@@ -242,7 +244,7 @@ on two connections.
 - **Leaks.** `user.toJSON()` includes the decrypted `otp_secret`,
   `consumed_timestep` and `otp_backup_codes`, in Rails and in trails: Devise's list
   of attributes to hide does not have them
-  (`packages/devise/lib/models/authenticatable.ts:61`). Matched and documented
+  (`packages/devise/lib/models/authenticatable.ts:75`). Matched and documented
   (Open question 5). New trails apps already filter `otp` from logs and `inspect`
   (`packages/trailties/lib/generators/trails/app/templates/config/application.ts.tt:48`).
 - **Keys.** Upstream's setup starts with `rails db:encryption:init`. trails has no
@@ -293,15 +295,16 @@ on two connections.
   `docs/porting/override-arity.md` in trails has the settled form.
 - **Test vectors.** Upstream covers all ten HOTP values of RFC 4226 Appendix D,
   and three TOTP times in six digits. The port adds the full RFC 6238 Appendix B
-  table: six times in eight digits for each of SHA-1, SHA-256 and SHA-512. One of
-  them, 20,000,000,000, is above 2^32.
+  table: six times in eight digits for each of SHA-1, SHA-256 and SHA-512. Those
+  counters all fit in 32 bits, so the large-counter tests above are separate.
 - **The CLI is in scope.** `cli.rb`, `arguments.rb` and `bin/rotp` are 158 lines
   with 19 of the 91 examples, and `OptionParser` is already in ruby-compat.
 
 ### 9. Required sign-in tests
 
 Upstream tests neither strategy. The strategy stories test them through a real
-Devise app, on all three databases. For a user who needs a code, each of these
+Devise app, on all three databases. The gem ships no such app, so
+`devise-two-factor-test-app` builds a small one. For a user who needs a code, each of these
 **must fail to sign in** with the right password:
 
 - no code, an empty code, a blank code
@@ -328,7 +331,7 @@ And these must hold:
   following flipper's shared adapter tests (RFC 0407). `parity:test` reads shared
   examples only from files that match its test globs, and these are in `lib/`, so
   `parity-credits-shared-examples-shipped-in-lib` comes first.
-- **`checkFields`.** `required_fields` ports as `requiredFields`, which
+- **Required fields.** `required_fields` ports as `requiredFields`, which
   `Devise.Models.checkFieldsBang` reads.
 - **Demo.** `demo/` holds only links to two other repositories. There is nothing to
   port.
@@ -356,11 +359,12 @@ And these must hold:
 
 ## Rollout
 
-The **smallest useful slice** is the seven stories marked with a star: a Devise
+The **smallest useful slice** is the eight stories marked with a star: a Devise
 user with `otp_required_for_login` who can sign in only with the right password and
-a valid, unused code. The suggested slice was TOTP, then the model and strategy. It
-needs two more: the provisioning URI, because the model's own examples test it, and
-the parity change that credits those examples.
+a valid, unused code. Beyond TOTP, the
+model and the strategy, it needs the provisioning URI, because the model's own
+examples test it; the parity change that credits those examples; and an app to sign
+in to.
 
 | Phase | Story                                             | Scope                                        | est-loc | Examples |
 | ----: | ------------------------------------------------- | -------------------------------------------- | ------: | -------: |
@@ -368,18 +372,21 @@ the parity change that credits those examples.
 |     1 | ★ `parity-credits-shared-examples-shipped-in-lib` | parity: § 10                                 |     120 |        — |
 |     1 | `activerecord-db-encryption-init-task`            | activerecord: § 6                            |     100 |        — |
 |     2 | ★ `rotp-totp`                                     | `OTP`, `TOTP`                                |     550 |       22 |
+|     2 | ★ `devise-two-factor-package-setup`               | Pin, package, config, module list            |     300 |        — |
 |     3 | ★ `rotp-hotp-and-provisioning-uri`                | `HOTP`, `OTP::URI`                           |     550 |       41 |
-|     3 | ★ `devise-two-factor-package-setup`               | Pin, package, config, module list            |     300 |        — |
-|     4 | `rotp-cli`                                        | `CLI`, `Arguments`, `bin/rotp`               |     400 |       19 |
 |     4 | ★ `devise-two-factor-authenticatable-model`       | Model and its shared examples                |     450 |       17 |
-|     5 | ★ `devise-two-factor-authenticatable-strategy`    | Strategy and the § 9 tests                   |     550 |        — |
-|     6 | `devise-two-factor-backupable`                    | Backup-code model, strategy, shared examples |     550 |       11 |
-|     6 | `devise-two-factor-reads-rows-written-by-rails`   | § 6, both directions                         |     150 |        — |
-|     6 | `devise-two-factor-generator`                     | § 10                                         |     300 |        — |
-|     7 | `devise-two-factor-single-use-under-concurrency`  | § 5, if Open question 1 is answered "lock"   |     200 |        — |
-|     8 | `devise-two-factor-parity-closeout`               | README, generated app, final parity          |     200 |        — |
+|     4 | `rotp-cli`                                        | `CLI`, `Arguments`, `bin/rotp`               |     400 |       19 |
+|     5 | ★ `devise-two-factor-test-app`                    | A Devise app to sign in to, § 9              |     350 |        — |
+|     6 | ★ `devise-two-factor-authenticatable-strategy`    | Strategy and the § 9 tests                   |     550 |        — |
+|     7 | `devise-two-factor-backupable`                    | Backup-code model, strategy, shared examples |     550 |       11 |
+|     7 | `devise-two-factor-generator`                     | § 10                                         |     300 |        — |
+|     8 | `devise-two-factor-reads-rows-written-by-rails`   | § 6, both directions                         |     150 |        — |
+|     8 | `devise-two-factor-single-use-under-concurrency`  | § 5, if Open question 1 is answered "lock"   |     200 |        — |
+|     9 | `devise-two-factor-parity-closeout`               | README, generated app, final parity          |     200 |        — |
 
-Phases follow `deps`; stories in one phase can run at the same time.
+Phases follow `deps`; stories in one phase can run at the same time. If Open question 1
+is answered "match upstream" or Open question 3 "no", close that story and drop it
+from the closeout story's `deps`.
 
 ## Verification
 

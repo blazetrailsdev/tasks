@@ -17,7 +17,8 @@ blocked-by: null
 
 ## Context
 
-Part of the smallest useful slice (RFC § Rollout). RFC § Design 1 and 8. rotp is not vendored and has no package.
+Part of the smallest useful slice (RFC § Rollout). RFC § Design 1 and 8. rotp is not
+vendored and has no package.
 
 - `lib/rotp.rb` (10 lines), `lib/rotp/version.rb` (3), `lib/rotp/base32.rb` (76)
 - `spec/lib/rotp/base32_spec.rb` (81 lines, 9 examples)

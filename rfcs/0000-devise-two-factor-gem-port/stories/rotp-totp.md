@@ -19,8 +19,8 @@ blocked-by: null
 
 Part of the smallest useful slice (RFC § Rollout). RFC § Design 8.
 
-- `vendor/rotp/v6.4.0/lib/rotp/otp.rb` (97 lines): `generate_otp` `:41-55`, `verify` `:59-64`,
-  `int_to_bytestring` `:74-85`, `time_constant_compare` `:88-95`
+- `vendor/rotp/v6.4.0/lib/rotp/otp.rb` (97 lines): `generate_otp` `:41-55`, `verify`
+  `:59-64`, `int_to_bytestring` `:74-85`, `time_constant_compare` `:88-95`
 - `vendor/rotp/v6.4.0/lib/rotp/totp.rb` (81 lines): `verify` `:39-49`, `get_timecodes` and
   `timecode` `:63-79`
 - `vendor/rotp/v6.4.0/spec/lib/rotp/totp_spec.rb` (295 lines, 27 examples). The 5 under

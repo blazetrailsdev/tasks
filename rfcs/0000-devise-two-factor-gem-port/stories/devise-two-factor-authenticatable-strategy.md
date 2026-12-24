@@ -5,7 +5,7 @@ updated: 2026-12-23
 rfc: "0000-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]
-deps: ["devise-two-factor-authenticatable-model"]
+deps: ["devise-two-factor-test-app"]
 deps-rfc: []
 est-loc: 550
 priority: null
@@ -19,8 +19,8 @@ blocked-by: null
 
 Completes the smallest useful slice (RFC § Rollout). RFC § Design 2, 3, 4 and 9.
 
-`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/strategies/two_factor_authenticatable.rb` (37 lines).
-Upstream has no test for it.
+`vendor/devise-two-factor/v6.4.1/lib/devise_two_factor/strategies/two_factor_authenticatable.rb`
+(37 lines). Upstream has no test for it.
 
 RFC § Design 2 traces the awaits in Devise and Warden with their `file:line`. The
 chain is sound; a missing `await` in this file is the risk. In a prototype, removing
@@ -30,8 +30,8 @@ the one before `this.validate(...)` signed users in with no code.
 
 - [ ] The strategy ports line by line, and awaits the lookup, `this.validate(...)`,
       `super.authenticateBang()` and the code check.
-- [ ] Tests sign in through a real Devise app with sessions and the
-      `sessions/new` route, on all three databases.
+- [ ] Tests sign in with a request to the `devise-two-factor-test-app` app, on all three
+      databases.
 - [ ] For a user who needs a code, with the right password, each of these fails to
       sign in: no code; an empty code; a blank code; a wrong code; a used code; an
       expired code; a code from beyond the drift; an array, an object and a number.

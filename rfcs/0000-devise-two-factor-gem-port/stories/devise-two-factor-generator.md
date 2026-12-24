@@ -19,13 +19,13 @@ blocked-by: null
 
 RFC § Design 4 and 10, and Open question 2.
 
-`vendor/devise-two-factor/v6.4.1/lib/generators/devise_two_factor/devise_two_factor_generator.rb` (75 lines):
-migration `:17-26`, Warden block `:28-36`, model edit `:38-60`. Upstream has no test
-for it.
+`vendor/devise-two-factor/v6.4.1/lib/generators/devise_two_factor/devise_two_factor_generator.rb`
+(75 lines): migration `:17-26`, Warden block `:28-36`, model edit `:38-60`. Upstream has
+no test for it.
 
 `packages/devise-invitable/lib/generators` and
 `packages/devise-passwordless/lib/generators` edit the same two files. The model
-contents trails writes are at `packages/devise/lib/generators/devise/orm-helpers.ts:15-25`.
+contents trails writes are at `packages/devise/lib/generators/devise/orm-helpers.ts:16-25`.
 `Generators.invoke` is at `packages/trailties/lib/generators.ts:169`.
 
 ## Acceptance criteria
