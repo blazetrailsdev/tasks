@@ -2,7 +2,7 @@
 title: "actionview: accept a date.order of Symbols, as Rails' YAML locale files write it"
 status: draft
 updated: 2026-12-23
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
 packages: ["actionview"]
 deps: []

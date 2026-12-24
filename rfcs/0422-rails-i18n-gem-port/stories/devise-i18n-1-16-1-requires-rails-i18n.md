@@ -2,7 +2,7 @@
 title: "devise-i18n: bump to 1.16.1, which requires rails-i18n"
 status: draft
 updated: 2026-12-23
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-consumers
 packages: ["devise-i18n"]
 deps: ["trails-i18n-trailtie"]

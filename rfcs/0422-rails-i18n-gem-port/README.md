@@ -1,5 +1,5 @@
 ---
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 title: "@blazetrails/trails-i18n: port rails-i18n 8.1.2 (123 locales, plural rules, ordinals, transliteration)"
 status: draft
 created: 2026-12-23
@@ -30,10 +30,7 @@ related-rfcs:
   - "0286-zeitwerk-native-js-vite-ssr-plugin"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number. -->
-
-# RFC — `@blazetrails/trails-i18n`: port the rails-i18n gem
+# RFC 0422 — `@blazetrails/trails-i18n`: port the rails-i18n gem
 
 ## Summary
 

@@ -2,7 +2,7 @@
 title: "trails-i18n: port the shared pluralization examples and the languages that use only them"
 status: draft
 updated: 2026-12-23
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-specs
 packages: ["trails-i18n"]
 deps: ["trails-i18n-locale-generator", "test-compare-reads-the-rails-i18n-specs"]

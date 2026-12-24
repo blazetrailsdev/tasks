@@ -2,7 +2,7 @@
 title: "trails-i18n: generate the locale modules from the vendored YAML, with a CI drift check"
 status: draft
 updated: 2026-12-23
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-core
 packages: ["trails-i18n"]
 deps: ["trails-i18n-pluralization-rules"]

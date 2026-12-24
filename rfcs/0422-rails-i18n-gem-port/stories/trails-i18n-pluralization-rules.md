@@ -2,7 +2,7 @@
 title: "trails-i18n: port the 19 plural rules"
 status: draft
 updated: 2026-12-23
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-core
 packages: ["trails-i18n"]
 deps: ["trails-i18n-package-setup", "big-decimal-modulo-and-round-mode-check"]

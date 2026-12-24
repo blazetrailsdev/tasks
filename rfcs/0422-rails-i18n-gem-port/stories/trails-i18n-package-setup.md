@@ -2,7 +2,7 @@
 title: "Vendor rails-i18n 8.1.2 and create @blazetrails/trails-i18n with TrailsI18n.enabledModules"
 status: draft
 updated: 2026-12-23
-rfc: "0000-rails-i18n-gem-port"
+rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
 packages: ["trails-i18n"]
 deps: []
