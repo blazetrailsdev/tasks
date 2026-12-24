@@ -1,9 +1,9 @@
 ---
 rfc: "0416-pundit-gem-port"
 title: "@blazetrails/pundit: port pundit 2.5.2 (policy-object authorization) to full API and test parity"
-status: draft
+status: active
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - pundit
