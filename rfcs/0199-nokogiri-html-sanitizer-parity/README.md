@@ -12,7 +12,9 @@ packages:
   - "image-processing"
   - "tzinfo"
   - "ruby-compat"
-clusters: []
+clusters:
+  - "html-sanitizer-tests"
+  - "nokogiri-tests"
 related-rfcs:
   - "0176-actionview-helpers"
   - "0193-small-gem-ports-parity-100"
