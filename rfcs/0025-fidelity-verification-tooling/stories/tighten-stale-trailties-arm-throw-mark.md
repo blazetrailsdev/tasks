@@ -1,7 +1,7 @@
 ---
 title: "parity: tighten the stale trailties arm-throw mark (2 above the current 0)"
-status: draft
-updated: 2026-10-02
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): the mark is 0"
 ---
 
 ## Context

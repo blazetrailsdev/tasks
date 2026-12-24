@@ -1,6 +1,6 @@
 ---
 title: "Bound every activestorage-media-binaries step in CI"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

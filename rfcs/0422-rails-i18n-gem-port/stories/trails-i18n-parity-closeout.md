@@ -1,6 +1,6 @@
 ---
 title: "trails-i18n: write the README and close parity"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-close
@@ -16,9 +16,9 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T15:42:03Z"
+assignee: "trails-i18n-parity-closeout"
 blocked-by: null
 ---
 

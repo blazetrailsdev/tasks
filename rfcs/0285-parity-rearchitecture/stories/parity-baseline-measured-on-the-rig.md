@@ -1,7 +1,7 @@
 ---
 title: "Baseline: re-measure the gate stack on the rig and make it the cutover comparison point"
-status: ready
-updated: 2026-12-09
+status: closed
+updated: 2026-12-24
 rfc: "0285-parity-rearchitecture"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "The operator dropped the second parity engine on 2026-12-24 (tasks#468, RFC parity-one-stack). The gates stay where they are and are improved in place."
 ---
 
 ## Context

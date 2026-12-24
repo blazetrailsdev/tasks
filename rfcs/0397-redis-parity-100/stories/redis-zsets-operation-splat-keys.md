@@ -1,7 +1,7 @@
 ---
 title: "redis: converge zinter/zunion/zdiff to Ruby splat keys"
-status: ready
-updated: 2026-12-22
+status: in-progress
+updated: 2026-12-24
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11802
+claim: "2026-12-24T15:14:31Z"
+assignee: "redis-xxh3-and-digest-consistency"
 blocked-by: null
 closed-reason: null
 ---

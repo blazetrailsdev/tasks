@@ -1,6 +1,6 @@
 ---
 title: "Restore the tzinfo-data cache in every job that runs build:data"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

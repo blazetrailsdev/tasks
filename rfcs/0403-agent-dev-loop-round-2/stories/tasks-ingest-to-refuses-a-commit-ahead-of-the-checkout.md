@@ -1,6 +1,6 @@
 ---
 title: "tasks ingest --to refuses a commit the checkout does not have, instead of skipping its stories"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

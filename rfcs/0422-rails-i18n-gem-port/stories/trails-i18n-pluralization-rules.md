@@ -1,6 +1,6 @@
 ---
 title: "trails-i18n: port the 19 plural rules"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-core
@@ -9,9 +9,9 @@ deps: ["trails-i18n-package-setup", "big-decimal-modulo-and-round-mode-check"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T15:42:03Z"
+assignee: "trails-i18n-pluralization-rules"
 blocked-by: null
 ---
 

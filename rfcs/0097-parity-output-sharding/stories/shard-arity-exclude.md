@@ -1,7 +1,7 @@
 ---
 title: "Shard arity-exclude.json into a per-Ruby-file tree"
-status: ready
-updated: 2026-08-10
+status: closed
+updated: 2026-12-24
 rfc: "0097-parity-output-sharding"
 cluster: api-compare
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): `arity-exclude.json` no longer exists"
 ---
 
 ## Context

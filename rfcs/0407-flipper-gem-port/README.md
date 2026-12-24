@@ -24,7 +24,7 @@ related-rfcs:
   - "0199-nokogiri-html-sanitizer-parity"
   - "0315-html-sanitizer"
   - "0348-ruby-compat"
-priority: 5
+priority: 9
 ---
 
 # RFC 0407 — `@blazetrails/flipper`: port the flipper gem

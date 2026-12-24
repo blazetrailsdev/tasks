@@ -1,7 +1,7 @@
 ---
 title: "Prune ~200 stale entries from the standalone-associations and no-explicit-any allowlists"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): both allowlists are gone; trails#9135 made them per-file counts compared with `origin/main`"
 ---
 
 ## Context

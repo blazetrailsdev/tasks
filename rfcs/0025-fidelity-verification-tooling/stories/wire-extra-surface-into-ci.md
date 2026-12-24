@@ -1,7 +1,7 @@
 ---
 title: "Gate the extra-surface novel count on an only-shrink high-water mark"
-status: draft
-updated: 2026-08-03
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): CI runs both halves in `api-compare/post-compare-gates.ts`"
 ---
 
 ## Context

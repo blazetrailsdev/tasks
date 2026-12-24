@@ -1,6 +1,6 @@
 ---
 title: "A release PR can merge without bumping a package added to main after its CI ran"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-i18n: generate the locale modules from the vendored YAML, with a CI drift check"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-core
@@ -9,9 +9,9 @@ deps: ["trails-i18n-pluralization-rules"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T15:42:03Z"
+assignee: "trails-i18n-locale-generator"
 blocked-by: null
 ---
 

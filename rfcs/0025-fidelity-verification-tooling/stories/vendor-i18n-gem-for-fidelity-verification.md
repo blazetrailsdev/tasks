@@ -1,7 +1,7 @@
 ---
 title: "Vendor the i18n gem so ActiveSupport/ActiveModel i18n ports can be verified against source"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 deps: []
@@ -11,7 +11,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): i18n is vendored (`vendor/sources.ts:1051`)"
 ---
 
 ## Context

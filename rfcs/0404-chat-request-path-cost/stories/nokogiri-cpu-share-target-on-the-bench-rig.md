@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-cpu-share-target-on-the-bench-rig"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0404-chat-request-path-cost"
 cluster: null

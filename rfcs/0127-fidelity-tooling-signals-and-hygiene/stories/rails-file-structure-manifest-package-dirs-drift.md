@@ -1,7 +1,7 @@
 ---
 title: "file-structure manifest: same PACKAGE_DIRS drift, 124 dead actionpack keys"
-status: ready
-updated: 2026-08-24
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [actionpack, activemodel, arel]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): the map is derived from the parity config (`api-compare/config.ts:269`), and the hand-kept copy is gone"
 ---
 
 ## Context

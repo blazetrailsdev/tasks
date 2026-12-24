@@ -1,6 +1,6 @@
 ---
 title: "parity:changed covers the CI gates a ruby-compat change can red"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

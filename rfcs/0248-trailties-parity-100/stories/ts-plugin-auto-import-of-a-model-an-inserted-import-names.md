@@ -1,6 +1,6 @@
 ---
 title: "ts-plugin-auto-import-of-a-model-an-inserted-import-names"
-status: ready
+status: claimed
 updated: 2026-12-24
 rfc: "0248-trailties-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T15:44:34Z"
+assignee: "global-skip-groups-score-or-receipt-trailties-definitions"
 blocked-by: null
 closed-reason: null
 ---

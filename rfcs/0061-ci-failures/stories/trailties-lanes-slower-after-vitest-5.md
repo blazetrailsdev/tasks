@@ -1,6 +1,6 @@
 ---
 title: "Check whether three Trailties CI lanes got slower with vitest 5"
-status: in-progress
+status: blocked
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: trails#11800
 claim: "2026-12-24T13:44:36Z"
 assignee: "playground-firefox-smoke-misses-visible-preview-heading"
-blocked-by: null
+blocked-by: "Waits for mountable-engine-loads-twice-when-the-framework-is-external: the last slow file, scaffold-generator.test.ts (277s to 316s), generates mountable engines, which break when the framework is external. trails#11800 names the causes and fixes the other files."
 closed-reason: null
 ---
 

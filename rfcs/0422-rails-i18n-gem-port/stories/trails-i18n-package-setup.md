@@ -1,6 +1,6 @@
 ---
 title: "Vendor rails-i18n 8.1.2 and create @blazetrails/trails-i18n with TrailsI18n.enabledModules"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T15:42:03Z"
+assignee: "trails-i18n-package-setup"
 blocked-by: null
 ---
 

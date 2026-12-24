@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: add BigDecimal#% and raise on an unknown BigDecimal#round mode"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-setup
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 140
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T15:42:02Z"
+assignee: "big-decimal-modulo-and-round-mode-check"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Shard the assertion mark per Rails test file"
-status: draft
-updated: 2026-09-17
+status: closed
+updated: 2026-12-24
 rfc: "0097-parity-output-sharding"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): the mark file no longer exists; the gate compares with the artifact of the merge base (`test-compare/lint-assertion-mismatches.ts`)"
 ---
 
 ## Context

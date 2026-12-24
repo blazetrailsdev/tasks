@@ -1,7 +1,7 @@
 ---
 title: "Scoped call-args gate reds mail's logger-delivery deliver! where the unscoped gate is green"
-status: draft
-updated: 2026-12-09
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): a scoped run of mail passes every gate on `main` at 2198674e0d, where this story reports it red"
 ---
 
 ## Context

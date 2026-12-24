@@ -1,7 +1,7 @@
 ---
 title: "Shard body-pins.json and inheritance-exclude.json"
-status: ready
-updated: 2026-08-10
+status: closed
+updated: 2026-12-24
 rfc: "0097-parity-output-sharding"
 cluster: api-compare
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): body pins are one file per package (`packages/<pkg>/parity/body-pins.json`, 41 files), and `inheritance-exclude` no longer exists"
 ---
 
 ## Context

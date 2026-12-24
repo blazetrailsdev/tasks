@@ -1,6 +1,6 @@
 ---
 title: "mysql2 close spec flakes when another connection moves the server-wide Aborted_clients counter"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null

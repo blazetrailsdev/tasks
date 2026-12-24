@@ -7,6 +7,7 @@ cluster: null
 packages: ["activerecord", "activesupport"]
 deps:
   - extract-ts-api-stamp-mixin-section-visibility
+  - stats-feed-pinned-to-the-parsers-trailmap-runs
 deps-rfc: []
 est-loc: 380
 priority: 7

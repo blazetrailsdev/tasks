@@ -1,7 +1,7 @@
 ---
 title: "park-body-pins-gate-until-pin-floor"
-status: draft
-updated: 2026-08-03
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): the gate is no longer empty: 41 packages have pins"
 ---
 
 ## Context

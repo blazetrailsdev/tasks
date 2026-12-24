@@ -1,7 +1,7 @@
 ---
 title: "website: add generated .svelte-kit/** to the eslint global ignores"
-status: ready
-updated: 2026-07-30
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 packages: [website]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): `eslint.config.mjs:157` ignores it"
 ---
 
 ## Context

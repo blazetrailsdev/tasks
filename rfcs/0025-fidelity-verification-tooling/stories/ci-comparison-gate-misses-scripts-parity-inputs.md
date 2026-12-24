@@ -1,7 +1,7 @@
 ---
 title: "CI: a scripts/parity-only diff (conventions.ts, unported-files) skips Rails API/Test Comparison"
-status: draft
-updated: 2026-10-01
+status: closed
+updated: 2026-12-24
 rfc: "0025-fidelity-verification-tooling"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): the files moved to `parity/`, which `scripts/ci/plan.mjs:84` matches"
 ---
 
 ## Context

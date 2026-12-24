@@ -1,7 +1,7 @@
 ---
 title: "New engine: extra surface and its ratchet (`parity:api:extra`, `:extra:gate`) over the index"
-status: ready
-updated: 2026-12-09
+status: closed
+updated: 2026-12-24
 rfc: "0285-parity-rearchitecture"
 cluster: gates
 packages: [parity]
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "The operator dropped the second parity engine on 2026-12-24 (tasks#468, RFC parity-one-stack). The gates stay where they are and are improved in place."
 ---
 
 ## Context

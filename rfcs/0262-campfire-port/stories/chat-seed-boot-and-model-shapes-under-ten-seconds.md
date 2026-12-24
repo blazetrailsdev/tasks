@@ -1,6 +1,6 @@
 ---
 title: "Chat: db:seed runs in under 10 seconds, through boot time and per-class model shapes"
-status: ready
+status: claimed
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T15:47:18Z"
+assignee: "chat-seed-boot-and-model-shapes-under-ten-seconds"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trailties: gate CI at 100% API and test parity"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0248-trailties-parity-100"
 cluster: receipts

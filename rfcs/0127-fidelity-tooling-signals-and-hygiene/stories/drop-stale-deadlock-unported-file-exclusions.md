@@ -1,7 +1,7 @@
 ---
 title: "Drop stale deadlock-test exclusions from unported-files.ts (PG siblings already ported)"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): no register names a deadlock or `transaction_nested` test any more"
 ---
 
 ## Context

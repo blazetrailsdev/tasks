@@ -1,7 +1,7 @@
 ---
 title: "Fix the dangling CLAUDE.md citation in virtual-source-files-plan.md"
-status: draft
-updated: 2026-10-08
+status: closed
+updated: 2026-12-24
 rfc: "0127-fidelity-tooling-signals-and-hygiene"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): the document is no longer in trails"
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "`parity-next check --changed` computes the closure from the index and runs in one process"
-status: ready
-updated: 2026-12-09
+status: closed
+updated: 2026-12-24
 rfc: "0285-parity-rearchitecture"
 cluster: runner
 packages: [parity, scripts]
@@ -15,7 +15,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "The operator dropped the second parity engine on 2026-12-24 (tasks#468, RFC parity-one-stack). The gates stay where they are and are improved in place."
 ---
 
 ## Context

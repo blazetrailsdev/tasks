@@ -1,6 +1,6 @@
 ---
 title: "trails-i18n: port the shared pluralization examples and the languages that use only them"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-specs
@@ -9,9 +9,9 @@ deps: ["trails-i18n-locale-generator", "test-compare-reads-the-rails-i18n-specs"
 deps-rfc: []
 est-loc: 420
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11797
+claim: "2026-12-24T15:42:03Z"
+assignee: "trails-i18n-pluralization-specs-shared-rules"
 blocked-by: null
 ---
 

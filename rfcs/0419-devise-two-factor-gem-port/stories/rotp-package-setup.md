@@ -1,6 +1,6 @@
 ---
 title: "rotp: vendor 6.4.0, create the package and port Base32"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: rotp
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11801
+claim: "2026-12-24T15:24:05Z"
+assignee: "rotp-package-setup"
 blocked-by: null
 ---
 

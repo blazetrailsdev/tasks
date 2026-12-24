@@ -1,7 +1,7 @@
 ---
 title: "Repoint ~60 stale scripts/api-compare/unported-files.ts breadcrumbs at the sharded register"
-status: ready
-updated: 2026-08-10
+status: closed
+updated: 2026-12-24
 rfc: "0097-parity-output-sharding"
 cluster: api-compare
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): nothing on `main` names either old path any more"
 ---
 
 ## Context

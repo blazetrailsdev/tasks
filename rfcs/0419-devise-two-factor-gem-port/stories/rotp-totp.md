@@ -1,6 +1,6 @@
 ---
 title: "rotp: port OTP and TOTP"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0419-devise-two-factor-gem-port"
 cluster: rotp
@@ -9,9 +9,9 @@ deps: ["rotp-package-setup"]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11801
+claim: "2026-12-24T15:24:07Z"
+assignee: "rotp-totp"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "scoped-comparison.sh compares actionpack under its four lib-path keys"
-status: draft
-updated: 2026-11-18
+status: closed
+updated: 2026-12-24
 rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Premise gone, checked on trails main (2198674e0d): `parity changed` runs an actionpack file under its four units (`packages/parity/lib/changed.ts:96`), with a test (`packages/parity/test/changed.test.ts:71-75`); `parity-scoped-verdicts-equal-full-verdicts` checks that each is green"
 ---
 
 ## Context

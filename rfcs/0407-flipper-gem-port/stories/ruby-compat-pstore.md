@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: port PStore"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup

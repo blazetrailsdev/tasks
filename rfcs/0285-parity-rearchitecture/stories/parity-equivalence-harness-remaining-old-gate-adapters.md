@@ -1,7 +1,7 @@
 ---
 title: "Equivalence harness: old-gate adapters for every remaining gate, and findings for the stats gates"
-status: draft
-updated: 2026-12-10
+status: closed
+updated: 2026-12-24
 rfc: "0285-parity-rearchitecture"
 cluster: harness
 packages: [parity]
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "The operator dropped the second parity engine on 2026-12-24 (tasks#468, RFC parity-one-stack). The gates stay where they are and are improved in place."
 ---
 
 ## Context
