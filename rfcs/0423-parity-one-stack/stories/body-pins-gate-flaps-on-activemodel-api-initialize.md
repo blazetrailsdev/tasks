@@ -1,6 +1,6 @@
 ---
 title: "body-pins-gate-flaps-on-activemodel-api-initialize"
-status: claimed
+status: done
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11601
 claim: "2026-12-24T16:44:47Z"
 assignee: "body-pins-gate-flaps-on-activemodel-api-initialize"
 blocked-by: null

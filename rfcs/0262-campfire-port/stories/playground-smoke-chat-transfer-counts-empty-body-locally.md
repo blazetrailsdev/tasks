@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke counts chat's image as an empty body outside CI"
-status: ready
+status: claimed
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T17:16:05Z"
+assignee: "playground-dev-server-reloads-during-first-chat-boot"
 blocked-by: null
 closed-reason: null
 ---

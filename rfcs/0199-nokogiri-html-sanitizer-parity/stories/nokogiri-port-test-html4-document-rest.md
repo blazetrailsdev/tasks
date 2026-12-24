@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-html4-document-rest"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

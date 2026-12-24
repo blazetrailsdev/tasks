@@ -1,6 +1,6 @@
 ---
 title: "Run the promise-count gate on website-only diffs"
-status: ready
+status: claimed
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 15
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-24T17:44:44Z"
+assignee: "parity-package-publishes-and-matches-the-monorepo"
 blocked-by: null
 closed-reason: null
 ---

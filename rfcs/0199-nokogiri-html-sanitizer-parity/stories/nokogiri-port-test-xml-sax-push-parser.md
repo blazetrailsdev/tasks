@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-xml-sax-push-parser"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
