@@ -1,9 +1,9 @@
 ---
 rfc: "0025-fidelity-verification-tooling"
 title: "Fidelity verification tooling — options-key/constants/deprecation parity, error-class + raw-SQL lint rules"
-status: postponed
+status: closed
 created: 2026-06-12
-updated: 2026-08-17
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - scripts
@@ -19,6 +19,8 @@ priority: 2
 ---
 
 # RFC 0025 — Fidelity verification tooling
+
+> **Closed 2026-12-24, continued by [RFC 0423](../0423-parity-one-stack/README.md):** its open stories moved there, to the parity backlog (0332) or to a package backlog, or were closed.
 
 ## Summary
 

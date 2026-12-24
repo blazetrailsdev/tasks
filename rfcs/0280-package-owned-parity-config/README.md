@@ -1,9 +1,10 @@
 ---
 rfc: "0280-package-owned-parity-config"
 title: "Package-owned parity config: one parity.config.ts per package, gates on by default"
-status: draft
+status: superseded
+superseded-by: "0423-parity-one-stack"
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - "parity"
@@ -13,6 +14,8 @@ clusters:
 ---
 
 # RFC 0280 — Package-owned parity config
+
+> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** the package-owned config shipped. What was left moved there or to the parity backlog, 0332.
 
 ## Summary
 

@@ -1,9 +1,10 @@
 ---
 rfc: "0285-parity-rearchitecture"
 title: "@blazetrails/parity re-architecture: one fact index, declarative gates, one CLI"
-status: draft
+status: superseded
+superseded-by: "0423-parity-one-stack"
 created: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-24
 owner: "@deanmarano"
 packages:
   - "parity"
@@ -29,6 +30,8 @@ priority: 4
 ---
 
 # RFC 0285 — @blazetrails/parity re-architecture: one fact index, declarative gates, one CLI
+
+> **Superseded by [RFC 0423](../0423-parity-one-stack/README.md) on 2026-12-24:** the operator dropped the second engine on 2026-12-24. The gates stay where they are and are improved in place. The stats stories moved there.
 
 ## Summary
 
