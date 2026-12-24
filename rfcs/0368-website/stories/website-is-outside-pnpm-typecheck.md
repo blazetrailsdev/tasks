@@ -2,7 +2,7 @@
 title: "website-is-outside-pnpm-typecheck"
 status: draft
 updated: 2026-09-03
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0368-website"
 cluster: null
 packages: []
 deps: []

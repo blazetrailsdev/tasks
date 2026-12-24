@@ -2,7 +2,7 @@
 title: "escape-typedoc double-escapes typedoc's \\< so generics render as literal &lt;"
 status: draft
 updated: 2026-08-13
-rfc: "0127-fidelity-tooling-signals-and-hygiene"
+rfc: "0368-website"
 cluster: null
 packages:
   - "website"

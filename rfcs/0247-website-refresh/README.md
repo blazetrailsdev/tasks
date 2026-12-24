@@ -197,10 +197,10 @@ are already `done` or `closed`. No action is needed.
   criteria are "`build` passes end to end" and "remove the `false &&`", and
   that is exactly the PR build check this RFC needs. The deploy story depends
   on it.
-- `website-typedoc-backslash-angle-double-escaped` (0127, draft). It is a
+- `website-typedoc-backslash-angle-double-escaped` (0368, draft). It is a
   rendering bug in `scripts/escape-typedoc.mjs`. The all-packages TypeDoc
   story depends on it, so the bug is not multiplied across 54 packages.
-- `website-is-outside-pnpm-typecheck` (0127, draft) and
+- `website-is-outside-pnpm-typecheck` (0368, draft) and
   `website-eslint-ignore-generated-svelte-kit` (0025, ready). These are
   website hygiene and stay where they are.
 - `make-new-package-registration-self-maintaining` (0332, draft). Its website
