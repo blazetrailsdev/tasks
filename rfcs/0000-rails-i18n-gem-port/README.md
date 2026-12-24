@@ -293,8 +293,8 @@ All five spec files are ported under their upstream names, 2,310 examples.
 - `rails/test/lib/check_locales.rb` is ported as support for that spec.
 - **`parity:test` cannot read these specs yet.** Run on the gem, its extractor finds
   200 cases of 1,342: it misses the shared examples, every `it { should … }` and most
-  number loops. `test-compare-reads-the-rails-i18n-specs` fixes that before any spec
-  is ported, or a green gate would prove little. The slice does not wait for it.
+  number loops. `test-compare-reads-the-rails-i18n-specs` fixes that before the three
+  affected specs are ported, or a green gate would prove little. The slice does not wait for it.
 - trails-only tests cover what upstream does not: negative and `BigDecimal` counts,
   and booted apps for § 5 and § 6.
 
