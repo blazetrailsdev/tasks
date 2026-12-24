@@ -2,7 +2,7 @@
 title: "The full CI job runs `parity comparison`, so the gate list exists once"
 status: ready
 updated: 2026-12-24
-rfc: "0000-parity-one-stack"
+rfc: "0423-parity-one-stack"
 cluster: stack
 packages: [parity, scripts]
 deps:

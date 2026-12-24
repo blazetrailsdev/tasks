@@ -2,7 +2,7 @@
 title: "trailmap: the stats sync's log parsers and step reader are modules without a database import"
 status: ready
 updated: 2026-12-24
-rfc: "0000-parity-one-stack"
+rfc: "0423-parity-one-stack"
 cluster: stats
 packages: [parity]
 deps: []

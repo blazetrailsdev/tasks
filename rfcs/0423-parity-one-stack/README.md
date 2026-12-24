@@ -1,5 +1,5 @@
 ---
-rfc: "0000-parity-one-stack"
+rfc: "0423-parity-one-stack"
 title: "Parity: one stack, verdicts you can trust"
 status: active
 created: 2026-12-24
@@ -31,9 +31,7 @@ related-rfcs:
 priority: 4
 ---
 
-# RFC — Parity: one stack, verdicts you can trust
-
-<!-- Unnumbered until merge: the finalizer gives this RFC its number. -->
+# RFC 0423 — Parity: one stack, verdicts you can trust
 
 ## Summary
 
