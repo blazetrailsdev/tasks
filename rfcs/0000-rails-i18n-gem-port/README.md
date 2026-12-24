@@ -13,6 +13,7 @@ packages:
   - devise-i18n
   - vite-plugin-trails
   - trails-tsc
+  - parity
 clusters:
   - rails-i18n-setup
   - rails-i18n-core
@@ -23,6 +24,7 @@ related-rfcs:
   - "0386-devise-i18n-gem-port"
   - "0410-devise-i18n"
   - "0316-i18n"
+  - "0332-parity"
   - "0372-pagy"
   - "0286-zeitwerk-native-js-vite-ssr-plugin"
 ---
@@ -42,7 +44,7 @@ locales, plus the plural rules, ordinals and transliteration those languages nee
 
 The locale files are generated from the vendored YAML by a script, so a version
 bump is a re-run. The code is small: 665 lines of Ruby in `lib`. The work is
-15 stories, about 5,080 estimated hand-written lines. The smallest useful slice
+16 stories, about 5,380 estimated hand-written lines. The smallest useful slice
 is the first five, about 1,940 lines.
 
 ## Motivation
@@ -117,7 +119,15 @@ object, `export { locale as "pt-BR" }`, Prettier) move to one module.
   parsed YAML, allowing the one change in § 3 and nothing else.
 - **What it covers:** all 129 locale files, the 33 ordinal and 16 transliteration
   YAML files, and the 112 pluralization files. The last are Ruby, but they have
-  two shapes. The script matches those two and fails on any other.
+  two shapes. The script matches those two and fails on any other. It writes both as
+  a call or a literal over the hand-ported rules, for example:
+
+  ```ts
+  import { EastSlavic } from "../../trails-i18n/common-pluralizations/east-slavic.js";
+
+  export const ru: Record<string, unknown> = EastSlavic.withLocale("ru")["ru"];
+  ```
+
 - **What it does not:** the 5 ordinal and 2 transliteration files that hold Ruby
   code. Those are ported by hand, and the script lists them by name so that an
   eighth one fails the test.
@@ -162,8 +172,8 @@ ruby-compat's YAML parser and Ruby's agree on every value in all 172 YAML files.
 ### 4. Plural rules
 
 The rules come from the gem, never from `Intl.PluralRules`. The two disagree for
-98 of the 110 locales Intl supports, over a sample of 16 counts, and for 35 of them on a
-plain non-negative integer: for 1,000,000 French is `other` here and `many` in
+98 of the 110 locales Intl supports, over a sample of 16 counts, and for 35 of them on a non-negative
+integer: for 1,000,000 French is `other` here and `many` in
 `Intl`; for 2 Hebrew is `other` here and `two` there. The strings are written for
 the gem's categories.
 
@@ -192,17 +202,20 @@ trails: including it into `Simple` after the backend exists takes effect at once
 and it works with `Fallbacks` included before or after it.
 
 `config.i18n.backend` is applied later, when i18n initializes, so the include
-always reaches the class that was in place **before** the app's choice. Checked in
-Rails and trails:
+always reaches the class that was in place **before** the app's choice. The
+`Simple`, `Chain`, subclass and `KeyValue` rows were checked in a Rails 8.1.4.1 app and
+against trails' i18n package:
 
-| The app's backend                       | Plural rules                                     |
-| --------------------------------------- | ------------------------------------------------ |
-| none chosen (`Simple`)                  | work                                             |
-| a `Chain` that contains a `Simple`      | work, because the inner `Simple` pluralizes      |
-| a subclass of `Simple`                  | work, by inheritance                             |
-| `KeyValue`, or a class of the app's own | not included; the app includes the module itself |
+| The app's backend                  | Plural rules                                                            |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| none chosen (`Simple`)             | work                                                                    |
+| a `Chain` that contains a `Simple` | work, because the inner `Simple` pluralizes                             |
+| a subclass of `Simple`             | work, by inheritance                                                    |
+| a class of the app's own           | not included; the app includes the module itself                        |
+| `KeyValue` alone                   | none, because it cannot store a rule function; chain it with a `Simple` |
 
-The port keeps this and the README documents the last row.
+The port keeps this, and the README documents the last two rows
+(`packages/i18n/lib/backend/key-value.ts:102` raises on a function).
 
 ### 6. Loading
 
@@ -263,8 +276,8 @@ latest, but the project had moved to `github.com/devise-i18n/devise-i18n`, where
 1.16.1 (commit `5f0b37f6170088443b49bac1e7e07af1aed9784a`) was released on
 2026-09-14. That version requires `rails-i18n` and `devise >= 5.0.0`; trails ports
 devise 5.0.4. The dependency arrived in 1.13.0, and 1.15.0 began loading it at
-boot because plurals were broken in languages such as Japanese. The change is therefore a version bump, not an added
-dependency (Open question 3).
+boot because plurals were broken in languages such as Japanese. The change is
+therefore a version bump, not an added dependency (Open question 3).
 
 ### 10. Tests
 
@@ -278,6 +291,10 @@ All five spec files are ported under their upstream names, 2,310 examples.
 - That spec counts `iso-639-2/hsb.yml` as Upper Sorbian's locale file. So the six
   `iso-639-2` files are generated too, and left out of the published package.
 - `rails/test/lib/check_locales.rb` is ported as support for that spec.
+- **`parity:test` cannot read these specs yet.** Run on the gem, its extractor finds
+  200 cases of 1,342: it misses the shared examples, every `it { should … }` and most
+  number loops. `test-compare-reads-the-rails-i18n-specs` fixes that before any spec
+  is ported, or a green gate would prove little. The slice does not wait for it.
 - trails-only tests cover what upstream does not: negative and `BigDecimal` counts,
   and booted apps for § 5 and § 6.
 
@@ -313,19 +330,20 @@ All five spec files are ported under their upstream names, 2,310 examples.
 | ----: | ----------------------------------------------- | ----------------------------------------------- | ------: | ------------------: |
 |     1 | `big-decimal-modulo-and-round-mode-check` ★     | ruby-compat: § 4                                |     140 |                   — |
 |     1 | `rails-i18n-package-setup` ★                    | Vendor pin, package, `enabledModules`           |     300 |                   — |
+|     1 | `is-symbol-refuses-a-lone-colon`                | ruby-compat: § 3                                |      60 |                   — |
+|     2 | `test-compare-reads-the-rails-i18n-specs`       | parity: § 10                                    |     300 |                   — |
 |     2 | `rails-i18n-pluralization-rules` ★              | All 19 rules                                    |     600 |                   — |
 |     3 | `rails-i18n-locale-generator` ★                 | Script, CI check, generated files               |     450 |                   — |
 |     4 | `rails-i18n-trailtie` ★                         | Loading, plural backend, boot tests             |     450 |                   — |
+|     4 | `rails-i18n-pluralization-specs-shared-rules`   | Shared examples and the languages that use them |     420 | 1,265 with the next |
+|     4 | `rails-i18n-locale-specs`                       | Two spec files, two matchers                    |     350 |                 987 |
+|     4 | `pagy-localizes-through-the-rails-i18n-package` | pagy: § 8                                       |     120 |                   — |
 |     5 | `rails-i18n-ordinals`                           | 5 Ruby ordinal files and their spec             |     220 |                   4 |
 |     5 | `rails-i18n-transliteration`                    | Russian, Ukrainian and their spec               |     620 |                  54 |
-|     5 | `rails-i18n-pluralization-specs-shared-rules`   | Shared examples and the languages that use them |     420 | 1,265 with the next |
-|     6 | `rails-i18n-pluralization-specs-own-rules`      | Languages with their own examples               |     450 |             (above) |
-|     5 | `rails-i18n-locale-specs`                       | Two spec files, two matchers                    |     350 |                 987 |
-|     5 | `is-symbol-refuses-a-lone-colon`                | ruby-compat: § 3                                |      60 |                   — |
-|     5 | `pagy-localizes-through-the-rails-i18n-package` | pagy: § 8                                       |     120 |                   — |
+|     5 | `rails-i18n-pluralization-specs-own-rules`      | Languages with their own examples               |     450 |             (above) |
 |     5 | `devise-i18n-1-16-1-requires-rails-i18n`        | devise-i18n: § 9                                |     500 |                   — |
 |     5 | `one-bundle-targets-carry-trailtie-locales`     | vite-plugin-trails: § 7                         |     250 |                   — |
-|     7 | `rails-i18n-parity-closeout`                    | README, final parity                            |     150 |                   — |
+|     6 | `rails-i18n-parity-closeout`                    | README, final parity                            |     150 |                   — |
 
 ★ is the smallest useful slice, 5 stories and about 1,940 lines. An app with
 `availableLocales: ["en", "fr", "ru"]` then gets translated validation errors,
@@ -343,12 +361,12 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 ## Verification
 
 - `pnpm parity:api --package rails-i18n` at 100%, with no `unportedFiles` row.
-- `pnpm parity:test --package rails-i18n` matches every upstream spec, and the port
+- `pnpm parity:test --package rails-i18n` matches 1,342 of 1,342 cases, and the port
   runs 2,310 examples.
 - All 172 YAML files equal their modules, with `date.order` as the only change.
-- These come from a real Rails 8.1.4.1 app. The scratch check for this RFC got the
-  same text from trails for all but the validation message and `parameterize`,
-  which it did not try:
+- These come from a real Rails 8.1.4.1 app. A scratch check got the same text from
+  trails' built packages with the generated French and Russian modules, and with a
+  stand-in Russian rule for the last row:
 
 | Call                                                                            | Expected                                                   |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -384,3 +402,4 @@ The estimates count tests and leave out generated files: about 31,000 lines for 
 ## Changelog
 
 - 2026-12-23: initial RFC
+- 2026-12-23: self-review added `test-compare-reads-the-rails-i18n-specs`

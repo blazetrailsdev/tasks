@@ -5,7 +5,7 @@ updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
 cluster: rails-i18n-specs
 packages: ["rails-i18n"]
-deps: ["rails-i18n-locale-generator"]
+deps: ["rails-i18n-locale-generator", "test-compare-reads-the-rails-i18n-specs"]
 deps-rfc: []
 est-loc: 420
 priority: null
@@ -27,6 +27,7 @@ Czech, Romanian, Russian and Japanese. Hebrew uses only "an ordinary pluralizati
 
 - [ ] The ten groups are functions that register examples under their upstream names.
       `one_two_other.rb` is ported although no language uses it.
-- [ ] Each of these languages passes against its generated module.
+- [ ] Each of these languages passes against its generated module, with the counts in the
+      test names spelled as RSpec prints them (`0.5`, `nil`, `"abc"`).
 - [ ] Languages with their own examples are recorded against
       `rails-i18n-pluralization-specs-own-rules`.

@@ -36,7 +36,7 @@ RFC § Design 9 and Open question 3. trails vendors devise-i18n 1.12.1
 - [ ] The trailtie imports `@blazetrails/rails-i18n`, which is a dependency in
       `package.json`. Its files are on the load path before devise-i18n's.
 - [ ] The 9 views and the changed specs are converged. The view specs compare with devise
-      5 markup, so the copy of devise 4.9.4's views under `test/support` goes.
+      5 markup, so the copy of devise 4.9's views under `test/support` is replaced or removed.
 - [ ] `parity:api` and `parity:test` stay at 100% for the package.
 - [ ] In a booted app, a devise error message with a count is right in Japanese and
       Russian.

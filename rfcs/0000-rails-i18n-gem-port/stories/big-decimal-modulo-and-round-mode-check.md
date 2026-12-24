@@ -26,7 +26,8 @@ coerced into BigDecimal`; Ruby answers `0.21e0`. `BigDecimal#div`
   (`packages/ruby-compat/lib/big-decimal.ts:311`) already has the floored quotient.
   The gem needs it in `one_few_other.rb`, which reads `n.to_d % 1`, and in every rule
   that takes `n % 10` of a BigDecimal count.
-- `BigDecimal#round(0, "nonsense")` (`big-decimal.ts:407`) rounds half up. Ruby raises
+- `BigDecimal#round` (`big-decimal.ts:407`) treats an unknown mode as half up
+  (`roundsAway`'s default arm, `:672`). Ruby's `round(0, :nonsense)` raises
   `ArgumentError: invalid rounding mode (nonsense)`. The gem's
   `spec/other/locale_files_spec.rb:28-45` depends on the error: 8.1.1 shipped a
   translated `round_mode` for `zh-TW` that broke every number helper.
@@ -36,6 +37,7 @@ coerced into BigDecimal`; Ruby answers `0.21e0`. `BigDecimal#div`
 - [ ] `numericModulo` answers a BigDecimal when either side is one. `1.21 % 1` is
       `0.21e0`, `-1.5 % 1` is `0.5e0`, `21 % 10` is `0.1e1`; a zero divisor raises
       `ZeroDivisionError`.
-- [ ] `round(n, mode)` raises that `ArgumentError` for any mode Ruby does not know, and
-      still accepts every mode it does, `"default"` included.
+- [ ] `round(n, mode)` raises that `ArgumentError` for any Symbol Ruby does not know, with
+      or without the leading colon and even when nothing is rounded off. It still accepts
+      every mode Ruby does, `default` included, and the camelCase ones it takes today.
 - [ ] Each expected value in the tests was read from Ruby.

@@ -30,8 +30,8 @@ hold this one up.
 ## Acceptance criteria
 
 - [ ] `pnpm parity:api --package rails-i18n` is 100% with no `unportedFiles` row.
-- [ ] `pnpm parity:test --package rails-i18n` matches every upstream spec, and the port runs
-      2,310 examples.
+- [ ] `pnpm parity:test --package rails-i18n` matches 1,342 of 1,342 cases, and the
+      port runs 2,310 examples.
 - [ ] `I18n.t("errors.template.body", { locale: "tt" })` is `":"`.
 - [ ] The README opens with setting `availableLocales` and the boot cost of leaving it
       unset, measured again on the finished package. It covers `enabledModules`,

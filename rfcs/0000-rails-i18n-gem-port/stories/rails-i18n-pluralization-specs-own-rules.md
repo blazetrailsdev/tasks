@@ -24,4 +24,5 @@ Serbian also uses the shared "one-few-other forms language" group.
 ## Acceptance criteria
 
 - [ ] The ten languages pass under their upstream names, counts included.
-- [ ] `pluralization.test.ts` runs 1,265 examples, as RSpec does.
+- [ ] `pluralization.test.ts` runs 1,265 examples, as RSpec does, and `parity:test` matches
+      all 1,265.

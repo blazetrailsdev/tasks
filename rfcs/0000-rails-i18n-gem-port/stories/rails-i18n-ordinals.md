@@ -17,9 +17,13 @@ blocked-by: null
 
 ## Context
 
-Upstream, in `vendor/rails-i18n/v8.1.2/`: `rails/ordinals/{fr,fr-CA,fr-CH,fr-FR,gd}.rb`
-(about 22 lines each) and `spec/unit/ordinals_spec.rb` (68 lines, 4 examples). The other
-33 ordinal files are YAML and come from the generator.
+Upstream, in `vendor/rails-i18n/v8.1.2/`:
+
+- `rails/ordinals/{fr,fr-CA,fr-CH,fr-FR,gd}.rb` (100 lines)
+- `spec/unit/ordinals_spec.rb` (68 lines, 4 examples), which runs the Railtie's
+  initializer against a mock app
+
+The other 33 ordinal files are YAML and come from the generator.
 
 `ordinals` and `ordinalized` are lambdas that take the key and `number:`. trails'
 English ones, at `packages/activesupport/lib/locale/en.ts:137-175`, show the shape.
@@ -29,4 +33,5 @@ English ones, at `packages/activesupport/lib/locale/en.ts:137-175`, show the sha
 ## Acceptance criteria
 
 - [ ] The five files are ported. `number.to_i.abs` is kept, so -1 in French is `-1er`.
-- [ ] The 4 examples pass under their upstream names, with the 33 static-suffix locales.
+- [ ] The 4 examples pass under their upstream names, with the 33 static-suffix locales. They
+      run the real `Trailtie` initializer, as upstream.

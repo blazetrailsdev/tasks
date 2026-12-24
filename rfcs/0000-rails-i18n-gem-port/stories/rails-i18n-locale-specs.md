@@ -5,7 +5,7 @@ updated: 2026-12-23
 rfc: "0000-rails-i18n-gem-port"
 cluster: rails-i18n-specs
 packages: ["rails-i18n"]
-deps: ["rails-i18n-locale-generator"]
+deps: ["rails-i18n-locale-generator", "test-compare-reads-the-rails-i18n-specs"]
 deps-rfc: []
 est-loc: 350
 priority: null
