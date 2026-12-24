@@ -1,7 +1,7 @@
 ---
 rfc: "0424-devise-gallery-example"
 title: "examples/devise-gallery: every ported Devise plugin in one app, on Node and in the playground, with mail opened by letter_opener"
-status: draft
+status: active
 created: 2026-12-24
 updated: 2026-12-24
 owner: "@deanmarano"
