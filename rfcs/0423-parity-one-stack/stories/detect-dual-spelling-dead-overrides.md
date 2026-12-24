@@ -4,7 +4,8 @@ status: ready
 updated: 2026-08-28
 rfc: "0423-parity-one-stack"
 cluster: null
-deps: []
+deps:
+  - stats-feed-pinned-to-the-parsers-trailmap-runs
 deps-rfc: []
 est-loc: 120
 priority: 6
