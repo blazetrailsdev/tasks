@@ -2,7 +2,7 @@
 title: "tzinfo-country-timezone-tests-setup-saves-source-only"
 status: draft
 updated: 2026-12-23
-rfc: "0231-tzinfo-to-parity"
+rfc: "0361-tzinfo"
 cluster: null
 packages: []
 deps: []
