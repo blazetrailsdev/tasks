@@ -27,6 +27,9 @@ trails APIs: `prepend` and `rbCallSuper` (`packages/ruby-compat/lib/include.ts:1
 (`packages/activesupport/lib/isolated-execution-state.ts`), `Migration#methodMissing`,
 `revert` and `migrate` (`packages/activerecord/lib/migration.ts:1257`, `:874`, `:928`).
 
+Probed: a schema's statements reach the hook, so the early return at `migration.rb:10` is
+needed.
+
 Probed: a plain class variable for `safe` lets an unguarded statement through and stays
 on for every later migration.
 
@@ -37,6 +40,9 @@ on for every later migration.
 - [ ] A custom check added with `addCheck` can be sync or async, sees the migration as `this`, and stops it with `stopBang`.
 - [ ] A statement inside `reversible`, `revert`, `transaction` and `execute` reaches the checks; a statement on the connection does not.
 - [ ] A block passed to `createTable` is not seen as an argument; a function default passed to `changeColumnNull` is.
+- [ ] Loading a schema runs no checks, tested for `Schema.define` and for a `Schema.get(8.1)` class, each with a `force: true` table.
+- [ ] `SAFETY_ASSURED=1` in the environment turns the checks off.
+- [ ] The unsupported-adapter warning names `StrongMigrations.skipDatabase("primary")` (RFC § Design 3).
 - [ ] `safetyAssured` and `stopBang` are typed on `Migration` by declaration merging.
 - [ ] Ported: `custom`, `unsupported_version`, `target_version_outside_developer_env` and `unsupported_adapter` from `test/misc_test.rb` (4).
 - [ ] A trails test on SQLite prints the "Unsupported adapter: SQLite" warning and still runs a custom check.

@@ -31,4 +31,5 @@ Precedent for a gem's own tables in its own per-worker database:
 - [ ] Every helper in `test_helper.rb` is ported under its camelCase name.
 - [ ] `migrate` raises `e.cause ?? e`, as upstream does.
 - [ ] `withLockedTable` holds its lock on a second connection and always releases it.
+- [ ] Fixture migrations for Active Record 8.2 options type-check, with the option cast in the fixture.
 - [ ] Running the suite twice in a row against the same database passes.

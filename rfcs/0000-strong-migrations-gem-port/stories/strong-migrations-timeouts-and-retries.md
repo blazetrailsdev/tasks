@@ -30,5 +30,6 @@ trails APIs: `Migrator#ddlTransaction` and `isUseTransaction`
 
 - [ ] The prepended `ddlTransaction` retries the whole migration when it runs in a transaction; a single statement is retried when it does not.
 - [ ] 17 of the 18 cases in `timeouts_test.rb` are ported. The last, `lock_timeout_retries_add_index_remove_invalid_indexes`, belongs to the next story.
-- [ ] No statement is retried after `commitDbTransaction` was called in the migration.
+- [ ] A migration that has called `commitDbTransaction` is not rerun: its body runs once.
+- [ ] Asking for a migration's checker before the migration runs awaits its connection.
 - [ ] The tests set `lockTimeoutRetryDelay` to 0, so none sleeps.

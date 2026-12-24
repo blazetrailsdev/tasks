@@ -28,6 +28,7 @@ Precedent for type-checking code out of prose: `scripts/guides-typecheck/check.t
 - [ ] `commandStr` prints `await this.addIndex("users", "name", { algorithm: "concurrently" });`, camelCases option keys, prints nested options, and prints `undefined` for a skipped argument where the trails method needs one.
 - [ ] `commandStr` tests cover strings with quotes, arrays, `null`, booleans, numbers, dates and a function default.
 - [ ] `backfillCode` prints a loop that awaits `inBatches` and `updateAll`.
-- [ ] A shared test helper takes a migration that must be stopped, cuts the code out of the error, type-checks it, loads it from a temporary file and runs it with every check on.
+- [ ] A shared test helper takes a migration that must be stopped, cuts the code out of the error (which may have text after the code), adds imports and models, type-checks it, loads it from a temporary file and runs it with every check on.
 - [ ] Each message with code must have a case in that helper's table. Messages with no case yet are listed, and a test fails if the list names one that has a case.
+- [ ] The helper replaces the literal `"..."` default of `addColumnDefaultCallable` with the failing migration's own.
 - [ ] A deliberately broken sample makes the helper fail.

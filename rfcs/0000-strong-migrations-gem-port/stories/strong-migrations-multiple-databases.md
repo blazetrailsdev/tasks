@@ -25,5 +25,5 @@ trails migrates several databases one after another
 
 ## Acceptance criteria
 
-- [ ] The 3 upstream cases pass.
+- [ ] The 3 upstream cases pass. The missing-version error reads `StrongMigrations.targetVersion is not configured for "animals" database`.
 - [ ] A test skips one database by name and shows that the other is still checked, in one process.

@@ -124,7 +124,13 @@ and `beginDbTransaction` are their pairs. trails has ruled that the forwarders s
 rather than become a Proxy (`packages/activerecord/CLAUDE.md` § "Records are not
 Proxies"), so `migration-forwarders-for-strong-migrations` adds the six.
 
-Two details the port must get right:
+Three details the port must get right:
+
+- **Loading a schema must skip the checks.** `Schema` is a migration, so its statements
+  reach the hook (probed: `Schema.define` with `createTable(…, { force: true })`). Ruby
+  returns early for `Schema` and `Schema::Definition` (`migration.rb:10`). Both tests are
+  needed: a dumped schema is a `Schema.get(8.1)` class, which includes `Definition` but
+  does not extend `Schema` (`packages/activerecord/lib/schema.ts:57-78`).
 
 - **The block.** A forwarder passes a block as the last argument. Ruby's checks never
   see the block, so the hook takes it off before it calls `perform`. For
@@ -172,6 +178,8 @@ export class AddIndexToUsers extends Migration.get(8.1) {
 | `add_index :users, :name, algorithm: :concurrently`                       | `await this.addIndex("users", "name", { algorithm: "concurrently" });`              |
 | `safety_assured { remove_column … }`                                      | `await this.safetyAssured(async () => { await this.removeColumn(…); });`            |
 | `self.ignored_columns += ["name"]`                                        | `static { this.ignoredColumns = [...this.ignoredColumns, "name"]; }`                |
+| `class User < ApplicationRecord`                                          | `export class User extends ApplicationRecord {`                                     |
+| `config.active_record.partial_inserts = false`                            | `this.config.activeRecord.partialInserts = false;`                                  |
 | `begin … ensure … end`                                                    | `try { … } finally { … }`                                                           |
 | `-> { ... }`                                                              | `() => "..."`                                                                       |
 | `sleep(0.01)` in a backfill                                               | `await new Promise((resolve) => setTimeout(resolve, 10));`                          |
@@ -187,6 +195,13 @@ export class AddIndexToUsers extends Migration.get(8.1) {
   `this.removeCheckConstraint("users", undefined, { name: "x" })`, because the trails
   method has the options in the third place (`migration.ts:614`). The same goes for
   `addUniqueConstraint(…, { usingIndex })`. `commandStr` handles both.
+- **One template changes shape.** `add_column_default_callable` prints
+  `%{change_command}, -> { ... }`, adding an argument after a finished call. TypeScript
+  needs it inside the parentheses, so there the placeholder holds the whole call.
+- **The rule covers two strings outside `error_messages.rb`:** the SQLite warning
+  (`checker.rb:176`) says `StrongMigrations.skipDatabase("primary")`, and the missing
+  target version (`adapters/abstract_adapter.rb:68`) says `StrongMigrations.targetVersion`
+  and `"animals"`. Text appended to a message by `checks.rb` has no code.
 - Like the Ruby text, the sample has no imports.
 
 **The receipt** is a section in `packages/strong-migrations/CLAUDE.md`, "Printed
@@ -200,7 +215,9 @@ migrations are TypeScript", holding the table above (Open question 2).
 2. **The code.** For each message with a migration class, the test makes a real
    migration fail, cuts the sample out of the error, type-checks it, loads it from a temporary file and
    runs it with every check on. A sample that does not compile, does not run or is
-   itself stopped fails the test. `lockOption` cannot be reached before Active Record
+   itself stopped fails the test. The test adds the imports and models a real app would
+   have, and swaps the literal `"..."` in `addColumnDefaultCallable` for the failing
+   migration's own default. `lockOption` cannot be reached before Active Record
    8.2, so its sample is type-checked only.
 
 **Type-checking already found gaps.** A hand-written copy of the samples was compiled
@@ -246,6 +263,9 @@ without isolating it where the runtime has no async context.
 Migrations for several databases run one after another
 (`packages/activerecord/lib/tasks/database-tasks.ts:644-668`), so they do not overlap.
 
+- **The checker's other state stays on the instance,** as in Ruby. Overlapping statements
+  in one migration share its connection and transaction, so at worst a timeout is set
+  twice.
 - **`catch(:safe)` / `throw :safe`** are `kernelCatch` / `kernelThrow`
   (`packages/ruby-compat/lib/kernel-catch.ts`). A throw after an `await` was probed and
   ends only that statement.
@@ -277,6 +297,8 @@ Migrations for several databases run one after another
   timeout is also raised as `LockWaitTimeout`.
 - `MigrationProxy#migration` answers a promise (`migration.ts:1458`), so the override
   awaits it before it reads the checker.
+- `Migration#connection` also answers a promise until the migration is running
+  (`migration.ts:1031`), and this override runs before that, so the checker awaits it.
 - `transactionTimeout` needs PostgreSQL 17, which is what trails' CI runs.
 - `sleep` is `rbFSleep` (`packages/ruby-compat/lib/thread.ts:637`).
 
@@ -309,7 +331,8 @@ any default is stopped. That is ported unchanged. `skipDatabase("primary")` turn
 **Active Record 8.2 arms** (`enforced`, `lock`, and `algorithm` outside `add_index`)
 are ported behind the gem's own version test, which reads trails'
 `ActiveRecord.VERSION`. Their 23 tests are ported and skip, as they do in Ruby on 8.1,
-and switch on when trails moves to 8.2.
+and switch on when trails moves to 8.2. Their fixture migrations pass options trails'
+types do not have yet, so those options are cast in the fixture.
 
 ### 8. The rest
 
@@ -392,7 +415,8 @@ afterwards; an async custom check that stops a migration; and a failure after
    `strong-migrations-checks-indexes-removals-and-renames`,
    `strong-migrations-checks-change-column-text`
 
-   Until phase 3, a safe change between number or time types is stopped too, which errs on
+   Until `strong-migrations-exception-cleanup` in phase 5, the message appears under Active
+   Record's "An error has occurred" heading, with a backtrace. Until phase 3, a safe change between number or time types is stopped too, which errs on
    the careful side.
 
 2. **trails gaps:** `migration-forwarders-for-strong-migrations`,

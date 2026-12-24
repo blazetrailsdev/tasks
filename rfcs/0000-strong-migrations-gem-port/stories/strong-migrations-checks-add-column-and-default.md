@@ -28,4 +28,4 @@ function here.
 - [ ] Both checks are ported.
 - [ ] All 18 `add_column` cases and all 5 `change_column_default` cases are ported; the 4 algorithm and lock cases skip below Active Record 8.2.
 - [ ] The `addColumnDefault`, `addColumnDefaultCallable` and `addColumnJson` samples pass the type-check-and-run test, backfill included.
-- [ ] The config line in `changeColumnDefault` is one a trails app accepts; a test sets it through an app's configuration.
+- [ ] `changeColumnDefault` prints `this.config.activeRecord.partialInserts = false;`, and a test puts that line in an app's configuration and sees the check stop firing.

@@ -29,4 +29,5 @@ The class shape to print is the one the trails generator writes:
 - [ ] `errorMessages` has all 37 keys, in Ruby's order, in camelCase, with camelCase placeholders.
 - [ ] A committed JSON fixture holds the 37 Ruby messages, with the script that regenerates it from the vendored file.
 - [ ] A test applies the replacement table to each Ruby message and requires the result to equal the trails message exactly. It fails if one word of either side changes.
+- [ ] The `addColumnDefaultCallable` template takes the whole `changeColumnDefault` call as its placeholder; the word test handles that one difference by name.
 - [ ] `packages/strong-migrations/CLAUDE.md` has the section "Printed migrations are TypeScript" with the table from RFC § Design 3.
