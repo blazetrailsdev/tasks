@@ -1,0 +1,35 @@
+---
+title: "devise-gallery: invitations"
+status: draft
+updated: 2026-12-24
+rfc: "0000-devise-gallery-example"
+cluster: gallery
+packages: ["devise-invitable"]
+deps: ["devise-gallery-app"]
+deps-rfc: []
+est-loc: 400
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC § Design 2. `Teammate` has no sign-up: a seeded teammate invites the rest. The
+invitation views are `packages/devise-invitable/app/views/devise/invitations`.
+
+## Acceptance criteria
+
+- [ ] A signed-in teammate invites an email address. The message opens, and accepting it
+      sets a password and signs in.
+- [ ] The page lists sent invitations as pending, accepted or expired, with a resend.
+- [ ] `invitationLimit` is set, the remaining count is shown, and inviting past it is
+      refused with the gem's message.
+- [ ] The invited person can decline from the page the message links to, which removes the invitation.
+- [ ] A demo button ages an invitation past `inviteFor`, and its link is then refused.
+- [ ] Accepting while signed in as the person who invited explains what happened, since
+      both share one browser session.
+- [ ] Integration tests cover invite, accept, decline, resend, limit and expiry.

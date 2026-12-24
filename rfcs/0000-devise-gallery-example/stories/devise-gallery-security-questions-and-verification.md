@@ -1,0 +1,41 @@
+---
+title: "devise-gallery: security questions, a captcha and paranoid verification"
+status: draft
+updated: 2026-12-24
+rfc: "0000-devise-gallery-example"
+cluster: gallery
+packages: ["devise-security"]
+deps: ["devise-gallery-core-modules", "devise-gallery-security-passwords-and-sessions"]
+deps-rfc: []
+est-loc: 450
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+RFC § Design 2. Setting `securityQuestionForUnlock` adds two checks to
+`Devise::UnlocksController` for every scope (`packages/devise-security/lib/patches.ts`):
+`checkCaptcha` and `checkSecurityQuestion`. Both must pass. `checkCaptcha` fails unless the
+app defines `isValidCaptcha` (`controllers/helpers.ts`, `isValidCaptchaIfDefined`), which
+Ruby apps get from EasyCaptcha. That gem is not ported.
+
+## Acceptance criteria
+
+- [ ] An `Admin` picks a security question and answer. Asking for an unlock email needs
+      the right answer and the captcha.
+- [ ] The captcha is a sum kept in the session. `isValidCaptcha` accepts each one once.
+      The page says a real app needs a stronger one.
+- [ ] `User` has its own unlocks controller that skips both checks, and its unlock flow is
+      unchanged.
+- [ ] "Ask me for a code" generates a verification code and shows it, as an admin would
+      pass it on. The next page asks for it, and the right code lets the visitor continue.
+- [ ] Wrong codes are counted, and the page shows that a new code replaces the old one
+      after the configured number of attempts.
+- [ ] The page says security answers are stored in plain text by the gem.
+- [ ] Integration tests cover a wrong answer, a wrong captcha, a right pair, and the code
+      flow.
