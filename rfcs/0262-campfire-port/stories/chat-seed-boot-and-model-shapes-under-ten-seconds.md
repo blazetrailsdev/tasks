@@ -1,10 +1,10 @@
 ---
-title: "chat-seed-boot-and-model-shapes-under-ten-seconds"
+title: "Chat: db:seed runs in under 10 seconds, through boot time and per-class model shapes"
 status: draft
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
-packages: []
+packages: ["activerecord", "activesupport", "ruby-compat"]
 deps:
   - boot-template-enables-compile-cache
   - activestorage-boot-loads-only-configured-services
@@ -20,19 +20,21 @@ closed-reason: null
 
 ## Context
 
-`chat-seed-fewer-calls-per-message` cut the framework cost it could isolate and did not reach
-the 10 s target. Ten interleaved pairs of `bin/trails db:seed` in `examples/chat` on a freshly
-loaded schema (Node 26.13.0, shared 24-thread box, load 6 to 15): median 14.63 s to 14.06 s,
-minimum 13.69 s to 12.87 s. User CPU barely moved (median 23.23 s to 23.06 s).
+`chat-seed-fewer-calls-per-message` cut framework work per message but did not change how long
+the seed takes. Six interleaved pairs of `bin/trails db:seed` in `examples/chat` on a freshly
+loaded schema (Node 26.13.0, shared 24-thread box, each pair started at a load under 12): median
+14.28 s before and 14.25 s after.
 
-- In a warmed process the same change takes a message from about 13.7 ms to 11.8 ms (14%). The
-  seed ends while V8 is still warming up, so most of that does not show in a full run. Measure
-  a candidate with full seeds, not only with a warmed loop.
+- In a warmed process the same change takes a message from a median of 15.4 ms to 13.6 ms. The
+  seed ends while V8 is still warming up, so that gain does not show in a full run. Judge a
+  candidate by full seeds, not by a warmed loop.
+- Memoizing `rbObjClass`, `class_search_ancestor` and the plain-copy test in ruby-compat was
+  tried and dropped: no measurable difference even in the warmed loop.
 - Boot was about 4.5 s when last measured, so the target leaves about 5.5 s for everything
   else. `boot-template-enables-compile-cache` and `activestorage-boot-loads-only-configured-services`
   carry the known part of it. About 2,900 module loads and 16,000 resolves remain, mostly
   inside Node's ESM loader.
-- Megamorphic load misses in a full seed fell from about 575,000 to 418,000 (`node --log-ic`).
+- Megamorphic load misses were about 575,000 in a full seed before that work (`node --log-ic`).
   About 1,080 (hidden class, name) pairs miss 150 or more times each. They come from
   each model class and each relation class having its own hidden class, read on the class side
   (`packages/activerecord/lib/model-schema.ts`, `packages/activesupport/lib/class-attribute.ts`)
