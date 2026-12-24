@@ -72,7 +72,8 @@ function leftoverAutostash(dir: string, state: string): string | null {
     if (readdirSync(state).join() !== "autostash") return null;
     const file = join(state, "autostash");
     if (Date.now() - statSync(file).mtimeMs < LEFTOVER_AFTER_MS || rebaseIsLive(dir)) return null;
-    return readFileSync(file, "utf8").trim();
+    // Empty when the rebase died mid-write: then git's own error is the one to show.
+    return /^[0-9a-f]{40,64}$/.exec(readFileSync(file, "utf8").trim())?.[0] ?? null;
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw e;

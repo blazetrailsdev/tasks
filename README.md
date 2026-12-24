@@ -201,9 +201,12 @@ error.
 
 Prefer a worktree (`scripts/start-worktree.sh <name>`) for anything non-trivial.
 If you do edit here, commit in the same breath, and check `git stash list` if a
-change seems to have evaporated. An edit caught in a rebase that was killed is
-put there too, by the next `tasks` sync that recovers from it, as
-`tasks sync: autostash <sha> of an interrupted rebase`.
+change seems to have evaporated. On Linux, a
+`tasks` sync also puts there the edit held by a rebase that was killed before it
+recorded its branch, as `tasks sync: autostash <sha> of an interrupted rebase`.
+After any other killed rebase, and on macOS, the edit's commit is named only in
+`.git/rebase-merge/autostash`: `git stash store <sha>` it before you remove that
+directory.
 
 ## Requirements
 

@@ -200,6 +200,15 @@ describe("syncing main after a rebase died holding an autostash", () => {
     expect(stashes()).toBe("");
   }, 60_000);
 
+  it("leaves an autostash file that records no commit alone, and says what blocks the sync", async () => {
+    writeFileSync(autostash(), "");
+    utimesSync(autostash(), new Date(0), new Date(0));
+    const r = await run(["ingest"]);
+    expect(r.stderr).toContain("there is already a rebase-merge directory");
+    expect(existsSync(autostash())).toBe(true);
+    expect(stashes()).toBe("");
+  }, 60_000);
+
   it("leaves the directory alone while a git rebase runs in the checkout", async () => {
     const live = spawn(process.execPath, ["-e", "setTimeout(() => {}, 60_000)", "rebase"], {
       cwd: dir,
