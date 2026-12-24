@@ -56,7 +56,7 @@ browser tab, so the visitor follows the link as a real user would. To do that, p
 the `letter_opener` gem to `@blazetrails/letter-opener`, with the npm `open` package
 standing in for `launchy`. In the playground, the editor page opens the tab.
 
-The work is 23 stories, about 9,550 estimated lines. The first version covers the
+The work is 23 stories, about 9,700 estimated lines. The first version covers the
 plugins ported today. A two-factor page follows when RFC 0419 lands.
 
 ## Motivation
@@ -101,6 +101,13 @@ One model cannot hold every module: `secureValidatable` replaces Devise's
 | `Member`   | `magicLinkAuthenticatable`, `registerable`, `rememberable`                                                                                                                                            |
 | `Teammate` | `databaseAuthenticatable`, `recoverable`, `rememberable`, `validatable`, `invitable`                                                                                                                  |
 | `Admin`    | `databaseAuthenticatable`, `recoverable`, `lockable`, `secureValidatable`, `passwordExpirable`, `passwordArchivable`, `sessionLimitable`, `expirable`, `securityQuestionable`, `paranoidVerification` |
+
+**How a visitor gets each account.** `User` and `Member` have a sign-up page. The first
+`Teammate` is seeded and invites the rest. `Admin` has no sign-up page, and devise-security
+ships no screen for choosing a security question, so one `Admin` is seeded with its question
+and answer set. The two pages show the seeded logins, and the strict page shows the answer. The flows there change
+the password, lock the account and expire it, so a "Reset this account" button puts it back
+as seeded, and works while signed out.
 
 Running several scopes in one app needs these settings, each found by reading the
 ported code:
@@ -223,6 +230,10 @@ gets the notice only.
   (`packages/browser-runtime/lib/main.ts`, `engineHelpers` and `engineViews`). Devise's
   packages also ship controllers, mailers, models, locales and required files. Read
   these from each package instead of from a fixed list.
+- **Provider gems stay out of the tab.** omniauth-oauth2 and omniauth-openid only supply
+  setup pages, and npm `openid` requires Node's `fs` and `crypto` when it loads. The
+  gallery's package list leaves both out, and the type checker gets only their
+  declarations.
 - **A starter image without chat's build.** `scripts/images.ts` uses one flag for the
   playground environment, chat's Vite build and chat's stored files. Split it.
 - **Seed dates.** Images are built at release time, and strict accounts expire after 90
@@ -292,7 +303,7 @@ one for the plugin packages, and the gallery drops its workarounds when both lan
 Phase 2's first two stories can run alongside phase 1. Phase 4's account pages wait for
 `playground-boots-devise`, because that is where the plan is most likely to change.
 
-The ★ stories are the smallest useful slice, 12 stories and about 5,500 lines: sign up in
+The ★ stories are the smallest useful slice, 12 stories and about 5,550 lines: sign up in
 the playground, watch the email open, and confirm the account.
 
 | Phase | Story                                                | Scope                                                          | est-loc |
@@ -305,17 +316,17 @@ the playground, watch the email open, and confirm the account.
 |     2 | ★ `playground-seats-gem-engines`                     | Seat engines per starter, and boot Action Mailer               |     450 |
 |     2 | ★ `playground-opens-launched-urls`                   | npm `open` shim, message URL, new tab and notice               |     400 |
 |     3 | ★ `devise-gallery-app`                               | New app, index, plugin page layout, mail setup                 |     600 |
-|     3 | ★ `devise-gallery-loads-every-plugin`                | All plugins installed together, with a first `User`            |     450 |
-|     3 | ★ `playground-boots-devise`                          | The first Devise app in a tab                                  |     400 |
+|     3 | ★ `devise-gallery-loads-every-plugin`                | Every live plugin installed together, a first `User`           |     450 |
+|     3 | ★ `playground-boots-devise`                          | Environment file, package list, hidden starter, first boot     |     550 |
 |     3 | ★ `devise-gallery-core-modules`                      | `User` with 9 Devise modules, and their time buttons           |     650 |
 |     4 | `devise-gallery-omniauth-developer`                  | `omniauthable` with the `developer` strategy                   |     300 |
 |     4 | `devise-gallery-passwordless`                        | `Member` with magic links                                      |     350 |
 |     4 | `devise-gallery-invitable`                           | `Teammate` with invitations                                    |     400 |
-|     4 | `devise-gallery-security-passwords-and-sessions`     | `Admin` with 5 devise-security modules                         |     600 |
+|     4 | `devise-gallery-security-passwords-and-sessions`     | Seeded `Admin` with 5 devise-security modules, and reset       |     650 |
 |     4 | `devise-gallery-security-questions-and-verification` | The last 2 devise-security modules, and captcha                |     450 |
 |     4 | `devise-gallery-locales`                             | Language switcher over devise-i18n                             |     350 |
-|     4 | `devise-gallery-provider-setup-pages`                | Pages with code for the two provider gems                      |     150 |
-|     5 | ★ `devise-gallery-in-the-playground`                 | Starter entry, image, first smoke test                         |     450 |
+|     4 | `devise-gallery-provider-setup-pages`                | Pages with code for the two provider gems                      |     200 |
+|     5 | ★ `devise-gallery-in-the-playground`                 | Dialog entry, three-browser smoke test, limits                 |     350 |
 |     6 | `devise-gallery-playground-smoke`                    | One smoke step per plugin page                                 |     350 |
 |     6 | `devise-extension-modules-have-public-types`         | Types for the plugins' model and controller methods            |     400 |
 |     6 | `devise-gallery-type-checks`                         | Drop `--no-check` and the hand-written declarations            |     250 |
@@ -358,7 +369,7 @@ find out. Any port bug they turn up is its own story in that package's RFC.
    development. Rails does not. Recommendation: **no**. Document it in the mailer guide
    instead.
 3. **What if WebKit usually blocks the new tab?** Its limit after a click may be
-   shorter than other browsers'. `playground-opens-launched-urls` measures it.
+   shorter than other browsers'. `devise-gallery-in-the-playground` measures it after a real sign-up.
    Recommendation: **accept the notice as WebKit's normal path** rather than opening an
    empty tab in advance.
 

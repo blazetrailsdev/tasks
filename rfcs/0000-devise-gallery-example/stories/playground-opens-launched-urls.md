@@ -41,5 +41,5 @@ which answers the preview's requests; and the message switch in
 - [ ] A share guest's request opens no tab for the host. The host sees the notice.
 - [ ] Messages still open after Restart. Attachments are binary, and `/tmp` files are kept
       as text in `localStorage` today, so check that path and its size limit.
-- [ ] The PR body records whether Chromium, Firefox and WebKit open the tab after a
-      sign-up that hashes a password (RFC Open question 3).
+- [ ] A test covers each criterion with an app that sends one message and has no accounts.
+      `devise-gallery-in-the-playground` measures real browsers after a sign-up.

@@ -30,8 +30,10 @@ Run `devise:install`, `devise-invitable:install`, `devise-security:install` and
 
 ## Acceptance criteria
 
-- [ ] All nine Devise and OmniAuth packages, `letter-opener` and `rails-email-validator`
-      are in `package.json`, and the app boots with them.
+- [ ] The five Devise packages, `omniauth`, `omniauth-rails-csrf-protection`,
+      `letter-opener` and `rails-email-validator` are in `package.json`, and the app boots
+      with them. `devise-gallery-provider-setup-pages` adds omniauth-oauth2 and
+      omniauth-openid.
 - [ ] The initializers keep only the settings the app changes, each with a one-line reason.
       No locale file is copied.
 - [ ] `signOutAllScopes` is false, and `mailer` is `Devise::Passwordless::Mailer`.

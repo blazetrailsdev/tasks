@@ -5,9 +5,9 @@ updated: 2026-12-24
 rfc: "0000-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth-oauth2", "omniauth-openid"]
-deps: ["devise-gallery-loads-every-plugin"]
+deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]
 deps-rfc: []
-est-loc: 150
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -21,6 +21,10 @@ closed-reason: null
 RFC § Design 7. Neither has a live demo. `packages/omniauth-oauth2/README.md` and
 `packages/omniauth-openid/README.md` have the code to start from.
 
+Neither package runs in the playground. `@blazetrails/omniauth-openid` imports npm `openid`
+2.0.19, which requires Node's `fs` and `crypto` when it loads. The pages need the code to be
+type-checked, not run.
+
 ## Acceptance criteria
 
 - [ ] The index lists both as ported, marked "needs a provider".
@@ -29,4 +33,8 @@ RFC § Design 7. Neither has a live demo. `packages/omniauth-oauth2/README.md` a
 - [ ] The omniauth-openid page shows its configuration and says it is OpenID 2.0, not
       OpenID Connect.
 - [ ] Each page says why there is no live demo.
-- [ ] The code shown is type-checked, not only text in a template.
+- [ ] The code shown is type-checked, not only text in a template. It lives outside the
+      autoload paths, and the app never imports it.
+- [ ] Both packages are in `package.json` and out of the gallery's package list in the
+      playground. The editor's type checker gets their declarations without their code.
+- [ ] Both pages open in a tab, and no chunk of either package is requested.

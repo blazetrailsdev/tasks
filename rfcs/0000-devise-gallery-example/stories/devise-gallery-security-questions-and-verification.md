@@ -24,10 +24,14 @@ RFC § Design 2. Setting `securityQuestionForUnlock` adds two checks to
 app defines `isValidCaptcha` (`controllers/helpers.ts`, `isValidCaptchaIfDefined`), which
 Ruby apps get from EasyCaptcha. That gem is not ported.
 
+devise-security ships no screen for choosing a question, so the seeded `Admin` has one set.
+
 ## Acceptance criteria
 
-- [ ] An `Admin` picks a security question and answer. Asking for an unlock email needs
-      the right answer and the captcha.
+- [ ] The seeds add the security questions, and give the seeded `Admin` one of them with an
+      answer. The strict page shows both. "Reset this account" restores them, and clears a
+      pending verification code.
+- [ ] Asking for an unlock email needs the right answer and the captcha.
 - [ ] The captcha is a sum kept in the session. `isValidCaptcha` accepts each one once.
       The page says a real app needs a stronger one.
 - [ ] `User` has its own unlocks controller that skips both checks, and its unlock flow is
