@@ -2,7 +2,7 @@
 title: "devise-gallery: magic-link sign-in"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-passwordless"]
 deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]

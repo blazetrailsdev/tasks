@@ -2,7 +2,7 @@
 title: "devise-gallery: install Devise and its plugins together, with a first account"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise", "devise-i18n", "devise-invitable", "devise-passwordless", "devise-security"]
 deps: ["devise-gallery-app"]

@@ -2,7 +2,7 @@
 title: "devise-gallery: the strict account's password, session and expiry rules"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-security", "rails-email-validator"]
 deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]

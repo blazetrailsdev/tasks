@@ -2,7 +2,7 @@
 title: "letter-opener: port Message and its two templates"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: letter-opener
 packages: ["letter-opener"]
 deps: ["letter-opener-package-setup"]

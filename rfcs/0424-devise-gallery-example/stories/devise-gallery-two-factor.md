@@ -2,7 +2,7 @@
 title: "devise-gallery: two-factor sign-in"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery-playground
 packages: ["devise-two-factor", "website"]
 deps:

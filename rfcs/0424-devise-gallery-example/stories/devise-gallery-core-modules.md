@@ -2,7 +2,7 @@
 title: "devise-gallery: the classic account, with every Devise module"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise"]
 deps: ["devise-gallery-loads-every-plugin"]

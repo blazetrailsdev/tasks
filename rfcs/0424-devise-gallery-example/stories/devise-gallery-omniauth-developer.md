@@ -2,7 +2,7 @@
 title: "devise-gallery: sign in with OmniAuth's developer strategy"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth", "omniauth-rails-csrf-protection"]
 deps: ["devise-gallery-core-modules", "playground-boots-devise"]

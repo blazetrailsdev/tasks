@@ -2,7 +2,7 @@
 title: "Playground: boot the Devise gallery in a tab"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
 packages: ["browser-runtime", "website"]
 deps: ["playground-seats-gem-engines", "devise-gallery-loads-every-plugin"]

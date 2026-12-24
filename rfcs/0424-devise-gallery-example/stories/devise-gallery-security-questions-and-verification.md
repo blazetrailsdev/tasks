@@ -2,7 +2,7 @@
 title: "devise-gallery: security questions, a captcha and paranoid verification"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-security"]
 deps: ["devise-gallery-core-modules", "devise-gallery-security-passwords-and-sessions"]

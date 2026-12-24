@@ -2,7 +2,7 @@
 title: "devise-gallery: switch every Devise page and email between five languages"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-i18n"]
 deps:

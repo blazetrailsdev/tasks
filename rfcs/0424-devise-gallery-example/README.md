@@ -1,5 +1,5 @@
 ---
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 title: "examples/devise-gallery: every ported Devise plugin in one app, on Node and in the playground, with mail opened by letter_opener"
 status: draft
 created: 2026-12-24
@@ -39,10 +39,7 @@ related-rfcs:
   - "0262-campfire-port"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number. -->
-
-# RFC — A Devise gallery example
+# RFC 0424 — A Devise gallery example
 
 ## Summary
 

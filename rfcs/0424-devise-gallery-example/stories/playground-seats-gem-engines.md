@@ -2,7 +2,7 @@
 title: "Playground: seat engines from the starter's package list, and boot Action Mailer"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
 packages: ["browser-runtime"]
 deps: ["playground-packages-per-starter"]

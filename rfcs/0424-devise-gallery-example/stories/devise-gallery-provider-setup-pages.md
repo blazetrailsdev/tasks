@@ -2,7 +2,7 @@
 title: "devise-gallery: setup pages for omniauth-oauth2 and omniauth-openid"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth-oauth2", "omniauth-openid"]
 deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]

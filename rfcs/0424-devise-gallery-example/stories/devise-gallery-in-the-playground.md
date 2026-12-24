@@ -2,7 +2,7 @@
 title: "Playground: offer the Devise gallery, and smoke-test sign-up through the email"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery-playground
 packages: ["website", "browser-runtime"]
 deps: ["playground-opens-launched-urls", "devise-gallery-core-modules", "playground-boots-devise"]

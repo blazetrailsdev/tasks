@@ -2,7 +2,7 @@
 title: "devise-invitable, devise-passwordless and devise-security: public types for their model and controller members"
 status: draft
 updated: 2026-12-24
-rfc: "0000-devise-gallery-example"
+rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-invitable", "devise-passwordless", "devise-security"]
 deps: ["devise-model-modules-have-no-public-types"]
