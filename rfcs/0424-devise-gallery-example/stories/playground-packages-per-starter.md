@@ -1,6 +1,6 @@
 ---
 title: "Playground: give each starter its own package list instead of one for chat"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11835
 claim: "2026-12-25T01:16:42Z"
 assignee: "playground-packages-per-starter"
 blocked-by: null

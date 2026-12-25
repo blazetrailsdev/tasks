@@ -1,7 +1,7 @@
 ---
 title: "Vitest: --test-timeout in ci.yml does not reach the projects, and a slow trails-tsc hook keeps the 10s default"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
 packages: []

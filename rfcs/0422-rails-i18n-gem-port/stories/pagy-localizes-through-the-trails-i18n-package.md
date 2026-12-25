@@ -1,6 +1,6 @@
 ---
 title: "pagy: find trails-i18n by its npm package and load its locale modules"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-consumers

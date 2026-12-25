@@ -1,7 +1,7 @@
 ---
 title: "state_machines-diagram: the parts Graphviz needs"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools
 packages: ["state-machines-diagram"]

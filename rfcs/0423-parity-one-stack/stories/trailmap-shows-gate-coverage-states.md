@@ -1,6 +1,6 @@
 ---
 title: "trailmap-shows-gate-coverage-states"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null

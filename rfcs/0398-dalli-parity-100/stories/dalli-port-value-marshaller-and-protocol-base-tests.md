@@ -1,6 +1,6 @@
 ---
 title: "dalli: port protocol/test_value_marshaller.rb and protocol/test_base.rb"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests

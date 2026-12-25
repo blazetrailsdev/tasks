@@ -1,6 +1,6 @@
 ---
 title: "crass-own-package"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0407-flipper-gem-port"
 cluster: null

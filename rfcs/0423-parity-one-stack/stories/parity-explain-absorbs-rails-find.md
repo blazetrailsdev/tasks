@@ -1,7 +1,7 @@
 ---
 title: "`parity explain` resolves a finding, method or test to its Rails and TS locations"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: runner
 packages: [parity, scripts]

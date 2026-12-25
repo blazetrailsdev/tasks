@@ -1,6 +1,6 @@
 ---
 title: "The gates that build their own TypeScript program share one, or a measurement says why not"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: stack

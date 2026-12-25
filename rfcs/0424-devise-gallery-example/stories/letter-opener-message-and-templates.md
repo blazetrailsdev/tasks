@@ -1,7 +1,7 @@
 ---
 title: "letter-opener: port Message and its two templates"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: letter-opener
 packages: ["letter-opener"]

@@ -1,7 +1,7 @@
 ---
 title: "Set the initial state in the Model and Base constructors"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activemodel
 packages: ["activemodel", "activerecord", "state-machines"]

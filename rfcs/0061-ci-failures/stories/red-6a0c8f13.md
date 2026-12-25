@@ -1,6 +1,6 @@
 ---
 title: "fuzz failing on main @6a0c8f13"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null

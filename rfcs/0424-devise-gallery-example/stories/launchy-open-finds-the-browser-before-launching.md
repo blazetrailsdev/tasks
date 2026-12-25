@@ -1,7 +1,7 @@
 ---
 title: "letter-opener: Launchy.open raises before launching when a desktop session has no browser"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []

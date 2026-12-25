@@ -1,7 +1,7 @@
 ---
 title: "A package's trailing-slash vitest alias shadows its root import"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
 packages: []

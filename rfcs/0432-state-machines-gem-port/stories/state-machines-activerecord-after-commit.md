@@ -1,7 +1,7 @@
 ---
 title: "Active Record: after_transition with after_commit"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["state-machines-activerecord"]

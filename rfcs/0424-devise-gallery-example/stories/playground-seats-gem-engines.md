@@ -1,6 +1,6 @@
 ---
 title: "Playground: seat engines from the starter's package list, and boot Action Mailer"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
@@ -9,7 +9,7 @@ deps: ["playground-packages-per-starter"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11835
 claim: "2026-12-25T01:16:42Z"
 assignee: "playground-packages-per-starter"
 blocked-by: null

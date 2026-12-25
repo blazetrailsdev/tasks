@@ -1,7 +1,7 @@
 ---
 title: "Two events at once on one record"
 status: draft
-updated: 2026-12-24
+updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core
 packages: ["state-machines"]

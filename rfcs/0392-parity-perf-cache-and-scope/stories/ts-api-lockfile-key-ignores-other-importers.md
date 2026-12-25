@@ -1,6 +1,6 @@
 ---
 title: "ts-api-lockfile-key-ignores-other-importers"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
