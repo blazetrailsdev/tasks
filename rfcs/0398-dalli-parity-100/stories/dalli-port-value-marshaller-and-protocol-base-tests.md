@@ -1,7 +1,7 @@
 ---
 title: "dalli: port protocol/test_value_marshaller.rb and protocol/test_base.rb"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -9,9 +9,9 @@ deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 470
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11848
+claim: "2026-12-25T10:44:35Z"
+assignee: "dalli-port-value-compressor-tests"
 blocked-by: null
 closed-reason: null
 ---

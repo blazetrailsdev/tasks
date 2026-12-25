@@ -1,6 +1,6 @@
 ---
 title: "Pages path filter misses files its build compiles"
-status: ready
+status: in-progress
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11847
+claim: "2026-12-25T10:14:41Z"
+assignee: "base-bundle-budget-measures-static-closure"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,9 +1,9 @@
 ---
 rfc: "0404-chat-request-path-cost"
 title: "Chat request path: the cost of a rendered page"
-status: active
+status: closed
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-25
 owner: "@deanmarano"
 packages:
   - "actionpack"
