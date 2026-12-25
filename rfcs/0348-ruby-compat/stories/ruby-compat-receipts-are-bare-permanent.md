@@ -28,12 +28,15 @@ them is about 2,600 changed lines, over the size ceiling of the PR that added th
 check and of any one PR: ship as many files as fit, and file the rest as a story
 that names the files left. So `noRailsEquivalentReason` in
 `packages/parity/lib/api-compare/extract-ts-api.ts` reads a ruby-compat receipt as
-the bare token (`NAMES_ITS_MRI_SOURCE`), and no other package's.
+the bare token (`NAMES_ITS_MRI_SOURCE`), and `RUBY_COMPAT_PROSE_RECEIPTS` in
+`lint-missing-rails-call-reasons.ts` holds how many there are, 1,348 at the start.
 
 ## Acceptance criteria
 
 - [ ] Every `@noRailsEquivalent PERMANENT` in `packages/ruby-compat` has nothing
       after the token. Its MRI citation stays in the same comment, outside the tag,
       where `blazetrails/ruby-compat-needs-mri-citation` still finds it.
-- [ ] The PR that converts the last file also deletes `NAMES_ITS_MRI_SOURCE`.
+- [ ] Each PR lowers `RUBY_COMPAT_PROSE_RECEIPTS` to the number left. The one that
+      converts the last file deletes it, `proseReceipts` and `NAMES_ITS_MRI_SOURCE`.
+- [ ] `pnpm parity:api:reasons` passes.
 - [ ] `pnpm parity:api:extra:gate` passes.
