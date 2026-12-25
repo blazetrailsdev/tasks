@@ -1,7 +1,7 @@
 ---
 title: "redis: connecting writes no ioredis warning and sends no INFO"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T05:20:23Z"
+assignee: "redis-client-vendor-and-package-skeleton"
 blocked-by: null
 closed-reason: null
 ---
