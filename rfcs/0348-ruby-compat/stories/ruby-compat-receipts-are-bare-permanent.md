@@ -26,15 +26,14 @@ RFC 0423). About 1,330 receipts in `packages/ruby-compat` put text after
 `blazetrails/ruby-compat-needs-mri-citation` requires in the comment. Rewriting
 them is about 2,600 changed lines, over the size ceiling of the PR that added the
 check and of any one PR: ship as many files as fit, and file the rest as a story
-that names the files left. So `surfaceReceiptDefect` in the same file accepts that text in
-`ruby-compat` and in no other package.
+that names the files left. So `noRailsEquivalentReason` in
+`packages/parity/lib/api-compare/extract-ts-api.ts` reads a ruby-compat receipt as
+the bare token (`NAMES_ITS_MRI_SOURCE`), and no other package's.
 
 ## Acceptance criteria
 
 - [ ] Every `@noRailsEquivalent PERMANENT` in `packages/ruby-compat` has nothing
       after the token. Its MRI citation stays in the same comment, outside the tag,
       where `blazetrails/ruby-compat-needs-mri-citation` still finds it.
-- [ ] The PR that converts the last file also deletes the exemption: `surfaceReceiptDefect` and `NAMES_ITS_MRI_SOURCE` are gone, and
-      `extra-surface.ts` and `lint-missing-rails-call-reasons.ts` call
-      `receiptDefect`.
-- [ ] `pnpm parity:api:reasons` and `pnpm parity:api:extra:gate` pass.
+- [ ] The PR that converts the last file also deletes `NAMES_ITS_MRI_SOURCE`.
+- [ ] `pnpm parity:api:extra:gate` passes.
