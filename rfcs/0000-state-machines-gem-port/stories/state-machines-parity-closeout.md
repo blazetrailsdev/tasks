@@ -16,9 +16,9 @@ packages:
   ]
 deps:
   [
-    "state-machines-test-helper",
     "state-machines-overlapping-events",
     "state-machines-branch-specs",
+    "state-machines-node-collection-specs",
     "state-machines-functional-specs-refusals",
     "state-machines-functional-specs-models",
     "state-machines-event-specs-1",
@@ -38,7 +38,7 @@ deps:
     "state-machines-transition-collection-specs-2",
     "state-machines-transition-collection-specs-3",
     "state-machines-activemodel-specs",
-    "state-machines-activerecord-integer-columns",
+    "state-machines-activerecord-state-column-specs",
     "state-machines-activerecord-enums",
     "state-machines-activerecord-event-attribute-specs",
     "state-machines-activerecord-callback-and-validation-specs",
@@ -51,6 +51,7 @@ deps:
     "state-machines-vitest-matchers-specs",
     "state-machines-diagram-builder-specs",
     "state-machines-graphviz",
+    "state-machines-ruby-written-fixture",
   ]
 deps-rfc: []
 est-loc: 150
@@ -70,5 +71,4 @@ Runs once everything else has landed.
 
 - [ ] `pnpm parity:api` and `pnpm parity:test` are at 100% for every new package, less the permanent rows in RFC § Non-goals. No baseline rows.
 - [ ] Each README covers installation, the DSL differences from Ruby (RFC § 2), and which methods are async. The core one opens with awaiting `canIgnite()`.
-- [ ] A trails-only test reads a database written by the Ruby gems, with integer states and a transition table.
 - [ ] The matrix in `docs/method-missing-definers.md` and the package list in the root README include the new packages.

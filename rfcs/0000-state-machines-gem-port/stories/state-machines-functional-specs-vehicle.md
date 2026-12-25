@@ -5,9 +5,9 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-core-specs
 packages: ["state-machines"]
-deps: ["state-machines-generated-helpers"]
+deps: ["state-machines-generated-helpers", "state-machines-test-helper"]
 deps-rfc: []
-est-loc: 820
+est-loc: 810
 priority: null
 pr: null
 claim: null
@@ -26,12 +26,10 @@ definitions.
 
 `vendor/state-machines/v0.306.0/test/files/`:
 
-- `node.rb` (5 lines)
 - `switch.rb` (13 lines)
 
 `vendor/state-machines/v0.306.0/test/files/integrations/`:
 
-- `event_on_failure_integration.rb` (9 lines)
 - `vehicle.rb` (6 lines)
 
 `vendor/state-machines/v0.306.0/test/files/models/`:

@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["state-machines-activerecord"]
-deps: ["state-machines-activerecord-base"]
+deps: ["state-machines-activerecord-integer-columns", "state-machines-test-helper"]
 deps-rfc: []
 est-loc: 490
 priority: null

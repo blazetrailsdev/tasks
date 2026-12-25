@@ -21,6 +21,9 @@ closed-reason: null
 Specs for the builder. The other models under `test/models/` are used only by the tests of
 the files left out.
 
+One test asserts on `SchemaBuilder`, which is not ported. It is about Ruby source in a guard
+string, so it is `PERMANENT-SKIP` anyway.
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 

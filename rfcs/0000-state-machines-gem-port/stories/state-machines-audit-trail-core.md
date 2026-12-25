@@ -7,7 +7,7 @@ cluster: state-machines-audit-trail
 packages: ["state-machines-audit-trail"]
 deps: ["state-machines-activerecord-base", "state-machines-restore-transaction-state-dispatch"]
 deps-rfc: []
-est-loc: 630
+est-loc: 610
 priority: null
 pr: null
 claim: null
@@ -30,6 +30,10 @@ once more, and never twice.
   be loaded while the model's class body runs.
 - A `context` method gets the transition only if it takes an argument. It may be async, and
   is awaited.
+
+`backend_test.rb` needs the shared test models, so it is ported in
+`state-machines-audit-trail-specs`. Until then the criteria below are shown by trails-only
+tests on a small model.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -59,10 +63,6 @@ definitions.
 `vendor/state-machines-audit-trail/v4.1.0/test/lib/state_machines/`:
 
 - `audit_trail_test.rb` (6 lines, 1 test)
-
-`vendor/state-machines-audit-trail/v4.1.0/test/lib/state_machines/audit_trail/`:
-
-- `backend_test.rb` (22 lines, 1 test)
 
 `vendor/state-machines-audit-trail/v4.1.0/test/`:
 

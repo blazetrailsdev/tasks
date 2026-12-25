@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-core-specs
 packages: ["state-machines"]
-deps: ["state-machines-generated-helpers"]
+deps: ["state-machines-generated-helpers", "state-machines-test-helper"]
 deps-rfc: []
 est-loc: 740
 priority: null

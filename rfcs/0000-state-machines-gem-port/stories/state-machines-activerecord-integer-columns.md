@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["state-machines-activerecord"]
-deps: ["state-machines-activerecord-state-column-specs"]
+deps: ["state-machines-activerecord-direct-assignment"]
 deps-rfc: []
 est-loc: 600
 priority: null
@@ -22,6 +22,9 @@ On an integer column, state names are stored as numbers: each state's own `value
 position in the list. Upstream registers the type while the class body runs, by reading the
 column. The port uses `decorateAttributes` (RFC § 7), as `enum` does at
 `packages/activerecord/lib/enum.ts:243`.
+
+Most of these tests set `directAssignment: "deny"`, so that story comes first. Rows written by
+the Ruby gem are covered by `state-machines-ruby-written-fixture`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -45,4 +48,4 @@ definitions.
 
 - [ ] Every test above is ported under its upstream name and passes on SQLite, PostgreSQL and MariaDB.
 - [ ] A model class evaluated before its schema is loaded gets the same type once it loads.
-- [ ] A trails-only fixture of rows written by the Ruby gem reads back with the right states.
+- [ ] The "different default" warning is checked when the schema loads, not while the class body runs.

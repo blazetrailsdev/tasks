@@ -7,7 +7,7 @@ cluster: state-machines-audit-trail
 packages: ["state-machines-audit-trail"]
 deps: ["state-machines-audit-trail-test-models"]
 deps-rfc: []
-est-loc: 910
+est-loc: 930
 priority: null
 pr: null
 claim: null
@@ -18,11 +18,15 @@ closed-reason: null
 
 ## Context
 
-Nearly the whole suite is this one file. It covers rollback, retry, savepoints, nested saves,
+Nearly the whole suite is `active_record_test.rb`. It covers rollback, retry, savepoints, nested saves,
 `dup`, `reload` and frozen records.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
+
+`vendor/state-machines-audit-trail/v4.1.0/test/lib/state_machines/audit_trail/`:
+
+- `backend_test.rb` (22 lines, 1 test)
 
 `vendor/state-machines-audit-trail/v4.1.0/test/lib/state_machines/audit_trail/backend/`:
 

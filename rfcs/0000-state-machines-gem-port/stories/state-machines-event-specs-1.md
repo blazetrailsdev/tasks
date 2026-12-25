@@ -5,9 +5,9 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-core-specs
 packages: ["state-machines"]
-deps: ["state-machines-generated-helpers"]
+deps: ["state-machines-generated-helpers", "state-machines-test-helper"]
 deps-rfc: []
-est-loc: 790
+est-loc: 800
 priority: null
 pr: null
 claim: null
@@ -38,6 +38,10 @@ definitions.
 - `event_with_conflicting_machine_test.rb` (38 lines, 3 tests)
 - `event_with_dynamic_human_name_test.rb` (21 lines, 3 tests)
 - `event_with_guard_arguments_test.rb` (148 lines, 10 tests)
+
+`vendor/state-machines/v0.306.0/test/files/integrations/`:
+
+- `event_on_failure_integration.rb` (9 lines)
 
 ## Acceptance criteria
 

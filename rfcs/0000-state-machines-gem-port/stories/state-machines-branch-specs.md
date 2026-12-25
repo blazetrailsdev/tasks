@@ -1,13 +1,13 @@
 ---
-title: "Branch specs"
+title: "Branch specs, and one Callback spec that needs a Machine"
 status: draft
 updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-core-specs
 packages: ["state-machines"]
-deps: ["state-machines-generated-helpers"]
+deps: ["state-machines-generated-helpers", "state-machines-test-helper"]
 deps-rfc: []
-est-loc: 900
+est-loc: 950
 priority: null
 pr: null
 claim: null
@@ -19,6 +19,8 @@ closed-reason: null
 ## Context
 
 Specs for `Branch`, including the guards on another machine's state (`if_state` and the rest).
+`callback_with_bound_method_identity_test.rb` is here because its second class builds a
+`Machine` and uses `assertBeforeTransition`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -63,6 +65,11 @@ definitions.
 - `branch_with_unless_conditional_test.rb` (22 lines, 4 tests)
 - `branch_without_guards_test.rb` (22 lines, 4 tests)
 
+`vendor/state-machines/v0.306.0/test/unit/callback/`:
+
+- `callback_with_bound_method_identity_test.rb` (44 lines, 7 tests)
+
 ## Acceptance criteria
 
 - [ ] Every test above is ported under its upstream name and passes, less the `PERMANENT-SKIP` groups in RFC § Non-goals.
+- [ ] `source_location` has no JS counterpart (`docs/porting/runtime-facts.md`), so `test_should_keep_its_source_location` is `PERMANENT-SKIP`.

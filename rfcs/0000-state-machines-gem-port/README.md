@@ -41,9 +41,9 @@ model declares its states and events in one block, and gets a method for each ev
 and a transaction around every change. The other gems log each transition to a table,
 test a machine, and draw it.
 
-The whole port is 57 stories, about 35,400 estimated lines, most of them tests. The
+The whole port is 59 stories, about 35,800 estimated lines, most of them tests. The
 first useful result, an Active Record model whose events save, validate and run
-callbacks, takes 12 of those stories, about 7,100 lines.
+callbacks, takes 12 of those stories, about 6,700 lines.
 
 ## Motivation
 
@@ -54,20 +54,23 @@ finds nothing, and trails has no package or vendor entry for any of these gems.
 Pins are the latest releases on 2026-12-24. Lib lines leave out comments and blanks.
 Tests are what upstream's own suite reports on ruby 4.0.5 with Rails 8.1.4.1.
 
-| Gem                           | Pin       | Commit       | Lib lines | Tests | Result on ruby 4.0.5       |
-| ----------------------------- | --------- | ------------ | --------: | ----: | -------------------------- |
-| `state_machines`              | `0.306.0` | `8c225ad3ab` |     3,125 | 2,265 | all pass                   |
-| `state_machines-activemodel`  | `0.300.0` | `927165ec21` |       132 |   127 | all pass                   |
-| `state_machines-activerecord` | `0.305.0` | `b29dc5d2b8` |       810 |   495 | all pass (SQLite only)     |
-| `state_machines-audit_trail`  | `4.1.0`   | `1edf1faa17` |       463 |   114 | all pass                   |
-| `state_machines-rspec`        | `0.6.0`   | `52b924974e` |       372 |   133 | all pass, 5 marked pending |
-| `state_machines-graphviz`     | `0.3.0`   | `22a0b3cbe2` |       178 |    64 | 32 pass, 32 need `dot`     |
+| Gem                           | Pin       | Commit       |  Lib lines |     Tests | Result on ruby 4.0.5       |
+| ----------------------------- | --------- | ------------ | ---------: | --------: | -------------------------- |
+| `state_machines`              | `0.306.0` | `8c225ad3ab` |      3,125 |     2,265 | all pass                   |
+| `state_machines-activemodel`  | `0.300.0` | `927165ec21` |        132 |       127 | all pass                   |
+| `state_machines-activerecord` | `0.305.0` | `b29dc5d2b8` |        810 |       495 | all pass (SQLite only)     |
+| `state_machines-audit_trail`  | `4.1.0`   | `1edf1faa17` |        463 |       114 | all pass                   |
+| `state_machines-rspec`        | `0.6.0`   | `52b924974e` |        372 |       133 | all pass, 5 marked pending |
+| `state_machines-graphviz`     | `0.3.0`   | `22a0b3cbe2` |        178 |        64 | 32 pass, 32 need `dot`     |
+| `state_machines-diagram`      | `0.4.0`   | `3569b1fcef` | 283 of 606 | 41 of 111 | all pass                   |
+| `diagram`                     | `0.4.0`   | `a3997f1d6f` |        224 |         5 | all pass                   |
 
-All six are MIT. Three things about them shape this RFC:
+The last two were not asked for; Graphviz needs parts of them, and the counts are for those
+parts. All eight are MIT. Three things about them shape this RFC:
 
-- **`state_machines-graphviz` needs two more gems.** `state_machines-diagram` (MIT,
-  `0.4.0`, commit `3569b1fcef`) does most of its work. `ruby-graphviz` is **GPL-2.0**, and trails is MIT, so its code cannot
-  be ported (Design § 9).
+- **`state_machines-graphviz` needs three more gems.** `state_machines-diagram` does
+  most of its work, on top of `diagram`. `ruby-graphviz` is **GPL-2.0**, and trails is MIT,
+  so its code cannot be ported (Design § 9).
 - **The five active gems require ruby 4.0**, and trails mirrors 3.3.11. Every file in all
   of them still parses under 3.3.11 (`ruby -c`), so the parity extractor can read them.
 - **`state_machines-rspec` was last released in 2019**, but works with today's core.
@@ -279,8 +282,9 @@ behaviour.
 
 The renderer takes states, labels and edges from `state_machines-diagram`. Only the four files
 it uses are ported: `builder`, `introspection`, `labels` and `conditions`, 283 of 606 lines. The
-builder also needs `StateDiagram` from the `diagram` gem (MIT), at most 224 lines, which is
-ported beside it.
+builder also needs `StateDiagram` from the `diagram` gem. Its six files are vendored, ported into
+the same package and compared like the rest: `state_diagram`, `base`, `check`, `element`,
+`elements/state` and `elements/transition` (224 lines).
 
 The rake task is `state-machines:draw`.
 
@@ -293,8 +297,10 @@ The rake task is `state-machines:draw`.
   assertions that turn on it are dropped.
 - **`state_machines-async`:** a separate gem, not requested. Using its `async:` option raises
   upstream's "not loaded" error.
-- **The rest of `state_machines-diagram`:** Mermaid output, JSON and YAML documents, and the
-  Rust schema builder (Open question 3).
+- **The rest of `state_machines-diagram`** (Open question 3): the text renderer
+  (`renderer.rb`), JSON and YAML documents (`document.rb`), and the Rust schema builder with
+  the callback planner only it uses (`schema_builder.rb`, `callback_plan.rb`).
+- **The rest of `diagram`:** its other seven diagram types.
 - **`ruby-graphviz`:** GPL-2.0 (§ 9).
 
 ## Alternatives considered
@@ -317,7 +323,7 @@ The rake task is `state-machines:draw`.
    `state-machines-generated-helpers`, `state-machines-method-types`,
    `state-machines-test-helper`, `state-machines-overlapping-events`
 3. **Core specs,** which can run side by side: `state-machines-branch-specs`,
-   `state-machines-functional-specs-vehicle`,
+   `state-machines-node-collection-specs`, `state-machines-functional-specs-vehicle`,
    `state-machines-functional-specs-refusals`, `state-machines-functional-specs-models`,
    `state-machines-event-specs-1`, `state-machines-event-specs-2`,
    `state-machines-event-collection-and-path-specs`, `state-machines-machine-specs-1`,
@@ -347,7 +353,7 @@ The rake task is `state-machines:draw`.
 7. **Matchers and drawing:** `state-machines-vitest-matchers`,
    `state-machines-vitest-matchers-specs`, `state-machines-diagram-builder`,
    `state-machines-diagram-builder-specs`, `state-machines-graphviz`
-8. **Close:** `state-machines-parity-closeout`
+8. **Close:** `state-machines-ruby-written-fixture`, `state-machines-parity-closeout`
 
 The first useful result named in the Summary is `state-machines-activerecord-base` and
 everything it depends on.
@@ -363,7 +369,7 @@ Phase 3 can run alongside phases 4 to 7.
   `:contended`. The test fails if `Fiber.fork` is removed.
 - A guard that answers a promise of `false` refuses the transition.
 - A database written by the Ruby gems, with integer states and a transition table, reads the
-  same in trails.
+  same in trails. `state-machines-ruby-written-fixture` makes it and tests it.
 
 Sizes are upstream's non-blank, non-comment lines, taken as one line of TypeScript for one
 of Ruby. No trial port backs them.
@@ -378,9 +384,9 @@ These are for the operator, and must be answered before the RFC goes `active`.
 2. **May the constructors of `ActiveModel::Model` and `ActiveRecord::Base` carry this gem's
    code (§ 5)?** Devise set the precedent. Recommendation: yes. The alternative is a general
    hook that any gem could use, which Rails does not have.
-3. **Is part of `state_machines-diagram` enough (§ 9)?** Recommendation: yes. Mermaid output
-   would be useful because it needs no `dot`, but it was not asked for and adds 323 lines and
-   69 tests. It can follow as its own story.
+3. **Is part of `state_machines-diagram` enough (§ 9)?** Recommendation: yes. The rest
+   writes a machine as plain text, JSON, YAML or a schema for a Rust library. It was not asked
+   for, and adds 323 lines and 70 tests. It can follow as its own story.
 4. **Is `dot` acceptable as a requirement (§ 9)?** Recommendation: yes, as in Ruby.
    `@viz-js/viz` (MIT) runs Graphviz as WebAssembly with nothing to install, but it cannot
    write PNG, which is upstream's default format.

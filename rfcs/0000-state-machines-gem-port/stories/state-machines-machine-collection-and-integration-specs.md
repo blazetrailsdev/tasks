@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-core-specs
 packages: ["state-machines"]
-deps: ["state-machines-generated-helpers"]
+deps: ["state-machines-functional-specs-vehicle"]
 deps-rfc: []
 est-loc: 720
 priority: null
@@ -18,7 +18,8 @@ closed-reason: null
 
 ## Context
 
-Specs for several machines on one class, the integration registry, and the errors that name a machine.
+Specs for several machines on one class, the integration registry, and the errors that name a
+machine. `integration_matcher_test.rb` loads the shared `Vehicle` model.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.

@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["state-machines-activerecord"]
-deps: ["state-machines-activerecord-base"]
+deps: ["state-machines-activerecord-direct-assignment"]
 deps-rfc: []
 est-loc: 300
 priority: null
@@ -18,7 +18,8 @@ closed-reason: null
 
 ## Context
 
-Scopes on joined tables and subclasses, machines declared on an abstract class, and translated names.
+Scopes on joined tables and subclasses, machines declared on an abstract class, and translated names. One test puts
+`directAssignment: "deny"` on an abstract class.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.

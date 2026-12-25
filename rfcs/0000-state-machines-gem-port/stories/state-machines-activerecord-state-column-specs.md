@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["state-machines-activerecord"]
-deps: ["state-machines-activerecord-base"]
+deps: ["state-machines-activerecord-integer-columns"]
 deps-rfc: []
 est-loc: 720
 priority: null
@@ -19,8 +19,8 @@ closed-reason: null
 ## Context
 
 A column's default can name the initial state, and a state attribute may have no column at
-all. The column's default is known only once the schema has loaded, so the "different
-default" warning is checked then (RFC § 7).
+all. Some of these tests use integer columns and `directAssignment: "deny"`, so both stories
+come first.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
