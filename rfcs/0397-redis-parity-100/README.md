@@ -1,9 +1,9 @@
 ---
 rfc: "0397-redis-parity-100"
 title: "redis: port the rest of redis-rb to 100% parity"
-status: active
+status: closed
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 owner: "@deanmarano"
 packages:
   - "redis"

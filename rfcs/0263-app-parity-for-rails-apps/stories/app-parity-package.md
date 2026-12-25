@@ -1,6 +1,6 @@
 ---
 title: "Lift parity:app into a publishable @blazetrails/app-parity package"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-app-core

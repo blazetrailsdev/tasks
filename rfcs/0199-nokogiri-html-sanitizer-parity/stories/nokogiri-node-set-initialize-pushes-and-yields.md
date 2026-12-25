@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: NodeSet#initialize appends through << and yields; xpath_internal uses the block"
-status: ready
+status: claimed
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T20:14:43Z"
+assignee: "nokogiri-create-entity-structured-error-func"
 blocked-by: null
 closed-reason: null
 ---

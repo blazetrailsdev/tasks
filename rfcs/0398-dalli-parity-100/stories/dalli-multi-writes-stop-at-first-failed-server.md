@@ -1,6 +1,6 @@
 ---
 title: "dalli: a multi-key write stops at the first server that fails"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11862
 claim: "2026-12-25T19:44:36Z"
 assignee: "dalli-deadline-slot-on-thread-current"
 blocked-by: null

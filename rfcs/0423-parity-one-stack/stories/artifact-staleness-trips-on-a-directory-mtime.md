@@ -1,6 +1,6 @@
 ---
 title: "A file written into a source directory makes derived parity artifacts read as stale"
-status: ready
+status: claimed
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T20:44:41Z"
+assignee: "artifact-staleness-trips-on-a-directory-mtime"
 blocked-by: null
 closed-reason: null
 ---

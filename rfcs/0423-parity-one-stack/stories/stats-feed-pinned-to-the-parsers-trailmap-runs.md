@@ -1,7 +1,7 @@
 ---
 title: "The CI steps and log fixtures are tested against the parsers trailmap runs"
-status: ready
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: stats
 packages: [parity, scripts]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T20:44:41Z"
+assignee: "artifact-staleness-trips-on-a-directory-mtime"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "dalli: port protocol/test_value_serializer.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
@@ -9,7 +9,7 @@ deps: ["dalli-exclude-wire-layer-from-parity"]
 deps-rfc: []
 est-loc: 420
 priority: null
-pr: null
+pr: trails#11862
 claim: "2026-12-25T19:44:36Z"
 assignee: "dalli-deadline-slot-on-thread-current"
 blocked-by: null
