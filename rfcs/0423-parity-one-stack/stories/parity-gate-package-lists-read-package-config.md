@@ -1,7 +1,7 @@
 ---
 title: "parity-gate-package-lists-read-package-config"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: default-on
 packages:

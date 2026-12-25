@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: a new app with the index page, plugin page layout and letter_opener"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["letter-opener"]
@@ -9,9 +9,9 @@ deps: ["letter-opener-delivery-method-and-trailtie"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11852
+claim: "2026-12-25T15:32:00Z"
+assignee: "devise-gallery-app"
 blocked-by: null
 closed-reason: null
 ---

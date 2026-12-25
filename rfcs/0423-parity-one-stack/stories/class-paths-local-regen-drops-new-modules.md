@@ -1,7 +1,7 @@
 ---
 title: "Local parity:class-paths regeneration drops a package's newly merged modules"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

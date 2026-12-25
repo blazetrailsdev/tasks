@@ -1,7 +1,7 @@
 ---
 title: "User guide: comparing your Rails app with its trails port"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2026-12-25
 rfc: "0263-app-parity-for-rails-apps"
 cluster: adopters
 packages: [website, app-parity]

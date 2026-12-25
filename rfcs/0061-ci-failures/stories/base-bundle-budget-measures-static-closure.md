@@ -1,6 +1,6 @@
 ---
 title: "The Base bundle budget measures the static closure, not modules loaded on demand"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "MariaDB service health check login is refused while the server is up"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null

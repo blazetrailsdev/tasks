@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-document-fragment-instance-methods"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

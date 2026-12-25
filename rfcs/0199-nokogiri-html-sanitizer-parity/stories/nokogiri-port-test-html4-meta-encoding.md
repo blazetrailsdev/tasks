@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-html4-meta-encoding"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

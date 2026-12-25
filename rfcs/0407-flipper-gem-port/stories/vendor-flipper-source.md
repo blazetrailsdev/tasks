@@ -1,7 +1,7 @@
 ---
 title: "Vendor flipper v1.5.1 as a vendor source"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
 packages: ["flipper"]

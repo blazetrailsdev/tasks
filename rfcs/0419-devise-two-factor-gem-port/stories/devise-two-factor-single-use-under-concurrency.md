@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: accept a code once when two sign-ins arrive together"
-status: draft
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T15:32:29Z"
+assignee: "devise-two-factor-single-use-under-concurrency"
 blocked-by: null
 ---
 

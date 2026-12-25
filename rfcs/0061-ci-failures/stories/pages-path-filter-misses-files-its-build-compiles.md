@@ -1,6 +1,6 @@
 ---
 title: "Pages path filter misses files its build compiles"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null
