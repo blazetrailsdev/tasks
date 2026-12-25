@@ -1,6 +1,6 @@
 ---
 title: "trailmap-shows-gate-coverage-states"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trailmap#293
 claim: "2026-12-25T03:15:17Z"
 assignee: "arity-pool-compares-a-getter-with-a-dependency-homonym"
 blocked-by: null

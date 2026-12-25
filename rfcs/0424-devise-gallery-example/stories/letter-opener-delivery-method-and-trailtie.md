@@ -1,7 +1,7 @@
 ---
 title: "letter-opener: port DeliveryMethod, the trailtie, the rake task, and write the README"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: letter-opener
 packages: ["letter-opener"]
@@ -9,9 +9,9 @@ deps: ["letter-opener-launchy-over-npm-open", "letter-opener-message-and-templat
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11845
+claim: "2026-12-25T04:44:48Z"
+assignee: "letter-opener-delivery-method-and-trailtie"
 blocked-by: null
 closed-reason: null
 ---

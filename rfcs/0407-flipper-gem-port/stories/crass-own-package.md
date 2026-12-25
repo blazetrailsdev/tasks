@@ -1,6 +1,6 @@
 ---
 title: "crass-own-package"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0407-flipper-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11841
+claim: "2026-12-25T04:04:39Z"
+assignee: "crass-own-package"
 blocked-by: null
 closed-reason: null
 ---
