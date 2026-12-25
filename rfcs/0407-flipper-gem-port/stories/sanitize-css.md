@@ -25,7 +25,14 @@ closed-reason: null
 `lib/sanitize/transformers/clean_css.rb` (53). `CleanElement` requires `css`,
 so this comes first. Tests are in `sanitize-css-tests`.
 
+`css.rb` parses and writes CSS with crass (`Crass.parse`,
+`Crass.parse_properties`, `Crass::Parser.parse_rules`,
+`Crass::Parser.stringify`). Import them from `@blazetrails/crass`, the shared
+port that `crass-own-package` splits out of html-sanitizer.
+
 ## Acceptance criteria
 
 - [ ] Both files ported, with a trails smoke test of
       `Sanitize::CSS.properties` and `.stylesheet`.
+- [ ] CSS is parsed by `@blazetrails/crass`. No second parser is written, and
+      `@blazetrails/sanitize` does not depend on `@blazetrails/html-sanitizer`.
