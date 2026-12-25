@@ -3,7 +3,7 @@ rfc: "0394-rails-app-migration-parity"
 title: "Rails app migration parity: a per-level report for porting a Rails app to trails"
 status: active
 created: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-25
 owner: "@deanmarano"
 packages:
   - parity
@@ -255,8 +255,12 @@ only re-parses changed files.
 
 ## Open questions
 
-1. **Level weights in the rollup.** Item count (recommended), equal weights, or
-   configurable. Defer to `app-migration-level-taxonomy-and-report`.
+1. **Level weights in the rollup.** Resolved (2026-12-25,
+   `app-migration-level-taxonomy-and-report`): item count. The rollup is matched
+   items over counted items across all levels, so it equals the share of the
+   app's items that are ported. Equal weights would let a two-item level move
+   the number as much as `models`, and configurable weights would let a config
+   raise the score without porting anything.
 2. **RSpec name mapping.** `describe` / `context` / `it` joined with spaces
    (recommended, matches Vitest nesting) or only the leaf `it`. Defer to
    `app-migration-tests-level-rspec`.
@@ -313,3 +317,4 @@ only re-parses changed files.
 - 2026-12-18: configuration vs exclusions — exclusions need a reason, are reported, ratcheted only-shrink and scored `strict`; goal is zero
 - 2026-12-18: opt-in generated exclusion baseline (sharded, prune, set-semantics merge driver); nothing enforced by default
 - 2026-12-18: regrade — stale 0263 path note, alternatives, config/flag wording, rollout order, gems trails side, seeding vs ratchet
+- 2026-12-25: Open question 1 resolved: the rollup weights levels by item count
