@@ -1,7 +1,7 @@
 ---
 title: "SAX::ParserContext.file on a directory reports libxml2's Is a directory error"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]

@@ -1,6 +1,6 @@
 ---
 title: "redis: typed Manager#subscribe* methods bind a handler or options after a skipped positional"
-status: draft
+status: ready
 updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null

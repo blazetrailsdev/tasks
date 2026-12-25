@@ -1,6 +1,6 @@
 ---
 title: "redis-client-large-bulk-replies-slower-than-ioredis"
-status: draft
+status: ready
 updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: null

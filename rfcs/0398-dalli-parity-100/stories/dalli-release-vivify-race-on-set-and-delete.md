@@ -1,7 +1,7 @@
 ---
 title: "Release the vivify race when a key is set or deleted"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []

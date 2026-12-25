@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: NodeSet#initialize appends through << and yields; xpath_internal uses the block"
-status: draft
+status: ready
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-create-entity-structured-error-func"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

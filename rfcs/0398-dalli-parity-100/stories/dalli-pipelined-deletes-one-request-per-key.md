@@ -1,7 +1,7 @@
 ---
 title: "dalli-pipelined-deletes-one-request-per-key"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []

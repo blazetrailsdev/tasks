@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: internal_subset and meta_encoding= on an HTML5 document"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

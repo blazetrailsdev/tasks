@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-sax-resolves-local-external-entities"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]

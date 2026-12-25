@@ -1,6 +1,6 @@
 ---
 title: "pagy: find trails-i18n in a Worker or Lambda bundle"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0422-rails-i18n-gem-port"
 cluster: null

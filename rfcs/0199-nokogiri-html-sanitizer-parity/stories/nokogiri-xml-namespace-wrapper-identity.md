@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: noko_xml_namespace_wrap answers the cached wrapper for an xmlNs pointer"
-status: draft
-updated: 2026-12-09
+status: ready
+updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

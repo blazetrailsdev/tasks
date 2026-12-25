@@ -1,7 +1,7 @@
 ---
 title: "dalli-instrumentation-wrap-opentelemetry-api"
-status: draft
-updated: 2026-12-20
+status: ready
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []

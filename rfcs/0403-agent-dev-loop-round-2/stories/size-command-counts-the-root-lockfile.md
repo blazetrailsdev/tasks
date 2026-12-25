@@ -1,6 +1,6 @@
 ---
 title: "The documented PR size command counts the root pnpm-lock.yaml"
-status: draft
+status: ready
 updated: 2026-12-25
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

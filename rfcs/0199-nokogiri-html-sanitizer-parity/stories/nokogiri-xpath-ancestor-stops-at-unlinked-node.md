@@ -1,7 +1,7 @@
 ---
 title: "XPath ancestor axis stops at an unlinked node"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

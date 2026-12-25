@@ -1,7 +1,7 @@
 ---
 title: "dalli: raise for a same-server request inside a get_multi block when threadsafe"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []

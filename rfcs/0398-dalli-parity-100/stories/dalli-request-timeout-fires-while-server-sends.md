@@ -1,7 +1,7 @@
 ---
 title: "dalli: fail a request within socket_timeout while the server keeps sending"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: ["dalli"]

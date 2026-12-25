@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: install Devise and its plugins together, with a first account"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,7 +9,7 @@ deps: ["devise-gallery-app"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11858
 claim: "2026-12-25T17:47:21Z"
 assignee: "devise-gallery-loads-every-plugin"
 blocked-by: null
