@@ -5,7 +5,8 @@ updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []
-deps: []
+deps:
+  - playground-boots-devise
 deps-rfc: []
 est-loc: 60
 priority: null
