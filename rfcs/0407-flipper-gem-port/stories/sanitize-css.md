@@ -5,7 +5,10 @@ updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]
-deps: ["sanitize-package-setup", "crass-security-bump"]
+deps:
+  - sanitize-package-setup
+  - crass-security-bump
+  - crass-own-package
 deps-rfc: []
 est-loc: 390
 priority: null
