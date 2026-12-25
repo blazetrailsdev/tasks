@@ -1,6 +1,6 @@
 ---
 title: "Active Record SQLite Tests (3) failing on main @bae9ec17"
-status: ready
+status: in-progress
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#11839
+claim: "2026-12-25T03:03:10Z"
+assignee: "red-bae9ec17"
 blocked-by: null
 closed-reason: null
 ---

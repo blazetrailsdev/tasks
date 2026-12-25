@@ -1,6 +1,6 @@
 ---
 title: "vite-plugin-trails: carry locale files that a trailtie adds to the load path"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0422-rails-i18n-gem-port"
 cluster: trails-i18n-consumers

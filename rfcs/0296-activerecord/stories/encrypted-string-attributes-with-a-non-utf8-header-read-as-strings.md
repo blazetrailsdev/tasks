@@ -1,6 +1,6 @@
 ---
 title: "encrypted-string-attributes-with-a-non-utf8-header-read-as-strings"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0296-activerecord"
 cluster: null

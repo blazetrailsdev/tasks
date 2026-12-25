@@ -1,6 +1,6 @@
 ---
 title: "activerecord: add the db:encryption:init task"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-framework

@@ -1,7 +1,7 @@
 ---
 title: "dalli: port the get_with_metadata tests in test_thundering_herd.rb"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -9,9 +9,9 @@ deps: ["dalli-client-get-with-metadata-partial", "dalli-exclude-wire-layer-from-
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11838
+claim: "2026-12-25T02:14:31Z"
+assignee: "dalli-port-rack-session-tests"
 blocked-by: null
 closed-reason: null
 ---

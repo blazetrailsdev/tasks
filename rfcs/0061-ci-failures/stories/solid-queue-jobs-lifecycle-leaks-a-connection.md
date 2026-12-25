@@ -1,6 +1,6 @@
 ---
 title: "JobsLifecycleTest leaks a connection intermittently"
-status: draft
+status: ready
 updated: 2026-12-25
 rfc: "0061-ci-failures"
 cluster: null

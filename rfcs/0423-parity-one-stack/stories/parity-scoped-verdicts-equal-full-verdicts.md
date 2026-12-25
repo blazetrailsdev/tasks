@@ -1,7 +1,7 @@
 ---
 title: "A check that a scoped comparison gives the same verdict as the full one"
 status: ready
-updated: 2026-12-24
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: trust
 packages: [parity]

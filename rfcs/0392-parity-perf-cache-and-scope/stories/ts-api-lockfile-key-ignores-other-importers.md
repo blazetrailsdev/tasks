@@ -1,6 +1,6 @@
 ---
 title: "ts-api-lockfile-key-ignores-other-importers"
-status: ready
+status: claimed
 updated: 2026-12-25
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T03:45:13Z"
+assignee: "ts-api-lockfile-key-ignores-other-importers"
 blocked-by: null
 closed-reason: null
 ---

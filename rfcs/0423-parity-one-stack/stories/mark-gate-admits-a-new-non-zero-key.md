@@ -1,6 +1,6 @@
 ---
 title: "mark-gate-admits-a-new-non-zero-key"
-status: ready
+status: in-progress
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11840
+claim: "2026-12-25T03:15:17Z"
+assignee: "arity-pool-compares-a-getter-with-a-dependency-homonym"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "redis: converge Distributed zinterstore/zunionstore/zdiffstore to splat keys"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11836
 claim: "2026-12-25T01:44:37Z"
 assignee: "redis-distributed-zset-store-splat-keys"
 blocked-by: null
