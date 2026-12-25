@@ -88,14 +88,18 @@ Sidekiq port is filed against ruby-compat then.
 
 ### Size
 
-Counted with `wc -l` and `grep` on the tag. The skeleton story replaces these
-with measured parity counts.
+Measured by `pnpm parity:api` and `pnpm parity:test` on 2026-12-25, on the PR
+that ports the gem.
 
-| Tree                                              | Lines | Tests |
-| ------------------------------------------------- | ----: | ----: |
-| `lib/redis_client.rb`                             |   945 |    20 |
-| `lib/redis_client/**`                             | 2,098 |   188 |
-| `test/shared/redis_client_tests.rb` (three users) |   740 |    61 |
+| Count         |                         Ported |
+| ------------- | -----------------------------: |
+| Methods       |                        334/334 |
+| Library files |                          15/15 |
+| Tests         | 229/229, 3 of them never apply |
+| Test files    |                          14/14 |
+
+Three methods are scoped skips and not in the total: `PIDCache.update!` and
+`_fork`, which need `fork`, and `RESP3.dump_symbol`, which has no Symbol to dump.
 
 ### Async shape
 
