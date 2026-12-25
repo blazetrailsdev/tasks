@@ -1,7 +1,7 @@
 ---
 title: "redis-client: port RubyConnection and ConnectionMixin"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: redis-client-connection
 packages: [redis-client]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11846
+claim: "2026-12-25T02:45:37Z"
+assignee: "redis-client-vendor-and-package-skeleton"
 blocked-by: null
 closed-reason: null
 ---

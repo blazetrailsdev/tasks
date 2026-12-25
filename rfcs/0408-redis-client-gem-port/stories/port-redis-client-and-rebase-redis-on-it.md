@@ -1,7 +1,7 @@
 ---
 title: "Rebase @blazetrails/redis on the ported redis-client and drop ioredis"
-status: blocked
-updated: 2026-12-10
+status: in-progress
+updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: redis-rebase
 packages: [redis, redis-client, browser-runtime]
@@ -14,10 +14,10 @@ deps:
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: "operator decision: port redis-client only if Sidekiq is approved (2026-12-10)"
+pr: trails#11846
+claim: "2026-12-25T02:45:37Z"
+assignee: "redis-client-vendor-and-package-skeleton"
+blocked-by: null
 closed-reason: null
 ---
 

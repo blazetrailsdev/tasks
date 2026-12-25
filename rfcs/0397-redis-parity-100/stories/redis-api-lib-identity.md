@@ -1,6 +1,6 @@
 ---
 title: "redis-api-lib-identity"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11846
 claim: "2026-12-25T05:20:31Z"
 assignee: "redis-client-vendor-and-package-skeleton"
 blocked-by: null

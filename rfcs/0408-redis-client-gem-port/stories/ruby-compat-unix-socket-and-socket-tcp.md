@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: UNIXSocket, Socket.tcp and the setsockopt options redis-client sets"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites
 packages: [ruby-compat]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11846
+claim: "2026-12-25T02:45:37Z"
+assignee: "redis-client-vendor-and-package-skeleton"
 blocked-by: null
 closed-reason: null
 ---

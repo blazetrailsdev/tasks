@@ -1,6 +1,6 @@
 ---
 title: "redis-client-error-message-server-url"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,7 +9,7 @@ deps: [port-redis-client-and-rebase-redis-on-it]
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11846
 claim: "2026-12-25T05:20:21Z"
 assignee: "redis-client-vendor-and-package-skeleton"
 blocked-by: null
