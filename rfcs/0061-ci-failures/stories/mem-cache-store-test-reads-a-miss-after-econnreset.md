@@ -1,5 +1,5 @@
 ---
-title: "mem-cache-store.test.ts: a memcached ECONNRESET turns a read into a miss"
+title: "mem-cache-store.test.ts: memcached's one-second clock expires a 1s entry early"
 status: draft
 updated: 2026-12-25
 rfc: "0061-ci-failures"
@@ -18,40 +18,52 @@ closed-reason: null
 
 ## Context
 
-`Action Cable Redis Tests` failed once on trails#11841, a PR that does not touch
-the cache store or dalli
+`Action Cable Redis Tests` failed once on trails#11841, which does not touch the
+cache store or dalli
 ([job](https://github.com/blazetrailsdev/trails/actions/runs/51721579024/job/159889776255)).
 One of 237 tests failed:
 
 ```text
-W -- : localhost:11211 failed (count: 0) Error: ECONNRESET   (04:09:50.698)
-W -- : localhost:11211 failed (count: 0) Error: ECONNRESET   (04:09:50.813)
-W -- : localhost:11211 is down
 × MemCacheStoreTest > coder is used during handle expired entry when expired  8ms
 AssertionError: expected +0 to be 1
+  cache-store-coder-behavior.ts:122  (coder.loadedEntries.length)
 ```
 
-- The test is `packages/activesupport/test/cache/behaviors/cache-store-coder-behavior.ts:108`,
-  a port of `cache_store_coder_behavior.rb:97` in
-  `vendor/rails/v8.1.4.1/activesupport/test/cache/behaviors/`. It matches the
-  Rails body, so the test is not the thing to change.
-- dalli marks a server down after `socketMaxFailures: 2`
-  (`packages/dalli/lib/protocol/connection-manager.ts:53`) and leaves it down for
-  `downRetryDelay: 30` seconds (`:51`). MemCacheStore treats a down server as a
-  miss, which would give the 0 loaded entries seen here.
+The test (`packages/activesupport/test/cache/behaviors/cache-store-coder-behavior.ts:108`)
+writes `foo` with `expiresIn: 1 second`, travels 2 seconds ahead, and expects
+`fetch` to load the stale entry from memcached. The travel moves only our clock.
+The write passes no `raceConditionTtl`, so
+`packages/activesupport/lib/cache/mem-cache-store.ts:162` sends memcached a TTL of
+1, as `mem_cache_store.rb:209` does. memcached's clock ticks once a second, so when
+a tick falls between the write and the read, the entry is already gone and
+`fetch` sees a miss.
 
-Not established: whether those warnings belong to this test or to another one in
-the same run, and who reset the connection (the server, the runner's port proxy,
-or our client reusing a closed socket). Two things to check first: the
-`memcached` service in that job has no health check, unlike `redis` beside it,
-and `closeIfClosedByPeerBang` in the same file only sees a close that has
-already reached the client.
+Measured against `memcached:1.6`, 25 seconds per row, one `set` then one `get`:
+
+| TTL | wait before the read | reads | misses |
+| --- | -------------------- | ----- | ------ |
+| 1   | 4 ms                 | 3784  | 24     |
+| 1   | 50 ms                | 467   | 24     |
+| 1   | 200 ms               | 123   | 24     |
+| 2   | 50 ms                | 466   | 1      |
+| 301 | 50 ms                | 467   | 0      |
+
+That is one miss per tick, whatever the read rate.
+
+The `ECONNRESET` warnings in the same log are unrelated, despite this story's id:
+`mem-cache-store.trails.test.ts:52` and `:79` inject them on purpose.
+
+Rails has the same race: `cache_store_coder_behavior.rb:97` in
+`vendor/rails/v8.1.4.1/activesupport/test/cache/behaviors/` has the same body, and
+the store code matches. So neither the store nor the TTL it sends should change.
 
 ## Acceptance criteria
 
-- [ ] The source of the `ECONNRESET` is identified and written in the PR body,
-      with a reproduction if it is in our client.
-- [ ] The cause is fixed where it lies: in dalli's port, converged to the
-      vendored gem's behavior, or in the CI service setup.
-- [ ] The test keeps its Rails name and body, with no retry or skip added.
-- [ ] `mem-cache-store.test.ts` passes 50 runs in a row against a local memcached.
+- [ ] The test no longer depends on where in memcached's second it starts, for
+      example by having the memcached host start it just after a tick.
+- [ ] The shared test keeps its Rails name, body and assertions; no retry or skip.
+- [ ] `lib/cache/mem-cache-store.ts` still sends the TTL Rails sends.
+- [ ] Other tests that write a 1-second entry to memcached and read it back are
+      checked for the same race.
+- [ ] The test passes 1,000 runs in a row against a local memcached; before the
+      fix, a loop of that size fails at least once.

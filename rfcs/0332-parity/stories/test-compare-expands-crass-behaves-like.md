@@ -35,7 +35,7 @@ pair, not RSpec's:
 `parity:test --package crass` reports 76/76 while 42 test runs are in neither
 the numerator nor the denominator, and `test_parse_rules.rb` has no row at all.
 
-trails#11762 ported the tests: `packages/html-sanitizer/test/crass/shared/parse-rules.ts`
+trails#11762 ported the tests: `packages/crass/test/shared/parse-rules.ts`
 exports `behavesLikeParsingAListOfRules(parse)`, called from
 `test-parse-rules.test.ts` and `test-parse-stylesheet.test.ts`. Nothing gates
 them today: deleting one leaves the comparison at 100%.
