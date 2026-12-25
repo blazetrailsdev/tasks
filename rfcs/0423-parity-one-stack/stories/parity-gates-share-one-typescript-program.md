@@ -1,7 +1,7 @@
 ---
 title: "The gates that build their own TypeScript program share one, or a measurement says why not"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: stack
 packages: [parity]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11832
+claim: "2026-12-25T00:14:33Z"
+assignee: "parity-perf-measure-after-11780"
 blocked-by: null
 closed-reason: null
 ---

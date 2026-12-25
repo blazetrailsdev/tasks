@@ -1,9 +1,9 @@
 ---
 rfc: "0248-trailties-parity-100"
 title: "trailties: 100% API and test parity"
-status: active
+status: closed
 created: 2026-11-18
-updated: 2026-12-06
+updated: 2026-12-25
 owner: "@deanmarano"
 packages:
   - trailties

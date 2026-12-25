@@ -1,7 +1,7 @@
 ---
 title: "activerecord: add the db:encryption:init task"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-framework
 packages: ["activerecord"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11831
+claim: "2026-12-25T00:33:02Z"
+assignee: "activerecord-db-encryption-init-task"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: port the TwoFactorAuthenticatable model and its shared examples"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11831
+claim: "2026-12-25T00:32:49Z"
+assignee: "devise-two-factor-authenticatable-model"
 blocked-by: null
 ---
 

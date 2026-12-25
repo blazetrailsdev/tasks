@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: a small Devise app for the sign-in tests"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
 packages: ["devise-two-factor"]
@@ -9,9 +9,9 @@ deps: ["devise-two-factor-authenticatable-model"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11831
+claim: "2026-12-25T00:32:51Z"
+assignee: "devise-two-factor-test-app"
 blocked-by: null
 ---
 

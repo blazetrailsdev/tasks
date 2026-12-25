@@ -1,7 +1,7 @@
 ---
 title: "ts-plugin-auto-import-of-a-model-an-inserted-import-names"
-status: in-progress
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0248-trailties-parity-100"
 cluster: null
 packages: []

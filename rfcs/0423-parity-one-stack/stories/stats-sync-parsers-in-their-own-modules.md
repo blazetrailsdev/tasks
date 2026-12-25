@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the stats sync's log parsers and step reader are modules without a database import"
-status: ready
-updated: 2026-12-24
+status: done
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: stats
 packages: [parity]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#292
+claim: "2026-12-25T00:14:33Z"
+assignee: "parity-perf-measure-after-11780"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "encrypted-string-attributes-with-a-non-utf8-header-read-as-strings"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0296-activerecord"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11831
+claim: "2026-12-25T00:50:32Z"
+assignee: "encrypted-string-attributes-with-a-non-utf8-header-read-as-strings"
 blocked-by: null
 closed-reason: null
 ---

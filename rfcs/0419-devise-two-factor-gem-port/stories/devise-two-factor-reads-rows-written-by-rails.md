@@ -1,7 +1,7 @@
 ---
 title: "devise-two-factor: read and write rows shared with a Rails app"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-app
 packages: ["devise-two-factor"]
@@ -9,9 +9,9 @@ deps: ["devise-two-factor-backupable"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11831
+claim: "2026-12-25T00:33:05Z"
+assignee: "devise-two-factor-reads-rows-written-by-rails"
 blocked-by: null
 ---
 

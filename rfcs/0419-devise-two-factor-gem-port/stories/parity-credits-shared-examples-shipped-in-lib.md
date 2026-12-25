@@ -1,7 +1,7 @@
 ---
 title: "parity: credit RSpec shared examples that a gem ships in lib/"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-framework
 packages: ["parity"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11831
+claim: "2026-12-25T00:32:46Z"
+assignee: "parity-credits-shared-examples-shipped-in-lib"
 blocked-by: null
 ---
 
