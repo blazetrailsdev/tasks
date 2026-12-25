@@ -1,0 +1,35 @@
+---
+title: "with-locale-isolates-an-async-block"
+status: draft
+updated: 2026-12-25
+rfc: "0316-i18n"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/i18n/lib/i18n.ts` `withLocale` sets `config().locale`, runs the block and restores the old
+locale (`vendor/i18n`'s `lib/i18n.rb:347-359`). `config()` is a variable of the current thread, so in
+Ruby two requests cannot interleave. One trails `Thread` holds many in-flight promises: when the
+block is async, a sibling request reads the wrong locale after an `await`, and two overlapping blocks
+can restore each other's locale and leave it set for good.
+
+`packages/devise/lib/failure-app.ts:71` and `packages/activejob/lib/execution-state.ts:12` pass an
+async block. `Rack::Locale` (`packages/rack-contrib/lib/contrib/locale.ts`, trails#11844) had the same
+race and now runs in `Thread.forkVariable(":i18n_config", block)`.
+
+## Acceptance criteria
+
+- `withLocale` with an async block runs in its own copy of the `:i18n_config` thread variable.
+- A `.trails.test.ts` test overlaps two async `withLocale` blocks, and each reads its own locale after
+  an `await`; the outer locale is unchanged afterwards. The test fails on the current code.
