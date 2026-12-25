@@ -31,5 +31,5 @@ trails sends only `Document is empty`. `preloadInputFile` (`packages/nokogiri/li
 ## Acceptance criteria
 
 - [ ] Reading a preloaded directory fails inside libxml2 with its `XML_IO_EISDIR` error, in place of the empty buffer `preloadInputFile` registers.
-- [ ] `(await ParserContext.file(<directory>)).parseWith(parser)` sends the document `Is a directory\n`, then `Document is empty\n`, and returns null.
-- [ ] A test in `packages/nokogiri/test/xml/sax/parser-context.trails.test.ts` asserts both errors in that order.
+- [ ] `(await ParserContext.file(<directory>)).parseWith(parser)` sends the document `Is a directory\n` and returns null. The second error above is libxml2 2.13.9's. The pinned 2.15.1 counts a fatal I/O code (1500-1599) as catastrophic (`error.c`, `xmlIsCatastrophicError`), and `xmlCtxtVErr` (`parserInternals.c`) then drops every later error, `Document is empty\n` included.
+- [ ] A test in `packages/nokogiri/test/xml/sax/parser-context.trails.test.ts` asserts that this is the only error.
