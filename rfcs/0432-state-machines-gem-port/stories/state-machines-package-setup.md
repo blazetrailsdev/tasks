@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The package, and the files that need no `Machine`. It depends only on `ruby-compat`.
+The package, and the files that need no `Machine`. It depends only on `ruby-compat` and `did-you-mean`, both ports of what ships with Ruby.
 
 `AllMatcher#-` is ported as its upstream alias, `except`.
 
@@ -69,7 +69,7 @@ definitions.
 
 ## Acceptance criteria
 
-- [ ] `packages/state-machines` exists, is published, and depends only on `@blazetrails/ruby-compat`.
+- [ ] `packages/state-machines` exists, is published, and depends only on `@blazetrails/ruby-compat` and `@blazetrails/did-you-mean` (Ruby's bundled `did_you_mean`, which `test_helper.rb` uses to suggest a refusal reason).
 - [ ] `compareApi` and `compareTests` are on, and `pnpm guards` is green.
 - [ ] `syntax_validator.rb` is a `PERMANENT` `unportedFiles` row, with the ruling in `packages/state-machines/CLAUDE.md`.
 - [ ] Every test above is ported under its upstream name and passes, less the `PERMANENT-SKIP` groups in RFC § Non-goals.

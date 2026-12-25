@@ -62,7 +62,7 @@ definitions.
 
 ## Acceptance criteria
 
-- [ ] A class that defines its own `ignite` and calls `super.ignite()` reaches the generated one. So does a class whose own `save` calls `super.save()`.
+- [ ] A class that defines its own `ignite` and calls `rbCallSuper(this, Vehicle.prototype.ignite)` reaches the generated one, as the write-through rule above seats it. So does a class whose own `save` does the same. A JS `super.ignite()` looks only at the parent class, so it cannot.
 - [ ] State `first_gear` is stored as `first_gear` and answers `isFirstGear()`; event `shift_up` is `shiftUp()`.
 - [ ] A generated name that would hide an existing method warns, as upstream does.
 - [ ] A plain class with one machine works end to end: initial state, event, guard, callback.

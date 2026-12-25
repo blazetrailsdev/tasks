@@ -96,7 +96,7 @@ own package, as the devise extensions do. An app installs only what it uses.
 | `state_machines-diagram`      | `@blazetrails/state-machines-diagram` (four files, § 9)   |
 | `state_machines-rspec`        | `@blazetrails/vitest-matchers/state-machines-rspec` (§ 8) |
 
-The core depends only on `ruby-compat`. Importing an integration registers it, as
+The core depends only on `ruby-compat` and `did-you-mean`, which ship with Ruby. Importing an integration registers it, as
 requiring the gem does.
 
 ### 2. What a model looks like
