@@ -1,6 +1,6 @@
 ---
 title: "devise-two-factor: accept a code once when two sign-ins arrive together"
-status: claimed
+status: closed
 updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-core
@@ -13,6 +13,7 @@ pr: null
 claim: "2026-12-25T15:32:29Z"
 assignee: "devise-two-factor-single-use-under-concurrency"
 blocked-by: null
+closed-reason: "Operator answered RFC 0419 open question 1 with no: match the gem, which takes no lock. The devise-two-factor README keeps its warning that two simultaneous sign-ins can use one code twice."
 ---
 
 ## Context

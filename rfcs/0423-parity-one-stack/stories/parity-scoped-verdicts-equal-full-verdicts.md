@@ -1,6 +1,6 @@
 ---
 title: "A check that a scoped comparison gives the same verdict as the full one"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: trust
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11853
 claim: "2026-12-25T15:44:28Z"
 assignee: "parity-scoped-verdicts-equal-full-verdicts"
 blocked-by: null
