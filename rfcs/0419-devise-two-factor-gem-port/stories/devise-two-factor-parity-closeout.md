@@ -6,13 +6,10 @@ rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-close
 packages: ["devise-two-factor", "rotp"]
 deps:
-  [
-    "rotp-cli",
-    "devise-two-factor-reads-rows-written-by-rails",
-    "devise-two-factor-generator",
-    "devise-two-factor-single-use-under-concurrency",
-    "activerecord-db-encryption-init-task",
-  ]
+  - rotp-cli
+  - devise-two-factor-reads-rows-written-by-rails
+  - devise-two-factor-generator
+  - activerecord-db-encryption-init-task
 deps-rfc: []
 est-loc: 200
 priority: null
