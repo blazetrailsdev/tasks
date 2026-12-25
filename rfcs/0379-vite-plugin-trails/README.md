@@ -10,6 +10,7 @@ packages:
   - "zeitwerk"
   - "ruby-compat"
   - "trailties"
+  - "trails-tsc"
 clusters:
   - "packages"
   - "graph"
