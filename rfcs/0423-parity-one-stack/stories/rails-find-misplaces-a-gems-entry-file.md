@@ -1,5 +1,5 @@
 ---
-title: "rails-find-misplaces-a-gems-entry-file"
+title: "rails:find prints a path that does not exist for an entry file or a file under app/"
 status: draft
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
@@ -27,10 +27,16 @@ that does not exist. The method is in `lib/connection_pool.rb`. `parity explain
 <gate> ...` resolves it with `rubyPath` in `packages/parity/lib/explain.ts`; the
 story that added it froze the output of `rails:find`, so the lookup was left alone.
 
+A file under one of the package's `extraLibPaths` has the same fault:
+`pnpm rails:find select_sql` prints
+`vendor/solid_cache/v1.0.10/lib/solid_cache/entry.rb`, and the method is in
+`app/models/solid_cache/entry.rb`. `rubyPath` resolves that too.
+
 ## Acceptance criteria
 
 - [ ] `pnpm rails:find discard_current_connection` and `parity explain
 discard_current_connection` print `lib/connection_pool.rb` with its line.
+- [ ] `pnpm rails:find select_sql` prints `app/models/solid_cache/entry.rb` with its line.
 - [ ] One function resolves the path for the lookup and for a finding.
 - [ ] A test covers a method and a constant of an entry file, and one of a file
       that has the entry file's basename inside the lib directory.
