@@ -1,6 +1,6 @@
 ---
 title: "redis: typed Manager#subscribe* methods bind a handler or options after a skipped positional"
-status: ready
+status: in-progress
 updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11861
+claim: "2026-12-25T19:14:28Z"
+assignee: "redis-manager-subscribe-skipped-positional-and-block"
 blocked-by: null
 closed-reason: null
 ---

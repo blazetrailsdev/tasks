@@ -1,6 +1,6 @@
 ---
 title: "Two events at once on one record"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core
@@ -9,9 +9,9 @@ deps: ["state-machines-generated-helpers"]
 deps-rfc: []
 est-loc: 520
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:03:10Z"
+assignee: "state-machines-overlapping-events"
 blocked-by: null
 closed-reason: null
 ---

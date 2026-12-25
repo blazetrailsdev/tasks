@@ -1,6 +1,6 @@
 ---
 title: "Event specs, part 1 of 2"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core-specs
@@ -9,9 +9,9 @@ deps: ["state-machines-generated-helpers", "state-machines-test-helper"]
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:03:25Z"
+assignee: "state-machines-event-specs-1"
 blocked-by: null
 closed-reason: null
 ---

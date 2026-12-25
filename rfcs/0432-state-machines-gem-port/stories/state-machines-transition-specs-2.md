@@ -1,6 +1,6 @@
 ---
 title: "Transition specs, part 2 of 3"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core-specs
@@ -9,9 +9,9 @@ deps: ["state-machines-generated-helpers"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:03:52Z"
+assignee: "state-machines-transition-specs-2"
 blocked-by: null
 closed-reason: null
 ---

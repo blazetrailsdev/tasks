@@ -1,6 +1,6 @@
 ---
 title: "Machine, its configuration and the integration registry"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core
@@ -9,9 +9,9 @@ deps: ["state-machines-transitions"]
 deps-rfc: []
 est-loc: 690
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:02:59Z"
+assignee: "state-machines-machine"
 blocked-by: null
 closed-reason: null
 ---

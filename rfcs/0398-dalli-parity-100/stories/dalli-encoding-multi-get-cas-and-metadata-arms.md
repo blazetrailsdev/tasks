@@ -1,6 +1,6 @@
 ---
 title: "dalli-encoding-multi-get-cas-and-metadata-arms"
-status: ready
+status: done
 updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11742
+claim: "2026-12-25T19:44:36Z"
+assignee: "dalli-deadline-slot-on-thread-current"
 blocked-by: null
 closed-reason: null
 ---

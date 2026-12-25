@@ -1,6 +1,6 @@
 ---
 title: "Transition, TransitionCollection and TransitionClaim"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core
@@ -9,9 +9,9 @@ deps: ["state-machines-events-and-paths"]
 deps-rfc: []
 est-loc: 570
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:02:57Z"
+assignee: "state-machines-transitions"
 blocked-by: null
 closed-reason: null
 ---

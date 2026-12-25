@@ -1,7 +1,7 @@
 ---
 title: "dalli: port protocol/test_value_serializer.rb"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: dalli-tests
 packages: ["dalli"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 420
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T19:44:36Z"
+assignee: "dalli-deadline-slot-on-thread-current"
 blocked-by: null
 closed-reason: null
 ---

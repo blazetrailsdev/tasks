@@ -1,6 +1,6 @@
 ---
 title: "EvalHelpers: calling guards and callbacks"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core
@@ -9,9 +9,9 @@ deps: ["state-machines-package-setup"]
 deps-rfc: []
 est-loc: 530
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:02:47Z"
+assignee: "state-machines-eval-helpers"
 blocked-by: null
 closed-reason: null
 ---

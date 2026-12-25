@@ -1,6 +1,6 @@
 ---
 title: "Branch specs, and one Callback spec that needs a Machine"
-status: draft
+status: in-progress
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core-specs
@@ -9,9 +9,9 @@ deps: ["state-machines-generated-helpers", "state-machines-test-helper"]
 deps-rfc: []
 est-loc: 950
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11860
+claim: "2026-12-25T19:03:12Z"
+assignee: "state-machines-branch-specs"
 blocked-by: null
 closed-reason: null
 ---

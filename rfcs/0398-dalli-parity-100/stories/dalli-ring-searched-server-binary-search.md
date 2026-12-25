@@ -1,6 +1,6 @@
 ---
 title: "Converge the ring test's searchedServer on a binary search"
-status: ready
+status: claimed
 updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T19:44:36Z"
+assignee: "dalli-deadline-slot-on-thread-current"
 blocked-by: null
 closed-reason: null
 ---
