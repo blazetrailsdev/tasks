@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-port-test-html4-meta-encoding"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11851
 claim: "2026-12-25T11:44:32Z"
 assignee: "nokogiri-port-test-html4-meta-encoding"
 blocked-by: null
