@@ -1,6 +1,6 @@
 ---
 title: "Lift parity:app into a publishable @blazetrails/app-parity package"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-app-core
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11856
 claim: "2026-12-25T16:45:12Z"
 assignee: "app-parity-package"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "devise-two-factor and rotp: README, real app and final parity"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0419-devise-two-factor-gem-port"
 cluster: two-factor-close
@@ -13,7 +13,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11854
 claim: "2026-12-25T15:32:29Z"
 assignee: "devise-two-factor-single-use-under-concurrency"
 blocked-by: null

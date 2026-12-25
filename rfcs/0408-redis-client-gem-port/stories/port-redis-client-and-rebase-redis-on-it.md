@@ -1,6 +1,6 @@
 ---
 title: "Rebase @blazetrails/redis on the ported redis-client and drop ioredis"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: redis-rebase

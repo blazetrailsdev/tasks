@@ -1,6 +1,6 @@
 ---
 title: "pagy: find trails-i18n in a Worker or Lambda bundle"
-status: ready
+status: in-progress
 updated: 2026-12-25
 rfc: "0422-rails-i18n-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11857
+claim: "2026-12-25T17:14:34Z"
+assignee: "pagy-finds-trails-i18n-in-one-bundle-targets"
 blocked-by: null
 closed-reason: null
 ---

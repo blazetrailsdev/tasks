@@ -1,7 +1,7 @@
 ---
 rfc: "0419-devise-two-factor-gem-port"
 title: "@blazetrails/devise-two-factor and @blazetrails/rotp: port devise-two-factor 6.4.1 and rotp 6.4.0 to full API and test parity"
-status: active
+status: closed
 created: 2026-12-23
 updated: 2026-12-25
 owner: "@deanmarano"

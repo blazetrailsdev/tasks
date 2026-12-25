@@ -1,6 +1,6 @@
 ---
 title: "redis-api-lib-identity"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null

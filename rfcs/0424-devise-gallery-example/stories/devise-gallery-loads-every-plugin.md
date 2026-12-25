@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: install Devise and its plugins together, with a first account"
-status: ready
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-25
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise", "devise-i18n", "devise-invitable", "devise-passwordless", "devise-security"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T17:47:21Z"
+assignee: "devise-gallery-loads-every-plugin"
 blocked-by: null
 closed-reason: null
 ---

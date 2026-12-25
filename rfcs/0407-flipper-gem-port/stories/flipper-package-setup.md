@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/flipper, registered and parity-enrolled"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
@@ -9,7 +9,7 @@ deps: ["vendor-flipper-source"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11855
 claim: "2026-12-25T16:14:29Z"
 assignee: "flipper-package-setup"
 blocked-by: null

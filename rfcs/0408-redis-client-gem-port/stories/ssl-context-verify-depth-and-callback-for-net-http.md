@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: Net::HTTP and Net::SMTP apply SSLContext verify_depth and verify_callback"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: null

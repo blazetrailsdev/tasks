@@ -1,6 +1,6 @@
 ---
 title: "redis-client: port pipelined, multi and pubsub"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: redis-client-core
