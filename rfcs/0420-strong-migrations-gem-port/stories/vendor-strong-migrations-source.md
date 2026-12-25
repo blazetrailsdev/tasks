@@ -1,6 +1,6 @@
 ---
 title: "Vendor strong_migrations 3.0.0"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-setup

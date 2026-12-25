@@ -1,6 +1,6 @@
 ---
 title: "Run the promise-count gate on website-only diffs"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

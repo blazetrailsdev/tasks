@@ -1,6 +1,6 @@
 ---
 title: "redis: converge Distributed zinterstore/zunionstore/zdiffstore to splat keys"
-status: draft
+status: ready
 updated: 2026-12-24
 rfc: "0397-redis-parity-100"
 cluster: null

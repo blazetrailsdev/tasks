@@ -1,6 +1,6 @@
 ---
 title: "`parity explain` resolves a finding, method or test to its Rails and TS locations"
-status: claimed
+status: in-progress
 updated: 2026-12-24
 rfc: "0423-parity-one-stack"
 cluster: runner
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11827
 claim: "2026-12-24T17:44:44Z"
 assignee: "parity-package-publishes-and-matches-the-monorepo"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Vendor letter_opener and launchy, and create @blazetrails/letter-opener"
-status: claimed
+status: done
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: letter-opener
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11826
 claim: "2026-12-24T22:41:11Z"
 assignee: "letter-opener-package-setup"
 blocked-by: null

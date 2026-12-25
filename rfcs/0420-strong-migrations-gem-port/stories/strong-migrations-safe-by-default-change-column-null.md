@@ -1,6 +1,6 @@
 ---
 title: "safeByDefault for changeColumnNull, with the batched backfill"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-safe

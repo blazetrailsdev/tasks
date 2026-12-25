@@ -1,6 +1,6 @@
 ---
 title: "letter-opener: Launchy.open raises before launching when a desktop session has no browser"
-status: draft
+status: in-progress
 updated: 2026-12-24
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11829
+claim: "2026-12-24T23:37:30Z"
+assignee: "launchy-open-finds-the-browser-before-launching"
 blocked-by: null
 closed-reason: null
 ---

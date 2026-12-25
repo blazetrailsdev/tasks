@@ -1,6 +1,6 @@
 ---
 title: "@blazetrails/parity is publishable, and gives the same numbers outside trails as inside"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0408-redis-client-gem-port"
 cluster: parity-outside-monorepo

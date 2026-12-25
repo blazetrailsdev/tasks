@@ -1,7 +1,7 @@
 ---
 rfc: "0415-paper-trail-gem-port"
 title: "@blazetrails/paper-trail: port paper_trail 17.0.1 (versioned Active Record models), with request state on IsolatedExecutionState instead of request_store"
-status: active
+status: closed
 created: 2026-12-23
 updated: 2026-12-24
 owner: "@deanmarano"

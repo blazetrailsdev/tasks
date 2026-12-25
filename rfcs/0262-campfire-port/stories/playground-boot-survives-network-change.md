@@ -1,6 +1,6 @@
 ---
 title: "playground-boot-survives-network-change"
-status: ready
+status: in-progress
 updated: 2026-12-24
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11828
+claim: "2026-12-24T23:15:02Z"
+assignee: "playground-boot-survives-network-change"
 blocked-by: null
 closed-reason: null
 ---

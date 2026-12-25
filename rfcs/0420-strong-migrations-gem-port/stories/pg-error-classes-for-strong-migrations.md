@@ -1,6 +1,6 @@
 ---
 title: "PG has DuplicateTable, ForeignKeyViolation and CheckViolation"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-framework

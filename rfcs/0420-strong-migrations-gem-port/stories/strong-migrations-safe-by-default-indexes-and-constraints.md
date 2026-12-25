@@ -1,6 +1,6 @@
 ---
 title: "safeByDefault for indexes, references, foreign keys and check constraints"
-status: in-progress
+status: done
 updated: 2026-12-24
 rfc: "0420-strong-migrations-gem-port"
 cluster: strong-migrations-safe
