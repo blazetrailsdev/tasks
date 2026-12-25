@@ -1,6 +1,6 @@
 ---
 title: "SAX::ParserContext.file on a directory reports libxml2's Is a directory error"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["nokogiri-xml-sax-parser-and-context"]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#11863
 claim: "2026-12-25T20:14:43Z"
 assignee: "nokogiri-create-entity-structured-error-func"
 blocked-by: null

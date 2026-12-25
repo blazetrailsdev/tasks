@@ -1,6 +1,6 @@
 ---
 title: "Transition specs, part 2 of 3"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core-specs

@@ -1,6 +1,6 @@
 ---
 title: "The CI steps and log fixtures are tested against the parsers trailmap runs"
-status: claimed
+status: in-progress
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: stats
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11864
 claim: "2026-12-25T20:44:41Z"
 assignee: "artifact-staleness-trips-on-a-directory-mtime"
 blocked-by: null

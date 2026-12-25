@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: noko_xml_namespace_wrap answers the cached wrapper for an xmlNs pointer"
-status: claimed
+status: done
 updated: 2026-12-25
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11863
 claim: "2026-12-25T20:14:43Z"
 assignee: "nokogiri-create-entity-structured-error-func"
 blocked-by: null

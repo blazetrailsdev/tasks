@@ -1,6 +1,6 @@
 ---
 title: "dalli: keep the with_deadline slot in Thread.current, not fiber storage"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0398-dalli-parity-100"
 cluster: null

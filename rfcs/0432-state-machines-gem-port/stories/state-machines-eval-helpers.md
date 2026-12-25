@@ -1,6 +1,6 @@
 ---
 title: "EvalHelpers: calling guards and callbacks"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core

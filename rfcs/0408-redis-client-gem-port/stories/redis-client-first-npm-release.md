@@ -1,7 +1,7 @@
 ---
 title: "Publish @blazetrails/redis-client and @blazetrails/parity to npm"
-status: ready
-updated: 2026-12-23
+status: done
+updated: 2026-12-25
 rfc: "0408-redis-client-gem-port"
 cluster: sidekiq-prerequisites
 packages: [redis-client]
@@ -18,9 +18,9 @@ deps:
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11859
+claim: "2026-12-25T21:15:13Z"
+assignee: "redis-client-first-npm-release"
 blocked-by: null
 closed-reason: null
 ---

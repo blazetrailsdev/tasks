@@ -1,6 +1,6 @@
 ---
 title: "Branch specs, and one Callback spec that needs a Machine"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-core-specs

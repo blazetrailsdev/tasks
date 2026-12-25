@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/state-machines with matchers, errors and option checks"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-setup

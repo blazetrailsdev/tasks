@@ -1,7 +1,7 @@
 ---
 title: "flipper: port Typecast, the serializers, Registry and SyncVersion"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-25
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 660
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T21:44:32Z"
+assignee: "flipper-typecast-serializers-and-sync-version"
 blocked-by: null
 closed-reason: null
 ---
