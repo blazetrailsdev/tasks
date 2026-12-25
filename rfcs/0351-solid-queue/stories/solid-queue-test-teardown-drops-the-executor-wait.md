@@ -5,7 +5,8 @@ updated: 2026-12-25
 rfc: "0351-solid-queue"
 cluster: null
 packages: []
-deps: []
+deps:
+  - solid-queue-tests-run-without-ar-leak-check
 deps-rfc: []
 est-loc: null
 priority: null
