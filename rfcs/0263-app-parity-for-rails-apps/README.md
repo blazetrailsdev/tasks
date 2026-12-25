@@ -1,9 +1,9 @@
 ---
 rfc: "0263-app-parity-for-rails-apps"
 title: "App parity: compare an existing Rails app with its trails port"
-status: draft
+status: active
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 owner: "@deanmarano"
 packages:
   - app-parity
