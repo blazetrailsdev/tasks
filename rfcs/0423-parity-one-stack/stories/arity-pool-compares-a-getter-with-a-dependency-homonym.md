@@ -1,7 +1,7 @@
 ---
 title: "arity-pool-compares-a-getter-with-a-dependency-homonym"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

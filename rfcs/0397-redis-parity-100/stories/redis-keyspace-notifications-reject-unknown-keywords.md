@@ -1,7 +1,7 @@
 ---
 title: "redis: keyspace notifications raise on an unknown keyword"
-status: ready
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-25
 rfc: "0397-redis-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 90
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-25T01:44:37Z"
+assignee: "redis-distributed-zset-store-splat-keys"
 blocked-by: null
 closed-reason: null
 ---

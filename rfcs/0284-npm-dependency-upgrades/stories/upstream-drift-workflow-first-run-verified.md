@@ -1,7 +1,7 @@
 ---
 title: "Verify the upstream drift workflow's first runs on GitHub"
-status: blocked
-updated: 2026-12-24
+status: closed
+updated: 2026-12-25
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Waits for a green Upstream drift run that starts dry runs, first possible in the scheduled run of Monday 2026-12-28. Run 51450936046 was red on the bug trails#11773 (merged) fixes; run 51454993581 was green but started no dry run."
-closed-reason: null
+blocked-by: null
+closed-reason: "Verified on GitHub. Run 51454993581 is green (earlier, report, summary, issue); run 51450936046 opened issue #11774 as github-actions and 51454993581 updated it, with no second issue. The issue body is the report: Unreachable is None, and it has no could-not-be-read or missing-lock line. Run 51450936046 was red only in its five dry-run jobs (fixed by trails#11773), which upstream-drift-dry-run-jobs-first-run-verified covers."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "rails:find prints a path that does not exist for an entry file or a file under app/"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

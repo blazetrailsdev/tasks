@@ -1,7 +1,7 @@
 ---
 title: "Move the workspace to playwright 1.65 with the WebKit playground smoke green"
 status: blocked
-updated: 2026-12-23
+updated: 2026-12-25
 rfc: "0284-npm-dependency-upgrades"
 cluster: website
 packages: ["website", "browser-runtime", "actiontext"]
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11775
 claim: "2026-12-23T22:14:33Z"
 assignee: "one-owner-table-for-generated-dependency-ranges"
-blocked-by: "Waits for the operator to open the playground, chat example included, in a current Safari, in a normal and a private window. Playwright's WebKit 27.2 kills the page on pushManager.getSubscription(), which chat calls on load; trails#11775 removes pushManager in the smoke, so the smoke cannot answer whether Safari does the same."
+blocked-by: "Waits only for the operator to open the playground, chat included, in a current Safari, in a normal and a private window, and record the result. The other criteria are met: main is on playwright 1.66.1 with all three smokes green (trails#11794). The pushManager page kill was a fault of Playwright's WebKit build (microsoft/playwright#44703, fixed) and the smoke no longer works around it. A rejected getDirectory() already falls back to memory (trails#11775)."
 closed-reason: null
 ---
 

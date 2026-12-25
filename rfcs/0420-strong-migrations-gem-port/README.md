@@ -1,7 +1,7 @@
 ---
 rfc: "0420-strong-migrations-gem-port"
 title: "@blazetrails/strong-migrations: port strong_migrations 3.0.0 (stops unsafe migrations and prints the safe TypeScript one)"
-status: active
+status: closed
 created: 2026-12-23
 updated: 2026-12-25
 owner: "@deanmarano"
