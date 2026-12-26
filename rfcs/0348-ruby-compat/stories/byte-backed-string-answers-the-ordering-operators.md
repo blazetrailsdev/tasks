@@ -1,6 +1,6 @@
 ---
 title: "byte-backed-string-answers-the-ordering-operators"
-status: draft
+status: in-progress
 updated: 2026-12-26
 rfc: "0348-ruby-compat"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11879
+claim: "2026-12-26T05:22:25Z"
+assignee: "byte-backed-string-answers-the-ordering-operators"
 blocked-by: null
 closed-reason: null
 ---
