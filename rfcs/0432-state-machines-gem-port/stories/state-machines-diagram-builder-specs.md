@@ -38,3 +38,4 @@ definitions.
 ## Acceptance criteria
 
 - [ ] Every test above is ported under its upstream name and passes, less the `PERMANENT-SKIP` groups in RFC § Non-goals.
+- [ ] The `testGates` exemption of the `state-machines-diagram` unit is removed from `packages/state-machines-diagram/parity.config.ts`, and the unit is back in the `testGates` list of `packages/parity/test/config.test.ts`.
