@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-Seen once, on trails PR 11778 (a zeitwerk test-only diff), job "Active Record SQLite Tests (2)",
+Seen twice. First on trails PR 11778 (a zeitwerk test-only diff), job "Active Record SQLite Tests (2)",
 <https://github.com/blazetrailsdev/trails/actions/runs/51479430590/job/159088586079> (attempt 1).
 The same shard passed on `main` at e26a02cb74.
 
@@ -40,6 +40,14 @@ held two `events` rows or was read in an inconsistent state. `events` is a canon
 The devise setup (`packages/devise/test/test-helper.ts`) switches connections and creates its own
 database at import. The cause is unknown: neither which database file was affected nor what wrote to
 it has been established, and no local reproduction has been tried.
+
+Second sighting, 2026-12-26, on trails PR 11871 (an example app and two rethrow lines in
+`packages/actionview`), job "Active Record SQLite Tests (1)",
+<https://github.com/blazetrailsdev/trails/actions/runs/51874853741/job/160380927833> (attempt 1).
+The errors originated in `packages/pagy/test/pagy/classes/calendar/calendar.test.ts`, with the same
+message, `SQLITE_CORRUPT` code, `Object.totalChanges` frame and SIGABRT: 71 errors, and all 2159
+tests that ran passed. So the cause is not specific to the devise setup. The file passed in one
+local run on the same commit (e46e6c77f1), 7 of 7.
 
 ## Acceptance criteria
 
