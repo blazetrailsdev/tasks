@@ -33,7 +33,9 @@ Depends on the operator's answer to RFC Open question 2.
 
 ## Acceptance criteria
 
-- [ ] Both constructors carry `@inlinedFrom` tags for the upstream bodies, and neither package gains a dependency.
+- [ ] Both constructors inline the upstream bodies, and neither package gains a dependency. Their `@inlinedFrom` tags
+      are `read-define-helper-string-bodies`: both bodies are `define_helper` Strings, which `rails-api.json` does not
+      record, so the gate rejects the tag.
 - [ ] A model without a machine runs no new code beyond one check. The pull request shows a before and after benchmark of `new`.
 - [ ] A state given in the attributes is kept, including through an alias. A state set by the caller's block is kept.
 - [ ] Under STI, building a subclass through its parent initializes the subclass's machines once.
