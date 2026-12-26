@@ -17,7 +17,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Route, tracked repo, webhook, FLEET_REPO_PATHS and hub seed are live and sidekiq#1 is linked. Waiting on: tasks#476 (RFCs 0444 and 0445) for CI_FIXER_REPOS, CI_FAILURES_RFCS and the backlog route; and sidekiq#1 merging, because the trial story needs scripts/start-worktree.sh on Sidekiq's main."
+blocked-by: "All config is live: routes for 0409, 0444 and 0445, REPO_PATHS, TRACKED_REPOS, CI_FIXER_REPOS, CI_FAILURES_RFCS, FLEET_REPO_PATHS, the hub seed and the webhook. Waiting on sidekiq#1 merging, because the trial story needs scripts/start-worktree.sh on Sidekiq's main."
 closed-reason: null
 ---
 

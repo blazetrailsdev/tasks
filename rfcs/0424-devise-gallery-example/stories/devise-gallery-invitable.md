@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: invitations"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-invitable"]
@@ -9,9 +9,9 @@ deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11905
+claim: "2026-12-26T22:18:49Z"
+assignee: "devise-gallery-invitable"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Gumbo error column lookup rescans the input for every error"
-status: ready
+status: claimed
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 25
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T22:58:34Z"
+assignee: "nokogiri-document-finalizer-frees-pinned-nodes"
 blocked-by: null
 closed-reason: null
 ---

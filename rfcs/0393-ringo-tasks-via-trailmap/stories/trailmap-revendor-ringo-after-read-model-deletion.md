@@ -1,6 +1,6 @@
 ---
 title: "trailmap: re-vendor ringo after its read model is deleted"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cleanup

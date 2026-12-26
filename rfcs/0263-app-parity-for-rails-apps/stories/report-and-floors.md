@@ -1,6 +1,6 @@
 ---
 title: "Unified report, JSON output and CI floors across surfaces"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-app-core

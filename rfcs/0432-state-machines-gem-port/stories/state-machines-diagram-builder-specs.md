@@ -1,6 +1,6 @@
 ---
 title: "state_machines-diagram: Builder specs and models"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools
@@ -9,9 +9,9 @@ deps: ["state-machines-diagram-builder"]
 deps-rfc: []
 est-loc: 640
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11906
+claim: "2026-12-26T22:38:24Z"
+assignee: "state-machines-diagram-builder-specs"
 blocked-by: null
 closed-reason: null
 ---

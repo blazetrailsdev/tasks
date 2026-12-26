@@ -1,6 +1,6 @@
 ---
 title: "Scaffold a trails port from a Rails app's models and schema"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: scaffold

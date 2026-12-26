@@ -1,6 +1,6 @@
 ---
 title: "Schema level: schema.rb and migrations, reusing scripts/schema-compare"
-status: claimed
+status: blocked
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: "2026-12-26T21:58:27Z"
-assignee: "app-migration-config-level"
-blocked-by: null
+claim: null
+assignee: null
+blocked-by: "trails#11904 ships every criterion but the first; after it merges, converge scripts/schema-compare/parse-schema-rb.ts and its Verdict classes with the Prism reader in packages/app-parity"
 closed-reason: null
 ---
 

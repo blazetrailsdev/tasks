@@ -1,6 +1,6 @@
 ---
 title: "Extract the files a level's configured paths name"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11904
 claim: "2026-12-26T21:58:27Z"
 assignee: "app-migration-config-level"
 blocked-by: null

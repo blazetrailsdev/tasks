@@ -1,6 +1,6 @@
 ---
 title: "Keep the Symbols of an enum's validate: options in scaffolded models"
-status: draft
+status: done
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11903
+claim: "2026-12-26T22:15:00Z"
+assignee: "scaffold-enum-validate-symbols"
 blocked-by: null
 closed-reason: null
 ---

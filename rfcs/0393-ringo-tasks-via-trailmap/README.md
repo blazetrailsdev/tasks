@@ -1,9 +1,9 @@
 ---
 rfc: "0393-ringo-tasks-via-trailmap"
 title: "ringo reaches tasks only through trailmap"
-status: active
+status: closed
 created: 2026-12-18
-updated: 2026-12-20
+updated: 2026-12-26
 owner: "@deanmarano"
 packages: []
 clusters:

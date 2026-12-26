@@ -1,6 +1,6 @@
 ---
 title: "Models level: per-model macro drilldown incl. concerns and store_accessor"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
@@ -9,7 +9,7 @@ deps: [app-migration-level-taxonomy-and-report, models-macro-surface]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11904
 claim: "2026-12-26T21:58:27Z"
 assignee: "app-migration-config-level"
 blocked-by: null
