@@ -53,7 +53,7 @@ medians, against Redis 8.12 on localhost on a busy machine:
 
 | Setup                    | CPU, redis-client / ioredis | Wall, redis-client / ioredis |
 | ------------------------ | --------------------------- | ---------------------------- |
-| Each client in a process | 3.04 / 3.16 ms              | 1.44 / 1.45 ms               |
+| Each client in a process | 2.85 / 2.89 ms              | 1.38 / 1.42 ms               |
 | Both in one process      | 1.15 to 1.31 times          | 1.02 to 1.07 times           |
 
 CPU stays over the 20% target in some shared-process runs. The rest is spread
