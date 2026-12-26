@@ -44,3 +44,19 @@ The cause above is a reading of the code, not a profile. Profile it first.
       same machine in the same run, or the story records why it cannot be.
 - [ ] A small `GET` and the 1,000-command pipeline do not get slower.
 - [ ] `packages/redis-client/test/redis-client/buffered-io.test.ts` still passes.
+
+## Measured result
+
+A profile put the difference from ioredis in allocation: `_append` allocated a
+new 1 MB buffer per reply. Reusing the previous one (trails#11878) gives these
+medians, against Redis 8.12 on localhost on a busy machine:
+
+| Setup                    | CPU, redis-client / ioredis | Wall, redis-client / ioredis |
+| ------------------------ | --------------------------- | ---------------------------- |
+| Each client in a process | 3.04 / 3.16 ms              | 1.44 / 1.45 ms               |
+| Both in one process      | 1.15 to 1.31 times          | 1.02 to 1.07 times           |
+
+CPU stays over the 20% target in some shared-process runs. The rest is spread
+over the timer, thread bookkeeping and microtasks of about 17 waits per reply,
+one for each chunk Node delivers; Ruby waits through `IO#wait_readable` too, and
+each wait restarts the read timeout, so they cannot be merged.
