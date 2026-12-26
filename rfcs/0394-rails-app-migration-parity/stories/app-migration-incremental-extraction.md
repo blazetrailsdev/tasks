@@ -1,7 +1,7 @@
 ---
 title: "Incremental, content-hash-keyed app extraction"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-tooling
 packages: [parity, app-parity]
@@ -9,9 +9,9 @@ deps: [app-migration-level-taxonomy-and-report]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11882
+claim: "2026-12-26T10:44:34Z"
+assignee: "app-migration-controllers-level"
 blocked-by: null
 closed-reason: null
 ---

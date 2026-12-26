@@ -1,6 +1,6 @@
 ---
 title: "class-paths and constant-seat caches key on the whole lockfile"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11881
+claim: "2026-12-26T10:14:38Z"
+assignee: "class-paths-and-seat-caches-key-on-whole-lockfile"
 blocked-by: null
 closed-reason: null
 ---
