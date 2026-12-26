@@ -1,7 +1,7 @@
 ---
 title: "dalli: run the two-server test arm against a second memcached"
-status: ready
-updated: 2026-12-25
+status: claimed
+updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T01:44:42Z"
+assignee: "dalli-release-vivify-race-on-set-and-delete"
 blocked-by: null
 closed-reason: null
 ---

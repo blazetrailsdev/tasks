@@ -1,7 +1,7 @@
 ---
 title: "Audit trail: the test models and tables"
-status: draft
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-audit-trail
 packages: ["state-machines-audit-trail"]
@@ -9,9 +9,9 @@ deps: ["state-machines-audit-trail-core"]
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11872
+claim: "2026-12-26T01:47:47Z"
+assignee: "state-machines-audit-trail-test-models"
 blocked-by: null
 closed-reason: null
 ---

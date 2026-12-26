@@ -1,7 +1,7 @@
 ---
 title: "dalli: port tombstone option validation and park the invalidate tests"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 330
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T01:44:42Z"
+assignee: "dalli-release-vivify-race-on-set-and-delete"
 blocked-by: null
 closed-reason: null
 ---

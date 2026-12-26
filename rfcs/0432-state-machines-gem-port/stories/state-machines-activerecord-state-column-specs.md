@@ -1,7 +1,7 @@
 ---
 title: "Active Record: state columns, defaults and initial states"
-status: draft
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["state-machines-activerecord"]
@@ -9,9 +9,9 @@ deps: ["state-machines-activerecord-integer-columns"]
 deps-rfc: []
 est-loc: 720
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11872
+claim: "2026-12-26T01:47:17Z"
+assignee: "state-machines-activerecord-state-column-specs"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ActiveModel specs, second half"
-status: draft
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activemodel
 packages: ["state-machines-activemodel"]
@@ -9,9 +9,9 @@ deps: ["state-machines-activemodel-integration"]
 deps-rfc: []
 est-loc: 570
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11872
+claim: "2026-12-26T01:47:12Z"
+assignee: "state-machines-activemodel-specs"
 blocked-by: null
 closed-reason: null
 ---
