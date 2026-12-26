@@ -39,10 +39,9 @@ The session read, the delete and the validator call all have to be awaited.
 - [ ] `provider("auth0", id, secret, domain)` resolves the strategy.
 - [ ] **State.** A callback whose `state` is missing or wrong fails with `csrf-detected`.
 - [ ] **ID token claims, end to end.** Through the mounted middleware, with a real request
-      phase and a cookie session, a callback whose ID token has
-      a wrong `iss`, `aud`, `nonce` or organization, or is expired, fails with
-      `token-validation-error` and does not reach the app. One test per claim. Each test
-      fails if the validator call is removed.
+      phase and a cookie session, a callback whose ID token has a wrong `iss`, `aud`, `nonce`
+      or organization, or is expired, fails with `token-validation-error` and does not
+      reach the app. One test per claim. Each test fails if the validator call is removed.
 - [ ] With an `openid` scope, a token response with no ID token fails the sign-in.
 - [ ] The stored parameters are used once and are gone from the session afterwards.
 - [ ] A missing client id, secret, domain or signing key fails before any redirect, with

@@ -1,5 +1,5 @@
 ---
-title: "Port OmniAuth::Auth0::JWTValidator"
+title: "Port JWTValidator#verify and its ID token claim checks"
 status: draft
 updated: 2026-12-26
 rfc: "0000-omniauth-auth0-gem-port"
@@ -7,9 +7,8 @@ cluster: auth0-strategy
 packages: ["omniauth-auth0"]
 deps:
   - omniauth-auth0-package-setup
-  - ruby-compat-net-http-class-get
 deps-rfc: []
-est-loc: 930
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -20,25 +19,18 @@ closed-reason: null
 
 ## Context
 
-RFC § Design 2 and 4. `lib/omniauth/auth0/jwt_validator.rb` (294 lines at `v3.2.0`) and
-its spec (807 lines, 702 of code).
+RFC § Design 2 and 4. `verify` and the claim checks in
+`lib/omniauth/auth0/jwt_validator.rb` (`:60-74`, `:174-291` at `v3.2.0`), with
+`jwt_validator_spec.rb:160-740`. The key lookup and signature check are already in the
+package, from `omniauth-auth0-package-setup`.
 
-- `extract_key` (`:123-131`) picks the key from the token's `alg`, and `decode_opts`
-  (`:110-121`) then allows only that algorithm.
-- `decode` and `verify_signature` turn off ruby-jwt's claim checks. `verify_claims`
-  (`:174-189`) makes them, in a fixed order that decides which message a bad token gives.
-- `jwks_public_cert` (`:88-93`) reads the key from the `x5c` certificate. trails has
-  `OpenSSL.X509.Certificate#publicKey` (`packages/ruby-compat/lib/openssl.ts:2896`).
-- The key set is kept per validator. The strategy builds one validator per sign-in.
-- The spec signs with the 13-byte secret `CLIENT_SECRET`. trails' `Hmac` allows a short
-  key unless `enforceHmacKeyLength` is set (`packages/jwt/lib/jwa/hmac.ts:54-72`).
+`decode` turns off ruby-jwt's claim checks. `verify_claims` (`:174-189`) makes them, in a
+fixed order that decides which message a bad token gives.
 
 ## Acceptance criteria
 
-- [ ] **Signature.** A token with a bad RS256 or HS256 signature, an unknown `kid`, or an
-      `alg` other than those two, `none` included, is refused.
-- [ ] **Algorithm confusion.** A token whose header says HS256, signed with the RSA public
-      key as the secret, is refused.
+- [ ] **Signature first.** `verify` refuses a missing or malformed token, and one whose
+      signature fails, before it reads any claim.
 - [ ] **Issuer.** `iss` must equal the `issuer` option, or the domain, with its trailing
       slash.
 - [ ] **Audience.** `aud`, as a string or an array, must name the client. With more than

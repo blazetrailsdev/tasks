@@ -18,8 +18,10 @@ related-rfcs:
   - "0268-jwt-full-parity"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number. -->
+<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
+     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
+     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
+     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
 # RFC — Sign in with Auth0: `omniauth-auth0`
 
@@ -120,14 +122,14 @@ There is no `unportedFiles` row.
 
 ## Rollout
 
-| Phase | Story                            | Scope                                                    | est-loc | deps                                                             |
-| ----: | -------------------------------- | -------------------------------------------------------- | ------: | ---------------------------------------------------------------- |
-|     1 | `ruby-compat-net-http-class-get` | `Net::HTTP.start`, `get` and `get_response`              |     200 | —                                                                |
-|     1 | `omniauth-auth0-package-setup`   | Package, `TokenValidationError`, `JWTToken`, `Telemetry` |     400 | `omniauth-provider-shared-setup`                                 |
-|     2 | `omniauth-auth0-jwt-validator`   | `JWTValidator` and its spec                              |     930 | `omniauth-auth0-package-setup`, `ruby-compat-net-http-class-get` |
-|     3 | `omniauth-auth0-strategy`        | The strategy, its spec, and sign-in tests                |     900 | `omniauth-auth0-jwt-validator`                                   |
+| Phase | Story                            | Scope                                                    | est-loc | deps                                                               |
+| ----: | -------------------------------- | -------------------------------------------------------- | ------: | ------------------------------------------------------------------ |
+|     1 | `ruby-compat-net-http-class-get` | `Net::HTTP.start`, `get` and `get_response`              |     200 | —                                                                  |
+|     1 | `omniauth-auth0-package-setup`   | Package, client assertion, telemetry, ID token signature |     650 | `omniauth-provider-shared-setup`, `ruby-compat-net-http-class-get` |
+|     2 | `omniauth-auth0-jwt-validator`   | `JWTValidator#verify` and its nine claim checks          |     700 | `omniauth-auth0-package-setup`                                     |
+|     3 | `omniauth-auth0-strategy`        | The strategy, its spec, and sign-in tests                |     900 | `omniauth-auth0-jwt-validator`                                     |
 
-Total: 2,430 lines. `omniauth-provider-shared-setup` is in the
+Total: 2,450 lines. `omniauth-provider-shared-setup` is in the
 `omniauth-google-oauth2-gem-port` RFC.
 
 ## Verification

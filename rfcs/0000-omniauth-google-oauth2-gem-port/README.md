@@ -19,8 +19,10 @@ related-rfcs:
   - "0268-jwt-full-parity"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number. -->
+<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
+     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
+     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
+     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
 # RFC — Sign in with Google: `omniauth-google-oauth2`
 
@@ -104,6 +106,11 @@ Line numbers are in `lib/omniauth/strategies/google_oauth2.rb` at the tag.
 Creating a package is not shared. Each strategy story makes its own, because the
 registration lists are checked against packages that exist.
 
+`oauth2-client-reads-hash-and-mash-options` (RFC 0414) is still open and does not block any
+of the six. The base strategy's `client` already passes `OAuth2::Client` a plain object
+(`packages/omniauth-oauth2/lib/omniauth/strategies/oauth2.ts:140-146`), and token
+parameters may be a `Mash` today.
+
 ### 4. Package layout
 
 These rules hold for all six provider packages. They copy
@@ -165,12 +172,13 @@ error would be rescued, so every caller-supplied ID token would be dropped.
 | ----: | ----------------------------------------- | -------------------------------------------------------------------- | ------: | --------------------------------------------------------------------------- |
 |     1 | `omniauth-provider-shared-setup`          | Vendor the six gems; share the test provider                         |     250 | —                                                                           |
 |     1 | `jwt-decode-awaits-an-async-jwks-loader`  | `JWT.decode` accepts a `jwks` loader that fetches                    |     350 | —                                                                           |
-|     2 | `omniauth-google-oauth2-strategy`         | Package, options, authorize parameters, `uid`, `info`, `credentials` |     850 | `omniauth-provider-shared-setup`                                            |
+|     2 | `omniauth-google-oauth2-strategy`         | Package, options, authorize parameters, `uid`, `info`, `credentials` |     950 | `omniauth-provider-shared-setup`                                            |
 |     3 | `omniauth-google-oauth2-callback`         | The four callback routes, `verify_token`, `hd`, `extra`              |     700 | `omniauth-google-oauth2-strategy`                                           |
 |     4 | `omniauth-google-oauth2-caller-id-tokens` | The caller's ID token and the key set cache                          |     550 | `omniauth-google-oauth2-callback`, `jwt-decode-awaits-an-async-jwks-loader` |
 
-Total: 2,700 lines. The estimates count ported code and specs in code lines at the tag,
-plus about 200 lines to register a package.
+Total: 2,800 lines. In all six RFCs an estimate counts the gem's library and spec code
+lines that the story ports, plus about 200 lines to register a new package and an allowance
+for sign-in tests. Every story is under the 1,000-line ceiling.
 
 ## Verification
 
@@ -192,7 +200,9 @@ plus about 200 lines to register a package.
    again after a forced fetch when the `kid` is unknown.
    **Recommendation: (a).** The strategy then reads as the gem does, and any other user
    of a remote key set gets it too. (b) adds a retry that Ruby does not have to the most
-   security-sensitive method in the gem.
+   security-sensitive method in the gem. If the operator picks (b),
+   `jwt-decode-awaits-an-async-jwks-loader` is closed, and
+   `omniauth-google-oauth2-caller-id-tokens` takes on the retry and its tests.
 
 ## Changelog
 

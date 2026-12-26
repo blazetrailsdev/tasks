@@ -8,7 +8,7 @@ packages: ["omniauth-google-oauth2"]
 deps:
   - omniauth-provider-shared-setup
 deps-rfc: []
-est-loc: 850
+est-loc: 950
 priority: null
 pr: null
 claim: null
@@ -22,8 +22,8 @@ closed-reason: null
 RFC § Design 2 and 4. From `lib/omniauth/strategies/google_oauth2.rb` at `v1.2.3`: the
 constants and options (`:14-24`, `:89-99`), `authorize_params` (`:101-113`), `uid`,
 `info` and `credentials` (`:115-135`), `raw_info` (`:146-148`), `callback_url`
-(`:218-220`), `get_scope` (`:371-376`), `verified_email` (`:378-380`), `prune!` and the image helpers
-(`:386-444`) and `token_info` (`:446-457`). The examples are in
+(`:218-220`), `get_scope` (`:371-376`), `verified_email` (`:378-380`), `prune!` and the
+image helpers (`:386-444`), and `token_info` (`:446-457`). The examples are in
 `google_oauth2_spec.rb:35-428` and `:621-802`.
 
 The base is `packages/omniauth-oauth2/lib/omniauth/strategies/oauth2.ts`. Its

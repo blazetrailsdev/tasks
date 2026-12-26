@@ -23,8 +23,8 @@ RFC § Design 2. From `lib/omniauth/strategies/google_oauth2.rb` at `v1.2.3`: `e
 (`:137-144`), `custom_build_access_token` and its `build_access_token` alias
 (`:150-162`), `sanitize_for_log`, `trusted_client_ids`, `id_token_claims` and its cache
 (`:174-216`), `get_access_token` (`:222-254`), `client_get_token` and its options
-(`:363-369`, `:382-384`), `verify_token` (`:459-464`) and `verify_hd` (`:466-477`). The examples are
-in `google_oauth2_spec.rb:430-619`, `:804-1013` and `:1419-1573`.
+(`:363-369`, `:382-384`), `verify_token` (`:459-464`) and `verify_hd` (`:466-477`). The
+examples are in `google_oauth2_spec.rb:430-619`, `:804-1013` and `:1419-1573`.
 
 For a JSON body the gem reads `rack.input` and puts a fresh stream back (`:234-237`). In
 trails that read gives a `Uint8Array`, so the parse has to decode UTF-8 first.

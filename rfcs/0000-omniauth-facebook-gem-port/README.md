@@ -14,10 +14,13 @@ related-rfcs:
   - "0376-omniauth-gem-port"
   - "0391-omniauth"
   - "0273-devise-gem-port"
+  - "0399-omniauth-openid-via-npm"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number. -->
+<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
+     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
+     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
+     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
 # RFC — Sign in with Facebook: `omniauth-facebook`
 
@@ -37,7 +40,8 @@ before the base strategy existed. The story keeps its id, because
   configures a `:facebook` provider
   (`vendor/devise/v5.0.4/test/rails_app/config/initializers/devise.rb:3`, `:176`).
   `Devise::OmniAuth::Config#strategyClass` raises `StrategyNotFound` without the strategy
-  (`packages/devise/lib/omniauth/config.ts:49-71`). The OpenID half has landed.
+  (`packages/devise/lib/omniauth/config.ts:49-71`). The OpenID half landed in
+  RFC 0399.
 - **It is widely used.** RubyGems counted 70M downloads on 2026-12-26.
 
 ## Design
@@ -102,8 +106,8 @@ Two things a reviewer may ask about are the gem's own and are not changed:
 
 - **Leave the story in RFC 0391.** Not chosen: with its own package and two pull
   requests, it has outgrown a backlog entry.
-- **Leave out the signed request path.** Not chosen: it is public
-  behaviour, documented in the gem's README, with its own class, errors and tests.
+- **Leave out the signed request path.** Not chosen: it is public behaviour,
+  documented in the gem's README, with its own class, errors and tests.
 
 ## Rollout
 
@@ -114,8 +118,12 @@ Two things a reviewer may ask about are the gem's own and are not changed:
 
 Total: 1,150 lines. After this RFC has its number, move the second story here with
 `tasks rehome omniauth-facebook-strategy --to <this RFC>`. It keeps its id, so the Devise
-dependency is unaffected. `omniauth-provider-shared-setup` is in the
-`omniauth-google-oauth2-gem-port` RFC.
+dependency is unaffected. Set its `cluster` to `facebook-strategy` at the same time.
+
+`devise-test-app-initializer-omniauth-providers` is `blocked` by hand as well as by its
+dependency, so it needs `tasks status-set` once the strategy lands.
+
+`omniauth-provider-shared-setup` is in the `omniauth-google-oauth2-gem-port` RFC.
 
 ## Verification
 
