@@ -1,6 +1,6 @@
 ---
 title: "The CI steps and log fixtures are tested against the parsers trailmap runs"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: stats

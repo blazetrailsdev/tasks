@@ -1,6 +1,6 @@
 ---
 title: "Extract model macros from the Rails app with Prism"
-status: ready
+status: in-progress
 updated: 2026-12-25
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-surfaces
@@ -9,9 +9,9 @@ deps: [app-parity-package]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11867
+claim: "2026-12-25T23:14:32Z"
+assignee: "app-parity-init"
 blocked-by: null
 closed-reason: null
 ---

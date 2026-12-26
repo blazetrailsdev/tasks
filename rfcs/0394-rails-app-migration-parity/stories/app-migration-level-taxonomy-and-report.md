@@ -1,7 +1,7 @@
 ---
 title: "Level taxonomy and per-level report shape for app parity"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-25
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
@@ -9,9 +9,9 @@ deps: [app-parity-package]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11868
+claim: "2026-12-25T23:44:31Z"
+assignee: "app-migration-level-taxonomy-and-report"
 blocked-by: null
 closed-reason: null
 ---

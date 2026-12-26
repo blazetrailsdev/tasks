@@ -1,7 +1,7 @@
 ---
 title: "playground-firefox-worker-import-drop-hangs-boot"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-25
 rfc: "0262-campfire-port"
 cluster: null
 packages: []

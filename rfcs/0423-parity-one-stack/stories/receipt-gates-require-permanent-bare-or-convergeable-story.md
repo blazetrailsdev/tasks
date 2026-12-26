@@ -1,6 +1,6 @@
 ---
 title: "receipt-gates-require-permanent-bare-or-convergeable-story"
-status: in-progress
+status: done
 updated: 2026-12-25
 rfc: "0423-parity-one-stack"
 cluster: null
