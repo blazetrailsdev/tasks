@@ -26,3 +26,4 @@ closed-reason: null
 - [ ] Each repository has its own progress and its own batch cap, so a trails backlog cannot starve a small repository, or the reverse. The rate limit stays global.
 - [ ] An error in one repository is reported and does not stop the others.
 - [ ] A test syncs two repositories that share PR numbers and package names, and neither changes the other's rows.
+- [ ] The missing-data check runs once per repository. `packagesMissingCompareData` (`lib/stats-sync/missing-compare-data.ts`, called by `StatsSyncJob`) takes the newest `package_meta` commit and the compare keys across all repositories, so with two it would only check the one with the higher PR number. A test covers two repositories.

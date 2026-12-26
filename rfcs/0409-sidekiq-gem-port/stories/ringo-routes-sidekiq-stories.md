@@ -33,5 +33,6 @@ Every code story in this RFC therefore depends on this one, directly or through 
 - [ ] `REPO_PATHS` and `TRACKED_REPOS` include it, its checkout is mounted into the container, and the GitHub webhook is installed.
 - [ ] `CI_FIXER_REPOS` lists trails **and** Sidekiq. Setting the variable replaces its default, so naming Sidekiq alone would switch trails off.
 - [ ] trailmap's `FLEET_REPO_PATHS` includes it, and the hub is re-seeded.
-- [ ] A `sidekiq` backlog RFC exists for post-merge findings, and is routed too. `package-backlogs.mjs` reads only trails' `packages/`, so it will not create one.
+- [ ] `CI_FAILURES_RFCS` maps the repository to `0445-sidekiq-ci-failures`, and `STORY_REPOS` routes 0445 there. Without both, ringo files no fixer.
+- [ ] A `sidekiq` backlog RFC (0444) exists for post-merge findings, and is routed too. `package-backlogs.mjs` reads only trails' `packages/`, so it will not create one.
 - [ ] Proof: a trial story spawns a worker whose worktree is in the Sidekiq repository. Its PR is linked, reviewed, and marked done as `sidekiq#N` when it merges.

@@ -114,6 +114,9 @@ Packages tab of `/rfcs`, and their open stories under the Packages filter of
   trails `main`, so these README files skip the 0000-placeholder and
   `finalize-rfc` step and do not follow `rfcs/0000-template`: they hold no
   design, only stories.
+- **A package in its own repository gets one by hand.** The script reads only
+  trails' `packages/`. `rfcs/0444-sidekiq` is the first, and ringo's
+  `STORY_REPOS` must route it to that repository.
 
 ## trails is tracked from main, continuously
 
