@@ -35,3 +35,4 @@ trails#11684 made `HTML5::Document` extend `XML::Document` and wrapped parse5 no
 - [ ] HTML5 nodes wrap through the libxml class switch (Text, Comment, CDATA, Attr).
 - [ ] `canonicalize`, `do_xinclude`, `root=` across documents, and `XML::DocumentFragment.new(html5_doc, tags)` work on an HTML5 document, and a `<template>` content child's `parent` is the `<template>`.
 - [ ] `Node#parse`, `Node#<=>` and `XML::DocumentFragment.new(html5_doc, tags, ctx)` work on HTML5 nodes, and "parse in context of foreign namespace" runs un-skipped.
+- [ ] An HTML5 document has a libxml2 internal subset, and "replacing internal subset" in `packages/nokogiri/test/xml/test-document.test.ts` runs un-skipped (`vendor/nokogiri/v1.19.7/test/xml/test_document.rb:285-298`).
