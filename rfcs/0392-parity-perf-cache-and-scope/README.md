@@ -136,6 +136,22 @@ the exact name `Rails API/Test Comparison`, which runs only on the full
 surface. A cold and a warm `ts-api` and `rails-private` run on one tree give
 identical output.
 
+### `ts-api` after trails#11780
+
+Measured on `main` pushes, whole-surface `Rails API/Test Comparison` job
+(2026-12-24 to 2026-12-26). The < 30s target is met.
+
+| commit                  | run         | `packages/*/lib` changed | served  | checking the cache and loading programs | extracting | `ts-api` task |
+| ----------------------- | ----------- | ------------------------ | ------- | --------------------------------------- | ---------- | ------------: |
+| b8a7a515a1 trails#11861 | 51845193264 | `redis`                  | 121/122 | 19.1s (61 programs)                     | 3.4s (1)   |         26.8s |
+| 6ec0a4fc01 trails#11892 | 51991809555 | `pagy`                   | 126/127 | 2.7s (0 programs)                       | 6.3s (1)   |         14.7s |
+
+The first redis-only push after trails#11780 (4ff3e1caf5, run 51679479021) took
+230.9s and served nothing. It restored the cache of 11fdbb1c77, and
+trails#11819 changed `pnpm-lock.yaml` between the two; the whole lockfile was
+in every entry's key until trails#11842. On the redis push, loading programs is
+the larger cost and leaves 3s below the target.
+
 ## Open questions
 
 None open.

@@ -1,7 +1,7 @@
 ---
 title: "ringo: the CI fixer, worker prompts and merge refresh work for a repository other than trails"
-status: blocked
-updated: 2026-12-23
+status: done
+updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator-worked: lands in deanmarano/btwebooks, which has no GitHub remote and lands by commit to main plus dokku deploy. Unblock only to work it in an operator session."
+blocked-by: null
 closed-reason: null
 ---
 

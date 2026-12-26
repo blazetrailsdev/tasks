@@ -114,17 +114,72 @@ says what a run covered as well as what it measured:
     "packages": ["activerecord", "arel"],
     "excluded": [{ "package": "website", "reason": "not-enrolled" }],
     "gates": {
-      "api:compare": { "packages": ["activerecord", "arel"] },
-      "api:calls:args:naming": {
-        "packages": ["arel"],
-        "enrollment": "callArgsNaming",
+      "parity:api": {
+        "packages": ["activerecord", "arel"],
+        "enrollment": "compareApi",
+        "enrollmentHash": "…"
+      },
+      "parity:api:privates": {
+        "packages": ["activerecord", "arel"],
+        "enrollment": "compareApi",
+        "enrollmentHash": "…"
+      },
+      "parity:api:calls": {
+        "packages": ["activerecord", "arel"],
+        "enrollment": "compareApi",
+        "enrollmentHash": "…"
+      },
+      "parity:api:calls:args": {
+        "packages": ["activerecord", "arel"],
+        "enrollment": "compareApi",
+        "enrollmentHash": "…"
+      },
+      "parity:test": {
+        "packages": ["activerecord", "arel"],
+        "enrollment": "compareTests",
         "enrollmentHash": "…"
       }
     }
   },
-  "gates": { "api:compare": { "packages": { "arel": { "matched": 0, "total": 0 } } } }
+  "gates": {
+    "parity:api": {
+      "packages": {
+        "arel": { "matched": 0, "total": 0, "percent": 100, "misplaced": 0, "missing": 0 }
+      }
+    },
+    "parity:api:privates": {
+      "packages": {
+        "arel": { "matched": 0, "total": 0, "percent": 100, "misplaced": 0, "missing": 0 }
+      }
+    },
+    "parity:api:calls": {
+      "total": { "matched": 0, "total": 0, "percent": 100, "mismatched": 0 }
+    },
+    "parity:api:calls:args": {
+      "total": { "matched": 0, "total": 0, "percent": 100, "mismatched": 0 }
+    },
+    "parity:test": {
+      "packages": {
+        "arel": {
+          "matched": 0,
+          "total": 0,
+          "percent": 100,
+          "skipped": 0,
+          "filesMapped": 0,
+          "filesTotal": 0,
+          "misplaced": 0,
+          "assertionCountMismatch": 0,
+          "assertionKindMismatch": 0
+        }
+      }
+    }
+  }
 }
 ```
+
+The authority for the shape is `packages/parity/lib/parity-stats.v1.schema.json` in trails, which
+`packages/parity/lib/parity-stats.ts` writes to. Where this example and the schema differ, the schema is
+right. Both lists of gates are closed, and each may also hold `parity:api:pins:ledger`.
 
 - `scope` is `full`, `scoped` or `changed`. The scoped CI job writes the file too, as `scoped`, under another artifact name.
 - `packages` and `excluded` together are every package in the workspace. The reason for an exclusion is `not-enrolled`, `out-of-scope`, `ts-only` or `exempt`.

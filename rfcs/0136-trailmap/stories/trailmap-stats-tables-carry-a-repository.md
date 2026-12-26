@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the stats tables record which repository a row came from"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0136-trailmap"
 cluster: null
 packages: [activerecord]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#297
+claim: "2026-12-26T20:20:52Z"
+assignee: "trailmap-stats-tables-carry-a-repository"
 blocked-by: null
 closed-reason: null
 ---

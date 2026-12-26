@@ -46,8 +46,9 @@ below are trailmap at `86aaefb9`.
   (`latestRatios`, `firstMerged`, the charts) and
   `lib/stats-sync/missing-compare-data.ts`. None knows about a scope.
 
-The shape of the file and the rules for coverage are in the `parity-one-stack` RFC, § "What
-`parity-stats.v1.json` holds".
+The shape of the file is `packages/parity/lib/parity-stats.v1.schema.json` in trails: read and validate
+against that schema. The rules for coverage, and an example of the file, are in the `parity-one-stack`
+RFC, § "What `parity-stats.v1.json` holds".
 
 ## Acceptance criteria
 
