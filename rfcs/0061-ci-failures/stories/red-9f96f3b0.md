@@ -1,6 +1,6 @@
 ---
 title: "Leaf Tests failing on main @9f96f3b0"
-status: claimed
+status: done
 updated: 2026-12-26
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#11889
 claim: "2026-12-26T15:59:54Z"
 assignee: "red-9f96f3b0"
 blocked-by: null

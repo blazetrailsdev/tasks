@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: the classic account, with every Devise module"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: gallery

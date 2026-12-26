@@ -1,6 +1,6 @@
 ---
 title: "parity-stats-api-misplaced-new-format"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11887
 claim: "2026-12-26T13:29:25Z"
 assignee: "parity-stats-api-misplaced-new-format"
 blocked-by: null

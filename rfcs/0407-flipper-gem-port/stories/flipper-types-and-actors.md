@@ -1,6 +1,6 @@
 ---
 title: "flipper: port Actor, Identifier, Groups and the types"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
@@ -9,7 +9,7 @@ deps: ["flipper-typecast-serializers-and-sync-version"]
 deps-rfc: []
 est-loc: 490
 priority: null
-pr: null
+pr: trails#11890
 claim: "2026-12-26T14:45:23Z"
 assignee: "flipper-types-and-actors"
 blocked-by: null
