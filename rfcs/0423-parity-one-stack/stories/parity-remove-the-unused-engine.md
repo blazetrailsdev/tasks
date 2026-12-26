@@ -1,6 +1,6 @@
 ---
 title: "Delete the second engine and the `parity-next` bin"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: stack

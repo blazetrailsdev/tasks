@@ -1,6 +1,6 @@
 ---
 title: "byte-backed-string-answers-the-ordering-operators"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0348-ruby-compat"
 cluster: null

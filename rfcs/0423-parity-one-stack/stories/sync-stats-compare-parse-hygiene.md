@@ -1,7 +1,7 @@
 ---
 title: "sync-stats: zero-parse guard for api_compare and isolated-step parse for test_compare"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: [scripts]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#295
+claim: "2026-12-26T13:14:38Z"
+assignee: "parity-stats-api-misplaced-new-format"
 blocked-by: null
 closed-reason: null
 ---

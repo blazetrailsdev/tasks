@@ -1,6 +1,6 @@
 ---
 title: "playground-dropped-runtime-document-hangs-boot"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0262-campfire-port"
 cluster: null

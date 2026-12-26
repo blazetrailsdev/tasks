@@ -1,6 +1,6 @@
 ---
 title: "dalli: port tombstone option validation and park the invalidate tests"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

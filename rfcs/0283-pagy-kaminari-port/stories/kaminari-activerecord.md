@@ -1,6 +1,6 @@
 ---
 title: "Port kaminari-activerecord (page scope and relation methods)"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-core

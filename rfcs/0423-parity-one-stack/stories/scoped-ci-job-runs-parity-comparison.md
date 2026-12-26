@@ -1,6 +1,6 @@
 ---
 title: "The scoped CI job runs `parity comparison`, and `scoped-comparison.sh` is deleted"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: stack

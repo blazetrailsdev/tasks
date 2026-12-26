@@ -1,6 +1,6 @@
 ---
 title: "Release the vivify race when a key is set or deleted"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: null

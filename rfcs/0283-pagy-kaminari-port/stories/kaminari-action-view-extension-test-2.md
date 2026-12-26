@@ -1,6 +1,6 @@
 ---
 title: "Port action_view_extension_test.rb lines 377-822"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-views

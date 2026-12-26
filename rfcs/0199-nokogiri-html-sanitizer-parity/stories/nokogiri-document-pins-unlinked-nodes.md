@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-document-pins-unlinked-nodes"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

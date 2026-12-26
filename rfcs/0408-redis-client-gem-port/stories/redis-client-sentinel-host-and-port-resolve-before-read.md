@@ -1,6 +1,6 @@
 ---
 title: "SentinelConfig#host and #port read the resolved server, never a placeholder"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null

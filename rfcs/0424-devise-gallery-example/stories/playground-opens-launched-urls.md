@@ -1,6 +1,6 @@
 ---
 title: "Playground: open a letter_opener message in a new tab, with a notice when blocked"
-status: claimed
+status: done
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
@@ -9,7 +9,7 @@ deps: ["letter-opener-delivery-method-and-trailtie", "playground-seats-gem-engin
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11884
 claim: "2026-12-26T12:14:38Z"
 assignee: "playground-boots-devise"
 blocked-by: null

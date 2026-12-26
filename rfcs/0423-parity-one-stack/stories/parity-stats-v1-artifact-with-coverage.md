@@ -1,6 +1,6 @@
 ---
 title: "Emit `parity-stats.v1.json`, with explicit coverage, from the existing comparison jobs"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: stats

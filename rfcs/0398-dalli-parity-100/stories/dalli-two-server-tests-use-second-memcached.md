@@ -1,6 +1,6 @@
 ---
 title: "dalli: run the two-server test arm against a second memcached"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: null

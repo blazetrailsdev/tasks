@@ -1,6 +1,6 @@
 ---
 title: "Vendor Kaminari 1.3.3 and scaffold @blazetrails/kaminari"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-core

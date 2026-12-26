@@ -1,6 +1,6 @@
 ---
 title: "class-paths and constant-seat caches key on the whole lockfile"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0392-parity-perf-cache-and-scope"
 cluster: null

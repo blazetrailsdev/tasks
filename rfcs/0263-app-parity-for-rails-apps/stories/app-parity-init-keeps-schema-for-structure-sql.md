@@ -1,6 +1,6 @@
 ---
 title: "trails-parity init keeps the schema surface for a structure.sql app"
-status: draft
+status: closed
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the app-parity-init story's acceptance criteria specify that init leaves schema off for a structure.sql app, so the behaviour is intended, and init prints a note that says why."
 ---
 
 ## Context

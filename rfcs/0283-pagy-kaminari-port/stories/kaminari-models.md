@@ -1,6 +1,6 @@
 ---
 title: "Port Kaminari's page-scope, configuration and array models"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-core

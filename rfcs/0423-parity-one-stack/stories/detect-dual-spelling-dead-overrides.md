@@ -1,7 +1,7 @@
 ---
 title: "Detect when both rubyMethodToTs spellings are defined (dead-override guard)"
-status: ready
-updated: 2026-08-28
+status: claimed
+updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
 deps:
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: 6
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T13:14:38Z"
+assignee: "parity-stats-api-misplaced-new-format"
 blocked-by: null
 closed-reason: null
 ---

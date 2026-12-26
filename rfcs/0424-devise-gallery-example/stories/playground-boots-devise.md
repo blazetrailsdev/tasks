@@ -1,6 +1,6 @@
 ---
 title: "Playground: boot the Devise gallery in a tab"
-status: claimed
+status: done
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
@@ -9,7 +9,7 @@ deps: ["playground-seats-gem-engines", "devise-gallery-loads-every-plugin"]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
+pr: trails#11884
 claim: "2026-12-26T12:14:38Z"
 assignee: "playground-boots-devise"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "redis-client-hash-ring-resolves-sentinel-nodes"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null
