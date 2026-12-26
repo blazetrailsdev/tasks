@@ -1,6 +1,6 @@
 ---
 title: "dalli: a deadline limits the wait for get_multi replies, not the caller's block"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11897
+claim: "2026-12-26T19:18:31Z"
+assignee: "dalli-deadline-timer-counts-get-multi-block"
 blocked-by: null
 closed-reason: null
 ---

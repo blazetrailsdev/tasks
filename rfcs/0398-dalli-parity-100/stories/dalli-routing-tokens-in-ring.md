@@ -1,7 +1,7 @@
 ---
 title: "dalli: accept routing tokens on every client method and port the routing-token tests"
-status: ready
-updated: 2026-12-21
+status: in-progress
+updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api
 packages: ["dalli"]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11897
+claim: "2026-12-26T19:18:31Z"
+assignee: "dalli-deadline-timer-counts-get-multi-block"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Port JobLogger and exception handling"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-server
 packages: [sidekiq]
@@ -9,9 +9,9 @@ deps: [sidekiq-job-retry]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#1
+claim: "2026-12-26T19:35:50Z"
+assignee: "sidekiq-job-logger-and-exception-handling"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Port props_resolver_spec.rb :1-811"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
@@ -9,7 +9,7 @@ deps: ["inertia-props-resolver"]
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null

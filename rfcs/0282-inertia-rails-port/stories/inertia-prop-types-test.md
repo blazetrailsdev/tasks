@@ -1,6 +1,6 @@
 ---
 title: "Port the prop-type and prop-mixin spec files"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
@@ -9,7 +9,7 @@ deps: ["inertia-prop-types", "inertia-test-helpers"]
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Port inertia minitest.rb and test/integration/inertia_test.rb"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
@@ -9,7 +9,7 @@ deps: ["inertia-test-helpers", "inertia-test-dummy-app"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Port InertiaRails::Renderer, the inertia renderer, mapper and root view"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-core
@@ -9,7 +9,7 @@ deps: ["inertia-controller", "inertia-props-resolver"]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null

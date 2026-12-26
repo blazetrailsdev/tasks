@@ -1,6 +1,6 @@
 ---
 title: "Playground: offer the Devise gallery, and smoke-test sign-up through the email"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground
@@ -9,7 +9,7 @@ deps: ["playground-opens-launched-urls", "devise-gallery-core-modules", "playgro
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#11898
 claim: "2026-12-26T18:38:20Z"
 assignee: "devise-gallery-in-the-playground"
 blocked-by: null

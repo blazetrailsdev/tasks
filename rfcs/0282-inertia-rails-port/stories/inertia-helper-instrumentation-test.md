@@ -1,6 +1,6 @@
 ---
 title: "Port helper, rails_mimic, encrypt_history and instrumentation specs"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
@@ -9,7 +9,7 @@ deps: ["inertia-renderer", "inertia-ssr", "inertia-test-helpers", "inertia-test-
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null

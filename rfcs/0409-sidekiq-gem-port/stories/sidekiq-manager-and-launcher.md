@@ -1,7 +1,7 @@
 ---
 title: "Port Manager and Launcher"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-server
 packages: [sidekiq]
@@ -9,9 +9,9 @@ deps: [sidekiq-fetch-and-processor, sidekiq-scheduled]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#1
+claim: "2026-12-26T19:36:10Z"
+assignee: "sidekiq-manager-and-launcher"
 blocked-by: null
 closed-reason: null
 ---

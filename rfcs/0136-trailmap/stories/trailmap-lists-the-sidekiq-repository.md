@@ -1,7 +1,7 @@
 ---
 title: "trailmap: list the Sidekiq repository in the hub and the spawn dialog"
-status: draft
-updated: 2026-12-23
+status: done
+updated: 2026-12-26
 rfc: "0136-trailmap"
 cluster: null
 packages: [activerecord]
@@ -9,9 +9,9 @@ deps: [sidekiq-repo-and-license]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#296
+claim: "2026-12-26T19:45:41Z"
+assignee: "trailmap-lists-the-sidekiq-repository"
 blocked-by: null
 closed-reason: null
 ---

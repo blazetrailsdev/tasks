@@ -1,6 +1,6 @@
 ---
 title: "Port Devtools redaction, prop classifier and source/route locators"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-features
@@ -9,7 +9,7 @@ deps: ["inertia-devtools"]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null

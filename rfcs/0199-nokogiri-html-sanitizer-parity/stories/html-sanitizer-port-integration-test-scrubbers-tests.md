@@ -1,7 +1,7 @@
 ---
 title: "html-sanitizer: port 6 missing tests from integration/test_scrubbers.rb"
-status: ready
-updated: 2026-12-21
+status: done
+updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: html-sanitizer-tests
 packages:
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 84
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11885
+claim: "2026-12-26T19:38:35Z"
+assignee: "html-sanitizer-port-integration-test-scrubbers-tests"
 blocked-by: null
 closed-reason: null
 ---

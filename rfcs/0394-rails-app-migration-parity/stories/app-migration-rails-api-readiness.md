@@ -1,6 +1,6 @@
 ---
 title: "Rails API usage readiness: unported Rails APIs an app calls, per level"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-readiness

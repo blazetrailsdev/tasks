@@ -1,7 +1,7 @@
 ---
 title: "Port the test helper and the config, connection and logger tests"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -9,9 +9,9 @@ deps: [sidekiq-config-capsule-component]
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#1
+claim: "2026-12-26T19:36:34Z"
+assignee: "sidekiq-test-helper-and-config-tests"
 blocked-by: null
 closed-reason: null
 ---

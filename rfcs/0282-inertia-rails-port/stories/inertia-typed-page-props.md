@@ -1,6 +1,6 @@
 ---
 title: "Typed Inertia page props registry (trails extension)"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-tooling
@@ -9,7 +9,7 @@ deps: ["inertia-renderer", "inertia-install-generator"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#11896
 claim: "2026-12-26T18:40:19Z"
 assignee: "inertia-controller"
 blocked-by: null
