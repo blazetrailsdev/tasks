@@ -1,6 +1,6 @@
 ---
 title: "The local parity check runs the count gates and pinned lists CI fails on"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11883
 claim: "2026-12-26T11:44:33Z"
 assignee: "local-parity-check-runs-the-preflight-count-gates"
 blocked-by: null

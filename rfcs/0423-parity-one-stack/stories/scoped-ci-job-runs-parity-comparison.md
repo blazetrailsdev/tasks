@@ -1,6 +1,6 @@
 ---
 title: "The scoped CI job runs `parity comparison`, and `scoped-comparison.sh` is deleted"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: stack
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11883
 claim: "2026-12-26T11:44:33Z"
 assignee: "local-parity-check-runs-the-preflight-count-gates"
 blocked-by: null

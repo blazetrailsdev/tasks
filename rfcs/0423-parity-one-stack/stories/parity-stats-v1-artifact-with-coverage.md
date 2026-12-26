@@ -1,6 +1,6 @@
 ---
 title: "Emit `parity-stats.v1.json`, with explicit coverage, from the existing comparison jobs"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: stats
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
+pr: trails#11883
 claim: "2026-12-26T11:44:33Z"
 assignee: "local-parity-check-runs-the-preflight-count-gates"
 blocked-by: null

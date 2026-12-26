@@ -1,7 +1,7 @@
 ---
 title: "Playground: open a letter_opener message in a new tab, with a notice when blocked"
-status: ready
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
 packages: ["browser-runtime", "website"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T12:14:38Z"
+assignee: "playground-boots-devise"
 blocked-by: null
 closed-reason: null
 ---
