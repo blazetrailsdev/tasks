@@ -5,7 +5,8 @@ updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - attribute-on-load-include-to-hook-target-class
 deps-rfc: []
 est-loc: 40
 priority: null
