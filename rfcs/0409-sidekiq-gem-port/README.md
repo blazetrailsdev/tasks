@@ -3,7 +3,7 @@ rfc: "0409-sidekiq-gem-port"
 title: "@blazetrails/sidekiq: port Sidekiq 8.1.8 in its own LGPL repository"
 status: draft
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 owner: "@deanmarano"
 packages:
   - sidekiq
@@ -32,11 +32,13 @@ Port Sidekiq 8.1.8 (`https://github.com/sidekiq/sidekiq`, tag `v8.1.8`, SHA
 and Active Job adapter. The port lives in its own repository because Sidekiq is
 LGPL-3.0 and trails is MIT.
 
-**Gate.** This RFC stays `draft`, so none of its stories can be claimed, until
-the `redis-client-gem-port` RFC is closed. That RFC holds every missing
-dependency found in the audit. The dependency graph says the same:
-`sidekiq-repo-and-license` depends on `redis-client-first-npm-release`, the last
-story of that RFC.
+**Gate.** Met. The `redis-client-gem-port` RFC is closed, and on 2026-12-26 the
+operator moved this RFC to `active` with these rulings:
+
+- The repository is `blazetrailsdev/sidekiq`, private and LGPL-3.0. The name and
+  legal questions stay open until something is published.
+- Everything in scope ships in one PR there, with no LOC ceiling.
+- The `ringo-` and `trailmap-` stories and npm publishing are not part of it.
 
 ## Motivation
 
@@ -113,17 +115,21 @@ RFC and that one routes to trailmap:
 
 ### Size
 
-Counted with `wc -l` and `grep` on the tag. The first story replaces these with
-measured parity counts.
+Measured by parity 0.1.0-alpha0.19 on the finished port. The terminal UI, the
+profiler and the CSV enumerator are unported and not counted.
 
-| Part                                              | Ruby lines | Tests |
-| ------------------------------------------------- | ---------: | ----: |
-| Library outside the terminal UI                   |      9,597 |   748 |
-| of which out of scope (profiler, CSV enumerator)  |        120 |    12 |
-| Terminal UI, out of scope                         |      1,284 |    16 |
-| Web UI: 22 ERB views, 30 locale files, JS and CSS |          — |     — |
+| Measure                             | Upstream | Matched |
+| ----------------------------------- | -------: | ------: |
+| Library files                       |       51 |      51 |
+| Methods                             |    1,051 |     990 |
+| Superclasses                        |       41 |      41 |
+| Test files                          |       49 |      49 |
+| Tests to port                       |      729 |     729 |
+| Tests that cannot apply (`it.skip`) |        6 |       6 |
 
-736 of the 764 upstream tests are in scope.
+The 61 unmatched methods are implemented. Parity does not see them because they
+are added to a plain-object module by a loop, or declared on the including class
+(`parity-api-credits-generated-members-of-a-plain-object-module`).
 
 ### Story order
 
@@ -230,7 +236,7 @@ The 43 stories are estimated at about 19,400 lines in total.
 
 ## Open questions
 
-All of these are settled before this RFC moves to `active`.
+The first two are settled before anything is published (operator, 2026-12-26).
 
 1. **Name and trademark.** Whether the package and repository may use the name
    "Sidekiq". The LGPL covers the code, not the name. Recommendation: ask
@@ -239,10 +245,8 @@ All of these are settled before this RFC moves to `active`.
    trails and a one-way dependency, are an engineering reading and not legal
    advice. Recommendation: have someone qualified confirm them, along with the
    SPDX identifier to use.
-3. **systemd notifications.** `sd_notify.rb` writes to a Unix datagram socket,
-   which Node's standard library cannot open. Options: run the `systemd-notify`
-   program, add a native npm dependency, or leave systemd out. Recommendation:
-   run `systemd-notify`, which the unit file must allow with
+3. **systemd notifications.** Settled: the port runs the `systemd-notify` program,
+   because Node cannot write to a Unix datagram socket. The unit file must set
    `NotifyAccess=all`.
 
 ## Changelog
@@ -250,3 +254,4 @@ All of these are settled before this RFC moves to `active`.
 - 2026-12-22: initial RFC, with the operator's rulings on the repository, scope
   and gate.
 - 2026-12-22: added the workflow, parity feedback, and trailmap and ringo stories.
+- 2026-12-26: moved to `active` with the operator's rulings, and measured counts.
