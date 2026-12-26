@@ -1,7 +1,7 @@
 ---
 title: "The documented PR size command counts the root pnpm-lock.yaml"
-status: ready
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11869
+claim: "2026-12-26T00:14:30Z"
+assignee: "size-command-counts-the-root-lockfile"
 blocked-by: null
 closed-reason: null
 ---

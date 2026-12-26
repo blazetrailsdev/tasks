@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: the classic account, with every Devise module"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise"]
@@ -9,9 +9,9 @@ deps: ["devise-gallery-loads-every-plugin"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11871
+claim: "2026-12-26T00:44:32Z"
+assignee: "devise-gallery-core-modules"
 blocked-by: null
 closed-reason: null
 ---

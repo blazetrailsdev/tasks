@@ -1,7 +1,7 @@
 ---
 title: "Port kaminari-activerecord (page scope and relation methods)"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-core
 packages: ["kaminari", "activerecord"]
@@ -9,9 +9,9 @@ deps: ["kaminari-models"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11870
+claim: "2026-12-26T00:26:11Z"
+assignee: "kaminari-activerecord"
 blocked-by: null
 closed-reason: null
 ---

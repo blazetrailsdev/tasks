@@ -1,7 +1,7 @@
 ---
 title: "Port Kaminari's config/views generators and request tests"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-views
 packages: ["kaminari", "trailties"]
@@ -9,9 +9,9 @@ deps: ["kaminari-view-helpers"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11870
+claim: "2026-12-26T00:26:23Z"
+assignee: "kaminari-generators-and-requests"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Port Kaminari's paginator, tags, helper methods and partials"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: km-views
 packages: ["kaminari", "actionview", "actionpack"]
@@ -9,9 +9,9 @@ deps: ["kaminari-models"]
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11870
+claim: "2026-12-26T00:26:16Z"
+assignee: "kaminari-view-helpers"
 blocked-by: null
 closed-reason: null
 ---
