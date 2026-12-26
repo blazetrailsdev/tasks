@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xpath-cross-tree-union-timsort-order"
-status: ready
-updated: 2026-12-25
+status: claimed
+updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T02:15:03Z"
+assignee: "nokogiri-gumbo-builds-libxml-tree"
 blocked-by: null
 closed-reason: null
 ---

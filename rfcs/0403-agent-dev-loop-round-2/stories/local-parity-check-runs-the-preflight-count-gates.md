@@ -1,7 +1,7 @@
 ---
 title: "The local parity check runs the count gates and pinned lists CI fails on"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-26
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: ["parity", "scripts"]

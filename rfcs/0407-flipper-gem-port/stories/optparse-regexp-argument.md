@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: OptionParser#on takes a Regexp argument"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-26
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
 packages: ["ruby-compat"]

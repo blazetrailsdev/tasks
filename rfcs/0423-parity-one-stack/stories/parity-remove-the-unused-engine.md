@@ -1,7 +1,7 @@
 ---
 title: "Delete the second engine and the `parity-next` bin"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: stack
 packages: [parity, scripts]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 3300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11875
+claim: "2026-12-26T02:45:37Z"
+assignee: "parity-remove-the-unused-engine"
 blocked-by: null
 closed-reason: null
 ---

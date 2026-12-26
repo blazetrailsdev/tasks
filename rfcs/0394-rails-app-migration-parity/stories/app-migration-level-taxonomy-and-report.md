@@ -1,7 +1,7 @@
 ---
 title: "Level taxonomy and per-level report shape for app parity"
-status: in-progress
-updated: 2026-12-25
+status: done
+updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
