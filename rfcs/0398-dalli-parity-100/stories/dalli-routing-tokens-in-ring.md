@@ -1,6 +1,6 @@
 ---
 title: "dalli: accept routing tokens on every client method and port the routing-token tests"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: dalli-api

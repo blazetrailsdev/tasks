@@ -1,7 +1,7 @@
 ---
 title: "trailmap: re-vendor ringo after its read model is deleted"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-26
 rfc: "0393-ringo-tasks-via-trailmap"
 cluster: ringo-cleanup
 packages: []
@@ -9,9 +9,9 @@ deps: ["ringo-drop-direct-tasks-access"]
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#298
+claim: "2026-12-26T21:38:08Z"
+assignee: "trailmap-revendor-ringo-after-read-model-deletion"
 blocked-by: null
 closed-reason: null
 ---

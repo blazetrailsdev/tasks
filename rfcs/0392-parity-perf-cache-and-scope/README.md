@@ -1,9 +1,9 @@
 ---
 rfc: "0392-parity-perf-cache-and-scope"
 title: "Parity runs fast, only against changes, and from a cache"
-status: active
+status: closed
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-26
 owner: "@deanmarano"
 packages:
   - parity

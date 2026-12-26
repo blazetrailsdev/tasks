@@ -1,6 +1,6 @@
 ---
 title: "RFC 0423's parity-stats.v1.json example matches the shipped schema"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#11901
 claim: "2026-12-26T19:58:33Z"
 assignee: "dead-port-gate-skips-class-methods-and-public-functions"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "The extraction rejects a @noRailsEquivalent that states no claim"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11901
 claim: "2026-12-26T19:58:33Z"
 assignee: "dead-port-gate-skips-class-methods-and-public-functions"
 blocked-by: null

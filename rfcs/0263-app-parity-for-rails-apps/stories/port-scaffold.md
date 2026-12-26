@@ -1,6 +1,6 @@
 ---
 title: "Scaffold a trails port from a Rails app's models and schema"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: scaffold
@@ -9,7 +9,7 @@ deps: [models-macro-surface, schema-compare, app-parity-init]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11903
 claim: "2026-12-26T20:39:39Z"
 assignee: "port-scaffold"
 blocked-by: null

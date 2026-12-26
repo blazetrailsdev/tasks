@@ -1,7 +1,7 @@
 ---
 title: "Config level: application config, environments and initializers"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T21:58:27Z"
+assignee: "app-migration-config-level"
 blocked-by: null
 closed-reason: null
 ---

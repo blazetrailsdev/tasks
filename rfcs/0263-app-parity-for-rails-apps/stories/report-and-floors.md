@@ -1,6 +1,6 @@
 ---
 title: "Unified report, JSON output and CI floors across surfaces"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-app-core
@@ -9,7 +9,7 @@ deps: [app-parity-package, models-macro-surface, schema-compare, gem-dependency-
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11903
 claim: "2026-12-26T20:39:39Z"
 assignee: "port-scaffold"
 blocked-by: null

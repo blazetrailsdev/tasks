@@ -1,6 +1,6 @@
 ---
 title: "Playground: offer the Devise gallery, and smoke-test sign-up through the email"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground

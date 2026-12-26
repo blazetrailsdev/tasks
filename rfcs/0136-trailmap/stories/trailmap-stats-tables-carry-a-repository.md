@@ -1,6 +1,6 @@
 ---
 title: "trailmap: the stats tables record which repository a row came from"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0136-trailmap"
 cluster: null
