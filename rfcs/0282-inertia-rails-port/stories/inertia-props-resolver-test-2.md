@@ -1,7 +1,7 @@
 ---
 title: "Port props_resolver_spec.rb :812-1686"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
 packages: ["inertia"]

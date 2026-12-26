@@ -1,6 +1,6 @@
 ---
 title: "Schema surface: list a column call whose arguments are arrays"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null

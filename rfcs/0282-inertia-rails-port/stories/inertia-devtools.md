@@ -1,7 +1,7 @@
 ---
 title: "Port InertiaRails::Devtools recorder, store and entries controller"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-features
 packages: ["inertia"]

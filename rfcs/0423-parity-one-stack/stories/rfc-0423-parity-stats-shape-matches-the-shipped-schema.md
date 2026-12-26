@@ -1,6 +1,6 @@
 ---
 title: "RFC 0423's parity-stats.v1.json example matches the shipped schema"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null

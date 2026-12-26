@@ -1,7 +1,7 @@
 ---
 title: "Port inertia minitest.rb and test/integration/inertia_test.rb"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
 packages: ["inertia", "actionpack"]

@@ -1,6 +1,6 @@
 ---
 title: "Active Record: scopes, inheritance and translations"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activerecord

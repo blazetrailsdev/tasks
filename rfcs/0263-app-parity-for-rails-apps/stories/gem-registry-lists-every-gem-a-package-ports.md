@@ -1,6 +1,6 @@
 ---
 title: "The gem registry lists every gem a package ports, such as kaminari"
-status: draft
+status: closed
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: trails#11886 landed the fix. It sets gem: kaminari on the source in vendor/sources.ts, so a Gemfile naming kaminari classifies as ported, and kaminari-core, kaminari-actionview and kaminari-activerecord as not-needed (only covered gems require them). No blocker is reported."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "A ported adapter override that is never exported/assigned is silently dead; nothing detects it"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 140
 priority: 6
-pr: null
+pr: trails#11887
 claim: "2026-12-26T13:14:38Z"
 assignee: "parity-stats-api-misplaced-new-format"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "RedisCacheStore builds an unpooled Redis::Distributed over sentinels"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11888
+claim: "2026-12-26T14:14:41Z"
+assignee: "redis-cache-store-unpooled-distributed-over-sentinels"
 blocked-by: null
 closed-reason: null
 ---

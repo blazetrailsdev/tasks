@@ -1,7 +1,7 @@
 ---
 title: "Run inertia's ScrollMetadata adapters against the real Kaminari and Pagy"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-integration
 packages: ["inertia", "kaminari", "pagy"]

@@ -1,6 +1,6 @@
 ---
 title: "Assert the whole core sharing of an empty parity:changed plan"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null

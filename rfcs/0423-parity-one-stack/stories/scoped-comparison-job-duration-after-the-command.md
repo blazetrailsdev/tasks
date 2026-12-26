@@ -1,6 +1,6 @@
 ---
 title: "Measure the scoped comparison job's CI duration after it runs parity comparison"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null

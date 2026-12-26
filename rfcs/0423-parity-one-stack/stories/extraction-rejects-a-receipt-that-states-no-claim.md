@@ -1,7 +1,7 @@
 ---
 title: "The extraction rejects a @noRailsEquivalent that states no claim"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

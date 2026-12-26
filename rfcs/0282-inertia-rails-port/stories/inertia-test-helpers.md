@@ -1,7 +1,7 @@
 ---
 title: "Port inertia testing.rb and rspec.rb as @blazetrails/inertia/testing"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-core
 packages: ["inertia"]
