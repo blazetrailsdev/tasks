@@ -1,7 +1,7 @@
 ---
 title: "playground-dropped-runtime-document-hangs-boot"
-status: ready
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11877
+claim: "2026-12-26T03:14:33Z"
+assignee: "playground-dropped-runtime-document-hangs-boot"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xml-node-parse-in-context"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -12,7 +12,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11876
 claim: "2026-12-26T02:15:03Z"
 assignee: "nokogiri-gumbo-builds-libxml-tree"
 blocked-by: null

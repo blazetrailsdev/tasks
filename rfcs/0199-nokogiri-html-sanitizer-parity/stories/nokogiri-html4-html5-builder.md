@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-html4-html5-builder"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["nokogiri-html4-document-and-fragment"]
 deps-rfc: []
 est-loc: 120
 priority: 8
-pr: null
+pr: trails#11876
 claim: "2026-12-26T02:15:03Z"
 assignee: "nokogiri-gumbo-builds-libxml-tree"
 blocked-by: null

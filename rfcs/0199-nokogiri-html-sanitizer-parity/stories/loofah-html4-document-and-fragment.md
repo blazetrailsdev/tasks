@@ -1,6 +1,6 @@
 ---
 title: "loofah-html4-document-and-fragment"
-status: claimed
+status: ready
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: 6
 pr: null
-claim: "2026-12-26T02:15:03Z"
-assignee: "nokogiri-gumbo-builds-libxml-tree"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
