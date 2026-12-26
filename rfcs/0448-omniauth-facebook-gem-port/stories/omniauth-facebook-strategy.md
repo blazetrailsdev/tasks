@@ -3,8 +3,8 @@ title: "omniauth-facebook-strategy"
 status: draft
 updated: 2026-12-21
 rfc: "0448-omniauth-facebook-gem-port"
-cluster: null
-packages: []
+cluster: facebook-strategy
+packages: ["omniauth-facebook"]
 deps:
   - omniauth-oauth2-callback-phase
   - omniauth-facebook-signed-request
@@ -20,8 +20,7 @@ closed-reason: null
 
 ## Context
 
-The `omniauth-facebook-gem-port` RFC holds the design. This story moves there with
-`tasks rehome` once that RFC has its number.
+RFC 0448 holds the design.
 
 Devise's test app requires `omniauth-facebook` and configures a `:facebook` provider
 (`vendor/devise/v5.0.4/test/rails_app/config/initializers/devise.rb:3`, `:176`).
