@@ -18,7 +18,9 @@ closed-reason: null
 
 ## Context
 
-RFC § Design 4 and 6. The 20 classes under `Flipper::Expressions`.
+RFC § Design 4 and 6. Fifteen of the 20 classes under `Flipper::Expressions`, and
+`SemVer`; the time, random and percentage functions are
+`flipper-expression-time-random-and-percentage`.
 `FeatureEnabled` calls back into the resolver, so it is async.
 
 Upstream files, in `vendor/flipper/v1.5.1/`:
@@ -34,15 +36,10 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `lib/flipper/expressions/less_than.rb` (9 lines)
 - `lib/flipper/expressions/less_than_or_equal_to.rb` (9 lines)
 - `lib/flipper/expressions/not_equal.rb` (9 lines)
-- `lib/flipper/expressions/now.rb` (9 lines)
 - `lib/flipper/expressions/number.rb` (11 lines)
-- `lib/flipper/expressions/percentage.rb` (11 lines)
-- `lib/flipper/expressions/percentage_of_actors.rb` (21 lines)
 - `lib/flipper/expressions/property.rb` (9 lines)
-- `lib/flipper/expressions/random.rb` (11 lines)
 - `lib/flipper/expressions/sem_ver.rb` (24 lines)
 - `lib/flipper/expressions/string.rb` (9 lines)
-- `lib/flipper/expressions/time.rb` (27 lines)
 - `lib/flipper/sem_ver.rb` (88 lines)
 - `spec/flipper/sem_ver_spec.rb` (13 lines, 2 examples)
 - `spec/flipper/expressions/all_spec.rb` (15 lines, 3 examples)
@@ -54,14 +51,9 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `spec/flipper/expressions/less_than_or_equal_to_spec.rb` (33 lines, 7 examples)
 - `spec/flipper/expressions/less_than_spec.rb` (37 lines, 8 examples)
 - `spec/flipper/expressions/not_equal_spec.rb` (15 lines, 3 examples)
-- `spec/flipper/expressions/now_spec.rb` (11 lines, 2 examples)
 - `spec/flipper/expressions/number_spec.rb` (27 lines, 5 examples)
-- `spec/flipper/expressions/percentage_of_actors_spec.rb` (26 lines, 5 examples)
-- `spec/flipper/expressions/percentage_spec.rb` (21 lines, 4 examples)
 - `spec/flipper/expressions/property_spec.rb` (13 lines, 2 examples)
-- `spec/flipper/expressions/random_spec.rb` (15 lines, 2 examples)
 - `spec/flipper/expressions/string_spec.rb` (11 lines, 2 examples)
-- `spec/flipper/expressions/time_spec.rb` (71 lines, 13 examples)
 
 ## Acceptance criteria
 

@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`packages/ruby-compat/lib/object.ts` answers the ordering operators in `rbFSend` (`RELOPS`, `isComparable`) and `rbObjRespondTo` (`operatorBoundp`) for a Numeric, a String and a `Comparable`. A Ruby Hash defines them too: `rb_hash_le`, `rb_hash_lt`, `rb_hash_ge` and `rb_hash_gt` (`vendor/ruby/v3.3.11/hash.c:4668-4725`, bound at `:7268-7271`), and raise `TypeError` for an operand with no `to_hash`. trails answers `respond_to?(:>)` false and raises `NoMethodError` for the send.
+`packages/ruby-compat/lib/object.ts` answers the ordering operators in `rbFSend` (`RELOPS`, `isComparable`) and `rbObjRespondTo` (`_operatorBound`) for a Numeric, a String and a `Comparable`. A Ruby Hash defines them too: `rb_hash_le`, `rb_hash_lt`, `rb_hash_ge` and `rb_hash_gt` (`vendor/ruby/v3.3.11/hash.c:4668-4725`, bound at `:7268-7271`), and raise `TypeError` for an operand with no `to_hash`. trails answers `respond_to?(:>)` false and raises `NoMethodError` for the send.
 
 `Flipper::Expressions::Comparable.call` (`vendor/flipper/v1.5.1/lib/flipper/expressions/comparable.rb:8-16`) can reach this with two Hash properties: `{ a: 1 } >= {}` is `true` in Ruby and `false` in trails. `Set#superset?` in `packages/ruby-compat/lib/set.ts` already probes `_hash` for `greaterThanOrEqual`.
 
