@@ -1,6 +1,6 @@
 ---
 title: "SentinelConfig#host and #port read the resolved server, never a placeholder"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11878
 claim: "2026-12-26T03:44:41Z"
 assignee: "redis-client-large-bulk-replies-slower-than-ioredis"
 blocked-by: null

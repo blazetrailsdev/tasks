@@ -1,6 +1,6 @@
 ---
 title: "redis-client-hash-ring-resolves-sentinel-nodes"
-status: draft
+status: in-progress
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11878
+claim: "2026-12-26T04:49:37Z"
+assignee: "redis-client-hash-ring-resolves-sentinel-nodes"
 blocked-by: null
 closed-reason: null
 ---

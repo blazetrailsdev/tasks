@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the expression functions and SemVer"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-typecast-serializers-and-sync-version"]
 deps-rfc: []
 est-loc: 660
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11879
+claim: "2026-12-26T04:14:37Z"
+assignee: "flipper-expression-functions"
 blocked-by: null
 closed-reason: null
 ---

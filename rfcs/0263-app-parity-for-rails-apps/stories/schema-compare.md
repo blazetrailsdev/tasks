@@ -1,7 +1,7 @@
 ---
 title: "Compare db/schema.rb (or structure.sql) against the port's schema"
-status: ready
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-surfaces
 packages: [app-parity, activerecord, activerecord-cli]
@@ -9,9 +9,9 @@ deps: [app-parity-package]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11880
+claim: "2026-12-26T04:45:22Z"
+assignee: "schema-compare"
 blocked-by: null
 closed-reason: null
 ---
