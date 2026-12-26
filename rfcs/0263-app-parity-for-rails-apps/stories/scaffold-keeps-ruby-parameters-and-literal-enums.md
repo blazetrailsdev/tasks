@@ -45,5 +45,9 @@ smallest output that meets its acceptance criteria. It leaves four gaps:
   the form `docs/ruby-ts-conventions.md` and CLAUDE.md give them.
 - Macros of a concern outside `app/models/` are written to its scaffolded file.
 - Names that one `validates` or `delegate` call lists together are written as one call.
+- `packages/app-parity/test/scaffold.test.ts` scaffolds and loads a class with no
+  superclass that includes `ActiveModel::Model` and calls `validates`
+  (`activemodel/lib/active_model/model.rb`). trails#11903 dropped that fixture for
+  size and kept only the `Struct.new` one.
 - The scaffolded `vendor/writebook/v1.2.9` still typechecks, and stays at 100% on
   models and schema.
