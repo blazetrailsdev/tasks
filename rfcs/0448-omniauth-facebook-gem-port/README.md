@@ -109,7 +109,7 @@ Two things a reviewer may ask about are the gem's own and are not changed:
 | Phase | Story                               | Scope                                                   | est-loc | deps                                                                        |
 | ----: | ----------------------------------- | ------------------------------------------------------- | ------: | --------------------------------------------------------------------------- |
 |     1 | `omniauth-facebook-signed-request`  | Package, `version.rb`, `SignedRequest` and its fixtures |     300 | `omniauth-provider-shared-setup`                                            |
-|     2 | `omniauth-facebook-strategy` (0391) | The strategy and `strategy_test.rb`; unblocks Devise    |     850 | `omniauth-oauth2-callback-phase` (done), `omniauth-facebook-signed-request` |
+|     2 | `omniauth-facebook-strategy` (0448) | The strategy and `strategy_test.rb`; unblocks Devise    |     850 | `omniauth-oauth2-callback-phase` (done), `omniauth-facebook-signed-request` |
 
 Total: 1,150 lines. After this RFC has its number, move the second story here with
 `tasks rehome omniauth-facebook-strategy --to <this RFC>`. It keeps its id, so the Devise

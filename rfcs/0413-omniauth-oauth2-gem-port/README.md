@@ -32,7 +32,7 @@ Port two gems to two published packages:
   `@blazetrails/omniauth-oauth2`.
 
 `omniauth-oauth2` is the base class of the Google, GitHub and Facebook
-strategies. Landing it un-parks `omniauth-facebook-strategy` (RFC 0391), which
+strategies. Landing it un-parks `omniauth-facebook-strategy` (RFC 0448), which
 Devise's test app needs.
 
 ## Motivation

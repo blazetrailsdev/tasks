@@ -319,7 +319,7 @@ only option.
   `omniauth-openid` and the rest are separate gems. Only the bundled
   `Developer` strategy is ported. omniauth-openid is taken up by RFC
   `0000-omniauth-openid-via-npm`, and omniauth-facebook is parked as
-  `0391-omniauth/omniauth-facebook-strategy`.
+  `0448-omniauth-facebook-gem-port/omniauth-facebook-strategy`.
 - **Devise's side:** `devise-omniauth` and
   `devise-test-app-initializer-omniauth-providers` stay in RFC 0273. This RFC
   unblocks the first.
