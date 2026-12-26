@@ -1,9 +1,9 @@
 ---
 rfc: "0408-redis-client-gem-port"
 title: "@blazetrails/redis-client: port redis-client 0.32.0, rebase redis on it, and close Sidekiq's other gaps"
-status: active
+status: closed
 created: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-26
 owner: "@deanmarano"
 packages:
   - redis-client

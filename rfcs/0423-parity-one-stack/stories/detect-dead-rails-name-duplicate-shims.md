@@ -1,6 +1,6 @@
 ---
 title: "Detect dead Rails-name duplicate shims that satisfy the matcher with no callers"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 packages: [scripts]

@@ -1,6 +1,6 @@
 ---
 title: "pagy paginators: options ||= replaces a stored false"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11892
+claim: "2026-12-26T17:38:36Z"
+assignee: "pagy-or-assign-replaces-false"
 blocked-by: null
 closed-reason: null
 ---

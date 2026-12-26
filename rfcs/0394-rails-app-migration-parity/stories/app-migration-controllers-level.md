@@ -1,6 +1,6 @@
 ---
 title: "Controllers level: actions, before_action filters and strong params"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels

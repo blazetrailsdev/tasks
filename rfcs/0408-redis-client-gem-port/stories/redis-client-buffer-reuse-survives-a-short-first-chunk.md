@@ -1,6 +1,6 @@
 ---
 title: "BufferedIO reuses its grown buffer when a large reply's first chunk is short"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Read model macros from trails models and diff them against the Ruby side"
-status: ready
-updated: 2026-12-25
+status: in-progress
+updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-surfaces
 packages: [app-parity, activerecord]
@@ -9,9 +9,9 @@ deps: [app-parity-package, models-ruby-macro-extract]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11891
+claim: "2026-12-26T17:33:06Z"
+assignee: "app-parity-first-npm-release"
 blocked-by: null
 closed-reason: null
 ---

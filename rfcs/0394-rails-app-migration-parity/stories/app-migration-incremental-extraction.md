@@ -1,6 +1,6 @@
 ---
 title: "Incremental, content-hash-keyed app extraction"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-tooling

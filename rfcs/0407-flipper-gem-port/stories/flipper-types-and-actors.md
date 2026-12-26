@@ -1,6 +1,6 @@
 ---
 title: "flipper: port Actor, Identifier, Groups and the types"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core

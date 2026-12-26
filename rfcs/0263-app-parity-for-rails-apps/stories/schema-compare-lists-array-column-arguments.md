@@ -1,6 +1,6 @@
 ---
 title: "Schema surface: list a column call whose arguments are arrays"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11891
+claim: "2026-12-26T17:33:06Z"
+assignee: "app-parity-first-npm-release"
 blocked-by: null
 closed-reason: null
 ---

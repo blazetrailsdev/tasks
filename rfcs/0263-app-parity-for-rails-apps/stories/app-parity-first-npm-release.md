@@ -1,6 +1,6 @@
 ---
 title: "Publish @blazetrails/app-parity to npm"
-status: ready
+status: done
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T17:33:06Z"
+assignee: "app-parity-first-npm-release"
 blocked-by: null
 closed-reason: null
 ---

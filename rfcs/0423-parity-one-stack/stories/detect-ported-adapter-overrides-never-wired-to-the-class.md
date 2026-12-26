@@ -1,6 +1,6 @@
 ---
 title: "A ported adapter override that is never exported/assigned is silently dead; nothing detects it"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null

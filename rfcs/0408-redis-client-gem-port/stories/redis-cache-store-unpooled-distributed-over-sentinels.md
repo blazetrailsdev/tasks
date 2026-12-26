@@ -1,6 +1,6 @@
 ---
 title: "RedisCacheStore builds an unpooled Redis::Distributed over sentinels"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0408-redis-client-gem-port"
 cluster: null
