@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-document-finalizer-frees-pinned-nodes"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

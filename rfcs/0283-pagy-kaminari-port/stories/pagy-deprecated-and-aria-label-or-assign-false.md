@@ -1,6 +1,6 @@
 ---
 title: "pagy-deprecated-and-aria-label-or-assign-false"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: null

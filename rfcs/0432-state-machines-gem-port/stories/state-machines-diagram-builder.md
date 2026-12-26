@@ -1,7 +1,7 @@
 ---
 title: "state_machines-diagram: the parts Graphviz needs"
-status: draft
-updated: 2026-12-25
+status: claimed
+updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools
 packages: ["state-machines-diagram"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 760
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T18:58:23Z"
+assignee: "state-machines-diagram-builder"
 blocked-by: null
 closed-reason: null
 ---

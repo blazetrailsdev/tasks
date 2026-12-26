@@ -1,6 +1,6 @@
 ---
 title: "Port devtools_spec.rb"
-status: ready
+status: claimed
 updated: 2026-12-26
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
@@ -17,8 +17,8 @@ deps-rfc: []
 est-loc: 800
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T18:40:19Z"
+assignee: "inertia-controller"
 blocked-by: null
 closed-reason: null
 ---

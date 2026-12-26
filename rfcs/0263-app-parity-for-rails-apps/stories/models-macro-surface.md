@@ -1,6 +1,6 @@
 ---
 title: "Read model macros from trails models and diff them against the Ruby side"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: parity-surfaces

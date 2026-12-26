@@ -1,7 +1,7 @@
 ---
 title: "Vendor the state_machines gems"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-setup
 packages: ["state-machines"]

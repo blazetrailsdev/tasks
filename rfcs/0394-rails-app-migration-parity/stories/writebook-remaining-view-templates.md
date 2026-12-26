@@ -1,6 +1,6 @@
 ---
 title: "Port writebook's eight remaining view templates"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null

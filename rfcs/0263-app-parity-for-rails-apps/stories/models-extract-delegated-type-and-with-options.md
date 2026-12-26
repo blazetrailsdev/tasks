@@ -1,6 +1,6 @@
 ---
 title: "models-extract-delegated-type-and-with-options"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null

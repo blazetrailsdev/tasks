@@ -1,6 +1,6 @@
 ---
 title: "pagy paginators: options ||= replaces a stored false"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: null

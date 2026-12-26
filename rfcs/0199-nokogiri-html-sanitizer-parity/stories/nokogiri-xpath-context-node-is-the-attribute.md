@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-xpath-context-node-is-the-attribute"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

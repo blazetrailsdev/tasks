@@ -1,7 +1,7 @@
 ---
 title: "dalli: a deadline limits the wait for get_multi replies, not the caller's block"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-26
 rfc: "0398-dalli-parity-100"
 cluster: null
 packages: []

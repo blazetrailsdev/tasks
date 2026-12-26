@@ -1,7 +1,7 @@
 ---
 title: "Rails API usage readiness: unported Rails APIs an app calls, per level"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-readiness
 packages: [parity, app-parity]
@@ -9,9 +9,9 @@ deps: [app-migration-level-taxonomy-and-report]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11894
+claim: "2026-12-26T18:18:20Z"
+assignee: "app-migration-jobs-mailers-channels-level"
 blocked-by: null
 closed-reason: null
 ---

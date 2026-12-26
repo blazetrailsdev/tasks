@@ -1,6 +1,6 @@
 ---
 title: "Label only helpers as helpers, read bare turbo_stream templates and follow a params local"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null

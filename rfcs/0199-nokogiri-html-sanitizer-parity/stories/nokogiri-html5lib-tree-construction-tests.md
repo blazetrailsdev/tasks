@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html5lib-tree-construction-tests"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
