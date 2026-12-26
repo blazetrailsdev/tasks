@@ -11,6 +11,7 @@ packages:
   - activerecord-cli
   - trailties
   - website
+  - "activesupport"
 clusters:
   - parity-app-core
   - parity-surfaces
