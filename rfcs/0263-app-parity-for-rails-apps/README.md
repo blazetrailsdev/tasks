@@ -183,7 +183,7 @@ adopter once its port has models.
 - `trails parity scaffold` into an empty port directory pointed at
   `vendor/writebook/v1.2.9` gives 100% on `models`
   and `schema`, and the result typechecks.
-- `deps` on the Campfire lockfile: every gem in RFC 0262's §Gems ported as packages table (cluster `campfire-deps`) is classified `ported` once its story is `done` and `unported` before, and no other direct dependency of Campfire is `unported`.
+- `deps` on the Campfire lockfile: every gem in RFC 0262's §Gems ported as packages table (cluster `campfire-deps`) is classified `ported` once its story is `done` and `unported` before, and no other direct dependency of Campfire is `unported` except `kredis`, which `@blazetrails/redis` does not cover (operator ruling, 2026-12-25). `platform_agent` and `surfguard` count as `ported` from their private `examples/chat` packages, and the report says they are not on npm (same ruling).
 
 ## Open questions
 
