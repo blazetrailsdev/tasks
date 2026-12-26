@@ -48,4 +48,5 @@ drops a caller's ID token, which is what the gem does with one it cannot verify.
       that does not parse fails with `invalid-credentials`. The logged parse error is one
       line of bounded length.
 - [ ] After a JSON callback, a later middleware can still read the body.
+- [ ] The spec examples in the ranges above are ported and pass.
 - [ ] A sign-in passes against the shared local HTTP provider with PKCE on.

@@ -45,4 +45,5 @@ request is matched through the fallback in `storedSignIn` (`oauth2.ts:263-284`).
 - [ ] `info.email` is absent when `email_verified` is false, and `info.unverifiedEmail`
       still carries the address.
 - [ ] `tokenInfo` keeps one answer per access token.
+- [ ] The spec examples in the ranges above are ported and pass.
 - [ ] What the two later stories port is recorded against them.

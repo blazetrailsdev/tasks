@@ -130,7 +130,7 @@ can depend on them:
 |     1 | `ruby-compat-openssl-pkcs12`             | `OpenSSL::PKCS12`                                     |     800 | —                                                                          |
 |     2 | `omniauth-entra-id-strategy`             | Package and configuration                             |     750 | `omniauth-provider-shared-setup`, `hashie-mash-respond-to-predicate-names` |
 |     3 | `omniauth-entra-id-claims`               | `raw_info`, `uid`, `info`, `extra`, and sign-in tests |     500 | `omniauth-entra-id-strategy`                                               |
-|     3 | `omniauth-entra-id-certificate`          | Sign-in with a certificate                            |     250 | `omniauth-entra-id-strategy`, `ruby-compat-openssl-pkcs12`                 |
+|     4 | `omniauth-entra-id-certificate`          | Sign-in with a certificate                            |     250 | `omniauth-entra-id-claims`, `ruby-compat-openssl-pkcs12`                   |
 
 Total: 2,360 lines. `omniauth-provider-shared-setup` is in the
 `omniauth-google-oauth2-gem-port` RFC.

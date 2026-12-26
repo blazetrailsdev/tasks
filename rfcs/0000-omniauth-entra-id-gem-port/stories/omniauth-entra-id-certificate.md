@@ -6,7 +6,7 @@ rfc: "0000-omniauth-entra-id-gem-port"
 cluster: entra-strategy
 packages: ["omniauth-entra-id"]
 deps:
-  - omniauth-entra-id-strategy
+  - omniauth-entra-id-claims
   - ruby-compat-openssl-pkcs12
 deps-rfc: []
 est-loc: 250
