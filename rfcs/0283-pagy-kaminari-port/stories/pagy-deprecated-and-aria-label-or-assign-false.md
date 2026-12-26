@@ -1,6 +1,6 @@
 ---
 title: "pagy-deprecated-and-aria-label-or-assign-false"
-status: ready
+status: claimed
 updated: 2026-12-26
 rfc: "0283-pagy-kaminari-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T20:59:18Z"
+assignee: "pagy-deprecated-and-aria-label-or-assign-false"
 blocked-by: null
 closed-reason: null
 ---

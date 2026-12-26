@@ -1,6 +1,6 @@
 ---
 title: "Add a raise-message parity signal to parity:api"
-status: claimed
+status: ready
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 packages: [scripts]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 550
 priority: 7
 pr: null
-claim: "2026-12-26T19:58:33Z"
-assignee: "dead-port-gate-skips-class-methods-and-public-functions"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

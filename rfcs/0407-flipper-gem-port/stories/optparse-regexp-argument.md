@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: OptionParser#on takes a Regexp argument"
-status: ready
+status: in-progress
 updated: 2026-12-26
 rfc: "0407-flipper-gem-port"
 cluster: flipper-setup
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11900
+claim: "2026-12-26T20:18:55Z"
+assignee: "optparse-regexp-argument"
 blocked-by: null
 closed-reason: null
 ---

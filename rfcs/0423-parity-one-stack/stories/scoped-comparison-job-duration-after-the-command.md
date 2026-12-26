@@ -1,6 +1,6 @@
 ---
 title: "Measure the scoped comparison job's CI duration after it runs parity comparison"
-status: claimed
+status: ready
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: "2026-12-26T19:58:33Z"
-assignee: "dead-port-gate-skips-class-methods-and-public-functions"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
