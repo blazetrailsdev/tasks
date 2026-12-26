@@ -22,7 +22,9 @@ closed-reason: null
 
 `Flipper::Expressions::Comparable.call` (`vendor/flipper/v1.5.1/lib/flipper/expressions/comparable.rb:8-16`) can reach this with two Hash properties: `{ a: 1 } >= {}` is `true` in Ruby and `false` in trails. `Set#superset?` in `packages/ruby-compat/lib/set.ts` already probes `_hash` for `greaterThanOrEqual`.
 
+A Ruby Set answers them too: `Set#<=`, `#<`, `#>=` and `#>` are aliases of `subset?`, `proper_subset?`, `superset?` and `proper_superset?` (`vendor/ruby/v3.3.11/lib/set.rb`), and raise `ArgumentError` for an operand that is not a set. trails answers `respond_to?(:>)` false for a `Set`.
+
 ## Acceptance criteria
 
-- `rbFSend` and `rbObjRespondTo` answer `<`, `<=`, `>` and `>=` for a plain object, a `Map` and a `Hash`, with MRI's subset result and its `TypeError`.
+- `rbFSend` and `rbObjRespondTo` answer `<`, `<=`, `>` and `>=` for a plain object, a `Map` and a `Hash`, with MRI's subset result and its `TypeError`, and for a `Set`, with MRI's result and its `ArgumentError`.
 - A trails test pins the four operators against ruby 3.3.11.

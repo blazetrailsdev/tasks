@@ -36,6 +36,11 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - [ ] `Expression.build` finds functions in the `Expressions` namespace only,
       never on a JS global or prototype (`{ constructor: [] }` raises
       `UnknownFunction`).
+- [ ] `evaluate` awaits every argument before it calls the function
+      (`expression.rb:59-65`). `FeatureEnabled.call` answers a promise, which
+      `All` / `Any` would read as truthy and `Comparable` as false, so
+      `Flipper.feature_disabled` (`flipper.rb:224`, `.eq(false)`) depends on it.
+      A trails test covers `FeatureEnabled` nested in `All`, `Any` and `Equal`.
 - [ ] `==` and `hash` work through ruby-compat's `rbEqual` / `rbHash`, which
       `remove_expression` relies on.
 - [ ] A trails smoke test builds, evaluates and prunes one nested expression.
