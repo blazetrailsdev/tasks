@@ -5,7 +5,9 @@ updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
-deps: ["flipper-expression-functions"]
+deps:
+  - flipper-expression-functions
+  - flipper-expression-time-random-and-percentage
 deps-rfc: []
 est-loc: 200
 priority: null
