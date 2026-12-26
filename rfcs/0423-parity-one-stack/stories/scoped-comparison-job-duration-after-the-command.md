@@ -36,3 +36,28 @@ The job also gained the steps "Parity stats" and "Upload parity stats", about 2 
 
 - [ ] The duration of the job and of its "Scoped comparison" step is recorded for a successful scoped run after trails#11883, against a run before it for the same unit and the same parity-cache state.
 - [ ] If the job is slower, the cause is named and fixed, or filed as its own story.
+
+## Measured 2026-12-26
+
+Every scoped run since trails#11883 (2026-12-26 13:39 UTC) and every one from 2026-12-18 up to it was read. No unit
+has a run on both sides, so the comparison this story asks for is not possible yet. All of these runs
+restored the parity cache from the last commit on main (`Cache hit for restore-key`).
+
+| run         | side   | units                                               | job   | "Scoped comparison" |
+| ----------- | ------ | --------------------------------------------------- | ----- | ------------------- |
+| 51985918832 | after  | `pagy`                                              | 144 s | 35 s                |
+| 51987369022 | after  | `pagy`                                              | 135 s | 24 s                |
+| 51972672929 | after  | `rack-attack`                                       | 130 s | 24 s                |
+| 51993774670 | after  | `jwt` and six more                                  | 253 s | 163 s, 23 s a unit  |
+| 51682107710 | before | `paper-trail`                                       | 127 s | 23 s                |
+| 51683032142 | before | `paper-trail`                                       | 120 s | 22 s                |
+| 51126263102 | before | `dotenv`                                            | 102 s | 14 s                |
+| 51128915895 | before | `dotenv`                                            | 145 s | 16 s                |
+| 51349871535 | before | `dotenv`                                            | 98 s  | 15 s                |
+| 51719625294 | before | `solid-queue`, `chat`                               | 127 s | 34 s                |
+| 51721098865 | before | `solid-queue`, `chat`                               | 123 s | 37 s                |
+| 51205270578 | before | `solid-cable`, `solid-cache`, `solid-queue`, `chat` | 231 s | 101 s               |
+
+What is left is one successful scoped run of `paper-trail`, `dotenv`, `solid-queue` or `letter-opener`.
+In the runs after, `dead-ports` (9 to 10 s) and `legacy` (5 to 8 s, the whole repository, once per unit) are
+among the slowest gates of a small unit.
