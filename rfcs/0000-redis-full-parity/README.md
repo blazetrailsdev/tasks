@@ -143,15 +143,41 @@ Four stay behind and should be closed when this merges:
 
 ## Rollout
 
-1. **Foundations.** `redis-lint-modules-count-in-parity-test`, which also records a baseline that holds the
-   counts, and `redis-hash-member-order-and-redundant-casts`, because it edits the lines of `distributed.ts`
-   that five later stories add to.
-2. **Commands and existing-command tests, in parallel.** The server, move, JSON, vector set and stream
-   stories, and the hash, list, set, sorted set and string test stories. The JSON, vector set and stream stories all edit
-   the include list in `commands.ts`, so expect small conflicts there.
-3. **Search.** Schema and result parser first, then query and aggregation; hybrid at any time. These need no
-   server. `redis-commands-search-module` joins them to the client, and three stories port the live tests.
-4. **Close-out.** `redis-full-parity-close-out` turns on the 100% gate.
+1. **Foundations.** The first records a baseline that holds the counts. The second edits the lines of
+   `distributed.ts` that five later stories add to.
+   - `redis-lint-modules-count-in-parity-test`
+   - `redis-hash-member-order-and-redundant-casts`
+2. **Commands, and tests for existing commands, in parallel.** An indented story follows the one above it.
+   The JSON, vector set and stream module stories all edit the include list in `commands.ts`, so expect small
+   conflicts there.
+   - `redis-subscribed-client-read-slices-and-connection-drivers` (no deps, so it can start at any time)
+   - `redis-server-and-function-commands`
+   - `redis-commands-json-module`
+     - `redis-lint-json-array-object-and-string-tests`
+   - `redis-commands-vector-sets-module`
+   - `redis-commands-streams-module`
+     - `redis-lint-streams-range-and-read-tests`
+     - `redis-lint-streams-consumer-group-tests`
+   - `redis-multi-element-move-commands`
+     - `redis-lint-sorted-sets-tests`, then `redis-lint-sorted-sets-range-and-store-tests`
+   - `redis-lint-hashes-tests`
+   - `redis-lint-lists-tests`
+   - `redis-lint-sets-tests`
+   - `redis-lint-strings-set-and-get-tests`
+     - `redis-lint-strings-counter-bit-and-multi-key-tests`
+3. **Search.** The first five need no server, and those without deps can start alongside phase 2.
+   - `redis-search-schema-fields-and-index-definition`
+     - `redis-search-query`
+     - `redis-search-aggregation`
+   - `redis-search-result-parser`
+   - `redis-search-hybrid-query`
+   - `redis-commands-search-module`, which joins them to the client and also waits on
+     `redis-commands-json-module`
+     - `redis-lint-search-index-and-query-tests`, then
+       `redis-lint-search-aggregate-dictionary-and-field-tests` and
+       `redis-lint-search-hybrid-and-vector-tests`
+4. **Close-out.** Turns on the 100% gate.
+   - `redis-full-parity-close-out`
 
 ## Verification
 
@@ -186,8 +212,8 @@ None block the RFC.
 | [redis-commands-streams-module](stories/redis-commands-streams-module.md)                                                           |      84 |        40 | redis-lint-modules-count-in-parity-test                                                                                         |        900 |
 | [redis-lint-streams-range-and-read-tests](stories/redis-lint-streams-range-and-read-tests.md)                                       |       — |        47 | redis-commands-streams-module                                                                                                   |        460 |
 | [redis-lint-streams-consumer-group-tests](stories/redis-lint-streams-consumer-group-tests.md)                                       |       — |        62 | redis-commands-streams-module                                                                                                   |        830 |
-| [redis-search-schema-fields-and-index-definition](stories/redis-search-schema-fields-and-index-definition.md)                       |      43 |        17 | —                                                                                                                               |        560 |
-| [redis-search-query](stories/redis-search-query.md)                                                                                 |      82 |        10 | redis-search-schema-fields-and-index-definition                                                                                 |        650 |
+| [redis-search-schema-fields-and-index-definition](stories/redis-search-schema-fields-and-index-definition.md)                       |      38 |        17 | —                                                                                                                               |        530 |
+| [redis-search-query](stories/redis-search-query.md)                                                                                 |      87 |        10 | redis-search-schema-fields-and-index-definition                                                                                 |        680 |
 | [redis-search-aggregation](stories/redis-search-aggregation.md)                                                                     |      35 |         9 | redis-search-schema-fields-and-index-definition                                                                                 |        420 |
 | [redis-search-result-parser](stories/redis-search-result-parser.md)                                                                 |      35 |        25 | —                                                                                                                               |        640 |
 | [redis-search-hybrid-query](stories/redis-search-hybrid-query.md)                                                                   |      17 |         2 | —                                                                                                                               |        320 |
