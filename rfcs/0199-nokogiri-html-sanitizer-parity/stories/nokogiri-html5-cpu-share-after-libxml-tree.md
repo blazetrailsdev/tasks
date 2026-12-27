@@ -54,7 +54,8 @@ the share. No single function dominates. The largest self times on main (round 2
 - `children`, 0.16%, and the xpath evaluator, 0.77% over all its functions.
 
 trails#11945 also adds HTML5 line tracking, which makes parsing up to 1.2x slower.
-The share with that PR has not been read on the rig.
+The share with that PR (merged as `337bf210a8`) has not been read on the rig, and
+the operator has not chosen another target. Start by reading main again.
 
 ## Acceptance criteria
 
