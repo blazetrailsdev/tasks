@@ -90,7 +90,12 @@ The stories sit in these package RFCs until they are moved: 0293-actionview (10)
 
 ### Order inside this RFC
 
-`precompiled-views-read-their-annotation-id-at-render` and `engine-packages-publish-compiled-views` change what a package ships; do the annotation first, so the published files are right the first time. `engine-views-resolve-source-not-dist` asks for one mapping from an engine's root to its compiled views, so settle that mapping before publishing more directories.
+`precompiled-views-read-their-annotation-id-at-render` and `engine-packages-publish-compiled-views` change what a package ships. The annotation goes first, so the published files are right the first time. `engine-views-resolve-source-not-dist` asks for one mapping from an engine's root to its compiled views, so that mapping is settled before more directories are published. The tarball test is part of `engine-packages-publish-compiled-views`, so it comes after both.
+
+### Edits to the story files
+
+- `tse-views-cannot-reference-app-constants`: its criterion asks for "an imported constant". If the operator chooses the autoloader (question 2), change that to a constant that the app autoloads.
+- `tag-builder-multi-word-element-casing`, `template-date-is-ruby-date-not-js-date`, `tse-views-reach-core-ext-predicates` and `prepare-callbacks-run-before-app-files-load`: record the operator's answers.
 
 ### Work in other RFCs
 
@@ -175,7 +180,7 @@ Starting an app runs the same steps as Rails, and only the needed ones.
 
 1. **Merge.** The finalizer assigns this RFC its number.
 2. **Ingest.** `tasks ingest` publishes the RFC to the shared database.
-3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so set it to the cluster named here in a follow-up PR.
+3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so step 5 sets it to the cluster named here.
 
    ```bash
    # templates
@@ -243,12 +248,19 @@ Starting an app runs the same steps as Rails, and only the needed ones.
    ```
 
 4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
-5. **Activate**: `tasks rfc-status <rfc> active`.
-6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+5. **Edit the story files**, in the same PR that sets `cluster:`. Workers read the story, not this README. Make every change under "Edits to the story files", and cut the finished work listed under "Partly done already" from those stories.
+6. **Set the dependencies.** The ready queue follows `deps`, not this text.
+
+   ```bash
+   tasks set-deps engine-packages-publish-compiled-views --add precompiled-views-read-their-annotation-id-at-render,engine-views-resolve-source-not-dist
+   ```
+
+7. **Activate**: `tasks rfc-status <rfc> active`.
+8. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
    - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
    - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
    - `rich-text-model-not-seated-when-actiontext-loads` is already `ready` and keeps that status.
-7. **Order of work.** Start with `templates`, beginning with the block order. In `packages-ship-and-load`, add the tarball test first and let it name the broken packages. The other clusters can run in parallel.
+9. **Order of work.** Past the dependencies above, this is a preference. Start with `templates`, beginning with the block order. In `packages-ship-and-load`, start with the two stories that `engine-packages-publish-compiled-views` depends on. The other clusters can run in parallel.
 
 This is the fourth of the five RFCs to activate, after "Testing an app".
 
@@ -270,7 +282,7 @@ This is the fourth of the five RFCs to activate, after "Testing an app".
    Blocks: `tse-views-cannot-reference-app-constants`.
 3. **How do templates reach `isPresent` and its siblings?** They can be names every template sees, or a helper module. Core extensions are not installed on native prototypes, and that ruling stays. Recommendation: a helper module, so an app's own name wins.
    Blocks: `tse-views-reach-core-ext-predicates`.
-4. **What do multi-word elements look like?** Recommendation: `tag.imgSlider()` renders `<img-slider>`, matching the rule already used for data keys.
+4. **What do multi-word elements look like?** SVG elements such as `linearGradient` and `foreignObject` are camelCase and must stay so. Recommendation: `tag.imgSlider()` renders `<img-slider>`, and a fixed list of SVG's camelCase elements passes through unchanged. The other option in the story is the computed key, `tag()["img-slider"]`.
    Blocks: `tag-builder-multi-word-element-casing`.
 5. **Can `to_prepare` run before the app's files load?** trails loads every file at boot, by an operator ruling. Rails runs the blocks before it loads anything. Recommendation: run them first, as Rails does, if the constants those blocks read can be loaded on their own. A short trial on `examples/devise-gallery`, where the story was found, answers that. If it cannot be done, the operator rules on it.
    Blocks: `prepare-callbacks-run-before-app-files-load`.

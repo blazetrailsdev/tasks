@@ -50,7 +50,7 @@ Every story below was read, and every claim was compared with trails `main` at `
 
 **Example apps work around the types (ran).** The apps under `examples/` contain 306 casts (`as any`, `as never` or `as unknown as`) in their `app`, `config`, `lib` and `test` directories. Two apps hold 297 of them: `chat` (the Campfire port, RFC 0262) with 239, and `electron-writebook` with 58.
 
-Tests hold 196 of the 306, many of them for mocks. The other 110 are in app code. Counted by hand, 21 of those exist for one reason: the code calls a model's scope or class method on a relation, such as `Current.user.rooms.directs()`. That is `relation-type-hides-model-class-methods`, the most valuable single story here. Its acceptance criteria cover only methods that return a relation. Some of the 21 return a record, such as `User.active().findByTransferId(…)`, so widen the story to every class method, as Rails does.
+Tests hold 196 of the 306, many of them for mocks. The other 110 are in app code. Counted by hand, 21 of those exist for one reason: the code calls a model's scope or class method on a relation, such as `Current.user.rooms.directs()`. That is `relation-type-hides-model-class-methods`, the most valuable single story here. Its acceptance criteria cover only methods that return a relation. Some of the 21 return a record, such as `User.active().findByTransferId(…)`, so the story is widened below.
 
 **Two example apps switch the check off (ran).** `chatter` and `twitter-clone` build with `--no-check`. The second one waits for Devise's generated views, which RFC 0385 tracks.
 
@@ -88,8 +88,13 @@ The stories sit in these package RFCs until they are moved: 0356-trails-tsc (15)
 
 A method that is declared as a property on `Base`, `ActionController::Base` or a mailer cannot be overridden with a method in a subclass (TS2425). `base-declared-members-overridable-as-methods`, `controller-default-url-options-overridable-as-a-method` and `controller-payload-hooks-overridable-as-methods` are three cases of it. Choose one shape and use it for all three.
 
+### Edits to the story files
+
+- `relation-type-hides-model-class-methods`: its criteria cover only static methods that return a relation. Widen them to every static method, as Rails does, with a type test for one that returns a record.
+
 ### Work in other RFCs
 
+- `story-pages-and-dashboard-render-through-instance-assigns` (RFC 0136, blocked) depends on `trails-tsc-views-strict-mode-types-helpers-and-locals-fed-views`. This RFC is the last to activate, so do that story early. It depends on nothing. See question 3.
 - `lsp-diagnostic-remap` (RFC 0035, draft) maps positions in the editor. `tse-view-diagnostics-map-to-tse-source` maps them on the command line. Both use `packages/trails-tsc/lib/remap.ts`, so the command-line story goes first and the editor reuses it.
 - `model-type-plugin-registers-gem-class-macros` (RFC 0385, draft) changes the same model walker as `trails-tsc-resolves-spread-skip-time-zone-conversion-lists`.
 - RFC 0136 is where most `trails-tsc` faults were found. trailmap can delete its own workarounds when it takes a trails release with these fixes. That is not part of this RFC.
@@ -170,7 +175,7 @@ The example apps type-check, and the generated API description matches the app.
 
 1. **Merge.** The finalizer assigns this RFC its number.
 2. **Ingest.** `tasks ingest` publishes the RFC to the shared database.
-3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so set it to the cluster named here in a follow-up PR.
+3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so step 5 sets it to the cluster named here.
 
    ```bash
    # views-and-trails-tsc
@@ -235,23 +240,30 @@ The example apps type-check, and the generated API description matches the app.
    ```
 
 4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
-5. **Activate**: `tasks rfc-status <rfc> active`.
-6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+5. **Edit the story files**, in the same PR that sets `cluster:`. Workers read the story, not this README. Make every change under "Edits to the story files", and cut the finished work listed under "Partly done already" from those stories.
+6. **Set the dependencies.** The ready queue follows `deps`, not this text.
+
+   ```bash
+   tasks set-deps lsp-diagnostic-remap --add tse-view-diagnostics-map-to-tse-source
+   ```
+
+7. **Activate**: `tasks rfc-status <rfc> active`.
+8. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
    - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
    - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
-7. **Order of work.** Do `actionmailer-action-class-methods-are-typed` first, because a story in "A new app works as generated" waits for it. Then settle the shape for overridable members, and do the rest in any order. The two example-app stories come last: they prove the others.
+9. **Order of work.** Past the dependencies above, this is a preference. Do `actionmailer-action-class-methods-are-typed` first, because a story in "A new app works as generated" waits for it. Then settle the shape for overridable members, and do the rest in any order. The two example-app stories come last: they prove the others.
 
 This is the last of the five RFCs to activate, after "Views and packaged engines".
 
 ## Verification
 
-| Measure                                                                                          | Now      | Target      |
-| ------------------------------------------------------------------------------------------------ | -------- | ----------- |
-| Example apps that build with `--no-check`, not counting twitter-clone (RFC 0385)                 | 1        | 0           |
-| Casts in example app code, `examples/*/{app,config,lib}` (`as any`, `as never`, `as unknown as`) | 110      | 89 or fewer |
-| Of those, casts for a scope or class method on a relation                                        | 21       | 0           |
-| Stories about a type that closed with a test for the valid and the invalid call                  | none yet | all of them |
-| Stories open                                                                                     | 38       | 0           |
+| Measure                                                                                                                                                                   | Now      | Target      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| Example apps that build with `--no-check`, not counting twitter-clone (RFC 0385)                                                                                          | 1        | 0           |
+| Casts in example app code (`git grep -ohE "as (any\|never\|unknown as)" -- ':(glob)examples/*/app/**' ':(glob)examples/*/config/**' ':(glob)examples/*/lib/**' \| wc -l`) | 110      | 89 or fewer |
+| Of those, casts for a scope or class method on a relation                                                                                                                 | 21       | 0           |
+| Stories about a type that closed with a test for the valid and the invalid call                                                                                           | none yet | all of them |
+| Stories open                                                                                                                                                              | 38       | 0           |
 
 `pnpm examples:typecheck` runs in CI already and must stay green throughout.
 
@@ -261,6 +273,8 @@ This is the last of the five RFCs to activate, after "Views and packaged engines
    Blocks: `base-declared-members-overridable-as-methods`, `controller-default-url-options-overridable-as-a-method` and `controller-payload-hooks-overridable-as-methods`.
 2. **Should the mailer story move to "A new app works as generated"?** Recommendation: yes; the same question is open there.
    Blocks: nothing here. If it stays, do it first.
+3. **Should `trails-tsc-views-strict-mode-types-helpers-and-locals-fed-views` go into an earlier RFC?** One trailmap story waits for it. Recommendation: no. That story tidies two pages that work today, so doing this one early in this RFC is enough.
+   Blocks: nothing here.
 
 ## Changelog
 

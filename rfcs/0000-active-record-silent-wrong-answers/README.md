@@ -84,6 +84,11 @@ For a relation built on a cold schema, the operator ruled on 2026-12-27 that the
 
 `relation-with-no-columns-compiles-an-empty-select`: a plain relation over a missing table now selects `"table".*` (ran). The arm for `ignoredColumns` is left.
 
+### Edits to the story files
+
+- `decimal-cast-of-a-binary-string-recurses-forever`: say that the cast raises a `TypeError`. It does not recurse.
+- `record-constructor-cannot-run-async-attribute-writer` and `connects-to-is-synchronous-and-callable-from-a-class-body`: record the operator's answers to the open questions.
+
 ### Work in other RFCs
 
 - `hub-and-stats-connect-through-connects-to` (RFC 0136, ready) waits for `connects-to-is-synchronous-and-callable-from-a-class-body`. It is the first real user of the fix, so its two classes are a good test case.
@@ -153,7 +158,7 @@ Every query, migration and reload reaches the database it names.
 
 1. **Merge.** The finalizer assigns this RFC its number.
 2. **Ingest.** `tasks ingest` publishes the RFC to the shared database.
-3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so set it to the cluster named here in a follow-up PR.
+3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so step 5 sets it to the cluster named here.
 
    ```bash
    # queries-and-writes
@@ -207,11 +212,19 @@ Every query, migration and reload reaches the database it names.
    ```
 
 4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
-5. **Activate**: `tasks rfc-status <rfc> active`.
-6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+5. **Edit the story files**, in the same PR that sets `cluster:`. Workers read the story, not this README. Make every change under "Edits to the story files", and cut the finished work listed under "Partly done already" from those stories.
+6. **Set the dependencies.** The ready queue follows `deps`, not this text.
+
+   ```bash
+   tasks set-deps migration-context-rollback-ignores-the-abstract-class-connection --add connects-to-is-synchronous-and-callable-from-a-class-body
+   tasks set-deps dev-reload-drops-established-connection-of-abstract-class --add connects-to-is-synchronous-and-callable-from-a-class-body
+   ```
+
+7. **Activate**: `tasks rfc-status <rfc> active`.
+8. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
    - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
    - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
-7. **Order of work.** Start with `queries-and-writes`, because those faults damage data. In `second-databases`, do `connects-to-is-synchronous…` first, since it may change the shape of the reload and rollback fixes. The other two clusters can run at any time.
+9. **Order of work.** Past the dependencies above, this is a preference. Start with `queries-and-writes`, because those faults damage data. In `second-databases`, do `connects-to-is-synchronous…` first, since it may change the shape of the reload and rollback fixes. The other two clusters can run at any time.
 
 `serializable-attributes-drops-module-owned-method-names` is already `ready` and keeps that status.
 

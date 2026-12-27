@@ -22,6 +22,7 @@ related-rfcs:
   - "0357-trailties"
   - "0299-activesupport"
   - "0061-ci-failures"
+  - "0136-trailmap"
   - "0206-minitest-port-and-assertions-to-expect"
   - "0284-npm-dependency-upgrades"
   - "0403-agent-dev-loop-round-2"
@@ -78,13 +79,20 @@ The stories sit in these package RFCs until they are moved: 0357-trailties (8), 
 
 ### Duplicate pair
 
-`action-mailer-integration-test-hook-loads-test-helper` and `action-mailer-railtie-integration-test-guard-converges` describe the same `if` in `packages/trailties/lib/trailties/action-mailer.ts`. One PR should close both. Active Job had the same `if` and no longer does, which shows the fix.
+`action-mailer-integration-test-hook-loads-test-helper` and `action-mailer-railtie-integration-test-guard-converges` describe the same `if` in `packages/trailties/lib/trailties/action-mailer.ts`. One PR should close both. Active Job had the same `if` and no longer does, which shows the fix. Keep the second story in draft, so that nobody claims it alone.
 
 `converge-integration-test-helper-loads-to-one-site` (RFC 0357, blocked) asks for more: one place that loads all the test helpers. It waits for an operator ruling. Dropping the `if` does not need that ruling and does not get in its way.
+
+### Edits to the story files
+
+- `assertion-messages-render-values-through-mu-pp`: limit it to the assertions that RFC 0206 keeps, if the operator agrees with question 3.
+- `unawaited-redirect-to-falls-through-to-implicit-render` and the two per-worker database stories: record the operator's answers to questions 1 and 2.
 
 ### Work in other RFCs
 
 - **RFC 0206 (draft)** replaces the Minitest helpers with Vitest's `expect` and deletes them from `packages/activesupport/lib/testing/assertions.ts`. The five eager messages listed above are all in helpers it deletes. It also adds matchers to `packages/vitest-matchers/lib/index.ts`, the file both `toBeEmpty` stories change. See question 3.
+- `read-story-fixtures-through-accessors` (RFC 0136, ready) depends on `autorun-test-context-augments-vitest-runner`. That story is 30 LOC and depends on nothing, so do it first.
+- `trailties-lanes-slower-after-vitest-5` (RFC 0061, blocked) depends on `mountable-engine-loads-twice-when-the-framework-is-external`. It is about slow CI, not a failure, so it can wait for this RFC. Do that one second.
 - `autorun-seats-bodies-with-settestfn-once-vitest-fixes-it` (RFC 0284, blocked) and `autorun-runs-setup-and-teardown-method-lists` (RFC 0206, draft) change `testing/autorun.ts`, as two stories here do.
 
 ### `parallel-tests` (6)
@@ -139,7 +147,7 @@ A wrong value fails the test, with a message that shows it.
 
 1. **Merge.** The finalizer assigns this RFC its number.
 2. **Ingest.** `tasks ingest` publishes the RFC to the shared database.
-3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so set it to the cluster named here in a follow-up PR.
+3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so step 5 sets it to the cluster named here.
 
    ```bash
    # parallel-tests
@@ -180,11 +188,13 @@ A wrong value fails the test, with a message that shows it.
    ```
 
 4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
-5. **Activate**: `tasks rfc-status <rfc> active`.
-6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+5. **Edit the story files**, in the same PR that sets `cluster:`. Workers read the story, not this README. Make every change under "Edits to the story files", and cut the finished work listed under "Partly done already" from those stories.
+6. **Set the dependencies.** No story here has to wait for another.
+7. **Activate**: `tasks rfc-status <rfc> active`.
+8. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
    - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
    - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
-7. **Order of work.** Start with `assertions-tell-the-truth`. Fixing `toBeEmpty` can turn existing trails tests red; fix what those tests reveal, or file it, before going on. Then do the other two clusters in parallel.
+9. **Order of work.** Past the dependencies above, this is a preference. Start with `assertions-tell-the-truth`. Fixing `toBeEmpty` can turn existing trails tests red; fix what those tests reveal, or file it, before going on. Then do the other two clusters in parallel.
 
 This is the third of the five RFCs to activate, after "Active Record: silent wrong answers and second databases".
 

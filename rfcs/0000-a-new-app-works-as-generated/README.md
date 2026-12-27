@@ -82,8 +82,15 @@ These stories stay in the RFC with less work than their text suggests:
 ### Overlapping pairs
 
 - `app-generator-omits-blazetrails-pg-optional-peer` and `app-generator-omits-blazetrails-mysql2-optional-peer` change the same function. Do them in one PR.
-- `authentication-concern-session-bracket-access` already asks for `rootUrl()`, which is all of `authentication-generator-after-authentication-url-root-url`.
-- No story names the cast on `Current.session` in `authentication.ts.tt`. Remove it in `authentication-generator-templates-fail-at-runtime`, which already changes `Current`.
+- `authentication-concern-session-bracket-access` already asks for `rootUrl()`, which is almost all of `authentication-generator-after-authentication-url-root-url`. One PR closes both.
+
+Keep the second story of each pair in draft, so that nobody claims it alone.
+
+### Edits to the story files
+
+- `generated-mailer-templates-call-actions-without-a-cast`: its criteria name three templates. Add the fourth, `packages/trailties/lib/generators/test-unit/mailer/templates/functional_test.ts.tt`, which has the same cast.
+- `authentication-generator-templates-fail-at-runtime`: add a criterion to remove the cast on `Current.session` in `authentication.ts.tt`. No story names it today.
+- `authentication-concern-session-bracket-access`: add the `rootUrl` entry in the strict type-check test, the one part that only the other story of the pair asks for.
 
 ### Work in other RFCs
 
@@ -165,7 +172,7 @@ Generator names, errors and plugin output.
 
 1. **Merge.** The finalizer assigns this RFC its number.
 2. **Ingest.** `tasks ingest` publishes the RFC to the shared database.
-3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so set it to the cluster named here in a follow-up PR.
+3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so step 5 sets it to the cluster named here.
 
    ```bash
    # database-and-storage-config
@@ -230,11 +237,13 @@ Generator names, errors and plugin output.
    ```
 
 4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
-5. **Activate**: `tasks rfc-status <rfc> active`.
-6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+5. **Edit the story files**, in the same PR that sets `cluster:`. Workers read the story, not this README. Make every change under "Edits to the story files", and cut the finished work listed under "Partly done already" from those stories.
+6. **Set the dependencies.** None to add: `generated-mailer-templates-call-actions-without-a-cast` already depends on `actionmailer-action-class-methods-are-typed`, and no other story here has to wait.
+7. **Activate**: `tasks rfc-status <rfc> active`.
+8. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
    - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
    - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
-7. **Order of work.** Start with `database-and-storage-config`, then the two smoke-test stories in `commands-and-ci`, so later fixes are held by CI. The other clusters can run in parallel.
+9. **Order of work.** Past the dependencies above, this is a preference. Start with `database-and-storage-config`, then the two smoke-test stories in `commands-and-ci`, so later fixes are held by CI. The other clusters can run in parallel.
 
 This is the first of the five RFCs to activate. The other four are "Active Record: silent wrong answers and second databases", "Testing an app", "Views and packaged engines" and "Type-checking an app needs no casts".
 
