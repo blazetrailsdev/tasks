@@ -42,8 +42,12 @@ a key finder block (`:130-141`).
 - [ ] An unknown `kid` calls the async loader again with `invalidate` and `kidNotFound`,
       and a key found by that second call is used.
 - [ ] The promise rejects, with the class and message the synchronous path raises, for a
-      bad signature, an unknown `kid` after both calls, an empty key set, a disallowed
-      `alg`, and a failed `iss`, `aud`, `exp`, `nbf` or required claim.
+      bad signature, an unknown `kid` after both calls, an empty key set, and
+      a failed `iss`, `aud`, `exp`, `nbf` or required claim.
+- [ ] A disallowed `alg`, a malformed token or a token with no `kid` raises before the
+      loader is called, so synchronously: `Decode` checks these first, as ruby-jwt does
+      (`verify_algo` before `set_key` in `vendor/ruby-jwt/v3.3.1/lib/jwt/decode.rb`), and
+      only a call tells whether a loader is async.
 - [ ] A rejected loader rejects the decode with the loader's own error.
 - [ ] No path returns or resolves with claims before the signature and claims are
       checked.
