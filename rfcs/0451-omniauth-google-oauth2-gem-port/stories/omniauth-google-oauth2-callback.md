@@ -42,8 +42,10 @@ drops a caller's ID token, which is what the gem does with one it cannot verify.
       are checked with `jwtLeeway`. A token missing `iss`, `aud`, `exp` or `sub` is
       rejected.
 - [ ] `skipJwt` leaves `extra.idInfo` out.
-- [ ] **Hosted domain.** `hd` works as a string, an array, a function and `*`. A user
-      whose domain does not match, or who has none, fails the sign-in.
+- [ ] **Hosted domain.** `hd` works as a string, an array, a function and `*`. For a
+      string, an array or a function, a user whose domain does not match, or who has
+      none, fails the sign-in. For `*`, every user passes, one with no domain included,
+      as in the gem's `verify_hd` (`:466-477`).
 - [ ] A callback with no usable credential, a JSON body that is not an object, or a body
       that does not parse fails with `invalid-credentials`. The logged parse error is one
       line of bounded length.
