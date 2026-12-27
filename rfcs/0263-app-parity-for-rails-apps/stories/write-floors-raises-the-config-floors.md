@@ -1,6 +1,6 @@
 ---
 title: "write-floors-raises-the-config-floors"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 110
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11929
+claim: "2026-12-27T10:18:29Z"
+assignee: "write-floors-raises-the-config-floors"
 blocked-by: null
 closed-reason: null
 ---

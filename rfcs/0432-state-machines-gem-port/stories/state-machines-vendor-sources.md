@@ -1,6 +1,6 @@
 ---
 title: "Vendor the state_machines gems"
-status: claimed
+status: ready
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-setup
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-12-27T04:38:31Z"
-assignee: "state-machines-model-type-generator"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

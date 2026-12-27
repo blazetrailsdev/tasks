@@ -1,7 +1,7 @@
 ---
 title: "Schema level reads migrations_paths and schema_dump from config/database.yml"
-status: ready
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: ["app-parity"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11930
+claim: "2026-12-27T10:38:27Z"
+assignee: "app-migration-schema-reads-database-yml"
 blocked-by: null
 closed-reason: null
 ---
