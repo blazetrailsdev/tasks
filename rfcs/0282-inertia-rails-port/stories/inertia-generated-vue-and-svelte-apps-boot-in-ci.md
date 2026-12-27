@@ -1,6 +1,6 @@
 ---
 title: "CI boots the Vue and Svelte apps the Inertia generators make"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: null

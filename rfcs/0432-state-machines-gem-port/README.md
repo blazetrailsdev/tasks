@@ -1,9 +1,9 @@
 ---
 rfc: "0432-state-machines-gem-port"
 title: "@blazetrails/state-machines: port the state_machines gems (core, ActiveModel, ActiveRecord, audit trail, matchers, Graphviz)"
-status: active
+status: closed
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - state-machines

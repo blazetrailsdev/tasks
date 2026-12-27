@@ -1,6 +1,6 @@
 ---
 title: "Close out parity and document the packages"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-close

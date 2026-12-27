@@ -1,6 +1,6 @@
 ---
 title: "CI boots an app made by the Inertia generators"
-status: claimed
+status: done
 updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11953
 claim: "2026-12-27T18:38:33Z"
 assignee: "inertia-generated-app-boots-in-ci"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Journal.attributeSet unwraps a ReindexedAttributeSet"
-status: draft
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0439-state-machines"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11941
 claim: null
 assignee: null
 blocked-by: null

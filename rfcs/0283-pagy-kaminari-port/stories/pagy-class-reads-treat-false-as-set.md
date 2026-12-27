@@ -1,6 +1,6 @@
 ---
 title: "pagy-class-reads-treat-false-as-set"
-status: claimed
+status: done
 updated: 2026-12-27
 rfc: "0283-pagy-kaminari-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11952
 claim: "2026-12-27T18:59:13Z"
 assignee: "pagy-class-reads-treat-false-as-set"
 blocked-by: null

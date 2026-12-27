@@ -1,7 +1,7 @@
 ---
 title: "trails-parity gem init: start a gem port as a package with parity config and stubs"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]
@@ -9,9 +9,9 @@ deps: [app-migration-gem-port-order, port-scaffold, package-parity-config-owns-m
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11955
+claim: "2026-12-27T19:18:57Z"
+assignee: "app-migration-gem-port-init"
 blocked-by: null
 closed-reason: null
 ---

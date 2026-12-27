@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types a state machine reopened from a superclass in another file"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: null

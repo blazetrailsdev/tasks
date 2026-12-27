@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: list the unlocks controller on the two-factor page"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 5
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11956
+claim: "2026-12-27T19:38:39Z"
+assignee: "two-factor-page-lists-the-unlocks-controller"
 blocked-by: null
 closed-reason: null
 ---

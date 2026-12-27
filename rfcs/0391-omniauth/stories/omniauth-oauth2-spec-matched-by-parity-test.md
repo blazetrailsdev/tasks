@@ -1,6 +1,6 @@
 ---
 title: "omniauth-oauth2-spec-matched-by-parity-test"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0391-omniauth"
 cluster: null
