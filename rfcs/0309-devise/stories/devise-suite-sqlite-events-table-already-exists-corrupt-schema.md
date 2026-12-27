@@ -49,6 +49,12 @@ message, `SQLITE_CORRUPT` code, `Object.totalChanges` frame and SIGABRT: 71 erro
 tests that ran passed. So the cause is not specific to the devise setup. The file passed in one
 local run on the same commit (e46e6c77f1), 7 of 7.
 
+Third sighting, 2026-12-27, on trails PR 11925 (`jwt` and the `omniauth-google-oauth2` port), job
+"Active Record SQLite Tests (2)",
+<https://github.com/blazetrailsdev/trails/actions/runs/52059796952/job/160970397114> (attempt 1).
+`packages/geared-pagination/test/order.test.ts` failed as a suite with the same message, code and
+`Object.totalChanges` frame: 89 unhandled errors, and all 1511 tests that ran passed.
+
 ## Acceptance criteria
 
 - The database file that was corrupt, and what wrote to it, are identified and stated in the PR body.
