@@ -49,6 +49,7 @@ restored the parity cache from the last commit on main (`Cache hit for restore-k
 | 51987369022 | after  | `pagy`                                              | 135 s | 24 s                |
 | 51972672929 | after  | `rack-attack`                                       | 130 s | 24 s                |
 | 51993774670 | after  | `jwt` and six more                                  | 253 s | 163 s, 23 s a unit  |
+| 52009131952 | after  | `pagy`                                              | 129 s | 27 s                |
 | 51682107710 | before | `paper-trail`                                       | 127 s | 23 s                |
 | 51683032142 | before | `paper-trail`                                       | 120 s | 22 s                |
 | 51126263102 | before | `dotenv`                                            | 102 s | 14 s                |
@@ -61,3 +62,8 @@ restored the parity cache from the last commit on main (`Cache hit for restore-k
 What is left is one successful scoped run of `paper-trail`, `dotenv`, `solid-queue` or `letter-opener`.
 In the runs after, `dead-ports` (9 to 10 s) and `legacy` (5 to 8 s, the whole repository, once per unit) are
 among the slowest gates of a small unit.
+
+Read again up to 2026-12-27 00:01 UTC: still no unit has a comparable run on both sides. The newest scoped runs since are
+`pagy` (52009131952, above) and `browser-runtime website` (52019207908, 91 s, 1 s in the step). The one earlier
+run of `pagy`, trails#11363 with `orm-adapter` on 2026-12-11 (48871385614: 154 s, 55 s; 48871362824: 137 s,
+52 s), covers two units and predates the job's parity cache, so it is not the same cache state.
