@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: two-factor sign-in"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground
@@ -14,7 +14,7 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#11931
 claim: "2026-12-27T10:58:22Z"
 assignee: "devise-gallery-two-factor"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Promote arity mismatches from advisory to an only-shrink ratchet"
-status: ready
-updated: 2026-08-28
+status: claimed
+updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 packages: [scripts]
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 350
 priority: 7
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T11:58:25Z"
+assignee: "promote-arity-mismatches-to-ratchet"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Read a database written by the Ruby gems"
-status: ready
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-close
 packages: ["state-machines-audit-trail"]
@@ -9,9 +9,9 @@ deps: ["state-machines-activerecord-integer-columns", "state-machines-audit-trai
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11932
+claim: "2026-12-27T11:38:26Z"
+assignee: "state-machines-ruby-written-fixture"
 blocked-by: null
 closed-reason: null
 ---
