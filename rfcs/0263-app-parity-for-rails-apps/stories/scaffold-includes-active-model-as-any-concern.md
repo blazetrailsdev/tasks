@@ -5,7 +5,8 @@ updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
 packages: []
-deps: []
+deps:
+  - model-is-an-includable-concern
 deps-rfc: []
 est-loc: 30
 priority: null
