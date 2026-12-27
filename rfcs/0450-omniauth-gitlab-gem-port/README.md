@@ -1,9 +1,9 @@
 ---
 rfc: "0450-omniauth-gitlab-gem-port"
 title: "@blazetrails/omniauth-gitlab: port the GitLab sign-in strategy, for gitlab.com and self-hosted servers"
-status: draft
+status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - omniauth-gitlab
