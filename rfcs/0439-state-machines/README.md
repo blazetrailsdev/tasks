@@ -7,6 +7,7 @@ updated: 2026-12-25
 owner: "@deanmarano"
 packages:
   - "state-machines"
+  - "state-machines-graphviz"
 clusters:
   - "packages"
 ---
