@@ -1,6 +1,6 @@
 ---
 title: "pagy: maxPages and limit option reads treat a stored false as set"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0283-pagy-kaminari-port"
 cluster: null

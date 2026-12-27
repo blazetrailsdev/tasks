@@ -1,7 +1,7 @@
 ---
 title: "Port writebook's eight remaining view templates"
-status: ready
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11934
+claim: "2026-12-27T12:18:45Z"
+assignee: "app-migration-tests-level-rspec"
 blocked-by: null
 closed-reason: null
 ---

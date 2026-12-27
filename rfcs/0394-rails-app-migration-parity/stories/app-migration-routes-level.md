@@ -1,6 +1,6 @@
 ---
 title: "Routes level: rails routes against the trails route set"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels

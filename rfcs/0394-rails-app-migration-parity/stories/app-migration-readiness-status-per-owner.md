@@ -1,6 +1,6 @@
 ---
 title: "app-migration-readiness-status-per-owner"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null

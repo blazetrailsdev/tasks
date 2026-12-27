@@ -1,6 +1,6 @@
 ---
 title: "Vendor the state_machines gems"
-status: ready
+status: done
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-setup
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11915
+claim: "2026-12-27T12:38:23Z"
+assignee: "state-machines-vendor-sources"
 blocked-by: null
 closed-reason: null
 ---

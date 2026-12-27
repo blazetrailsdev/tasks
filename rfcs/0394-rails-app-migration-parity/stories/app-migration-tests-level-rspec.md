@@ -1,7 +1,7 @@
 ---
 title: "Tests level: Minitest and RSpec extraction"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
@@ -9,9 +9,9 @@ deps: [app-migration-level-taxonomy-and-report]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11934
+claim: "2026-12-27T12:18:45Z"
+assignee: "app-migration-tests-level-rspec"
 blocked-by: null
 closed-reason: null
 ---

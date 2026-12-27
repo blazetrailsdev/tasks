@@ -1,6 +1,6 @@
 ---
 title: "state_machines-graphviz: Graph, Renderer and the draw task"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools

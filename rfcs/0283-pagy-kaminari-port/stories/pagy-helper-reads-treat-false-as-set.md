@@ -1,6 +1,6 @@
 ---
 title: "pagy-helper-reads-treat-false-as-set"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0283-pagy-kaminari-port"
 cluster: null

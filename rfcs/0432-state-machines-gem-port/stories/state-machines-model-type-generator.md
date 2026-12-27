@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc writes the state machine types for a model"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activerecord

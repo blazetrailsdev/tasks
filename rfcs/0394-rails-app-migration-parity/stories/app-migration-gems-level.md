@@ -1,6 +1,6 @@
 ---
 title: "Gems level: classify Gemfile.lock against packages and the unported-files register"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
