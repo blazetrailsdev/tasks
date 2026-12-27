@@ -1,6 +1,6 @@
 ---
 title: "Readiness resolves associations, columns, route helpers and local variables"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11913
 claim: "2026-12-27T00:38:40Z"
 assignee: "app-migration-port-order-planner"
 blocked-by: null

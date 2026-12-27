@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: sign in with OmniAuth's developer strategy"
-status: ready
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth", "omniauth-rails-csrf-protection"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T01:38:27Z"
+assignee: "devise-gallery-demo-lock-lookup-under-demo"
 blocked-by: null
 closed-reason: null
 ---

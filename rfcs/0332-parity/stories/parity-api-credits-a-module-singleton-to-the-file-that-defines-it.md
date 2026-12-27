@@ -1,6 +1,6 @@
 ---
 title: "parity:api credits a module singleton to the file that defines it"
-status: draft
+status: in-progress
 updated: 2026-12-27
 rfc: "0332-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11914
+claim: "2026-12-27T01:16:08Z"
+assignee: "parity-api-credits-a-module-singleton-to-the-file-that-defines-it"
 blocked-by: null
 closed-reason: null
 ---
