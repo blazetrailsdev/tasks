@@ -31,3 +31,4 @@ That is internal and may keep its form.
 - [ ] `Symbol.for("a")` dumps as `TYPE_SYMBOL`, a repeat as `TYPE_SYMLINK`, and both load as the same JS symbol.
 - [ ] A payload written before this change that holds a Symbol still loads. The PR body says what a reader now gets.
 - [ ] Byte equality with MRI for a plain object stays out of scope, as ruled earlier.
+- [ ] Every `lib` caller that dumps a colon-spelled Symbol is found and passes a JS symbol. The PR body lists them, and says what an app that does the same must change.

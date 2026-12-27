@@ -34,3 +34,5 @@ characters to pack to different bytes. This story makes that possible.
 - [ ] `writeSymbol` takes a JS symbol. The `writeString` workaround in `write_ipaddr` is removed if Rails' line is `write`.
 - [ ] Unpacking ext type 0 answers a JS symbol.
 - [ ] `packages/msgpack/CLAUDE.md`'s colon section has no remaining exception.
+- [ ] Every `lib` caller that packs a colon-spelled Symbol is found and passes a JS symbol. The PR body lists them, and says what an app that does the same must change.
+- [ ] A cache entry or signed message written before this change that holds ext type 0 still unpacks. The PR body says what a reader now gets, including for text the old code packed as a Symbol.

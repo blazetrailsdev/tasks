@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-27
 rfc: "0000-ruby-symbols-in-data-positions"
 cluster: builder
-packages: ["builder"]
+packages: ["builder", "actionview"]
 deps: []
 deps-rfc: []
 est-loc: 250
@@ -26,7 +26,8 @@ with a colon takes the Symbol arm. For `xml.title(":hi there")` Ruby answers
 `<title>:hi there</title>` and trails answers `<title:hi there/>`.
 
 ActionView's `AtomFeedBuilder` (`packages/actionview/lib/helpers/atom-feed-helper.ts`) goes through the
-same code. It has no dependencies, so it can ship before the rest of the RFC. The trailmap audit
+same code. It ships before the rest of the RFC, so its PR also adds the data-position rule to
+CLAUDE.md, which today forbids a JS `Symbol` for a Ruby one. The trailmap audit
 `js-symbols-strategy` has more cases to test.
 
 ## Acceptance criteria
@@ -36,6 +37,7 @@ same code. It has no dependencies, so it can ship before the rest of the RFC. Th
 - [ ] A trails test pins an atom feed entry whose title starts with a colon.
 - [ ] `markupbuilder.test.ts` spells Ruby's Symbols as `Symbol.for("RDF")`; test names and expected output do not change.
 - [ ] `_method_missing`'s tag name and the `quote:` option are code-only positions and keep their spelling.
+- [ ] CLAUDE.md, "A Ruby Symbol is a JS string, never a JS `Symbol`", states the three positions of the RFC's Design section, with one example each.
 
 ## Definition of done
 

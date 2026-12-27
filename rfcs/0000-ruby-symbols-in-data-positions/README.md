@@ -16,14 +16,19 @@ packages:
   - builder
   - hashie
   - i18n
+  - inertia
   - lograge
+  - mail
   - msgpack
   - oauth2
+  - pagy
   - paper-trail
   - parity
   - ruby-compat
   - solid-queue
   - trails-i18n
+  - trailties
+  - vitest-matchers
 clusters:
   - builder
   - rule-and-tooling
@@ -35,6 +40,7 @@ related-rfcs:
   - "0082-ruby-ts-idiom-conversion-classes"
   - "0149-bare-keyed-option-hashes"
   - "0195-msgpack-differential-parity-rig"
+  - "0295-activemodel"
   - "0316-i18n"
 ---
 
@@ -50,8 +56,8 @@ from a String. That is safe for a literal in source code. It is unsafe for text 
 data, a string is always a Ruby String, and a Ruby Symbol is `Symbol.for("name")`. Names, option keys
 and code-only positions do not change.
 
-The work is 17 stories, about 6,450 estimated lines. The first fixes Builder and
-depends on nothing.
+The work is 16 stories, about 6,320 estimated lines. The first fixes Builder
+and carries the CLAUDE.md rule.
 
 ## Motivation
 
@@ -106,25 +112,27 @@ Rules for a data position:
 | Story                                                | Cluster          | Est. lines |
 | ---------------------------------------------------- | ---------------- | ---------: |
 | `builder-colon-text-is-a-string`                     | builder          |        250 |
-| `data-symbol-rule-in-claude-md`                      | rule-and-tooling |        150 |
+| `data-symbol-rule-in-claude-md`                      | rule-and-tooling |        120 |
 | `ruby-compat-core-answers-a-js-symbol`               | ruby-compat-core |        450 |
 | `psych-tells-a-symbol-from-colon-text`               | serializers      |        650 |
 | `marshal-tells-a-symbol-from-colon-text`             | serializers      |        250 |
 | `active-job-arguments-tell-a-symbol-from-colon-text` | serializers      |        400 |
 | `msgpack-tells-a-symbol-from-colon-text`             | serializers      |        400 |
 | `hash-key-conversion-keeps-a-leading-colon`          | values           |        600 |
-| `numeric-casts-read-colon-text-as-a-string`          | values           |        150 |
 | `to-xml-types-only-a-real-symbol`                    | values           |        250 |
 | `i18n-translation-values-tell-a-link-from-text`      | values           |        600 |
 | `url-arguments-read-colon-text-as-a-path`            | values           |        450 |
 | `gem-ports-tell-a-symbol-from-colon-text`            | values           |        600 |
 | `audit-remaining-colon-tests-for-request-data`       | close            |        150 |
-| `shared-dispatchers-stop-reading-the-colon`          | close            |        500 |
+| `shared-dispatchers-stop-reading-the-colon`          | close            |        550 |
 | `parity-comparers-accept-a-js-symbol`                | rule-and-tooling |        300 |
 | `lint-no-colon-test-in-data-positions`               | rule-and-tooling |        300 |
 
-Interpolated I18n values are already filed as `i18n-interpolation-keeps-a-leading-colon-in-data`
-(RFC 0316) and are not filed again here.
+Two rows of the Motivation table are already filed elsewhere, and are not filed again here. Both are deps
+of `shared-dispatchers-stop-reading-the-colon`, so this RFC cannot finish without them:
+
+- `i18n-interpolation-keeps-a-leading-colon-in-data` (RFC 0316)
+- `numeric-casts-read-colon-prefixed-input-as-a-symbol` (RFC 0295)
 
 ## Non-goals
 
@@ -155,7 +163,7 @@ Interpolated I18n values are already filed as `i18n-interpolation-keeps-a-leadin
 2. `data-symbol-rule-in-claude-md`, then `ruby-compat-core-answers-a-js-symbol` and `parity-comparers-accept-a-js-symbol`.
 3. The serializers: `psych-tells-a-symbol-from-colon-text`, `marshal-tells-a-symbol-from-colon-text`,
    `active-job-arguments-tell-a-symbol-from-colon-text`, `msgpack-tells-a-symbol-from-colon-text`.
-4. The values: `hash-key-conversion-keeps-a-leading-colon`, `numeric-casts-read-colon-text-as-a-string`,
+4. The values: `hash-key-conversion-keeps-a-leading-colon`, `numeric-casts-read-colon-prefixed-input-as-a-symbol` (RFC 0295),
    `to-xml-types-only-a-real-symbol`, `i18n-translation-values-tell-a-link-from-text`,
    `url-arguments-read-colon-text-as-a-path`, `gem-ports-tell-a-symbol-from-colon-text`.
 5. `audit-remaining-colon-tests-for-request-data`, `shared-dispatchers-stop-reading-the-colon`, then

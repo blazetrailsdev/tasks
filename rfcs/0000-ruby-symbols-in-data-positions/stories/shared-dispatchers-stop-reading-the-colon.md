@@ -12,14 +12,16 @@ deps:
     "active-job-arguments-tell-a-symbol-from-colon-text",
     "msgpack-tells-a-symbol-from-colon-text",
     "hash-key-conversion-keeps-a-leading-colon",
-    "numeric-casts-read-colon-text-as-a-string",
+    "numeric-casts-read-colon-prefixed-input-as-a-symbol",
+    "i18n-interpolation-keeps-a-leading-colon-in-data",
+    "audit-remaining-colon-tests-for-request-data",
     "to-xml-types-only-a-real-symbol",
     "i18n-translation-values-tell-a-link-from-text",
     "url-arguments-read-colon-text-as-a-path",
     "gem-ports-tell-a-symbol-from-colon-text",
   ]
 deps-rfc: []
-est-loc: 500
+est-loc: 550
 priority: null
 pr: null
 claim: null
@@ -43,3 +45,4 @@ callers that rely on it must test `isSymbol` themselves, such as
 - [ ] `rbObjIsKindOf(":x", rbCString)` is true and `rbObjIsKindOf(":x", rbCSymbol)` is false.
 - [ ] `toS` answers a string unchanged. Its callers (322 lines call a `toS(` in `lib`) are checked, and each that holds a code-only Symbol calls `symbolToS`.
 - [ ] `symbol.ts`'s JSDoc says that `isSymbol` is for code-only positions.
+- [ ] `toI(":5")` is `0` and `toF(":5")` is `0.0` (`packages/ruby-compat/lib/numeric.ts:177,202`). A JS symbol raises MRI's `NoMethodError`, and `numeric.ts:688` keeps MRI's coercion message for both.

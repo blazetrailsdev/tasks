@@ -35,6 +35,7 @@ them can receive user input:
 - [ ] Every one of the 273 lines is listed as code-only, or as data with a story.
 - [ ] `order`, `reorder`, `pluck` and `select` are tested with text that starts with a colon and holds quote characters, on each adapter's quoting, and the result is stated.
 - [ ] Each fault found is filed as its own story in this RFC with its Rails `file:line`.
+- [ ] Each story filed is added with `tasks set-deps --add` to `lint-no-colon-test-in-data-positions`, and to `shared-dispatchers-stop-reading-the-colon` where it touches a shared function.
 
 ## Definition of done
 

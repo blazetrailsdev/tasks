@@ -4,7 +4,20 @@ status: draft
 updated: 2026-12-27
 rfc: "0000-ruby-symbols-in-data-positions"
 cluster: serializers
-packages: ["ruby-compat", "activerecord", "activesupport", "i18n", "solid-queue", "paper-trail"]
+packages:
+  [
+    "ruby-compat",
+    "activerecord",
+    "activesupport",
+    "i18n",
+    "solid-queue",
+    "paper-trail",
+    "mail",
+    "pagy",
+    "inertia",
+    "trailties",
+    "vitest-matchers",
+  ]
 deps: ["ruby-compat-core-answers-a-js-symbol"]
 deps-rfc: []
 est-loc: 650
@@ -42,3 +55,4 @@ callers that strip a colon must read a symbol, such as
 - [ ] `permittedSymbols` takes JS symbols.
 - [ ] Every load caller listed above is read, and changed where it tests or strips a colon.
 - [ ] `symbolizeNames: true` output keeps its current key spelling (RFC 0149), so locale files load unchanged.
+- [ ] Every `lib` caller that dumps a colon-spelled Symbol is found and passes a JS symbol. The PR body lists them, and says what an app that does the same must change.

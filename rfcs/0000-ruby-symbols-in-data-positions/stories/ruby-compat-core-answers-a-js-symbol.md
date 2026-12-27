@@ -33,6 +33,7 @@ The change is additive. The colon form keeps working until
 - [ ] Sorting Symbols compares names; comparing a Symbol with a String raises as MRI does.
 - [ ] A trails brand (`Symbol.for("@blazetrails/...")`) and a well-known symbol are never read as a Ruby Symbol by a caller that walks keys.
 - [ ] Each expected value is checked against `ruby` 3.3.11 and cites its `vendor/ruby` line.
+- [ ] `toI` and `toF` raise MRI's `NoMethodError` for a JS symbol.
 
 ## Verification
 
