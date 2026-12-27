@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`parity:api:visibility` (story `add-visibility-parity-gate`) found 177
+`parity:api:visibility` (story `add-visibility-parity-gate`) found 176
 Rails-private or protected methods whose port is public and has no `@internal`,
 in 32 packages. The largest marks are `chat` 47, `pundit` 16, `trailties` 16 and
 `devise` 11. `pnpm parity:api:visibility --report` lists each one with its Ruby
