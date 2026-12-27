@@ -1,6 +1,6 @@
 ---
 title: "Re-measure nokogiri CPU share after HTML5 moved to libxml trees"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11961
+claim: "2026-12-27T21:19:14Z"
+assignee: "nokogiri-gumbo-crlf-after-ampersand-in-attribute"
 blocked-by: null
 closed-reason: null
 ---

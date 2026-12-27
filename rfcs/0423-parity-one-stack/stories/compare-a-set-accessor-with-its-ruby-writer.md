@@ -1,6 +1,6 @@
 ---
 title: "A set accessor's body is not compared with its Ruby writer"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T21:38:27Z"
+assignee: "compare-a-set-accessor-with-its-ruby-writer"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "gumbo keeps the carriage return after a bare ampersand in an attribute"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11961
+claim: "2026-12-27T21:19:14Z"
+assignee: "nokogiri-gumbo-crlf-after-ampersand-in-attribute"
 blocked-by: null
 closed-reason: null
 ---

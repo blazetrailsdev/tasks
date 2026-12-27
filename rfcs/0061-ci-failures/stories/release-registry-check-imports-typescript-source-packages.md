@@ -1,6 +1,6 @@
 ---
 title: "release-registry-check-imports-typescript-source-packages"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11962
 claim: "2026-12-27T20:19:04Z"
 assignee: "generated-app-installs-rc-packages-over-the-release"
 blocked-by: null
