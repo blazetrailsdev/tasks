@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: sign in with OmniAuth's developer strategy"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery

@@ -1,7 +1,7 @@
 ---
 title: "Routes level: rails routes against the trails route set"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [parity, app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T03:59:43Z"
+assignee: "app-migration-gems-level"
 blocked-by: null
 closed-reason: null
 ---

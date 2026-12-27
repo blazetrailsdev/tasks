@@ -1,6 +1,6 @@
 ---
 title: "Add a raise-message parity signal to parity:api"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 packages: [scripts]
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 550
 priority: 7
-pr: null
+pr: trails#11918
 claim: "2026-12-27T02:38:34Z"
 assignee: "mark-readers-accept-a-row-of-the-wrong-shape"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "stats-sync-mails-commits-with-no-compare-stats"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null

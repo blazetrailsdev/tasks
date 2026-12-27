@@ -1,7 +1,7 @@
 ---
 title: "pagy-helper-reads-treat-false-as-set"
-status: draft
-updated: 2026-12-26
+status: claimed
+updated: 2026-12-27
 rfc: "0283-pagy-kaminari-port"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T03:39:25Z"
+assignee: "pagy-helper-reads-treat-false-as-set"
 blocked-by: null
 closed-reason: null
 ---

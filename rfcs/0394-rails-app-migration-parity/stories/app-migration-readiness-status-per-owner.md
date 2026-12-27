@@ -1,7 +1,7 @@
 ---
 title: "app-migration-readiness-status-per-owner"
-status: ready
-updated: 2026-12-26
+status: claimed
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T03:59:43Z"
+assignee: "app-migration-gems-level"
 blocked-by: null
 closed-reason: null
 ---

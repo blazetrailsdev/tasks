@@ -1,6 +1,6 @@
 ---
 title: "omniauth-facebook-strategy"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0448-omniauth-facebook-gem-port"
 cluster: facebook-strategy

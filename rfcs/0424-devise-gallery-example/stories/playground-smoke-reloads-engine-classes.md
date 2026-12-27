@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke: an engine's classes reload in a built bundle"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null

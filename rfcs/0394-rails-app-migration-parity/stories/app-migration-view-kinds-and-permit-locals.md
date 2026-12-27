@@ -1,7 +1,7 @@
 ---
 title: "Label only helpers as helpers, read bare turbo_stream templates and follow a params local"
-status: ready
-updated: 2026-12-26
+status: claimed
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T03:59:43Z"
+assignee: "app-migration-gems-level"
 blocked-by: null
 closed-reason: null
 ---
