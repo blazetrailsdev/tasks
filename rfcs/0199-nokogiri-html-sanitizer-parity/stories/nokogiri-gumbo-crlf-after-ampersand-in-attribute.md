@@ -1,6 +1,6 @@
 ---
 title: "gumbo keeps the carriage return after a bare ampersand in an attribute"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

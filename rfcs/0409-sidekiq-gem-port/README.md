@@ -21,6 +21,7 @@ related-rfcs:
   - "0196-solid-stack"
   - "0136-trailmap"
   - "0332-parity"
+priority: 3
 ---
 
 # RFC 0409 — `@blazetrails/sidekiq`: port Sidekiq

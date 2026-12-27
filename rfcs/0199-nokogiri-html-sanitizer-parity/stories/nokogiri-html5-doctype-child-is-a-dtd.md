@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: the doctype child of an HTML5 document is an XML::DTD"
-status: ready
+status: done
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11917
+claim: "2026-12-27T17:19:25Z"
+assignee: "nokogiri-empty-attribute-value-has-no-text-child"
 blocked-by: null
 closed-reason: null
 ---

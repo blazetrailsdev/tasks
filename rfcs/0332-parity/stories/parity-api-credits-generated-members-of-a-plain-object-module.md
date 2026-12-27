@@ -1,7 +1,7 @@
 ---
 title: "parity-api-credits-generated-members-of-a-plain-object-module"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-27
 rfc: "0332-parity"
 cluster: null
 packages: []

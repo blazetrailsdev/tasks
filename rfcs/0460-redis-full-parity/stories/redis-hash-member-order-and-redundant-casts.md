@@ -1,6 +1,6 @@
 ---
 title: "redis: put hgetex and hsetex in gem order and drop Distributed's redundant casts"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-commands

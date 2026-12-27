@@ -1,6 +1,6 @@
 ---
 title: "Port Job, its options and setters"
-status: blocked
+status: ready
 updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-core
@@ -12,10 +12,10 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: sidekiq#2
-claim: "2026-12-27T00:01:25Z"
-assignee: "sidekiq-job"
-blocked-by: "parity-api-credits-generated-members-of-a-plain-object-module: parity:api does not credit the four Options::ClassMethods members of job.rb, which are implemented (sidekiq#1, sidekiq#2)"
+pr: null
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

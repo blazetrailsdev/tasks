@@ -1,6 +1,6 @@
 ---
 title: "writebook-forwarded-header-initializer"
-status: ready
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11949
 claim: null
 assignee: null
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Test each new trails release against the Sidekiq repository"
-status: ready
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -9,7 +9,7 @@ deps: [sidekiq-ci-workflow]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: sidekiq#1
 claim: null
 assignee: null
 blocked-by: null

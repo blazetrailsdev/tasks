@@ -1,6 +1,6 @@
 ---
 title: "writebook-session-test-expects-an-ip-rails-calls-spoofed"
-status: ready
+status: done
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11949
+claim: "2026-12-27T18:21:29Z"
+assignee: "writebook-session-test-expects-an-ip-rails-calls-spoofed"
 blocked-by: null
 closed-reason: null
 ---

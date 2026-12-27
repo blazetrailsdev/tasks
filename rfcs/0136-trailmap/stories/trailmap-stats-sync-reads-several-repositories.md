@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the stats sync reads a list of repositories"
-status: draft
-updated: 2026-12-23
+status: done
+updated: 2026-12-27
 rfc: "0136-trailmap"
 cluster: null
 packages: [activerecord]
@@ -9,9 +9,9 @@ deps: [trailmap-stats-tables-carry-a-repository]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#302
+claim: "2026-12-27T18:11:32Z"
+assignee: "trailmap-stats-sync-reads-several-repositories"
 blocked-by: null
 closed-reason: null
 ---

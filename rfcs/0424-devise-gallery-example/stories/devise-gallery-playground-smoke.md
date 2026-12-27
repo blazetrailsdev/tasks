@@ -1,7 +1,7 @@
 ---
 title: "Playground: smoke-test every page of the Devise gallery"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground
 packages: ["website"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11950
+claim: "2026-12-27T18:05:59Z"
+assignee: "devise-gallery-locales"
 blocked-by: null
 closed-reason: null
 ---

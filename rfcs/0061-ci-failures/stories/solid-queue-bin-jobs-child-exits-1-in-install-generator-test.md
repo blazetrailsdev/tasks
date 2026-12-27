@@ -1,7 +1,7 @@
 ---
 title: "solid-queue bin/jobs child exits 1 in the install generator test"
 status: blocked
-updated: 2026-12-24
+updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-12-24T13:44:36Z"
 assignee: "playground-firefox-smoke-misses-visible-preview-heading"
-blocked-by: "Waits for the next failing CI run of this test, whose assertion prints the child's output since trails#11789. Not reproduced in 181 more starts (trails#11800); a boot writes only queue.sqlite3 and log/test.log, so a race over another file is ruled out."
+blocked-by: "Waits for story sqlite3-total-changes-answers-without-a-statement. The awaited run is trails#11940 run 52143389941 attempt 1: the child exited 1 on SQLITE_BUSY_RECOVERY under SELECT sqlite_version(*), raised by totalChanges (packages/sqlite3/lib/engine/better-sqlite3.ts:217-218). It calls raw.prepare outside withBusyHandler, so timeout: 5000 never applies and a brief lock raises at once. The gem's total_changes is sqlite3_total_changes with no statement (vendor/sqlite3/v2.9.4/ext/sqlite3/database.c:241-247). Cause read from the code and the stack, not reproduced."
 closed-reason: null
 ---
 

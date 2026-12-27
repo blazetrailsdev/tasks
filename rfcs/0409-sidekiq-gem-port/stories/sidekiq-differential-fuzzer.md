@@ -1,6 +1,6 @@
 ---
 title: "Fuzz the port against Ruby Sidekiq"
-status: draft
+status: done
 updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#5
+claim: "2026-12-27T18:03:24Z"
+assignee: "sidekiq-differential-fuzzer"
 blocked-by: null
 closed-reason: null
 ---

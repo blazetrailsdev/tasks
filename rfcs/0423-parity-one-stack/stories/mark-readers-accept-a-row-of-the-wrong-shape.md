@@ -1,6 +1,6 @@
 ---
 title: "A mark of the wrong shape silently passes the extra-surface gate"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null

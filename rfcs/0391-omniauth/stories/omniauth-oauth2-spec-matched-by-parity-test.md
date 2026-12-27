@@ -1,6 +1,6 @@
 ---
 title: "omniauth-oauth2-spec-matched-by-parity-test"
-status: draft
+status: in-progress
 updated: 2026-12-27
 rfc: "0391-omniauth"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11947
+claim: "2026-12-27T18:04:54Z"
+assignee: "omniauth-oauth2-spec-matched-by-parity-test"
 blocked-by: null
 closed-reason: null
 ---

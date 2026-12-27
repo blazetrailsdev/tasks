@@ -1,7 +1,7 @@
 ---
 title: "Create the LGPL Sidekiq repository so the fleet can work in it"
-status: blocked
-updated: 2026-12-23
+status: done
+updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -9,10 +9,10 @@ deps: [redis-client-first-npm-release]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: sidekiq#1
 claim: null
 assignee: null
-blocked-by: "Operator-worked: creates a GitHub repository, and ringo has no route to it yet. A spawned worker would land in trails."
+blocked-by: null
 closed-reason: null
 ---
 

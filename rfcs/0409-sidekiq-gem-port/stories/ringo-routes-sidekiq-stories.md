@@ -1,7 +1,7 @@
 ---
 title: "Route this RFC to the Sidekiq repository in ringo and trailmap"
-status: blocked
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -15,9 +15,9 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: "All config is live: routes for 0409, 0444 and 0445, REPO_PATHS, TRACKED_REPOS, CI_FIXER_REPOS, CI_FAILURES_RFCS, FLEET_REPO_PATHS, the hub seed and the webhook. Waiting on sidekiq#1 merging, because the trial story needs scripts/start-worktree.sh on Sidekiq's main."
+claim: "2026-12-27T18:23:14Z"
+assignee: "ringo-routes-trial"
+blocked-by: null
 closed-reason: null
 ---
 

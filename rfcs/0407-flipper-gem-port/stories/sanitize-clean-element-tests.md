@@ -1,7 +1,7 @@
 ---
 title: "sanitize: port the clean_* transformer tests"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-27
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]
@@ -9,9 +9,9 @@ deps: ["sanitize-transformers-and-entry"]
 deps-rfc: []
 est-loc: 690
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11948
+claim: "2026-12-27T17:59:29Z"
+assignee: "sanitize-clean-element-tests"
 blocked-by: null
 closed-reason: null
 ---

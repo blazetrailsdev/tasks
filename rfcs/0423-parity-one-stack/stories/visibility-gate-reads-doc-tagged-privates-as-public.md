@@ -1,6 +1,6 @@
 ---
 title: "The visibility gate reads Rails' private # :doc: methods as public"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T17:40:00Z"
+assignee: "alias-takes-its-targets-visibility-in-rails-api"
 blocked-by: null
 closed-reason: null
 ---

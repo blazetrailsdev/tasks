@@ -1,6 +1,6 @@
 ---
 title: "cold-schema-binds-test-fails-without-prepared-statements"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null

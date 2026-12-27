@@ -1,7 +1,7 @@
 ---
 title: "Set up parity, the git hooks and lint in the Sidekiq repository"
-status: ready
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -9,7 +9,7 @@ deps: [ringo-routes-sidekiq-stories]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: sidekiq#1
 claim: null
 assignee: null
 blocked-by: null

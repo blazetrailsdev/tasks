@@ -1,6 +1,6 @@
 ---
 title: "An attribute set to an empty string has no text child"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11945
+claim: "2026-12-27T17:19:25Z"
+assignee: "nokogiri-empty-attribute-value-has-no-text-child"
 blocked-by: null
 closed-reason: null
 ---

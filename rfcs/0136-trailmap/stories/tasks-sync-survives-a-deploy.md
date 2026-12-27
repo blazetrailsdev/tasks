@@ -1,7 +1,7 @@
 ---
 title: "A tasks sync finishes before a deploy stops its worker"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-27
 rfc: "0136-trailmap"
 cluster: null
 packages: []

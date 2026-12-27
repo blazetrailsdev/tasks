@@ -1,6 +1,6 @@
 ---
 title: "redis: port SubscribedClient's sliced reads and Redis::Connection.drivers"
-status: ready
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-commands
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11943
+claim: "2026-12-27T17:01:00Z"
+assignee: "redis-hash-member-order-and-redundant-casts"
 blocked-by: null
 closed-reason: null
 ---

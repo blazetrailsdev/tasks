@@ -1,6 +1,6 @@
 ---
 title: "A machine's predicate does not reach ActiveRecord's generated predicate"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0442-state-machines-activerecord"
 cluster: null

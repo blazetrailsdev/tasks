@@ -1,6 +1,6 @@
 ---
 title: "redis-hgetex-hsetex-gem-order"
-status: draft
+status: closed
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped with redis-hash-member-order-and-redundant-casts after all: that PR dropped the hybrid search classes instead, so the member order fits in it."
 ---
 
 ## Context
