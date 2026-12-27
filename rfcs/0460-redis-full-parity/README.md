@@ -1,7 +1,7 @@
 ---
 rfc: "0460-redis-full-parity"
 title: "redis: finish redis-rb at 100% API and test parity"
-status: active
+status: closed
 created: 2026-12-27
 updated: 2026-12-27
 owner: "@deanmarano"

@@ -1,6 +1,6 @@
 ---
 title: "redis: port the search schema, field and index definition classes"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-search

@@ -1,6 +1,6 @@
 ---
 title: "redis: port the FT.* commands and Search::Index"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-search

@@ -1,6 +1,6 @@
 ---
 title: "classic-page-lists-the-unlocks-controller"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null

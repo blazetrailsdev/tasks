@@ -1,6 +1,6 @@
 ---
 title: "redirectTo and urlFor treat text that starts with a colon as a path"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values

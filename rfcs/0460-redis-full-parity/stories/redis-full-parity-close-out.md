@@ -1,6 +1,6 @@
 ---
 title: "redis: turn on the 100% parity gate"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-close

@@ -1,6 +1,6 @@
 ---
 title: "Active Job: a string argument that starts with a colon stays a String"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: serializers

@@ -1,7 +1,7 @@
 ---
 title: "File what the setup taught us about parity, and fix what blocks the port"
-status: ready
-updated: 2026-12-26
+status: claimed
+updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T20:58:06Z"
+assignee: "sidekiq-load-benchmark"
 blocked-by: null
 closed-reason: null
 ---

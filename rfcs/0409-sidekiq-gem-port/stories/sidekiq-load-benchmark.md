@@ -1,6 +1,6 @@
 ---
 title: "Port sidekiqload and track the port's speed over time"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T20:58:06Z"
+assignee: "sidekiq-load-benchmark"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "redis: port Lint::SortedSets's lex range, union, inter and diff tests"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-lint-tests

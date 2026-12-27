@@ -1,6 +1,6 @@
 ---
 title: 'Parity comparers read Symbol.for("name") as the Ruby Symbol :name'
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling

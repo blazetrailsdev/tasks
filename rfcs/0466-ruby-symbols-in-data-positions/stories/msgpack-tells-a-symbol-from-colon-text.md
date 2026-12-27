@@ -1,6 +1,6 @@
 ---
 title: "msgpack: a string that starts with a colon packs as a str"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: serializers

@@ -1,6 +1,6 @@
 ---
 title: "redis: port Lint::Strings from set to increx"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-lint-tests

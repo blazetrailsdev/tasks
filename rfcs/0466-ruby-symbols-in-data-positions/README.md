@@ -42,6 +42,7 @@ related-rfcs:
   - "0195-msgpack-differential-parity-rig"
   - "0295-activemodel"
   - "0316-i18n"
+priority: 2
 ---
 
 # RFC 0466 — Ruby Symbols in data positions: a string is always a String

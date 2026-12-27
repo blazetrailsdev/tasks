@@ -1,6 +1,6 @@
 ---
 title: "test-projects-import-packages-they-do-not-reference"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T20:19:04Z"
+assignee: "generated-app-installs-rc-packages-over-the-release"
 blocked-by: null
 closed-reason: null
 ---

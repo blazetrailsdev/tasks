@@ -1,6 +1,6 @@
 ---
 title: "mem-cache-store.test.ts: memcached's one-second clock expires a 1s entry early"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T20:19:04Z"
+assignee: "generated-app-installs-rc-packages-over-the-release"
 blocked-by: null
 closed-reason: null
 ---

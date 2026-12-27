@@ -1,6 +1,6 @@
 ---
 title: "The Devise smoke test waits for each provider setup page it visits"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null

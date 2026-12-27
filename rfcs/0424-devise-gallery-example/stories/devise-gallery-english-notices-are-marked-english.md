@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery-english-notices-are-marked-english"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null
