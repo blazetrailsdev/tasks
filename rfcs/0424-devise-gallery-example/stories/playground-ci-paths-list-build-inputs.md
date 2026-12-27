@@ -1,6 +1,6 @@
 ---
 title: "CI path filters: run the site and playground jobs when what they build from changes"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: null

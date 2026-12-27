@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: keep the demo lock lookup under app/controllers/demo"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0424-devise-gallery-example"
 cluster: null

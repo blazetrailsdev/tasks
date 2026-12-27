@@ -1,6 +1,6 @@
 ---
 title: "state_machines-diagram: Builder specs and models"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools

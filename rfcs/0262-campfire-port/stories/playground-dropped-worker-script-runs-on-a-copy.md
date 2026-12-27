@@ -1,6 +1,6 @@
 ---
 title: "Playground runs on an unsaved copy when the SQLite worker's script stays dropped"
-status: draft
+status: claimed
 updated: 2026-12-26
 rfc: "0262-campfire-port"
 cluster: null
@@ -8,10 +8,10 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 40
-priority: null
+priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T23:59:20Z"
+assignee: "playground-dropped-worker-script-runs-on-a-copy"
 blocked-by: null
 closed-reason: null
 ---

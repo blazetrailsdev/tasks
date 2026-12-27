@@ -1,6 +1,6 @@
 ---
 title: "Readiness takes boot-time includes from the extractor, not a hand list"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null

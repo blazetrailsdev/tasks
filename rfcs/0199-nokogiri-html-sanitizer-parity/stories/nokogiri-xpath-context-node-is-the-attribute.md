@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-xpath-context-node-is-the-attribute"
-status: claimed
+status: in-progress
 updated: 2026-12-26
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11907
 claim: "2026-12-26T22:58:34Z"
 assignee: "nokogiri-document-finalizer-frees-pinned-nodes"
 blocked-by: null

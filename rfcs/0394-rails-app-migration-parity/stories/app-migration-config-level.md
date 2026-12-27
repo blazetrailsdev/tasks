@@ -1,6 +1,6 @@
 ---
 title: "Config level: application config, environments and initializers"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels

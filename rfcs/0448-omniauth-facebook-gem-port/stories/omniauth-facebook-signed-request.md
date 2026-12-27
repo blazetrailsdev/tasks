@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth-facebook and port SignedRequest"
-status: draft
+status: claimed
 updated: 2026-12-26
 rfc: "0448-omniauth-facebook-gem-port"
 cluster: facebook-strategy
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T23:44:55Z"
+assignee: "omniauth-facebook-port-8538b5"
 blocked-by: null
 closed-reason: null
 ---

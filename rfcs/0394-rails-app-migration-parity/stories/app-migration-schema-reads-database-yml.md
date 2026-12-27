@@ -1,6 +1,6 @@
 ---
 title: "Schema level reads migrations_paths and schema_dump from config/database.yml"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null

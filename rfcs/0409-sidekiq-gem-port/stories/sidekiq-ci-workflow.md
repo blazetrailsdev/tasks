@@ -1,7 +1,7 @@
 ---
 title: "CI for the Sidekiq repository, with the same gates as trails"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]

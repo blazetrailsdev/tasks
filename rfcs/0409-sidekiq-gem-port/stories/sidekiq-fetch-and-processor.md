@@ -1,6 +1,6 @@
 ---
 title: "Port BasicFetch and Processor"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-server

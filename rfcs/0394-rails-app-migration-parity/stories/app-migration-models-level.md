@@ -1,6 +1,6 @@
 ---
 title: "Models level: per-model macro drilldown incl. concerns and store_accessor"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels

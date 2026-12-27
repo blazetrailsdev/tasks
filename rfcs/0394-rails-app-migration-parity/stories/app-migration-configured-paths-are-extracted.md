@@ -1,6 +1,6 @@
 ---
 title: "Extract the files a level's configured paths name"
-status: in-progress
+status: done
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Measure the scoped comparison job's CI duration after it runs parity comparison"
-status: ready
+status: claimed
 updated: 2026-12-26
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T23:38:54Z"
+assignee: "scoped-comparison-job-duration-after-the-command"
 blocked-by: null
 closed-reason: null
 ---

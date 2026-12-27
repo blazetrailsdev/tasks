@@ -1,6 +1,6 @@
 ---
 title: "Port OmniAuth::Strategies::GitLab as @blazetrails/omniauth-gitlab"
-status: draft
+status: in-progress
 updated: 2026-12-26
 rfc: "0450-omniauth-gitlab-gem-port"
 cluster: gitlab-strategy
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11908
+claim: "2026-12-26T23:59:15Z"
+assignee: "omniauth-gitlab-strategy"
 blocked-by: null
 closed-reason: null
 ---

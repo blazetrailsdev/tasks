@@ -1,7 +1,7 @@
 ---
 title: "omniauth-facebook-strategy"
-status: draft
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-26
 rfc: "0448-omniauth-facebook-gem-port"
 cluster: facebook-strategy
 packages: ["omniauth-facebook"]
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 850
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T23:44:55Z"
+assignee: "omniauth-facebook-port-8538b5"
 blocked-by: null
 closed-reason: null
 ---

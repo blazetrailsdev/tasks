@@ -1,6 +1,6 @@
 ---
 title: "Readiness resolves associations, columns, route helpers and local variables"
-status: draft
+status: ready
 updated: 2026-12-26
 rfc: "0394-rails-app-migration-parity"
 cluster: null

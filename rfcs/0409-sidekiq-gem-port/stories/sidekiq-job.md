@@ -1,7 +1,7 @@
 ---
 title: "Port Job, its options and setters"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]

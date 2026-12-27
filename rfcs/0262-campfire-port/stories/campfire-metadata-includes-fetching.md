@@ -1,6 +1,6 @@
 ---
 title: "Campfire: Opengraph::Metadata includes Fetching instead of extending its class methods"
-status: draft
+status: claimed
 updated: 2026-12-26
 rfc: "0262-campfire-port"
 cluster: null
@@ -8,10 +8,10 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 15
-priority: null
+priority: 2
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-26T23:59:20Z"
+assignee: "playground-dropped-worker-script-runs-on-a-copy"
 blocked-by: null
 closed-reason: null
 ---
