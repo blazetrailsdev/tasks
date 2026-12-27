@@ -1,7 +1,7 @@
 ---
 title: "Port OmniAuth::Strategies::GitLab as @blazetrails/omniauth-gitlab"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0450-omniauth-gitlab-gem-port"
 cluster: gitlab-strategy
 packages: ["omniauth-gitlab"]

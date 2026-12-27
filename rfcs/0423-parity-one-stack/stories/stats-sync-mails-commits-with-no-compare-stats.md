@@ -1,6 +1,6 @@
 ---
 title: "stats-sync-mails-commits-with-no-compare-stats"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#300
+claim: "2026-12-27T02:38:34Z"
+assignee: "mark-readers-accept-a-row-of-the-wrong-shape"
 blocked-by: null
 closed-reason: null
 ---

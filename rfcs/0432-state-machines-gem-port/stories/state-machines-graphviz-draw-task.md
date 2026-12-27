@@ -1,6 +1,6 @@
 ---
 title: "state_machines-graphviz: the draw task, its trailtie and the remaining 30 tests"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools

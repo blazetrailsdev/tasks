@@ -1,6 +1,6 @@
 ---
 title: "state_machines-graphviz: Graph, Renderer and the draw task"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools
@@ -9,7 +9,7 @@ deps: ["state-machines-diagram-builder"]
 deps-rfc: []
 est-loc: 880
 priority: null
-pr: null
+pr: trails#11915
 claim: "2026-12-27T01:58:25Z"
 assignee: "state-machines-graphviz"
 blocked-by: null

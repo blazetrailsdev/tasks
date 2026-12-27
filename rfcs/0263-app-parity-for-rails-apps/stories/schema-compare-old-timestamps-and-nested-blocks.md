@@ -1,7 +1,7 @@
 ---
 title: "Schema surface: precision of pre-7.0 timestamps, and the block of a statement it cannot expand"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
 packages: []

@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-27T00:58:35Z"
 assignee: "sidekiq-testing"
-blocked-by: "Needs trails stories parity-api-credits-a-module-singleton-to-the-file-that-defines-it and parity-api-credits-generated-members-of-a-plain-object-module, then a @blazetrails/parity release. Everything else is on main (#1): 44 tests pass and 1 of rails_test.rb is PERMANENT-SKIP under the 2026-12-17 load-hook ruling. parity:api still misses drain_all in test_api.rb although it is implemented: parity credits it to job.ts. With only the first story, respell Job's Object.defineProperties in lib/sidekiq/test-api.ts as one Object.defineProperty per method; a patched parity then reads 31/31."
+blocked-by: "Needs a @blazetrails/parity release that contains trails#11914 (merged). Then one sidekiq PR: bump trails, and respell Job's Object.defineProperties in lib/sidekiq/test-api.ts as one Object.defineProperty(Job, name, { value: fn }) per method (jobs, clearAll, drainAll). Measured with the fix applied to a scratch parity: test_api.rb reads 31/31. Everything else is on main (sidekiq#1): 44 tests pass, 1 of rails_test.rb is PERMANENT-SKIP under the 2026-12-17 load-hook ruling."
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Models surface: read has_secure_token, normalizes and the other class macros, and an app's own"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
 packages: ["app-parity"]

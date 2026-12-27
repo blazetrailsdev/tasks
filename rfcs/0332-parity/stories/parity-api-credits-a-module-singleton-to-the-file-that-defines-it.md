@@ -1,6 +1,6 @@
 ---
 title: "parity:api credits a module singleton to the file that defines it"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0332-parity"
 cluster: null

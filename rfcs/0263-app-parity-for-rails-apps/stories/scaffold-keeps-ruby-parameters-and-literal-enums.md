@@ -1,7 +1,7 @@
 ---
 title: "scaffold-keeps-ruby-parameters-and-literal-enums"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
 packages: []

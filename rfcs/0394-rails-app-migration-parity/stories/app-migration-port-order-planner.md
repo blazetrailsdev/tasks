@@ -1,6 +1,6 @@
 ---
 title: "Port-order planner: topological model order from associations and concerns"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-readiness

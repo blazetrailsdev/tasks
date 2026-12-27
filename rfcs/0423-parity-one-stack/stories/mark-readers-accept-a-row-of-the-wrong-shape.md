@@ -1,6 +1,6 @@
 ---
 title: "A mark of the wrong shape silently passes the extra-surface gate"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T02:38:34Z"
+assignee: "mark-readers-accept-a-row-of-the-wrong-shape"
 blocked-by: null
 closed-reason: null
 ---

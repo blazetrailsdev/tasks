@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: un-skip 29 non-permanent skipped tests"
-status: ready
-updated: 2026-12-21
+status: claimed
+updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: nokogiri-tests
 packages:
@@ -18,8 +18,8 @@ deps-rfc: []
 est-loc: 435
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T02:18:39Z"
+assignee: "nokogiri-gumbo-builds-libxml-tree"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: setup pages for omniauth-oauth2 and omniauth-openid"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,7 +9,7 @@ deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#11916
 claim: "2026-12-27T01:38:27Z"
 assignee: "devise-gallery-demo-lock-lookup-under-demo"
 blocked-by: null

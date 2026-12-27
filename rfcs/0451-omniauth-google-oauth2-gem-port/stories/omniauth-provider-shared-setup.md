@@ -1,6 +1,6 @@
 ---
 title: "Vendor the six OmniAuth provider gems and share the test provider"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-groundwork

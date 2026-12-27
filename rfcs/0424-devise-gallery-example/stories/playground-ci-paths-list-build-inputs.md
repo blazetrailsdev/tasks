@@ -1,6 +1,6 @@
 ---
 title: "CI path filters: run the site and playground jobs when what they build from changes"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
+pr: trails#11916
 claim: "2026-12-27T01:38:27Z"
 assignee: "devise-gallery-demo-lock-lookup-under-demo"
 blocked-by: null

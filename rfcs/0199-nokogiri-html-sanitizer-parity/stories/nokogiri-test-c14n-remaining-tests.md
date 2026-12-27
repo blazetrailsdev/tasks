@@ -1,7 +1,7 @@
 ---
 title: "nokogiri: port the remaining test_c14n.rb tests"
-status: ready
-updated: 2026-12-03
+status: done
+updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 220
 priority: 9
-pr: null
-claim: null
-assignee: null
+pr: trails#11624
+claim: "2026-12-27T02:18:39Z"
+assignee: "nokogiri-gumbo-builds-libxml-tree"
 blocked-by: null
 closed-reason: null
 ---

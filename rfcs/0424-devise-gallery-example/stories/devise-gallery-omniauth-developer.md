@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: sign in with OmniAuth's developer strategy"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,7 +9,7 @@ deps: ["devise-gallery-core-modules", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#11916
 claim: "2026-12-27T01:38:27Z"
 assignee: "devise-gallery-demo-lock-lookup-under-demo"
 blocked-by: null

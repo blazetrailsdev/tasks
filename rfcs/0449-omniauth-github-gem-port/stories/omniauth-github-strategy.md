@@ -1,6 +1,6 @@
 ---
 title: "Port OmniAuth::Strategies::GitHub as @blazetrails/omniauth-github"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0449-omniauth-github-gem-port"
 cluster: github-strategy

@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke: an engine's classes reload in a built bundle"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11916
 claim: "2026-12-27T01:38:27Z"
 assignee: "devise-gallery-demo-lock-lookup-under-demo"
 blocked-by: null

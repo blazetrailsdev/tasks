@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-gumbo-builds-libxml-tree"
-status: ready
-updated: 2026-12-26
+status: claimed
+updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T02:18:39Z"
+assignee: "nokogiri-gumbo-builds-libxml-tree"
 blocked-by: null
 closed-reason: null
 ---
