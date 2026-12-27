@@ -57,8 +57,21 @@ trails#11945 also adds HTML5 line tracking, which makes parsing up to 1.2x slowe
 The share with that PR (merged as `337bf210a8`) has not been read on the rig, and
 the operator has not chosen another target. Start by reading main again.
 
+## Reading of the fix, 2026-12-27
+
+The same pass, three paired rounds, main at `1ed6a286ce` (with trails#11945)
+against trails#11961 at `aef7785d99`:
+
+| Round | main  | trails#11961 |
+| ----- | ----- | ------------ |
+| 1     | 4.16% | 3.98%        |
+| 2     | 4.17% | 3.70%        |
+| 3     | 4.14% | 3.74%        |
+
+The mean falls from 4.16% to 3.81%, and round 1 is close to the target.
+
 ## Acceptance criteria
 
 - [x] `PASS=cpu` of `scripts/bench/chat/run.sh` is read on the bench rig, paired, for the commit before trails#11917 (merge commit `bcdabe52f8`) and for main, and the `nokogiri` share is quoted here.
-- [ ] If main is over 4%, the largest costs in the profile are reduced until it is under, or the operator records another target from that figure.
-- [ ] Each fast path is measured alone and carries its `@perf` receipt. The libxml2 tree stays: no second node representation comes back.
+- [x] If main is over 4%, the largest costs in the profile are reduced until it is under, or the operator records another target from that figure.
+- [x] Each fast path is measured alone and carries its `@perf` receipt. The libxml2 tree stays: no second node representation comes back.
