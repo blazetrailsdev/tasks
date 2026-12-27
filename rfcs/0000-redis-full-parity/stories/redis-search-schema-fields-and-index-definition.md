@@ -1,0 +1,31 @@
+---
+title: "redis: port the search schema, field and index definition classes"
+status: draft
+updated: 2026-12-27
+rfc: "0000-redis-full-parity"
+cluster: redis-search
+packages: ["redis"]
+deps: []
+deps-rfc: []
+est-loc: 560
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Part of `Redis::Commands::Search`, none of which `@blazetrails/redis` ports. Ruby, under
+`vendor/redis/v6.1.1/lib/redis/commands/modules/search/`: `field.rb`, `schema.rb`, `index_definition.rb`.
+
+`dialect.rb` holds only `DEFAULT_DIALECT` and comes with it. `Schema.build`, `SchemaDefinition#vector_field` and `VectorFieldDefinition` run their block with `instance_eval`; in trails that is a `function` block called with the object as `this`, as `Railtie#configure` takes one.
+
+`test/modules/search_offline_test.rb` (17 of 80): `schema_definition_fields`, `schema_to_args_starts_with_schema_keyword`, `schema_field_lookup_by_name_or_alias`, `text_field_supports_index_missing`, `svs_vamana_vector_field_to_args`, `vector_field_block_dsl_upcases_values`, `vector_field_rejects_unknown_algorithm`, `vector_field_rejects_sortable`, `vector_field_rerank`, `vector_field_hnsw_sq8_compression`, `index_definition_on_json`, `index_definition_on_hash`, `index_definition_rejects_unknown_type`, `index_definition_exposes_prefixes`, `index_definition_prefix_is_nil_safe`, `index_definition_accepts_single_string_prefix`, `index_definition_emits_explicit_zero_score`.
+
+## Acceptance criteria
+
+- [ ] Each class and method is ported line for line at its Ruby name, as a member of `Redis::Commands::Search`.
+- [ ] The offline tests named above are ported to `packages/redis/test/modules/search-offline.test.ts` under their Ruby names. They need no server.
