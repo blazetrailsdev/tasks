@@ -2,7 +2,7 @@
 title: "Callback order specs"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-core-specs
 packages: ["aasm"]
 deps: ["aasm-event-specs"]

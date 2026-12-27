@@ -2,7 +2,7 @@
 title: "State, Event, Transition, the machine store and the localizer"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-core
 packages: ["aasm"]
 deps: ["aasm-invokers"]

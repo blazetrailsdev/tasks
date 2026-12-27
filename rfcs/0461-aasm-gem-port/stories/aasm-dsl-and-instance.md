@@ -2,7 +2,7 @@
 title: "The aasm block, the generated methods and firing an event"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-core
 packages: ["aasm"]
 deps: ["aasm-machine"]

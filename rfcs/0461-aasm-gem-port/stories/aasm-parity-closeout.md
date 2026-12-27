@@ -2,7 +2,7 @@
 title: "Close out parity and document the package"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-close
 packages: ["aasm"]
 deps:

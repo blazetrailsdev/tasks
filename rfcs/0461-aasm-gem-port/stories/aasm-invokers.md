@@ -2,7 +2,7 @@
 title: "Invokers: call a method, function, class or array as a guard or callback"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-core
 packages: ["aasm"]
 deps: ["aasm-package-setup"]

@@ -2,7 +2,7 @@
 title: "trails-tsc writes the AASM types for a model"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-activerecord
 packages: ["activerecord-cli", "aasm"]
 deps: ["aasm-method-types", "aasm-activerecord-persistence"]

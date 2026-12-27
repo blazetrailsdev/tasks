@@ -1,5 +1,5 @@
 ---
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 title: "@blazetrails/aasm: port the aasm gem (states, events, guards, callbacks, Active Record)"
 status: draft
 created: 2026-12-27
@@ -20,7 +20,7 @@ related-rfcs:
   - "0432-state-machines-gem-port"
 ---
 
-# RFC — `@blazetrails/aasm`: port the aasm gem
+# RFC 0461 — `@blazetrails/aasm`: port the aasm gem
 
 ## Summary
 

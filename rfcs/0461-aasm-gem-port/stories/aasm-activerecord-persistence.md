@@ -2,7 +2,7 @@
 title: "Active Record: initial state, saving and enums"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-activerecord
 packages: ["aasm"]
 deps: ["aasm-overlapping-records"]

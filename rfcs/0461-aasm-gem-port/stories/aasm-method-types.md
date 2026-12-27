@@ -2,7 +2,7 @@
 title: "AASMMethods: a type for the generated methods"
 status: draft
 updated: 2026-12-27
-rfc: "0000-aasm-gem-port"
+rfc: "0461-aasm-gem-port"
 cluster: aasm-core
 packages: ["aasm"]
 deps: ["aasm-dsl-and-instance"]
