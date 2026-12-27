@@ -172,20 +172,17 @@ Interpolated I18n values are already filed as `i18n-interpolation-keeps-a-leadin
 
 ## Open questions
 
-Each needs the operator's answer before this RFC becomes `active`.
+All resolved by the operator on 2026-12-27.
 
-1. **Is a third spelling acceptable?** This is the main cost: people must know which position they are
-   in. Recommendation: yes, because common calls do not change. The other choice is a JS symbol wherever
-   Ruby tells the types apart.
-2. **`Symbol.for` or an interned `Sym` object?** Recommendation: `Symbol.for`, because `typeof` tells it from
-   data and it needs no registry of ours. The audit put this at about 70% confidence.
-3. **Does this replace the msgpack ruling of 2026-11-16 and hashie's colon keys?** Recommendation: yes, both
-   are data positions. The stories assume it.
-4. **Are `redirectTo`, `urlFor` and `linkTo` data positions?** Recommendation: yes. `":back"` becomes
-   `Symbol.for("back")`, which app code will notice.
-
-`builder-colon-text-is-a-string` depends on none of these.
+1. **Is a third spelling acceptable?** Resolved: yes. Common calls do not change.
+2. **`Symbol.for` or an interned `Sym` object?** Resolved: `Symbol.for`. `typeof` tells it from data, and it
+   needs no registry of ours.
+3. **Does this replace the msgpack ruling of 2026-11-16 and hashie's colon keys?** Resolved: yes. Both
+   are data positions.
+4. **Are `redirectTo`, `urlFor` and `linkTo` data positions?** Resolved: yes. `":back"` becomes
+   `Symbol.for("back")` in app code.
 
 ## Changelog
 
 - 2026-12-27: initial RFC, from the `js-symbols-strategy` audit.
+- 2026-12-27: the operator resolved the four open questions as recommended.
