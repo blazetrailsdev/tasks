@@ -22,10 +22,12 @@ closed-reason: null
 
 These classes undefine both in Nokogiri, and each `rbModUndefMethod` call in trails leaves them out because `Node` has no such member yet: `Document` (`lib/nokogiri/xml/document.rb:434-437`), `DTD` (`dtd.rb:11-12`), `AttributeDecl` (`attribute_decl.rb:13-14`), `ElementDecl` (`element_decl.rb:8-9`), `EntityDecl` (`entity_decl.rb:10-11`). `Attr` undefines only `line=` (`attr.rb:11`).
 
-An HTML5 node's line comes from `gumbo.c`, which sets it on the libxml node, so it waits on `nokogiri-gumbo-builds-libxml-tree`.
+An HTML5 node's line comes from `gumbo.c`: `set_line` (`vendor/nokogiri/v1.19.7/ext/nokogiri/gumbo.c:106-114`) writes `node->line` for lines below 65535, and `build_tree` calls it on every text, CDATA, comment and element node (`:226-247`). trails#11917 ported `build_tree` as `buildTree` in `packages/nokogiri/lib/gumbo.ts` without it, because parse5 records no position unless `sourceCodeLocationInfo` is on.
 
 ## Acceptance criteria
 
 - [ ] `line` answers `xmlGetLineNo`'s result on a libxml node, including a text node past line 65535, and `line=` follows `rb_xml_node_line_set`.
 - [ ] The classes above undefine them, and calling either there raises `NoMethodError`.
-- [ ] The skipped or missing `line` tests of `test/xml/test_node.rb` run unskipped, except those that need an HTML5 libxml tree.
+- [ ] The skipped or missing `line` tests of `test/xml/test_node.rb` run unskipped.
+- [ ] `set_line` is ported as `setLine` in `packages/nokogiri/lib/gumbo.ts`, `buildTree` calls it at each site `build_tree` does, and `line` on an HTML5 text, CDATA, comment and element node matches Nokogiri's.
+- [ ] The `@missingRailsCall set_line` receipt on `buildTree` is deleted.
