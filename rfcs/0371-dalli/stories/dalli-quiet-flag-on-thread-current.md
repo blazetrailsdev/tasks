@@ -5,8 +5,7 @@ updated: 2026-12-25
 rfc: "0371-dalli"
 cluster: null
 packages: []
-deps:
-  - thread-aref-is-fiber-local
+deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
