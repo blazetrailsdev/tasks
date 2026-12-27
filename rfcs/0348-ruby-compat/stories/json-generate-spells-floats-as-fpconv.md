@@ -1,0 +1,33 @@
+---
+title: "JSON.generate spells Floats as fpconv does"
+status: draft
+updated: 2026-12-27
+rfc: "0348-ruby-compat"
+cluster: packages
+packages: ["ruby-compat"]
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`JSON.generate` in `packages/ruby-compat/lib/json.ts` spells a Float as `Float#to_s` does. json 3.0.1, the
+version it cites, does not: `generate_json_float` (`vendor/json/v3.0.1/ext/json/ext/generator/generator.c`)
+writes what `fpconv_dtoa` returns.
+
+    [1e-5, 1e-7, 5e-324].to_json                # json 3.0.1: [0.00001,0.0000001,5e-324]
+    JSON.generate([1e-5, 1e-7, 5e-324])         // [1.0e-05,1.0e-07,5.0e-324]
+
+The values are equal, so only consumers of the exact text notice. Found by fuzzing.
+
+## Acceptance criteria
+
+- [ ] A Float is spelled as `fpconv_dtoa` spells it, including where it changes between decimal and exponent form.
+- [ ] A test pins the three values above and `1e20`, `1e21` and `1.5e300`, read from json 3.0.1.
