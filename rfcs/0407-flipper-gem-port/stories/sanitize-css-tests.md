@@ -1,7 +1,7 @@
 ---
 title: "sanitize: port the CSS tests"
-status: ready
-updated: 2026-12-23
+status: done
+updated: 2026-12-27
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]
@@ -9,9 +9,9 @@ deps: ["sanitize-transformers-and-entry"]
 deps-rfc: []
 est-loc: 530
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11963
+claim: "2026-12-27T22:18:24Z"
+assignee: "sanitize-css-tests"
 blocked-by: null
 closed-reason: null
 ---

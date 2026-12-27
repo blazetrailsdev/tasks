@@ -1,6 +1,6 @@
 ---
 title: "CI boots the Vue and Svelte apps the Inertia generators make"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T22:39:18Z"
+assignee: "inertia-generated-vue-and-svelte-apps-boot-in-ci"
 blocked-by: null
 closed-reason: null
 ---

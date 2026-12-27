@@ -1,6 +1,6 @@
 ---
 title: "Builder: text that starts with a colon is a String, not a Symbol"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: builder

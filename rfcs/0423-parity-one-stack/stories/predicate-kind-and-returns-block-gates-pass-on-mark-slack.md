@@ -1,6 +1,6 @@
 ---
 title: "The predicate-kind and returns-block gates fail on a mark above the measurement"
-status: in-progress
+status: claimed
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,8 +9,8 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: trails#11960
-claim: "2026-12-27T17:40:00Z"
+pr: null
+claim: "2026-12-27T22:17:08Z"
 assignee: "alias-takes-its-targets-visibility-in-rails-api"
 blocked-by: null
 closed-reason: null

@@ -1,6 +1,6 @@
 ---
 title: "Port sidekiqload and track the port's speed over time"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout

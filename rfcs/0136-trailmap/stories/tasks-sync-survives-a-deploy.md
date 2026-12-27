@@ -1,6 +1,6 @@
 ---
 title: "A tasks sync finishes before a deploy stops its worker"
-status: claimed
+status: done
 updated: 2026-12-27
 rfc: "0136-trailmap"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trailmap#303
 claim: "2026-12-27T21:58:10Z"
 assignee: "tasks-sync-survives-a-deploy"
 blocked-by: null
