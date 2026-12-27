@@ -1,6 +1,6 @@
 ---
 title: "Readiness resolves what has_one_attached, has_many_attached and has_rich_text define"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null

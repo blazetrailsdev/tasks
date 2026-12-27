@@ -1,6 +1,6 @@
 ---
 title: "Port writebook's remaining config settings and initializers"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null

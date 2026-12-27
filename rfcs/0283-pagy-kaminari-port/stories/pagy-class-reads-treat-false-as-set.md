@@ -1,6 +1,6 @@
 ---
 title: "pagy-class-reads-treat-false-as-set"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0283-pagy-kaminari-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Hashie::Mash answers respond_to? for a predicate name"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0447-omniauth-entra-id-gem-port"
 cluster: entra-groundwork

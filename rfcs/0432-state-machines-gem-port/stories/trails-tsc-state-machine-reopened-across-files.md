@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types a state machine reopened from a superclass in another file"
-status: draft
+status: claimed
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T15:28:58Z"
+assignee: "state-machines-class-method-type-generator"
 blocked-by: null
 closed-reason: null
 ---

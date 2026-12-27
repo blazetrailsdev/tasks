@@ -1,6 +1,6 @@
 ---
 title: "Verify a caller-supplied Google ID token against Google's published keys"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-strategy

@@ -1,6 +1,6 @@
 ---
 title: "Port Entra ID's claim checks, user id and auth hash"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0447-omniauth-entra-id-gem-port"
 cluster: entra-strategy

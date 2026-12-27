@@ -1,7 +1,7 @@
 ---
 title: "Rebalance the lint shards so Lint (rest) stops running out of heap"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

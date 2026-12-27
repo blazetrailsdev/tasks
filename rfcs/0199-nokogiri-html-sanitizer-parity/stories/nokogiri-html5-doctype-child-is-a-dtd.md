@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: the doctype child of an HTML5 document is an XML::DTD"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

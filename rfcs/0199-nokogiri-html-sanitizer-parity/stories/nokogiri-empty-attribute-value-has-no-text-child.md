@@ -1,6 +1,6 @@
 ---
 title: "An attribute set to an empty string has no text child"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth-google-oauth2: options, authorize parameters, uid, info and credentials"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-strategy

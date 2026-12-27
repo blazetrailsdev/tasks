@@ -1,6 +1,6 @@
 ---
 title: "Run trailmap's jobs on Sidekiq instead of Solid Queue"
-status: draft
+status: blocked
 updated: 2026-12-27
 rfc: "0136-trailmap"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Operator, 2026-12-27: hold the trailmap PR until RFC 0409's open questions on the Sidekiq name and the LGPL review are settled, because @blazetrails/sidekiq is private and trailmap's CI and image cannot install it. The work is a local commit on branch migrate-trailmap-to-sidekiq-from-solid-q-e2be. It needs sidekiq#3 and trailmap#301 merged first."
 closed-reason: null
 ---
 

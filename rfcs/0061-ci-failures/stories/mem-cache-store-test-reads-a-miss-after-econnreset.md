@@ -1,7 +1,7 @@
 ---
 title: "mem-cache-store.test.ts: memcached's one-second clock expires a 1s entry early"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

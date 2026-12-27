@@ -1,6 +1,6 @@
 ---
 title: "Score each gem by its own methods, not by the package that ports it"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null

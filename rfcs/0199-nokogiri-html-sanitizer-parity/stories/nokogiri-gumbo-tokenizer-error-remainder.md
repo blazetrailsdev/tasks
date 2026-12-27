@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-gumbo-tokenizer-error-remainder"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

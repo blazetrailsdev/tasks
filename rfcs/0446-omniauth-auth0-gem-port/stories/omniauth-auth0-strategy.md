@@ -1,6 +1,6 @@
 ---
 title: "Port OmniAuth::Strategies::Auth0"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0446-omniauth-auth0-gem-port"
 cluster: auth0-strategy

@@ -1,6 +1,6 @@
 ---
 title: "Readiness knows the route helper a mounted app names"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null

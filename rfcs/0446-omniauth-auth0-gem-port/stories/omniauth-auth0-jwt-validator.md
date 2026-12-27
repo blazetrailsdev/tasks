@@ -1,6 +1,6 @@
 ---
 title: "Port JWTValidator#verify and its ID token claim checks"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0446-omniauth-auth0-gem-port"
 cluster: auth0-strategy

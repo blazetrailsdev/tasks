@@ -1,6 +1,6 @@
 ---
 title: "Port Google's callback routes, access token check, hosted domain check and extra"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-strategy

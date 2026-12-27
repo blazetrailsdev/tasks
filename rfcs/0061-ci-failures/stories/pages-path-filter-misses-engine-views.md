@@ -1,7 +1,7 @@
 ---
 title: "Pages path filter misses the engine views the playground bundles"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

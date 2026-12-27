@@ -1,6 +1,6 @@
 ---
 title: "The visibility gate reads Rails' private # :doc: methods as public"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null

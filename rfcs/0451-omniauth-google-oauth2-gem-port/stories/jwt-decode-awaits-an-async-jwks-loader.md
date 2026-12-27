@@ -1,6 +1,6 @@
 ---
 title: "JWT.decode accepts a jwks loader that returns a promise"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-groundwork

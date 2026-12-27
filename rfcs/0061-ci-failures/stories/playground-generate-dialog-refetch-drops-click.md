@@ -1,7 +1,7 @@
 ---
 title: "playground: a generators refetch can drop a click in the Generate dialog"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

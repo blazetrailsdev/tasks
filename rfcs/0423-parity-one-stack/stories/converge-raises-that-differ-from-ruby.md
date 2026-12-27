@@ -1,6 +1,6 @@
 ---
 title: "converge-raises-that-differ-from-ruby"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
