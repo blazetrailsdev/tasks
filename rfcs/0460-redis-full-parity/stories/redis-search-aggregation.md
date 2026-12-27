@@ -2,7 +2,7 @@
 title: "redis: port AggregateRequest, Reducers and Cursor"
 status: draft
 updated: 2026-12-27
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-search
 packages: ["redis"]
 deps: ["redis-search-schema-fields-and-index-definition"]

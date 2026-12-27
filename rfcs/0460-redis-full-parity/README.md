@@ -1,5 +1,5 @@
 ---
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 title: "redis: finish redis-rb at 100% API and test parity"
 status: draft
 created: 2026-12-27
@@ -21,7 +21,7 @@ related-rfcs:
   - "0423-parity-one-stack"
 ---
 
-# RFC — redis: finish redis-rb at 100% API and test parity
+# RFC 0460 — redis: finish redis-rb at 100% API and test parity
 
 ## Summary
 

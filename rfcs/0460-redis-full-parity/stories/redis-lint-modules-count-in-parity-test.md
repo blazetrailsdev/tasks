@@ -2,7 +2,7 @@
 title: "parity:test counts the tests of redis's Lint modules"
 status: draft
 updated: 2026-12-27
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-tooling
 packages: ["parity", "redis"]
 deps: []

@@ -2,7 +2,7 @@
 title: "redis: port Lint::Search's profile, reducer, hybrid and vector tests"
 status: draft
 updated: 2026-12-27
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-lint-tests
 packages: ["redis"]
 deps: ["redis-lint-search-index-and-query-tests"]

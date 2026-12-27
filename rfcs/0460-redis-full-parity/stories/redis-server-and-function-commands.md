@@ -2,7 +2,7 @@
 title: "redis: port the rest of the server commands and their tests"
 status: draft
 updated: 2026-12-14
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-commands
 packages: ["redis"]
 deps: ["redis-hash-member-order-and-redundant-casts"]

@@ -2,7 +2,7 @@
 title: "redis: port Lint::Streams's consumer group tests"
 status: draft
 updated: 2026-12-27
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-lint-tests
 packages: ["redis"]
 deps: ["redis-commands-streams-module"]

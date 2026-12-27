@@ -2,7 +2,7 @@
 title: "redis: port Lint::SortedSets's lex range, union, inter and diff tests"
 status: draft
 updated: 2026-12-27
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-lint-tests
 packages: ["redis"]
 deps: ["redis-lint-sorted-sets-tests"]

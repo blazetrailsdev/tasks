@@ -2,7 +2,7 @@
 title: "redis: port SubscribedClient's sliced reads and Redis::Connection.drivers"
 status: draft
 updated: 2026-12-27
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-commands
 packages: ["redis"]
 deps: []

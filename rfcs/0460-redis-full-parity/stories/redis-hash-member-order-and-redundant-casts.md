@@ -2,7 +2,7 @@
 title: "redis: put hgetex and hsetex in gem order and drop Distributed's redundant casts"
 status: draft
 updated: 2026-12-14
-rfc: "0000-redis-full-parity"
+rfc: "0460-redis-full-parity"
 cluster: redis-commands
 packages: ["redis"]
 deps: []
