@@ -1,0 +1,258 @@
+---
+rfc: "0000-views-and-packaged-engines"
+title: "Views and packaged engines"
+status: draft
+created: 2026-12-27
+updated: 2026-12-27
+owner: "@deanmarano"
+packages:
+  - actionmailbox
+  - actionpack
+  - actiontext
+  - actionview
+  - activerecord
+  - activestorage
+  - activesupport
+  - devise
+  - geared-pagination
+  - jbuilder
+  - lexxy
+  - rack-attack
+  - ruby-compat
+  - scripts
+  - trails-tsc
+  - trailties
+  - tse-compiler
+  - turbo
+  - vite-assets
+  - vite-trails
+clusters:
+  - templates
+  - helpers-and-urls
+  - rebuilds-and-overlapping-renders
+  - packages-ship-and-load
+  - boot
+related-rfcs:
+  - "0375-request-path-tail-latency-and-gc-promotion"
+  - "0403-agent-dev-loop-round-2"
+  - "0213-zeitwerk-build-time-autoloader"
+  - "0281-view-component-gem-port"
+  - "0466-ruby-symbols-in-data-positions"
+---
+
+<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
+     assigned number when this lands on main. -->
+
+# RFC — Views and packaged engines
+
+## Summary
+
+Two things should hold for every page an app renders. A `.tse` template should behave like the ERB template it was ported from, and a view that ships inside a package should render after `pnpm install`, not only in the trails checkout. This RFC takes 35 open stories where one of the two fails.
+
+## Motivation
+
+Every story below was read, and every claim was compared with trails `main` at `1ed6a286ce` (2026-12-27). Three words say how far each fault was confirmed:
+
+- **Ran:** I reproduced it by running that commit.
+- **Read:** the code at that commit still has the shape the story describes. I did not run it.
+- **Reported:** the story reports it, and I confirmed neither the cause nor the symptom.
+
+**A template can render its content out of order (ran).** `<% times(2, (i) => { %><li><%= i %></li><% }) %>END` renders `<li><li>0</li>1</li>END`. Rails renders `<li>0</li><li>1</li>END`. The compiler makes the block async, and a synchronous helper does not wait for it.
+
+**Packages do not all ship the views they need (read).** A compiled view is looked up in `.trails/views` beside the engine's `app/views`. The devise and actiontext packages list that directory in `files`. The lexxy and actionmailbox packages do not, and turbo lists it without `app`.
+
+**Compiled views contain the build machine's paths (ran).** After `pnpm build`, 47 lines in `packages/*/dist/.trails` contain an absolute `BEGIN /…` path from the machine that built them.
+
+**Packages do not load the way a gem does (read).** Importing `@blazetrails/turbo` does not load its engine. Rack-attack and jbuilder do not load their railtie. Engines pass `import.meta.dirname` by hand, in 20 places, and it is undefined in a browser bundle.
+
+The stories with an estimate add up to 1,640 LOC. 16 of the 35 have no estimate, so that total is a floor, not a forecast.
+
+## Design
+
+### Rules for every story
+
+- A template story starts from the ERB behavior, checked by running Ruby, and ends with a test that compares rendered output, not compiled source.
+- A packaging story is proved from a packed tarball in a generated app. The checkout always has the source files, so a test there cannot fail.
+- Names an app writes (elements, data keys, directories) follow the camelCase and kebab-case rules in the trails `CLAUDE.md`.
+
+### Partly done already
+
+- `engine-packages-publish-compiled-views`: done for devise and actiontext in their manifests. Lexxy, actionmailbox, turbo and the test that guards the rule are left.
+- `tse-compiler-marks-template-blocks`: the compiler now marks blocks (trails#11140). Left: delete the `block` helper in `examples/electron-writebook/app/helpers/application-helper.ts` that worked around it.
+- `activestorage-boot-loads-only-configured-services`: Azure is gone, so boot loads four services, not five. It still loads all of them.
+
+### Related, but not duplicates
+
+`precompiled-views-read-their-annotation-id-at-render` and `engine-packages-publish-compiled-views` change what a package ships; do the annotation first, so the published files are right the first time. `concurrent-template-builds-delete-each-others-output` is about `scripts/build-templates.mjs` in the trails repo. RFC 0403 already works on that build, so its owner should agree to the change.
+
+### `templates` (9)
+
+A `.tse` template compiles and reads names as ERB does.
+
+- `tse-sync-block-helper-renders-in-order`: a synchronous helper's block renders in order. Ran.
+- `tse-await-multi-statement-tags`: every helper call in a `<% %>` tag is awaited. Reported.
+- `tse-compiler-marks-template-blocks`: delete the workaround the compiler fix made unnecessary. Read; partly done.
+- `tse-compiler-errors-carry-source-position`: compiler errors name the line. Read.
+- `syntax-error-in-template-answers-empty-500`: a syntax error shows the error page, not an empty 500. Reported.
+- `tse-views-cannot-reference-app-constants`: a view can name an app constant. Reported.
+- `tse-views-reach-core-ext-predicates`: a view can call `isPresent` and its siblings. Read.
+- `template-date-is-ruby-date-not-js-date`: decide what `Date` means in a template. Read; needs a decision.
+- `rendering-helper-render-block-move-across`: `render` takes a block after its options. Read.
+
+### `helpers-and-urls` (7)
+
+View helpers, URLs and error pages answer as Rails does.
+
+- `label-and-placeholder-fallbacks-humanize-camelcase-names`: `fullName` becomes "Full name". Read.
+- `tag-builder-multi-word-element-casing`: multi-word element names follow the casing rule. Read; needs a decision.
+- `layouts-generated-methods-leak-into-action-methods`: generated layout methods are not actions. Read.
+- `representation-url-loses-variation-key-under-path-params`: an image variant's URL works on a slugged route. Reported.
+- `direct-route-blocks-read-async-associations`: a `direct` route can read an association. Read.
+- `rescue-templates-print-ruby-class-path`: error pages print the Ruby class path. Read.
+- `lazy-url-helpers-trap-through-an-including-module`: route helpers load lazily through an including module. Read.
+
+### `rebuilds-and-overlapping-renders` (4)
+
+A view stays correct while files change or two renders overlap.
+
+- `view-stays-stale-when-a-request-lands-before-its-rebuild`: an edited view is shown after its rebuild. Reported.
+- `overlapping-renders-of-one-view-restore-its-state-out-of-order`: two renders on one view keep their own state. Read.
+- `tse-tracker-static-dependency-keeps-a-snake-case-directory`: cache dependencies find kebab-case directories. Read.
+- `concurrent-template-builds-delete-each-others-output`: two template builds do not delete each other's files. Read.
+
+### `packages-ship-and-load` (9)
+
+A package's views, models and migrations work after an install.
+
+- `engine-packages-publish-compiled-views`: every engine publishes its compiled views. Read; partly done.
+- `engine-views-resolve-source-not-dist`: an engine's view path and its compiled views agree. Reported.
+- `precompiled-views-read-their-annotation-id-at-render`: no build-machine paths in packages. Ran.
+- `install-migrations-copies-ts-source-not-dist`: an install task copies the TypeScript migration. Read.
+- `rich-text-model-not-seated-when-actiontext-loads`: `ActionText.RichText` exists once Action Text loads. Read.
+- `turbo-package-entry-requires-engine`: importing turbo loads its engine. Read.
+- `gem-main-file-requires-its-railtie-when-rails-is-defined`: rack-attack, jbuilder and geared-pagination load their railtie. Read.
+- `bundler-require-loads-development-and-test-groups`: development and test packages load in their environments. Read.
+- `engine-called-from-undefined-without-import-meta-dirname`: an engine finds its root in a bundle. Read.
+
+### `boot` (6)
+
+Starting an app runs the same steps as Rails, and only the needed ones.
+
+- `activestorage-boot-loads-only-configured-services`: load only the configured storage services. Read; partly done.
+- `prepare-callbacks-run-before-app-files-load`: `to_prepare` blocks run before app files load. Read; needs a decision.
+- `bootstrap-initialize-error-reporter`: port `initialize_error_reporter`. Read.
+- `boot-template-enables-compile-cache`: turn on Node's compile cache where Rails uses bootsnap. Read.
+- `vite-trails-engine-boot-raises-plugin-compat`: an unconfigured Vite plugin does not stop the app. Read.
+- `vite-source-dir-other-than-app-javascript-is-autoloaded`: `app/frontend` is not autoloaded. Read.
+
+## Non-goals
+
+- **Render speed:** RFC 0375. A fix here must not slow the hot path, but no story here exists to speed it up.
+- **ViewComponent:** RFC 0281 is postponed and stays separate.
+- **Types of names in a view:** they are in "Type-checking an app needs no casts".
+- **Importmap and Propshaft:** out of scope for trails; Vite serves JavaScript.
+
+## Alternatives considered
+
+- **Two RFCs, one for views and one for engines:** the packaging stories fail as views that do not render, and both need the same tarball test.
+- **Make every view helper async:** it would fix the block order, and it would change every template an app has.
+- **Fix the packages one at a time by hand:** the devise and actiontext fixes were made that way, and three more packages still have the fault. The guard test is the point.
+
+## Rollout
+
+1. **Merge.** The finalizer assigns this RFC its number.
+2. **Ingest.** `tasks ingest` publishes the RFC to the shared database.
+3. **Move the stories**, one command per cluster. `<rfc>` is the numbered directory name. `tasks rehome` does not set a story's `cluster:`, so set it to the cluster named here in a follow-up PR.
+
+   ```bash
+   # templates
+   tasks rehome \
+     tse-sync-block-helper-renders-in-order \
+     tse-await-multi-statement-tags \
+     tse-compiler-marks-template-blocks \
+     tse-compiler-errors-carry-source-position \
+     syntax-error-in-template-answers-empty-500 \
+     tse-views-cannot-reference-app-constants \
+     tse-views-reach-core-ext-predicates \
+     template-date-is-ruby-date-not-js-date \
+     rendering-helper-render-block-move-across \
+     --to <rfc>
+   ```
+
+   ```bash
+   # helpers-and-urls
+   tasks rehome \
+     label-and-placeholder-fallbacks-humanize-camelcase-names \
+     tag-builder-multi-word-element-casing \
+     layouts-generated-methods-leak-into-action-methods \
+     representation-url-loses-variation-key-under-path-params \
+     direct-route-blocks-read-async-associations \
+     rescue-templates-print-ruby-class-path \
+     lazy-url-helpers-trap-through-an-including-module \
+     --to <rfc>
+   ```
+
+   ```bash
+   # rebuilds-and-overlapping-renders
+   tasks rehome \
+     view-stays-stale-when-a-request-lands-before-its-rebuild \
+     overlapping-renders-of-one-view-restore-its-state-out-of-order \
+     tse-tracker-static-dependency-keeps-a-snake-case-directory \
+     concurrent-template-builds-delete-each-others-output \
+     --to <rfc>
+   ```
+
+   ```bash
+   # packages-ship-and-load
+   tasks rehome \
+     engine-packages-publish-compiled-views \
+     engine-views-resolve-source-not-dist \
+     precompiled-views-read-their-annotation-id-at-render \
+     install-migrations-copies-ts-source-not-dist \
+     rich-text-model-not-seated-when-actiontext-loads \
+     turbo-package-entry-requires-engine \
+     gem-main-file-requires-its-railtie-when-rails-is-defined \
+     bundler-require-loads-development-and-test-groups \
+     engine-called-from-undefined-without-import-meta-dirname \
+     --to <rfc>
+   ```
+
+   ```bash
+   # boot
+   tasks rehome \
+     activestorage-boot-loads-only-configured-services \
+     prepare-callbacks-run-before-app-files-load \
+     bootstrap-initialize-error-reporter \
+     boot-template-enables-compile-cache \
+     vite-trails-engine-boot-raises-plugin-compat \
+     vite-source-dir-other-than-app-javascript-is-autoloaded \
+     --to <rfc>
+   ```
+
+4. **Activate**: `tasks rfc-status <rfc> active`, then mark each cluster's stories ready with `tasks status-set <id> ready`. A story with an unanswered question below stays in draft until the operator answers it.
+   `rich-text-model-not-seated-when-actiontext-loads` is already `ready` and keeps that status.
+5. **Order of work.** Start with `templates`, beginning with the block order. In `packages-ship-and-load`, add the tarball test first and let it name the broken packages. The other clusters can run in parallel.
+
+This is the fourth of the five RFCs to activate, after "Testing an app".
+
+## Verification
+
+| Measure                                                                                                                              | Now                      | Target        |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------- |
+| Lines with a build-machine path (`grep -r "BEGIN /" --include=*.js packages/*/dist/.trails`)                                         | 47                       | 0             |
+| Packages that render one view in production from a packed tarball (devise, actiontext, lexxy, actionmailbox, turbo)                  | not tested               | 5 of 5, in CI |
+| Template cases (synchronous block, several calls in one tag, app constant, core-ext predicate, syntax error) that match ERB's output | 0 of 5 covered by a test | 5 of 5        |
+| Storage services loaded by an app that configures only Disk                                                                          | 4                        | 1             |
+| Stories open                                                                                                                         | 35                       | 0             |
+
+## Open questions
+
+1. **What is `Date` in a template?** It is Ruby's `Date` today, so `new Date(iso)` raises. Recommendation: keep Ruby's `Date`, as in the rest of trails, and make the error say so.
+2. **How does a view name an app constant?** Options: read it through the autoloader, or allow an import line in the template. Recommendation: the autoloader, because Rails views do the same and RFC 0213 already builds the constant table.
+3. **How do templates reach `isPresent` and its siblings?** They can be names every template sees, or a helper module. Core extensions are not installed on native prototypes, and that ruling stays. Recommendation: a helper module, so an app's own name wins.
+4. **What do multi-word elements look like?** Recommendation: `tag.imgSlider()` renders `<img-slider>`, matching the rule already used for data keys.
+5. **Can `to_prepare` run before the app's files load?** trails loads every file at boot because imports are async. Recommendation: settle the order with the operator before the story is marked ready, since it changes boot for every app.
+
+## Changelog
+
+- 2026-12-27: initial RFC
