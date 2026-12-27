@@ -1,9 +1,9 @@
 ---
 rfc: "0446-omniauth-auth0-gem-port"
 title: "@blazetrails/omniauth-auth0: port the Auth0 sign-in strategy, its ID token validator and private key client authentication"
-status: draft
+status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - omniauth-auth0
