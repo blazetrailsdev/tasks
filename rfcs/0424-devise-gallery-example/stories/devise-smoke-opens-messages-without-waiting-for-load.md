@@ -24,7 +24,7 @@ opened: one of the runs for trails#11950 stopped with `page.waitForURL did not s
 already asked for its favicon.
 
 That PR changed only its own step, `:165`, to `waitForURL(LETTER, { waitUntil: "commit" })`, and Firefox did not hang there
-again in the ten runs that followed. CI runs the smoke in Chromium only, so this shows in local
+again in the nine runs that reached it afterwards. CI runs the smoke in Chromium only, so this shows in local
 `BROWSER=firefox pnpm playground:smoke` runs.
 
 ## Acceptance criteria
