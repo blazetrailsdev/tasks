@@ -5,7 +5,8 @@ updated: 2026-12-24
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
-deps: []
+deps:
+  - sqlite3-total-changes-answers-without-a-statement
 deps-rfc: []
 est-loc: 40
 priority: null
