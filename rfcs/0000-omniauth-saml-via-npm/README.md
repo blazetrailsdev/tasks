@@ -291,7 +291,7 @@ neither the strategy nor ruby-saml knows is ignored, as `Settings#initialize` do
 A `security` hash replaces the defaults rather than merging into them (`settings.rb:13-20`). A missing key
 therefore reads as off, and the adapter keeps that.
 
-**Who tests what.** `omniauth-saml-package-and-settings` tests every **Mapped** and **Raises** row, and the two rows
+**Who tests what.** `omniauth-saml-package-and-settings` tests every **Mapped** and **Raises** row, and the two settings
 it can finish itself. Each other "Handled by us" setting is tested in the story that writes its behaviour:
 
 | Setting                                                                                                                                                                                                       | Story                                |
@@ -300,7 +300,7 @@ it can finish itself. Each other "Handled by us" setting is tested in the story 
 | `idpCertFingerprint`, `idpCertFingerprintAlgorithm`, `messageMaxBytesize`, `security.checkIdpCertExpiration`                                                                                                  | `omniauth-saml-verified-assertion`   |
 | `idpEntityId`, `security.wantNameId`, `security.strictAudienceValidation`, all response options                                                                                                               | `omniauth-saml-response-validations` |
 | `security.authnRequestsSigned`, `security.wantAssertionsEncrypted`, `certificateNew`, `singleLogoutServiceUrl`, `singleLogoutServiceBinding` and their older names                                            | `omniauth-saml-sign-in-strategy`     |
-| `security.logoutRequestsSigned`, `security.logoutResponsesSigned`, `security.lowercaseUrlEncoding`, `soft`, and `idpEntityId`, `messageMaxBytesize` and `security.checkIdpCertExpiration` for logout messages | `omniauth-saml-single-logout`        |
+| `security.logoutRequestsSigned`, `security.logoutResponsesSigned`, `security.lowercaseUrlEncoding`, `soft`, and `idpEntityId`, `messageMaxBytesize` and `security.checkIdpCertExpiration` for logout messages | `omniauth-saml-logout-messages`      |
 
 ### 7. Async
 
@@ -334,8 +334,7 @@ ruby-saml validates each message against `lib/schemas/saml-schema-protocol-2.0.x
 files. Verbatim, the four are 1,030 lines, more than a whole story's budget. The package ships copies with comments
 and line breaks removed, one line each, written by a small script from the vendored ones. I checked that both
 versions accept the gem's sample response and reject a changed one. ruby-saml's other eight schema files are not
-shipped; none of them is needed
-at run time.
+shipped, since none is needed at run time.
 
 The metadata test needs its own set. `saml-schema-metadata-2.0.xsd` imports four files by relative path: `xml.xsd`
 and three of the shipped ones. The same script writes all five into one test fixture directory, five lines in all, so
@@ -348,7 +347,6 @@ every import resolves there. I checked that this set accepts metadata from ruby-
 - **The whole `OneLogin::RubySaml::Response` API.** The gem's README tells apps they may use
   `extra.response_object` in a controller. The port exposes the adapter's `Response` there. It has the methods in
   § 4 and no others, and the package README says so.
-
 - **`IdpMetadataParser`.** ruby-saml has it; the strategy never calls it.
 - **Acting as an identity provider.** The gem does not.
 - **Hardening beyond the gem.** § 5.6 lists what the gem leaves out. An app that needs replay protection
@@ -372,11 +370,12 @@ every import resolves there. I checked that this set accepts metadata from ruby-
 |     2 | `omniauth-saml-verified-assertion`         | Signature, fingerprint, decryption, malformed input           |     800 | `omniauth-saml-package-and-settings`                                           |
 |     3 | `omniauth-saml-response-validations`       | Every check after the signature; `Attributes`                 |     950 | `omniauth-saml-verified-assertion`, `nokogiri-xml-schema-validates-a-document` |
 |     4 | `omniauth-saml-sign-in-strategy`           | The strategy's request and callback phases, and metadata      |     930 | `omniauth-saml-response-validations`                                           |
-|     5 | `omniauth-saml-single-logout`              | Both directions of single logout                              |     980 | `omniauth-saml-sign-in-strategy`                                               |
+|     4 | `omniauth-saml-logout-messages`            | The four logout messages, sent and received                   |     620 | `omniauth-saml-response-validations`                                           |
+|     5 | `omniauth-saml-single-logout`              | The strategy's logout, in both directions                     |     500 | `omniauth-saml-sign-in-strategy`, `omniauth-saml-logout-messages`              |
 
-Total: 5,340 lines. Each estimate counts the library and spec lines ported, the adapter code, and tests for
-the rejected cases, and the fixtures
-that must be committed because CI's unit-test job has no `vendor/`. Every story is under the 1,000-line ceiling. Nothing outside this RFC blocks it.
+Total: 5,480 lines. Each estimate counts the library and spec lines ported, the adapter code, tests for the rejected
+cases, and the fixtures that must be committed because CI's unit-test job has no `vendor/`. Every story is under the
+1,000-line ceiling. Nothing outside this RFC blocks it.
 
 ## Verification
 
@@ -388,7 +387,7 @@ that must be committed because CI's unit-test job has no `vendor/`. Every story 
 ## Open questions
 
 1. **Is node-saml still the right base, now that the adapter does most of the checking?**
-   (a) Go ahead as written: about 5,340 lines, with the signature and decryption code kept upstream.
+   (a) Go ahead as written: about 5,480 lines, with the signature and decryption code kept upstream.
    (b) Port ruby-saml itself over `@blazetrails/nokogiri`: 4,736 library and 7,558 test lines, scored by
    the parity gates and closest to Ruby. trails would then own XML signature verification.
    **Recommendation: (a).** What the adapter writes is plain checks on verified XML, each with a Ruby

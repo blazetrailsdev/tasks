@@ -94,7 +94,7 @@ this gem badly. I ran each case through `jose`, `@blazetrails/jwt` and the Ruby 
 | ES256K                                               | Accepted       | Not supported              | Accepted                             |
 | PS256                                                | Accepted       | Supported                  | Accepted                             |
 | RSA key under 2048 bits, verifying                   | Accepted       | Refused                    | Accepted                             |
-| HMAC with an empty secret                            | Accepted       | Not run                    | Refused                              |
+| HMAC with an empty secret                            | Accepted       | Refused                    | Refused                              |
 | Calling style                                        | Synchronous    | Asynchronous               | Synchronous                          |
 
 `@blazetrails/jwt` already ships with trails, matches the gem's algorithms, and keeps `decode_id_token` as
@@ -277,7 +277,6 @@ is the shared test provider in RFC 0451.
 ## Non-goals
 
 - **SAML.** It is a separate RFC, `omniauth-saml-via-npm`. The two share no code and can ship in either order.
-
 - **Refreshing or revoking tokens, and dynamic registration.** The strategy calls none of them.
 - **`OpenIDConnect.http_config`.** It configures Faraday, which trails does not have. The strategy never calls it.
 - **Encrypted ID tokens.** The strategy passes no decryption key, so they fail in Ruby too.
@@ -326,7 +325,8 @@ rejected cases. Every story is under the 1,000-line ceiling.
    **Recommendation: (a).** It refuses only responses the specification forbids, no gem test expects otherwise, and
    the alternative is to disable a check we already have. It belongs in the adapter's `userinfo!`, so the strategy
    stays as the gem has it: the access token already holds the ID token, which the strategy has verified by then
-   (`:286`). The callback story is written for (a).
+   (`:286`). The client-adapter story covers both answers, and
+   the callback story is written for (a).
 
 ## Changelog
 

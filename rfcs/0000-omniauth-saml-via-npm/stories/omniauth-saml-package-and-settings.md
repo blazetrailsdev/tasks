@@ -46,9 +46,8 @@ RFC § Design 9 covers the schema files.
       `unportedFiles` row that names what replaces it.
 - [ ] `version.rb` and `saml/validation_error.rb` are ported.
 - [ ] `lib/ruby-saml/schemas/` holds the four schema files RFC § Design 9 names, one line each, with the
-      script that writes them. The script also writes the
-      five-file metadata set into the test fixtures. The built package includes the first four, and `NOTICE` credits OASIS, the W3C and
-      ruby-saml.
+      script that writes them. The script also writes the five-file metadata set into the test fixtures. The built
+      package includes the first four, and `NOTICE` credits OASIS, the W3C and ruby-saml.
 - [ ] The adapter's `Settings`, `ValidationError` and `SettingError` exist under
       `lib/ruby-saml/`, with `/** @noRailsEquivalent PERMANENT */`.
 - [ ] **Every Mapped and Raises row of RFC § Design 6 has a test.** A mapped option reaches node-saml under the
