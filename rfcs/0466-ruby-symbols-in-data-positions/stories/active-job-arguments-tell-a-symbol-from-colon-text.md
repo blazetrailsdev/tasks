@@ -2,7 +2,7 @@
 title: "Active Job: a string argument that starts with a colon stays a String"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: serializers
 packages: ["activejob", "solid-queue"]
 deps: ["ruby-compat-core-answers-a-js-symbol"]

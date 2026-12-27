@@ -2,7 +2,7 @@
 title: "hashie, oauth2, paper_trail and lograge: a colon in a key or value is text"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
 packages: ["hashie", "oauth2", "paper-trail", "lograge"]
 deps: ["ruby-compat-core-answers-a-js-symbol", "hash-key-conversion-keeps-a-leading-colon"]

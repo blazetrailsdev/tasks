@@ -1,5 +1,5 @@
 ---
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 title: "Ruby Symbols in data positions: a string is always a String"
 status: draft
 created: 2026-12-27
@@ -44,9 +44,7 @@ related-rfcs:
   - "0316-i18n"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` assigns the number. -->
-
-# RFC — Ruby Symbols in data positions: a string is always a String
+# RFC 0466 — Ruby Symbols in data positions: a string is always a String
 
 ## Summary
 

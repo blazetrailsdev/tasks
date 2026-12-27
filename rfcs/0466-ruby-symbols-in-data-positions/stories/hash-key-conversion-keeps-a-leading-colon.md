@@ -2,7 +2,7 @@
 title: "HashWithIndifferentAccess and stringify_keys keep a leading colon in a String key"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
 packages: ["activesupport", "actionpack", "actionview"]
 deps: ["ruby-compat-core-answers-a-js-symbol"]

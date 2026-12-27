@@ -2,7 +2,7 @@
 title: "ruby-compat: inspect, to_s, class and equality answer a JS symbol as a Ruby Symbol"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: ruby-compat-core
 packages: ["ruby-compat"]
 deps: ["data-symbol-rule-in-claude-md"]

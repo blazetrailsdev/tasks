@@ -2,7 +2,7 @@
 title: "Psych: dump quotes text that starts with a colon; load answers a JS symbol"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: serializers
 packages:
   [

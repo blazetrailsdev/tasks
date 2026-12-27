@@ -2,7 +2,7 @@
 title: "I18n: a translation whose text starts with a colon is not a link"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
 packages: ["i18n", "trails-i18n", "activemodel", "actionview"]
 deps: ["psych-tells-a-symbol-from-colon-text"]

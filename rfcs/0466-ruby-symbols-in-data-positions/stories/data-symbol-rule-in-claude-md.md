@@ -2,7 +2,7 @@
 title: "Restate the Symbol rule in the package guides and the decision history"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling
 packages: ["ruby-compat", "msgpack", "hashie"]
 deps: ["builder-colon-text-is-a-string"]

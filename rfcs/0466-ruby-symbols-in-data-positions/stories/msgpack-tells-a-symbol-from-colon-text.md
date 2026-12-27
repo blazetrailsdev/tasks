@@ -2,7 +2,7 @@
 title: "msgpack: a string that starts with a colon packs as a str"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: serializers
 packages: ["msgpack", "activesupport"]
 deps: ["ruby-compat-core-answers-a-js-symbol"]

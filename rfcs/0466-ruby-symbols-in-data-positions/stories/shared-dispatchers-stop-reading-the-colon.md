@@ -2,7 +2,7 @@
 title: "ruby-compat's class test and to_s no longer read a colon as a Symbol"
 status: draft
 updated: 2026-12-27
-rfc: "0000-ruby-symbols-in-data-positions"
+rfc: "0466-ruby-symbols-in-data-positions"
 cluster: close
 packages: ["ruby-compat", "actioncable"]
 deps:
