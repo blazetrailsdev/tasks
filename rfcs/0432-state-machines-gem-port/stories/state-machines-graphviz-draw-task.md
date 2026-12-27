@@ -5,7 +5,8 @@ updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - state-machines-graphviz
 deps-rfc: []
 est-loc: null
 priority: null
