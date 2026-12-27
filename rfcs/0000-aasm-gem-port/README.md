@@ -31,7 +31,7 @@ It works on plain classes and Active Record models.
 
 The port is 23 stories, about 10,500 estimated lines, most of them tests. The first useful
 result, an Active Record model whose events save and run callbacks, takes 7 of them, about
-3,300 lines.
+3,400 lines.
 
 ## Motivation
 
@@ -220,7 +220,7 @@ The files above are `PERMANENT` `unportedFiles` rows.
    `aasm-inspection-specs`, `aasm-namespace-and-subclass-specs`
 4. **Active Record:** `aasm-activerecord-persistence`,
    `aasm-activerecord-scope-and-save-specs`, `aasm-activerecord-transaction-specs`,
-   `aasm-activerecord-multiple-specs`, `aasm-localizer`, `aasm-model-type-generator`
+   `aasm-activerecord-multiple-specs`, `aasm-localizer-specs`, `aasm-model-type-generator`
 5. **Tools:** `aasm-test-helpers`, `aasm-generator`
 6. **Close:** `aasm-parity-closeout`
 

@@ -7,7 +7,7 @@ cluster: aasm-activerecord
 packages: ["aasm"]
 deps: ["aasm-activerecord-persistence"]
 deps-rfc: []
-est-loc: 460
+est-loc: 660
 priority: null
 pr: null
 claim: null
@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 The middle of the spec: scopes, `noDirectAssignment`, conditional initial states, saving with and
-without validation, and `requiresLock`.
+without validation, and `requiresLock`. The transaction specs reuse several of these models.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -36,6 +36,10 @@ definitions.
 - `thief.rb` (20 lines)
 - `invalid_persistor.rb` (28 lines)
 - `silent_persistor.rb` (28 lines)
+- `transactor.rb` (87 lines)
+- `validator.rb` (105 lines)
+- `worker.rb` (2 lines)
+- `work.rb` (3 lines)
 - `persisted_state.rb` (12 lines)
 - `provided_and_persisted_state.rb` (21 lines)
 

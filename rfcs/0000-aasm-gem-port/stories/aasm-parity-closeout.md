@@ -14,7 +14,7 @@ deps:
     "aasm-inspection-specs",
     "aasm-namespace-and-subclass-specs",
     "aasm-activerecord-multiple-specs",
-    "aasm-localizer",
+    "aasm-localizer-specs",
     "aasm-model-type-generator",
     "aasm-test-helpers",
     "aasm-generator",

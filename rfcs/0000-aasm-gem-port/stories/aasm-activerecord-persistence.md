@@ -43,6 +43,7 @@ definitions.
 `vendor/aasm/v6.0.0/spec/`:
 
 - `database.rb` (48 lines)
+- `en.yml` (8 lines)
 
 `vendor/aasm/v6.0.0/spec/unit/persistence/`:
 

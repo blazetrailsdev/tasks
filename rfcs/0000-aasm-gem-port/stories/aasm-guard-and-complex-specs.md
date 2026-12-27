@@ -7,7 +7,7 @@ cluster: aasm-core-specs
 packages: ["aasm"]
 deps: ["aasm-dsl-and-instance"]
 deps-rfc: []
-est-loc: 810
+est-loc: 770
 priority: null
 pr: null
 claim: null
@@ -49,8 +49,7 @@ definitions.
 - `guardian_without_from_specified.rb` (14 lines)
 - `multiple_transitions_that_differ_only_by_guard.rb` (24 lines)
 - `complex_example.rb` (170 lines)
-- `simple_multiple_example.rb` (37 lines)
 
 ## Acceptance criteria
 
-- [ ] Every test above is ported under its upstream name and passes.
+- [ ] Every test above, except that one case, is ported under its upstream name and passes.

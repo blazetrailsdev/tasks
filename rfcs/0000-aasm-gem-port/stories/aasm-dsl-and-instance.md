@@ -7,7 +7,7 @@ cluster: aasm-core
 packages: ["aasm"]
 deps: ["aasm-machine"]
 deps-rfc: []
-est-loc: 800
+est-loc: 830
 priority: null
 pr: null
 claim: null
@@ -56,6 +56,7 @@ definitions.
 `vendor/aasm/v6.0.0/spec/models/`:
 
 - `simple_example.rb` (18 lines)
+- `simple_multiple_example.rb` (37 lines)
 - `process_with_new_dsl.rb` (24 lines)
 - `states_on_one_line_example.rb` (7 lines)
 - `double_definer.rb` (16 lines)

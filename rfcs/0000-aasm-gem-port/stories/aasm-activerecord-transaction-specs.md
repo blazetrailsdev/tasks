@@ -5,9 +5,9 @@ updated: 2026-12-27
 rfc: "0000-aasm-gem-port"
 cluster: aasm-activerecord
 packages: ["aasm"]
-deps: ["aasm-activerecord-persistence"]
+deps: ["aasm-activerecord-scope-and-save-specs"]
 deps-rfc: []
-est-loc: 610
+est-loc: 420
 priority: null
 pr: null
 claim: null
@@ -19,7 +19,8 @@ closed-reason: null
 ## Context
 
 The rest of the spec: transactions, `afterCommit`, the transaction callbacks, `timestamps` and
-`runWithoutValidationBang()`.
+`runWithoutValidationBang()`. `Transactor`, `Validator`, `Worker` and `InvalidPersistor` come from
+`aasm-activerecord-scope-and-save-specs`.
 
 `afterCommit` uses the model's `currentTransaction().afterCommit` in place of the
 `after_commit_everywhere` gem (RFC § 7). Upstream runs its suite with that gem installed, so
@@ -34,10 +35,6 @@ definitions.
 
 `vendor/aasm/v6.0.0/spec/models/active_record/`:
 
-- `transactor.rb` (87 lines)
-- `validator.rb` (105 lines)
-- `worker.rb` (2 lines)
-- `work.rb` (3 lines)
 - `active_record_callback.rb` (75 lines)
 - `basic_active_record_two_state_machines_example.rb` (21 lines)
 - `readme_job.rb` (17 lines)

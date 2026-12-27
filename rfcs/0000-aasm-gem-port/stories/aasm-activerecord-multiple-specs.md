@@ -5,7 +5,7 @@ updated: 2026-12-27
 rfc: "0000-aasm-gem-port"
 cluster: aasm-activerecord
 packages: ["aasm"]
-deps: ["aasm-activerecord-scope-and-save-specs", "aasm-activerecord-transaction-specs"]
+deps: ["aasm-activerecord-transaction-specs", "aasm-guard-and-complex-specs"]
 deps-rfc: []
 est-loc: 520
 priority: null
@@ -18,8 +18,9 @@ closed-reason: null
 
 ## Context
 
-The same behaviour on models with named machines. Their models are in the files the two stories
-before this one port. It also adds the Active Record case from `guard_spec.rb`.
+The same behaviour on models with named machines. Most of their models are in
+files that earlier Active Record stories port. It also adds the Active Record case that
+`aasm-guard-and-complex-specs` left out of `guard_spec.rb`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
