@@ -41,3 +41,12 @@ it initializes each database first (`:178-182`), then migrates in a temporary po
 - If the port waits or does work Rails does not, `prepareAll` is converged on `database_tasks.rb:174-206`.
 - If it was only a slow runner, the test gets a timeout that fits the measured time, with its name unchanged.
 - A timed-out run of this test does not leave its pool behind to fail `helper.ts:135` as well.
+
+## Finding
+
+7.4s was a slow runner, not a wait in the port. Measured on 2026-12-27, `prepareAll` in this test takes 57 to 97ms
+(median 66ms) over 26 runs, of which about 40ms is CPU time. With both databases on tmpfs the median is 41ms, so most of the
+rest is SQLite syncing its files. A cold first run on a machine with a load of about 110 on 24 cores took 433ms:
+124ms in the `initialize_database` step, 27ms in `db_configs_with_versions`, and 191ms and 89ms in the two migrations. No step
+has a fixed delay, and the body matches `database_tasks.rb:174-206` line for line. The reported 7387ms is itself past the 5000ms
+timer, so the event loop was not running when that timer was due.
