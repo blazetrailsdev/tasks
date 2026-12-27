@@ -24,8 +24,8 @@ in 32 packages. The largest marks are `chat` 47, `pundit` 16, `trailties` 16 and
 `devise` 11. `pnpm parity:api:visibility --report` lists each one with its Ruby
 `file:line`.
 
-99 of them are members of a module or an exported object literal, which
-`rails-private-jsdoc` does not visit. Examples:
+95 of them are members of an object literal, which `rails-private-jsdoc` does
+not visit. Examples:
 
 - `Predications.groupingAny` in `packages/arel/lib/predications.ts`, private at
   `vendor/rails/v8.1.4.1/activerecord/lib/arel/predications.rb:232`.
