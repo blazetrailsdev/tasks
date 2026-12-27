@@ -1,14 +1,14 @@
 ---
-title: "state-machines-graphviz-draw-task"
+title: "state_machines-graphviz: the draw task, its trailtie and the remaining 30 tests"
 status: draft
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
-cluster: null
-packages: []
+cluster: state-machines-tools
+packages: ["state-machines-graphviz"]
 deps:
   - state-machines-graphviz
 deps-rfc: []
-est-loc: null
+est-loc: 640
 priority: null
 pr: null
 claim: null
@@ -21,8 +21,9 @@ closed-reason: null
 
 `state-machines-graphviz` shipped `Graph`, `Renderer`, `Graphviz.draw` and 34 of the gem's 64 tests.
 The whole port was about 1,600 lines, over the 1,000-line ceiling, so this story has the rest. Its code is
-written and passed all 64 tests on 2026-12-26. It is on the local branch `state-machines-graphviz-rest`
-of the operator's trails clone, which was never pushed.
+written and passed all 64 tests on 2026-12-26. It is on the branch
+`state-machines-graphviz-rest` of `blazetrailsdev/trails`. Copy the files from it. Do not merge it: it is
+based on an older main and also holds the code that already shipped.
 
 **The draw task.** `packages/state-machines-graphviz/lib/graphviz.ts` does not load a trailtie yet.
 
