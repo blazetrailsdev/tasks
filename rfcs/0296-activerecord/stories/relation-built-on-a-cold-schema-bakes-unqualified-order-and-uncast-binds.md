@@ -65,6 +65,25 @@ each test run alone with `-t`, against the rows Ruby finds:
 
 The whole file passes because an earlier test loads the schema.
 
+### Decision
+
+Operator, 2026-12-27: resolve the type later. The clause stays unresolved and the column
+type is looked up when the SQL is generated, after the schema has loaded. A cold build
+does not raise.
+
+trails#11932 does this for binds: `DeferredQueryAttribute`
+(`packages/activerecord/lib/relation/predicate-builder/deferred-query-attribute.ts`), with
+`Relation#_materializeDeferredDistinctPkPredicates` loading the relation's own model on
+every path that runs a query.
+
+### What is left
+
+- The unqualified `order`: `arelColumn` still reads a cold `columnsHash`.
+- A type whose `isForceEquality` is true, such as a PostgreSQL array column.
+  `PredicateBuilder#build` asks the cold type, so an array value takes the array handler.
+- A cold model other than the relation's own, in a subquery or an association condition.
+  Its binds are deferred, but only the relation's own model is loaded.
+
 ## Acceptance criteria
 
 - A failing test first: the reproduction above, asserting the cold relation's
