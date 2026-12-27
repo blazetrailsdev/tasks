@@ -5,7 +5,9 @@ updated: 2026-12-26
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]
-deps: [sidekiq-parity-setup-findings]
+deps:
+  - sidekiq-parity-setup-findings
+  - parity-api-credits-generated-members-of-a-plain-object-module
 deps-rfc: []
 est-loc: 300
 priority: null
