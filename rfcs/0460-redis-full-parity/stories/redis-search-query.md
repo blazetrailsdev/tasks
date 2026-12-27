@@ -1,6 +1,6 @@
 ---
 title: "redis: port the search Query builder and its predicates"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-search

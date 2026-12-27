@@ -1,7 +1,7 @@
 ---
 rfc: "0449-omniauth-github-gem-port"
 title: "@blazetrails/omniauth-github: port the GitHub sign-in strategy, with verified email lookup and Enterprise hosts"
-status: active
+status: closed
 created: 2026-12-26
 updated: 2026-12-27
 owner: "@deanmarano"

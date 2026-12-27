@@ -1,6 +1,6 @@
 ---
 title: "Close out parity and document the packages"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-close
@@ -56,7 +56,7 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#11941
 claim: "2026-12-27T15:28:58Z"
 assignee: "state-machines-class-method-type-generator"
 blocked-by: null

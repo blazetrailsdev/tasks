@@ -1,6 +1,6 @@
 ---
 title: "Type sidekiqOptions on Active Job classes, and take the framework as peers"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-rails

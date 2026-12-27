@@ -1,6 +1,6 @@
 ---
 title: "cold-schema-binds-test-fails-without-prepared-statements"
-status: draft
+status: in-progress
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11942
+claim: "2026-12-27T16:29:07Z"
+assignee: "cold-schema-binds-test-fails-without-prepared-statements"
 blocked-by: null
 closed-reason: null
 ---

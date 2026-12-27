@@ -1,7 +1,7 @@
 ---
 rfc: "0447-omniauth-entra-id-gem-port"
 title: "@blazetrails/omniauth-entra-id: port the Microsoft Entra ID sign-in strategy, with tenants, B2C, AD FS and certificates"
-status: active
+status: closed
 created: 2026-12-26
 updated: 2026-12-27
 owner: "@deanmarano"

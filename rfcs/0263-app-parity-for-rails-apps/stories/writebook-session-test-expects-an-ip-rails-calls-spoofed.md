@@ -1,6 +1,6 @@
 ---
 title: "writebook-session-test-expects-an-ip-rails-calls-spoofed"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null

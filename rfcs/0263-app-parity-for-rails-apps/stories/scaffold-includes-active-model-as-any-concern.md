@@ -1,6 +1,6 @@
 ---
 title: "scaffold writes include ActiveModel::Model like any other concern"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null

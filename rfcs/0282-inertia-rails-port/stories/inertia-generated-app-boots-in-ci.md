@@ -1,6 +1,6 @@
 ---
 title: "CI boots an app made by the Inertia generators"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: null
