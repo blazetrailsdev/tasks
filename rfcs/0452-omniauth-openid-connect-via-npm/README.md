@@ -1,5 +1,5 @@
 ---
-rfc: "0000-omniauth-openid-connect-via-npm"
+rfc: "0452-omniauth-openid-connect-via-npm"
 title: "@blazetrails/omniauth-openid-connect: port the omniauth_openid_connect strategy over npm oauth4webapi and @blazetrails/jwt, which stand in for the openid_connect gem"
 status: draft
 created: 2026-12-26
@@ -17,12 +17,7 @@ related-rfcs:
   - "0268-jwt-full-parity"
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Sign in with any OpenID Connect provider: `omniauth_openid_connect` over npm `oauth4webapi`
+# RFC 0452 — Sign in with any OpenID Connect provider: `omniauth_openid_connect` over npm `oauth4webapi`
 
 ## Summary
 

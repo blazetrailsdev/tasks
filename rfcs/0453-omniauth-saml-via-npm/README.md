@@ -1,5 +1,5 @@
 ---
-rfc: "0000-omniauth-saml-via-npm"
+rfc: "0453-omniauth-saml-via-npm"
 title: "@blazetrails/omniauth-saml: port the omniauth-saml strategy over npm @node-saml/node-saml, which stands in for ruby-saml's cryptography"
 status: draft
 created: 2026-12-26
@@ -19,12 +19,7 @@ related-rfcs:
   - "0259-near-complete-packages-to-100"
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — Sign in with SAML: `omniauth-saml` over npm `@node-saml/node-saml`
+# RFC 0453 — Sign in with SAML: `omniauth-saml` over npm `@node-saml/node-saml`
 
 ## Summary
 

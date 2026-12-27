@@ -2,7 +2,7 @@
 title: "Build and check the four SAML logout messages"
 status: draft
 updated: 2026-12-26
-rfc: "0000-omniauth-saml-via-npm"
+rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-adapter
 packages: ["omniauth-saml"]
 deps:

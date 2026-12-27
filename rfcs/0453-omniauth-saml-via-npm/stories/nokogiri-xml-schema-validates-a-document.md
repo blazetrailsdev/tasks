@@ -2,7 +2,7 @@
 title: "Port Nokogiri::XML::Schema, so a document can be validated against an XSD"
 status: draft
 updated: 2026-12-26
-rfc: "0000-omniauth-saml-via-npm"
+rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-groundwork
 packages: ["nokogiri"]
 deps: []

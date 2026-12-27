@@ -2,7 +2,7 @@
 title: "Verify and decrypt a SAML response, and return only the bytes a signature covers"
 status: draft
 updated: 2026-12-26
-rfc: "0000-omniauth-saml-via-npm"
+rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-adapter
 packages: ["omniauth-saml"]
 deps:

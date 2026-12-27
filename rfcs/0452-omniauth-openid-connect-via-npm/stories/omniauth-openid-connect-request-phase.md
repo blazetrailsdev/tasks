@@ -2,7 +2,7 @@
 title: "Port the omniauth_openid_connect strategy's options, authorize URL, discovery and logout"
 status: draft
 updated: 2026-12-26
-rfc: "0000-omniauth-openid-connect-via-npm"
+rfc: "0452-omniauth-openid-connect-via-npm"
 cluster: oidc-strategy
 packages: ["omniauth-openid-connect"]
 deps:

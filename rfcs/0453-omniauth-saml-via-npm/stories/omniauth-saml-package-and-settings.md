@@ -2,7 +2,7 @@
 title: "Create @blazetrails/omniauth-saml, with the settings that map every option or raise"
 status: draft
 updated: 2026-12-26
-rfc: "0000-omniauth-saml-via-npm"
+rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-groundwork
 packages: ["omniauth-saml"]
 deps: []
