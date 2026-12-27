@@ -71,8 +71,8 @@ Operator, 2026-12-27: resolve the type later. The clause stays unresolved and th
 type is looked up when the SQL is generated, after the schema has loaded. A cold build
 does not raise.
 
-trails#11932 does this for binds: `DeferredQueryAttribute`
-(`packages/activerecord/lib/relation/predicate-builder/deferred-query-attribute.ts`), with
+trails#11932 does this for binds and ranges: `deferUntilSchemaLoads`
+(`packages/activerecord/lib/relation/predicate-builder/deferred-distinct-pk-in.ts`), with
 `Relation#_materializeDeferredDistinctPkPredicates` loading the relation's own model on
 every path that runs a query.
 
