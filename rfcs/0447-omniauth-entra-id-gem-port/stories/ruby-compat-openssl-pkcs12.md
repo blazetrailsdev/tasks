@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: OpenSSL::PKCS12"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0447-omniauth-entra-id-gem-port"
 cluster: entra-groundwork
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11923
+claim: "2026-12-27T04:23:07Z"
+assignee: "ruby-compat-openssl-pkcs12"
 blocked-by: null
 closed-reason: null
 ---

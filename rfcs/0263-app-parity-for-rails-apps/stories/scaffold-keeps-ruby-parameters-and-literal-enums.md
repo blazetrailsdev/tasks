@@ -1,6 +1,6 @@
 ---
 title: "scaffold-keeps-ruby-parameters-and-literal-enums"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#11919
 claim: "2026-12-27T03:18:51Z"
 assignee: "gem-registry-lists-vitest-matchers-spec-gems"
 blocked-by: null

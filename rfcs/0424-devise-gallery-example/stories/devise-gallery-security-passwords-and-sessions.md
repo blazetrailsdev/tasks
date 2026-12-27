@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: the strict account's password, session and expiry rules"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-security", "rails-email-validator"]
@@ -9,9 +9,9 @@ deps: ["devise-gallery-loads-every-plugin", "playground-boots-devise"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11926
+claim: "2026-12-27T04:18:32Z"
+assignee: "devise-gallery-security-passwords-and-sessions"
 blocked-by: null
 closed-reason: null
 ---

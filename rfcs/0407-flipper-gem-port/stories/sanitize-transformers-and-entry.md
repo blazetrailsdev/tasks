@@ -1,6 +1,6 @@
 ---
 title: "sanitize: port Sanitize and the HTML transformers"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
@@ -9,7 +9,7 @@ deps: ["sanitize-css"]
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
+pr: trails#11921
 claim: "2026-12-27T02:59:43Z"
 assignee: "sanitize-transformers-and-entry"
 blocked-by: null

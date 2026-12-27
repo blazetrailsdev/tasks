@@ -1,7 +1,7 @@
 ---
 title: "Port Entra ID sign-in with a certificate"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0447-omniauth-entra-id-gem-port"
 cluster: entra-strategy
 packages: ["omniauth-entra-id"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11923
+claim: "2026-12-27T04:23:11Z"
+assignee: "omniauth-entra-id-certificate"
 blocked-by: null
 closed-reason: null
 ---

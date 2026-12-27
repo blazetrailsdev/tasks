@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc writes the state machine types for a model"
-status: ready
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-activerecord
 packages: ["activerecord-cli", "state-machines"]
@@ -9,9 +9,9 @@ deps: ["state-machines-method-types", "state-machines-activerecord-base"]
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11927
+claim: "2026-12-27T04:38:31Z"
+assignee: "state-machines-model-type-generator"
 blocked-by: null
 closed-reason: null
 ---

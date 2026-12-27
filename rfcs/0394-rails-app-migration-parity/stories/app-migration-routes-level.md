@@ -1,6 +1,6 @@
 ---
 title: "Routes level: rails routes against the trails route set"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
@@ -9,7 +9,7 @@ deps: [app-migration-level-taxonomy-and-report]
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
+pr: trails#11924
 claim: "2026-12-27T03:59:43Z"
 assignee: "app-migration-gems-level"
 blocked-by: null

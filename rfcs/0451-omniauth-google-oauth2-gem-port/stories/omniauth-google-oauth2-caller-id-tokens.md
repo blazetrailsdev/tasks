@@ -1,7 +1,7 @@
 ---
 title: "Verify a caller-supplied Google ID token against Google's published keys"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-strategy
 packages: ["omniauth-google-oauth2"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11925
+claim: "2026-12-27T04:34:27Z"
+assignee: "omniauth-google-oauth2-caller-id-tokens"
 blocked-by: null
 closed-reason: null
 ---

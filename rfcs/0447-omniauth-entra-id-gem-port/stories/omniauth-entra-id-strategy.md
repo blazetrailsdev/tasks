@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/omniauth-entra-id: tenants, B2C, AD FS and tenant providers"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0447-omniauth-entra-id-gem-port"
 cluster: entra-strategy
 packages: ["omniauth-entra-id"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11923
+claim: "2026-12-27T04:23:00Z"
+assignee: "omniauth-entra-id-strategy"
 blocked-by: null
 closed-reason: null
 ---

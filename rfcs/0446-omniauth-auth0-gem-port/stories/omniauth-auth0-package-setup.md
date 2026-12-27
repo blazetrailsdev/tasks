@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/omniauth-auth0: client assertion, telemetry and ID token signature checks"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0446-omniauth-auth0-gem-port"
 cluster: auth0-strategy
 packages: ["omniauth-auth0"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11922
+claim: "2026-12-27T04:15:17Z"
+assignee: "omniauth-auth0-package-setup"
 blocked-by: null
 closed-reason: null
 ---

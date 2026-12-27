@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: "2026-12-27T03:18:51Z"
-assignee: "gem-registry-lists-vitest-matchers-spec-gems"
+claim: "2026-12-27T04:58:27Z"
+assignee: "add-visibility-parity-gate"
 blocked-by: null
 closed-reason: null
 ---

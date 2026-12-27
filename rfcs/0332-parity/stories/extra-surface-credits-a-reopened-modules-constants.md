@@ -1,6 +1,6 @@
 ---
 title: "extra-surface-credits-a-reopened-modules-constants"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0332-parity"
 cluster: null

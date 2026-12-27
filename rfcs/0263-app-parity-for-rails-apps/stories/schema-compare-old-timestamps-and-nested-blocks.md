@@ -1,6 +1,6 @@
 ---
 title: "Schema surface: precision of pre-7.0 timestamps, and the block of a statement it cannot expand"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 35
 priority: null
-pr: null
+pr: trails#11919
 claim: "2026-12-27T03:18:51Z"
 assignee: "gem-registry-lists-vitest-matchers-spec-gems"
 blocked-by: null

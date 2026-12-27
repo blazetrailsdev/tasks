@@ -1,7 +1,7 @@
 ---
 title: "Add a visibility parity gate to parity:api"
-status: ready
-updated: 2026-08-28
+status: claimed
+updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: ["activerecord", "activesupport"]
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 380
 priority: 7
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T04:58:27Z"
+assignee: "add-visibility-parity-gate"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Hashie::Mash answers respond_to? for a predicate name"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0447-omniauth-entra-id-gem-port"
 cluster: entra-groundwork
 packages: ["hashie"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11923
+claim: "2026-12-27T04:22:57Z"
+assignee: "hashie-mash-respond-to-predicate-names"
 blocked-by: null
 closed-reason: null
 ---

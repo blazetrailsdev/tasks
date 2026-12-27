@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Net::HTTP.start, get and get_response"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0446-omniauth-auth0-gem-port"
 cluster: auth0-groundwork
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11922
+claim: "2026-12-27T04:15:12Z"
+assignee: "ruby-compat-net-http-class-get"
 blocked-by: null
 closed-reason: null
 ---

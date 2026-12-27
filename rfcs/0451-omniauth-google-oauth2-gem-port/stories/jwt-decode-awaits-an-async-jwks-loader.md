@@ -1,7 +1,7 @@
 ---
 title: "JWT.decode accepts a jwks loader that returns a promise"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-groundwork
 packages: ["jwt"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11925
+claim: "2026-12-27T04:34:09Z"
+assignee: "jwt-decode-awaits-an-async-jwks-loader"
 blocked-by: null
 closed-reason: null
 ---
