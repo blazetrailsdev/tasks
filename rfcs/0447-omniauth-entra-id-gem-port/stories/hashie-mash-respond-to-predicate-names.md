@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: trails#11923
+pr: trails#11938
 claim: "2026-12-27T04:22:57Z"
 assignee: "hashie-mash-respond-to-predicate-names"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: security questions, a captcha and paranoid verification"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-security"]
@@ -9,9 +9,9 @@ deps: ["devise-gallery-core-modules", "devise-gallery-security-passwords-and-ses
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11937
+claim: "2026-12-27T13:38:28Z"
+assignee: "devise-gallery-security-questions-and-verification"
 blocked-by: null
 closed-reason: null
 ---

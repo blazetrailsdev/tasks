@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: trails#11923
+pr: trails#11938
 claim: "2026-12-27T04:23:03Z"
 assignee: "omniauth-entra-id-claims"
 blocked-by: null

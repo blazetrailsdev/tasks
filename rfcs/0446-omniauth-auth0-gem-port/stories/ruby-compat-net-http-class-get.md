@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: trails#11922
+pr: trails#11938
 claim: "2026-12-27T04:15:12Z"
 assignee: "ruby-compat-net-http-class-get"
 blocked-by: null

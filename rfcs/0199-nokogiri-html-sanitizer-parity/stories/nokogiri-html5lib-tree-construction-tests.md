@@ -1,7 +1,7 @@
 ---
 title: "nokogiri-html5lib-tree-construction-tests"
-status: ready
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11935
+claim: "2026-12-27T13:00:27Z"
+assignee: "nokogiri-entity-reference-new-on-html5-document"
 blocked-by: null
 closed-reason: null
 ---

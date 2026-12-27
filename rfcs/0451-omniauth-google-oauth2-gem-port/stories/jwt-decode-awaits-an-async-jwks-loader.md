@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: trails#11925
+pr: trails#11938
 claim: "2026-12-27T04:34:09Z"
 assignee: "jwt-decode-awaits-an-async-jwks-loader"
 blocked-by: null

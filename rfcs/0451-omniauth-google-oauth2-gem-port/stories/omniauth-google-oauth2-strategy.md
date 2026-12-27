@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 950
 priority: null
-pr: trails#11925
+pr: trails#11938
 claim: "2026-12-27T04:34:15Z"
 assignee: "omniauth-google-oauth2-strategy"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Which gem to port next: rank an app's unported gems by usage and dependency order"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
 packages: [app-parity]
@@ -9,9 +9,9 @@ deps: [app-migration-gems-level, app-migration-rails-api-readiness]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11936
+claim: "2026-12-27T13:19:55Z"
+assignee: "app-migration-gem-port-order"
 blocked-by: null
 closed-reason: null
 ---

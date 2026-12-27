@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: trails#11923
+pr: trails#11938
 claim: "2026-12-27T04:23:07Z"
 assignee: "ruby-compat-openssl-pkcs12"
 blocked-by: null
