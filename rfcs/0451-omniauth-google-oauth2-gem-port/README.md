@@ -1,9 +1,9 @@
 ---
 rfc: "0451-omniauth-google-oauth2-gem-port"
 title: "@blazetrails/omniauth-google-oauth2: port the Google sign-in strategy, and the shared groundwork for the OmniAuth provider gems"
-status: draft
+status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - omniauth-google-oauth2
