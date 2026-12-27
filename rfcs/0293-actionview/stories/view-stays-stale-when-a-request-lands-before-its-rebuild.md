@@ -31,3 +31,4 @@ Server mode (`trailsPlugin({ server: true })`) is designed to avoid this: the pl
 - With `trails server` and `bin/trails build --watch` as separate processes, the first request after a view's compiled module is written renders the new view, including when an earlier request was served between the edit and the rebuild.
 - `ViewReloader`'s methods keep their Rails names and bodies (`cache_expiry.rb:5-67`).
 - A regression test edits a source view, serves a request, then writes the compiled module and expects the next render to change. It fails on the current code.
+- The `pnpm trails build --no-check` line before `check_development inertia` in `scripts/generated-app-smoke.sh` (trails#11953) is removed. It exists only to work around this bug: without it, `bin/dev` serves the layout compiled before `inertia:install`, and the Inertia page stays blank.
