@@ -1,6 +1,6 @@
 ---
 title: "Add a raise-message parity signal to parity:api"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 packages: [scripts]

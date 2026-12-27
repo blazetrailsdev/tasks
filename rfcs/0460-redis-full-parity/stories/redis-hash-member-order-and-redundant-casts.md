@@ -1,6 +1,6 @@
 ---
 title: "redis: put hgetex and hsetex in gem order and drop Distributed's redundant casts"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-commands
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11943
+claim: "2026-12-27T17:01:00Z"
+assignee: "redis-hash-member-order-and-redundant-casts"
 blocked-by: null
 closed-reason: null
 ---

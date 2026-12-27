@@ -19,6 +19,7 @@ related-rfcs:
   - "0397-redis-parity-100"
   - "0408-redis-client-gem-port"
   - "0423-parity-one-stack"
+priority: 3
 ---
 
 # RFC 0460 — redis: finish redis-rb at 100% API and test parity

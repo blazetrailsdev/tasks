@@ -1,6 +1,6 @@
 ---
 title: "redis: port zmove and zmovemember"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0460-redis-full-parity"
 cluster: redis-commands
@@ -9,9 +9,9 @@ deps: ["redis-hash-member-order-and-redundant-casts"]
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11944
+claim: "2026-12-27T17:49:01Z"
+assignee: "complete-as-much-rfc-0460-as-you-can-in-34d2"
 blocked-by: null
 closed-reason: null
 ---
