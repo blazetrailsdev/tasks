@@ -24,10 +24,11 @@ clusters:
   - examples-and-openapi
 related-rfcs:
   - "0356-trails-tsc"
+  - "0296-activerecord"
   - "0035-tsserver-editor-plugin"
-  - "0385-twitter-clone-full"
-  - "0424-devise-gallery-example"
+  - "0136-trailmap"
   - "0262-campfire-port"
+  - "0385-twitter-clone-full"
 ---
 
 <!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
@@ -43,11 +44,13 @@ An app written the way Rails apps are written should pass `trails build` with no
 
 Every story below was read, and every claim was compared with trails `main` at `1ed6a286ce` (2026-12-27). Three words say how far each fault was confirmed:
 
-- **Ran:** I reproduced it by running that commit.
-- **Read:** the code at that commit still has the shape the story describes. I did not run it.
-- **Reported:** the story reports it, and I confirmed neither the cause nor the symptom.
+- **Ran:** the fault was reproduced by running that commit.
+- **Read:** the code at that commit still has the shape the story describes. It was not run.
+- **Reported:** only the story says so. Neither the cause nor the symptom was confirmed.
 
-**Example apps work around the types (ran).** The apps under `examples/` contain 306 casts (`as any`, `as never` or `as unknown as`) in their `app`, `config`, `lib` and `test` directories. Two apps hold 297 of them: `chat` with 239 and `electron-writebook` with 58. Not every cast is trails' fault, so the count shows a trend, not a list of faults.
+**Example apps work around the types (ran).** The apps under `examples/` contain 306 casts (`as any`, `as never` or `as unknown as`) in their `app`, `config`, `lib` and `test` directories. Two apps hold 297 of them: `chat` (the Campfire port, RFC 0262) with 239, and `electron-writebook` with 58.
+
+Tests hold 196 of the 306, many of them for mocks. The other 110 are in app code. Counted by hand, 21 of those exist for one reason: the code calls a model's scope or class method on a relation, such as `Current.user.rooms.directs()`. That is `relation-type-hides-model-class-methods`, the most valuable single story here. Its acceptance criteria cover only methods that return a relation. Some of the 21 return a record, such as `User.active().findByTransferId(…)`, so widen the story to every class method, as Rails does.
 
 **Two example apps switch the check off (ran).** `chatter` and `twitter-clone` build with `--no-check`. The second one waits for Devise's generated views, which RFC 0385 tracks.
 
@@ -58,16 +61,20 @@ Every story below was read, and every claim was compared with trails `main` at `
 - `Migration.get(…)` returns a type with no adapter, so `t.jsonb` does not compile.
 - `Trails.logger` rejects a `BroadcastLogger`, which Rails apps put there.
 
-**Types that are silent about invalid code (read).** The keys of `order` and `where` are not compared with the model's columns. A name that a view does not define falls through to JavaScript's globals, so a template local named `global` gets the type of `globalThis`.
+**Types that are silent about invalid code.** The keys of `order` and `where` are not compared with the model's columns (reported). A name that a view does not define falls through to JavaScript's globals, so a template local named `global` gets the type of `globalThis` (read).
 
 The stories with an estimate add up to 1,800 LOC. 13 of the 38 have no estimate, so that total is a floor, not a forecast.
+
+### Where the stories come from
+
+The stories sit in these package RFCs until they are moved: 0356-trails-tsc (15), 0296-activerecord (11), 0357-trailties (4), 0291-actionpack (3), 0297-activerecord-cli (2), 0290-actionmailer (2), 0295-activemodel (1).
 
 ## Design
 
 ### Rules for every story
 
-- Fix the declaration, not the caller. A story is done when the cast it names is deleted from the example app or template.
-- Add a type test for both sides: the valid call compiles, and a wrong one does not.
+- Fix the declaration, not the caller. If a story names a cast, it is done when that cast is deleted.
+- For a story about a type, add a type test for both sides: the valid call compiles, and a wrong one does not. A story about the build or the OpenAPI output needs an ordinary test.
 - Do not widen a type to `any` or `unknown` to remove a cast. That moves the fault to the next line.
 - A type test must also run against the published `.d.ts` files, since an app never sees the source.
 
@@ -80,6 +87,12 @@ The stories with an estimate add up to 1,800 LOC. 13 of the 38 have no estimate,
 ### The largest shared cause
 
 A method that is declared as a property on `Base`, `ActionController::Base` or a mailer cannot be overridden with a method in a subclass (TS2425). `base-declared-members-overridable-as-methods`, `controller-default-url-options-overridable-as-a-method` and `controller-payload-hooks-overridable-as-methods` are three cases of it. Choose one shape and use it for all three.
+
+### Work in other RFCs
+
+- `lsp-diagnostic-remap` (RFC 0035, draft) maps positions in the editor. `tse-view-diagnostics-map-to-tse-source` maps them on the command line. Both use `packages/trails-tsc/lib/remap.ts`, so the command-line story goes first and the editor reuses it.
+- `model-type-plugin-registers-gem-class-macros` (RFC 0385, draft) changes the same model walker as `trails-tsc-resolves-spread-skip-time-zone-conversion-lists`.
+- RFC 0136 is where most `trails-tsc` faults were found. trailmap can delete its own workarounds when it takes a trails release with these fixes. That is not part of this RFC.
 
 ### `views-and-trails-tsc` (10)
 
@@ -107,7 +120,7 @@ Queries, migrations and errors are typed as what they return.
 - `remove-index-accepts-every-add-index-option`: `removeIndex` takes every `addIndex` option. Read.
 - `preloaded-inference-types-nested-preload-specs`: nested preloads are typed. Reported.
 - `relation-scopes-augmentations-by-package-name-and-by-file-do-not-merge`: scopes declared in two ways merge. Reported.
-- `relation-type-hides-model-class-methods`: a relation's type has the model's class methods. Reported.
+- `relation-type-hides-model-class-methods`: a relation's type has the model's class methods. Read.
 - `order-where-hash-keys-unchecked-against-columns`: `order` and `where` keys are checked against columns. Reported.
 - `abstract-class-receiver-for-remaining-base-statics`: class methods can be called on an abstract class. Read.
 - `trails-tsc-sees-concern-included-associations`: associations declared by a concern are typed. Reported.
@@ -221,27 +234,33 @@ The example apps type-check, and the generated API description matches the app.
      --to <rfc>
    ```
 
-4. **Activate**: `tasks rfc-status <rfc> active`, then mark each cluster's stories ready with `tasks status-set <id> ready`. A story with an unanswered question below stays in draft until the operator answers it.
-5. **Order of work.** Do `actionmailer-action-class-methods-are-typed` first, because a story in "A new app works as generated" waits for it. Then settle the shape for overridable members, and do the rest in any order. The two example-app stories come last: they prove the others.
+4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
+5. **Activate**: `tasks rfc-status <rfc> active`.
+6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+   - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
+   - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
+7. **Order of work.** Do `actionmailer-action-class-methods-are-typed` first, because a story in "A new app works as generated" waits for it. Then settle the shape for overridable members, and do the rest in any order. The two example-app stories come last: they prove the others.
 
 This is the last of the five RFCs to activate, after "Views and packaged engines".
 
 ## Verification
 
-| Measure                                                                             | Now         | Target       |
-| ----------------------------------------------------------------------------------- | ----------- | ------------ |
-| Example apps that build with `--no-check`, leaving out twitter-clone                | 1           | 0            |
-| Casts in `examples/*/{app,config,lib,test}` (`as any`, `as never`, `as unknown as`) | 306         | 150 or fewer |
-| Casts that a story here names and that still exist when it closes                   | not counted | 0            |
-| Stories closed with a type test for the valid and the invalid call                  | 0 of 38     | 38 of 38     |
+| Measure                                                                                          | Now      | Target      |
+| ------------------------------------------------------------------------------------------------ | -------- | ----------- |
+| Example apps that build with `--no-check`, not counting twitter-clone (RFC 0385)                 | 1        | 0           |
+| Casts in example app code, `examples/*/{app,config,lib}` (`as any`, `as never`, `as unknown as`) | 110      | 89 or fewer |
+| Of those, casts for a scope or class method on a relation                                        | 21       | 0           |
+| Stories about a type that closed with a test for the valid and the invalid call                  | none yet | all of them |
+| Stories open                                                                                     | 38       | 0           |
 
 `pnpm examples:typecheck` runs in CI already and must stay green throughout.
 
 ## Open questions
 
 1. **Which shape makes a member overridable?** Options: declare a method signature on the class, or keep the property and give subclasses a type that accepts a method. Recommendation: the method signature, because it is what an app author expects to override. Try it on `toParam` first and measure the check time.
-2. **Is 150 casts the right target?** It is half of today's count, and no one has sorted the 239 in `chat`. Recommendation: sort them in the first week and replace the number if the sort disagrees.
-3. **Should the mailer story move to "A new app works as generated"?** Recommendation: yes; the same question is open there.
+   Blocks: `base-declared-members-overridable-as-methods`, `controller-default-url-options-overridable-as-a-method` and `controller-payload-hooks-overridable-as-methods`.
+2. **Should the mailer story move to "A new app works as generated"?** Recommendation: yes; the same question is open there.
+   Blocks: nothing here. If it stays, do it first.
 
 ## Changelog
 

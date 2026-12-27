@@ -19,10 +19,12 @@ clusters:
   - test-classes
   - assertions-tell-the-truth
 related-rfcs:
-  - "0403-agent-dev-loop-round-2"
-  - "0061-ci-failures"
   - "0357-trailties"
   - "0299-activesupport"
+  - "0061-ci-failures"
+  - "0206-minitest-port-and-assertions-to-expect"
+  - "0284-npm-dependency-upgrades"
+  - "0403-agent-dev-loop-round-2"
 ---
 
 <!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
@@ -38,9 +40,9 @@ An app's tests should fail when the app is wrong, and only then. Today two empti
 
 Every story below was read, and every claim was compared with trails `main` at `1ed6a286ce` (2026-12-27). Three words say how far each fault was confirmed:
 
-- **Ran:** I reproduced it by running that commit.
-- **Read:** the code at that commit still has the shape the story describes. I did not run it.
-- **Reported:** the story reports it, and I confirmed neither the cause nor the symptom.
+- **Ran:** the fault was reproduced by running that commit.
+- **Read:** the code at that commit still has the shape the story describes. It was not run.
+- **Reported:** only the story says so. Neither the cause nor the symptom was confirmed.
 
 **Checks that cannot fail (read).** `toBeEmpty` (`packages/vitest-matchers/lib/index.ts:91`) treats the promise from an async `isEmpty()` as true, so it passes for any relation. Its negated form passes for `null`.
 
@@ -54,6 +56,10 @@ Every story below was read, and every claim was compared with trails `main` at `
 **Tests in a new app run one file at a time (ran).** The generated `vite.config.ts` still sets `fileParallelism: false`. trails#11713 added one database per worker for `bin/trails test` with forked workers. A plain `vitest` run does not use it.
 
 The stories with an estimate add up to 980 LOC. 7 of the 20 have no estimate, so that total is a floor, not a forecast.
+
+### Where the stories come from
+
+The stories sit in these package RFCs until they are moved: 0357-trailties (8), 0291-actionpack (4), 0299-activesupport (4), 0296-activerecord (2), 0365-vitest-matchers (2).
 
 ## Design
 
@@ -73,6 +79,13 @@ The stories with an estimate add up to 980 LOC. 7 of the 20 have no estimate, so
 ### Duplicate pair
 
 `action-mailer-integration-test-hook-loads-test-helper` and `action-mailer-railtie-integration-test-guard-converges` describe the same `if` in `packages/trailties/lib/trailties/action-mailer.ts`. One PR should close both. Active Job had the same `if` and no longer does, which shows the fix.
+
+`converge-integration-test-helper-loads-to-one-site` (RFC 0357, blocked) asks for more: one place that loads all the test helpers. It waits for an operator ruling. Dropping the `if` does not need that ruling and does not get in its way.
+
+### Work in other RFCs
+
+- **RFC 0206 (draft)** replaces the Minitest helpers with Vitest's `expect` and deletes them from `packages/activesupport/lib/testing/assertions.ts`. The five eager messages listed above are all in helpers it deletes. It also adds matchers to `packages/vitest-matchers/lib/index.ts`, the file both `toBeEmpty` stories change. See question 3.
+- `autorun-seats-bodies-with-settestfn-once-vitest-fixes-it` (RFC 0284, blocked) and `autorun-runs-setup-and-teardown-method-lists` (RFC 0206, draft) change `testing/autorun.ts`, as two stories here do.
 
 ### `parallel-tests` (6)
 
@@ -166,8 +179,12 @@ A wrong value fails the test, with a message that shows it.
      --to <rfc>
    ```
 
-4. **Activate**: `tasks rfc-status <rfc> active`, then mark each cluster's stories ready with `tasks status-set <id> ready`. A story with an unanswered question below stays in draft until the operator answers it.
-5. **Order of work.** Start with `assertions-tell-the-truth`. Fixing `toBeEmpty` can turn existing trails tests red; fix what those tests reveal, or file it, before going on. Then do the other two clusters in parallel.
+4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
+5. **Activate**: `tasks rfc-status <rfc> active`.
+6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+   - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
+   - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
+7. **Order of work.** Start with `assertions-tell-the-truth`. Fixing `toBeEmpty` can turn existing trails tests red; fix what those tests reveal, or file it, before going on. Then do the other two clusters in parallel.
 
 This is the third of the five RFCs to activate, after "Active Record: silent wrong answers and second databases".
 
@@ -180,11 +197,16 @@ This is the third of the five RFCs to activate, after "Active Record: silent wro
 | Fresh-checkout runs of a generated app with at least 12 test files and four workers that pass, out of 20                              | not measured                             | 20 of 20 |
 | Rails test classes that are defined after importing the testing entry (`ActionController.TestCase`, `ActionDispatch.IntegrationTest`) | 1 of 2                                   | 2 of 2   |
 | Un-awaited `redirectTo` calls that answer 302, with and without a flash message                                                       | fails without one; not measured with one | both     |
+| Stories open                                                                                                                          | 20                                       | 0        |
 
 ## Open questions
 
-1. **Does a plain `vitest` run get one database per worker, or only `bin/trails test`?** Recommendation: both. People run `vitest` from editors and scripts, and a setting that is safe with only one of the two commands will be hit.
+1. **Does a plain `vitest` run get one database per worker, or only `bin/trails test`?** Recommendation: both, because people also run `vitest` from editors and scripts.
+   Blocks: `generated-app-gives-each-vitest-worker-its-own-test-database` and `maintain-test-schema-still-races-parallel-workers-on-a-fresh-db`.
 2. **How should `redirectTo` count as done before its promise settles?** It can set the response before its first `await`, or the action can wait for promises it started. Recommendation: the first, since Rails sets `response_body` synchronously.
+   Blocks: `unawaited-redirect-to-falls-through-to-implicit-render`.
+3. **Fix the assertion messages, or wait for RFC 0206 to delete the helpers?** Rails' own assertions, such as `assertDifference`, stay either way and still need Minitest's rendering of values. Recommendation: do `assertion-messages-render-values-through-mu-pp` for the assertions that stay, and leave `assertion-default-messages-evaluate-on-the-passing-path` in draft. Close it when RFC 0206 deletes its helpers, or do it if RFC 0206 is dropped.
+   Blocks: both assertion-message stories.
 
 ## Changelog
 

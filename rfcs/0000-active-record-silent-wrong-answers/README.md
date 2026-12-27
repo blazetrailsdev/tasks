@@ -21,6 +21,9 @@ clusters:
 related-rfcs:
   - "0296-activerecord"
   - "0295-activemodel"
+  - "0136-trailmap"
+  - "0375-request-path-tail-latency-and-gc-promotion"
+  - "0385-twitter-clone-full"
   - "0432-state-machines-gem-port"
   - "0466-ruby-symbols-in-data-positions"
 ---
@@ -38,9 +41,9 @@ Some Active Record calls return the wrong rows, or write the wrong value, withou
 
 Every story below was read, and every claim was compared with trails `main` at `1ed6a286ce` (2026-12-27). Three words say how far each fault was confirmed:
 
-- **Ran:** I reproduced it by running that commit.
-- **Read:** the code at that commit still has the shape the story describes. I did not run it.
-- **Reported:** the story reports it, and I confirmed neither the cause nor the symptom.
+- **Ran:** the fault was reproduced by running that commit.
+- **Read:** the code at that commit still has the shape the story describes. It was not run.
+- **Reported:** only the story says so. Neither the cause nor the symptom was confirmed.
 
 **Wrong answers with no error (ran).** I ran these against the canonical schema on SQLite:
 
@@ -51,15 +54,19 @@ Every story below was read, and every claim was compared with trails `main` at `
 | `updateAttribute("title", "z")` on a class with its own async writer | calls the writer | skips it and stores `z`                          |
 | A class accessor read through a relation, `Klass.all().expireAfter`  | the value        | `undefined`; it is not a function either         |
 
-**Wrong SQL that does raise (ran).**
+**Calls that fail with the wrong error, or with broken SQL (ran).**
 
 - A model that sets `ignoredColumns`, over a table that does not exist, compiles `SELECT FROM "things"`, so the user sees a syntax error and not "no such table".
 - `DecimalType#cast` of the bytes `1.5` raises a `TypeError`. The story describes endless recursion from the same line.
 - A relation built before its schema is loaded compiles `ORDER BY "id"` with no table name, which is ambiguous in a join.
 
-**A second database is easy to lose (reported, code read).** `connectsTo` is async in trails, so a class body cannot call it the way Rails apps do. The stories report three results of the same weakness: rolling back a migration on a second database runs on the first, a development reload drops an abstract class's connection, and `DATABASE_URL` does not stop the schema cache from trying the database in `config/database.ts`.
+**A second database is easy to lose (read).** `connectsTo` is async in trails, so a class body cannot call it the way Rails apps do. The stories report, and nobody has run, three results of the same weakness: rolling back a migration on a second database runs on the first, a development reload drops an abstract class's connection, and `DATABASE_URL` does not stop the schema cache from trying the database in `config/database.ts`.
 
 The stories with an estimate add up to 1,550 LOC. 10 of the 27 have no estimate, so that total is a floor, not a forecast.
+
+### Where the stories come from
+
+The stories sit in these package RFCs until they are moved: 0296-activerecord (22), 0295-activemodel (3), 0357-trailties (2).
 
 ## Design
 
@@ -71,11 +78,16 @@ The stories with an estimate add up to 1,550 LOC. 10 of the 27 have no estimate,
 
 ### Decided already
 
-For a relation built on a cold schema, the operator ruled on 2026-12-27 that the type is looked up when the SQL is generated. trails#11932 shipped that for binds and ranges. `relation-built-on-a-cold-schema…` keeps the rest: the unqualified `ORDER BY`, types that force equality, and models other than the relation's own.
+For a relation built on a cold schema, the operator ruled on 2026-12-27 that the type is looked up when the SQL is generated. trails#11932 (RFC 0432) shipped that for binds and ranges. `relation-built-on-a-cold-schema…` keeps the rest: the unqualified `ORDER BY`, types that force equality, and models other than the relation's own.
 
 ### Partly done already
 
 `relation-with-no-columns-compiles-an-empty-select`: a plain relation over a missing table now selects `"table".*` (ran). The arm for `ignoredColumns` is left.
+
+### Work in other RFCs
+
+- `hub-and-stats-connect-through-connects-to` (RFC 0136, ready) waits for `connects-to-is-synchronous-and-callable-from-a-class-body`. It is the first real user of the fix, so its two classes are a good test case.
+- `test-env-leaves-schema-cache-cold-for-sync-new` (RFC 0385, draft) also changes the schema warm-up in `packages/trailties/lib/trailties/active-record.ts`. Do it and `schema-cache-warm-reaches-unmerged-database-config-under-database-url` one after the other, not side by side.
 
 ### `queries-and-writes` (9)
 
@@ -194,8 +206,12 @@ Every query, migration and reload reaches the database it names.
      --to <rfc>
    ```
 
-4. **Activate**: `tasks rfc-status <rfc> active`, then mark each cluster's stories ready with `tasks status-set <id> ready`. A story with an unanswered question below stays in draft until the operator answers it.
-5. **Order of work.** Start with `queries-and-writes`, because those faults damage data. In `second-databases`, do `connects-to-is-synchronous…` first, since it may change the shape of the reload and rollback fixes. The other two clusters can run at any time.
+4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
+5. **Activate**: `tasks rfc-status <rfc> active`.
+6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+   - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
+   - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
+7. **Order of work.** Start with `queries-and-writes`, because those faults damage data. In `second-databases`, do `connects-to-is-synchronous…` first, since it may change the shape of the reload and rollback fixes. The other two clusters can run at any time.
 
 `serializable-attributes-drops-module-owned-method-names` is already `ready` and keeps that status.
 
@@ -203,17 +219,20 @@ This is the second of the five RFCs to activate, after "A new app works as gener
 
 ## Verification
 
-| Measure                                                                                                                                 | Now     | Target   |
-| --------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------- |
-| Rows of the wrong-answer table above that match Rails                                                                                   | 0 of 4  | 4 of 4   |
-| Calls under "Wrong SQL that does raise" that match Rails                                                                                | 0 of 3  | 3 of 3   |
-| Stories closed with a test that failed before the fix                                                                                   | 0 of 27 | 27 of 27 |
-| Second-database steps (declare in a class body, migrate, roll back, reload, boot under `DATABASE_URL`) covered by one two-database test | 0 of 5  | 5 of 5   |
+| Measure                                                                                                                                                          | Now                                                        | Target              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------- |
+| Rows of the wrong-answer table above that match Rails                                                                                                            | 0 of 4                                                     | 4 of 4              |
+| Calls under "Calls that fail with the wrong error, or with broken SQL" that match Rails                                                                          | 0 of 3                                                     | 3 of 3              |
+| Stories closed by a code change whose test failed before it                                                                                                      | none yet                                                   | all of them         |
+| Second-database steps (declare in a class body, migrate, roll back, reload, boot under `DATABASE_URL`) that work for an abstract class with its own `connectsTo` | the first fails; the other 4 are reported or read, not run | 5 of 5, in one test |
+| Stories open                                                                                                                                                     | 27                                                         | 0                   |
 
 ## Open questions
 
-1. **What should `new Record({ body })` do when the writer is async?** A constructor cannot wait. It can keep raising and point to `create`, or hold the value until `save`. The operator has already ruled out parking work on the record for association writers. Recommendation: apply the same rule here, keep raising, and close the story as `PERMANENT:`.
-2. **Can `connectsTo` be synchronous?** The adapter file is loaded with an awaited `import()`, which the operator ratified on 2026-10-08. Recommendation: record the configuration synchronously and load the adapter on first use; settle this before the story is marked ready.
+1. **What should `new Record({ body })` do when the writer is async?** A constructor cannot wait. It can keep raising and point to `create`, or hold the value until `save`. The operator has already ruled out parking work on the record for association writers. Recommendation: apply the same rule here, keep raising, and close the story as `PERMANENT:`. Its 300 LOC then come off the total.
+   Blocks: `record-constructor-cannot-run-async-attribute-writer`.
+2. **May the adapter load at the first checkout?** The story asks for a synchronous `connectsTo` that loads the adapter file when the first connection is checked out. The operator ratified loading it earlier, in `resolvePoolConfig`, on 2026-10-08 (`packages/activerecord/CLAUDE.md`), so this changes a ruling. Recommendation: allow it, because checkout is already awaited.
+   Blocks: `connects-to-is-synchronous-and-callable-from-a-class-body`.
 
 ## Changelog
 

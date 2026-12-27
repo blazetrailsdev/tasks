@@ -23,8 +23,10 @@ clusters:
 related-rfcs:
   - "0357-trailties"
   - "0061-ci-failures"
-  - "0403-agent-dev-loop-round-2"
+  - "0263-app-parity-for-rails-apps"
   - "0385-twitter-clone-full"
+  - "0394-rails-app-migration-parity"
+  - "0403-agent-dev-loop-round-2"
 ---
 
 <!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
@@ -40,9 +42,9 @@ related-rfcs:
 
 Every story below was read, and every claim was compared with trails `main` at `1ed6a286ce` (2026-12-27). Three words say how far each fault was confirmed:
 
-- **Ran:** I reproduced it by running that commit.
-- **Read:** the code at that commit still has the shape the story describes. I did not run it.
-- **Reported:** the story reports it, and I confirmed neither the cause nor the symptom.
+- **Ran:** the fault was reproduced by running that commit.
+- **Read:** the code at that commit still has the shape the story describes. It was not run.
+- **Reported:** only the story says so. Neither the cause nor the symptom was confirmed.
 
 **The first command can produce an app that is missing its database driver (ran).** I generated a PostgreSQL app and a MySQL app. Their `package.json` files list npm `pg` and `mysql2`, but not `@blazetrails/pg` or `@blazetrails/mysql2`, which the adapters import. The generator is `packages/trailties/lib/generators/database.ts`, and `packages/activerecord-cli/lib/new.ts:11` has the MySQL half of the same gap.
 
@@ -52,9 +54,13 @@ The PostgreSQL app has a second problem. `activerecord/lib/tasks/sqlite-database
 
 **Generated code needs casts (read).** Five casts remain in the generator templates: three around mailer calls in tests and previews, one in `passwords-controller.ts.tt`, and one in `authentication.ts.tt`.
 
-**CI does not see any of this.** `scripts/generated-app-smoke.sh` generates one SQLite app and passes `--skip-system-test --skip-ci`. It never generates a PostgreSQL or MySQL app, and it never runs the CI commands an app is given.
+**CI misses most of this (read).** `scripts/generated-app-smoke.sh` covers a lot for SQLite: it runs the model, controller, scaffold and job generators, boots in development, and boots a compiled app in production. It generates no PostgreSQL or MySQL app, does not run the authentication, mailer or system-test generators, and passes `--skip-system-test --skip-ci`, so the CI commands an app is given are never run.
 
 The stories with an estimate add up to 1,210 LOC. 21 of the 38 have no estimate, so that total is a floor, not a forecast.
+
+### Where the stories come from
+
+The stories sit in these package RFCs until they are moved: 0357-trailties (33), 0296-activerecord (1), 0333-pg (1), 0364-vite-trails (1), 0412-devise-passwordless (1), 0317-image-processing (1).
 
 ## Design
 
@@ -77,6 +83,12 @@ These stories stay in the RFC with less work than their text suggests:
 
 - `app-generator-omits-blazetrails-pg-optional-peer` and `app-generator-omits-blazetrails-mysql2-optional-peer` change the same function. Do them in one PR.
 - `authentication-concern-session-bracket-access` already asks for `rootUrl()`, which is all of `authentication-generator-after-authentication-url-root-url`.
+- No story names the cast on `Current.session` in `authentication.ts.tt`. Remove it in `authentication-generator-templates-fail-at-runtime`, which already changes `Current`.
+
+### Work in other RFCs
+
+- `generated-app-installs-rc-packages-over-the-release` (RFC 0061, ready) changes the version range in `app-base.ts`, the file that the driver and `--edge` stories also change. It also looks into why install steps abort in a released app, so read its result before closing `app-generator-hotwire-and-solid-install-tasks-unrecognized`.
+- `twitter-clone-boots-through-vite-plugin-trails` (RFC 0385, draft) uses the one-process server that `generated-app-smoke-boots-the-in-process-app-itself` tests.
 
 ### `database-and-storage-config` (8)
 
@@ -217,8 +229,12 @@ Generator names, errors and plugin output.
      --to <rfc>
    ```
 
-4. **Activate**: `tasks rfc-status <rfc> active`, then mark each cluster's stories ready with `tasks status-set <id> ready`. A story with an unanswered question below stays in draft until the operator answers it.
-5. **Order of work.** Start with `database-and-storage-config`, then the two smoke-test stories in `commands-and-ci`, so later fixes are held by CI. The other clusters can run in parallel.
+4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
+5. **Activate**: `tasks rfc-status <rfc> active`.
+6. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:
+   - Reproduce a **Reported** fault first. If it is gone, close the story as `FALSIFIED:` with the evidence. In the sweep behind this RFC, 13 of 171 stories were already fixed.
+   - Give a story with no estimate an `est-loc`, and split it if it is over the 700 LOC limit.
+7. **Order of work.** Start with `database-and-storage-config`, then the two smoke-test stories in `commands-and-ci`, so later fixes are held by CI. The other clusters can run in parallel.
 
 This is the first of the five RFCs to activate. The other four are "Active Record: silent wrong answers and second databases", "Testing an app", "Views and packaged engines" and "Type-checking an app needs no casts".
 
@@ -232,12 +248,14 @@ This is the first of the five RFCs to activate. The other four are "Active Recor
 | Commands in the generated CI workflow that the smoke test runs                                                         | 0                                     | all            |
 | Stories open                                                                                                           | 38                                    | 0              |
 
-The smoke test also runs the authentication, scaffold, mailer and system-test generators, and fails on a 404 or an `Unrecognized command`.
+The smoke test also runs the authentication, mailer and system-test generators, and fails on a 404 or an `Unrecognized command`.
 
 ## Open questions
 
 1. **How should the mailer story get its dependency?** `generated-mailer-templates-call-actions-without-a-cast` waits for `actionmailer-action-class-methods-are-typed`, which is listed in "Type-checking an app needs no casts", the last RFC to activate. Recommendation: move that one story into this RFC when the stories are moved. Otherwise the mailer story waits for the last RFC, and the four mailer casts stay in the templates until then.
+   Blocks: `generated-mailer-templates-call-actions-without-a-cast`.
 2. **Are `--edge` and `--main` worth publishing for?** They need prereleases published from `main`. Recommendation: defer the story until the operator decides how often to publish.
+   Blocks: `npm-edge-main-needs-published-prerelease-packages`.
 
 ## Changelog
 
