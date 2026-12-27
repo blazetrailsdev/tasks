@@ -1,6 +1,6 @@
 ---
 title: "Writebook: declare its two delegations with delegate"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#11928
 claim: "2026-12-27T04:58:27Z"
 assignee: "add-visibility-parity-gate"
 blocked-by: null

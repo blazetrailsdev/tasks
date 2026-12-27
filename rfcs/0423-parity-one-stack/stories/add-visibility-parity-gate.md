@@ -1,6 +1,6 @@
 ---
 title: "Add a visibility parity gate to parity:api"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 380
 priority: 7
-pr: null
+pr: trails#11928
 claim: "2026-12-27T04:58:27Z"
 assignee: "add-visibility-parity-gate"
 blocked-by: null
