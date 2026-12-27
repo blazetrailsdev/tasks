@@ -36,9 +36,11 @@ Measured on trails#11918: with the helper removed, one of the package's 508 test
 `should test for existence on predicate without parameters` in
 `machine-with-column-state-attribute.test.ts`.
 
+Ruled by the operator on 2026-12-27: the spelling is `hasState`.
+
 ## Acceptance criteria
 
-- The operator has ruled which spelling a machine's predicate takes on an ActiveRecord owner.
+- On an ActiveRecord owner a machine's predicate is `hasState`, the name ActiveRecord generates.
 - `super` in the machine's predicate reaches the predicate ActiveRecord generates.
 - `includeAttributeQuery` is deleted, and the package's `extra-surface-internal` mark is 0.
 - The test above passes under its unchanged name.
