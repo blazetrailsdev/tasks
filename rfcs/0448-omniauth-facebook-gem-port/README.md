@@ -1,9 +1,9 @@
 ---
 rfc: "0448-omniauth-facebook-gem-port"
 title: "@blazetrails/omniauth-facebook: port the Facebook sign-in strategy and its signed request parser"
-status: draft
+status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - omniauth-facebook
