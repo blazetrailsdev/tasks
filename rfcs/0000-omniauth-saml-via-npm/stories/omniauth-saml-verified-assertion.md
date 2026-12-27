@@ -8,7 +8,7 @@ packages: ["omniauth-saml"]
 deps:
   - omniauth-saml-package-and-settings
 deps-rfc: []
-est-loc: 700
+est-loc: 800
 priority: null
 pr: null
 claim: null
@@ -28,7 +28,9 @@ with one method on the adapter's `Response` that returns the verified assertion 
   `lib/xml_security.rb` (fingerprint comparison).
 - npm: `SAML#validatePostResponseAsync`, then `profile.getAssertionXml()`, which is the
   signed bytes. Do not use the methods marked `@deprecated` in `saml.d.ts`.
-- Fixtures: the gem's `spec/support/*.xml` and ruby-saml's `test/responses/`, both vendored.
+- Fixtures: the gem's `spec/support/*.xml` and ruby-saml's `test/responses/`, both vendored. Copy the ones used into
+  the package's tests, since CI's unit-test job has no `vendor/`. Write each base64 file on one line: two of the
+  wrapping files are 242 lines as they come.
 
 **The trap.** With `wantAuthnResponseSigned: false`, node-saml ignores a broken Response signature
 when the Assertion has a valid one. That is how `digest_mismatch.xml` and `invalid_signature.xml`

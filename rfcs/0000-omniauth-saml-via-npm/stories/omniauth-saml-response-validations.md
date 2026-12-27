@@ -37,8 +37,7 @@ ruby-saml's `response.rb`, with its messages and option names:
 The signature is verified first here and last in ruby-saml, so a response with two faults may report
 the other one. The outcome is the same.
 
-The schema files are in ruby-saml's `lib/schemas/`. The package ships the ones
-`saml-schema-protocol-2.0.xsd` needs, and `NOTICE` credits them.
+The schema files are already in `lib/ruby-saml/schemas/`, from `omniauth-saml-package-and-settings`.
 
 ## Acceptance criteria
 

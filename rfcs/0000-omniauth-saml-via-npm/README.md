@@ -21,7 +21,8 @@ related-rfcs:
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
      as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. -->
+     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
+     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
 # RFC — Sign in with SAML: `omniauth-saml` over npm `@node-saml/node-saml`
 
@@ -116,7 +117,7 @@ shares an OAuth provider for tests, and SAML needs neither. The specs sign in wi
 
 | Call                                                      | Line                   | Answered by                                                                          |
 | --------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------ |
-| `Response::AVAILABLE_OPTIONS`                             | `:14`                  | Adapter constant, the same nine names                                                |
+| `Response::AVAILABLE_OPTIONS`                             | `:14`                  | Adapter constant, the same ten names                                                 |
 | `Authrequest.new`, `#create(settings, params)`            | `:55`, `:58`           | node-saml `getAuthorizeUrlAsync`                                                     |
 | `OneLogin::RubySaml::ValidationError`                     | `:72`                  | Adapter class. Every node-saml and parser error is rethrown as this                  |
 | `XMLSecurity::SignedDocument.new`, `REXML::XPath.first`   | `:80-81`               | `@blazetrails/nokogiri`                                                              |
@@ -316,7 +317,21 @@ I searched existing stories: none covers it. libxml2's schema functions are alre
 window bits, `OpenSSL::X509::Certificate`, `Digest`, `CGI`, `URI::Generic#relative?` and
 `Rack::Utils.build_query`.
 
+### 9. The schema files
+
+ruby-saml validates each message against `lib/schemas/saml-schema-protocol-2.0.xsd`, which imports three more
+files. Verbatim, the four are 1,030 lines, more than a whole story's budget. The package ships copies with comments
+and line breaks removed, one line each, written by a small script from the vendored ones. I checked that both
+versions accept the gem's sample response and reject a changed one. ruby-saml's other eight schema files are not
+shipped; the metadata schema and the one it imports are test fixtures only.
+
 ## Non-goals
+
+- **OpenID Connect.** It is a separate RFC, `omniauth-openid-connect-via-npm`. The two share no code and can
+  ship in either order.
+- **The whole `OneLogin::RubySaml::Response` API.** The gem's README tells apps they may use
+  `extra.response_object` in a controller. The port exposes the adapter's `Response` there. It has the methods in
+  § 4 and no others, and the package README says so.
 
 - **`IdpMetadataParser`.** ruby-saml has it; the strategy never calls it.
 - **Acting as an identity provider.** The gem does not.
@@ -334,17 +349,18 @@ window bits, `OpenSSL::X509::Certificate`, `Digest`, `CGI`, `URI::Generic#relati
 
 ## Rollout
 
-| Phase | Story                                      | Scope                                                    | est-loc | deps                                                                           |
-| ----: | ------------------------------------------ | -------------------------------------------------------- | ------: | ------------------------------------------------------------------------------ |
-|     1 | `nokogiri-xml-schema-validates-a-document` | `Nokogiri::XML::Schema` and its tests                    |     750 | —                                                                              |
-|     1 | `omniauth-saml-package-and-settings`       | Vendoring, package, parity config, every option          |     750 | —                                                                              |
-|     2 | `omniauth-saml-verified-assertion`         | Signature, fingerprint, decryption, malformed input      |     700 | `omniauth-saml-package-and-settings`                                           |
-|     3 | `omniauth-saml-response-validations`       | Every check after the signature; `Attributes`            |     950 | `omniauth-saml-verified-assertion`, `nokogiri-xml-schema-validates-a-document` |
-|     4 | `omniauth-saml-sign-in-strategy`           | The strategy's request and callback phases, and metadata |     900 | `omniauth-saml-response-validations`                                           |
-|     5 | `omniauth-saml-single-logout`              | Both directions of single logout                         |     950 | `omniauth-saml-sign-in-strategy`                                               |
+| Phase | Story                                      | Scope                                                         | est-loc | deps                                                                           |
+| ----: | ------------------------------------------ | ------------------------------------------------------------- | ------: | ------------------------------------------------------------------------------ |
+|     1 | `nokogiri-xml-schema-validates-a-document` | `Nokogiri::XML::Schema` and its tests                         |     850 | —                                                                              |
+|     1 | `omniauth-saml-package-and-settings`       | Vendoring, package, parity config, schema files, every option |     800 | —                                                                              |
+|     2 | `omniauth-saml-verified-assertion`         | Signature, fingerprint, decryption, malformed input           |     800 | `omniauth-saml-package-and-settings`                                           |
+|     3 | `omniauth-saml-response-validations`       | Every check after the signature; `Attributes`                 |     950 | `omniauth-saml-verified-assertion`, `nokogiri-xml-schema-validates-a-document` |
+|     4 | `omniauth-saml-sign-in-strategy`           | The strategy's request and callback phases, and metadata      |     900 | `omniauth-saml-response-validations`                                           |
+|     5 | `omniauth-saml-single-logout`              | Both directions of single logout                              |     950 | `omniauth-saml-sign-in-strategy`                                               |
 
-Total: 5,000 lines. Each estimate counts the library and spec lines ported, the adapter code, and tests for
-the rejected cases. Every story is under the 1,000-line ceiling. Nothing outside this RFC blocks it.
+Total: 5,250 lines. Each estimate counts the library and spec lines ported, the adapter code, and tests for
+the rejected cases, and the fixtures
+that must be committed because CI's unit-test job has no `vendor/`. Every story is under the 1,000-line ceiling. Nothing outside this RFC blocks it.
 
 ## Verification
 
@@ -356,7 +372,7 @@ the rejected cases. Every story is under the 1,000-line ceiling. Nothing outside
 ## Open questions
 
 1. **Is node-saml still the right base, now that the adapter does most of the checking?**
-   (a) Go ahead as written: about 5,000 lines, with the signature and decryption code kept upstream.
+   (a) Go ahead as written: about 5,250 lines, with the signature and decryption code kept upstream.
    (b) Port ruby-saml itself over `@blazetrails/nokogiri`: 4,736 library and 7,558 test lines, scored by
    the parity gates and closest to Ruby. trails would then own XML signature verification.
    **Recommendation: (a).** What the adapter writes is plain checks on verified XML, each with a Ruby

@@ -32,6 +32,9 @@ embedded signature, the other always inflates, and the gem's specs post plain un
   query-string signature.
 - Specs: `spec/omniauth/strategies/saml_spec.rb:26-80`, `:345-575`.
 
+The validator lambda relies on `URI.parse` raising for a backslash. Use ruby-compat's `URI`: the global `URL`
+reads `/\host` as another host.
+
 ## Acceptance criteria
 
 - [ ] The specs in those ranges are ported and matched, and `parity:api` reports 100% for the package.
@@ -39,7 +42,7 @@ embedded signature, the other always inflates, and the gem's specs post plain un
       accepted; a bad one, one from another key, one with an unknown `SigAlg`, and one whose
       `RelayState` was changed are rejected. The session is not cleared on any rejection.
 - [ ] A request whose `NameID` is not the session's `saml_uid` is rejected, signed or not. So is one
-      sent to a session with no `saml_uid`.
+      with a `NameID` sent to a session that has no `saml_uid`.
 - [ ] `NotOnOrAfter`, the issuer (when `idpEntityId` is set), version, status and schema are checked on
       each message as ruby-saml checks them, with a rejected case each.
 - [ ] A test records that an unsigned request with the right `NameID` is accepted, and that a
@@ -47,7 +50,7 @@ embedded signature, the other always inflates, and the gem's specs post plain un
 - [ ] **Logout started by the app.** The request's id is stored in `saml_transaction_id` and is the id in
       the message sent. A response with another `InResponseTo` is rejected and leaves the session as it
       was; the right one removes the three session keys.
-- [ ] `RelayState`: a relative path is followed. `//host`, an absolute URL, `javascript:` and an
+- [ ] `RelayState`: a relative path is followed. `//host`, `/\host`, an absolute URL, `javascript:` and an
       unparsable value fall back to `sloDefaultRelayState`. A custom validator is awaited, and one that
       resolves to `false` rejects.
 - [ ] An empty `RelayState` appears in an unsigned URL and is left out of a signed one.

@@ -33,7 +33,7 @@ npm functions used: `discoveryRequest`, `processDiscoveryResponse`, `genericToke
 `processGenericTokenEndpointResponse`, `userInfoRequest`, `processUserInfoResponse`, `ClientSecretBasic`,
 `ClientSecretPost`. They call the global `fetch`, so the stub in
 `packages/omniauth-oauth2/test/support/webmock.ts` works on them.
-`packages/oauth2/lib/connection.ts:436-458` shows how to sort `fetch` errors.
+`packages/oauth2/lib/connection.ts:435-459` shows how to sort `fetch` errors.
 
 ## Acceptance criteria
 
@@ -46,8 +46,9 @@ npm functions used: `discoveryRequest`, `processDiscoveryResponse`, `genericToke
       `:443` are each rejected. `issuer`, `authorization_endpoint`, `jwks_uri`, `response_types_supported`,
       `subject_types_supported` and `id_token_signing_alg_values_supported` are required, and every endpoint must be
       a URL. A redirect, a non-200 status and invalid JSON raise `DiscoveryFailed`.
-- [ ] **HTTPS.** An `http:` endpoint works only when the app configured it. One that came from discovery is
-      rejected, and no request is sent to it.
+- [ ] **HTTPS.** A discovery document from an `https` issuer that lists an `http:` endpoint is rejected, and no
+      request is sent to that endpoint. So is an `http:` issuer found through WebFinger. An `http:` issuer or
+      endpoint that the app configured works.
 - [ ] WebFinger finds the issuer for a host, a host with a port, an `acct:` identifier and an email address.
 - [ ] `authorizationUri` gives the same string as Ruby: parameters sorted, blank ones dropped, spaces as `%20`,
       `openid` added to the scope when missing, and an existing query kept.

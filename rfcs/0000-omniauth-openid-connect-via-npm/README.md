@@ -19,7 +19,8 @@ related-rfcs:
 
 <!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
      as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. -->
+     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
+     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
 
 # RFC — Sign in with any OpenID Connect provider: `omniauth_openid_connect` over npm `oauth4webapi`
 
@@ -47,15 +48,15 @@ gem is not ported: an adapter with the surface the strategy calls stands in for 
 
 ### 1. Source
 
-| Item            | Value                                                                                             |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| Repository, tag | `omniauth/omniauth_openid_connect`, `v0.8.2` (2026-11-30)                                         |
-| Commit          | `c459542f643ae2cb999c126078ad90d02a09b1dd`                                                        |
-| Licence         | MIT (`LICENSE.txt`)                                                                               |
-| Library         | 534 lines in 5 files. `strategies/openid_connect.rb` is 508, 389 of code                          |
-| Tests           | Minitest with mocha: 1,087 lines, 844 of code, 59 tests, plus a 97-line case and a 27-line helper |
-| Published gem   | Ships its tests. Its files match the tag                                                          |
-| Runtime deps    | `omniauth >= 1.9, < 3`, `openid_connect ~> 2.2`, `ostruct ~> 0.6.3`                               |
+| Item            | Value                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| Repository, tag | `omniauth/omniauth_openid_connect`, `v0.8.2` (2026-11-30)                                          |
+| Commit          | `c459542f643ae2cb999c126078ad90d02a09b1dd`                                                         |
+| Licence         | MIT (`LICENSE.txt`)                                                                                |
+| Library         | 534 lines in 5 files. `strategies/openid_connect.rb` is 508, 389 of code                           |
+| Tests           | Minitest with mocha: 1,087 lines, 844 of code, 59 tests, plus a 97-line case and a 27-line helper  |
+| Published gem   | Ships its tests. Its files match the tag                                                           |
+| Runtime deps    | `omniauth >= 1.9, < 3`, `openid_connect ~> 2.2`, `ostruct ~> 0.6.3` (declared, not used in `lib/`) |
 
 The gems read, not ported, all MIT:
 
@@ -183,24 +184,31 @@ story depends on it. That story does not vendor these gems, so this RFC does.
 
 #### 6.2 Where `oauth4webapi` is stricter
 
-| Difference                                                                                                                          | What the adapter does                                                                               |
-| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| It checks the ID token's claims itself, with its own errors, refuses HS256 by default, and would refuse the gem's `audience` option | Takes `id_token` out of the body before handing it over. The strategy makes the gem's checks        |
-| Status 201, `"expires_in": null` and other null members are refused (probe)                                                         | Normalizes both, since the gem accepts them                                                         |
-| An error with a `WWW-Authenticate` header hides the body's `error` (probe)                                                          | Reads the body first and raises `Rack::OAuth2::Client::Error` with it                               |
-| An `http:` endpoint is refused (probe)                                                                                              | Allows it only for an endpoint the app itself configured with `http`. One from discovery is refused |
-| Redirects are not followed                                                                                                          | Kept. The gem follows them for discovery only; the port raises `DiscoveryFailed`                    |
-| `sub` is required in user info (probe)                                                                                              | Kept. The specification requires it                                                                 |
-| `scope` in a token response must be a string (probe)                                                                                | Kept. The specification requires it                                                                 |
+| Difference                                                                                                                          | What the adapter does                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| It checks the ID token's claims itself, with its own errors, refuses HS256 by default, and would refuse the gem's `audience` option | Takes `id_token` out of the body before handing it over. The strategy makes the gem's checks |
+| Status 201, `"expires_in": null` and other null members are refused (probe)                                                         | Normalizes both, since the gem accepts them                                                  |
+| An error with a `WWW-Authenticate` header hides the body's `error` (probe)                                                          | Reads the body first and raises `Rack::OAuth2::Client::Error` with it                        |
+| An `http:` endpoint is refused (probe)                                                                                              | Allows it only where the app chose `http` (below)                                            |
+| Redirects are not followed                                                                                                          | Kept. The gem follows them for discovery only; the port raises `DiscoveryFailed`             |
+| `sub` is required in user info (probe)                                                                                              | Kept. The specification requires it                                                          |
+| `scope` in a token response must be a string (probe)                                                                                | Kept. The specification requires it                                                          |
 
 `mtls`, `mtls_basic` and `saml2_bearer` client authentication are not available: `fetch` sends no client
 certificate. They raise. `basic`, `basic_without_www_form_urlencode`, `jwt_bearer` and the body form (any
 other value, as in rack-oauth2) work.
 
+**HTTPS.** The strategy copies discovered endpoints into `client_options` (`:256-260`), so the client cannot tell
+them from configured ones. The check therefore sits in discovery: a document from an `https` issuer must list only
+`https` endpoints, and an issuer found through WebFinger must be `https`. What reaches the client is then either
+checked or the app's own choice. Ruby always requests discovery over `https` and has a global switch for plain
+`http` (`SWD.url_builder`). The port follows the scheme of the issuer the app configured instead, which is what
+local development and the tests need.
+
 **Transport errors.** The strategy rescues `Timeout::Error`, `Errno::ETIMEDOUT` and `SocketError`
 (`:152-155`). Since the gem moved to Faraday, which has its own error classes, a real timeout no longer
 reaches those branches. The adapter raises `Timeout::Error` and `SocketError`, so `timeout` and
-`failed-to-connect` work as the code intends. `packages/oauth2/lib/connection.ts:436-458` already sorts
+`failed-to-connect` work as the code intends. `packages/oauth2/lib/connection.ts:435-459` already sorts
 `fetch` errors this way.
 
 #### 6.3 Security checks: what the gem does, and does not
@@ -268,6 +276,8 @@ is the shared test provider in RFC 0451.
 
 ## Non-goals
 
+- **SAML.** It is a separate RFC, `omniauth-saml-via-npm`. The two share no code and can ship in either order.
+
 - **Refreshing or revoking tokens, and dynamic registration.** The strategy calls none of them.
 - **`OpenIDConnect.http_config`.** It configures Faraday, which trails does not have. The strategy never calls it.
 - **Encrypted ID tokens.** The strategy passes no decryption key, so they fail in Ruby too.
@@ -314,8 +324,9 @@ rejected cases. Every story is under the 1,000-line ceiling.
    (a) Compare them when there is an ID token, and fail on a mismatch.
    (b) Match the gem, and switch the npm check off.
    **Recommendation: (a).** It refuses only responses the specification forbids, no gem test expects otherwise, and
-   the alternative is to disable a check we already have. It belongs in the adapter, so the strategy stays as the
-   gem has it. The callback story is written for (a).
+   the alternative is to disable a check we already have. It belongs in the adapter's `userinfo!`, so the strategy
+   stays as the gem has it: the access token already holds the ID token, which the strategy has verified by then
+   (`:286`). The callback story is written for (a).
 
 ## Changelog
 

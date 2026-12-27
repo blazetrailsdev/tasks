@@ -22,7 +22,7 @@ closed-reason: null
 RFC § Design 7 and 8. Port these parts of `lib/omniauth/strategies/openid_connect.rb`: options `:17-73`,
 `client`, `config` and `request_phase` `:108-120`, `other_phase` `:158-165`, `end_session_uri` and
 `authorize_uri` `:171-209`, `pkce_authorize_params` `:227-233`, `issuer` and `discover!` `:247-261`,
-`new_state` to `session` `:372-405`, `redirect_uri` to `logout_path_pattern` `:430-451`, and the
+`client_options` to `session` `:368-405`, `redirect_uri` to `logout_path_pattern` `:430-451`, and the
 camelization at `:508`.
 
 Tests: `test/strategy_test_case.rb`, `test/test_helper.rb`, and the tests in
@@ -48,7 +48,8 @@ classes the same way.
 - [ ] **PKCE.** Off by default. When on, the verifier is stored and only its S256 challenge is in the URL. A custom
       verifier and custom `pkceOptions` work, and a promise from either is awaited.
 - [ ] `allowAuthorizeParams` forwards only the parameters it names, and cannot replace `state`, `nonce`,
-      `scope`, `response_type` or one from `extraAuthorizeParams`.
+      `scope`, `response_type` or one from `extraAuthorizeParams`. With
+      `sendNonce: false`, `nonce` still counts as present (`:189`, `:198`), so it is not forwarded either.
 - [ ] Discovery fills the five endpoints once per request, and a failed attempt is not remembered.
 - [ ] Logout redirects to the discovered endpoint, with `post_logout_redirect_uri` when set, and passes the
       request to the app when there is no valid endpoint.

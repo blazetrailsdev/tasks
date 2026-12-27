@@ -22,7 +22,7 @@ closed-reason: null
 
 RFC § Design 6.3 and 8, and open question 1. Port the rest of
 `lib/omniauth/strategies/openid_connect.rb`: `uid`, `info`, `extra` and `credentials` `:75-106`,
-`callback_phase` `:122-156`, `public_key` and `secret` `:211-225`, `fetch_key` and
+`callback_phase` `:122-156`, `authorization_code` `:167-169`, `public_key` and `secret` `:211-225`, `fetch_key` and
 `base64_decoded_jwt_secret` `:237-245`, `user_info` and `access_token` `:263-289`, `decode_id_token` to
 `decode_with_each_key!` `:299-366`, `configured_public_key` to `parse_jwk_key` `:407-424`,
 `id_token_callback_phase` to `verify_id_token!` `:453-488`, and `CallbackError` `:490-503`.

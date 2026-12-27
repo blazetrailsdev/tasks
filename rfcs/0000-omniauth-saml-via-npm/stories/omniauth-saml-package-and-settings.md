@@ -7,7 +7,7 @@ cluster: saml-groundwork
 packages: ["omniauth-saml"]
 deps: []
 deps-rfc: []
-est-loc: 750
+est-loc: 800
 priority: null
 pr: null
 claim: null
@@ -34,6 +34,8 @@ The strategy builds settings in one place, `with_settings` (`saml.rb:268-271`), 
 options. The Ruby originals are `settings.rb:13-31` (construction), `:33-79` (accessors),
 `:172-262` (certificates) and `:277-304` (defaults), in ruby-saml's `lib/onelogin/ruby-saml/`.
 
+RFC § Design 9 covers the schema files.
+
 ## Acceptance criteria
 
 - [ ] Both sources are in `vendor/sources.ts` and `vendor/sources.lock.json`. ruby-saml has
@@ -43,6 +45,9 @@ options. The Ruby originals are `settings.rb:13-31` (construction), `:33-79` (ac
 - [ ] `parity.config.ts` follows RFC § Design 3. Every ruby-saml file has a `PERMANENT`
       `unportedFiles` row that names what replaces it.
 - [ ] `version.rb` and `saml/validation_error.rb` are ported.
+- [ ] `lib/ruby-saml/schemas/` holds the four schema files RFC § Design 9 names, one line each, with the
+      script that writes them. The built package includes them, and `NOTICE` credits OASIS, the W3C and
+      ruby-saml.
 - [ ] The adapter's `Settings`, `ValidationError` and `SettingError` exist under
       `lib/ruby-saml/`, with `/** @noRailsEquivalent PERMANENT */`.
 - [ ] **Every row of RFC § Design 6 has a test.** A mapped option reaches node-saml under the name
