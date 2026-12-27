@@ -45,6 +45,26 @@ to scheduling. A booted app warms the cache (packages/activerecord/CLAUDE.md
 § "Schema reflection peeks at a warm cache"), so the exposure is the test env
 and any pool that stayed cold.
 
+### A cold scope over an integer state column returns the wrong rows
+
+Found in review of trails#11932 (2026-12-27). `state_machines-activerecord` gives an
+integer column a type that maps a state name to its position. `create_with_scope`
+(`vendor/state-machines-activerecord/v0.305.0/lib/state_machines/integrations/active_record.rb:1216-1238`)
+calls `where(attr => values)`. With one value, `ArrayHandler#call` builds a bind at
+once with the cold type, so the state name reaches SQLite uncast and nothing raises.
+
+`packages/state-machines-audit-trail/test/ruby-written-vehicles.trails.test.ts`,
+each test run alone with `-t`, against the rows Ruby finds:
+
+| Scope                                   | Cold trails       | Ruby        |
+| --------------------------------------- | ----------------- | ----------- |
+| `with_insurance_state(uninsured)`       | `[]`              | `[3, 4]`    |
+| `with_insurance_state(fully_insured)`   | `[]`              | `[1]`       |
+| `with_insurance_state(under_review)`    | `[]`              | `[2, 5]`    |
+| `without_insurance_state(under_review)` | `[1, 2, 3, 4, 5]` | `[1, 3, 4]` |
+
+The whole file passes because an earlier test loads the schema.
+
 ## Acceptance criteria
 
 - A failing test first: the reproduction above, asserting the cold relation's
