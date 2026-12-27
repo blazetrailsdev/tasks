@@ -1,7 +1,7 @@
 ---
 title: "Port inertia prop types and prop mixins (incl. PropLiveable)"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-core
 packages: ["inertia"]

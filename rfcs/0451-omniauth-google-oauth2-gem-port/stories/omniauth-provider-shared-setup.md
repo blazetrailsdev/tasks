@@ -1,7 +1,7 @@
 ---
 title: "Vendor the six OmniAuth provider gems and share the test provider"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0451-omniauth-google-oauth2-gem-port"
 cluster: google-groundwork
 packages: ["omniauth-oauth2"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11910
+claim: "2026-12-27T00:28:13Z"
+assignee: "omniauth-provider-shared-setup"
 blocked-by: null
 closed-reason: null
 ---

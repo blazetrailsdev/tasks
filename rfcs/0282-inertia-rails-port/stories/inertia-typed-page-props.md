@@ -1,7 +1,7 @@
 ---
 title: "Typed Inertia page props registry (trails extension)"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-tooling
 packages: ["inertia"]

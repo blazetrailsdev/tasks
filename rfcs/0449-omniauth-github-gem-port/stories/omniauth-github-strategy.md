@@ -1,7 +1,7 @@
 ---
 title: "Port OmniAuth::Strategies::GitHub as @blazetrails/omniauth-github"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0449-omniauth-github-gem-port"
 cluster: github-strategy
 packages: ["omniauth-github"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11910
+claim: "2026-12-27T00:28:17Z"
+assignee: "omniauth-github-strategy"
 blocked-by: null
 closed-reason: null
 ---

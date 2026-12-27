@@ -1,7 +1,7 @@
 ---
 title: "Port InertiaRails::Renderer, the inertia renderer, mapper and root view"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-core
 packages: ["inertia", "actionpack", "actionview"]

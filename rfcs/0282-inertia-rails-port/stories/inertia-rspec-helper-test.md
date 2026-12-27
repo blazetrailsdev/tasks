@@ -1,7 +1,7 @@
 ---
 title: "Port rspec_helper_spec.rb onto the Vitest matchers"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-testing
 packages: ["inertia"]

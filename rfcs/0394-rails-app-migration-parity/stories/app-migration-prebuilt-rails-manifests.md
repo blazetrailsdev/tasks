@@ -1,7 +1,7 @@
 ---
 title: "Publishable app-migration CLI with prebuilt Rails manifests"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: app-tooling
 packages: [parity, app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T00:38:40Z"
+assignee: "app-migration-port-order-planner"
 blocked-by: null
 closed-reason: null
 ---

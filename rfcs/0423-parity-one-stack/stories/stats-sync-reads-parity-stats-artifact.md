@@ -1,7 +1,7 @@
 ---
 title: "trailmap: the stats sync reads `parity-stats.v1.json` first, records coverage, and keeps the log parsers as the historic fallback"
-status: claimed
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: stats
 packages: []
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trailmap#299
 claim: "2026-12-26T23:38:54Z"
 assignee: "scoped-comparison-job-duration-after-the-command"
 blocked-by: null

@@ -1,7 +1,7 @@
 ---
 title: "Port InertiaRails::MetaTag, MetaTagBuilder and Controller#inertia_meta"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-features
 packages: ["inertia", "actionview"]

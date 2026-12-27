@@ -1,7 +1,7 @@
 ---
 title: "Port inertia controller/scaffold generators and page templates"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-tooling
 packages: ["inertia", "trailties"]

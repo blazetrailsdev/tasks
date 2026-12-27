@@ -1,7 +1,7 @@
 ---
 title: "Port the inertia spec dummy-app shell and spec/support"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-setup
 packages: ["inertia", "trailties", "actionpack"]

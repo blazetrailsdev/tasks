@@ -1,9 +1,9 @@
 ---
 rfc: "0398-dalli-parity-100"
 title: "dalli: parity back to 100%"
-status: active
+status: closed
 created: 2026-12-19
-updated: 2026-12-21
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - "dalli"

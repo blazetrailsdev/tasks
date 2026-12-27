@@ -1,7 +1,7 @@
 ---
 title: "Port the inertia:install generator and client entrypoint wiring"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-tooling
 packages: ["inertia", "trailties", "vite-trails"]

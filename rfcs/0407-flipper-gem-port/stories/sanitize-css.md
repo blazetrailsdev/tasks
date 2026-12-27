@@ -1,7 +1,7 @@
 ---
 title: "sanitize: port Sanitize::CSS"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-27
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 390
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11912
+claim: "2026-12-27T00:18:30Z"
+assignee: "sanitize-css"
 blocked-by: null
 closed-reason: null
 ---

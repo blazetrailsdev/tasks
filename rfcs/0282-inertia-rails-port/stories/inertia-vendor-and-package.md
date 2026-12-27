@@ -1,7 +1,7 @@
 ---
 title: "Vendor inertia_rails v3.24.0 and scaffold @blazetrails/inertia"
-status: in-progress
-updated: 2026-12-26
+status: done
+updated: 2026-12-27
 rfc: "0282-inertia-rails-port"
 cluster: in-setup
 packages: ["inertia"]

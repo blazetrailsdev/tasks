@@ -1,7 +1,7 @@
 ---
 title: "Check a verified SAML response as ruby-saml does: status, issuer, audience, times and subject"
 status: draft
-updated: 2026-12-26
+updated: 2026-12-27
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-adapter
 packages: ["omniauth-saml"]

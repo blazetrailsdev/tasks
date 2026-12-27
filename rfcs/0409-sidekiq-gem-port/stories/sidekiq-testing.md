@@ -1,7 +1,7 @@
 ---
 title: "Port the fake and inline testing modes, and the Active Job tests"
-status: ready
-updated: 2026-12-26
+status: claimed
+updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-jobs
 packages: [sidekiq]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 700
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T00:58:35Z"
+assignee: "sidekiq-testing"
 blocked-by: null
 closed-reason: null
 ---

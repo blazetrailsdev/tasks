@@ -1,7 +1,7 @@
 ---
 title: "Measure the scoped comparison job's CI duration after it runs parity comparison"
-status: claimed
-updated: 2026-12-26
+status: blocked
+updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-26T23:38:54Z"
 assignee: "scoped-comparison-job-duration-after-the-command"
-blocked-by: null
+blocked-by: "Waits for one successful rails-comparison-scoped run after trails#11883 of paper-trail, dotenv, solid-queue (with chat) or letter-opener, the units with a run before it. None exists as of 2026-12-27 00:01 UTC. The next trails PR that touches only one of them makes one."
 closed-reason: null
 ---
 

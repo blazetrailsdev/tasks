@@ -1,7 +1,7 @@
 ---
 title: "Port the omniauth-saml strategy: sign-in, auth hash and service provider metadata"
 status: draft
-updated: 2026-12-26
+updated: 2026-12-27
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-strategy
 packages: ["omniauth-saml"]
