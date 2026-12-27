@@ -1,9 +1,9 @@
 ---
 rfc: "0282-inertia-rails-port"
 title: "@blazetrails/inertia: port the inertia-rails gem"
-status: draft
+status: active
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-27
 owner: "@deanmarano"
 packages:
   - inertia
