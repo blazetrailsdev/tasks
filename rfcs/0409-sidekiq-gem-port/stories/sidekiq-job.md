@@ -5,7 +5,10 @@ updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]
-deps: [sidekiq-client, sidekiq-test-helper-and-config-tests]
+deps:
+  - sidekiq-client
+  - sidekiq-test-helper-and-config-tests
+  - parity-api-credits-generated-members-of-a-plain-object-module
 deps-rfc: []
 est-loc: 450
 priority: null
