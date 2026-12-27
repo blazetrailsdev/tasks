@@ -1,6 +1,6 @@
 ---
 title: "Match owners the scaffold exports by their whole name"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null

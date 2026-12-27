@@ -1,6 +1,6 @@
 ---
 title: "Promote arity mismatches from advisory to an only-shrink ratchet"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0423-parity-one-stack"
 packages: [scripts]

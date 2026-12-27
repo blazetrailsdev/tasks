@@ -1,6 +1,6 @@
 ---
 title: "Which gem to port next: rank an app's unported gems by usage and dependency order"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting

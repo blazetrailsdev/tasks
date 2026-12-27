@@ -1,6 +1,6 @@
 ---
 title: "Write a scaffolded model's includes in the order Ruby resolves them"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0263-app-parity-for-rails-apps"
 cluster: null

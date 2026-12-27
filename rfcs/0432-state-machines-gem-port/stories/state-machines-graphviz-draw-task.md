@@ -1,6 +1,6 @@
 ---
 title: "state_machines-graphviz: the draw task, its trailtie and the remaining 30 tests"
-status: claimed
+status: in-progress
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-tools
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 640
 priority: null
-pr: null
+pr: trails#11939
 claim: "2026-12-27T13:58:25Z"
 assignee: "state-machines-graphviz-draw-task"
 blocked-by: null

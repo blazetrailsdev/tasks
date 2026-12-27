@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: EntityReference.new passes a parse5 id to libxml2 on an HTML5 document"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

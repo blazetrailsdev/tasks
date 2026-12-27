@@ -1,6 +1,6 @@
 ---
 title: "trails-parity scaffold writes migrations and every database's schema"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0394-rails-app-migration-parity"
 cluster: null

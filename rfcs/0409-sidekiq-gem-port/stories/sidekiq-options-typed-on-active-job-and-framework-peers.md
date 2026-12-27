@@ -1,6 +1,6 @@
 ---
 title: "Type sidekiqOptions on Active Job classes, and take the framework as peers"
-status: draft
+status: in-progress
 updated: 2026-12-27
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-rails
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#3
+claim: "2026-12-27T14:56:26Z"
+assignee: "sidekiq-options-typed-on-active-job-and-framework-peers"
 blocked-by: null
 closed-reason: null
 ---

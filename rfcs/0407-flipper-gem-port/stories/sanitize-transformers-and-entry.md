@@ -1,6 +1,6 @@
 ---
 title: "sanitize: port Sanitize and the HTML transformers"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize

@@ -1,6 +1,6 @@
 ---
 title: "Read a database written by the Ruby gems"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0432-state-machines-gem-port"
 cluster: state-machines-close

@@ -1,6 +1,6 @@
 ---
 title: "nokogiri: internal_subset and meta_encoding= on an HTML5 document"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
