@@ -225,7 +225,8 @@ The files above are `PERMANENT` `unportedFiles` rows.
 6. **Close:** `aasm-parity-closeout`
 
 The first useful result named in the Summary is `aasm-activerecord-persistence` and everything it
-depends on. Phase 3 can run alongside phases 4 and 5.
+depends on. Phase 3 can run alongside phases 4 and 5, except that
+`aasm-activerecord-multiple-specs` waits for `aasm-guard-and-complex-specs`.
 
 ## Verification
 
