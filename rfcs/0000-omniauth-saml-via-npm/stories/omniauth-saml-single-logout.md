@@ -8,7 +8,7 @@ packages: ["omniauth-saml"]
 deps:
   - omniauth-saml-sign-in-strategy
 deps-rfc: []
-est-loc: 950
+est-loc: 980
 priority: null
 pr: null
 claim: null
@@ -41,6 +41,11 @@ reads `/\host` as another host.
 - [ ] **Logout request from the identity provider.** With a `Signature` parameter: a good one is
       accepted; a bad one, one from another key, one with an unknown `SigAlg`, and one whose
       `RelayState` was changed are rejected. The session is not cleared on any rejection.
+- [ ] `security.lowercaseUrlEncoding` (`utils.rb:211-238`): a signature made over lowercase percent-encoding is accepted
+      with it on and rejected with it off.
+- [ ] `security.checkIdpCertExpiration` rejects a LogoutRequest signed with an expired certificate.
+- [ ] `soft`: an invalid LogoutRequest gives the strategy's own error with the fault in it by
+      default, and ruby-saml's error directly when `soft` is false.
 - [ ] A request whose `NameID` is not the session's `saml_uid` is rejected, signed or not. So is one
       with a `NameID` sent to a session that has no `saml_uid`.
 - [ ] `NotOnOrAfter`, the issuer (when `idpEntityId` is set), version, status and schema are checked on

@@ -8,7 +8,7 @@ packages: ["omniauth-saml"]
 deps:
   - omniauth-saml-response-validations
 deps-rfc: []
-est-loc: 900
+est-loc: 930
 priority: null
 pr: null
 claim: null
@@ -55,8 +55,11 @@ In trails:
 - [ ] `RelayState` and the other `idpSsoServiceUrlRuntimeParams` are forwarded, and no other request
       parameter is.
 - [ ] A missing `uidAttribute` fails with the gem's message.
-- [ ] The metadata announces the logout service with the configured binding, HTTP-Redirect by default,
-      lists the requested attributes, and validates against
-      `saml-schema-metadata-2.0.xsd`, which with `xml.xsd` is a one-line-per-file test fixture.
-- [ ] The package README shows a working setup lists the options that raise, and lists what
-      `extra.responseObject` offers.
+- [ ] The metadata announces the logout service with the configured URL and binding, HTTP-Redirect by default, and
+      reads both from their older `assertionConsumerLogout…` names too. It lists the requested attributes.
+- [ ] The metadata lists `certificate` and `certificateNew` for signing. It lists them for encryption only with
+      `security.wantAssertionsEncrypted` (`metadata.rb:66-76`).
+- [ ] The metadata validates against `saml-schema-metadata-2.0.xsd`, loaded from the five-file fixture directory that
+      `omniauth-saml-package-and-settings` adds.
+- [ ] The package README shows a working setup, lists the options that raise, and lists what `extra.responseObject`
+      offers.

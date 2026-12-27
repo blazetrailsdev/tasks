@@ -28,6 +28,11 @@ not ported.
 | `openid_connect`          | `v2.5.0`  | `3368bd4ed17dc819b24dca1a3718f302a0773c02` | `lib`          | `spec`     |
 | `json-jwt`                | `v1.17.2` | `5fc6faed950f9dff9fd41ca663cf35ef12f46575` | `lib`          | `spec`     |
 | `rack-oauth2`             | `v2.3.0`  | `de0c89d07dda8113d692386c6a99c44a66155fc8` | `lib`          | `spec`     |
+| `swd`                     | `v2.0.3`  | `7e5f51caada77c431ff1c70e616e8c4d150b9a5a` | `lib`          | `spec`     |
+| `webfinger`               | `v2.1.3`  | `1a50eed0d083f4d0a8388066ebf95eb060856abd` | `lib`          | `spec`     |
+
+`swd` and `webfinger` are small, and `omniauth-openid-connect-client-adapter` reads both: `Config::Resource`
+is a subclass of `SWD::Resource`, and issuer discovery goes through `WebFinger`.
 
 The adapter classes in this story, and their Ruby originals:
 
@@ -41,12 +46,12 @@ unless the adapter refuses it.
 
 ## Acceptance criteria
 
-- [ ] The four sources are in `vendor/sources.ts` and `vendor/sources.lock.json`. The last three have
+- [ ] The six sources are in `vendor/sources.ts` and `vendor/sources.lock.json`. All but the first have
       `compareApi` and `compareTests` off, with a reason.
 - [ ] `packages/omniauth-openid-connect` exists and `pnpm guards` passes. It pins `"oauth4webapi": "3.8.9"`
       exactly and depends on `@blazetrails/jwt`, not `jose`.
 - [ ] `parity.config.ts` follows RFC § Design 4, with a `PERMANENT` `unportedFiles` row for every file of the
-      three unported gems.
+      five unported gems.
 - [ ] `openid_connect/version.rb` and `openid_connect/errors.rb` are ported.
 - [ ] **Algorithms.** Only `HS`, `RS`, `PS` and `ES` with 256, 384 and 512, and `ES256K`, are allowed, matched
       by case. One accepted token of each family has a test. `none`, `None`, `NONE`, a missing `alg` and an

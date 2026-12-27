@@ -8,7 +8,7 @@ packages: ["omniauth-openid-connect"]
 deps:
   - omniauth-openid-connect-package-and-tokens
 deps-rfc: []
-est-loc: 900
+est-loc: 930
 priority: null
 pr: null
 claim: null
@@ -19,13 +19,13 @@ closed-reason: null
 
 ## Context
 
-RFC § Design 5, 6.1 and 6.2. The adapter classes in this story, and their Ruby originals:
+RFC § Design 5, 6.1 and 6.2, and open question 1. The adapter classes in this story, and their Ruby originals:
 
 - `OpenIDConnect::Client`: `openid_connect/client.rb` over `rack/oauth2/client.rb` (`authorization_uri`,
   `access_token!`, `authenticated_context_from`, `absolute_uri_for`, `handle_response`).
 - `OpenIDConnect::AccessToken`: `openid_connect/access_token.rb`.
-- `Discovery::Provider::Config`: `openid_connect/discovery/provider/config.rb`, `config/resource.rb`,
-  `config/response.rb`.
+- `Discovery::Provider::Config`: `openid_connect/discovery/provider/config.rb`, `config/resource.rb` over
+  `swd/resource.rb`, `config/response.rb`.
 - `Discovery::Provider.discover!`: `openid_connect/discovery/provider.rb` over `webfinger/request.rb`.
 - `Rack::OAuth2::Client::Error`, `DiscoveryFailed` and the `HttpError` family.
 
@@ -42,6 +42,12 @@ npm functions used: `discoveryRequest`, `processDiscoveryResponse`, `genericToke
       own check is what rejects it.
 - [ ] **A user-info response of type `application/jwt` is rejected.** oauth4webapi would return its claims without
       verifying them.
+- [ ] **User-info `sub`**, if open question 1 is settled as (a). `processUserInfoResponse` must be given an expected
+      `sub` or told to skip the check. `userinfo` passes the `sub` of the ID token that the access token
+      holds, and a mismatch raises. It skips the check only when there is no ID token. If the question is settled
+      as (b), it always skips. A response with no `sub` is rejected either way.
+- [ ] `userinfo` does not verify the ID token it reads `sub` from. The strategy has done so by then
+      (`openid_connect.rb:286`).
 - [ ] **Discovery.** The issuer must equal the one asked for exactly: a trailing slash, another case and an explicit
       `:443` are each rejected. `issuer`, `authorization_endpoint`, `jwks_uri`, `response_types_supported`,
       `subject_types_supported` and `id_token_signing_alg_values_supported` are required, and every endpoint must be

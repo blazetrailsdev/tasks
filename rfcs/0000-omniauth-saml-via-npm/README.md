@@ -165,7 +165,7 @@ Stock node-saml accepted a signed response with each of these faults (probe), or
 - wrong or empty `Destination`; wrong subject-confirmation `Recipient` (node-saml only logs both);
 - no `Conditions`, no `AuthnStatement`, no bearer confirmation;
 - an expired `SessionNotOnOrAfter`;
-- an empty or missing `NameID`, or a wrong `SPNameQualifier`;
+- an empty `NameID`, a missing one when `security.wantNameId` is set, or a wrong `SPNameQualifier`;
 - a wrong or missing issuer when only the Assertion is signed;
 - a `DOCTYPE`. node-saml does not expand entities, internal or external, but it lets the declaration
   through;
@@ -271,7 +271,7 @@ neither the strategy nor ruby-saml knows is ignored, as `Settings#initialize` do
 | `authnContext`, `authnContextComparison`                                                                                     | Mapped: `authnContext`, `racComparison`                                          |
 | `compressRequest: false`                                                                                                     | Mapped: `skipRequestCompression`                                                 |
 | `nameIdentifierValue`, `sessionindex`, `idpNameQualifier`                                                                    | Mapped: the `user` passed to `getLogoutUrlAsync`                                 |
-| `idpEntityId`, `messageMaxBytesize`, `soft` (the strategy sets it to false)                                                  | Handled by us                                                                    |
+| `idpEntityId`, `messageMaxBytesize`, `soft` (the strategy overrides it, except for an incoming LogoutRequest)                | Handled by us                                                                    |
 | `singleLogoutServiceUrl`, `singleLogoutServiceBinding` (and the `assertionConsumerLogout…` names), `certificateNew`          | Handled by us, in the metadata                                                   |
 | `security.authnRequestsSigned`, `logoutRequestsSigned`, `logoutResponsesSigned`                                              | Handled by us: whether that message gets the key                                 |
 | `security.digestMethod`, `signatureMethod`                                                                                   | Mapped for SHA-1, SHA-256 and SHA-512. The default stays SHA-1, as in ruby-saml  |
@@ -290,6 +290,17 @@ neither the strategy nor ruby-saml knows is ignored, as `Settings#initialize` do
 
 A `security` hash replaces the defaults rather than merging into them (`settings.rb:13-20`). A missing key
 therefore reads as off, and the adapter keeps that.
+
+**Who tests what.** `omniauth-saml-package-and-settings` tests every **Mapped** and **Raises** row, and the two rows
+it can finish itself. Each other "Handled by us" setting is tested in the story that writes its behaviour:
+
+| Setting                                                                                                                                                                                                       | Story                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `security.checkSpCertExpiration`, unknown option names                                                                                                                                                        | `omniauth-saml-package-and-settings` |
+| `idpCertFingerprint`, `idpCertFingerprintAlgorithm`, `messageMaxBytesize`, `security.checkIdpCertExpiration`                                                                                                  | `omniauth-saml-verified-assertion`   |
+| `idpEntityId`, `security.wantNameId`, `security.strictAudienceValidation`, all response options                                                                                                               | `omniauth-saml-response-validations` |
+| `security.authnRequestsSigned`, `security.wantAssertionsEncrypted`, `certificateNew`, `singleLogoutServiceUrl`, `singleLogoutServiceBinding` and their older names                                            | `omniauth-saml-sign-in-strategy`     |
+| `security.logoutRequestsSigned`, `security.logoutResponsesSigned`, `security.lowercaseUrlEncoding`, `soft`, and `idpEntityId`, `messageMaxBytesize` and `security.checkIdpCertExpiration` for logout messages | `omniauth-saml-single-logout`        |
 
 ### 7. Async
 
@@ -323,7 +334,12 @@ ruby-saml validates each message against `lib/schemas/saml-schema-protocol-2.0.x
 files. Verbatim, the four are 1,030 lines, more than a whole story's budget. The package ships copies with comments
 and line breaks removed, one line each, written by a small script from the vendored ones. I checked that both
 versions accept the gem's sample response and reject a changed one. ruby-saml's other eight schema files are not
-shipped; the metadata schema and the one it imports are test fixtures only.
+shipped; none of them is needed
+at run time.
+
+The metadata test needs its own set. `saml-schema-metadata-2.0.xsd` imports four files by relative path: `xml.xsd`
+and three of the shipped ones. The same script writes all five into one test fixture directory, five lines in all, so
+every import resolves there. I checked that this set accepts metadata from ruby-saml and rejects a changed copy.
 
 ## Non-goals
 
@@ -352,13 +368,13 @@ shipped; the metadata schema and the one it imports are test fixtures only.
 | Phase | Story                                      | Scope                                                         | est-loc | deps                                                                           |
 | ----: | ------------------------------------------ | ------------------------------------------------------------- | ------: | ------------------------------------------------------------------------------ |
 |     1 | `nokogiri-xml-schema-validates-a-document` | `Nokogiri::XML::Schema` and its tests                         |     850 | —                                                                              |
-|     1 | `omniauth-saml-package-and-settings`       | Vendoring, package, parity config, schema files, every option |     800 | —                                                                              |
+|     1 | `omniauth-saml-package-and-settings`       | Vendoring, package, parity config, schema files, every option |     830 | —                                                                              |
 |     2 | `omniauth-saml-verified-assertion`         | Signature, fingerprint, decryption, malformed input           |     800 | `omniauth-saml-package-and-settings`                                           |
 |     3 | `omniauth-saml-response-validations`       | Every check after the signature; `Attributes`                 |     950 | `omniauth-saml-verified-assertion`, `nokogiri-xml-schema-validates-a-document` |
-|     4 | `omniauth-saml-sign-in-strategy`           | The strategy's request and callback phases, and metadata      |     900 | `omniauth-saml-response-validations`                                           |
-|     5 | `omniauth-saml-single-logout`              | Both directions of single logout                              |     950 | `omniauth-saml-sign-in-strategy`                                               |
+|     4 | `omniauth-saml-sign-in-strategy`           | The strategy's request and callback phases, and metadata      |     930 | `omniauth-saml-response-validations`                                           |
+|     5 | `omniauth-saml-single-logout`              | Both directions of single logout                              |     980 | `omniauth-saml-sign-in-strategy`                                               |
 
-Total: 5,250 lines. Each estimate counts the library and spec lines ported, the adapter code, and tests for
+Total: 5,340 lines. Each estimate counts the library and spec lines ported, the adapter code, and tests for
 the rejected cases, and the fixtures
 that must be committed because CI's unit-test job has no `vendor/`. Every story is under the 1,000-line ceiling. Nothing outside this RFC blocks it.
 
@@ -372,7 +388,7 @@ that must be committed because CI's unit-test job has no `vendor/`. Every story 
 ## Open questions
 
 1. **Is node-saml still the right base, now that the adapter does most of the checking?**
-   (a) Go ahead as written: about 5,250 lines, with the signature and decryption code kept upstream.
+   (a) Go ahead as written: about 5,340 lines, with the signature and decryption code kept upstream.
    (b) Port ruby-saml itself over `@blazetrails/nokogiri`: 4,736 library and 7,558 test lines, scored by
    the parity gates and closest to Ruby. trails would then own XML signature verification.
    **Recommendation: (a).** What the adapter writes is plain checks on verified XML, each with a Ruby

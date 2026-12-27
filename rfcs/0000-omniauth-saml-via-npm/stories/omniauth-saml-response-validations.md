@@ -59,6 +59,7 @@ The schema files are already in `lib/ruby-saml/schemas/`, from `omniauth-saml-pa
 - [ ] `InResponseTo` is compared with `matchesRequestId` only when that option is given. A test shows
       that a response with no request behind it, and the same response sent twice, are accepted. This
       records what the gem does (RFC § Design 5.6).
+- [ ] `NameID`: an empty one always fails. A missing one fails with `security.wantNameId` and passes without it.
 - [ ] Every `skip…` option has a test, and none of them skips the signature.
 - [ ] `Attributes` answers `[]`, `[]=`, `fetch`, `multi`, `all` and `each` as Ruby's does, for one
       value, several values, an empty value and `xsi:nil`.

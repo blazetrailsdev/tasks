@@ -7,7 +7,7 @@ cluster: saml-groundwork
 packages: ["omniauth-saml"]
 deps: []
 deps-rfc: []
-est-loc: 800
+est-loc: 830
 priority: null
 pr: null
 claim: null
@@ -46,12 +46,18 @@ RFC § Design 9 covers the schema files.
       `unportedFiles` row that names what replaces it.
 - [ ] `version.rb` and `saml/validation_error.rb` are ported.
 - [ ] `lib/ruby-saml/schemas/` holds the four schema files RFC § Design 9 names, one line each, with the
-      script that writes them. The built package includes them, and `NOTICE` credits OASIS, the W3C and
+      script that writes them. The script also writes the
+      five-file metadata set into the test fixtures. The built package includes the first four, and `NOTICE` credits OASIS, the W3C and
       ruby-saml.
 - [ ] The adapter's `Settings`, `ValidationError` and `SettingError` exist under
       `lib/ruby-saml/`, with `/** @noRailsEquivalent PERMANENT */`.
-- [ ] **Every row of RFC § Design 6 has a test.** A mapped option reaches node-saml under the name
-      given. A row marked **Raises** throws `SettingError` naming the option.
+- [ ] **Every Mapped and Raises row of RFC § Design 6 has a test.** A mapped option reaches node-saml under the
+      name given. A row marked **Raises** throws `SettingError` naming the option. The other settings are only
+      stored here; the table at the end of § 6 names the story that tests each one.
+- [ ] `security.checkSpCertExpiration` (`settings.rb:213-228`): with it on, an expired service provider certificate
+      is skipped and the next active one is used, and the gem's "The SP certificate expired." is raised when
+      none is left. With it off, an expired one is used.
+- [ ] An option name that neither the strategy nor ruby-saml knows is ignored.
 - [ ] A signature or digest algorithm outside SHA-1, SHA-256 and SHA-512 raises. node-saml
       would sign with SHA-1 instead without saying so.
 - [ ] A given `security` hash replaces the defaults instead of merging into them.

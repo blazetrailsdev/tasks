@@ -56,9 +56,9 @@ error, such as a bad signature, reaches OmniAuth's own handler
 - [ ] **Keys.** They come from discovery, `clientJwkSigningKey` (a key or a set), `clientX509SigningKey` or `jwksUri`,
       in the gem's order. No key fails with `invalid-jwt-key`. With no `kid`, each key is tried; with an unknown
       one, `KidNotFound`. After the provider changes its key, the next callback succeeds without a restart.
-- [ ] **User info.** If open question 1 is settled as (a), a `sub` that differs from the ID token's fails the
-      callback, and the check lives in the adapter. With no ID token there is nothing to compare, and the callback
-      succeeds.
+- [ ] **User info.** If open question 1 is settled as (a), a sign-in where the provider's user info has another
+      `sub` than the ID token fails. The check itself is in `omniauth-openid-connect-client-adapter`. With no ID
+      token, the sign-in succeeds.
 - [ ] `code` and `id_token` are the only response types that succeed. A missing parameter fails with `missing-code`
       or `missing-id-token`. In the `code` flow, no ID token in the token response is accepted.
 - [ ] A timeout fails with `timeout`, and an unreachable provider with `failed-to-connect`.

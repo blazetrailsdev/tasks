@@ -125,12 +125,12 @@ The layout copies `packages/omniauth-openid`:
   `lib/omniauth/openid-connect/errors.ts` hold the ported code.
 - `lib/openid-connect/`, `lib/json-jwt/` and `lib/rack-oauth2/` are the adapter. They export only the classes
   the strategy names, under their Ruby names.
-- `parity.config.ts` has four `sources` (`omniauth_openid_connect`, `openid_connect`, `json-jwt`,
-  `rack-oauth2`) and one unit: `tsRoot` `lib/omniauth`, `privates: true`, `extraSurface: "rowless"`,
+- `parity.config.ts` has six `sources` (`omniauth_openid_connect`, `openid_connect`, `json-jwt`, `rack-oauth2`,
+  `swd`, `webfinger`) and one unit: `tsRoot` `lib/omniauth`, `privates: true`, `extraSurface: "rowless"`,
   `classPathSeats: true`.
 - The adapter is outside the unit, so `parity:api` does not score it. Each exported class carries
   `/** @noRailsEquivalent PERMANENT */`, and `.trails.test.ts` files cover it.
-- Every file of the three unported gems is a `PERMANENT` `unportedFiles` row naming what replaces it, with the
+- Every file of the five unported gems is a `PERMANENT` `unportedFiles` row naming what replaces it, with the
   `covered()` helper from `packages/omniauth-openid/parity.config.ts:3`. Their vendor entries have
   `compareApi` and `compareTests` off, as `ruby-openid`'s does (`vendor/sources.ts:2173-2191`).
 - The provider name keeps the gem's spelling, `openid_connect`, for the reasons in RFC 0451 § 4.
@@ -300,11 +300,11 @@ is the shared test provider in RFC 0451.
 | Phase | Story                                        | Scope                                                         | est-loc | deps                                                                      |
 | ----: | -------------------------------------------- | ------------------------------------------------------------- | ------: | ------------------------------------------------------------------------- |
 |     1 | `omniauth-openid-connect-package-and-tokens` | Vendoring, package, parity config; ID tokens and key sets     |     850 | —                                                                         |
-|     2 | `omniauth-openid-connect-client-adapter`     | Discovery, WebFinger, token and user-info requests, errors    |     900 | `omniauth-openid-connect-package-and-tokens`                              |
+|     2 | `omniauth-openid-connect-client-adapter`     | Discovery, WebFinger, token and user-info requests, errors    |     930 | `omniauth-openid-connect-package-and-tokens`                              |
 |     3 | `omniauth-openid-connect-request-phase`      | Options, authorize URL, state, nonce, PKCE, discovery, logout |     750 | `omniauth-openid-connect-client-adapter`                                  |
 |     4 | `omniauth-openid-connect-callback-phase`     | Both callback flows, key selection, auth hash, sign-in tests  |     950 | `omniauth-openid-connect-request-phase`, `omniauth-provider-shared-setup` |
 
-Total: 3,450 lines. Each estimate counts the library and test lines ported, the adapter code, and tests for the
+Total: 3,480 lines. Each estimate counts the library and test lines ported, the adapter code, and tests for the
 rejected cases. Every story is under the 1,000-line ceiling.
 
 ## Verification
