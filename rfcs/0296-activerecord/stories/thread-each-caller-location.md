@@ -1,7 +1,7 @@
 ---
 title: "AR and ActiveJob source-location readers call Thread.each_caller_location"
-status: draft
-updated: 2026-12-16
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): Rails 8.1 replaced the Thread.each_caller_location bodies with backtrace_cleaner.first_clean_frame, and trails calls firstCleanFrame at packages/activejob/lib/log-subscriber.ts:335, packages/activerecord/lib/log-subscriber.ts:131 and packages/activerecord/lib/query-logs.ts:125 (trails#11473, trails#11498). BacktraceCleaner#firstCleanFrame walks Thread.eachCallerLocation (packages/activesupport/lib/backtrace-cleaner.ts:80-92, trails#11372)."
 ---
 
 ## Context

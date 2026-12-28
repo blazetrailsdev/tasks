@@ -1,7 +1,7 @@
 ---
 title: "activerecord: SQLite3::Backup#step copies pages through the driver's backup API instead of replaying SQL"
-status: blocked
-updated: 2026-11-16
+status: closed
+updated: 2026-12-28
 rfc: "0352-sqlite3"
 cluster: null
 packages:
@@ -13,8 +13,8 @@ priority: 91
 pr: null
 claim: "2026-11-16T17:52:02Z"
 assignee: "boot-loader-add-index-needs-if-not-exists"
-blocked-by: "upstream driver API: better-sqlite3 13 db.backup(path) and node:sqlite backup(db, path) take a destination PATH, not a handle; no binding exposes sqlite3_backup_init between two open handles (needed for :memory: -> :memory: and nPage stepping)"
-closed-reason: null
+blocked-by: null
+closed-reason: "Duplicate of sqlite3-backup-drives-the-online-backup-api: both ask that SQLite3::Backup (now packages/sqlite3/lib/backup.ts, checked at 296bd62ad9) drive the engine's online-backup API with nPage, remaining, pagecount, any dstname and an in-memory source. That story is open, newer, and cites the package the file moved to in trails#10422."
 ---
 
 ## Context

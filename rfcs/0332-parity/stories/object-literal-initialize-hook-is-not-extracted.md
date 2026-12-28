@@ -1,7 +1,7 @@
 ---
 title: "api-compare: an object-literal module's [initialize] hook is not extracted, so its def initialize credits through the includer's constructor"
-status: draft
-updated: 2026-10-02
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: checked at trails 296bd62ad9. The symbol-keyed [initialize] hook this story asks the extractor to read no longer exists: git grep finds no '[initialize]' and no initializeIncludedModules in any package's lib/. A module's initialize is now inlined into the including class's constructor under @inlinedFrom (docs/porting/modules.md; trails#9054 for actionview), and parity:api:moves reports no placeholderable or model_helpers constructor row."
 ---
 
 ## Context

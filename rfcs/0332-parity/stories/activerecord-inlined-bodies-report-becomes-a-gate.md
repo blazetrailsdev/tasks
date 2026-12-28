@@ -1,7 +1,7 @@
 ---
 title: "tooling: gate parity:api:extra's inlined-module-bodies report at zero for activerecord"
-status: ready
-updated: 2026-09-30
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: placement
 packages:
@@ -27,7 +27,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of inlined-from-bucket-enroll-all: checked at trails 296bd62ad9. The gate exists: parity:api:extra:gate holds a rowless package's inlined-from count at 0 (packages/parity/lib/api-compare/extra-surface-mark.ts:179 INLINED_FROM_PACKAGES), and arel is held by it. activerecord is left out only by exempt.inlinedFromBucket in packages/activerecord/parity.config.ts:13, whose receipt names inlined-from-bucket-enroll-all; that story converges the remaining activerecord rows and deletes the exemption."
 ---
 
 ## Context

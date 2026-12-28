@@ -1,7 +1,7 @@
 ---
 title: "trailties: production serves nothing from app/assets, there is no assets precompile"
-status: blocked
-updated: 2026-11-17
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-11-17T17:36:58Z"
 assignee: "config-x-reads-empty-in-the-development-server"
-blocked-by: "needs app-generator-javascript-gemfile-entry-loads-vite-trails: generated apps neither depend on nor load @blazetrails/vite-trails, so assets:precompile does not exist"
-closed-reason: null
+blocked-by: null
+closed-reason: "Duplicate of generated-layout-stylesheet-link-404s: checked at trails 296bd62ad9. The precompile half has landed: generated apps depend on @blazetrails/vite-trails (trails#10688), and the generated-app smoke script runs assets:precompile in CI (trails#11404). What is left, the generated layout's stylesheet being served in development and after a production build with a test requesting its href, is that story's acceptance criteria."
 ---
 
 ## Context

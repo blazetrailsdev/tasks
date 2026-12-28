@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat ports Kernel#raise and rb_make_exception for generated code"
-status: ready
-updated: 2026-10-17
+status: closed
+updated: 2026-12-28
 rfc: "0185-ruby-ts-codegen"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the generator this story serves is not on trails main (checked at 296bd62ad9): scripts/codegen and its runtime-shim.ts do not exist there. The generator PR trails#9004 was closed unmerged on 2026-11-06 and the pilot PR trails#9005 on 2026-10-25, and codegen-ir-generator-as-built was closed on 2026-12-20 as abandoned."
 ---
 
 ## Context

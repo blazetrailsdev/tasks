@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: cmp answers nil for an Integer or Float against a BigDecimal or Rational, where rb_num_coerce_cmp coerces"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-28
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): trails#8666 (c5e8f23398), packages/ruby-compat/lib/comparable.ts:158-168. Run on a fresh build: cmp(1, BigDecimal 0.5), cmp(1n, BigDecimal 0.5) and cmp(1, Rational 1/2) are 1; rbFSend(1, '>', BigDecimal 0.5) is true; rbFSend(1, '>', 'a') raises ArgumentError 'comparison of Integer with String failed'. rbFPublicSend no longer exists; rbFSend replaced it. comparable.trails.test.ts:204 covers the coerce arm; there is no test of the '>' send against a BigDecimal."
 ---
 
 ## Context

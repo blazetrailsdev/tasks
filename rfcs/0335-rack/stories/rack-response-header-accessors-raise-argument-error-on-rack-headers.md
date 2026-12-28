@@ -1,7 +1,7 @@
 ---
 title: "Rack::Response#has_header? / get_header / set_header / delete_header raise ArgumentError unless String and act on a Rack::Headers"
-status: ready
-updated: 2026-11-07
+status: closed
+updated: 2026-12-28
 rfc: "0335-rack"
 cluster: null
 packages: ["rack"]
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of rack-response-headers-is-a-rack-headers: the guard half is on trails main (checked at 296bd62ad9), where the four accessors raise ArgumentError with no message unless the key is a string (packages/rack/lib/response.ts:374-393) and no delete_header call baseline row is left. What remains, holding a Rack::Headers and deleting downcaseKey, is that open story's acceptance criteria."
 ---
 
 ## Context

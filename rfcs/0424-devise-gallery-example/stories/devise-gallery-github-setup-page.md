@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a GitHub setup page over omniauth-github, and provider pages from one list"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0424-devise-gallery-example"
 cluster: gallery

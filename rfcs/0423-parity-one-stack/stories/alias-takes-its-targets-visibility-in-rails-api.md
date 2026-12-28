@@ -1,7 +1,7 @@
 ---
 title: "alias-takes-its-targets-visibility-in-rails-api"
-status: in-progress
-updated: 2026-12-27
+status: done
+updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

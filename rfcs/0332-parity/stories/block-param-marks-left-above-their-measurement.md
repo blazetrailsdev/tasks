@@ -1,7 +1,7 @@
 ---
 title: "Narrow the three block-parameter mark dimensions left above their measurement"
-status: draft
-updated: 2026-10-01
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): the three marks are narrowed. packages/actionview/parity/block-param-mark.json has no streaming_template_renderer.rb row above its measurement, packages/trailties/parity/block-param-mark.json has total 0 and no railtie/configuration.rb row, and 'pnpm parity:api:blocks' prints OK with no 'is above the current' line."
 ---
 
 ## Context

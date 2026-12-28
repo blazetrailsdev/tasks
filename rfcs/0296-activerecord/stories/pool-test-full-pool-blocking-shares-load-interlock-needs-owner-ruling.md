@@ -1,7 +1,7 @@
 ---
 title: "connection_pool_test.rb: full pool blocking shares load interlock needs Dependencies.interlock ported or ruled permanent"
-status: blocked
-updated: 2026-10-12
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner decision: port ShareLock and Dependencies.interlock, or ratify the limit in CLAUDE.md"
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): no ruling is needed. ShareLock (packages/activesupport/lib/concurrency/share-lock.ts:25) and Interlock (packages/activesupport/lib/dependencies/interlock.ts:5) were ported in trails#8943, and the test runs with Rails' body in packages/activerecord/test/cases/connection-pool.test.ts:1119 and :1882 (trails#11533, trails#11545). No parity exclusion for it is left."
 ---
 
 ## Context

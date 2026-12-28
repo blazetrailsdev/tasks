@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc: per-model schema selection when two databases hold a same-named table"
-status: blocked
-updated: 2026-10-22
+status: closed
+updated: 2026-12-28
 rfc: "0356-trails-tsc"
 cluster: null
 packages: [trails-tsc]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Its own AC: start only when an app has a table name in two of its databases. trailmap origin/main (5f1f58f): db/schema.ts and db/hub_schema.ts share no table name, so the trigger has not fired."
-closed-reason: null
+blocked-by: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): trails#9618 added --schema <path>=<Base>. A model that descends from the base reads only that file's tables (packages/activerecord-cli/lib/tsc-wrapper/cli.ts:73-86, packages/activerecord-cli/lib/type-virtualization/virtualize.ts:218), and a table in two files with no base is still refused (cli.ts:88-112). Tests are in packages/activerecord-cli/test/tsc-wrapper/schema-scopes.trails.test.ts and test/type-virtualization/virtualize.trails.test.ts. trailmap already builds with db/statsSync_schema.ts=StatsSyncRecord."
 ---
 
 ## Context

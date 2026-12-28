@@ -1,7 +1,7 @@
 ---
 title: "moves residue and gate stories cite the population measured before mixin-credited moves were excluded"
-status: draft
-updated: 2026-10-02
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): of the seven stories it lists, five are done (arel trails#8412, activemodel trails#8423, adapter-hosted trails#8583, relation-hosted trails#8585, rest trails#8417) and gate-the-wrong-file-moves-population no longer carries the old count. The seventh, activerecord-converge-moves-residue-base-hosted, was re-measured with parity:api:moves (298 rows then, 29 now) and is rewritten to the current rows in tasks#489."
 ---
 
 ## Context

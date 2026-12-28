@@ -1,7 +1,7 @@
 ---
 title: "parity:test scores a registered PERMANENT-SKIP stub as extra (TS only)"
-status: draft
-updated: 2026-10-01
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): trails#8852 (736500cd2e). packages/parity/lib/test-compare/compare.ts:1745 pairs a pending TS stub with its registered unported Rails case, so the stub is not counted as extra; only pending tests qualify, so a live test of a registered name still counts. Pinned in packages/parity/test/test-compare/compare.test.ts:801 and :820. No test pins the live arm by itself."
 ---
 
 ## Context

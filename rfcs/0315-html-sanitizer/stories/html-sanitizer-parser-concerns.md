@@ -1,7 +1,7 @@
 ---
 title: "html-sanitizer: port the Parser/Scrubber/Serializer concerns so HTML4 and HTML5 vendors parse with their own fragment"
-status: blocked
-updated: 2026-12-14
+status: draft
+updated: 2026-12-28
 rfc: "0315-html-sanitizer"
 cluster: null
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: "2026-10-17T11:34:30Z"
-assignee: "actionview-url-and-sanitize-helper-concerns-and-sanitizer-memos"
-blocked-by: "waits on nokogiri-html4-document-and-fragment, which waits on an upstream libxml2-wasm release. loofah and rails-html-sanitizer are vendored now, so no owner decision is left here"
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

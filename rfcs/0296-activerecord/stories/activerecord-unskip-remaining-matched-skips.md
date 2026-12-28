@@ -1,7 +1,7 @@
 ---
 title: "activerecord: un-skip the 15 matched-but-skipped cases outside delegation_test.rb"
-status: ready
-updated: 2026-09-30
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): every skip the story owns is gone. The attribute_methods, relations, has_many_through, yaml_serialization and migration cases it lists are live; the first four files' cases were run and pass (trails#8819 and trails#11574 did most of them), the bulk-alter migration cases need PG or MySQL and were only read. The two 'empty on disable joins through' cases are registered as permanently unported (packages/activerecord/parity.config.ts:40). The three 'async load' association cases are still skipped and belong to association-async-load-target-uses-async-executor, whose acceptance criteria unskip them."
 ---
 
 ## Context

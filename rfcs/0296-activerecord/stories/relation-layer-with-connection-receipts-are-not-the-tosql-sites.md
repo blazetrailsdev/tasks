@@ -1,7 +1,7 @@
 ---
 title: "activerecord: the four relation-layer with_connection receipts are not toSql's, and need their own owner"
 status: blocked
-updated: 2026-10-09
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-10-09T01:00:23Z"
 assignee: "relation-layer-with-connection-receipts-are-not-the-tosql-sites"
-blocked-by: "trails#8700 converged apply_join_dependency (finder-methods.ts now calls model.withConnection). Three sites remain on withConnectionSync, receipts cite this story. arel (relation/query-methods.ts:1136): read by the synchronous Relation#toSql (relation.ts:1076), ratified sync by CLAUDE.md section 'Relation is evaluated by an async query'. execMainQuery (relation.ts:708): with async:true it hands loadAsync a FutureResult, which is PromiseLike (future-result.ts:161), so the async ConnectionPool#withConnection (connection-pool.ts:397) would adopt it and reset's _futureResult.cancel() (relation.ts:465) would have nothing to cancel. loadAsync (relation.ts:482): a synchronous method returning the relation, callers read isScheduled at once; awaiting the lease makes it Promise-returning. Unblocks on an owner decision: whether loadAsync becomes async, and whether FutureResult stays thenable."
+blocked-by: "Owner decision: does loadAsync become async, and does FutureResult stay thenable? Two sites are left on withConnectionSync (trails 296bd62ad9, packages/activerecord/lib/relation.ts). execMainQuery (:849, :861): with async: true it hands loadAsync a FutureResult, which is PromiseLike, so an awaited withConnection would adopt it and reset would have nothing to cancel. loadAsync (:524): it returns the relation synchronously and callers read isScheduled at once. applyJoinDependency and arel have converged."
 closed-reason: null
 ---
 

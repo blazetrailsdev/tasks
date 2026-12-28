@@ -1,6 +1,6 @@
 ---
 title: "Dry run devise_invitable v3.1.1 failing on main @da69cf3d"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#11981
 claim: "2026-12-28T14:58:13Z"
 assignee: "red-da69cf3d"
 blocked-by: null

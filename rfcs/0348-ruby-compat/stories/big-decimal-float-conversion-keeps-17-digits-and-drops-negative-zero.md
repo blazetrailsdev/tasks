@@ -1,7 +1,7 @@
 ---
 title: "BigDecimal(Float) keeps a 17th digit and drops negative zero's sign"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-28
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): trails#11797 converged all three cases in packages/ruby-compat/lib/big-decimal.ts. A Float keeps 16 digits, a Float -0.0 keeps its sign, and a given precision takes the digits of dtoa mode 2 (_dtoa, :928). A probe gave 9:0.3e0 for 0.1 + 0.2 and 18:-0.0 for a boxed -0.0; a primitive -0 is a Ruby Integer in trails, so it has no sign. Tests: packages/ruby-compat/test/big-decimal.trails.test.ts:597-618."
 ---
 
 ## Context

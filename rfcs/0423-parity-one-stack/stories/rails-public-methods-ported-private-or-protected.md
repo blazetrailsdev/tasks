@@ -1,7 +1,7 @@
 ---
 title: "Make public the Rails-public methods ported private or protected"
-status: in-progress
-updated: 2026-12-27
+status: done
+updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "activerecord joins the inlined-from missing-tag arm"
-status: ready
-updated: 2026-10-14
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages:
@@ -18,7 +18,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): trails#9059 added activerecord to MISSING_TAG_PACKAGES. The list is now read from the package configs (packages/parity/lib/api-compare/lint-inlined-from.ts:65, trails#11825), activerecord is in the expected set (packages/parity/test/config.test.ts:255-257), and packages/activerecord/parity.config.ts exempts only the activerecord-test-support unit, which inlined-from-tags-enroll-all owns."
 ---
 
 ## Context

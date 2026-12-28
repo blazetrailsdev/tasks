@@ -1,7 +1,7 @@
 ---
 title: "Turn on trailmap's stats sync for the Sidekiq repository"
-status: blocked
-updated: 2026-12-23
+status: done
+updated: 2026-12-28
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
 packages: [sidekiq]
@@ -17,7 +17,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator-worked: a dokku config:set on trailmap, checked by hand. Not loop work."
+blocked-by: null
 closed-reason: null
 ---
 

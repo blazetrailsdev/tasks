@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a setup page for omniauth-auth0"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0424-devise-gallery-example"
 cluster: gallery

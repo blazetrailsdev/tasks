@@ -1,7 +1,7 @@
 ---
 title: "activerecord: WeakThreadKeyMap#[]= prunes dead threads through Hash#select!"
-status: blocked
-updated: 2026-10-08
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: findings
 packages: ["activerecord", "ruby-compat"]
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "parked by owner 2026-10-08: clears a receipt with no behaviour change; resume on an owner decision"
-closed-reason: null
+blocked-by: null
+closed-reason: "FALSIFIED: checked at trails 296bd62ad9 against Rails v8.1.4.1. The story asks for a Ruby Hash pruned with select!, which was the v8.0.2 body. WeakThreadKeyMap now holds a Concurrent::Map and its []= loops over the pairs and deletes each thread that is not alive (activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:138-155). trails already has that shape (packages/activerecord/lib/connection-adapters/abstract/connection-pool.ts:158-175) and carries no select! receipt, so the change asked for would move it away from Rails."
 ---
 
 ## Context

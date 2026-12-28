@@ -1,7 +1,7 @@
 ---
 title: "load_interlock_aware_monitor_test.rb's parked reason no longer holds"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: ["parity"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: checked at trails 296bd62ad9. The three cases the story lists are not in the vendored Rails v8.1.4.1 test file, which now has two deprecation tests. Both are ported and pass in packages/activesupport/test/concurrency/load-interlock-aware-monitor.test.ts, and no unported-tests entry names the file any more."
 ---
 
 ## Context

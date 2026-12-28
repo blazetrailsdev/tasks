@@ -1,7 +1,7 @@
 ---
 title: "sqlite3 perform_query's batch arm drops execute_batch2's result"
-status: ready
-updated: 2026-11-16
+status: closed
+updated: 2026-12-28
 rfc: "0352-sqlite3"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 296bd62ad9): executeBatch2 is ported (packages/sqlite3/lib/database.ts:316, tested in packages/sqlite3/test) and the batch arm calls it (packages/activerecord/lib/connection-adapters/sqlite3/database-statements.ts:219, trails#11503, b4d7c24ed9). The other half of the story no longer applies: Rails v8.1.4.1 calls execute_batch2(sql) without assigning its result (activerecord/lib/active_record/connection_adapters/sqlite3/database_statements.rb:90-91), which is what trails does."
 ---
 
 ## Context

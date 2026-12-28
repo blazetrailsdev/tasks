@@ -1,6 +1,6 @@
 ---
 title: "playground-boots-an-app-with-a-declaration-file"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0262-campfire-port"
 cluster: null

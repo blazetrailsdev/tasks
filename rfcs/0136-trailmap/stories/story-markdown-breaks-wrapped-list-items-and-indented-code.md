@@ -1,7 +1,7 @@
 ---
 title: "Story Markdown renders an indented code block as a paragraph"
 status: blocked
-updated: 2026-10-12
+updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Its own first acceptance criterion: blocked on the same condition as support-lazy-continuation-in-the-markdown-renderer. ringo's renderer (webhook/markdown.go) has the same fault and gate:markdown holds trailmap byte-equal to it, so the fix cannot land alone. Unblocks with land-the-ringo-read-model-deletion (now a dep), or if the fix is made in both renderers at once."
+blocked-by: "Waits for ringo's /rfc and /story pages to retire, as support-lazy-continuation-in-the-markdown-renderer does. land-the-ringo-read-model-deletion closed as superseded, but ringo still renders those pages (core/markdown.go) and gate:markdown compares the two renderers, so a fix in trailmap alone turns that gate red. Checked 2026-12-28."
 closed-reason: null
 ---
 
