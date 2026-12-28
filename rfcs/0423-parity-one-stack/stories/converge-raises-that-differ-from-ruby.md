@@ -1,7 +1,7 @@
 ---
 title: "converge-raises-that-differ-from-ruby"
-status: claimed
-updated: 2026-12-27
+status: ready
+updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-27T17:40:00Z"
-assignee: "alias-takes-its-targets-visibility-in-rails-api"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

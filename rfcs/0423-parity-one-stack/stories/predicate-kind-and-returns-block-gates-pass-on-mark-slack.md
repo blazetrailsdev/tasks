@@ -1,7 +1,7 @@
 ---
 title: "The predicate-kind and returns-block gates fail on a mark above the measurement"
-status: claimed
-updated: 2026-12-27
+status: ready
+updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: "2026-12-27T22:17:08Z"
-assignee: "alias-takes-its-targets-visibility-in-rails-api"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
