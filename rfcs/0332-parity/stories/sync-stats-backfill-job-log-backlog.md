@@ -1,7 +1,7 @@
 ---
 title: "sync-stats: verify and finish the #5945→HEAD job-log backfill"
-status: draft
-updated: 2026-08-07
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): stats.db has 3198 successful 'Rails API/Test Comparison' jobs for PRs from #5945 on, and every one has its log in raw_job_logs or is recorded in expired_job_logs. i18n rows run from #5995 and date rows from #6148 in test_compare_stats; both are also in api_compare_stats. New runs are ingested by trailmap's stats sync (lib/stats-sync/sync.ts)."
 ---
 
 ## Context

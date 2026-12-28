@@ -1,7 +1,7 @@
 ---
 title: "Position remap for definition/quickInfo/completions (MVP)"
-status: draft
-updated: 2026-06-17
+status: closed
+updated: 2026-12-28
 rfc: "0035-tsserver-editor-plugin"
 packages: [trails-tsc]
 cluster: null
@@ -13,6 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/activerecord-cli/lib/ts-plugin.ts (remappedLanguageService) maps positions between the source and the virtualized file for definitions, quick info, completions and completion details (trails#10960, #10976, #11004, #11786, #11814). Tests: packages/activerecord-cli/test/ts-plugin/ts-plugin.test.ts:626, :742 and :816."
 ---
 
 ## Context

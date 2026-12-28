@@ -1,7 +1,7 @@
 ---
 title: "Track: bang raise-on-failure semantics"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the hand inventory of *Bang symbols is replaced by gates that compare every ported body with its Rails body, bang methods included: parity:api:arms:throws (missing raise arms; the activerecord, activemodel, arel and actionpack marks are 0), parity:api:raises (class and message; residue held in packages/<pkg>/parity/raise-message-mark.json, only-shrink) and parity:api:calls (persist versus mutate calls). Both linked stories are closed: converge-performfind-raises-onto-raise-record-not-found-bang and append-bang-derive-failure-from-push-return. Checked at dfe898c189."
 ---
 
 # Track: bang raise-on-failure semantics

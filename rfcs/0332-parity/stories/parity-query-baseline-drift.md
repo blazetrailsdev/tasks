@@ -1,7 +1,7 @@
 ---
 title: "parity:query has 8 unregistered failures and 20 stale known-gap registrations"
-status: ready
-updated: 2026-07-31
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): query parity ends at '204/204 passed, 0 known gap(s)', with no failure and no unexpected pass (CI run 48899206033 on trails#11356, 2026-12-11). packages/parity/lib/pipeline/canonical/query-known-gaps.json is empty, and query/diff.ts:313 exits 1 on a failure or an unexpected pass."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "LengthValidator :in/:within accepts an array tuple alongside the Range object spelling"
-status: draft
-updated: 2026-08-17
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/activemodel/lib/validations/length.ts accepts only a Range for in/within and raises ArgumentError for anything else, the array tuple included (trails#6790)."
 ---
 
 ## Context

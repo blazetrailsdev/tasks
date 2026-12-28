@@ -1,7 +1,7 @@
 ---
 title: "css-install-tailwind-edits-the-generated-vite-config"
-status: draft
-updated: 2026-12-13
+status: closed
+updated: 2026-12-28
 rfc: "0364-vite-trails"
 cluster: null
 packages: ["vite-trails"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 1ed6a286ce, 2026-12-27): the generated vite.config.ts now has plugins on their own lines, so the task's pattern matches. Checked by applying the task's and vite:install's edits to a freshly generated config, in both orders, with and without in-process. Leftover: the test still uses a hand-written fixture."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "engine-locales-glob-drops-yml"
-status: draft
-updated: 2026-11-29
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 1ed6a286ce, 2026-12-27): the glob is **/*.{ts,js,yml,json} (trailties/lib/engine/configuration.ts:61, trails#11653). trailties/test/trailties/engine.test.ts covers .yml locales in an app and an engine; both tests pass."
 ---
 
 ## Context

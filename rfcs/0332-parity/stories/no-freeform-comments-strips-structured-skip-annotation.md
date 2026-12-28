@@ -1,7 +1,7 @@
 ---
 title: "no-freeform-comments strips ROOT-CAUSE/SCOPE lines of the structured skip annotation"
-status: draft
-updated: 2026-09-18
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the one-line shape was chosen instead (checked on trails main at dfe898c189). RFC 0132's README, 'Park the test', documents a single '// BLOCKED: <story-slug>' line and says the ROOT-CAUSE and SCOPE lines are stripped and 'the rule wins'; the finding goes in the story. RFC 0132 is closed, no test under packages/*/test carries a SCOPE: line, and the rule keeps BLOCKED: and PERMANENT-SKIP: by design (packages/parity/eslint/no-freeform-comments.mjs:60-66)."
 ---
 
 ## Context

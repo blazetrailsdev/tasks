@@ -1,7 +1,7 @@
 ---
 title: "A has_many read on a never-reflected target selects no columns (SELECT FROM)"
-status: draft
-updated: 2026-11-09
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): with the schema cache cleared, a has_many read returns its rows and create through it saves. Behaviour run at 1ed6a286ce. Leftover: no test holds it."
 ---
 
 ## Context

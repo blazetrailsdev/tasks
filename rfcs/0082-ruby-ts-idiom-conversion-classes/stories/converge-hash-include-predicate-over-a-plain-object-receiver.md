@@ -1,7 +1,7 @@
 ---
 title: "converge-hash-include-predicate-over-a-plain-object-receiver"
-status: draft
-updated: 2026-08-26
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/activemodel/lib/attribute-methods.ts:566 calls isInclude(this.attributes, attrName), the ported include?. activemodel has no call-mismatches-exclude rows, and no package's parity baseline holds an include? row."
 ---
 
 ## Context

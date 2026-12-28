@@ -1,7 +1,7 @@
 ---
 title: "msgpack parity: the SerializerWithFallback latin1 seam and detectFormat sniff order"
-status: draft
-updated: 2026-10-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: serializer
 packages: ["msgpack", "activesupport"]
@@ -9,9 +9,9 @@ deps: ["msgpack-parity-corpus-format-and-ci-test"]
 deps-rfc: []
 est-loc: 240
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11972
+claim: "2026-12-28T03:43:49Z"
+assignee: "msgpack-parity-serializer-with-fallback-latin1-round-trip"
 blocked-by: null
 ---
 

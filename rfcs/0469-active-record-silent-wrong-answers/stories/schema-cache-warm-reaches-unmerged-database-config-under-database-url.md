@@ -1,7 +1,7 @@
 ---
 title: "Schema-cache warm reaches the unmerged database.ts config when DATABASE_URL is set"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["trailties"]

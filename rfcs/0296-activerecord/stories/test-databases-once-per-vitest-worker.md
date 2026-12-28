@@ -1,7 +1,7 @@
 ---
 title: "test-help builds each worker's test databases once per worker, not once per file"
-status: draft
-updated: 2026-11-18
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): TestDatabases.beforeFork prepares each worker's databases once, in the parent (activerecord/lib/test-databases.ts:10, trails#11713)."
 ---
 
 ## Context

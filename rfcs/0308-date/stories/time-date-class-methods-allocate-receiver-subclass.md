@@ -1,7 +1,7 @@
 ---
 title: "time-date-class-methods-allocate-receiver-subclass"
 status: blocked
-updated: 2026-09-25
+updated: 2026-12-28
 rfc: "0308-date"
 cluster: null
 packages: ["date"]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-09-16T13:48:25Z"
 assignee: "globalid-locator-single-argument-deprecation"
-blocked-by: "Date.today/.jd and DateTime.now/.jd (packages/date/src/date.ts:4628,4704,5914,6229) return Temporal.PlainDate/PlainDateTime, not Date/DateTime instances, so no receiver subclass can be allocated until those class methods return Date objects"
+blocked-by: "waits on date-parse-returns-temporal-not-the-owned-date-class: Date.today and Date.jd (packages/date/lib/date.ts:4789,4708) return a Temporal.PlainDate, not a trails Date, so no receiver subclass can be allocated. DateTime.now already returns a DateTime (:6327). Checked at trails dfe898c189."
 closed-reason: null
 ---
 

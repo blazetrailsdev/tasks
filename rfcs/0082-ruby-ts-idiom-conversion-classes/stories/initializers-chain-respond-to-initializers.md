@@ -1,7 +1,7 @@
 ---
 title: "Converge Initializable#initializers_chain onto respond_to?(:initializers)"
-status: draft
-updated: 2026-09-22
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Already fixed on trails main (checked at dfe898c189): the loop guard is rbObjRespondTo(klass, "initializers") and the instanceof is gone (packages/trailties/lib/initializable.ts:210, ef1856e8fc, trails#10688).'
 ---
 
 ## Context

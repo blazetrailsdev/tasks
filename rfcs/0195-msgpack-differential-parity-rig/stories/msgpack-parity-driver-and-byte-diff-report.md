@@ -1,7 +1,7 @@
 ---
 title: "msgpack parity: the driver, seeded generator and byte-diff report"
-status: draft
-updated: 2026-10-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig
 packages: ["msgpack"]
@@ -9,9 +9,9 @@ deps: ["msgpack-parity-ruby-oracle-harness"]
 deps-rfc: []
 est-loc: 420
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11972
+claim: "2026-12-28T03:41:36Z"
+assignee: "msgpack-parity-driver-and-byte-diff-report"
 blocked-by: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "connectsTo is synchronous, as Rails' is, so a class body can call it"
-status: draft
-updated: 2026-10-27
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]

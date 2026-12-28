@@ -1,7 +1,7 @@
 ---
 title: "trailties: boot-time schema-cache warm must not create a SQLite database"
-status: draft
-updated: 2026-11-24
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): loadSchemaCache skips a database that does not exist (trailties/lib/trailties/active-record.ts:404, trails#10763)."
 ---
 
 ## Context

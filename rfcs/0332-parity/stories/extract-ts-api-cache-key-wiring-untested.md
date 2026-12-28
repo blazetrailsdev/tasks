@@ -1,7 +1,7 @@
 ---
 title: "extract-ts-api's two cache keys have no test that each input is folded in"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the four hand-folded key inputs are gone. extract-ts-api.ts builds the local and the shared key through one function, lockfile.entryKey, and every other input is recorded in the entry and compared by currentInputs (consulted-declarations.ts). packages/parity/test/api-compare/consulted-declarations.test.ts and lockfile-keys.test.ts run extraction, recording and serving end to end over a fixture tree and check that a changed input is not served. Not covered: the serve loop in extract-ts-api.ts itself is not driven by a test. Checked at dfe898c189."
 ---
 
 ## Context

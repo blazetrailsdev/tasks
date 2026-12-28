@@ -1,7 +1,7 @@
 ---
 title: "msgpack parity: MessagePack::CacheSerializer over a Cache::Entry"
-status: draft
-updated: 2026-10-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: serializer
 packages: ["msgpack", "activesupport"]
@@ -9,9 +9,9 @@ deps: ["msgpack-parity-corpus-format-and-ci-test"]
 deps-rfc: []
 est-loc: 260
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11972
+claim: "2026-12-28T03:41:12Z"
+assignee: "msgpack-parity-cache-serializer-entry-payload"
 blocked-by: null
 ---
 

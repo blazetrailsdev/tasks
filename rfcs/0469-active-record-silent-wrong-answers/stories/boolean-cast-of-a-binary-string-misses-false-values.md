@@ -1,7 +1,7 @@
 ---
 title: "Type::Boolean matches a binary String against FALSE_VALUES"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activemodel"]

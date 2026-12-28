@@ -1,7 +1,7 @@
 ---
 title: "ringo: flip TASKS_EVENTS_SOURCE to db so /graphs/velocity reads the events table"
-status: blocked
-updated: 2026-12-14
+status: closed
+updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -14,8 +14,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "ringo work done by hand on the box (btwebooks has no GitHub remote, so no worker can open a PR). TASKS_EVENTS_SOURCE=db is set on btwhooks, checked 2026-12-14. Left: record the weekly git-against-db comparison, and decide whether taskEventSubject goes"
-closed-reason: null
+blocked-by: null
+closed-reason: "Obsolete: ringo no longer has a source to switch. btwhooks commits 3409c5d and 8cfc9cb deleted TASKS_EVENTS_SOURCE with its git and DB readers, and /graphs/velocity reads trailmap's /events (webhook/taskssource.go, webhook/velocity.go:292). The weekly git-against-db comparison cannot be made now that the git reader is gone. The subject layer (taskEventSubject) was kept on purpose, as webhook/taskssource.go records."
 ---
 
 ## Context

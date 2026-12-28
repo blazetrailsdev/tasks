@@ -1,7 +1,7 @@
 ---
 title: "Converge IsolatedExecutionState tests on Enumerator#next"
-status: blocked
-updated: 2026-09-29
+status: draft
+updated: 2026-12-28
 rfc: "0299-activesupport"
 cluster: null
 packages:
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: "2026-09-22T16:05:43Z"
-assignee: "converge-isolated-execution-state-tests-on-enumerator-next"
-blocked-by: "Re-verified 2026-09-29: ruby-compat now has an Enumerator (packages/ruby-compat/src/enumerator.ts, via trails#8063) but only the to_enum shape (constructor(obj, meth, args) + each) — no block-form constructor, no yielder, no #next, and nothing resumes a Fiber. port-a-minimal-enumerator-for-to-enum-arms (RFC 0023) is still draft. Unblock when Enumerator#next runs its block on a ruby-compat Fiber."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

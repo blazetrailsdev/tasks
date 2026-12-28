@@ -1,7 +1,7 @@
 ---
 title: "isolated-engine-mailer-gets-application-url-helpers"
-status: draft
-updated: 2026-12-13
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): runInherited in trailties/lib/application/finisher.ts:345, tested in trailties/test/trailties/engine.test.ts (trails#11700)."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "parity:api:extra rejects @noRailsEquivalent on private / _-prefixed members, so that deviation class cannot be reviewed"
-status: draft
-updated: 2026-08-19
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): RFC 0218's parity:api:privates (packages/parity/lib/api-compare/privates-surface.ts) scores private names and counts a @noRailsEquivalent receipt on one as allowed. It is stale only on a name Ruby credits. namingShapeReceipt in extra-surface.ts keeps a tag on a `_` member from being stale in the public lane; tested in packages/parity/test/api-compare/extra-surface.test.ts:3570."
 ---
 
 # `parity:api:extra` rejects a `@noRailsEquivalent` tag on any `_`-prefixed or private member, so that whole class of deviation cannot be reviewed

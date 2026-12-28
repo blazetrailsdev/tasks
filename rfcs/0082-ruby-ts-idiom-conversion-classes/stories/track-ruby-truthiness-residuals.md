@@ -1,7 +1,7 @@
 ---
 title: "Track: Ruby truthiness and fetch-nil residuals"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): the 0025 audit (trails#5215) fixed every divergence it found and lists no residual site. Both linked stories are done (trails#7090, #7478). The spelling rule is recorded in CLAUDE.md under Truthiness, with rtest in @blazetrails/ruby-compat as the helper; isRubyTruthy left activerecord. trails#5215 also records the decision that a lint is not feasible."
 ---
 
 # Track: Ruby truthiness and fetch-nil residuals

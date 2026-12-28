@@ -1,7 +1,7 @@
 ---
 title: "defineColumnMethods shares one options object across names; MySQL newColumnDefinition mutates it and checks branches out of order"
-status: draft
-updated: 2026-09-24
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Already fixed on trails main (checked at dfe898c189): no options object reaches a mutating method uncopied. TableDefinition#column rests its options into a fresh object for each name (packages/activerecord/lib/connection-adapters/abstract/schema-definitions.ts:863-865), Table goes through buildAddColumnDefinition, which does the same (abstract/schema-statements.ts:997-1006), and MySQL newColumnDefinition copies again, checks virtual, primary_key, unsigned_ in Rails order and has no as-any cast (mysql/schema-definitions.ts:111-130). So sharing one object in defineColumnMethods (:1024-1037) leaks nothing. Missing test: none asserts that the caller''s opts stay unchanged after unsignedInteger("a", "b", opts).'
 ---
 
 ## Context

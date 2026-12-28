@@ -1,7 +1,7 @@
 ---
 title: "lazy-route-set-helpers-unreachable-from-copied-view-modules"
-status: draft
-updated: 2026-12-01
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): classes that include the route helpers get the lazy-load trap (trails#11390). The case of including through another module is lazy-url-helpers-trap-through-an-including-module (RFC 0471)."
 ---
 
 ## Context

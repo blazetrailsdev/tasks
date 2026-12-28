@@ -1,7 +1,7 @@
 ---
 title: "Support lazy continuation lines in the markdown renderer, once ringo's is retired"
 status: blocked
-updated: 2026-09-09
+updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Its own AC forbids landing alone: the fix must be made after ringo's renderer is retired or in both renderers at once, and it turns gate:markdown red. Unblocks with land-the-ringo-read-model-deletion."
+blocked-by: "Waits for ringo's /rfc and /story pages to retire. land-the-ringo-read-model-deletion closed as superseded, but ringo still renders those pages (core/markdown.go) and gate:markdown still compares the two renderers, so a fix in trailmap alone turns that gate red. Checked 2026-12-27."
 closed-reason: null
 ---
 

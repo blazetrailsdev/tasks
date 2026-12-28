@@ -1,7 +1,7 @@
 ---
 title: "_callableToSourceString returns a rendered String and strips return/; where Rails returns the callable"
-status: blocked
-updated: 2026-12-08
+status: draft
+updated: 2026-12-28
 rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Still live on origin/main: rbObjAsString (packages/ruby-compat/lib/object.ts:~2418) now has a typeof-function arm, but only for classes (non-writable prototype → rbModToS); no Proc arm. 0154 rb-obj-as-string-has-no-proc-arm still draft. Unblock when it lands."
+blocked-by: null
 closed-reason: null
 ---
 

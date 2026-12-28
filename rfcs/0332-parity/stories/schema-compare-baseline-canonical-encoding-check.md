@@ -1,7 +1,7 @@
 ---
 title: "Guard schema-compare's invented-baseline against the same non-ASCII churn trap"
-status: ready
-updated: 2026-07-30
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Obsolete: scripts/schema-compare/invented-baseline.json is {"tables": [], "columns": []}, an only-shrink baseline with no rows left to encode. Checked at dfe898c189.'
 ---
 
 ## Context

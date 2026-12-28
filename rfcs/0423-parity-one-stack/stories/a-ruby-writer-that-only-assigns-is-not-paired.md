@@ -1,6 +1,6 @@
 ---
 title: "A Ruby writer that only assigns is not paired with its set accessor"
-status: draft
+status: ready
 updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "ActiveJob's integration-test hook includes undefined when actionpack/testing loads after boot"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties", "activejob"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): the trailtie loads ActiveJob.TestHelper unconditionally before registering the hook (trailties/lib/trailties/active-job.ts, trails#10097). Leftover: no test covers the import order."
 ---
 
 ## Context

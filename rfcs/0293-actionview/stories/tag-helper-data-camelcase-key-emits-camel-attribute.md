@@ -1,7 +1,7 @@
 ---
 title: "Tag helper data: { sortMenu } emits data-sortMenu, not data-sort-menu"
-status: draft
-updated: 2026-11-19
+status: closed
+updated: 2026-12-28
 rfc: "0293-actionview"
 cluster: null
 packages: ["actionview"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): data: { sortMenu: true } renders data-sort-menu (actionview/lib/helpers/tag-helper.ts:745, trails#10362). Behaviour run at 1ed6a286ce. Leftover: no test found for it."
 ---
 
 ## Context

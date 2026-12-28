@@ -1,7 +1,7 @@
 ---
 title: "A production boot opens log/production.log even when config.logger is set"
-status: draft
-updated: 2026-11-19
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 1ed6a286ce, 2026-12-27): ran a generated app in production, whose config sets config.logger: no log/production.log is created. Built examples/cloudflare-worker and booted it in wrangler dev: no log-file warning. Leftover: no test pins it, and examples/cloudflare-worker/README.md:63 still describes it."
 ---
 
 ## Context

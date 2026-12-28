@@ -1,7 +1,7 @@
 ---
 title: "Diagnostic + code-fix remap (parity)"
-status: draft
-updated: 2026-06-17
+status: closed
+updated: 2026-12-28
 rfc: "0035-tsserver-editor-plugin"
 cluster: null
 deps: ["lsp-position-remap-mvp"]
@@ -12,6 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/activerecord-cli/lib/ts-plugin.ts remaps syntactic, semantic and suggestion diagnostics, code fixes, combined fixes and refactor edits, and drops an edit that overlaps inserted declarations (trails#10960, #10976, #11004, #11786, #11814). Tests: packages/activerecord-cli/test/ts-plugin/ts-plugin.test.ts:626, :641, :839, :853 and packages/trails-tsc/test/lsp-plugin.test.ts:181."
 ---
 
 ## Context

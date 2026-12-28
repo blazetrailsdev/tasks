@@ -1,7 +1,7 @@
 ---
 title: "Report mode for the assertion ratchet so a burndown can be scoped off a coherent slice"
-status: ready
-updated: 2026-08-01
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the population the report mode would scope is gone. The main CI comparison at dfe898c189 reports 0 assertion mismatches in every package except actiondispatch (1 count, 1 kind) and rack (1 count, 1 kind). What is left is the gate flip, tracked by flip-assertion-mismatch-gate-to-hard-zero."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "thread-local-var-bind-discards-unrelated-writes"
-status: draft
-updated: 2026-09-02
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): ThreadLocalVar#bind sets the variable, runs the block and restores the old value, with no fork, so another thread-local written inside the block survives it (packages/activesupport/lib/thread-local-var.ts:21-39, 2df59b51d1, trails#7726). The scope callers the story names were retired. The concurrency regression is packages/activesupport/test/deprecation.trails.test.ts:10. Missing test: nothing covers the unrelated write inside bind directly."
 ---
 
 ## Context

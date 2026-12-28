@@ -1,7 +1,7 @@
 ---
 title: "assert_equal on AR records is Core#==, not a deep-equality walk"
-status: draft
-updated: 2026-08-25
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/activerecord/test/cases/helper.ts:41 registers recordEquals with expect.addEqualityTesters, so toEqual on two records calls Core#== (a.equals(b)). vitest.config.ts loads it for the activerecord project (trails#10036)."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "Narrow the seven arm-throw mark dimensions left above their measurement"
-status: draft
-updated: 2026-09-09
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): the seven dimensions the story lists are narrowed. packages/actionpack/parity/arm-throw-mark.json and packages/activerecord/parity/arm-throw-mark.json are 0 with an empty byFile for every package they hold. The drift cannot come back unseen: a mark above its measurement now fails the gate instead of being printed (packages/parity/lib/api-compare/lint-arm-throws.ts:167-171)."
 ---
 
 ## Context

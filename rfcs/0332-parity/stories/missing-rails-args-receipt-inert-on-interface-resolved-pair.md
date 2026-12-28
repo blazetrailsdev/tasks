@@ -1,7 +1,7 @@
 ---
 title: "@missingRailsArgs/@missingRailsCall receipt is silently inert when the pair resolves to a bodyless interface member"
-status: draft
-updated: 2026-09-01
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): tagsForOwner reads the top-level function's tags when the resolved owner is a bodyless declaration (packages/parity/lib/api-compare/compare.ts:2914-2927, 171a758235, trails#8038), and staleCallTags consults every owner for a top-level function, so a tag that suppresses nothing is reported (:3042-3066). Tested in packages/parity/test/api-compare/compare.test.ts:3624 and :2847. The comparability.ts error_options row is gone: errorOptions uses Object.assign (packages/activemodel/lib/validations/comparability.ts:12-21) and no baseline names it."
 ---
 
 ## Context

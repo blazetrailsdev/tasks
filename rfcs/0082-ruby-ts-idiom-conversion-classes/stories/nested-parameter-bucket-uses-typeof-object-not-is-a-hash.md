@@ -1,7 +1,7 @@
 ---
 title: "_assignAttributes buckets any object as a Hash instead of is_a?(Hash)"
-status: draft
-updated: 2026-08-03
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): there is one _assignAttributes, packages/activerecord/lib/attribute-assignment.ts:20, and it buckets by isNestedParameterHash (:43), which accepts only a plain object, a null-prototype object or a Map, so a Temporal value is assigned as an ordinary attribute (trails#6003, #6791). Ordering is tested in packages/activerecord/test/cases/nested-attributes.trails.test.ts:145, :218 and :225. Missing test: no case assigns a Temporal-valued key next to a nested hash."
 ---
 
 ## Context

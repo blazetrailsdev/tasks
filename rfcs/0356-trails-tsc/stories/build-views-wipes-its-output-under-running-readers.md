@@ -1,7 +1,7 @@
 ---
 title: "build-views removes the whole compiled views directory before rebuilding, under any process still reading it"
-status: draft
-updated: 2026-11-16
+status: closed
+updated: 2026-12-28
 rfc: "0356-trails-tsc"
 cluster: null
 packages: ["trails-tsc"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): a build writes to a temporary directory, then renames file by file (publishViews, trails-tsc/lib/build-views.ts:295, trails#11404). Leftover: no test reads during a build."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "decide whether get#{Name} is a port candidate for a Ruby reader"
-status: ready
-updated: 2026-07-30
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the readers the story lists under a get prefix are gone from the tree, so no candidate rule is needed for them. docs/porting/attribute-readers.md records the opposite rule: a zero-arg Ruby reader ports as an accessor property under its own name. Checked at dfe898c189."
 ---
 
 ## Context

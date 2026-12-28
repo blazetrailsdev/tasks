@@ -1,7 +1,7 @@
 ---
 title: "inOrderOf groups by JS Map identity where Ruby's Hash keys an Array by value, so a tuple series matches nothing"
-status: draft
-updated: 2026-09-03
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): ruby-compat groupBy fills a value-keyed Hash (packages/ruby-compat/lib/enumerable.ts:196-212, 2b97be6fe6, trails#9269), which inOrderOf uses (packages/activesupport/lib/core-ext/enumerable.ts:170), and keyOf is gone from relation/finder-methods.ts (:656-660, f3f4d273ef, trails#8759). Missing test: no direct inOrderOf test has array-valued keys; only the composite-primary-key find tests cover it."
 ---
 
 ## Context

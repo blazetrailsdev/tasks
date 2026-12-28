@@ -1,7 +1,7 @@
 ---
 title: "Generated abstract base class connectsTo passes a bare string and floats the promise"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 1ed6a286ce, 2026-12-27): abstract_base_class.ts.tt emits a module-level await connectsTo with the Symbol form of the database name. scaffold-generator.test.ts pins the value, and the boot-app-multi-db fixture has the same awaited line."
 ---
 
 ## Context

@@ -1,7 +1,7 @@
 ---
 title: "MigrationContext#migration_files skips emitted .d.ts files"
-status: draft
-updated: 2026-11-26
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]

@@ -1,7 +1,7 @@
 ---
 title: "Ruby String#split drops trailing empty fields; JS keeps them"
-status: draft
-updated: 2026-08-17
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/actionpack/lib/action-dispatch/http/response.ts splits each cookie pair with ruby-compat's stringSplit and defaults a missing value to null (trails#8965). packages/actionpack/test/action-dispatch/dispatch/response.test.ts:185 'delete cookies' expects login: null."
 ---
 
 ## Context

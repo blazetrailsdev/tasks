@@ -1,7 +1,7 @@
 ---
 title: "tse-block-expression-passes-ruby-block"
-status: draft
-updated: 2026-11-22
+status: closed
+updated: 2026-12-28
 rfc: "0359-tse-compiler"
 cluster: null
 packages: ["tse-compiler"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): the tse compiler marks template blocks (trails#11140). Duplicate of tse-compiler-marks-template-blocks (RFC 0471), which keeps the remaining cleanup."
 ---
 
 ## Context

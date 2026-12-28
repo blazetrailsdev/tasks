@@ -1,7 +1,7 @@
 ---
 title: "Drop invented typeof guards from has_one/belongs_to touch callbacks"
-status: draft
-updated: 2026-09-17
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): the touch callbacks call isSavedChanges() and savedChanges directly, with no typeof guard, in packages/activerecord/lib/associations/builder/has-one.ts:61,63 and belongs-to.ts:49,132,137-140 (42f6028e0d, trails#8474; 4b84357cae, trails#8011)."
 ---
 
 ## Context

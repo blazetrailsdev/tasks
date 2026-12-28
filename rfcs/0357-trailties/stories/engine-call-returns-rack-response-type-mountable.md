@@ -1,7 +1,7 @@
 ---
 title: "Engine.call returns a Rack response type so an Engine is a MountableApp"
-status: draft
-updated: 2026-11-21
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): Engine.call and Engine#call return Promise<RackResponse> (trailties/lib/engine.ts:79,345, trails#11679). Leftover: the mount example in the engines guide is still marked typecheck:skip."
 ---
 
 ## Context

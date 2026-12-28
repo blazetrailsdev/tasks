@@ -1,7 +1,7 @@
 ---
 title: "select-manager.test.ts asserts SQL substrings where Rails must_be_like's the full statement"
-status: ready
-updated: 2026-07-31
+status: closed
+updated: 2026-12-28
 rfc: "0301-arel"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): packages/arel/test/select-manager.test.ts has no toContain call left. The remaining toMatch calls (:571, :579, :622, :895, :898) port Rails' own assert_match and must_match. The main CI comparison at that commit reports arel at 0 assertion-count, 0 kind and 0 value mismatches."
 ---
 
 ## Context

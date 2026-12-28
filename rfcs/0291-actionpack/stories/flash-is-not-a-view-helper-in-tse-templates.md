@@ -1,7 +1,7 @@
 ---
 title: "flash is not a view helper in a .tse template"
-status: draft
-updated: 2026-11-19
+status: closed
+updated: 2026-12-28
 rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack", "actionview"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): flash and notice are delegated to the controller and read as await flash / await notice in the example layouts. It is a property, not a call. Leftover: a row in examples/cloudflare-worker/README.md still cites this story."
 ---
 
 ## Context

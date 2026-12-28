@@ -1,7 +1,7 @@
 ---
 title: "msgpack parity: the value-spec language and its TS builder"
-status: draft
-updated: 2026-10-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig
 packages: ["msgpack"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11972
+claim: "2026-12-28T03:44:35Z"
+assignee: "msgpack-parity-value-spec-and-builders"
 blocked-by: null
 ---
 

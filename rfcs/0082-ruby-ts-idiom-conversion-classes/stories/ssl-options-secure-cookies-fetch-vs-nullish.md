@@ -1,7 +1,7 @@
 ---
 title: "ssl_options.fetch(:secure_cookies, true) is ported as a nullish coalesce"
-status: draft
-updated: 2026-08-31
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Already fixed on trails main (checked at dfe898c189): secure_cookies resolves by key presence through fetch(..., "secureCookies", true) (packages/trailties/lib/application/default-middleware-stack.ts:139, 86f643f65f, trails#11501). The stored-false case is tested in packages/trailties/test/application/middleware/session.test.ts:103-108.'
 ---
 
 ## Context

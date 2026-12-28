@@ -1,7 +1,7 @@
 ---
 title: "Add the ESLint exclude-baseline generators to the pre-PR checklist"
-status: ready
-updated: 2026-08-28
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: there is no baseline left to refresh. no-standalone-associations-exclude.json and its generator are gone, and packages/parity/eslint/expected-fixtures-exclude.json is an empty, only-shrink list, so deleting an inline test model can no longer leave a stale row. Its one alias, pnpm fixture-baseline:refresh, is named in the CI step (ci.yml, 'ESLint exclude baselines up to date'). Checked at dfe898c189."
 ---
 
 # Add the ESLint exclude-baseline generators to the pre-PR checklist

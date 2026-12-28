@@ -1,7 +1,7 @@
 ---
 title: "Score private/protected TS surface in parity:api:extra"
-status: draft
-updated: 2026-08-22
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: ["activerecord", "activesupport"]
@@ -15,7 +15,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): private surface has its own lane, parity:api:privates (packages/parity/lib/api-compare/privates-surface.ts, RFC 0218). It splits private names into credited, visibility, moved, novel and allowed per package, and fails on a stale receipt."
 ---
 
 ## Context

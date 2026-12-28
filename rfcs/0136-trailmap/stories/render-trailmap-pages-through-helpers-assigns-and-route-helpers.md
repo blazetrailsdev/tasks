@@ -1,7 +1,7 @@
 ---
 title: "Render trailmap's pages the Rails way: helpers in views, instance assigns, named-route helpers, asset tags"
-status: blocked
-updated: 2026-10-30
+status: closed
+updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: ["actionview", "actionpack"]
@@ -18,8 +18,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Tracking umbrella: closed when its four split stories land."
-closed-reason: null
+blocked-by: null
+closed-reason: "Duplicate of story-pages-and-dashboard-render-through-instance-assigns and views-call-render-markdown-pluralize-and-the-partial-shorthand: this tracking story has no work of its own. Two of its four parts landed in trailmap#102 and those two open stories own the rest."
 ---
 
 ## Split

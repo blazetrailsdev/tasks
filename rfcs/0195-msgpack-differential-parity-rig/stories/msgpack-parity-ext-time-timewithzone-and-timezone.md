@@ -1,7 +1,7 @@
 ---
 title: "msgpack parity: ext types 7, 8 and 9, Time, TimeWithZone and TimeZone"
-status: draft
-updated: 2026-10-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: ext
 packages: ["msgpack", "activesupport"]
@@ -9,9 +9,9 @@ deps: ["msgpack-parity-corpus-format-and-ci-test"]
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11972
+claim: "2026-12-28T03:42:37Z"
+assignee: "msgpack-parity-ext-time-timewithzone-and-timezone"
 blocked-by: null
 ---
 

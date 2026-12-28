@@ -1,7 +1,7 @@
 ---
 title: "Track: error-class naming convergence"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): a Ruby exception's name is no longer set class by class. packages/ruby-compat/lib/exception.ts:62-66 defines Exception.prototype.name as rbClassPath(klass), the qualified Ruby path from the constant tables (RFC 0213), and CI checks those tables with parity:class-paths --check. No package lib reads constructor.name for a Rails-visible name. The linked story activerecord-error-name-fully-qualified is done (trails#7615)."
 ---
 
 # Track: error-class naming convergence

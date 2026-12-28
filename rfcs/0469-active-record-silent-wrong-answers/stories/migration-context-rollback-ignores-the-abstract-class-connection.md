@@ -1,7 +1,7 @@
 ---
 title: "MigrationContext rollback for a connectsTo class runs on the primary connection"
-status: draft
-updated: 2026-10-28
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: [activerecord]

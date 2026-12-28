@@ -1,7 +1,7 @@
 ---
 title: "association-async-load-target-uses-async-executor"
-status: blocked
-updated: 2026-10-08
+status: draft
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -11,9 +11,9 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: "2026-09-24T17:44:04Z"
-assignee: "activesupport-time-with-zone-subnanosecond-fractions"
-blocked-by: 'Re-triaged 2026-10-08. The old reason is stale: it waited on port-promise-complete-for-async-loaded-arms, which closed (ActiveRecord::Promise is not ported). Not shown to be permanent: review of trails#8685 found CLAUDE.md § "ActiveRecord::Promise is the native promise" does not cover it. Rails asserts the sql.active_record event is published when the reader is read inside `subscribed`, with payload[:async] == true (belongs_to_associations_test.rb:1851-1872). Needs an attempt at publishing the buffered event at the association reader without a lazy Promise#value, for example by not consuming the FutureResult until the reader reads it. Unblock by trying that; if it fails, record what was tried and ask the owner to ratify.'
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

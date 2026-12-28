@@ -1,7 +1,7 @@
 ---
 title: "trailties server run outside an app's bin/trails crashes on Trails.application null instead of a clear message"
-status: draft
-updated: 2026-11-17
+status: closed
+updated: 2026-12-28
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189, 2026-12-27): the framework's trails.js server hands over to the app's bin/trails, and outside an app prints the usage text (trailties/lib/app-loader.ts). Behaviour run at 1ed6a286ce."
 ---
 
 ## Context

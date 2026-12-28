@@ -1,7 +1,7 @@
 ---
 title: 'rejectIf: "all_blank" is camelCase "allBlank" (casing ruling)'
-status: draft
-updated: 2026-11-21
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]

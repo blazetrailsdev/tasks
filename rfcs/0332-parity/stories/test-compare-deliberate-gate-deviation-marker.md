@@ -1,7 +1,7 @@
 ---
 title: "test-compare: a first-class marker for a deliberate gate deviation"
-status: ready
-updated: 2026-07-28
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 deps: []
@@ -12,7 +12,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: the one test that needed the marker no longer deviates. mysqlRestrictActionReflectsNil is gone and packages/activerecord/test/cases/migration/foreign-key.test.ts:529 runs 'remove foreign key with restrict action' with no gate. Checked at dfe898c189."
 ---
 
 ## Context

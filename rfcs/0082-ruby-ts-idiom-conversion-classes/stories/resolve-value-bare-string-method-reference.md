@@ -1,7 +1,7 @@
 ---
 title: "resolveValue treats a bare string as a method reference; Rails returns it literally"
-status: draft
-updated: 2026-08-17
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Already fixed on trails main (checked at dfe898c189): packages/activemodel/lib/validations/resolve-value.ts has only Rails'' arms: a function by arity, a ":name" symbol sent to the record, and otherwise call or the literal, so a bare string is a literal.'
 ---
 
 ## Context

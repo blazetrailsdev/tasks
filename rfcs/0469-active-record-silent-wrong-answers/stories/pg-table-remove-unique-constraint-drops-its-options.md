@@ -1,7 +1,7 @@
 ---
 title: "pg-table-remove-unique-constraint-drops-its-options"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: []

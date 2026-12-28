@@ -1,7 +1,7 @@
 ---
 title: "Type::Decimal casts a binary String through its String arm"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activemodel", "ruby-compat"]

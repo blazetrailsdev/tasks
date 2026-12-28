@@ -1,7 +1,7 @@
 ---
 title: "excluding-inline-subquery-ignores-all-but-the-first-relation"
-status: draft
-updated: 2026-12-17
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: []

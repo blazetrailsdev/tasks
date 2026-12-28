@@ -1,7 +1,7 @@
 ---
 title: "Give activerecord's 92 malformed deviation receipts a legal shape"
-status: draft
-updated: 2026-08-29
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at dfe898c189): both greps in the story return nothing over packages/activerecord/lib, so each receipt reads PERMANENT or CONVERGEABLE <story-id>. Two gates hold it there: lintBareConvergeable (packages/parity/lib/api-compare/lint-missing-rails-call-reasons.ts:55) rejects a receipt that names no story, and scripts/stale-story-references.test.ts:310 rejects one whose story has landed or does not exist."
 ---
 
 ## Context

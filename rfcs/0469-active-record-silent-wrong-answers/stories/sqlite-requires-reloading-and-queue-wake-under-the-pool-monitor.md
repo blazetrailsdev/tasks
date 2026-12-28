@@ -1,7 +1,7 @@
 ---
 title: "sqlite-requires-reloading-and-queue-wake-under-the-pool-monitor"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: []

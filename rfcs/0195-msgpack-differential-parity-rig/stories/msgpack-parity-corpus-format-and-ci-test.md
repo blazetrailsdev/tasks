@@ -1,7 +1,7 @@
 ---
 title: "msgpack parity: corpus format and the Ruby-free CI corpus test"
-status: draft
-updated: 2026-10-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig
 packages: ["msgpack"]
@@ -9,9 +9,9 @@ deps: ["msgpack-parity-structural-shrinker"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11972
+claim: "2026-12-28T03:41:24Z"
+assignee: "msgpack-parity-corpus-format-and-ci-test"
 blocked-by: null
 ---
 

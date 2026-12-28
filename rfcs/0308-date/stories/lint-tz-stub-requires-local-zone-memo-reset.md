@@ -1,7 +1,7 @@
 ---
 title: "Lint: a test that rewrites TZ must drop Time's local-zone memo"
-status: draft
-updated: 2026-08-23
+status: closed
+updated: 2026-12-28
 rfc: "0308-date"
 cluster: null
 packages:
@@ -14,7 +14,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Obsolete: the memo no longer needs a manual reset. setEnv("TZ", ...) invalidates it through isRubyTzUptodate / setRubyTzUptodate (packages/date/lib/time.ts:44-52), tested in packages/date/test/time.trails.test.ts under ''Time.now after ENV["TZ"] is assigned'', and tests share withEnvTz in packages/activesupport/lib/time-zone-test-helpers.ts. Only two vi.stubEnv("TZ") calls remain and both reset the memo. Checked at dfe898c189.'
 ---
 
 ## Context

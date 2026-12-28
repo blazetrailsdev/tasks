@@ -1,7 +1,7 @@
 ---
 title: "devise-views-load-from-the-built-package"
-status: draft
-updated: 2026-12-24
+status: closed
+updated: 2026-12-28
 rfc: "0309-devise"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed on trails main (checked at 1ed6a286ce, 2026-12-27): devise, devise-invitable and devise-security build and publish .trails beside app; devise-passwordless ships no .tse views. Ran an app made with trails new and Devise, with no devise:views: GET /users/sign-in answers 200 with the form in an integration test, development and production. Leftover: no test runs a generated app without devise:views."
 ---
 
 ## Context
