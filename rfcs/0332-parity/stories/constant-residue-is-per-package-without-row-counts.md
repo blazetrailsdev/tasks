@@ -1,6 +1,6 @@
 ---
 title: "constant-residue-is-per-package-without-row-counts"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null

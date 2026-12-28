@@ -1,6 +1,6 @@
 ---
 title: "Port Job, its options and setters"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-core

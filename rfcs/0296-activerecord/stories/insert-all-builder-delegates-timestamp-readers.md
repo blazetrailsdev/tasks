@@ -1,6 +1,6 @@
 ---
 title: "insert-all-builder-delegates-timestamp-readers"
-status: draft
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "DUPLICATE: insert-all-builder-delegates-timestamps-and-connection covers the same two delegates of insert_all.rb:228, and connection"
 ---
 
 ## Context

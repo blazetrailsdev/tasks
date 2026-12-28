@@ -1,6 +1,6 @@
 ---
 title: "The generated Rails-privates module holds one file per line, so ports do not conflict"
-status: draft
+status: closed
 updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Moot: trails#11985 deleted packages/activesupport/test/support/rails-private-methods.generated.ts, the file this story proposed to reformat, along with the code that wrote and checked it. Nothing imported it."
 ---
 
 ## Context

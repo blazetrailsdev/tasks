@@ -1,7 +1,7 @@
 ---
 title: "activerecord: Migration::Compatibility.find stringifies the version in one call"
 status: blocked
-updated: 2026-10-08
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: trails#8682
 claim: "2026-10-08T15:05:12Z"
 assignee: "migration-compatibility-find-stringifies-the-version-in-one-call"
-blocked-by: 'Hits the story''s own third criterion. Rails'' find is version.to_s over a Float OR a String (compatibility.rb:6-8), and review on trails#8682 requires find("8.0") to stay "8.0" at run time. A JS number cannot carry Float-ness (8.0 === 8), so the generic to_s port (rbObjAsString) renders 8 as "8", and ruby-compat''s flo_to_s (numeric.c:1059, tried on #8682 as an exported floToS) renders 8 as "8.0" but turns the String "8.0" into "Infinity". Any single call that does both dispatches on typeof inside, which is the same arm relocated. Needs an owner decision on how a Float literal reaches Migration.get / Schema.get (boxed seat, number-only API, or keep the receipted arm).'
+blocked-by: 'Ruled by the operator 2026-12-28: a migration version is a string in trails, Migration.get("8.0"), because a JS number cannot tell 8.0 from 8. Work left: take only a string in Migration.get, Schema.get and Compatibility.find, drop the ternary and its @inventedArm receipt, record the rule in packages/activerecord/CLAUDE.md, and convert the number call sites, generators and docs. Waiting only on tasks#488, which edits this file; then write the ruling into the story and set it to draft.'
 closed-reason: null
 ---
 

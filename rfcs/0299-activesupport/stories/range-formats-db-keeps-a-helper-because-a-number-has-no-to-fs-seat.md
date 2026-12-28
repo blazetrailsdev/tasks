@@ -1,7 +1,7 @@
 ---
 title: "activesupport: RANGE_FORMATS[:db] keeps a toFsDb helper because a JS number has no to_fs seat"
 status: blocked
-updated: 2026-11-26
+updated: 2026-12-28
 rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-11-26T00:29:56Z"
 assignee: "json-parse-skips-comments-in-one-pass-and-takes-options"
-blocked-by: "operator decision: RANGE_FORMATS[:db] sends one :db to every receiver, but trails spells it two ways: NumericWithFormat.toFs branches on Symbol (when Integer, String -> to_s(format); numeric/conversions.rb:113-140) so it takes ':db', while Time/Date toFs read DATE_FORMATS['db'] bare. Seating toFs on rbCInteger/rbCFloat is easy; sending 'db' to it hits number.toString('db') (RangeError). Needs a ruling on the Symbol spelling of to_fs formats across Numeric and Date/Time."
+blocked-by: 'Ruled by the operator 2026-12-28: to_fs formats are spelled ":db" for every receiver, Date and Time included. Work left: key DATE_FORMATS and RANGE_FORMATS by ":name", convert the callers, seat toFs for numbers and delete toFsDb. Waiting only on tasks#488, which edits this file; then write the ruling into the story and set it to draft.'
 closed-reason: null
 ---
 

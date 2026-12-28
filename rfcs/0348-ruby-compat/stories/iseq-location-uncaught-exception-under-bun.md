@@ -1,6 +1,6 @@
 ---
 title: "iseq-location-uncaught-exception-under-bun"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0348-ruby-compat"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "FixtureSet::File#raw_rows: keep YAML Hash rows instead of converting them to plain objects"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11988
 claim: "2026-12-28T14:18:44Z"
 assignee: "0469-active-record-silent-wrong-answers-691b"
 blocked-by: null

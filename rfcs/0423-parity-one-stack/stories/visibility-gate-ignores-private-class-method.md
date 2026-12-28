@@ -1,6 +1,6 @@
 ---
 title: "visibility-gate-ignores-private-class-method"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11989
 claim: "2026-12-28T14:20:17Z"
 assignee: "a-ruby-writer-that-only-assigns-is-not-paired"
 blocked-by: null

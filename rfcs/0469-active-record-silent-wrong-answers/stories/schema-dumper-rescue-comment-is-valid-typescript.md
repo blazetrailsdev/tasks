@@ -1,6 +1,6 @@
 ---
 title: "schema-dumper-rescue-comment-is-valid-typescript"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11988
 claim: "2026-12-28T14:18:44Z"
 assignee: "0469-active-record-silent-wrong-answers-691b"
 blocked-by: null
