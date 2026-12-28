@@ -1,5 +1,5 @@
 ---
-rfc: "0000-without-casts-app-type-checking"
+rfc: "0472-without-casts-app-type-checking"
 title: "Type-checking an app needs no casts"
 status: draft
 created: 2026-12-27
@@ -31,10 +31,7 @@ related-rfcs:
   - "0385-twitter-clone-full"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number when this lands on main. -->
-
-# RFC — Type-checking an app needs no casts
+# RFC 0472 — Type-checking an app needs no casts
 
 ## Summary
 

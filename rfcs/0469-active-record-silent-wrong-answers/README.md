@@ -1,5 +1,5 @@
 ---
-rfc: "0000-active-record-silent-wrong-answers"
+rfc: "0469-active-record-silent-wrong-answers"
 title: "Active Record: silent wrong answers and second databases"
 status: draft
 created: 2026-12-27
@@ -28,10 +28,7 @@ related-rfcs:
   - "0466-ruby-symbols-in-data-positions"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number when this lands on main. -->
-
-# RFC — Active Record: silent wrong answers and second databases
+# RFC 0469 — Active Record: silent wrong answers and second databases
 
 ## Summary
 

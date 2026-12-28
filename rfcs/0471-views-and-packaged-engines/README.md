@@ -1,5 +1,5 @@
 ---
-rfc: "0000-views-and-packaged-engines"
+rfc: "0471-views-and-packaged-engines"
 title: "Views and packaged engines"
 status: draft
 created: 2026-12-27
@@ -43,10 +43,7 @@ related-rfcs:
   - "0403-agent-dev-loop-round-2"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number when this lands on main. -->
-
-# RFC — Views and packaged engines
+# RFC 0471 — Views and packaged engines
 
 ## Summary
 

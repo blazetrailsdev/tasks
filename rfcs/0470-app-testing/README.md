@@ -1,5 +1,5 @@
 ---
-rfc: "0000-app-testing"
+rfc: "0470-app-testing"
 title: "Testing an app"
 status: draft
 created: 2026-12-27
@@ -28,10 +28,7 @@ related-rfcs:
   - "0403-agent-dev-loop-round-2"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number when this lands on main. -->
-
-# RFC — Testing an app
+# RFC 0470 — Testing an app
 
 ## Summary
 

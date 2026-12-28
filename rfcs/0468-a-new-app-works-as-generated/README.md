@@ -1,5 +1,5 @@
 ---
-rfc: "0000-a-new-app-works-as-generated"
+rfc: "0468-a-new-app-works-as-generated"
 title: "A new app works as generated"
 status: draft
 created: 2026-12-27
@@ -29,10 +29,7 @@ related-rfcs:
   - "0403-agent-dev-loop-round-2"
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the
-     assigned number when this lands on main. -->
-
-# RFC — A new app works as generated
+# RFC 0468 — A new app works as generated
 
 ## Summary
 
