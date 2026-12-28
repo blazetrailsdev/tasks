@@ -25,6 +25,7 @@ packages:
   - "omniauth-facebook"
   - "omniauth-gitlab"
   - "omniauth-auth0"
+  - "omniauth-entra-id"
 clusters:
   - letter-opener
   - playground-runtime
