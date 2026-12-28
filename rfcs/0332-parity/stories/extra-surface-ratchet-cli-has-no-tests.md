@@ -1,5 +1,5 @@
 ---
-title: "lint-extra-surface-ratchet.ts has no test file: check ordering, tighten refusals and summary rendering are verified only by hand"
+title: "lint-extra-surface-ratchet.ts: test check ordering, tighten refusals and the summary lines"
 status: draft
 updated: 2026-08-31
 rfc: "0332-parity"

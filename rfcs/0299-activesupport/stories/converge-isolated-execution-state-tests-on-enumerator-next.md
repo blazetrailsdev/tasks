@@ -9,7 +9,7 @@ packages:
 deps:
   - port-a-minimal-enumerator-for-to-enum-arms
 deps-rfc: []
-est-loc: 40
+est-loc: 20
 priority: null
 pr: null
 claim: "2026-09-22T16:05:43Z"

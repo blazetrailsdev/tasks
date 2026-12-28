@@ -1,5 +1,5 @@
 ---
-title: "A literal constant cannot carry a @noRailsEquivalent receipt, forcing private as the only remedy"
+title: "A public static readonly literal cannot carry a @noRailsEquivalent receipt"
 status: draft
 updated: 2026-09-06
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 150
+est-loc: 60
 priority: null
 pr: null
 claim: null

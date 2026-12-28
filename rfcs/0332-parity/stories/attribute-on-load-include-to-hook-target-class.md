@@ -1,5 +1,5 @@
 ---
-title: "Attribute an on_load block's include to the hook's target class instead of dropping it"
+title: "record_load_hook_target misses a paren-less run_load_hooks call that names its class"
 status: draft
 updated: 2026-09-04
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: [scripts]
 deps: []
 deps-rfc: []
-est-loc: 180
+est-loc: 80
 priority: null
 pr: null
 claim: null

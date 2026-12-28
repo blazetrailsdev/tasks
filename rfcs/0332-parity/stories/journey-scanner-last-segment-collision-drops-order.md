@@ -1,5 +1,5 @@
 ---
-title: "journey/scanner.rb last-segment collision drops all file-structure order"
+title: "The nested Journey::Scanner::Scanner gets no member-order check, because it loses its last-segment collision"
 status: draft
 updated: 2026-08-28
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 80
 priority: null
 pr: null
 claim: null

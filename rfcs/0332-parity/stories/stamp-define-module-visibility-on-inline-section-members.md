@@ -42,8 +42,8 @@ existed to remove, one declaration shape over.
 
 About 70 `packages/*/lib` lines call `defineModule` now. Check first whether any protected or private section
 holds an inline member; if one does, it is mis-stamped today. If none does, nothing stops the next mixin from
-writing a private helper inline, and `add-visibility-parity-gate` will
-consume this field.
+writing a private helper inline, and the visibility gate (`pnpm parity:api:visibility`, from
+`add-visibility-parity-gate`) reads this field.
 
 ## Converged shape
 

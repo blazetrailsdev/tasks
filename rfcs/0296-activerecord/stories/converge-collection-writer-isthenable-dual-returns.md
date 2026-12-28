@@ -7,7 +7,6 @@ cluster: null
 packages:
   - "activerecord"
 deps:
-  - sync-collection-mass-assignment-refuses-rails-replace
   - recut-0087-era-stories-against-the-assignment-io-amendment
 deps-rfc: []
 est-loc: null
@@ -39,8 +38,10 @@ The dual shape exists only so `CollectionAssociation#syncWrite` — reached from
 the constructor's association dispatch (`base.ts` `_dispatchAssociationAttrs`)
 — can run `replace` synchronously on a new owner. Making the bodies always
 `async` defers their target writes past the constructor's synchronous
-readers, so this cannot converge until that sync arm is settled by
-`sync-collection-mass-assignment-refuses-rails-replace` (RFC 0155).
+readers. `sync-collection-mass-assignment-refuses-rails-replace` closed `PERMANENT:` (trails#10975), so the sync
+arm stays for that dispatch. `recut-0087-era-stories-against-the-assignment-io-amendment` now has to sort each
+receipt here into a ratified refusal or one that can still converge, and this story waits on it. The criteria
+below cover the second kind only.
 
 ## Acceptance criteria
 

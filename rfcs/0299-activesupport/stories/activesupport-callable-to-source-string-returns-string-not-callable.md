@@ -5,8 +5,7 @@ updated: 2026-12-08
 rfc: "0299-activesupport"
 cluster: null
 packages: ["activesupport"]
-deps:
-  - rb-obj-as-string-has-no-proc-arm
+deps: []
 deps-rfc: []
 est-loc: 40
 priority: null

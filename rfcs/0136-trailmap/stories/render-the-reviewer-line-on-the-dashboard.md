@@ -9,7 +9,7 @@ deps:
   - move-reviewers-and-usage-into-the-database
   - server-render-the-dashboards-pr-rows
 deps-rfc: []
-est-loc: 200
+est-loc: 60
 priority: null
 pr: null
 claim: null

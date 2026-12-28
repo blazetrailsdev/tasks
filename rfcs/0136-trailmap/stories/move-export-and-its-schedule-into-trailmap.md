@@ -1,5 +1,5 @@
 ---
-title: "Move export (DB to git) and the hourly ingest/export schedule into trailmap"
+title: "Port export (DB to git) into trailmap, in place of the shell-out to the tasks CLI"
 status: blocked
 updated: 2026-10-12
 rfc: "0136-trailmap"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activerecord"]
 deps: ["move-the-tasks-cli-into-trailmap"]
 deps-rfc: []
-est-loc: 250
+est-loc: 200
 priority: null
 pr: null
 claim: null

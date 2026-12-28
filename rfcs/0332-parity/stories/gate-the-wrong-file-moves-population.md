@@ -1,5 +1,5 @@
 ---
-title: "parity:api:moves computes 1413 misplaced methods and gates none of them: add an only-shrink moves ratchet and enrol arel at 3"
+title: "parity:api:moves gates nothing: add an only-shrink moves ratchet, starting with arel and activemodel"
 status: draft
 updated: 2026-08-31
 rfc: "0332-parity"

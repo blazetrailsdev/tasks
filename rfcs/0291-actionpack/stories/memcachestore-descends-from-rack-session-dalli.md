@@ -1,5 +1,5 @@
 ---
-title: "MemCacheStore descends from CacheStore; converge onto a ported Rack::Session::Dalli"
+title: "MemCacheStore extends CacheStore, where Rails extends Rack::Session::Dalli"
 status: blocked
 updated: 2026-12-14
 rfc: "0291-actionpack"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["actionpack"]
 deps: []
 deps-rfc: []
-est-loc: 400
+est-loc: 80
 priority: null
 pr: null
 claim: null

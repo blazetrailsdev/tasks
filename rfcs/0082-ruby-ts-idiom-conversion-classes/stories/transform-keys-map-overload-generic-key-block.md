@@ -1,5 +1,5 @@
 ---
-title: "transformKeys Map overload types its block string→string; Ruby yields and returns any key"
+title: "EncryptedQuery.processArguments still casts around transformKeys' Map overload"
 status: draft
 updated: 2026-09-14
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 30
+est-loc: 10
 priority: null
 pr: null
 claim: null

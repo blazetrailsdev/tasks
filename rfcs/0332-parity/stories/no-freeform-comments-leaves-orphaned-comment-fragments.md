@@ -1,5 +1,5 @@
 ---
-title: "no-freeform-comments leaves orphaned comment fragments"
+title: "no-freeform-comments keeps any comment that starts with the word exported"
 status: draft
 updated: 2026-09-03
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 30
 priority: null
 pr: null
 claim: null

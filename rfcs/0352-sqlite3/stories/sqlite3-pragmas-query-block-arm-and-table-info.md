@@ -1,5 +1,5 @@
 ---
-title: "Port SQLite3::Pragmas#table_info with version_compare and tweak_default"
+title: "SQLite3.libversion runs select sqlite_version(), because no binding exports sqlite3_libversion"
 status: blocked
 updated: 2026-12-14
 rfc: "0352-sqlite3"
@@ -8,7 +8,7 @@ packages:
   - "sqlite3"
 deps: []
 deps-rfc: []
-est-loc: 80
+est-loc: 20
 priority: 92
 pr: null
 claim: "2026-11-16T17:52:02Z"

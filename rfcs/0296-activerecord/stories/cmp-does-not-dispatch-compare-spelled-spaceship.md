@@ -1,13 +1,13 @@
 ---
-title: "base.test.ts sorts records through ruby-compat's sort"
+title: "ruby-compat's cmp does not reach a record's compare, so sort raises on records"
 status: draft
 updated: 2026-12-07
 rfc: "0296-activerecord"
 cluster: null
-packages: ["activerecord"]
+packages: ["activerecord", "ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 10
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -24,13 +24,18 @@ Surfaced in review of trails#8087, which added ruby-compat's `sort` (Ruby `Array
 
 Consequence: `sort([topic2, topic1])` for two unequal records of the same class raises `ArgumentError: comparison of Topic with Topic failed`. In Ruby, `test_successful_comparison_of_like_class_records` (`vendor/rails/v8.1.4.1/activerecord/test/cases/base_test.rb:663`) gets `[topic_1, topic_2]`, ordered by id.
 
-## Converged so far
+"successful comparison of like class records" is ported (`packages/activerecord/test/cases/base.test.ts`),
+but it sorts with `.sort((a, b) => a.compare(b))`, so it never reaches `cmp` and hides the gap. `cmp` calls a
+receiver's `compare` only when both sides are a Ruby `Time` (`comparable.ts:101-104`).
 
-Checked against trails `5cb66df290` on 2026-12-14.
-
-- `cmp` dispatches to a receiver's `compare` (`packages/ruby-compat/lib/comparable.ts`).
-- "successful comparison of like class records" is ported (`packages/activerecord/test/cases/base.test.ts`), but it sorts with `.sort((a, b) => a.compare(b))`, so it never reaches `cmp`.
+A plain dispatch from `cmp` to `compare` would not end. `Core#compare` calls `cmp(this, otherObject)` for an
+operand that is not of the receiver's class (`packages/activerecord/lib/core.ts:348-354`), where Rails calls
+`super`, which is `Object#<=>`.
 
 ## Acceptance criteria
 
-- [ ] That test sorts with ruby-compat's `sort`, as `[topic_2, topic_1].sort` does, with its name and expected value unchanged.
+- [ ] `cmp(a, b)` answers a record's own `<=>`, so `sort([topic2, topic1])` orders by id.
+- [ ] `Core#compare`'s `super` arm answers what `Object#<=>` does (0 for the same or an equal object, else
+      `null`) without coming back to `compare`. A test compares a record with an unlike operand.
+- [ ] "successful comparison of like class records" sorts with ruby-compat's `sort`, as
+      `[topic_2, topic_1].sort` does, with its name and expected value unchanged. It fails on baseline.

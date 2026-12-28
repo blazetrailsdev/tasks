@@ -1,5 +1,5 @@
 ---
-title: "JSON.stringify stands in for Ruby inspect at the non-String sites"
+title: "PermissionsPolicy's resolveSource renders its errors with JSON.stringify, not inspect, and raises a bare Error"
 status: draft
 updated: 2026-09-05
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 180
+est-loc: 40
 priority: null
 pr: null
 claim: null

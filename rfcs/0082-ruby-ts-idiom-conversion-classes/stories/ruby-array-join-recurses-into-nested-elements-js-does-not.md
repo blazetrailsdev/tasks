@@ -1,5 +1,5 @@
 ---
-title: "ruby-array-join-recurses-into-nested-elements-js-does-not"
+title: "Array#join recurses into nested elements and JS join does not: list the real instances, then converge them"
 status: draft
 updated: 2026-09-08
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -46,11 +46,11 @@ provably scalars has the same latent bug.
 
 ## Acceptance criteria
 
-- [ ] Sweep ported bodies for `.join(` where the receiver can hold an array
-      element, using the Ruby side as the oracle (the Ruby body's receiver is
-      built from `map`/`collect` over values that may be arrays, or from a
-      caller-supplied array).
-- [ ] Each real instance converges to `.flat(Infinity).join(sep)`; each
+- [ ] First, the list: every `.join(` in the `lib/` of actionview, actionpack, activerecord, activesupport and
+      activemodel whose receiver can hold an array element, judged from the Ruby body (its receiver is built
+      from `map` / `collect` over values that may be arrays, or comes from the caller). The list goes in the PR
+      body. If it needs more than one PR, the rest is filed as one story per package with its instances named.
+- [ ] Each listed instance converges to `.flat(Infinity).join(sep)` or ruby-compat's `join`; each
       provably-scalar receiver is left alone (no blanket rewrite — `flat` on a
       hot path that cannot nest is noise).
 - [ ] Each instance the sweep converges has a test on the nested input.

@@ -52,3 +52,6 @@ currently documented only in those comments.
 - `tracker-state.json` is NOT deleted in this story; ringo writes both for one
   soak, and the file is removed by a later story once the table is trusted.
 - The whole-map rewrite goes away: a PR's row updates on its own.
+- ringo writes `pr_states` through `webhook/taskswrite.go` (`tasksWriteDSN` and its retry) from the first write.
+  Moving the webhook acknowledgement behind the commit is
+  `ringo-retries-tasks-db-writes-instead-of-dropping-events`, which follows this story.

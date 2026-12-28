@@ -7,10 +7,7 @@ cluster: null
 packages:
   - "activerecord"
 deps:
-  [
-    "converge-sync-connection-lease-per-checkout-verify",
-    "converge-connection-pool-lifecycle-exclusive-access-async",
-  ]
+  - sync-acquire-cannot-complete-reap-before-retry
 deps-rfc: []
 est-loc: 80
 priority: null
@@ -23,9 +20,8 @@ closed-reason: null
 
 ## Context
 
-The pool-checkout RFC `0000-pool-checkout-async-convergence` (Seam inventory §3, Design §3)
-owns this story. It will be rehomed there once that RFC merges. The earlier
-NullLock blocker does not apply: the promise arm is forced by the async
+RFC 0152 (`0152-pool-checkout-async-convergence`, Seam inventory §3 and Design §3) designed this seam. It is
+closed, and this story stays here. The promise arm is forced by the async
 `waitPoll` (`queue.ts:208`), not by the adapter lock.
 
 Rails' `ConnectionLeasingQueue#internal_poll` is three lines
@@ -64,19 +60,14 @@ does, but left the promise arm: it is forced by `Queue#poll`'s
 anything local, so it converges with the pool's sync/async surface rather than
 on its own.
 
-Related: `converge-sync-connection-lease-per-checkout-verify` and
-`synchronize-lock-barges-in-the-release-window` in this RFC touch the same
-seam.
+A single-arm `internalPoll` exists only once `acquireConnectionSync` retires, so this story waits on
+`sync-acquire-cannot-complete-reap-before-retry`.
 
 ## Acceptance criteria
 
-- The no-timeout `poll()` stays synchronous. It is Rails' non-blocking
-  `no_wait_poll` (`queue.rb:120-122`), and `acquireConnectionSync` needs it.
-  `poll(timeout)` always returns a promise.
+- `poll()` and `poll(timeout)` settle on one shape once no synchronous caller is left.
 - `internalPoll` has one `conn.lease()` call site, no `then` branch and no
-  `typeof ... === "function"` probe. Its shape is Rails' three lines if
-  possible (RFC Open question 2). If no single-arm shape exists, this story is
-  blocked with the measured reason, not ratified.
+  `typeof ... === "function"` probe. Its shape is Rails' three lines.
 - The `as` casts the probe forces in `queue.ts`, and the pool's no-timeout
   `poll()` casts (`connection-pool.ts`), go with it.
 - Connection-pool and queue suites green on all three adapters.

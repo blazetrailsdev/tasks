@@ -1,5 +1,5 @@
 ---
-title: "FromUser#_value_for_database inlines Type::SerializeCastValue.serialize and drops its rescue-nil arm"
+title: "FromUser#_valueForDatabase inlines Type::SerializeCastValue.serialize instead of calling it"
 status: draft
 updated: 2026-09-20
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 90
+est-loc: 40
 priority: null
 pr: null
 claim: null

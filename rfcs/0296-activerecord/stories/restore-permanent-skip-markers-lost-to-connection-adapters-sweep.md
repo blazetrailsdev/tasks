@@ -1,5 +1,5 @@
 ---
-title: "Restore PERMANENT-SKIP markers stripped by the connection-adapters sweep"
+title: "Restore the five PERMANENT-SKIP markers on connection-handler.test.ts's fork tests"
 status: draft
 updated: 2026-08-28
 rfc: "0296-activerecord"
@@ -7,7 +7,7 @@ cluster: null
 packages: [activerecord]
 deps: []
 deps-rfc: []
-est-loc: 40
+est-loc: 10
 priority: null
 pr: null
 claim: null

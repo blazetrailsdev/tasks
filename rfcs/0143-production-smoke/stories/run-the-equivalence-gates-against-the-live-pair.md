@@ -1,5 +1,5 @@
 ---
-title: "Run the equivalence gates against the live pair"
+title: "Run the list and markdown equivalence gates against the live pair"
 status: draft
 updated: 2026-09-09
 rfc: "0143-production-smoke"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: ["record-smoke-runs-in-a-table"]
 deps-rfc: []
-est-loc: 400
+est-loc: 300
 priority: 2
 pr: null
 claim: null

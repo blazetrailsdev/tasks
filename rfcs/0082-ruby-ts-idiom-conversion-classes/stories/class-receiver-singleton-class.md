@@ -1,5 +1,5 @@
 ---
-title: "Converge rbObjSingletonClass for class receivers and port ClassAttribute's attached-module arm"
+title: "rbObjSingletonClass raises for a JS class, where Ruby gives it a metaclass"
 status: draft
 updated: 2026-09-22
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 150
+est-loc: 80
 priority: null
 pr: null
 claim: null
