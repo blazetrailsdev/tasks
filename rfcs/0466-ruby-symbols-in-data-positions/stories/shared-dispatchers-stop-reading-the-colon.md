@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat's class test and to_s no longer read a colon as a Symbol"
-status: ready
-updated: 2026-12-27
+status: claimed
+updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: close
 packages: ["ruby-compat", "actioncable"]
@@ -24,8 +24,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T16:07:40Z"
+assignee: "shared-dispatchers-stop-reading-the-colon"
 blocked-by: null
 closed-reason: null
 ---

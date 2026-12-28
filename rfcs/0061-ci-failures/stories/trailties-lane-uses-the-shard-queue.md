@@ -1,6 +1,6 @@
 ---
 title: "trailties-lane-uses-the-shard-queue"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11986
+claim: "2026-12-28T16:32:56Z"
+assignee: "trailties-lane-uses-the-shard-queue"
 blocked-by: null
 closed-reason: null
 ---

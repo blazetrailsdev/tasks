@@ -1,6 +1,6 @@
 ---
 title: "Readiness reads it as a block parameter on the Prism that Ruby 3.3 ships"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 25
 priority: null
-pr: null
+pr: trails#11987
 claim: "2026-12-28T14:54:21Z"
 assignee: "app-migration-owner-status-follows-ancestors-in-other-files"
 blocked-by: null

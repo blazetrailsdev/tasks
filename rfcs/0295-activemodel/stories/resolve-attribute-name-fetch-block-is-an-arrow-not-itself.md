@@ -1,7 +1,7 @@
 ---
 title: "activemodel: resolve_attribute_name's &:itself block is an inline identity arrow"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2026-12-28
 rfc: "0295-activemodel"
 cluster: null
 packages: ["activemodel"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. An inline identity arrow, (key) => key, is the accepted port of Ruby's &:itself, as in resolveAttributeName (attribute_methods.rb, resolve_attribute_name). ruby-compat gets no itself helper, because the native form behaves the same. No receipt in trails names this story."
 ---
 
 ## Context

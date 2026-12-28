@@ -1,7 +1,7 @@
 ---
 title: "sync-stats: let --reparse-logs be scoped to a PR/date range"
-status: draft
-updated: 2026-07-31
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: Operator ruling 2026-12-28. The flag is in trails' packages/parity/lib/sync-stats/sync.ts, which is no longer the live sync; trailmap's lib/stats-sync/sync.ts fills stats.db."
 ---
 
 ## Context

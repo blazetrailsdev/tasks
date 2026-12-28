@@ -1,7 +1,7 @@
 ---
 title: "Scope the delegation-transparency delegate lookup by accessor return type"
-status: ready
-updated: 2026-07-27
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 packages: [scripts]
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: Operator ruling 2026-12-28. The story says not to start before a real case slips through, and none has been recorded since it was filed. File a new story if one appears."
 ---
 
 ## Context

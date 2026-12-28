@@ -1,6 +1,6 @@
 ---
 title: "delete-committed-rails-private-methods-module"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11985
+claim: "2026-12-28T16:25:44Z"
+assignee: "delete-committed-rails-private-methods-module"
 blocked-by: null
 closed-reason: null
 ---

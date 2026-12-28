@@ -1,7 +1,7 @@
 ---
 title: "Stale-story guard ignores the RFC name written beside the slug"
-status: draft
-updated: 2026-08-28
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: ["activerecord", "activesupport"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: Operator ruling 2026-12-28, the check is not worth building. Package code no longer carries prose comments and receipts name the bare story; a scan at trails dfe898c189 found one real mismatch (packages/ruby-compat/README.md:93)."
 ---
 
 ## Context

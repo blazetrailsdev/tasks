@@ -1,6 +1,6 @@
 ---
 title: "iseq-location-uncaught-exception-under-bun"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0348-ruby-compat"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11982
+claim: "2026-12-28T16:57:23Z"
+assignee: "iseq-location-uncaught-exception-under-bun"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "MemCacheStore extends CacheStore, where Rails extends Rack::Session::Dalli"
-status: blocked
-updated: 2026-12-14
+status: draft
+updated: 2026-12-28
 rfc: "0291-actionpack"
 cluster: null
 packages: ["actionpack"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "owner decision of 2026-10-15 defers memcached work. The old reason is stale: dalli is vendored and @blazetrails/dalli exists, but rack/session/dalli.rb is not ported, so MemCacheStore has nothing to extend"
+blocked-by: null
 closed-reason: null
 ---
 

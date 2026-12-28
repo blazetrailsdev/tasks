@@ -1,7 +1,7 @@
 ---
 title: "Lint: a data-position file cannot test for a leading colon"
-status: ready
-updated: 2026-12-27
+status: claimed
+updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling
 packages: ["ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T16:08:00Z"
+assignee: "lint-no-colon-test-in-data-positions"
 blocked-by: null
 closed-reason: null
 ---

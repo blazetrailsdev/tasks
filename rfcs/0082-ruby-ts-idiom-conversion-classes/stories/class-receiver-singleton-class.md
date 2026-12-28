@@ -1,7 +1,7 @@
 ---
 title: "rbObjSingletonClass raises for a JS class, where Ruby gives it a metaclass"
-status: draft
-updated: 2026-09-22
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. A JS class has no metaclass apart from its own statics, so rbObjSingletonClass raises TypeError for a class receiver. Recorded in docs/porting/class-model.md ('singleton_class is a per-object subclass'), by the PERMANENT receipt on rbObjSingletonClass (packages/ruby-compat/lib/object.ts) and by the PERMANENT-SKIP in packages/activesupport/test/core-ext/class/attribute.test.ts."
 ---
 
 ## Context

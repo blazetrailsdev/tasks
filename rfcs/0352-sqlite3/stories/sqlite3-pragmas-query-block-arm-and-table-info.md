@@ -1,7 +1,7 @@
 ---
 title: "SQLite3.libversion runs select sqlite_version(), because no binding exports sqlite3_libversion"
-status: blocked
-updated: 2026-12-14
+status: closed
+updated: 2026-12-28
 rfc: "0352-sqlite3"
 cluster: null
 packages:
@@ -13,8 +13,8 @@ priority: 92
 pr: null
 claim: "2026-11-16T17:52:02Z"
 assignee: "boot-loader-add-index-needs-if-not-exists"
-blocked-by: 'operator decision: tableInfo, versionCompare and tweakDefault are ported (trails#10694), reading the version through the engine''s libversion(), which runs "select sqlite_version()" because no binding exports sqlite3_libversion. Accept that query as PERMANENT, or keep this open'
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. No SQLite binding exports sqlite3_libversion, so libversion() in packages/sqlite3/lib/engine/ runs 'select sqlite_version()' instead. tableInfo, versionCompare and tweakDefault are ported (trails#7996, trails#10694). The code carries no receipt for the query and no gate reports it."
 ---
 
 ## Context

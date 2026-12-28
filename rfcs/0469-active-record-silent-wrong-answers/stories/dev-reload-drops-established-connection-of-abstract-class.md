@@ -1,6 +1,6 @@
 ---
 title: "trails server (development) reload leaves an establishConnection'd abstract class querying the primary"
-status: claimed
+status: closed
 updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: "2026-12-28T14:18:44Z"
 assignee: "0469-active-record-silent-wrong-answers-691b"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: establish_connection in an initializer does not survive a reload in Rails. connection_specification_name is an ivar of the class object (v8.1.4.1 activerecord/lib/active_record/connection_handling.rb:318-324), so a reloaded class starts without one and falls back to its superclass, and an initializer may not reference a reloadable constant at all. trails matches. The working spellings are connectsTo in the model's own file, or establishConnection inside app.reloader.toPrepare; packages/trailties/test/boot-app-multi-db-reload.trails.test.ts covers both across a reload."
 ---
 
 ## Context

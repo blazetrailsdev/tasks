@@ -1,7 +1,7 @@
 ---
 title: "Serve the task-domain /spawnloop/* reads as JSON, gated against ringo"
-status: blocked
-updated: 2026-10-12
+status: closed
+updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: ["activerecord"]
@@ -15,8 +15,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Four of its six endpoints (config, crons, velocity, velocity/week) return ringo-only state and the other two (rfcs, backlog) carry ringo-only fields (marks, stalled, enabled, max_loc), so byte-identical output needs that state in a database trailmap reads first: move-the-work-queues-into-the-database, move-tracker-state-into-the-database, move-deploys-and-sweeps-into-the-database."
-closed-reason: null
+blocked-by: null
+closed-reason: "Obsolete: Operator ruling 2026-12-28, trailmap does not need these endpoints. They were to prove that the read models could be deleted from ringo, and btwhooks 8cfc9cb has deleted them; config and crons are ringo's own state."
 ---
 
 ## Context
