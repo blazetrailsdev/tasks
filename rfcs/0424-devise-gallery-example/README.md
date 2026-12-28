@@ -21,6 +21,7 @@ packages:
   - omniauth-rails-csrf-protection
   - rails-email-validator
   - "omniauth-github"
+  - "omniauth-google-oauth2"
 clusters:
   - letter-opener
   - playground-runtime
