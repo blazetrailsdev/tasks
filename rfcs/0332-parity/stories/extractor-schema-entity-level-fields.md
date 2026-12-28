@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 > Re-homed from RFC 0072 (api-compare parity burndown), which was pruned to
-> ActiveRecord-scoped work. This story changes `scripts/api-compare/` tooling,
+> ActiveRecord-scoped work. This story changes `packages/parity/lib/api-compare/` tooling,
 > not a package, so it belongs with the fidelity-verification tooling.
 
 Raised in review of PR #5336 (`extra-surface-mixin-pseudo-module-host-leak`).
@@ -32,7 +32,7 @@ missing that field, and the dependent gate reports the inverse of reality).
 The list is scoped to per-METHOD fields mirroring `MethodInfo`. Entity-level
 `ClassInfo` fields are not tracked and never have been: `includes`, `extends`,
 `superclass`, `name`, `file`, and now `synthesizedMixin`
-(`scripts/api-compare/types.ts:105`, emitted at
+(`ClassInfo` in `packages/parity/lib/types.ts`, emitted at
 `packages/parity/lib/api-compare/extract-ts-api.ts`).
 
 No live gap today. An entity-level field only needs its own token input when it
@@ -61,19 +61,6 @@ scripts but not edits confined to a consumer such as `extra-surface.ts`.
   `declaredIn`.
 - Either way, remove the pointer to this story from the
   `EXTRACTOR_OUTPUT_FIELDS` JSDoc once resolved.
-
-## Path refresh — 2026-08-17
-
-Citations in this body predate the RFC 0092 `parity:*` consolidation, which moved
-several modules out of `scripts/api-compare/` into `scripts/parity/`. Verified
-current locations:
-
-- `scripts/api-compare/types.ts` -> `packages/parity/lib/types.ts`
-
-## Re-verified 2026-08-17 (ready sweep)
-
-`scripts/api-compare/types.ts` moved to `packages/parity/lib/types.ts`;
-`extractor-schema.ts` stayed in `scripts/api-compare/`.
 
 ## Re-checked 2026-12-27
 

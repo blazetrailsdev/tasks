@@ -875,8 +875,8 @@ stable on 2026-11-24. Every story branches from `main` and stands alone.
    worktrees?** An exact dev version is deterministic, so reproducibility is not
    the issue; being on unreleased software is. _Recommendation:_ yes, given
    pre-release status and a thirteen-week runway to 7.1 stable — but pin an exact
-   nightly, never `next`, and treat the 2026-11-24 move to stable as scheduled
-   work (`recheck-ts7-api-surface`). If that is unpalatable, 7.0.2 is the
+   nightly, never `next`, and treat the move to stable as scheduled work
+   (`typescript-7-1-final-pin`). If that is unpalatable, 7.0.2 is the
    fallback at the cost of shimming `transpileModule` and emit.
 4. **Does TS 7 retaining `@internal` in `.d.ts` affect our tooling?**
    `parity:api:extra` and `blazetrails/unbacked-internal-needs-receipt` read

@@ -31,11 +31,11 @@ pnpm exec eslint --no-inline-config --config packages/parity/eslint/rails-privat
 The sibling step for `blazetrails/rails-file-structure-method-order` still uses
 the ROOT config:
 
-```yaml
-run: pnpm exec tsx packages/parity/lib/api-compare/build-rails-file-structure-manifest.ts && pnpm exec eslint packages/arel/src packages/activemodel/src
+```sh
+pnpm exec tsx packages/parity/lib/eslint-cache.ts method-order -- packages/arel/lib packages/activemodel/lib
 ```
 
-(`.github/workflows/ci.yml`, the "Rails file-structure method-order lint" step.)
+(`.github/workflows/ci.yml:2758`, the `method-order` task.)
 
 Running the root config there re-runs the entire ruleset over both packages —
 work the standalone Lint job already does — so the step pays a full duplicate
@@ -61,7 +61,7 @@ whichever way that decision lands.
 
 ## Acceptance criteria
 
-- [ ] `eslint/rails-file-structure-method-order.config.mjs` exists, enabling
+- [ ] `packages/parity/eslint/rails-file-structure-method-order.config.mjs` exists, enabling
       only `blazetrails/rails-file-structure-method-order`, with `files` and
       `ignores` matching the root config's block for that rule.
 - [ ] The "Rails file-structure method-order lint" CI step invokes it with

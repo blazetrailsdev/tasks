@@ -1,5 +1,5 @@
 ---
-title: "Extract the per-source-file shard helper into scripts/parity"
+title: "Extract the per-source-file shard helper into packages/parity/lib"
 status: ready
 updated: 2026-08-10
 rfc: "0332-parity"
@@ -45,7 +45,7 @@ name and its extension are parameters, not constants.**
 Consumers importing these by name today: `build.ts:43-45`,
 `lint-call-mismatches.test.ts:364`, `baseline-json.test.ts:107`.
 
-`scripts/parity/` is the established shared home for cross-tool parity code
+`packages/parity/lib/` is the established shared home for cross-tool parity code
 (`conventions.ts`, `shared-cache.ts`, `write-json-manifest.ts`, `types.ts`) and
 is already imported by the call gate as `@blazetrails/parity/conventions` and
 `@blazetrails/parity/types`.
@@ -55,7 +55,7 @@ on-disk bytes. It is the dependency of every other story in RFC 0097.
 
 ## Acceptance criteria
 
-1. A new module under `scripts/parity/` exports `shardPath`, `loadSharded`, and
+1. A new module under `packages/parity/lib/` exports `shardPath`, `loadSharded`, and
    `writeSharded`, generalizing `relPathFor` / `loadSplitBaseline` /
    `writeSplitBaseline`. The source-file field name (`tsFile` / `rubyFile`) and
    its expected extension (`.ts` / `.rb`) are call-site parameters.
@@ -67,7 +67,7 @@ on-disk bytes. It is the dependency of every other story in RFC 0097.
    `loadSplitBaseline` either re-export from the shared module or their three
    import sites (`build.ts:43-45`, `lint-call-mismatches.test.ts:364`,
    `baseline-json.test.ts:107`) move to it in this PR.
-4. The new module is registered wherever a new `scripts/parity` subpath must be
+4. The new module is registered wherever a new `packages/parity/lib` subpath must be
    (vitest alias + both dx-test tsconfigs) — `pnpm typecheck` alone does not
    catch a missing registration.
 5. `writeSharded` writes committed trees through `serializeBaseline`

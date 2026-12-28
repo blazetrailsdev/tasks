@@ -22,9 +22,9 @@ Follow-up from #5422 (story
 `rails-file-structure-lint-rule-no-ops-in-lint-job`), which fixed the
 structural half of this problem for ONE rule only.
 
-`blazetrails/rails-private-jsdoc` reads `eslint/rails-private-methods.json`,
+`blazetrails/rails-private-jsdoc` reads `packages/parity/eslint/rails-private-methods.json`,
 built by `packages/parity/lib/api-compare/build-rails-privates-manifest.ts` from
-`scripts/api-compare/output/rails-api.json`. #5423 gave both manifest
+`packages/parity/lib/api-compare/output/rails-api.json`. #5423 gave both manifest
 builders a shared missing-input policy
 (`packages/parity/lib/api-compare/require-rails-api.ts`): a missing `rails-api.json` is a
 hard error unless the caller passes `--allow-missing`, which `prelint` does
@@ -44,14 +44,14 @@ equivalent and was deliberately left out of #5422's scope.
 ## Acceptance criteria
 
 - [ ] `rails-private-jsdoc` is not registered when
-      `eslint/rails-private-methods.json` has no entries, mirroring the
+      `packages/parity/eslint/rails-private-methods.json` has no entries, mirroring the
       `railsFileStructureManifestReady` gate in `eslint.config.mjs`.
 - [ ] The skip is announced (notice naming the job that does enforce it), so
       an inert run is visible rather than silently green.
 - [ ] Unit coverage for the availability predicate's branches, alongside the
       existing `packages/parity/eslint/rails-private-jsdoc.test.mjs`.
 - [ ] Enforcement in the Rails API/Test Comparison job is unchanged
-      (ci.yml:1394 still runs the builder without `--allow-missing`).
+      (the `privates-manifest` task in ci.yml still runs the builder without `--allow-missing`).
 - [ ] parity:api / parity:test delta non-negative.
 
 ## Notes

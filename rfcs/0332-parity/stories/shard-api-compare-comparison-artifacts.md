@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The api-compare comparison reports under `scripts/api-compare/output/` are all
+The api-compare comparison reports under `packages/parity/lib/api-compare/output/` are all
 generated per (package, source file) and all read whole today:
 
 - `api-comparison.json` plus its `-public-only`, `-privates`, and
@@ -33,7 +33,7 @@ generated per (package, source file) and all read whole today:
 - `call-arg-mismatches.json` — the new advisory artifact from RFC 0095
 - `dep-lint.json` (`lint-deps.ts`, `ci.yml:1514`)
 
-Gitignored (`.gitignore:5`), so per RFC 0097 the motive is **diffability and
+Gitignored (`.gitignore:6`), so per RFC 0097 the motive is **diffability and
 single-file reads, not merge conflicts** — do not restate the conflict
 rationale here.
 

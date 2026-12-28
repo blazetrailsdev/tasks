@@ -60,9 +60,8 @@ treatment, which is exactly what
   test whose `must_be_like` operand happens to equal the sibling `must_equal`
   operand verbatim, where positional pairing passes and greedy matching reports
   a false mismatch.
-- No package's counters in `scripts/test-compare/assertion-mismatch-mark.json`
-  rise. Report the before/after for all five gated packages; the mark is
-  only-shrink.
+- `pnpm parity:test` reports no higher value-mismatch count for any package than
+  main's CI artifact does. The PR gives the numbers that change.
 
 ## Re-checked 2026-12-27
 

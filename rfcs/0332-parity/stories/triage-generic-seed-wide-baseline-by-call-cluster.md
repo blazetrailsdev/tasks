@@ -34,4 +34,4 @@ The call-mismatch baseline once held 4,871 rows with the generic "Baseline (RFC 
 
 - Each body is read against its Rails method and converged, and its row is deleted by hand.
 - A row that a TypeScript limit forces is replaced by a receipt at the call site.
-- `git grep "Baseline (RFC 0047)" -- packages` finds nothing, the matching `call-mismatches-unreviewed` marks are lowered, and `pnpm parity:api:calls` passes.
+- `git grep "Baseline (RFC 0047)" -- 'packages/*/parity/call-mismatches-exclude/**'` finds nothing (it finds seven rows today; without the `/**` it matches no file at all), the matching `call-mismatches-unreviewed` marks are lowered, and `pnpm parity:api:calls` passes.

@@ -57,7 +57,7 @@ Not urgent and not a fidelity issue: the function is pure and well covered by
       `significantMissingCalls` call in `compare.test.ts`.
 - [ ] No behavior change: `pnpm parity:api:calls` and the narrow
       `lint-call-mismatches.ts` gate both stay green with unchanged baseline
-      counts, and `scripts/api-compare/` tests pass.
+      counts, and the tests in `packages/parity/test/api-compare/` pass.
 
 ## Re-verified 2026-08-17 (ready sweep)
 
