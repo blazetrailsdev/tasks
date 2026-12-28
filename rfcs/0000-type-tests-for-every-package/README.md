@@ -11,6 +11,11 @@ packages:
   - pundit
   - kaminari
   - jwt
+  - activerecord
+  - actionpack
+  - actionview
+  - rack
+  - trailties
 clusters:
   - gates
   - package-type-tests
