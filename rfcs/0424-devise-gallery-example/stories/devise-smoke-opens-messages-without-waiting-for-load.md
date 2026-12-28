@@ -1,6 +1,6 @@
 ---
 title: "devise-smoke-opens-messages-without-waiting-for-load"
-status: ready
+status: in-progress
 updated: 2026-12-27
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11968
+claim: "2026-12-27T23:38:33Z"
+assignee: "classic-page-lists-the-unlocks-controller"
 blocked-by: null
 closed-reason: null
 ---

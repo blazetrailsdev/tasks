@@ -1,6 +1,6 @@
 ---
 title: "Kredis proxy log prints a command's hash value as keywords (xadd, jsonSet, vsetattr)"
-status: draft
+status: ready
 updated: 2026-12-27
 rfc: "0262-campfire-port"
 cluster: campfire-deps
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 80
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null

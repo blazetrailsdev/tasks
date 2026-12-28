@@ -1,6 +1,6 @@
 ---
 title: "prepare_all metadata test times out at 5s in the MariaDB lane"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Open the version-bump PR for a package merged after the release tag"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null

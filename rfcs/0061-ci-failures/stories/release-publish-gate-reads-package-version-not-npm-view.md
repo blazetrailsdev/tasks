@@ -1,6 +1,6 @@
 ---
 title: "Release Publish gate asks npm for a real version, not npm view"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null

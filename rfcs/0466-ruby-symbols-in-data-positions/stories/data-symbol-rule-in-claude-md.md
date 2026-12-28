@@ -1,6 +1,6 @@
 ---
 title: "Restate the Symbol rule in the package guides and the decision history"
-status: ready
+status: claimed
 updated: 2026-12-27
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-27T23:58:57Z"
+assignee: "data-symbol-rule-in-claude-md"
 blocked-by: null
 closed-reason: null
 ---

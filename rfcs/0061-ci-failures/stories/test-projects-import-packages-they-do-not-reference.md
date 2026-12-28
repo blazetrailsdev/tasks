@@ -1,6 +1,6 @@
 ---
 title: "test-projects-import-packages-they-do-not-reference"
-status: in-progress
+status: done
 updated: 2026-12-27
 rfc: "0061-ci-failures"
 cluster: null
