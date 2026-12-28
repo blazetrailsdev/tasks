@@ -11,6 +11,11 @@ packages:
   - "ruby-compat"
   - "activerecord"
   - "thor"
+  - "actionview"
+  - "trails-tsc"
+  - "vite-trails"
+  - "devise"
+  - "website"
 clusters:
   - "packages"
   - "factory-returned"
