@@ -28,7 +28,14 @@ through `rb_num_coerce_cmp` (`vendor/ruby/v3.3.11/rational.c:1075`
 `BigDecimal("NaN")` it raises `FloatDomainError: NaN`, where Ruby raises
 `ArgumentError: comparison of Rational with BigDecimal failed`.
 
-This predates trails#11973, which found it.
+The other direction fails too. `BigDecimalCmp`
+(`vendor/ruby/v3.3.11/ext/bigdecimal/bigdecimal.c:1544`) converts a `T_RATIONAL`
+operand at `a->Prec*VpBaseFig()` digits (`:1564-1566`).
+`packages/ruby-compat/lib/big-decimal.ts:453` `BigDecimal#compareTo` has no
+Rational arm and answers `null`, so `BigDecimal("1") < Rational(1, 2)` raises
+`ArgumentError`, where Ruby answers `false`.
+
+Both predate trails#11973, which found them.
 
 ## Acceptance criteria
 
@@ -36,3 +43,5 @@ This predates trails#11973, which found it.
       operand, as `rb_num_coerce_cmp` (`vendor/ruby/v3.3.11/numeric.c:484`) does.
 - [ ] A trails test pins `<` for `Rational(1, 2)` against `BigDecimal("1")`,
       `BigDecimal("1.5")` and `BigDecimal("NaN")`, with values from ruby 3.3.11.
+- [ ] `BigDecimal#compareTo` converts a Rational operand as `BigDecimalCmp` does,
+      and a trails test pins `<` for `BigDecimal("1")` against `Rational(1, 2)`.
