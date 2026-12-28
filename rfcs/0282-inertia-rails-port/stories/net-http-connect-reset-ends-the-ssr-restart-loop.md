@@ -37,3 +37,4 @@ The rescue list in `waitForBoot` already matches the gem, so the divergence is i
 - With the ordering above, an idempotent `HTTP.start` request ends in `Errno::ECONNREFUSED`, as in Ruby, and `waitForBoot` keeps its gem rescue list.
 - A regression test covers the ordering deterministically and fails before the fix.
 - If ruby-compat now handles the reset for `TCPSocket.open` too, the `ECONNRESET` arm in `isPortOpen` (`packages/inertia/test/inertia/puma-plugin.test.ts`) is removed, matching `spec/inertia/puma_plugin_spec.rb:101-106`.
+- `waitForPumaLog` and its two calls in the same file are removed. The restart tests wait there for `Inertia SSR: server ready` so that `/shutdown` cannot reset a plugin probe; the spec has no such wait (`spec/inertia/puma_plugin_spec.rb:188-191`, `:206-208`).
