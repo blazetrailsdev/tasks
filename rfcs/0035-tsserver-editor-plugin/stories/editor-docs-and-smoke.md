@@ -5,7 +5,8 @@ updated: 2026-06-17
 rfc: "0035-tsserver-editor-plugin"
 packages: [activerecord]
 cluster: null
-deps: ["lsp-position-remap-mvp", "lsp-diagnostic-remap", "lsp-perf-incremental"]
+deps:
+  - lsp-perf-incremental
 deps-rfc: []
 est-loc: 200
 priority: null
