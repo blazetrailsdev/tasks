@@ -25,10 +25,10 @@ file. It does not, and neither does anything else:
 
 - `blazetrails/rails-file-structure-method-order` orders members **within one
   file's container** and "filters expected names to those present in that
-  container" (`eslint/rails-file-structure-method-order.mjs`), so a name Rails
+  container" (`packages/parity/eslint/rails-file-structure-method-order.mjs`), so a name Rails
   defines in a different `.rb` never enters the bucket — it rides along in the
   unmapped tail. It cannot see a cross-file relocation.
-- `scripts/api-compare/moves.ts` (`pnpm parity:api:moves`) is the tool that DOES
+- `packages/parity/lib/api-compare/moves.ts` (`pnpm parity:api:moves`) is the tool that DOES
   compute the population — "methods that are matched via include chain but live
   in the wrong file", grouped source → destination. But it is a **plan
   generator, not a gate**: its only `process.exit(1)` calls are for a bad
@@ -77,3 +77,7 @@ so the mark is meaningful immediately and the burndown is three names.
   marks' tests already pin.
 - The three arel names are either relocated in this story or carry a filed
   follow-up; enrolling at 3 with no plan to reach 0 is not the point.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still ungated: `pnpm parity:api:moves` only prints, and no CI job runs it. The table is from 2026-08-31; trails#8423 has since brought activemodel to 0, so measure again before seeding a mark.

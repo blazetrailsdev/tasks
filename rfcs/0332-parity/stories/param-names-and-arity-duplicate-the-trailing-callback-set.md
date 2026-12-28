@@ -22,8 +22,8 @@ closed-reason: null
 Ruby `&block`, so the strip that absorbs the convention can fire — is declared
 TWICE with identical contents:
 
-- `scripts/api-compare/arity.ts:135`, used by `stripTrailingCallback` at :175;
-- `scripts/api-compare/param-names.ts:23`, used by `tsForms` at :114
+- `packages/parity/lib/api-compare/arity.ts:140`, used by `stripTrailingCallback` at :175;
+- `packages/parity/lib/api-compare/param-names.ts:27`, used by `tsForms` at :114
   (added by PR #7162, RFC 0126).
 
 Both checks run over the SAME matched pairs and both use the set to decide
@@ -50,3 +50,7 @@ disentangle, manufactured by the tooling instead of the port.
 - No verdict changes: `pnpm parity:api` params and arity figures unmoved
   (arel 560/560 and 709/709), `pnpm parity:api:params` OK, and
   `pnpm vitest run scripts/api-compare/` green.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still declared twice: `packages/parity/lib/api-compare/arity.ts:140` and `param-names.ts:27`.

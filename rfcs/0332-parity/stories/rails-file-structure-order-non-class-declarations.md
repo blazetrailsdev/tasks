@@ -21,7 +21,7 @@ closed-reason: null
 PR #7146 taught `blazetrails/rails-file-structure-method-order` to order
 top-level declarations against the Ruby file's source order, but the
 `declarations` list the builder emits holds **classes only** — populated in
-`visitClasses` at `scripts/build-rails-file-structure-manifest.ts:250` from the
+`visitClasses` at `packages/parity/lib/api-compare/build-rails-file-structure-manifest.ts:281` from the
 fqn's last segment.
 
 The story's acceptance criteria asked for more: "classes, modules, and
@@ -40,9 +40,9 @@ them relative to the classes:
   encounter order, which orders classes against each other but cannot
   interleave a `def` or a constant among them.
 
-Live shape: `vendor/rails/activerecord/lib/arel/nodes/casted.rb` declares
+Live shape: `vendor/rails/v8.1.4.1/activerecord/lib/arel/nodes/casted.rb` declares
 `Casted`, `Quoted`, then the module-level `def self.build_quoted` — trails'
-`packages/arel/src/nodes/casted.ts` is free to put `buildQuoted` anywhere and
+`packages/arel/lib/nodes/casted.ts` is free to put `buildQuoted` anywhere and
 stays green.
 
 ## Acceptance criteria
@@ -59,3 +59,7 @@ stays green.
   extend to a const whose initializer names a sibling.
 - `pnpm eslint packages/arel/src packages/activemodel/src --max-warnings 0`
   stays green, or the hits it surfaces are converged in the same PR.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still classes only (`packages/parity/lib/api-compare/build-rails-file-structure-manifest.ts:252-282`).

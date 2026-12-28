@@ -18,11 +18,24 @@ closed-reason: null
 
 ## Context
 
-trails#7955 ported `Kernel#singleton_class` as `rbObjSingletonClass` (`packages/ruby-compat/src/object.ts`) for instance receivers only. A class receiver raises `TypeError`, where Ruby gives it a metaclass (`vendor/ruby/class.c:2240`, documented as supported at `vendor/ruby/object.c:275-284`). Because of that, `ClassAttribute.redefine` (`packages/activesupport/src/class-attribute.ts`) does not port Rails' `owner.attached_object.is_a?(Module)` arm (`activesupport/lib/active_support/class_attribute.rb:8-9`), and `Class#attached_object` (`class.c:1707-1714`) has no port. Rails exercises the arm in `activesupport/test/core_ext/class/attribute_test.rb:119-143` ("when defined in a class's singleton", "works well with module singleton classes").
+`rbObjSingletonClass` raises `TypeError` for a class receiver, where Ruby gives it a metaclass
+(`vendor/ruby/v3.3.11/class.c`, `rb_singleton_class`). Most of the story has landed: a plain-object
+module has a real singleton class, `rbClassAttachedObject` is ported
+(`packages/ruby-compat/lib/object.ts:499`), `ClassAttribute.redefine` ports the
+`attached_object.is_a?(Module)` arm (`packages/activesupport/lib/class-attribute.ts:36-42`), and
+"works well with module singleton classes" is ported
+(`packages/activesupport/test/core-ext/class/attribute.test.ts:152`).
+
+What is left is a JS-class receiver. `it.skip("when defined in a class's singleton class")`
+(`attribute.test.ts:131-132`) has an empty body and a `PERMANENT-SKIP`, and
+`docs/porting/class-model.md` ("`singleton_class` is a per-object subclass") records the limit: a JS
+class has no metaclass apart from its own statics. The operator has not ruled whether that
+paragraph is final. If it is, close this story as `PERMANENT:`.
 
 ## Acceptance criteria
 
-- Class receivers get a singleton-class representation: a distinct marked object for which `rbModSingletonP` is true and an `rbClassAttachedObject` port returns the class. It can be a static-side proxy class or similar, but statics must stay readable through it.
-- `ClassAttribute.redefine` ports the `attached_object.is_a?(Module)` arm.
-- The two Rails tests above are ported with verbatim names.
-- The CLAUDE.md "`singleton_class` is a per-object subclass" limitation paragraph is removed.
+- `rbObjSingletonClass` answers a class receiver with an object for which `rbModSingletonP` is true and
+  `rbClassAttachedObject` returns the class, with the class's statics readable through it.
+- "when defined in a class's singleton class"
+  (`activesupport/test/core_ext/class/attribute_test.rb`) is ported and runs.
+- The class-receiver paragraph in `docs/porting/class-model.md` is removed.

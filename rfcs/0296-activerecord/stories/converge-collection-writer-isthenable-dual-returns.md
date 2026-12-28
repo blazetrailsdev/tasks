@@ -24,7 +24,7 @@ closed-reason: null
 Split out of `converge-invented-association-scope-and-key-helpers`, which
 converged `invokeScopeLambda`, `applyAssociationScope` and
 `normalizeAssociationKey` but could not delete `isThenable`
-(`packages/activerecord/src/associations/collection-association.ts`).
+(`packages/activerecord/lib/associations/collection-association.ts`).
 
 `isThenable` is the probe behind the collection writers' sync/async dual
 returns: `CollectionAssociation#concat`, `#concatRecords`, `#replace`,

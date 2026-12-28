@@ -21,7 +21,7 @@ closed-reason: null
 `api-compare-pairs-a-ruby-predicate-and-instance-new-onto-one-ts-member`
 (PR #7557) made a TS member answerable to at most ONE Ruby member, keyed
 `(tsFile, tsName, reader|writer)` in `tsMemberClaims`
-(`scripts/api-compare/compare.ts`, in the per-package `main()` loop). That
+(`packages/parity/lib/api-compare/compare.ts`, in the per-package `main()` loop). That
 closed the mispairings it was filed for — duplicate scored pairs across the
 whole population are now zero, verified against
 `output/call-skeletons.json`.
@@ -73,3 +73,7 @@ data layer), so this is a precision question, not a coverage regression.
       `output/call-skeletons.json`, as PR #7557 verified by hand).
 - [ ] `pnpm parity:api` deltas non-negative; call / call-args / params /
       extra-surface ratchets green with no baseline widened.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still first claimer wins (`packages/parity/lib/api-compare/compare.ts:5735-5749,7057-7060`).

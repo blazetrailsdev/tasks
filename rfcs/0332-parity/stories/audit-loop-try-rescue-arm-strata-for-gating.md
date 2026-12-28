@@ -49,7 +49,7 @@ in trails#7554:
 
 ```bash
 pnpm parity:api --calls
-pnpm tsx scripts/api-compare/report-arms.ts --report --direction=missing --token=loop
+pnpm tsx packages/parity/lib/api-compare/report-arms.ts --report --direction=missing --token=loop
 ```
 
 ## Converged shape
@@ -61,7 +61,7 @@ the strict boundary the last audit made explicit (a delegation to a
 **trails-invented** helper is REAL, per CLAUDE.md's Decomposition rule).
 
 For any stratum whose non-real rate clears RFC 0113's pre-committed ⅓ tripwire,
-gate it the way `throw` is gated — `scripts/api-compare/arm-throw-mark.ts` and
+gate it the way `throw` is gated — `packages/parity/lib/api-compare/arm-throw-mark.ts` and
 `lint-arm-throws.ts` are the template, and the mark shape (per-package total
 plus per-TS-file counts, only-shrink, `tighten` and no reseed) carries over
 unchanged. Suppress lowering artefacts at the source first, as the halt-helper
@@ -81,3 +81,7 @@ next reader does not re-derive it.
       pattern, only-shrink, seeded from the CURRENT measurement.
 - [ ] Any stratum that does not clear stays report-only, with the figure
       recorded rather than left implicit.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still open. The noise-floor record moved to the tasks repo, `archive/trails-docs/infrastructure/arm-mismatch-noise-floor.md`; record the new rates there. The counts are from trails#7554, so measure again. `activerecord-gate-report-only-arm-tokens` needs this result.

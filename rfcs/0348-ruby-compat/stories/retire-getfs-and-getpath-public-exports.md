@@ -21,7 +21,7 @@ closed-reason: null
 `unexempt-file-and-dir-from-core-class-receivers` (RFC 0135) is done
 (trails#7462). One of its acceptance criteria was: "`getFs()` and `getPath()`
 are deleted from ruby-compat's public exports". They are still exported from
-`packages/ruby-compat/src/fs-adapter.ts`, and both still carry
+`packages/ruby-compat/lib/fs-adapter.ts`, and both still carry
 `@noRailsEquivalent CONVERGEABLE unexempt-file-and-dir-from-core-class-receivers`.
 Surfaced by trails#8004 and re-pointed here by
 `retire-convergeable-receipts-citing-done-stories`.
@@ -42,3 +42,7 @@ About 45 files still call them. The non-test callers include
   public exports with their receipts. The `FsAdapter` / `PathAdapter` types
   stay for backends.
 - Split by package if the LOC ceiling needs it.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still exported (`packages/ruby-compat/lib/fs-adapter.ts:581,589`). 41 files under `packages/*/lib` call one of them.

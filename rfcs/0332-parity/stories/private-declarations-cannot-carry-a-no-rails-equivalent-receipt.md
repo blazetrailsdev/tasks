@@ -19,11 +19,11 @@ closed-reason: null
 ## Context
 
 Surfaced on #7189. That PR added two private methods with no Rails counterpart —
-`registerSqlTypeName` (`packages/activerecord/src/connection-adapters/postgresql/oid/type-map-initializer.ts`)
+`registerSqlTypeName` (`packages/activerecord/lib/connection-adapters/postgresql/oid/type-map-initializer.ts`)
 and `nativeTypeNamesQuery` (`connection-adapters/postgresql-adapter.ts`) — the
 engineered substitute for Rails' live
 `SELECT '<sql_type>'::regtype::oid` in `PostgreSQL::Quoting#lookup_cast_type`
-(`activerecord/lib/active_record/connection_adapters/postgresql/quoting.rb:194-197`).
+(`activerecord/lib/active_record/connection_adapters/postgresql/quoting.rb:195`).
 
 CLAUDE.md requires every deviation to be justified **at the call site**. There
 is currently no way to do that for a private member:
@@ -35,7 +35,7 @@ surface — ... the declaration is internal or _-prefixed (never counted)` and
   instructs "Delete the tag next to the code". A private declaration is never
   counted as extra surface, so the receipt is stale by construction.
 - `blazetrails/no-freeform-comments` removes any prose alternative, by design
-  (`eslint/no-freeform-comments.mjs` header, maintainer policy 2026-08-27) —
+  (`packages/parity/eslint/no-freeform-comments.mjs` header, maintainer policy 2026-08-27) —
   including a `— PERMANENT: <reason>` clause on a receipt, which it trims back
   to the bare tag.
 
@@ -65,3 +65,7 @@ then carry it.
 - [ ] `registerSqlTypeName` and `nativeTypeNamesQuery` carry that receipt.
 - [ ] `pnpm parity:api:extra --package activerecord` reports no STALE tag.
 - [ ] Test coverage for the new disposition in the extractor's own suite.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still as described: `nativeTypeNamesQuery` is private with no receipt (`packages/activerecord/lib/connection-adapters/postgresql-adapter.ts:1461`), and `gateStale` tells the author to delete a tag on an internal declaration (`extra-surface.ts:3510`).

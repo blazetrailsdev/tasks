@@ -22,18 +22,18 @@ closed-reason: null
 the method's actual return value:
 
 ```ruby
-# vendor/rails/actionview/lib/action_view/helpers/text_helper.rb:332
+# vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/text_helper.rb:332
 text.gsub(pattern, "\\1#{break_sequence}").chomp!(break_sequence)
 ```
 
-`String#chomp!` (`vendor/ruby/string.c:9766` `rb_str_chomp_bang`) returns `nil`
+`String#chomp!` (`vendor/ruby/v3.3.11/string.c:9766` `rb_str_chomp_bang`) returns `nil`
 when it removes nothing, so Rails' `word_wrap` returns `nil` — not the wrapped
 text — whenever the gsub result does not end in `break_sequence`.
 
 trails' port calls the **non-bang** `chomp`, which always returns a String:
 
 ```ts
-// packages/actionview/src/helpers/text-helper.ts:253
+// packages/actionview/lib/helpers/text-helper.ts:228
 return chomp(replaced, breakSequence);
 ```
 
@@ -60,7 +60,7 @@ raise; the non-bang form returns falsy. Port both arms" names second.
 ## Converged shape
 
 Add `chompBang` beside `chomp` in `@blazetrails/ruby-compat`
-(`packages/ruby-compat/src/string/chomp.ts`, moved there by #7354), returning
+(`packages/ruby-compat/lib/string/chomp.ts`, moved there by #7354), returning
 `string | null` and mirroring `rb_str_chomp_bang`'s "nil when nothing was
 removed" contract, then spell `word_wrap`'s tail as Rails does:
 
@@ -76,7 +76,7 @@ widening.
 ## Acceptance criteria
 
 - `chompBang` exists in ruby-compat with a resolving
-  `vendor/ruby/string.c:9766` citation and a `@noRailsEquivalent PERMANENT`
+  `vendor/ruby/v3.3.11/string.c:9766` citation and a `@noRailsEquivalent PERMANENT`
   receipt, and returns `null` exactly where MRI returns `nil` (verify against
   `ruby -e`, which is on PATH).
 - `text-helper.ts:253` calls it, and `wordWrap`'s signature reflects the

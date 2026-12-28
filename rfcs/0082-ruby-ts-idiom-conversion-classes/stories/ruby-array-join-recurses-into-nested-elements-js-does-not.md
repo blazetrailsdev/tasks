@@ -34,11 +34,11 @@ are identical for a flat array, which is why the divergence is silent — it onl
 appears on the nested input, and it corrupts the separator rather than raising.
 
 Found in `ActionView::Digestor#dependency_digest`
-(`vendor/rails/actionview/lib/action_view/digestor.rb:97-107`), fixed in PR 7628. `Digestor.digest` pushes each element of `dependencies` into an
+(`vendor/rails/v8.1.4.1/actionview/lib/action_view/digestor.rb:97-107`), fixed in PR 7628. `Digestor.digest` pushes each element of `dependencies` into an
 `Injected` node **unflattened** (`digestor.rb:31-33`) and `Injected#digest`
 returns `name` itself (`digestor.rb:125-127`), so a nested dependency reached
 the join and two distinct dependency sets could collide on the comma spelling.
-`packages/actionview/src/template/digestor.trails.test.ts` pins it.
+`packages/actionview/test/template/digestor.trails.test.ts` pins it.
 
 This is a general Ruby→TS conversion class, not an actionview fact: any ported
 body doing `something.join(sep)` over a collection whose elements are not
@@ -53,7 +53,8 @@ provably scalars has the same latent bug.
 - [ ] Each real instance converges to `.flat(Infinity).join(sep)`; each
       provably-scalar receiver is left alone (no blanket rewrite — `flat` on a
       hot path that cannot nest is noise).
-- [ ] Add the class to `docs/ruby-ts-conventions.md`'s idiom traps, or to
-      CLAUDE.md's "Ruby idioms that do not translate literally" list, so the
-      next port does not re-derive it.
-- [ ] A test pins at least one converged instance on the nested input.
+- [ ] Each instance the sweep converges has a test on the nested input.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. The rule is written down: CLAUDE.md's Array / String / Enumerable table keeps the ruby-compat helper where an element of `a.join(sep)` is a nested Array. `digestor.trails.test.ts` pins the first instance. Only the sweep is left: about 420 `.join(` calls in actionview, actionpack, activerecord, activesupport and activemodel `lib/`.

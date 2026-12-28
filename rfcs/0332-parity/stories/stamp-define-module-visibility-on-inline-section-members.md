@@ -18,13 +18,13 @@ closed-reason: null
 
 ## Context
 
-PR #7351 (RFC 0126) taught `scripts/api-compare/extract-ts-api.ts` to read
+PR #7351 (RFC 0126) taught `packages/parity/lib/api-compare/extract-ts-api.ts` to read
 `defineModule(publicSection, protectedSection?, privateSection?)`
 (`packages/activesupport/src/include.ts:261-279`) and stamp
 `visibility: "protected" | "private"` plus `internal: true` onto the TOP-LEVEL
 FUNCTIONS a protected/private section references — the Ruby analogue of
 statement-position `private` / `protected` in a module body
-(`vendor/rails/activerecord/lib/active_record/relation/query_methods.rb:1604`,
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation/query_methods.rb:1633`,
 `:1663`, `:1677`; `relation/spawn_methods.rb:71`).
 
 A section member written INLINE is not covered:
@@ -41,7 +41,7 @@ lands there as `visibility: "public"`, exactly the inaccuracy the parent story
 existed to remove, one declaration shape over.
 
 Latent today: both non-test `defineModule` call sites
-(`packages/activerecord/src/relation/query-methods.ts:1952`,
+(`packages/activerecord/lib/relation/query-methods.ts:1777`,
 `relation/spawn-methods.ts:78`) spell every member as a reference to a top-level
 function, so nothing is currently mis-stamped. But nothing stops the next mixin
 from writing a private helper inline, and `add-visibility-parity-gate` will
@@ -65,8 +65,12 @@ mechanism beside it.
   property (`{ priv: () => {} }`).
 - A public-section inline member stays `visibility: "public"` with no
   `internal`.
-- Unit cover in `scripts/api-compare/extract-ts-api.test.ts` beside the four
+- Unit cover in `packages/parity/test/api-compare/extract-ts-api.test.ts` beside the four
   cases #7351 added.
 - `pnpm parity:api:extra` totals are UNCHANGED (the Ruby allowed set already
   includes private and protected methods, `extra-surface.ts:1199-1207`), and
   `pnpm parity:api:extra:gate` stays OK.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still as described: `collectModuleSectionVisibility` skips an inline member (`packages/parity/lib/api-compare/extract-ts-api.ts:4081-4090`). There are now many `defineModule` callers, not two, so check whether any private section has an inline member before calling this latent.

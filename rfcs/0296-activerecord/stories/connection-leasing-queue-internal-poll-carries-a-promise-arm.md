@@ -29,7 +29,7 @@ NullLock blocker does not apply: the promise arm is forced by the async
 `waitPoll` (`queue.ts:214`), not by the adapter lock.
 
 Rails' `ConnectionLeasingQueue#internal_poll` is three lines
-(`vendor/rails/activerecord/lib/active_record/connection_adapters/abstract/connection_pool/queue.rb:202-206`):
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool/queue.rb:215-219`):
 
 ```ruby
 def internal_poll(timeout)
@@ -39,7 +39,7 @@ def internal_poll(timeout)
 end
 ```
 
-`packages/activerecord/src/connection-adapters/abstract/connection-pool/queue.ts:243-257`
+`packages/activerecord/lib/connection-adapters/abstract/connection-pool/queue.ts:237-250`
 carries a second arm Rails does not have, because `super.internalPoll` can
 answer a promise where Ruby's blocking `wait_poll` answers the connection
 itself:

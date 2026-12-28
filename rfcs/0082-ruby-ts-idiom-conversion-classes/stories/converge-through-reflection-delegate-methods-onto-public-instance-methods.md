@@ -27,13 +27,13 @@ that story's scope and is now the ONLY remaining hand-written one.
 Rails derives `ThroughReflection`'s delegate list by reflection:
 
 ```ruby
-# vendor/rails/activerecord/lib/active_record/reflection.rb:1222-1225
+# vendor/rails/v8.1.4.1/activerecord/lib/active_record/reflection.rb:1257-1260
 delegate_methods = AssociationReflection.public_instance_methods -
   ActiveRecord::Reflection::MacroReflection.public_instance_methods
 delegate(*delegate_methods, to: :delegate_reflection)
 ```
 
-trails does not derive it at all. `packages/activerecord/src/reflection.ts`
+trails does not derive it at all. `packages/activerecord/lib/reflection.ts`
 (around `:1470-1500` at the time of #7194 — re-locate, the file has moved since)
 hand-forwards each delegated member individually, with a per-member comment
 explaining why that name is in `AssociationReflection.public_instance_methods`.

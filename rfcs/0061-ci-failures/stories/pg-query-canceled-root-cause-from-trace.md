@@ -22,18 +22,18 @@ The run-end `Unhandled Rejection: ActiveRecord::QueryCanceled` recurred on main 
 (run 34914036662, job 104209801929, `Active Record PostgreSQL Tests (2)`; closed as flake
 under red-88583d26) after PRs #5655, #6363 and #6365. This time the abandoned query was a
 singular association load outside any transaction:
-`_loadSingularViaStatementCache` (`packages/activerecord/src/associations.ts:528`) →
+`_loadSingularViaStatementCache` (`packages/activerecord/lib/associations.ts`) →
 `StatementCache.execute` → `ConnectionPool.withConnection` → `internalExecQuery` →
 `PostgreSQLAdapter.log`.
 
 Rails reaches `cancel_any_running_query` only from `exec_rollback_db_transaction` /
 `exec_restart_db_transaction`
-(`vendor/rails/activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb:79,84,127-133`),
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql/database_statements.rb:64,69,112-118`),
 and it blocks on the cancelled command. A cancel landing on a non-transactional read means
 either a trails cancel path Rails doesn't have, or a cancel sent from SQL
 (`pg_cancel_backend`) in a test.
 
-PR #7769 added `packages/activerecord/src/test-setup-pg-cancel-trace.ts`. On the next
+PR #7769 added `packages/activerecord/test/support/test-setup-pg-cancel-trace.ts`. On the next
 occurrence the job log will contain a `[pg-cancel-trace]` block listing every adapter
 cancel in that worker (pid, transaction status, test/file, stack) plus the cancelled SQL.
 

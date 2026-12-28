@@ -21,22 +21,16 @@ closed-reason: null
 ## Context
 
 `#[] when isolation level is :fiber` and `#[] when isolation level is :thread`
-(`vendor/rails/activesupport/test/isolated_execution_state_test.rb:16-40`) read the
-state from inside `Enumerator.new { |y| y.yield ... }.next`. `Enumerator#next` runs
-the block on a new Fiber. ruby-compat has no `Enumerator` (and `Fiber` has no
-`Fiber.yield`), so trails#7818 ported the `:fiber` test as
-`new Fiber(() => ...).resume()` in
-`packages/activesupport/src/isolated-execution-state.test.ts`, and the `:thread`
-test drops the enumerator assertion.
-
-Depends on `port-a-minimal-enumerator-for-to-enum-arms` (0023) landing an
-`Enumerator` whose `next` resumes a ruby-compat `Fiber`.
+(`activesupport/test/isolated_execution_state_test.rb:16-40`) read the state from inside
+`Enumerator.new { |y| y.yield ... }.next`, which runs the block on a new Fiber. ruby-compat's
+`Enumerator` has had the block form, a yielder and `next` since trails#10343, and `next` runs on a Fiber
+(`packages/ruby-compat/lib/enumerator.ts:118`). The tests still stand a bare
+`new Fiber(() => ...).resume()` in for it
+(`packages/activesupport/test/isolated-execution-state.test.ts:20-44`). `next` answers a promise, so
+the tests await it.
 
 ## Acceptance criteria
 
-- [ ] Both tests build `new Enumerator((yielder) => yielder.yield(IsolatedExecutionState.get("test")))` and assert on `enumerator.next()` exactly as Rails does (`nil` under `:fiber`, `42` under `:thread`).
-- [ ] `Enumerator#next` runs its block on a `Fiber` (`vendor/ruby/enumerator.c` `next_i` via `rb_fiber_new`), so `Fiber.current()` differs inside it.
-
-## Re-checked 2026-12-14
-
-ruby-compat's `Enumerator` now has the block form with a yielder and `next` (trails#10343). `next` answers a promise, so the tests await it.
+- [ ] Both tests build
+      `new Enumerator((yielder) => yielder.yield(IsolatedExecutionState.get("test")))` and assert on
+      `await enumerator.next()` as Rails does: `nil` under `:fiber`, `42` under `:thread`.

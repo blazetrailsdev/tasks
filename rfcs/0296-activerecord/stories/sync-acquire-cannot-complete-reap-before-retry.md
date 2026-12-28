@@ -23,11 +23,11 @@ Found while porting `ConnectionPool#reap` (story `port-connection-pool-reap-body
 PR trails#7860).
 
 Rails' `acquire_connection`
-(`vendor/rails/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:862-880`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:1163-1181`)
 calls `reap` synchronously and only retries afterward — `reap` has completed,
 including its `conn.reset!` + `checkin` / `remove` tail, before the retry poll
 runs. trails' `acquireConnectionSync`
-(`packages/activerecord/src/connection-adapters/abstract/connection-pool.ts:548-567`)
+(`packages/activerecord/lib/connection-adapters/abstract/connection-pool.ts:1027`)
 is `@noRailsEquivalent PERMANENT` — it exists only because JS has no
 synchronous `await`, so a caller of the async `checkout` can't get a
 connection back synchronously. It fires `reap()` fire-and-forget

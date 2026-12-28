@@ -19,9 +19,9 @@ closed-reason: null
 ## Context
 
 Found while working #7153 (RFC 0113). `blazetrails/no-freeform-comments`
-(`eslint/no-freeform-comments.mjs`) rejects a multi-line JSDoc block whose
+(`packages/parity/eslint/no-freeform-comments.mjs`) rejects a multi-line JSDoc block whose
 ONLY tag is `@noRailsEquivalent`, while accepting the same receipt in both
-other spellings. Isolated on `packages/arel/src/nodes/node.ts` by adding each
+other spellings. Isolated on `packages/arel/lib/nodes/node.ts` by adding each
 shape and running `npx eslint` on the file:
 
 | shape                                                              | result      |
@@ -45,7 +45,7 @@ with a message that does not name the real cause.
 `KEPT_TAG_RE` (`^[\s*]*@(internal|noRailsEquivalent|...)\b`) does match
 `* @noRailsEquivalent PERMANENT`, so the tag itself is recognised; the bug is
 in how a block's non-tag lines (`/**`, `*/`) are judged when no other kept tag
-is present. `eslint/no-freeform-comments.test.mjs` is the place to pin it.
+is present. `packages/parity/eslint/no-freeform-comments.test.mjs` is the place to pin it.
 
 ## Converged shape
 
@@ -60,8 +60,12 @@ is an accident.
 
 1. A multi-line block containing only `@noRailsEquivalent PERMANENT` (or
    `CONVERGEABLE`) passes, matching the single-line and two-tag forms.
-2. A case in `eslint/no-freeform-comments.test.mjs` covers all three spellings
+2. A case in `packages/parity/eslint/no-freeform-comments.test.mjs` covers all three spellings
    for a lone receipt, so the asymmetry cannot come back.
 3. Genuine prose next to a kept tag still errors — the rule must not become a
    blanket exemption for any block that contains a tag.
 4. `pnpm lint` clean; no autofix churn in files that already carry receipts.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still reproduces: the lone multi-line block reports one error and `--fix` rewrites it to the one-line form. The one-line and two-tag forms pass.

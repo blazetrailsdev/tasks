@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`collectTaggedEntries` (`scripts/api-compare/extra-surface.ts`, ~:694) dedupes by
+`collectTaggedEntries` (`packages/parity/lib/api-compare/extra-surface.ts`, ~:694) dedupes by
 (package, tsFile, name) with first-push-wins. A mixin property's copy of a written tag
 carries `noRailsEquivalentInherited: true` and is pushed from the host class or module
 first. That means the WRITTEN tag on the file function is dropped, and the entry that
@@ -40,3 +40,7 @@ unclassified receipt that `gateUnclassified` does not flag.
   function) fails on baseline.
 - Any receipts this newly exposes as stale, redundant or unclassified are fixed, not
   allowlisted.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still first push wins (`packages/parity/lib/api-compare/extra-surface.ts:770-794`), and classes and modules are pushed before file functions (`:843`).

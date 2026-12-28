@@ -42,3 +42,7 @@ database never contains.
 
 The tier reports green over the full live database, and a deliberate
 one-character change to a renderer turns it red naming the page.
+
+## Re-checked 2026-12-27
+
+The page gate no longer compares two implementations: since btwhooks `3409c5d` and `8cfc9cb`, ringo renders its pages from data trailmap serves, and `retire-the-live-show-page-gate` covers that gate. The lists gate is independent only in how a list is drawn. The markdown gate still compares two renderers. So this story covers the lists and markdown gates.

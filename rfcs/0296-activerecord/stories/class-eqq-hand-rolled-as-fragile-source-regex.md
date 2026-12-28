@@ -19,15 +19,15 @@ closed-reason: null
 ## Context
 
 Three ports stand in for Ruby's `Class === x` (`Module#===`, `rb_mod_eqq`,
-`vendor/ruby/object.c:1771`, registered at `:4430`) without a ruby-compat port of it.
+`vendor/ruby/v3.3.11/object.c:1771`, registered at `:4430`) without a ruby-compat port of it.
 Two of them stand in for a Ruby type test on `Class` with the source regex
 `/^class[\s{]/.test(Function.prototype.toString.call(x))`:
 
-- `packages/activemodel/lib/validations/with.ts:66` (`validatesWith`), which
+- `packages/activemodel/lib/validations/with.ts` (`validatesWith`), which
   decides whether the trailing function is the `&block` or a validator class.
   In Ruby the block is syntactically separate
   (`activemodel/lib/active_model/validations/with.rb:88`, `:144`).
-- `packages/activerecord/lib/reflection.ts:434`
+- `packages/activerecord/lib/reflection.ts`
   (`ensureOptionNotGivenAsClassBang`), where Rails checks
   `options[option_name].class == Class`
   (`activerecord/lib/active_record/reflection.rb:360-364`).
@@ -61,11 +61,11 @@ test, and two of them are the weak version.
 Checked against trails `5cb66df290` on 2026-12-14.
 
 - `validatesWith` no longer tests the source regex (`packages/activemodel/lib/validations/with.ts`).
-- `packages/activerecord/lib/reflection.ts:372` and `CallTemplate.build` (`packages/activesupport/lib/callbacks.ts:299`) still do.
+- `packages/activerecord/lib/reflection.ts` and `CallTemplate.build` (`packages/activesupport/lib/callbacks.ts`) still do.
 
 ## Acceptance criteria
 
 - [ ] A single ruby-compat port of the `Class === x` test, named per `docs/ruby-ts-conventions.md`, with the two-arm body above and its `object.c` cite. Check first for an existing `rbObjIsKindOf`-style export.
-- [ ] `CallTemplate.build` (Rails `when ::Proc`, `activesupport/lib/active_support/callbacks.rb:500`) and `reflection.ts:372` use it, and their inline regexes are deleted.
+- [ ] `CallTemplate.build` (Rails `when ::Proc`, `activesupport/lib/active_support/callbacks.rb:501`) and `reflection.ts:372` use it, and their inline regexes are deleted.
 - [ ] `ensure_option_not_given_as_class!` raises for `class/**/{}` and for a Proxy of a class, each with a regression test that fails on the old regex.
 - [ ] `parity:api:calls`, `parity:api:calls:args` and `parity:api:extra:gate` stay green.

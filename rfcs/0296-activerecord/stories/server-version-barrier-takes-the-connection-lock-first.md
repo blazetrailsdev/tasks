@@ -29,7 +29,7 @@ and `NullPool#server_version` (`abstract/connection_pool.rb:30-31`) are:
 
 PR #7622 restored those barriers, but had to add an outer
 `connection.lock.synchronize(...)` around each one that Rails does not have
-(`packages/activerecord/src/connection-adapters/pool-config.ts:81` and
+(`packages/activerecord/lib/connection-adapters/pool-config.ts:44` and
 `connection-adapters/abstract/connection-pool.ts:94`):
 
 ```ts
@@ -84,7 +84,7 @@ adapter. So deleting the outer adapter lock is unreachable for the language
 reason packages/activerecord/CLAUDE.md § "The adapter lock defaults to a
 monitor, not `NullLock`" is ratified for. Current code also differs from the
 text above: `PoolConfig#serverVersion` takes only the adapter lock
-(`packages/activerecord/lib/connection-adapters/pool-config.ts:40-47`), and
+(`packages/activerecord/lib/connection-adapters/pool-config.ts`), and
 `NullPool#serverVersion` takes its mutex behind an `isMonOwned` bypass
 (`abstract/connection-pool.ts:78-92`).
 

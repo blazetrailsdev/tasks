@@ -21,11 +21,11 @@ closed-reason: null
 Ruby's `I18n::Config#locale=` stores `locale && locale.to_sym`
 (`vendor/i18n/v1.14.8/lib/i18n/config.rb:14-17`), so `I18n.locale`,
 `I18n.default_locale` and the fallbacks chain are Symbols. trails' i18n package
-types `Locale = string` (`packages/i18n/src/i18n.ts:9`) and stores the bare
+types `Locale = string` (`packages/i18n/lib/i18n.ts:12`) and stores the bare
 spelling (`"en"`, `config.ts` `defaultLocale ??= "en"`), where the repo-wide
 convention (CLAUDE.md "A Ruby Symbol is a JS string") spells a Symbol `":en"`.
 
-trails#8141 had to convert at the consumer: `packages/actionview/src/lookup-context.ts`'s
+trails#8141 had to convert at the consumer: `packages/actionview/lib/lookup-context.ts`'s
 `registerDetail("locale", ...)` maps `I18n.locale()`, `I18n.fallbacks().get(...)`
 and `I18n.defaultLocale()` through `stringToSym`, where Rails'
 `register_detail(:locale)` (`actionview/lib/action_view/lookup_context.rb:43-49`)
@@ -42,3 +42,7 @@ colon-spelled Symbols, `locale=` performs `to_sym`, and the `stringToSym` maps i
 - `I18n.locale()` answers `":en"` by default; `setLocale("de")` then `locale()` answers `":de"`.
 - `lookup-context.ts`'s locale detail is the Rails block with no `stringToSym`.
 - i18n's own suite green (locale-keyed translation lookups still resolve).
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still as described: `I18n.config` stores `toSym(locale).slice(1)` and `lookup-context.ts:427-434` calls `stringToSym`. CLAUDE.md's Symbol table (RFC 0466) now gives a bare string to a closed value and `":name"` only to a code-only position where Ruby tells the two apart. It does not name a locale, so the operator decides whether the bare spelling is the rule. If it is, this story closes `FALSIFIED:`.

@@ -18,10 +18,10 @@ closed-reason: null
 
 ## Context
 
-Rails declares `class RangeError < ::RangeError` (`activemodel/lib/active_model/errors.rb:523`), with Ruby core's
-`::RangeError` as the parent. trails' `packages/activemodel/src/errors.ts` (`export class RangeError`, near line 352)
+Rails declares `class RangeError < ::RangeError` (`activemodel/lib/active_model/errors.rb:521`), with Ruby core's
+`::RangeError` as the parent. trails' `packages/activemodel/lib/errors.ts` (`export class RangeError`, near line 352)
 extends `globalThis.RangeError`, the JS built-in, because ruby-compat had no Ruby-core `RangeError`. trails#8119 added
-one (`packages/ruby-compat/src/range-error.ts`, `RangeError < StandardError`, `vendor/ruby/error.c:3329`), so the
+one (`packages/ruby-compat/lib/range-error.ts`, `RangeError < StandardError`, `vendor/ruby/v3.3.11/error.c:3329`), so the
 Ruby chain `ActiveModel::RangeError < ::RangeError < StandardError` can now be expressed. Today a Ruby
 `rescue RangeError` or `rescue StandardError` port does not catch `ActiveModel::RangeError`.
 

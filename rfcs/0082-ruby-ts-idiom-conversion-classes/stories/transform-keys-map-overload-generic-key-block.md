@@ -18,26 +18,14 @@ closed-reason: null
 
 ## Context
 
-Ruby's `Hash#transform_keys` yields each key as-is (any object, including an
-Array) and stores whatever the block returns as the new key. Rails depends on
-that at `vendor/rails/activerecord/lib/active_record/encryption/extended_deterministic_queries.rb:48-55`,
-where the block maps an Array key to `key.map(&:to_s)`.
-
-trails' `transformKeys` (`packages/activesupport/src/hash-utils.ts:239-261`)
-types the block as `(key: string) => string` in every overload, including the
-`Map` overload whose keys can be anything. So
+`transformKeys` now has a `Map` overload generic over the key and returned-key types
+(`packages/activesupport/lib/hash-utils.ts:259`). Its reason for existing has not followed:
 `EncryptedQuery.processArguments`
-(`packages/activerecord/src/encryption/extended-deterministic-queries.ts`, trails#7757)
-has to cast its Rails-shaped block with `as (key: string) => string` and the
-result with `as Map<string, unknown> | Record<string, unknown>`.
-
-## Converged shape
-
-The `Map` overload is `transformKeys<K, K2, V>(hash: Map<K, V>, block: (key: K) => K2): Map<K2, V>`.
-The plain-object overload keeps string keys (JS objects cannot hold other key types).
-Then drop both casts in `processArguments`.
+(`packages/activerecord/lib/encryption/extended-deterministic-queries.ts:50-59`) still casts its
+Rails-shaped block `as (key: string) => string` and its argument `as Map<string, unknown>`. Rails maps
+an Array key to `key.map(&:to_s)` there
+(`activerecord/lib/active_record/encryption/extended_deterministic_queries.rb`).
 
 ## Acceptance criteria
 
-- `transformKeys`'s Map overload is generic over key and returned-key types.
-- `extended-deterministic-queries.ts` calls it with no block or result cast.
+- `extended-deterministic-queries.ts` calls `transformKeys` with no cast on the block or the result.

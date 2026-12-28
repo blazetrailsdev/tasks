@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`gateStale` (`scripts/api-compare/extra-surface.ts:2735-2741`) exists to fail a
+`gateStale` (`packages/parity/lib/api-compare/extra-surface.ts:3510-3516`) exists to fail a
 run on a `@noRailsEquivalent` tag whose name "no longer flags as extra
 surface" — a receipt that suppresses nothing is debt masquerading as a
 decision. It cannot see a whole class of them.
@@ -69,9 +69,13 @@ Two follow-on decisions belong in the story:
 
 - [ ] A `@noRailsEquivalent` tag on an exported CONSTANT_CASE const, and on a
       data-only exported object literal, is reported as STALE.
-- [ ] A regression test in `scripts/api-compare/extra-surface.test.ts` covers
+- [ ] A regression test in `packages/parity/test/api-compare/extra-surface.test.ts` covers
       both shapes and fails on baseline.
 - [ ] Any existing instances the new check surfaces are removed, not
       allowlisted.
 - [ ] `pnpm parity:api:extra:gate` and the `Rails API/Test Comparison` CI job
       stay green.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. `ADAPTER_ARG_FAMILIES` is gone, but the gap is not: `extract-ts-api.ts:1466` still skips a CONSTANT_CASE declaration before reading its tag, and `extractFileConstantReceipts` (`:7110`) reads the tag only when the value is a literal. A tag on a CONSTANT_CASE object literal is never judged.

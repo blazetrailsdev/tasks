@@ -37,12 +37,12 @@ Remaining rows (`eslint.config.mjs`, the block whose rule is
 `scripts/test-compare/output/**` is the one PERMANENT row and stays.
 
 These trees are the ones whose comments are most likely to be load-bearing:
-`eslint/no-freeform-comments.mjs` documents the keep-set the rule enforces,
+`packages/parity/eslint/no-freeform-comments.mjs` documents the keep-set the rule enforces,
 `eslint.config.mjs` documents each ratchet's only-shrink contract, and
 `scripts/**` carries the gate contracts. Sweeping them is a judgement call per
 file, not a mechanical `--fix`, which is why the packages went first.
 
-`eslint/no-freeform-comments-scope.mjs`'s `sweptFilesInsideUnsweptTrees` is
+`packages/parity/eslint/no-freeform-comments-scope.mjs`'s `sweptFilesInsideUnsweptTrees` is
 down to 65 entries, all under these rows; it empties when the last row goes.
 
 ## Acceptance criteria
@@ -54,3 +54,7 @@ down to 65 entries, all under these rows; it empties when the last row goes.
       named in the PR body with what reads it.
 - [ ] `sweptFilesInsideUnsweptTrees` shrinks with its rows.
 - [ ] `pnpm lint` clean; no new eslint-disable.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. The rows are still there (`eslint.config.mjs`, the `no-freeform-comments` `ignores` block), with `packages/parity/**` added. CLAUDE.md now gives these trees their own rule, "comment only context the code cannot show, never to narrate a line", which reads as if the exclusion is meant to stay. The operator decides which holds.

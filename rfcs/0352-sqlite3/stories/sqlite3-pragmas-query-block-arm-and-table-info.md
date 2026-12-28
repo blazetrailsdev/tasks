@@ -22,7 +22,7 @@ closed-reason: null
 trails#7996 ported the Pragmas getters, the per-pragma readers and the
 `&block` arm of `get_query_pragma` / `Database#execute` into
 `packages/activerecord/src/sqlite/pragmas.ts` and the four bindings under
-`src/sqlite/`. One part of `vendor/sqlite3/lib/sqlite3/pragmas.rb` is still
+`src/sqlite/`. One part of `vendor/sqlite3/v2.9.4/lib/sqlite3/pragmas.rb` is still
 missing:
 
 - **`table_info` (`:525-556`)**, with its private helpers `version_compare`
@@ -37,3 +37,7 @@ missing:
 
 - [ ] `tableInfo`, `versionCompare` and `tweakDefault` are ported into `sqlite/pragmas.ts` with gem names and bodies, including the block arm.
 - [ ] `SQLite3.libversion` is available to `tableInfo` without a trails-only query standing in for it.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. `tableInfo`, `versionCompare` and `tweakDefault` are ported (trails#10694), now in `packages/sqlite3/lib`. What is left is the version read: the engine's `libversion()` runs `select sqlite_version()` (`packages/sqlite3/lib/engine/better-sqlite3.ts:222`, `bun-sqlite.ts:251`, `node-sqlite.ts:255`), because no binding exports `sqlite3_libversion`. The operator decides whether that query is accepted as permanent.

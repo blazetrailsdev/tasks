@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`maybe_record_hash_const_update` (`scripts/api-compare/extract-ruby-api.rb`,
+`maybe_record_hash_const_update` (`packages/parity/lib/api-compare/extract-ruby-api.rb`,
 added by PR #7351 for RFC 0126) records the keys a Hash constant gains through
 `CONST.update(...)` / `CONST.merge!(...)`, so a faithful TS port of such a key
 has a Ruby key to be credited against. It reads its argument list off
@@ -34,7 +34,7 @@ PARSING.update "double" => PARSING["float"]
 ```
 
 records nothing, while its parenthesised twin
-(`vendor/rails/activesupport/lib/active_support/xml_mini.rb:90-93`) records
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/xml_mini.rb:89-92`) records
 both keys.
 
 Latent today — the live instance in `xml_mini.rb:90-93` is parenthesised, and
@@ -60,10 +60,14 @@ Do NOT widen this to every `x.update(...)` call site.
 
 - A paren-less `PARSING.update "double" => PARSING["float"]` on a Hash constant
   the file assigns records `double` — unit test in
-  `scripts/api-compare/extract-ruby-api.test.ts` beside the three added by
+  `packages/parity/test/api-compare/extract-ruby-api.test.ts` beside the three added by
   #7351.
 - A paren-less `update` on a constant that is not a recorded Hash constant of
   that file records nothing — unit test.
 - A computed key in the paren-less form is skipped while its literal siblings
   are recorded — unit test.
 - No package's `pnpm parity:api:extra` novel count rises.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still reproduces: the extractor records `"par"` from `PARSING.update("par" => 2)` and nothing from `PARSING.update "double" => 1`.

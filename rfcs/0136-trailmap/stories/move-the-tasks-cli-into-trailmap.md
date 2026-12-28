@@ -52,3 +52,7 @@ either:
 - `tasks` works identically from a trails worktree, the tasks checkout, and an
   unrelated directory.
 - A clear error names the app when it is unreachable.
+
+## Re-checked 2026-12-27
+
+RFC 0393 has done the ringo row of the table: ringo reaches tasks over HTTP through trailmap and shells out to no tasks CLI. Three call sites are left.

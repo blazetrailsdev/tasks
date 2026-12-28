@@ -20,11 +20,11 @@ closed-reason: null
 ## Context
 
 trails#7716 added a private `#scheduled` field to `FutureResult`
-(`packages/activerecord/src/future-result.ts:140,184,223`). `executeOrSkip`
+(`packages/activerecord/lib/future-result.ts:138,187,232`). `executeOrSkip`
 stores its in-flight `session.synchronize` promise there, and `executeOrWait`
 awaits it before checking `#executing`. The field stands in for the
 `Thread.pass` in `schedule_query`
-(`activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:696-698`):
+(`activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:885-887`):
 without it, a fresh-lease checkout lets the foreground `result()` claim the
 query first, and `LoadAsyncTest > notification forwarding` gets
 `payload.async == false`.

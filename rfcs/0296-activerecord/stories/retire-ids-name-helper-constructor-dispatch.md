@@ -21,9 +21,9 @@ closed-reason: null
 
 ## Context
 
-trails#7797 added `idsName(name)` in `packages/activerecord/src/associations/builder/collection-association.ts` with a `@noRailsEquivalent PERMANENT` receipt. It exists only because `base.ts` `_collectionIdsKeyOwner` / `_extractAssociationAttrs` sort constructor attribute keys ahead of time, to defer `xIds` keys past `super()`.
+trails#7797 added `idsName(name)` in `packages/activerecord/lib/associations/builder/collection-association.ts` with a `@noRailsEquivalent PERMANENT` receipt. It exists only because `base.ts` `_collectionIdsKeyOwner` / `_extractAssociationAttrs` sort constructor attribute keys ahead of time, to defer `xIds` keys past `super()`.
 
-Rails builds the name inline in each generated method (`vendor/rails/activerecord/lib/active_record/associations/builder/collection_association.rb:60-76`), and the constructor dispatches each key with `public_send("#{k}=")` (`activemodel/lib/active_model/attribute_assignment.rb`), so nothing consumes the name outside the builder.
+Rails builds the name inline in each generated method (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/builder/collection_association.rb:60-80`), and the constructor dispatches each key with `public_send("#{k}=")` (`activemodel/lib/active_model/attribute_assignment.rb`), so nothing consumes the name outside the builder.
 
 ## Converged shape
 

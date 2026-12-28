@@ -23,6 +23,13 @@ trailmap#25 established the shared-SQLite write protocol (`docs/write-protocol.m
 
 The first phase-B migration story that gives ringo a table must not land before this, or a trailmap redeploy (or a migration holding the write lock) can drop a webhook event.
 
+## What is left
+
+The mechanism is written: `webhook/taskswrite.go` in btwhooks (`0eeb2e1`) has the retry, the backoff and
+the acknowledge-after-commit path, and trailmap vendors it. Nothing calls it yet. Wire `tasksWriteDSN` and
+the acknowledge-after-commit path into the webhook handler with ringo's first table, `pr_states`, which
+`config/write-protocol.ts` already gives to `ringo`.
+
 ## Acceptance criteria
 
 - ringo acknowledges a webhook delivery only after its row is committed, so GitHub redelivers anything unacknowledged.

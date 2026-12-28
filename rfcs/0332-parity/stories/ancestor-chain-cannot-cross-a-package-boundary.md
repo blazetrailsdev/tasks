@@ -21,7 +21,7 @@ closed-reason: null
 Surfaced in PR #7395 (RFC 0126) while wiring `packageOf` through
 `resolveEntityByDeclaringFile`.
 
-`ancestorChain` (`scripts/api-compare/compare.ts:4708-4715`) walks a TS class's
+`ancestorChain` (`packages/parity/lib/api-compare/compare.ts:7464-7471`) walks a TS class's
 `superclass` chain to compare it against the Rails ancestor chain, resolving
 each step through `resolveAncestor` (`:4705-4706`):
 
@@ -71,3 +71,7 @@ so the key likely needs the package too.
       over two packages declaring the same `file` + short name.
 - [ ] Report the per-package `inheritance: N/M` delta; a RISE is the expected
       shape, and each newly matched chain is spot-checked against `vendor/rails`.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still as described: `resolveAncestor` gets the current package's classes only (`packages/parity/lib/api-compare/compare.ts:7461-7462`).

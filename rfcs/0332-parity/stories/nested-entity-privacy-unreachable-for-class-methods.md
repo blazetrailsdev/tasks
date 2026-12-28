@@ -24,7 +24,7 @@ private member survives a sibling entity publishing the same name in the same
 `.rb`. That is what let `LoaderRecords#loadRecords` / `#loaderQuery` carry
 `@internal` while `Association`'s public `#load_records` (`:197`) / `#loader_query`
 (`:165`) stayed untagged
-(`vendor/rails/activerecord/lib/active_record/associations/preloader/association.rb:76,:91`,
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/preloader/association.rb:76,:91`,
 under the `private` at `:75`).
 
 It covers the INSTANCE halves only. `build-rails-privates-manifest.ts` populates
@@ -65,5 +65,9 @@ there is none and close this, which is a legitimate outcome).
   so `ActiveModel::Attributes`' static `attribute` stays untagged
   (`attributes.rb:59` public vs `:161` private). Assert it as a rule-test case.
 - `pnpm lint` and CI's
-  `eslint --no-inline-config --config eslint/rails-private-jsdoc.config.mjs packages`
+  `eslint --no-inline-config --config packages/parity/eslint/rails-private-jsdoc.config.mjs packages`
   stay clean; `pnpm parity:api:extra:gate` stays green.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. The first criterion is met: instances exist. `ActionMailer::Preview` makes `preview_paths` and `show_previews` private inside `class << self` (`actionmailer/lib/action_mailer/preview.rb:120-133`), while `ActionMailer::Previews` in the same file publishes both through `mattr_accessor` (`:14,22`). `Rack::Cache::EntityStore::Disk.resolve` is protected where its sibling stores publish `resolve` (`entity_store.rb`). The two Preview ports are TS `private static` (`packages/actionmailer/lib/preview.ts:134,139`), so they are hidden without an `@internal` tag; the gap shows only for a member that needs the tag.

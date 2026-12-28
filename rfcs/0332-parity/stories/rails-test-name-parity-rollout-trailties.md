@@ -42,3 +42,7 @@ burns down.
   `pnpm parity:test:names:tighten` — never widening it.
 - No test renamed; `pnpm parity:test` percentages unchanged.
 - Split across as many PRs as the 700 LOC ceiling needs.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. `trailties` is still not enrolled. `actionview` and `globalid` have joined since. The mark is now `packages/parity/eslint/rails-test-name-parity-mark.json`, and the CI registration is the `test-names` gate in `.github/workflows/ci.yml:2759`. The test count is from 2026-08-28; seed the mark from a fresh run.

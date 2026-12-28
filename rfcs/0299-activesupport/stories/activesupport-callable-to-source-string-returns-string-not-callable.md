@@ -19,35 +19,25 @@ closed-reason: null
 
 ## Context
 
-Surfaced by trails#7998. Rails' `_callable_to_source_string`
-(`vendor/rails/activesupport/lib/active_support/testing/assertions.rb:329-358`)
-returns the source only for a `{ … }` Proc body that is single-line and takes
-no arguments, and otherwise returns the **callable itself**, which the rich
-message's `"`#{code_string}`"` interpolation renders through `to_s`.
+Rails' `_callable_to_source_string` (`activesupport/lib/active_support/testing/assertions.rb`) returns
+the source only for a `{ … }` Proc body that is single-line and takes no arguments. Otherwise it returns
+the **callable itself**, which the message's `#{code_string}` renders through `to_s`.
 
-trails' `_callableToSourceString`
-(`packages/activesupport/src/testing/assertions.ts`) diverges twice:
+trails' `_callableToSourceString` (`packages/activesupport/lib/testing/assertions.ts:684-702`) differs
+twice:
 
-- it returns `rbAnyToS(callable)` — a String — where Rails returns the callable,
-  because the interpolation sites use a JS template literal and JS `String(fn)`
-  is the function source, not `Proc#to_s`;
-- it strips a leading `return` keyword and a trailing `;` from a brace body, an arm
-  Rails does not have.
+- it returns `rbAnyToS(callable)`, a String, where Rails returns the callable;
+- it strips a leading `return` and a trailing `;` from a brace body, an arm Rails does not have.
 
-The parked-then-unparked test `assert no changes message with not real callable`
-(`test_case_test.rb:470-481`) ports Ruby's `check = Object.new; def check.call`
-as a plain object literal, which ruby-compat reads as a Hash.
-
-## Converged shape
-
-- `_callableToSourceString` returns `callable` on every non-source arm, and the
-  interpolation sites in `assertDifference` / `assertChanges` /
-  `assertNoChanges` render `codeString` through `rbObjAsString`, once
-  `rbObjAsString` has a Proc arm (see `rb-obj-as-string-has-no-proc-arm`).
-- Drop the `return` / `;` stripping, or tie it to a documented TS-only spelling
-  of Ruby's `{ expr }` body.
+This waited for `rb-obj-as-string-has-no-proc-arm`. That story was closed on 2026-12-18 as worked
+around through `rbAnyToS`, so nothing is left to wait for: the interpolation sites can apply `rbAnyToS`
+to a returned function themselves.
 
 ## Acceptance criteria
 
-- [ ] Body mirrors `assertions.rb:329-358` arm for arm.
-- [ ] The `test_case_test.rb` message tests stay green with unchanged bodies.
+- [ ] `_callableToSourceString` returns `callable` on every arm where Rails does, and the interpolation
+      sites in `assertDifference`, `assertChanges` and `assertNoChanges` render it as Ruby's `to_s`
+      would.
+- [ ] The `return` / `;` stripping is gone, or tied to a documented trails spelling of `{ expr }`.
+- [ ] The message tests ported from `activesupport/test/test_case_test.rb` stay green with unchanged
+      bodies.

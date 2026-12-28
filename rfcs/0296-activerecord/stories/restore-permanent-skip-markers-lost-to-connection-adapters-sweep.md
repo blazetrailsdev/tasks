@@ -18,48 +18,20 @@ closed-reason: null
 
 ## Context
 
-PR #7186 taught `blazetrails/no-freeform-comments` to treat `PERMANENT-SKIP:`
-and `BLOCKED:` as tool directives (`DIRECTIVE_RE` in
-`eslint/no-freeform-comments.mjs`), because
-`scripts/test-compare/normalize-skips.ts:1111` string-matches both inside a skip
-call's body to decide the skip is already annotated. Stripping one makes the
-skip look unannotated, so the next `normalize-skips.ts` run staples a fresh
-auto-categorized annotation onto it — re-adding prose the sweep removed, and
-less specific than what was there.
+`bff5f2169` (trails#7183) stripped `PERMANENT-SKIP:` markers from the connection-adapters tests before
+`blazetrails/no-freeform-comments` learned to keep them. Five are still missing, on the fork tests at
+the end of `packages/activerecord/test/cases/connection-adapters/connection-handler.test.ts:433-441`:
+"connection pool per pid", "forked child doesnt mangle parent connection", "forked child recovers from
+disconnected parent", "retrieve connection pool copies schema cache from ancestor pool" and "pool from
+any process for uses most recent spec". Each is a bare `it.skip(..., () => {})`, so
+`packages/parity/lib/test-compare/normalize-skips.ts` reads it as unannotated and would write a guessed
+annotation on it.
 
-That guard landed one PR too late. The immediately preceding merge,
-`bff5f2169` (#7183, "strip freeform comments from connection-adapters top-level
-tests", RFC 0119), swept the same tree while the guard did not yet exist and
-deleted **7 markers**, which are gone from `origin/main` today:
-
-- `connection-adapters/connection-handler.test.ts` — 5
-  (`PERMANENT-SKIP: Ruby-only (see scripts/api-compare/unported-files.ts) — fork`
-  ×5)
-- `connection-adapters/connection-handlers-multi-db.test.ts` — 1
-  (`PERMANENT-SKIP: Ruby-only — relies on real OS threads + Concurrent::CountDownLatch`)
-- `connection-adapters/standalone-connection.test.ts` — 1
-  (``PERMANENT-SKIP: Rails' `select_all("SELECT 1", async: true)` returns a ...``)
-
-Recover the exact original text with
-`git show bff5f2169 -- 'packages/activerecord/src/connection-adapters/*.test.ts' | grep -E '^-.*(PERMANENT-SKIP:|BLOCKED:)'`
-and the surrounding context from `git show bff5f2169^:<path>`.
-
-This is a pure restoration: the rule change that prevents a recurrence is
-already on main, so re-adding the markers is now lint-stable — verify with
-`npx eslint packages/activerecord/src/connection-adapters/`, which must stay
-clean and be a no-op under `--fix`.
-
-Check the same way whether any other already-swept tree lost a marker, since
-the broad `no-freeform-comments` block ignores `**/*.test.ts` but the
-connection-adapters block does not:
-`git log -S'PERMANENT-SKIP:' --pickaxe-regex origin/main -- 'packages/**/*.test.ts'`.
+The other two lost markers no longer matter: the tests in `connection-handlers-multi-db.test.ts` and
+`standalone-connection.test.ts` are not skipped any more.
 
 ## Acceptance criteria
 
-- [ ] The 7 markers deleted by `bff5f2169` are restored verbatim, reason text
-      included, on the skip calls they annotated.
-- [ ] Any further markers found lost to an earlier sweep are restored too, or
-      the search is recorded as finding none.
-- [ ] `npx eslint packages/activerecord/src/connection-adapters/` is clean and a
-      second `--fix` run is a no-op.
-- [ ] The touched test files run green; no test name changed.
+- [ ] Each of the five skips carries `// PERMANENT-SKIP: Ruby-only — fork`, the text `bff5f2169`
+      removed without its path to `unported-files.ts`, which has moved.
+- [ ] `pnpm exec eslint --fix` on the file is a no-op afterwards, and no test name changed.

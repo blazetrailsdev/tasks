@@ -21,7 +21,7 @@ closed-reason: null
 
 No Rails counterpart; this is the api-compare stale-build guard. Split out of
 `build-freshness-guard-fail-closed-oracle` (trails#8035). That PR pinned the
-`tsc --build --dry` run in `scripts/api-compare/build-freshness.ts` `staleBuilds`
+`tsc --build --dry` run in `packages/parity/lib/api-compare/build-freshness.ts` `staleBuilds`
 to `--locale en` and made it fail closed: every built project has to get one of
 the three verdicts (would build / would update timestamps / is up to date), or
 the guard throws.
@@ -39,5 +39,5 @@ solution builder or up-to-date API (RFC 0125 § "What it does not close:
       up-to-date API, move `staleBuilds` onto it in process, with no `execFile`.
 - [ ] Bring back per-status reasons in `StaleBuild.status` and in
       `staleBuildMessage`.
-- [ ] `scripts/api-compare/build-freshness.test.ts` still builds real projects.
+- [ ] `packages/parity/test/api-compare/build-freshness.test.ts` still builds real projects.
       No stubbed oracle for the up-to-date cases.

@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-Surfaced in review of trails#8087, which added ruby-compat's `sort` (Ruby `Array#sort`, `vendor/ruby/array.c:3473` / `sort_2` `:3301`) over `cmp`.
+Surfaced in review of trails#8087, which added ruby-compat's `sort` (Ruby `Array#sort`, `vendor/ruby/v3.3.11/array.c:3473` / `sort_2` `:3301`) over `cmp`.
 
-`cmp` (`packages/ruby-compat/lib/comparable.ts:79`) is Ruby's `a <=> b`. It dispatches to the receiver's own `<=>` only when that is spelled `compareTo` (`isComparable`) or `cmp` (`isCmpSpelling`). The repo's settled spelling for a ported `<=>` is `compare`: `ActiveRecord::Core#<=>` (`activerecord/lib/active_record/core.rb:665`) is `compare` in `packages/activerecord/lib/core.ts:169`. `cmp` never reaches it, so it falls through to `rb_obj_cmp` (`rbEqual(a, b) ? 0 : null`).
+`cmp` (`packages/ruby-compat/lib/comparable.ts`) is Ruby's `a <=> b`. It dispatches to the receiver's own `<=>` only when that is spelled `compareTo` (`isComparable`) or `cmp` (`isCmpSpelling`). The repo's settled spelling for a ported `<=>` is `compare`: `ActiveRecord::Core#<=>` (`activerecord/lib/active_record/core.rb:666`) is `compare` in `packages/activerecord/lib/core.ts`. `cmp` never reaches it, so it falls through to `rb_obj_cmp` (`rbEqual(a, b) ? 0 : null`).
 
 Consequence: `sort([topic2, topic1])` for two unequal records of the same class raises `ArgumentError: comparison of Topic with Topic failed`. In Ruby, `base_test.rb:660-664` (`test_comparison_with_same_class`, not yet ported through `sort`) gets `[topic_1, topic_2]`, ordered by id.
 
@@ -29,7 +29,7 @@ Consequence: `sort([topic2, topic1])` for two unequal records of the same class 
 Checked against trails `5cb66df290` on 2026-12-14.
 
 - `cmp` dispatches to a receiver's `compare` (`packages/ruby-compat/lib/comparable.ts`).
-- "successful comparison of like class records" is ported (`packages/activerecord/test/cases/base.test.ts:845`), but it sorts with `.sort((a, b) => a.compare(b))`, so it never reaches `cmp`.
+- "successful comparison of like class records" is ported (`packages/activerecord/test/cases/base.test.ts`), but it sorts with `.sort((a, b) => a.compare(b))`, so it never reaches `cmp`.
 
 ## Acceptance criteria
 

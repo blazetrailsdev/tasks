@@ -19,38 +19,26 @@ closed-reason: null
 
 ## Context
 
-Parked (converged body intact, `it.skip` + `BLOCKED: association-async-load-target-uses-async-executor`):
+Three tests are parked with `BLOCKED: association-async-load-target-uses-async-executor`:
 
-- `packages/activerecord/src/associations/belongs-to-associations.test.ts` — `async load belongs to`
-  (Rails `activerecord/test/cases/associations/belongs_to_associations_test.rb:1850-1872`)
-- `packages/activerecord/src/associations/has-one-associations.test.ts` — `async load has one`
-  (Rails `activerecord/test/cases/associations/has_one_associations_test.rb:979-1001`)
+- `async load belongs to`
+  (`packages/activerecord/test/cases/associations/belongs-to-associations.test.ts:2396`)
+- `async load has one` (`has-one-associations.test.ts:1297`)
+- the skip at `has-many-associations.test.ts:3927`
 
-Rails calls `association.async_load_target`, then `wait_for_async_query`, then
-subscribes to `sql.active_record` around the reader and asserts
-`events.size == 1` and `events.first.payload[:async] == true` — i.e. the load
-was scheduled on the async executor and its (already-run) event is published
-when the reader first consumes the `FutureResult`.
+Rails calls `association.async_load_target`, then `wait_for_async_query`, then subscribes to
+`sql.active_record` around the reader. It asserts one event with `payload[:async] == true`: the load ran
+on the async executor and its event is published when the reader first consumes the `FutureResult`.
 
-trails' `Association#asyncLoadTarget` (`packages/activerecord/src/associations/association.ts:296`)
-just awaits `loadTarget()` and sets `_loadedViaAsync`. No query is scheduled
-through the async executor, so no `async: true` event is published when the
-reader is read afterwards (the reader reads the already-loaded target and emits
-no event at all → `events.length` is 0). Also no `waitForAsyncQuery` test
-helper exists (Rails `activerecord/test/cases/test_case.rb` `wait_for_async_query`);
-the parked bodies omit that call.
-
-Rails: `association.rb` `async_load_target` → `find_target(async: true)`;
-`Relation#load_async` / `FutureResult`.
-
-Not investigated beyond reading `asyncLoadTarget`.
+Two parts have landed. `asyncLoadTarget` calls `_findTarget({ async: true })`
+(`packages/activerecord/lib/associations/association.ts:245-252`), and the `waitForAsyncQuery` helper
+exists (`packages/activerecord/test/cases/helper.ts`). It still awaits the result, so the event is
+published before the reader is read. No decision or story is in the way; the next step is an attempt.
 
 ## Acceptance criteria
 
-- `Association#asyncLoadTarget` mirrors Rails' `async_load_target` (find_target with async), publishing an `async: true` `sql.active_record` event when consumed.
-- A `waitForAsyncQuery` test helper mirrors Rails' `wait_for_async_query`, and the parked bodies call it.
-- Both parked tests un-skipped (keep the `unless in_memory_db?` gate as `it.skipIf(inMemoryDb())`) and green.
-
-## Re-checked 2026-12-14
-
-No decision or story is in the way; the next step is an attempt. Try to publish the buffered `sql.active_record` event when the association reader is read, with `payload[:async] == true` (`belongs_to_associations_test.rb:1851-1872`), for example by not consuming the `FutureResult` until then. If that fails, record what was tried here and ask the owner to ratify the limit.
+- The buffered `sql.active_record` event is published when the association reader is read, with
+  `payload[:async] == true`, for example by not consuming the `FutureResult` until then.
+- The parked tests call `waitForAsyncQuery`, are no longer skipped (the `unless in_memory_db?` gate
+  stays as `it.skipIf(inMemoryDb())`) and are green.
+- If the attempt fails, what was tried is recorded here for the operator to rule on.
