@@ -22,6 +22,7 @@ packages:
   - rails-email-validator
   - "omniauth-github"
   - "omniauth-google-oauth2"
+  - "omniauth-facebook"
 clusters:
   - letter-opener
   - playground-runtime
