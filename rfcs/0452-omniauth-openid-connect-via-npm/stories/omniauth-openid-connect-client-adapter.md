@@ -1,6 +1,6 @@
 ---
 title: "Discovery, WebFinger, token and user-info requests over oauth4webapi"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0452-omniauth-openid-connect-via-npm"
 cluster: oidc-adapter

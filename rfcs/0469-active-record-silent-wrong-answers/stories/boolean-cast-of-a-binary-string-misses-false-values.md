@@ -1,6 +1,6 @@
 ---
 title: "Type::Boolean matches a binary String against FALSE_VALUES"
-status: ready
+status: in-progress
 updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11976
+claim: "2026-12-28T13:38:58Z"
+assignee: "boolean-cast-of-a-binary-string-misses-false-values"
 blocked-by: null
 closed-reason: null
 ---

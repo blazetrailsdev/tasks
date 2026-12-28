@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: ext type 127, the unregistered-type error and fallback arms"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: ext

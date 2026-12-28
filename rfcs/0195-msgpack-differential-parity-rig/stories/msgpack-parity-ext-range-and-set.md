@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: ext types 11 and 12, Range and Set"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: ext

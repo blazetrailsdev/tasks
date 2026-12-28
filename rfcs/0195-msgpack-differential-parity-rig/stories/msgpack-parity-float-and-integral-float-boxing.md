@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: floats, negative zero, and the integral-float boxing rule"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: native

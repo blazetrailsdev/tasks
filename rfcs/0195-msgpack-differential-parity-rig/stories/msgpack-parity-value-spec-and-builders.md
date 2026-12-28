@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: the value-spec language and its TS builder"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig

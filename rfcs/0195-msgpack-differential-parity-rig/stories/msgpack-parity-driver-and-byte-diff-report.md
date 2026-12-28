@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: the driver, seeded generator and byte-diff report"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig

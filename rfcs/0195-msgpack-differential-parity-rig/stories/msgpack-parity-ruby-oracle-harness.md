@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: the Ruby oracle harness, NDJSON in and packed bytes out"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig

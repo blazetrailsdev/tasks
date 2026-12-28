@@ -1,6 +1,6 @@
 ---
 title: "Port the omniauth_openid_connect callback: the code and id_token flows, ID token verification and the auth hash"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0452-omniauth-openid-connect-via-npm"
 cluster: oidc-strategy

@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: the str and bin families, encodings and invalid UTF-8"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: native

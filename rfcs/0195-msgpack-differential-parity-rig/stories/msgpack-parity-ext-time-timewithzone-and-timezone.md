@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: ext types 7, 8 and 9, Time, TimeWithZone and TimeZone"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: ext

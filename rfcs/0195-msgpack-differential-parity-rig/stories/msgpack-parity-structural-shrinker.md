@@ -1,6 +1,6 @@
 ---
 title: "msgpack parity: structural shrinker for a failing value-spec"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0195-msgpack-differential-parity-rig"
 cluster: rig
