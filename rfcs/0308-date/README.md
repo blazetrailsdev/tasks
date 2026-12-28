@@ -9,6 +9,7 @@ packages:
   - "date"
   - "activemodel"
   - "ruby-compat"
+  - "flipper"
 clusters:
   - "packages"
 ---
