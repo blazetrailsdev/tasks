@@ -9,6 +9,7 @@ packages:
   - sidekiq
   - "connection-pool"
   - "ruby-compat"
+  - "date"
 clusters:
   - sidekiq-setup
   - sidekiq-core
