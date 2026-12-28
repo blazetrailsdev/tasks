@@ -1,7 +1,7 @@
 ---
 title: "Port the rest of test_attr.rb"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]

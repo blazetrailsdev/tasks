@@ -1,7 +1,7 @@
 ---
 title: "html4-sanitizer-serializes-nbsp-as-entity"
-status: blocked
-updated: 2026-12-05
+status: ready
+updated: 2026-12-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["html-sanitizer"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: "2026-12-05T04:36:44Z"
-assignee: "html4-sanitizer-serializes-nbsp-as-entity"
-blocked-by: "Waits on html-sanitizer-parser-concerns: trails has no Nokogiri HTML4 fragment, so the HTML4 sanitizers parse and serialize through HTML5; libxml2's literal-nbsp HTML4 serialization needs that fragment. Operator chose to block rather than add an invented serialize arm (2026-12-04)."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

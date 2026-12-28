@@ -1,7 +1,7 @@
 ---
 title: "Create @blazetrails/omniauth-openid-connect, with ID token and key set handling over @blazetrails/jwt"
-status: draft
-updated: 2026-12-27
+status: claimed
+updated: 2026-12-28
 rfc: "0452-omniauth-openid-connect-via-npm"
 cluster: oidc-adapter
 packages: ["omniauth-openid-connect"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 850
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T02:57:02Z"
+assignee: "0452-omniauth-openid-connect"
 blocked-by: null
 closed-reason: null
 ---

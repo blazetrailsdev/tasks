@@ -1,6 +1,6 @@
 ---
 title: "trailmap: package pages and parity graphs handle packages from more than one repository"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
