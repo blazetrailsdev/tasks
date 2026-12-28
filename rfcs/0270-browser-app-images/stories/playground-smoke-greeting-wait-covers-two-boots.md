@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke's greeting wait allows for two boots"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0270-browser-app-images"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
+pr: trails#11992
 claim: "2026-12-28T19:08:15Z"
 assignee: "playground-delete-file-undo-toast"
 blocked-by: null

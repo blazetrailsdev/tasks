@@ -1,6 +1,6 @@
 ---
 title: "activerecord: test-adapter.ts's three pool-configuration helpers fold into the inline pool setup Rails writes"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11993
+claim: "2026-12-28T20:37:52Z"
+assignee: "test-adapter-pool-configuration-helpers-fold-into-inline-pool-setup"
 blocked-by: null
 closed-reason: null
 ---

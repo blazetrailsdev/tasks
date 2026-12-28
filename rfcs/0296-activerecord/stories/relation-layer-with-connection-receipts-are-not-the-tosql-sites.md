@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-10-09T01:00:23Z"
 assignee: "relation-layer-with-connection-receipts-are-not-the-tosql-sites"
-blocked-by: "Owner decision: does loadAsync become async, and does FutureResult stay thenable? Two sites are left on withConnectionSync (trails 296bd62ad9, packages/activerecord/lib/relation.ts). execMainQuery (:849, :861): with async: true it hands loadAsync a FutureResult, which is PromiseLike, so an awaited withConnection would adopt it and reset would have nothing to cancel. loadAsync (:524): it returns the relation synchronously and callers read isScheduled at once. applyJoinDependency and arel have converged."
+blocked-by: "Ruled by the operator 2026-12-28: loadAsync stays synchronous and FutureResult stays thenable, and synchronous leases stay, so execMainQuery and loadAsync keep withConnectionSync. Work left: ratify both sites in packages/activerecord/CLAUDE.md and turn the execMainQuery receipt PERMANENT. Closes with with-connection-sync-is-a-lease-no-claude-md-section-ratifies."
 closed-reason: null
 ---
 

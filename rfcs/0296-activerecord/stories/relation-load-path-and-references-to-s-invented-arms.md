@@ -1,7 +1,7 @@
 ---
 title: "relation-load-path-and-references-to-s-invented-arms"
 status: blocked
-updated: 2026-10-09
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: [activerecord]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-10-09T22:39:42Z"
 assignee: "relation-load-path-and-references-to-s-invented-arms"
-blocked-by: "Owner ruling needed before code (the story's first acceptance criterion): converge loadAsync/load/execQueries/reset onto Rails' bodies (loadAsync becomes async; drops the in-flight _loadResult dedupe and the reset _loadToken), or ratify the in-flight handle and token in packages/activerecord/CLAUDE.md and receipt them @inventedArm PERMANENT."
+blocked-by: "Ruled by the operator 2026-12-28: loadAsync stays synchronous and FutureResult stays thenable, so the in-flight load handle and the reset token are permanent. Work left: ratify them in packages/activerecord/CLAUDE.md, in the section on Relation being evaluated by an async query, and receipt the arms of loadAsync, load, execQueries and reset PERMANENT. Closes with that change."
 closed-reason: null
 ---
 
