@@ -29,4 +29,5 @@ The pilot for the RFC: three gems that apps call directly, and three kinds of ty
 - Each package has a `dx-tests/*.test-d.ts` for three to five calls from its gem's README. Each call has a result assertion, and each package has at least one rejected call that Ruby rejects as well.
 - A type the tests show to be loose is fixed in the same PR, from what the vendored Ruby accepts and returns. A type left at `unknown` is one Ruby does not know.
 - No method is added or renamed, and no run-time behavior changes.
+- The three packages are removed from `parity/type-tests-pending.json` if it exists.
 - The PR body gives the cost per package: calls tested, faults found, lines changed. The RFC's waves are written from it.
