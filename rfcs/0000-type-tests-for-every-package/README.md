@@ -74,7 +74,7 @@ The second is the only one that measures quality. The others stop a package from
 
 ### What a type test covers
 
-Three to five calls in `packages/<pkg>/dx-tests/*.test-d.ts`, taken from the first examples in the gem's README. For each call:
+Three to five calls in `packages/<pkg>/dx-tests/*.test-d.ts`, taken from the first examples in the gem's README. One or two are enough for a package that apps do not call directly. For each call:
 
 - **The result type is useful.** Assert it with `expectTypeOf(…).toEqualTypeOf<…>()`. An assertion that the result is `unknown` needs a value Ruby itself does not know, such as a decoded payload.
 - **A wrong call is rejected**, with `// @ts-expect-error` and the reason.
@@ -109,7 +109,7 @@ A test that only shows valid code compiling does not meet the bar: `unknown` par
 
 ## Rollout
 
-1. **Gates.** `package-type-tests-read-the-built-declarations`, then `guard-every-package-has-a-type-test`. In any order: `package-readme-examples-type-check`, `double-cast-count-covers-every-package`, `bare-unknown-count-per-package`.
+1. **Gates.** `package-type-tests-read-the-built-declarations`, then `guard-every-package-has-a-type-test`. After the first of those, `existing-type-tests-read-the-built-declarations`. In any order: `package-readme-examples-type-check`, `double-cast-count-covers-every-package`, `bare-unknown-count-per-package`.
 2. **Pilot.** `type-tests-for-pundit-kaminari-and-jwt`. It settles the shape of a test and what one package costs, faults included.
 3. **Waves.** Written after the pilot, from its measured cost. Suggested order, by how directly an app calls the package:
    - `turbo`, `actioncable`, `activejob`, `actionmailer`, `activestorage`, `stimulus`, `jbuilder`, `activemodel`, `activesupport`
@@ -128,10 +128,10 @@ A test that only shows valid code compiling does not meet the bar: `unknown` par
 
 ## Open questions
 
-1. **Does every package need a test, or only those an app calls directly?** `raabro` and `et-orbi`, for example, are only used through `fugit`. Recommendation: every package, but one or two calls are enough for one that apps do not call.
-   Blocks: the waves, not the gates or the pilot.
-2. **Should the five existing `dx-tests` projects move to the built declarations too?** They map imports to `lib/`. Recommendation: yes, after the harness story shows what it costs in time.
-   Blocks: nothing.
+None. The operator settled both on 2026-12-28:
+
+1. **Every published package outside the tooling list gets a type test**, including one that apps never call directly, such as `raabro`. One or two calls are enough for those.
+2. **The five existing `dx-tests` projects move to the built declarations too.** `existing-type-tests-read-the-built-declarations` does it, and reports the time it adds.
 
 ## Changelog
 
