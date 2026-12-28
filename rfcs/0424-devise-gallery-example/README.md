@@ -27,6 +27,7 @@ packages:
   - "omniauth-auth0"
   - "omniauth-entra-id"
   - "omniauth-openid-connect"
+  - "omniauth-saml"
 clusters:
   - letter-opener
   - playground-runtime
