@@ -4,10 +4,20 @@ status: draft
 updated: 2026-10-18
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
-packages: []
+packages:
+  [
+    "activerecord",
+    "activemodel",
+    "actionview",
+    "activesupport",
+    "actionpack",
+    "activejob",
+    "actionmailer",
+    "devise",
+  ]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 320
 priority: null
 pr: null
 claim: null
@@ -25,7 +35,13 @@ and converged `routing/mapper.ts` (`map_match`'s `check_via`, `Resource#actions`
 (`packages/activesupport/lib/array-utils.ts:2`) is a second spelling of the same Ruby call and is still
 named in 55 `lib` files: 37 in activerecord, 5 in activemodel, 4 in actionview, 3 in
 activesupport, 2 each in actionpack and activejob, and 1 each in actionmailer and
-devise. List them with `git grep -l kernelArray -- 'packages/*/lib/*'`. Checked against trails `296bd62ad9` on 2026-12-28.
+devise. That is about 100 calls, 70 of them in activerecord. List them with
+`git grep -n kernelArray -- 'packages/*/lib/*'`; four files import it under an alias (`Array` or `array`).
+Checked against trails `296bd62ad9` on 2026-12-28.
+
+This is one mechanical rename and fits one PR under the LOC ceiling. `kernelArray` can only be
+deleted once the last caller is gone. If the PR grows past the ceiling, ship activerecord's 37
+files first and file the other seven packages, with the deletion, as a second story.
 
 ## Acceptance criteria
 

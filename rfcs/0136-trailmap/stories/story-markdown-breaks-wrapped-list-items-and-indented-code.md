@@ -5,8 +5,7 @@ updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: []
-deps:
-  - land-the-ringo-read-model-deletion
+deps: []
 deps-rfc: []
 est-loc: 120
 priority: null

@@ -47,10 +47,12 @@ trails hoisted three helpers:
   each site's Rails test first.
 - `rawTestAdapterConfiguration()` — that hash plus per-driver caps (`max: 1` on PostgreSQL,
   `connectionLimit: 1` and `flags: ["FOUND_ROWS"]` on MySQL), which Rails' `configuration_hash` does not
-  carry. 4 call sites, among them `connection-pool.test.ts`, `connection-pool.trails.test.ts`, `pooled-connections.test.ts`.
+  carry. 4 call
+  sites: `connection-pool.test.ts`, `connection-pool.trails.test.ts`, `pooled-connections.test.ts`,
+  `trailties/console-sandbox.trails.test.ts`.
 - `checkoutRawTestAdapter()` — builds a `pool: 1` pool over that hash and leases its connection. 7 call
-  sites: `migration.trails.test.ts`, `test-adapter.trails.test.ts`, `connection-adapters/statement-pool.test.ts`,
-  `connection-adapters/schema-cache.test.ts`, `validations/uniqueness-validation.trails.test.ts`.
+  sites: `migration.trails.test.ts`, `test-adapter.trails.test.ts`, `connection-adapters/statement-pool.trails.test.ts`,
+  `connection-adapters/schema-cache.trails.test.ts`, `validations/uniqueness-validation.trails.test.ts`.
 
 The driver caps are the open question: they exist so one trails adapter maps to one server connection.
 Whether the adapters need them from the test configuration, or should take them from the pool the way

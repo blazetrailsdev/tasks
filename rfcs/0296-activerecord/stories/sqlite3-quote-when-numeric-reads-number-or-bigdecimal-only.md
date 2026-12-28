@@ -26,15 +26,10 @@ as `typeof value === "number" || value instanceof BigDecimal`, so a `bigint` or 
 `Rational` takes the `else` arm and never reaches `isFinite`. ruby-compat's `isFinite`
 (`packages/ruby-compat/lib/numeric.ts`) already answers for a `bigint`; that arm has no caller.
 
-ruby-compat has no `Numeric === x` predicate. `rbFloatTypeP` and `rbIntegerTypeP` exist in
-`numeric.ts`; `Rational`, `Complex` and `BigDecimal` are separate classes.
-
-## Converged so far
-
+ruby-compat's `Numeric === x` is `rbObjIsKindOf(x, rbCNumeric)`. It is true for a number, a
+bigint and a `BigDecimal`, and `Rational` and `Complex` extend `rbCNumeric`. `quote` does not
+use it yet (`packages/activerecord/lib/connection-adapters/sqlite3/quoting.ts:30`).
 Checked against trails `296bd62ad9` on 2026-12-28.
-
-- `rbObjIsKindOf(x, rbCNumeric)` is true for a number, a bigint and a `BigDecimal`, and `Rational` and `Complex` extend `rbCNumeric`.
-- sqlite3's `quote` still tests `typeof value === "number" || value instanceof BigDecimal` (`packages/activerecord/lib/connection-adapters/sqlite3/quoting.ts:30`).
 
 ## Acceptance criteria
 

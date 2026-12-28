@@ -4,7 +4,7 @@ status: draft
 updated: 2026-10-10
 rfc: "0332-parity"
 cluster: null
-packages: [scripts]
+packages: ["parity"]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -28,7 +28,7 @@ is invisible to `pnpm parity:api:pins`.
 `vendor/rails/v8.1.4.1/activerecord/lib/active_record/migration/compatibility.rb` is the worst case
 (found on trails#8756): `add_column` is defined at `:124` (V7_0), `:201` (V6_1) and `:406` (V5_0),
 and the one pin (`1f8f45959c0c57ee`) is the V7_0 body. Likewise `change_column` x3, `create_table` x3,
-`add_reference` x4, `column` x4, `references` x3, `change` x2, `timestamps` x2, `add_timestamps` x2,
+`add_reference` x4, `column` x4, `references` x4, `change` x2, `timestamps` x2, `add_timestamps` x2,
 `raise_on_if_exist_options` x6, `compatible_table_definition` x7. The file has 35 pins for 65 defs in
 Rails 8.1.4.1.
 
