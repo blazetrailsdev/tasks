@@ -2,7 +2,7 @@
 title: "vi.mock does not reach modules the booted app has loaded"
 status: draft
 updated: 2026-11-24
-rfc: "0357-trailties"
+rfc: "0470-app-testing"
 cluster: null
 packages: ["trailties"]
 deps: []

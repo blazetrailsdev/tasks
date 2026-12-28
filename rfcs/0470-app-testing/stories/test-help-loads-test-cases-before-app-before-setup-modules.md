@@ -2,7 +2,7 @@
 title: "test-help-loads-test-cases-before-app-before-setup-modules"
 status: draft
 updated: 2026-12-13
-rfc: "0357-trailties"
+rfc: "0470-app-testing"
 cluster: null
 packages: ["trailties"]
 deps: []

@@ -2,7 +2,7 @@
 title: "not-to-be-empty-passes-on-a-missing-value"
 status: draft
 updated: 2026-12-27
-rfc: "0365-vitest-matchers"
+rfc: "0470-app-testing"
 cluster: null
 packages: []
 deps: []

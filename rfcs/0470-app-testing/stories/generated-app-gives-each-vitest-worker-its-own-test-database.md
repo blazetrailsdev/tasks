@@ -2,7 +2,7 @@
 title: "generated-app-gives-each-vitest-worker-its-own-test-database"
 status: draft
 updated: 2026-12-14
-rfc: "0357-trailties"
+rfc: "0470-app-testing"
 cluster: null
 packages: []
 deps: []

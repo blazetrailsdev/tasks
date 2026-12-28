@@ -2,7 +2,7 @@
 title: "toBeEmpty passes on any relation, because isEmpty answers a promise"
 status: draft
 updated: 2026-12-14
-rfc: "0365-vitest-matchers"
+rfc: "0470-app-testing"
 cluster: null
 packages: ["vitest-matchers"]
 deps: []

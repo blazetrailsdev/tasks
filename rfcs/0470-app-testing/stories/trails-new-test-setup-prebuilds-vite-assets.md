@@ -2,7 +2,7 @@
 title: "trails new's test setup builds Vite assets once before parallel workers"
 status: draft
 updated: 2026-11-27
-rfc: "0357-trailties"
+rfc: "0470-app-testing"
 cluster: null
 packages: ["trailties"]
 deps: []

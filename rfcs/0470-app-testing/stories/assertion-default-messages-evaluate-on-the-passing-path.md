@@ -2,7 +2,7 @@
 title: "Make assertions.ts default messages lazy so inspect never runs on a passing assertion"
 status: draft
 updated: 2026-09-05
-rfc: "0299-activesupport"
+rfc: "0470-app-testing"
 cluster: null
 packages: []
 deps: []

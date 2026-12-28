@@ -2,7 +2,7 @@
 title: "Importing @blazetrails/actionpack/testing leaves ActionController.TestCase undefined"
 status: draft
 updated: 2026-11-17
-rfc: "0291-actionpack"
+rfc: "0470-app-testing"
 cluster: null
 packages: ["actionpack"]
 deps: []
