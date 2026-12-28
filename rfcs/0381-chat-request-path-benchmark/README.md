@@ -21,7 +21,7 @@ clusters:
 Add `examples/chat`, the Campfire port from RFC 0262, as a second app trails'
 performance is measured on, beside conduit. The chat benchmark has two passes, an
 HTTP mix and an Action Cable fan-out, and compares trails with upstream Campfire
-running on the Solid stack. This RFC does not remove or alter the conduit
+running on the same cable, cache and queue backends as chat. This RFC does not remove or alter the conduit
 benchmark: its harness, workflows, gate and history stay as they are.
 
 ## Motivation

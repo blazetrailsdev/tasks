@@ -281,6 +281,9 @@ a split would land stories with nothing to verify.
 7. Chat in the playground: `chat-seed-data` and `chat-boots-in-a-playground-tab`
    in parallel; then `chat-playground-assets` and
    `playground-image-builder-boots-the-app`; then `chat-playground-example`.
+8. Redis: `chat-redis-service-on-dokku`, then `chat-cable-and-cache-on-redis`,
+   which also waits on RFC 0381's `chat-bench-harness-runs-redis`. RFC 0381's
+   `chat-bench-rails-baseline-on-redis` follows it.
 
 Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only stories can run in parallel.
 
@@ -302,7 +305,9 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
 
 1. **Server or Electron.** Campfire is multi-user chat, so a server app (rackup
    with Solid Cable on SQLite) is the faithful shape; Electron would only work
-   as one client. Recommendation: server app, `examples/campfire`.
+   as one client. Recommendation: server app, `examples/campfire`. Settled as a
+   server app; the Solid Cable part is superseded by the 2026-12-28 ruling that
+   chat uses Redis for the cable and the cache.
 2. **SQLite WAL checkpoint.** `lib/rails_ext/sqlite_wal_checkpoint.rb` starts a
    checkpoint contender in every non-test process and handles Puma and
    resque-pool forks. trails has no `fork` (CLAUDE.md, "Runtime facts Node
