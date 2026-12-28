@@ -1,7 +1,7 @@
 ---
 title: "Port the omniauth-saml strategy: sign-in, auth hash and service provider metadata"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-strategy
 packages: ["omniauth-saml"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 930
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11975
+claim: "2026-12-28T04:25:42Z"
+assignee: "omniauth-saml-sign-in-strategy"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Verify and decrypt a SAML response, and return only the bytes a signature covers"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-adapter
 packages: ["omniauth-saml"]
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 800
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11975
+claim: "2026-12-28T04:25:25Z"
+assignee: "omniauth-saml-verified-assertion"
 blocked-by: null
 closed-reason: null
 ---

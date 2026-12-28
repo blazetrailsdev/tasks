@@ -1,7 +1,7 @@
 ---
 title: "Port single logout, started by the app or by the identity provider"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-strategy
 packages: ["omniauth-saml"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 500
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11975
+claim: "2026-12-28T04:25:58Z"
+assignee: "omniauth-saml-single-logout"
 blocked-by: null
 closed-reason: null
 ---

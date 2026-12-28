@@ -1,6 +1,6 @@
 ---
 title: "Port the omniauth_openid_connect strategy's options, authorize URL, discovery and logout"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0452-omniauth-openid-connect-via-npm"
 cluster: oidc-strategy
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
+pr: trails#11974
 claim: "2026-12-28T02:57:02Z"
 assignee: "0452-omniauth-openid-connect"
 blocked-by: null

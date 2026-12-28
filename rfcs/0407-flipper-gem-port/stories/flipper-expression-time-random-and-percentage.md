@@ -1,7 +1,7 @@
 ---
 title: "flipper-expression-time-random-and-percentage"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-28
 rfc: "0407-flipper-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11973
+claim: "2026-12-28T04:04:03Z"
+assignee: "flipper-expression-time-random-and-percentage"
 blocked-by: null
 closed-reason: null
 ---

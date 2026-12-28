@@ -1,7 +1,7 @@
 ---
 title: "Check a verified SAML response as ruby-saml does: status, issuer, audience, times and subject"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-adapter
 packages: ["omniauth-saml"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 950
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11975
+claim: "2026-12-28T04:25:34Z"
+assignee: "omniauth-saml-response-validations"
 blocked-by: null
 closed-reason: null
 ---

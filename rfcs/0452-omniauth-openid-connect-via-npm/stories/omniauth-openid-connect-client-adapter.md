@@ -1,6 +1,6 @@
 ---
 title: "Discovery, WebFinger, token and user-info requests over oauth4webapi"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0452-omniauth-openid-connect-via-npm"
 cluster: oidc-adapter
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 930
 priority: null
-pr: null
+pr: trails#11974
 claim: "2026-12-28T02:57:02Z"
 assignee: "0452-omniauth-openid-connect"
 blocked-by: null
