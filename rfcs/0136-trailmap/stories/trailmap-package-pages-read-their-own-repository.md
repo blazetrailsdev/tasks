@@ -1,7 +1,7 @@
 ---
 title: "trailmap: package pages and parity graphs handle packages from more than one repository"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-28
 rfc: "0136-trailmap"
 cluster: null
 packages: [actionpack, actionview]
@@ -9,9 +9,9 @@ deps: [trailmap-stats-sync-reads-several-repositories]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#305
+claim: "2026-12-28T00:52:20Z"
+assignee: "trailmap-package-pages-read-their-own-repository"
 blocked-by: null
 closed-reason: null
 ---

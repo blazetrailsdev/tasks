@@ -29,6 +29,7 @@ related-rfcs:
   - "0136-trailmap"
   - "0262-campfire-port"
   - "0385-twitter-clone-full"
+priority: 5
 ---
 
 # RFC 0472 — Type-checking an app needs no casts

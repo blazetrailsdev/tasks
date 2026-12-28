@@ -1,7 +1,7 @@
 ---
 title: "Restate the Symbol rule in the package guides and the decision history"
-status: claimed
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling
 packages: ["ruby-compat", "msgpack", "hashie"]
@@ -9,7 +9,7 @@ deps: ["builder-colon-text-is-a-string"]
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11969
 claim: "2026-12-27T23:58:57Z"
 assignee: "data-symbol-rule-in-claude-md"
 blocked-by: null

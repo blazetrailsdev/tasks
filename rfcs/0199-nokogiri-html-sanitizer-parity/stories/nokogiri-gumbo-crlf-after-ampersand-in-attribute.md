@@ -1,7 +1,7 @@
 ---
 title: "gumbo keeps the carriage return after a bare ampersand in an attribute"
-status: in-progress
-updated: 2026-12-27
+status: done
+updated: 2026-12-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

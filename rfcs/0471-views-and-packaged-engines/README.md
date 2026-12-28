@@ -41,6 +41,7 @@ related-rfcs:
   - "0375-request-path-tail-latency-and-gc-promotion"
   - "0385-twitter-clone-full"
   - "0403-agent-dev-loop-round-2"
+priority: 5
 ---
 
 # RFC 0471 — Views and packaged engines

@@ -26,6 +26,7 @@ related-rfcs:
   - "0385-twitter-clone-full"
   - "0432-state-machines-gem-port"
   - "0466-ruby-symbols-in-data-positions"
+priority: 5
 ---
 
 # RFC 0469 — Active Record: silent wrong answers and second databases

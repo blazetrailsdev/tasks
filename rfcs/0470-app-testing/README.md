@@ -26,6 +26,7 @@ related-rfcs:
   - "0206-minitest-port-and-assertions-to-expect"
   - "0284-npm-dependency-upgrades"
   - "0403-agent-dev-loop-round-2"
+priority: 5
 ---
 
 # RFC 0470 — Testing an app

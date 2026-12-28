@@ -1,7 +1,7 @@
 ---
 title: "Re-measure nokogiri CPU share after HTML5 moved to libxml trees"
-status: in-progress
-updated: 2026-12-27
+status: done
+updated: 2026-12-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "VapidKey 'returns an encoded private key' fails when the random scalar has a leading zero byte"
-status: draft
-updated: 2026-12-18
+status: in-progress
+updated: 2026-12-28
 rfc: "0367-web-push"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11971
+claim: "2026-12-28T00:56:58Z"
+assignee: "vapid-key-private-key-length-flake"
 blocked-by: null
 closed-reason: null
 ---

@@ -27,6 +27,7 @@ related-rfcs:
   - "0385-twitter-clone-full"
   - "0394-rails-app-migration-parity"
   - "0403-agent-dev-loop-round-2"
+priority: 5
 ---
 
 # RFC 0468 — A new app works as generated

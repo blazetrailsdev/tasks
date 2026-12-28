@@ -1,7 +1,7 @@
 ---
 title: "A set accessor's body is not compared with its Ruby writer"
-status: in-progress
-updated: 2026-12-27
+status: done
+updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
