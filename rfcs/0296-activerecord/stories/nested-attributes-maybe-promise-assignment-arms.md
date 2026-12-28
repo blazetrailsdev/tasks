@@ -22,17 +22,17 @@ closed-reason: null
 ## Context
 
 Split out of `activerecord-converge-invented-control-flow-arms-root-g-p-part-2-residue`. Two
-`packages/activerecord/src/nested-attributes.ts` bodies still carry branches Rails does not have,
+`packages/activerecord/lib/nested-attributes.ts` bodies still carry branches Rails does not have,
 because `record.setAttributes(...)` answers `Promise<void> | void` and a one-to-one association read
 is a promise while the association is unloaded. Both carry
 `@inventedArm if — CONVERGEABLE nested-attributes-maybe-promise-assignment-arms`.
 
 - `assignToOrMarkForDestruction` — Rails
-  (`vendor/rails/v8.0.2/activerecord/lib/active_record/nested_attributes.rb:576-579`) is
+  (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/nested_attributes.rb:580-583`) is
   `record.assign_attributes(attributes.except(*UNASSIGNABLE_KEYS))` then
   `record.mark_for_destruction if has_destroy_flag?(attributes) && allow_destroy`. The port ends in
   `pending ? pending.then(markIfRequested) : markIfRequested()`.
-- `assignNestedAttributesForOneToOneAssociation` — Rails (`nested_attributes.rb:423-458`) reads
+- `assignNestedAttributesForOneToOneAssociation` — Rails (`nested_attributes.rb:427-462`) reads
   `existing_record = send(association_name)`. The port re-enters itself through
   `assoc.reader`'s promise when the association is unloaded, branches on
   `pending ? pending.then(...)` after `existingRecord.setAttributes(assignable)`, and on
@@ -43,7 +43,7 @@ is a promise while the association is unloaded. Both carry
 The collection twin (`assignNestedAttributesForCollectionAssociation`) chains the same
 maybe-promise through its `assignRecords` closure, and `raiseNestedAttributesRecordNotFoundBang`
 still takes the record as a parameter where Rails' is an instance method
-(`nested_attributes.rb:619-623`).
+(`nested_attributes.rb:622-626`).
 
 RFC 0087 settled `setAttributes` as the awaitable mass-assignment surface, so the convergence is in
 how these bodies consume it, not in making mass assignment synchronous.

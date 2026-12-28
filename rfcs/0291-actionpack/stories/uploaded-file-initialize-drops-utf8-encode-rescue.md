@@ -19,16 +19,16 @@ closed-reason: null
 ## Context
 
 Rails' `ActionDispatch::Http::UploadedFile#initialize`
-(`vendor/rails/v8.0.2/actionpack/lib/action_dispatch/http/upload.rb`, `def initialize(hash)`)
+(`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/http/upload.rb`, `def initialize(hash)`)
 dups `hash[:filename]` and `hash[:head]`, then `encode!(Encoding::UTF_8)` with a
 `rescue EncodingError` → `force_encoding(Encoding::UTF_8)` arm. trails'
-`packages/actionpack/src/action-dispatch/http/upload.ts` constructor assigns
+`packages/actionpack/lib/action-dispatch/http/upload.ts` constructor assigns
 both verbatim, dropping the encode/rescue calls.
 
 Effect: a multipart filename reaches `original_filename` as the binary
 one-char-per-byte string Rack produces, so `ファイル%名.txt` reads as mojibake.
 `multipart_params_parsing_test.rb:86` is dropped via an assertion receipt in
-`scripts/test-compare/assertion-receipts.ts` (trails#8914).
+`packages/actionpack/parity/assertion-receipts.ts:182-189` (trails#8914).
 
 ## Acceptance criteria
 

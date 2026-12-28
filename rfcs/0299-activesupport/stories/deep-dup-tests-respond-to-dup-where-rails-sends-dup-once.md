@@ -20,8 +20,8 @@ closed-reason: null
 ## Context
 
 Touched on trails#8712 when a String began answering `respond_to?(:dup)`. Rails' `Object#deep_dup`
-(`vendor/rails/v8.0.2/activesupport/lib/active_support/core_ext/object/deep_dup.rb:15-17`) is
-`duplicable? ? dup : self`. The fallback arm of `deepDup` (`packages/activesupport/src/hash-utils.ts`) is
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/core_ext/object/deep_dup.rb:15-17`) is
+`duplicable? ? dup : self`. The fallback arm of `deepDup` (`packages/activesupport/lib/hash-utils.ts`) is
 
 ```ts
 if (isDuplicable(obj)) {
@@ -36,10 +36,12 @@ shape sits in the `Hash` arm above it (`rbObjRespondTo(obj, "dup") ? obj.dup() :
 `deep_dup.rb:43-44` `hash = dup`). `rbFSend(obj, "dup")` should dispatch both cases itself, falling back to
 `rbObjDup` when the receiver defines no `dup`.
 
+That dispatch is owned by the dep `rbfsend-does-not-dispatch-kernel-dup-or-clone`. This story
+owns only the `hash-utils.ts` change.
+
 ## Acceptance criteria
 
-- [ ] `rbFSend(recv, "dup")` answers `rbObjDup(recv)` for a receiver with no `dup` member (MRI `rb_obj_dup`,
-      `vendor/ruby/v3.3.11/object.c`), with a ruby-compat test.
 - [ ] `deepDup`'s fallback arm is `isDuplicable(obj) ? rbFSend(obj, "dup") : obj` and its Hash arm sends `dup`
       once, with no `rbObjRespondTo(obj, "dup")` test left in `hash-utils.ts`.
-- [ ] `core-ext/object/deep-dup.test.ts` and `activemodel/src/error.trails.test.ts` pass.
+- [ ] `packages/activesupport/test/core-ext/object/deep-dup.test.ts` and
+      `packages/activemodel/test/error.trails.test.ts` pass.

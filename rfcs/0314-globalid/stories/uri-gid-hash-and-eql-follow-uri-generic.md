@@ -1,10 +1,10 @@
 ---
-title: "globalid: URI::GID defines hash and eql? as URI::Generic does"
+title: "ruby-compat: URI::Generic defines hash and eql?, so URI::GID inherits both"
 status: ready
 updated: 2026-11-16
 rfc: "0314-globalid"
 cluster: null
-packages: []
+packages: ["globalid", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 60
@@ -18,40 +18,26 @@ closed-reason: null
 
 ## Context
 
-Surfaced by trails#8823, which ported `GlobalID#hash` as Rails writes it:
-`self.class.hash | @uri.hash` (`vendor/globalid/v1.3.0/lib/global_id/global_id.rb:72-74`).
-
-`@uri` is a `URI::GID`, a `URI::Generic`, which defines all three members in
+`GID` now extends `Generic` (`packages/globalid/lib/uri/gid.ts:36`) and inherits
+its `==` as `equals` (`packages/ruby-compat/lib/uri/generic.ts:648`). `Generic`
+still lacks the two members beside it in
 `vendor/ruby/v3.3.11/lib/uri/generic.rb`:
 
-- `==` (`:1396-1402`): same class, and `normalize.component_ary` equal.
-- `hash` (`:1404-1406`): `self.component_ary.hash`.
-- `eql?` (`:1408-1412`): same class, same `parser`, and `component_ary.eql?(oth.component_ary)`.
+- `hash` (`:1404-1406`) is `self.component_ary.hash`.
+- `eql?` (`:1408-1412`) is same class, same `parser`, and
+  `component_ary.eql?(oth.component_ary)`. Unlike `==`, it does not normalize.
 
-trails' `GID` (`packages/globalid/src/uri/gid.ts:168`) has only `equals` (`:196-204`), tagged
-`@noRailsEquivalent PERMANENT`, comparing app (case-insensitively), model name, model id and params.
-It has no `hash` and no `eql`. So:
-
-- `rbHash(gid)` takes `rbHash`'s fallback arm for an object with `equals`
-  (`packages/ruby-compat/src/rb-hash.ts`, `stringHash("GID(" + String(value) + ")")`), a hash of the
-  whole URI string rather than of the component array.
-- `rbEql` / `uniq` / a ruby-compat `Hash` keyed by a `GID` have no `eql` to dispatch to.
-
-`GlobalID#hash` in `packages/globalid/src/global-id.ts` calls `rbHash(this.uri)` and inherits that
-fallback.
-
-## Converged shape
-
-- `GID#hash()` answers `rbHash` of the component array, in `URI::Generic#component_ary`'s order
-  (`generic.rb:1414-1428`).
-- `GID#eql(oth)` is `URI::Generic#eql?`: same class and component arrays `eql?`. Unlike `==` it does
-  not normalize, so two GIDs differing only in the case of the app are `==` and not `eql?`.
-- `equals` is checked against `URI::Generic#==` plus whatever `URI::GID` overrides, and its
-  `@noRailsEquivalent PERMANENT` tag is dropped if the body is that method.
+So `rbEql` of two equal GIDs is `false`, and `uniq` or a ruby-compat `Hash` keyed
+by one treats them as different. `GlobalID#hash`
+(`packages/globalid/lib/global-id.ts`) calls `rbHash(this.uri)`, which falls back
+to a hash of the URI string. Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 
-- [ ] `GID` defines `hash()` and `eql()` with the bodies above, each citing `generic.rb`.
-- [ ] Two GIDs with the same components hash alike; a `GID` and a `GlobalID` over it hash apart, as
-      `global_id_test.rb:244-248` asserts.
-- [ ] `global-id.test.ts` and `uri/gid` tests pass; `pnpm parity:api:extra:gate` stays green.
+- [ ] `Generic` defines `hash()` and `eql()` with the bodies above, citing
+      `generic.rb`, and `GID` inherits both.
+- [ ] A test pins that two GIDs with the same components are `eql?` and hash
+      alike, and that two differing only in the case of the app are `==` and not
+      `eql?`.
+- [ ] A `GID` and a `GlobalID` over it hash apart, as `global_id_test.rb:244-248`
+      asserts.

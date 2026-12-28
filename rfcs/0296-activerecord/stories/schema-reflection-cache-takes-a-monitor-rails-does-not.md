@@ -20,13 +20,13 @@ closed-reason: null
 ## Context
 
 Left by trails#8729. Rails' `SchemaReflection#cache`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/schema_cache.rb:106-108`) is
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/schema_cache.rb:106-108`) is
 
     def cache(pool)
       @cache ||= load_cache(pool) || empty_cache
     end
 
-with no lock. The port (`packages/activerecord/src/connection-adapters/schema-cache.ts`, `SchemaReflection#cache`)
+with no lock. The port (`packages/activerecord/lib/connection-adapters/schema-cache.ts`, `SchemaReflection#cache`)
 runs the same `||=` inside ruby-compat's `synchronize`, keyed on the reflection, because `loadCache` is awaited:
 a bare `||=` reads `_cache` before the await and writes after it, so two concurrent cold callers would each
 store and return a different `SchemaCache`, and the synchronous peek (`loadedCache`) would read whichever landed

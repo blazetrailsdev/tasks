@@ -30,7 +30,7 @@ DateTime.new(2016,1,1,1,2,Rational(7,2)).marshal_dump[3]      # => 500000000
 DateTime.new(2016,1,1,1,2,Rational(7,3)).marshal_dump[3]      # => (1000000000/3)
 ```
 
-trails holds `#sf` as a Rational always (`packages/date/src/date.ts`, `Date#mSf` answers
+trails holds `#sf` as a Rational always (`packages/date/lib/date.ts`, `Date#mSf` answers
 `this.#sf ?? new Rational(0, 1)`; `DateTime#mSf` answers `this.#sf`), since trails PR 6186. trails
 PR 8529 folds it at the one site that hands `sf` out raw, `Date#marshalDump`
 (`d_lite_marshal_dump`, `date_core.c:7547-7567`), with an inline
@@ -49,4 +49,4 @@ Callers that do arithmetic on `mSf()` (`minusDd`, `cmpDd`, `plus`, `amjd`, `ajd`
 - [ ] `Date#marshalDump` passes `this.mSf()` with no inline fold, and `marshalLoad` stores
       `a[3]` with no `rational(...)` wrap.
 - [ ] `DateTime#secFraction` still answers a Rational unconditionally (`ns_to_sec`, `:993-998`).
-- [ ] The `Marshal over Date` tests in `packages/date/src/date.trails.test.ts` stay green.
+- [ ] The `Marshal over Date` tests in `packages/date/test/date.trails.test.ts` stay green.

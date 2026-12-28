@@ -26,12 +26,12 @@ Split out of `singular-association-find-target-and-reader-take-rails-bodies`, wh
 promise-or-value arms in place. Both now carry `@inventedArm if — CONVERGEABLE` receipts pointing
 here.
 
-- `SingularAssociation#reader` (`packages/activerecord/src/associations/singular-association.ts`).
-  Rails (`vendor/rails/v8.0.2/activerecord/lib/active_record/associations/singular_association.rb:7-15`)
+- `SingularAssociation#reader` (`packages/activerecord/lib/associations/singular-association.ts`).
+  Rails (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/singular_association.rb:7-15`)
   is `reload` under `if !loaded? || stale_target?`, then `target`. The trails getter adds
   `if (reloaded instanceof Promise) return reloaded.then(() => this.target)`.
-- `Association#reload` (`packages/activerecord/src/associations/association.ts`). Rails
-  (`vendor/rails/v8.0.2/activerecord/lib/active_record/associations/association.rb:72-78`) is
+- `Association#reload` (`packages/activerecord/lib/associations/association.ts`). Rails
+  (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/association.rb:72-78`) is
   `load_target` then `self unless target.nil?`. The port branches on
   `loaded instanceof Promise` because `loadTarget` answers a value when `find_target?` is false and
   a promise when it queries.

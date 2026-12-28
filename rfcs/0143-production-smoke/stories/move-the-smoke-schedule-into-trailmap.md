@@ -35,6 +35,10 @@ Three parts of that are borrowed and move here:
   `record-smoke-runs-in-a-table` makes a run a row; once it has, the log and
   ringo's parser are a second read model of the same runs.
 
+trailmap now has a scheduler: Solid Queue, with a recurring schedule in
+`config/recurring.yml` that already runs the stats and tasks syncs. No smoke tier
+is in it, and the four crontab entries are still live (checked 2026-12-28).
+
 RFC 0143 calls building the scheduler proving-ground work: background jobs are
 framework surface nothing has made trails exercise (Rails'
 `activejob/lib/active_job` and a recurring-task runner). Expect trails stories

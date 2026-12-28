@@ -19,11 +19,11 @@ closed-reason: null
 ## Context
 
 Split out of `activerecord-converge-test-infra-convergeable-receipts` (800 LOC ceiling): the three
-pool-configuration helpers in `packages/activerecord/src/test-adapter.ts` are re-tagged
+pool-configuration helpers in `packages/activerecord/test/support/test-adapter.ts` are re-tagged
 `@noRailsEquivalent CONVERGEABLE` onto this story.
 
 Rails has no such helpers. The pool test builds its duplicate pool inline
-(`vendor/rails/v8.0.2/activerecord/test/cases/connection_pool_test.rb:16-30`):
+(`vendor/rails/v8.1.4.1/activerecord/test/cases/connection_pool_test.rb:19-31`):
 
 ```ruby
 config = ActiveRecord::Base.connection_pool.db_config
@@ -35,34 +35,35 @@ config = ActiveRecord::Base.connection_pool.db_config
 ```
 
 and a test that restores the suite connection calls `ActiveRecord::Base.establish_connection :arunit`
-(`vendor/rails/v8.0.2/activerecord/test/support/connection.rb:35`).
+(`vendor/rails/v8.1.4.1/activerecord/test/support/connection.rb:32`).
 
 trails hoisted three helpers:
 
 - `ambientPoolConfiguration()` — a copy of the arunit configuration hash, read at module load from
-  `testConfigurationHashes()` (`support/connection.ts`). 28 call sites in 12 files: `connection-pool.test.ts`,
-  `shard-selector.test.ts`, `shard-selector.trails.test.ts`, `transaction-isolation.test.ts`,
-  `schema-dumper.test.ts`, `test-adapter.trails.test.ts`, `adapters/sqlite3/transaction.test.ts`,
-  `connection-adapters/connection-handler.test.ts`, `connection-handler.trails.test.ts`,
-  `connection-handlers-multi-pool-config.test.ts`, `support/adapter-helper.ts`, `tasks/database-tasks.test.ts`.
-  Several are restore sites (`Base.establishConnection(ambientPoolConfiguration())` in `schema-dumper.test.ts`,
-  `tasks/database-tasks.test.ts`, `transaction-isolation.test.ts`), where `Base.connectionPool()` is not the
-  arunit pool at the time of the call, so each site needs its Rails test read first.
+  `testConfigurationHashes()` (`support/connection.ts`). 20 call sites in 10 files; list them
+  with `git grep -n "ambientPoolConfiguration(" packages/activerecord/test`.
+  Some restore the suite connection (`schema-dumper.test.ts` among them), where
+  `Base.connectionPool()` is not the arunit pool at the time of the call, so read
+  each site's Rails test first.
 - `rawTestAdapterConfiguration()` — that hash plus per-driver caps (`max: 1` on PostgreSQL,
   `connectionLimit: 1` and `flags: ["FOUND_ROWS"]` on MySQL), which Rails' `configuration_hash` does not
-  carry. 3 call sites: `connection-pool.test.ts`, `connection-pool.trails.test.ts`, `pooled-connections.test.ts`.
+  carry. 4 call
+  sites: `connection-pool.test.ts`, `connection-pool.trails.test.ts`, `pooled-connections.test.ts`,
+  `trailties/console-sandbox.trails.test.ts`.
 - `checkoutRawTestAdapter()` — builds a `pool: 1` pool over that hash and leases its connection. 7 call
-  sites: `migration.trails.test.ts`, `test-adapter.trails.test.ts`, `connection-adapters/statement-pool.test.ts`,
-  `connection-adapters/schema-cache.test.ts`, `validations/uniqueness-validation.trails.test.ts`.
+  sites: `migration.trails.test.ts`, `test-adapter.trails.test.ts`, `connection-adapters/statement-pool.trails.test.ts`,
+  `connection-adapters/schema-cache.trails.test.ts`, `validations/uniqueness-validation.trails.test.ts`.
 
 The driver caps are the open question: they exist so one trails adapter maps to one server connection.
 Whether the adapters need them from the test configuration, or should take them from the pool the way
 Rails' one-connection-per-adapter model does, decides the shape of the last two.
 
+Checked against trails `296bd62ad9` on 2026-12-28.
+
 ## Acceptance criteria
 
 - [ ] Every `ambientPoolConfiguration()` call site reads `Base.connectionPool().dbConfig.configurationHash`, or restores with `establishConnection("arunit")` where the Rails test does; the helper and its receipt are deleted.
-- [ ] `rawTestAdapterConfiguration()` and `checkoutRawTestAdapter()` are deleted with their receipts; each caller builds its pool inline as `connection_pool_test.rb:16-30` does. If the driver caps cannot go, that is filed with the specific adapter-level blocker, not re-tagged `PERMANENT`.
+- [ ] `rawTestAdapterConfiguration()` and `checkoutRawTestAdapter()` are deleted with their receipts; each caller builds its pool inline as `connection_pool_test.rb:19-31` does. If the driver caps cannot go, that is filed with the specific adapter-level blocker, not re-tagged `PERMANENT`.
 - [ ] `pnpm parity:api:extra:gate` stays rowless; the sqlite, postgres and mariadb lanes stay green.
 
 ## Verification

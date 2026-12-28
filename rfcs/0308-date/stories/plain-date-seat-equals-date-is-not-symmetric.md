@@ -1,5 +1,5 @@
 ---
-title: "ruby-compat/date: a Temporal.PlainDate seat and the Date it seats are not == in both directions, nor one Hash key"
+title: "date: a Temporal.PlainDate and the Date it seats hash apart, and Date#=== answers nil"
 status: draft
 updated: 2026-12-07
 rfc: "0308-date"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["date"]
 deps: []
 deps-rfc: []
-est-loc: 150
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -18,29 +18,20 @@ closed-reason: null
 
 ## Context
 
-Surfaced by `marshal-cannot-round-trip-rational-or-date`. A `Temporal.PlainDate` is the seat of
-`Date`: `rbObjClass` answers `rbCDate` for it (`packages/ruby-compat/src/object.ts:50`). That story
-made `Date#<=>` (`packages/date/src/date.ts`, `d_lite_cmp`,
-`vendor/ruby/v3.3.11/ext/date/date_core.c:6733-6766`) read a `Temporal.PlainDate` operand as the
-Date it seats, so `rubyDate.equals(plainDate)` is true. The other direction is not:
-`rbEqual(Temporal.PlainDate.from("2016-01-01"), new Date(2016, 1, 1))` is `false`
-(`packages/ruby-compat/src/rb-equal.ts`), where Ruby's `Date#==` is `Comparable#==` over the same
-`<=>` (`vendor/ruby/v3.3.11/compar.c:79-86`) and is symmetric between two Dates. Measured in that
-PR's probe: `Marshal.load(Marshal.dump(plainDate))` answers a `Date` with
-`loaded.equals(plainDate) === true` and `rbEqual(plainDate, loaded) === false`.
+A `Temporal.PlainDate` is the seat of `Date`
+(`packages/ruby-compat/lib/object.ts:118`). `rbEqual`, `cmp` and `rbEql` now agree
+between a `Date` and the `PlainDate` that seats it, in both directions. Two
+members still do not. Checked against trails `296bd62ad9` on 2026-12-28.
 
-`Date#===` (`caseEquals`, `d_lite_equal`, `date_core.c:6798-6820`), `Date#eql?` and `Date#hash`
-(`date_core.c:6824-6853`) take the same `k_date_p(other)` test and still answer a
-`Temporal.PlainDate` operand through `equal_gen` / as not a Date.
-
-## Converged so far
-
-Checked against trails `5cb66df290` on 2026-12-14.
-
-- `rbEqual` is `true` and `cmp` is `0` in both directions. `rbHash` of the two still differs.
+- `rbHash` of the two differs (`Date#hash`, `packages/date/lib/date.ts:5557`;
+  `vendor/ruby/v3.3.11/ext/date/date_core.c:6942`), so they are two keys of
+  one ruby-compat `Hash`.
+- `Date#===` (`caseEquals`, `date.ts:5538`; `date_core.c:6902`) answers `nil`
+  for a `Temporal.PlainDate` of the same day.
 
 ## Acceptance criteria
 
-- [ ] `Date#===`, `Date#eql?` and `Date#hash` read a `Temporal.PlainDate` operand as the Date it
-      seats, so the two are one `Hash` key (`rbHash` / `rbEql`).
-- [ ] A test pins `rbEqual` and `cmp` in both directions.
+- [ ] `rbHash` of a `Date` and of its `Temporal.PlainDate` are equal, so the two
+      are one `Hash` key.
+- [ ] `Date#===` reads a `Temporal.PlainDate` operand as the Date it seats.
+- [ ] A test pins `rbEqual`, `cmp`, `rbEql`, `rbHash` and `===`.

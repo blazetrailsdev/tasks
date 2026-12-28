@@ -16,6 +16,7 @@ packages:
   - "actionview"
   - "thor"
   - "arel"
+  - "date"
 clusters:
   - "packages"
   - "findings"

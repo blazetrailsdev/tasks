@@ -18,15 +18,15 @@ closed-reason: null
 
 ## Context
 
-`_impliedLayoutName` (`packages/actionview/src/layouts.ts:139`) returns
+`_impliedLayoutName` (`packages/actionview/lib/layouts.ts:143`) returns
 `dasherize(this.controllerPath())` since trails#8678, where Rails returns
 `controller_path` (`actionview/lib/action_view/layouts.rb:345-347`). That is an
 invented call and should carry `@inventedArm dasherize — PERMANENT`, as the
 sibling `ViewPaths::ClassMethods#localPrefixes` does.
 
 It cannot. The comparison writes no skeleton row for this declaration, so the
-tag lands in `uncomparedArmTags` (`scripts/api-compare/compare.ts:6608`,
-`uncomparedCallTags`) and `scripts/api-compare/lint-arm-throws.ts:75-89` fails
+tag lands in `uncomparedArmTags` (`packages/parity/lib/api-compare/compare.ts:7637`,
+`uncomparedCallTags`) and `packages/parity/lib/api-compare/lint-arm-throws.ts:101-115` fails
 it as stale:
 
     - actionview/layouts.ts _impliedLayoutName: dasherize (declaration not compared)
@@ -38,7 +38,7 @@ likely reason, not yet confirmed. The same result was seen in trails#8670 for
 `Tse::Generators::ScaffoldGenerator#createRootFolder` / `#copyViewFiles`.
 
 The effect is that a deviation from Rails in such a declaration can be neither
-measured nor receipted; trails#8678 records it in `CLAUDE.md` prose instead.
+measured nor receipted; trails#8678 records it in prose instead (`packages/actionpack/CLAUDE.md:97`).
 
 ## Acceptance criteria
 

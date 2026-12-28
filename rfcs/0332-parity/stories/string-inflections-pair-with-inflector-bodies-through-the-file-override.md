@@ -18,16 +18,16 @@ closed-reason: null
 
 ## Context
 
-Found in trails#8729. `RUBY_FILE_TS_OVERRIDES` (`scripts/parity/conventions.ts`) maps
+Found in trails#8729. `rubyFileTsOverrideGroups` (`packages/activesupport/parity.config.ts:165`) maps
 `activesupport:core_ext/string/inflections.rb` to `inflector.ts`, so every `String#foo` in that file is paired
 with the `Inflector.foo` body ported from `inflector/methods.rb`. Rails' `String#foo` bodies are one-line
 delegations (`ActiveSupport::Inflector.titleize(self, keep_id_suffix: keep_id_suffix)`,
-`vendor/rails/v8.0.2/activesupport/lib/active_support/core_ext/string/inflections.rb`), so the call and arm
+`vendor/rails/v8.1.4.1/activesupport/lib/active_support/core_ext/string/inflections.rb`), so the call and arm
 comparisons for those pairs measure the wrong body. trails#8729 made the skeleton writer read the file the
-`.rb` path mirrors when it holds the name's one body, which fixed `camelize` and `pluralize`
-(`packages/activesupport/src/core-ext/string/inflections.ts`). The other fifteen (`singularize`, `constantize`,
+`.rb` path mirrors when it holds the name's one body, and `core-ext` now holds `camelize`, `pluralize` and `classify`
+(`packages/activesupport/lib/core-ext/string/inflections.ts`). The other fourteen (`singularize`, `constantize`,
 `safe_constantize`, `titleize`, `underscore`, `dasherize`, `demodulize`, `deconstantize`, `parameterize`,
-`tableize`, `classify`, `humanize`, `upcase_first`, `downcase_first`, `foreign_key`) still pair with
+`tableize`, `humanize`, `upcase_first`, `downcase_first`, `foreign_key`) still pair with
 `inflector.ts`, and the mirror-file read applies to the skeleton rows only, not to the call-set or call-argument
 gates.
 

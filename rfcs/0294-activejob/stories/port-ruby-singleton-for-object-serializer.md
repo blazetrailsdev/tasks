@@ -1,5 +1,5 @@
 ---
-title: "Port Ruby Singleton and converge ObjectSerializer's hand-written instance()"
+title: "ObjectSerializer includes ruby-compat's Singleton instead of a hand-written instance()"
 status: draft
 updated: 2026-12-07
 rfc: "0294-activejob"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activejob"]
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 50
 priority: null
 pr: null
 claim: null
@@ -18,14 +18,17 @@ closed-reason: null
 
 ## Context
 
-`vendor/rails/v8.0.2/activejob/lib/active_job/serializers/object_serializer.rb:26-31` is
-`include Singleton` + `class << self; delegate :serialize?, :serialize, :deserialize, to: :instance; end`.
-ruby-compat has no port of Ruby stdlib `Singleton` (`vendor/ruby/v3.3.11/lib/singleton.rb`), so
-`packages/activejob/src/serializers/object-serializer.ts` (trails#8949) hand-writes a static
-`instance()` memo (own-property `_instance`) and three hand-written static delegators.
+`vendor/rails/v8.1.4.1/activejob/lib/active_job/serializers/object_serializer.rb:24-34` is
+`include Singleton` plus a `class << self` that delegates to `:instance`.
+ruby-compat now ports `Singleton` as an includable module
+(`packages/ruby-compat/lib/singleton.ts:39`, trails#11313), but
+`packages/activejob/lib/serializers/object-serializer.ts` still hand-writes a
+static `instance()` memo and three static delegators (`isSerialize`,
+`serialize`, `deserialize`). Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 
-- [ ] ruby-compat ports `Singleton` (`instance`, per-class memo, private `new`) as an includable module.
-- [ ] `ObjectSerializer` includes it and its class-level `isSerialize` / `serialize` / `deserialize` come from `delegate(..., { to: "instance" })` on the class, not hand-written statics.
-- [ ] The hand-written `instance()` is gone.
+- [ ] `ObjectSerializer` includes ruby-compat's `Singleton`, and the hand-written
+      `instance()` is gone.
+- [ ] Its class-level `isSerialize` / `serialize` / `deserialize` come from
+      `delegate(..., { to: "instance" })`, not hand-written statics.

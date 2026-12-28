@@ -11,6 +11,11 @@ packages:
   - "activesupport"
   - "activemodel"
   - "parity"
+  - "actionview"
+  - "actionpack"
+  - "activejob"
+  - "actionmailer"
+  - "devise"
 clusters: []
 priority: 3
 ---

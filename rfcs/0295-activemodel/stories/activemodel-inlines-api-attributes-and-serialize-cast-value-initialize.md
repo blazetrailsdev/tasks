@@ -1,5 +1,5 @@
 ---
-title: "activemodel: API, Attributes and SerializeCastValue initialize are inlined into their includers' constructors"
+title: "activemodel: parity:api pairs API#initialize with Model's constructor"
 status: draft
 updated: 2026-12-28
 rfc: "0295-activemodel"
@@ -23,12 +23,29 @@ closed-reason: null
 
 ## Context
 
-The inlining this story asked for is on main. `Model`'s constructor is `ActiveModel::API#initialize`'s body with the guarded `Attributes#initialize` segment tagged (`packages/activemodel/lib/model.ts:147-158`), which the operator ruled on 2026-11-18 (trails `CLAUDE.md`, "A module's `initialize` is inlined into the constructor"). `ValueType`'s constructor carries the `SerializeCastValue#initialize` tag (`type/value.ts:32`, trails#8894). No `defineMethod("initialize", …)` and no `@missingRailsCall assign_attributes` receipt is left, and `activemodel-api-initialize-concern-constructor` is closed.
+The inlining this story asked for is on main: `ValueType`'s constructor carries the
+`SerializeCastValue#initialize` tag (`packages/activemodel/lib/type/value.ts:31`), and
+`Model`'s constructor carries the `Attributes#initialize` tag
+(`packages/activemodel/lib/model.ts:149`), as the operator ruled on 2026-11-18 (trails
+`docs/porting/modules.md`, "A module's `initialize` is inlined into the constructor").
+Enrolling activemodel in the missing-tag arm of `parity:api:inlined` is owned by
+`inlined-from-tags-enroll-all` (`packages/activemodel/parity.config.ts:6`). Checked against trails `296bd62ad9` on 2026-12-28.
 
-Two pieces remain. activemodel is not in `MISSING_TAG_PACKAGES` (`packages/parity/lib/api-compare/lint-inlined-from.ts:56`), so a missing tag there is not gated. And `SCOPED_SKIP_GROUPS` in `parity/conventions.ts:994-1010` still skips `initialize` in `api.rb`. Its reason says the port keeps an exported `initialize` function that each including class calls, which is no longer true.
+`ActiveModel::API#initialize`
+(`vendor/rails/v8.1.4.1/activemodel/lib/active_model/api.rb:80-84`) is not measured yet:
+
+- `Model`'s constructor (`model.ts:151`) ends in its body, `assignAttributes` when
+  the attributes are not `nil`, but has no `@inlinedFrom ActiveModel::API#initialize`
+  tag. `Base` (`packages/activerecord/lib/base.ts:1198`) and actiontext's
+  `ContentAttachment` have one.
+- `SCOPED_SKIP_GROUPS` still skips `initialize` in `api.rb`
+  (`parity/conventions.ts:591-609`). Its reason says the port keeps an exported
+  `initialize` function that each including class calls, which is no longer true.
 
 ## Acceptance criteria
 
+- `Model`'s constructor carries the `@inlinedFrom ActiveModel::API#initialize` tag.
 - The `api.rb` `initialize` entry in `SCOPED_SKIP_GROUPS` is deleted.
-- `parity:api` pairs `ActiveModel::API#initialize` with the constructor that holds its body. If it does not, the fix is in the comparer or in the tags, not a new skip.
-- activemodel is added to `MISSING_TAG_PACKAGES`, and `pnpm parity:api:inlined` passes with every missing tag it reports written.
+- `parity:api` pairs `ActiveModel::API#initialize` with `Model`'s constructor. If it
+  does not, the fix is in the comparer, not a new skip.
+- `pnpm parity:api:inlined` and `pnpm parity:api:calls` are green.

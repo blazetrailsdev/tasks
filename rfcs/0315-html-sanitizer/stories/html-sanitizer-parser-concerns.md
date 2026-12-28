@@ -1,5 +1,5 @@
 ---
-title: "html-sanitizer: port the Parser/Scrubber/Serializer concerns so HTML4 and HTML5 vendors parse with their own fragment"
+title: "html-sanitizer: compose the six sanitizers from the Rails concerns, not repeated methods"
 status: draft
 updated: 2026-12-28
 rfc: "0315-html-sanitizer"
@@ -9,7 +9,7 @@ packages:
 deps:
   - nokogiri-html4-document-and-fragment
 deps-rfc: []
-est-loc: 300
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -20,27 +20,20 @@ closed-reason: null
 
 ## Context
 
-rails-html-sanitizer builds `Rails::HTML4::{Full,Link,SafeList}Sanitizer` and
-`Rails::HTML5::*` from shared concerns:
+rails-html-sanitizer composes its six sanitizers from shared concerns
+(`vendor/rails-html-sanitizer/v1.7.2/lib/rails/html/sanitizer.rb:38-420`): `HTML::Concern::ComposedSanitize`,
+`Parser::{HTML4,HTML5}`, `Scrubber::{Full,Link,SafeList}` and
+`Serializer::UTF8Encode`.
 
-- `HTML::Concern::ComposedSanitize`
-- `Scrubber::{Full,Link,SafeList}`
-- `Serializer::UTF8Encode`
-- a parser concern, `Parser::HTML4` (Loofah HTML4) or `Parser::HTML5`
-  (Loofah HTML5)
-
-The concerns live in `lib/rails/html/sanitizer.rb`.
-
-trails' sanitizers (`packages/html-sanitizer/src/full-sanitizer.ts`,
-`link-sanitizer.ts` and `safe-list-sanitizer.ts`) call the sanitize-html
-engine (`engine.ts`) directly, so there is no parser concern. trails#8933
-seated `HTML5.*` in `html5.ts` as subclasses of the HTML4 classes, so both
-vendors parse the same way.
+trails now parses each vendor with its own fragment, HTML4 through
+`Loofah.html4Fragment` and HTML5 through `Loofah.html5Fragment` (trails#11885).
+The concerns are still not modules: `packages/html-sanitizer/lib/sanitizer.ts`
+repeats `sanitize`, `parseFragment`, `scrub` and `serialize` in each of the six
+classes (`:89`, `:112`, `:145`, `:231`, `:254`, `:287`). Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 
-- The parser / scrubber / serializer concerns are ported at their Rails names.
-- The HTML4 vendor parses through a Nokogiri HTML4 fragment, and the HTML5
-  vendor through `HTML5.DocumentFragment` (`packages/nokogiri/src/html5/`).
-- The `html5.ts` subclasses are replaced by classes composed from the concerns,
-  as in Rails.
+- The composed-sanitize, parser, scrubber and serializer concerns are ported at
+  their Rails names, once each.
+- The six sanitizer classes `include()` them as Rails does and hold no copy of
+  `sanitize`, `parseFragment`, `scrub` or `serialize`.

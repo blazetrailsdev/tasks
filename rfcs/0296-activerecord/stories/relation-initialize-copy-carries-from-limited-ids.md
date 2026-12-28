@@ -19,7 +19,7 @@ closed-reason: null
 
 ## Context
 
-Rails' `Relation#initialize_copy` (`vendor/rails/v8.0.2/activerecord/lib/active_record/relation.rb`) is:
+Rails' `Relation#initialize_copy` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation.rb`) is:
 
 ```ruby
 def initialize_copy(other)
@@ -28,15 +28,15 @@ def initialize_copy(other)
 end
 ```
 
-trails#8682 added one assignment to the port (`packages/activerecord/src/relation.ts`, `initializeCopy`):
+trails#8682 added one assignment to the port (`packages/activerecord/lib/relation.ts`, `initializeCopy`):
 `this._fromLimitedIds = other._fromLimitedIds`, after `this.reset()`.
 
 `_fromLimitedIds` is a `WeakMap` from an eager-loaded, limited `from` source relation to the primary keys
 `Relation#_materializeDeferredDistinctPkPredicates` fetched for it. `QueryMethods#build_from`
-(`relation/query_methods.rb:1783-1796`) reads it so the executed SQL filters by ids, where Rails runs
-`distinct_relation_for_primary_key` in line (`relation/finder_methods.rb:473-477`).
+(`relation/query_methods.rb:1806-1819`) reads it so the executed SQL filters by ids, where Rails runs
+`distinct_relation_for_primary_key` in line (`relation/finder_methods.rb:474-478`).
 
-The carry exists because `pluck`, `ids` and the calculations (`packages/activerecord/src/relation/calculations.ts`)
+The carry exists because `pluck`, `ids` and the calculations (`packages/activerecord/lib/relation/calculations.ts`)
 drain the RECEIVER and then build the relation they run by copying it: `this.spawn()` in `pluck` and `ids`,
 `rel.spawn()` / `rel.unscope(":order")` in `executeSimpleCalculation`, `rel.except("group")` in the grouped
 calculation, and `relation.unscope(":order").buildSubquery(...)` inside `buildCountSubquery`. Every copy goes

@@ -29,13 +29,15 @@ Today a snake_case column keeps its name verbatim as the JS property
 `title?` as a quoted literal, `titleChanged` bare camel, `isSavedChangeToTitle`
 with the is-prefix, `author_nameChanged` and `isSavedChangeToAuthor_name` for a
 snake_case attribute. Rails' patterns are
-`vendor/rails/v8.0.2/activemodel/lib/active_model/attribute_methods.rb:476-493`.
+`vendor/rails/v8.1.4.1/activemodel/lib/active_model/attribute_methods.rb:476-493`.
 `attribute-method-pattern-drops-camel-joined-recasing` measured about 400 call
 sites behind any uniform rule (146 `*Changed`, 115 `*BeforeTypeCast`,
 75 `*ForDatabase`, 27 `*PreviouslyChanged`, 16 `isSavedChangeTo*` /
 `isWillSaveChangeTo*`).
 
-Not ruled on: predicate spelling. The repo rule is `isX` for a Ruby `x?`.
+Predicates are ruled on: a generated attribute predicate is `has*` (`title?` is
+`hasTitle`), a getter (`docs/porting/naming-shape.md` rule 1, 2026-10-26). No code
+on trails main names `camelizeDbColumns` yet. Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 
@@ -44,7 +46,7 @@ Not ruled on: predicate spelling. The repo rule is `isX` for a Ruby `x?`.
   generated attribute-method names, `attributes` / `serializable_hash` keys,
   and the generated model typings.
 - The design states one Ruby-name to TS-name rule for generated attribute
-  methods, including predicates, and how `method_missing` / `respond_to?` map a
+  methods, keeping `has*` for predicates, and how `method_missing` / `respond_to?` map a
   TS name back to the Rails pattern.
 - The rename is split into per-suffix stories, and
   `attribute-method-pattern-drops-camel-joined-recasing` is re-cut against it.

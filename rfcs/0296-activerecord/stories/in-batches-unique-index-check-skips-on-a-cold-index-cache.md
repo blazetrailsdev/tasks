@@ -20,13 +20,13 @@ closed-reason: null
 ## Context
 
 Left by trails#8713, which moved `in_batches`' option validation ahead of `act_on_ignored_order`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/relation/batches.rb:258-265`).
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation/batches.rb:259-265`).
 
 Rails' `ensure_valid_options_for_batching!` (`batches.rb:305-325`) reads
 `model.schema_cache.indexes(table_name)` in line and raises
 `":cursor must include a primary key or other unique column(s)"` when no unique index covers the
 cursor. In trails that lookup is an awaited query, and the blockless arm of `inBatches` returns its
-`BatchEnumerator` synchronously, so `packages/activerecord/src/relation/batches.ts` does this:
+`BatchEnumerator` synchronously, so `packages/activerecord/lib/relation/batches.ts` does this:
 
 - `ensureValidOptionsForBatchingBang` is synchronous and peeks at the index cache through
   `schemaCache().getCachedIndexes(tableName)`. On a cold cache the peek answers `undefined` and the
