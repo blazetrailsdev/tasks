@@ -1,6 +1,6 @@
 ---
 title: "The predicate-kind and returns-block gates fail on a mark above the measurement"
-status: ready
+status: claimed
 updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T14:20:17Z"
+assignee: "a-ruby-writer-that-only-assigns-is-not-paired"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Playground: a file created and edited during a restart leaves the app failing to boot on its old text"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-28
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []

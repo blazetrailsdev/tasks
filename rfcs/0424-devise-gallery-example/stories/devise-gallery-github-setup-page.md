@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a GitHub setup page over omniauth-github, and provider pages from one list"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,9 +9,9 @@ deps: ["devise-gallery-provider-setup-pages"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11979
+claim: "2026-12-28T14:36:43Z"
+assignee: "devise-gallery-github-setup-page"
 blocked-by: null
 closed-reason: null
 ---

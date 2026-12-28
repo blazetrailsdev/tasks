@@ -1,6 +1,6 @@
 ---
 title: "flipper-expression-time-random-and-percentage"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0407-flipper-gem-port"
 cluster: null

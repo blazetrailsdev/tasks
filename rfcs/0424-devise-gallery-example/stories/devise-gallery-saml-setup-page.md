@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a setup page for omniauth-saml, once RFC 0453 lands"
-status: draft
+status: ready
 updated: 2026-12-28
 rfc: "0424-devise-gallery-example"
 cluster: gallery

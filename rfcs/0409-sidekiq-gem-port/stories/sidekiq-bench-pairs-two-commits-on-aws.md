@@ -1,6 +1,6 @@
 ---
 title: "Benchmark two commits by turns on one AWS instance and fail on a slowdown"
-status: draft
+status: claimed
 updated: 2026-12-28
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T14:51:06Z"
+assignee: "sidekiq-bench-pairs-two-commits-on-aws"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Port the omniauth-saml strategy: sign-in, auth hash and service provider metadata"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-strategy

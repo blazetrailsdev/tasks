@@ -1,6 +1,6 @@
 ---
 title: "html4-sanitizer-serializes-nbsp-as-entity"
-status: claimed
+status: done
 updated: 2026-12-28
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#11977
 claim: "2026-12-28T13:58:27Z"
 assignee: "html4-sanitizer-serializes-nbsp-as-entity"
 blocked-by: null

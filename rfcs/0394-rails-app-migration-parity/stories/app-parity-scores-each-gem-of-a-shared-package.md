@@ -1,7 +1,7 @@
 ---
 title: "Score each gem by its own methods, not by the package that ports it"
-status: ready
-updated: 2026-12-27
+status: claimed
+updated: 2026-12-28
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T14:54:21Z"
+assignee: "app-migration-owner-status-follows-ancestors-in-other-files"
 blocked-by: null
 closed-reason: null
 ---

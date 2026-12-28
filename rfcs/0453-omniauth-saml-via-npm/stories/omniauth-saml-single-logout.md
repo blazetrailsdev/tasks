@@ -1,6 +1,6 @@
 ---
 title: "Port single logout, started by the app or by the identity provider"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-strategy

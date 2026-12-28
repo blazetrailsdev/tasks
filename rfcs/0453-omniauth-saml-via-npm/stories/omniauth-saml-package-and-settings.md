@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/omniauth-saml, with the settings that map every option or raise"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0453-omniauth-saml-via-npm"
 cluster: saml-groundwork

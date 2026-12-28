@@ -1,7 +1,7 @@
 ---
 title: "Deleting a file offers an undo"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-28
 rfc: "0270-browser-app-images"
 cluster: null
 packages: []

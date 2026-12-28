@@ -1,7 +1,7 @@
 ---
 title: "inertia-generated-app-passes-its-check-script"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-28
 rfc: "0282-inertia-rails-port"
 cluster: null
 packages: []

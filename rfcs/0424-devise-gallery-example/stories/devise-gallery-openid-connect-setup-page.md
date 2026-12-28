@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a setup page for omniauth-openid-connect, once RFC 0452 lands"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,9 +9,9 @@ deps: ["devise-gallery-github-setup-page", "omniauth-openid-connect-callback-pha
 deps-rfc: []
 est-loc: 130
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11979
+claim: "2026-12-28T14:36:43Z"
+assignee: "devise-gallery-github-setup-page"
 blocked-by: null
 closed-reason: null
 ---

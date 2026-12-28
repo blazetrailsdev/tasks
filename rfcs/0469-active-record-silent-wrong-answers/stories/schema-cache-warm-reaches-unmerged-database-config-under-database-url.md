@@ -1,6 +1,6 @@
 ---
 title: "Schema-cache warm reaches the unmerged database.ts config when DATABASE_URL is set"
-status: ready
+status: claimed
 updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T14:18:44Z"
+assignee: "0469-active-record-silent-wrong-answers-691b"
 blocked-by: null
 closed-reason: null
 ---

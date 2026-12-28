@@ -1,6 +1,6 @@
 ---
 title: "Schema statements beyond removeIndex raise ArgumentError on an extra positional argument, as Ruby does"
-status: ready
+status: claimed
 updated: 2026-12-28
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T14:18:44Z"
+assignee: "0469-active-record-silent-wrong-answers-691b"
 blocked-by: null
 closed-reason: null
 ---
