@@ -1,6 +1,6 @@
 ---
 title: "VapidKey 'returns an encoded private key' fails when the random scalar has a leading zero byte"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0367-web-push"
 cluster: null

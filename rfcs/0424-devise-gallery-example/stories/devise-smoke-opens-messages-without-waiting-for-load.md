@@ -1,7 +1,7 @@
 ---
 title: "devise-smoke-opens-messages-without-waiting-for-load"
-status: in-progress
-updated: 2026-12-27
+status: done
+updated: 2026-12-28
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "Unit Tests (2) failing on main @20a33aad"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0061-ci-failures"
 cluster: null

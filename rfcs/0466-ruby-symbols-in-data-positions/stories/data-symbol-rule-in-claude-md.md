@@ -1,6 +1,6 @@
 ---
 title: "Restate the Symbol rule in the package guides and the decision history"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling
