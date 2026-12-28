@@ -5,7 +5,8 @@ updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - test-compare-expand-same-file-registering-functions
 deps-rfc: []
 est-loc: 80
 priority: null
