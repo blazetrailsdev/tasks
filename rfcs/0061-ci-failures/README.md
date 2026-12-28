@@ -16,6 +16,7 @@ packages:
   - "website"
   - "browser-runtime"
   - "tzinfo"
+  - "parity"
 clusters: []
 priority: 0
 ---
