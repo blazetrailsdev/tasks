@@ -8,6 +8,7 @@ owner: "@deanmarano"
 packages:
   - "activerecord"
   - "trails-tsc"
+  - "activerecord-cli"
 clusters: []
 related-rfcs:
   - "0003-activerecord-cli"
@@ -222,7 +223,8 @@ estimates to be confirmed per story.
   with original message text; code-fixes/refactors never edit injected
   ranges; p95 file-open overhead under budget on a 500-model synthetic repo
   with no per-keystroke walker runs; `docs/editor-setup.md` covers tier-1
-  editors with a pinned TS compatibility note; tsserver smoke test green in CI.
+  editors with a pinned TS compatibility note; tsserver smoke test green in CI
+  (exists: `packages/trails-tsc/test/tsserver.test.ts`).
 - **Handoff (Phase 3):** the plan doc's Phase 2 is a pointer to this RFC;
   remaining docs/consumer cutover proceeds under the plan doc's Phase 3.
 
@@ -241,10 +243,11 @@ estimates to be confirmed per story.
 
 ## Rollout
 
-1. **MVP** — `ar-models-tsc-plugin`, `lsp-plugin-ar-dispatch`,
-   `lsp-position-remap-mvp`.
-2. **Parity** — `lsp-diagnostic-remap`, `lsp-perf-incremental`,
-   `editor-docs-and-smoke`.
+1. **MVP** — shipped. `lsp-plugin-ar-dispatch` and `lsp-position-remap-mvp` are
+   closed: the plugin is `packages/activerecord-cli/lib/ts-plugin.ts`
+   (trails#10960 and later).
+2. **Parity** — `lsp-diagnostic-remap` is closed, done by the same plugin. Open:
+   `lsp-perf-incremental` and `editor-docs-and-smoke` (documentation only).
 3. **Handoff** — Phase 3 of the plan doc (docs/consumer cutover); supersede
    the plan's Phase 2 with a pointer (docs-only).
 
@@ -266,4 +269,6 @@ estimates to be confirmed per story.
 
 ## Changelog
 
+- 2026-12-27: rollout updated for the shipped plugin; position and diagnostic
+  remapping are closed.
 - 2026-06-17: initial RFC (adopts + re-verifies virtual-source-files Phase 2).

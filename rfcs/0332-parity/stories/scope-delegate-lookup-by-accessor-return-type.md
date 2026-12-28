@@ -19,11 +19,11 @@ closed-reason: null
 ## Context
 
 > Re-homed from RFC 0072 (api-compare parity burndown), which was pruned to
-> ActiveRecord-scoped work. This story changes `scripts/api-compare/` tooling,
+> ActiveRecord-scoped work. This story changes `packages/parity/lib/api-compare/` tooling,
 > not a package, so it belongs with the fidelity-verification tooling.
 
 Follow-up to #5346, which added delegation transparency to the call-parity gates
-(`isDelegatingWrapper` / `effectiveTsCalls`, `scripts/api-compare/compare.ts`).
+(`isDelegatingWrapper` / `effectiveTsCalls`, `packages/parity/lib/api-compare/compare.ts`).
 
 When a matched TS body is a one-line forwarder — `return
 this.pgSchemaStatements().indexes(tableName)` — the gate compares it against the
@@ -50,7 +50,7 @@ slips through, or it is speculative machinery.
 ## Acceptance criteria
 
 - Record the declared return type of a zero-arg accessor method in `MethodInfo`
-  (`scripts/api-compare/types.ts` + `extract-ts-api.ts`), enough to resolve
+  (`packages/parity/lib/types.ts` + `extract-ts-api.ts`), enough to resolve
   `pgSchemaStatements()` → the class that owns the delegate.
 - Scope `effectiveTsCalls`'s delegate lookup to the resolved collaborator's file
   when the return type resolves, falling back to today's by-name union when it
@@ -63,16 +63,13 @@ slips through, or it is speculative machinery.
   case where two same-named methods live on unrelated classes and only the
   resolved one may satisfy the call.
 
-## Path refresh — 2026-08-17
-
-Citations in this body predate the RFC 0092 `parity:*` consolidation, which moved
-several modules out of `scripts/api-compare/` into `scripts/parity/`. Verified
-current locations:
-
-- `scripts/api-compare/types.ts` -> `scripts/parity/types.ts`
-
 ## Re-verified 2026-08-17 (ready sweep)
 
-`scripts/api-compare/types.ts` moved to `scripts/parity/types.ts`;
-`compare.ts` stayed put and `isDelegatingWrapper` / `effectiveTsCalls` are
+`isDelegatingWrapper` / `effectiveTsCalls` are
 unchanged.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Unchanged: `packages/parity/lib/api-compare/compare.ts:1656` and `:1832-1864`. No real case has been recorded since this was filed, and the text says not to start without one.

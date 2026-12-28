@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`scripts/parity/schema/node/dump.ts` applies a fixture's `schema.sql` to a
+`packages/parity/lib/pipeline/schema/node/dump.ts` applies a fixture's `schema.sql` to a
 temp SQLite database, introspects it through the trails AR adapter, and
 canonicalizes the result for the schema-parity comparison. None of it is unit
 tested: the module calls `main()` at import time
@@ -29,7 +29,7 @@ PR #5723 fixed a real bug in it while clearing the `scripts/tsconfig.json`
 type errors, and could not add a regression test for that reason. The bug:
 `introspectIndexes` types `columns` as `string | string[]`, and Rails'
 `IndexDefinition#columns` is likewise a bare String for an expression index
-(`vendor/rails/activerecord/lib/active_record/connection_adapters/abstract/schema_definitions.rb:9,14`).
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/schema_definitions.rb:9,14`).
 `dump.ts` passed it through unchanged into `NativeIndex.columns` (declared
 `string[]`), so `canonicalize.ts:124` read `.length` off the string as a column
 count and `:129` cast the bare string to `[string, ...string[]]`. The fix
@@ -60,8 +60,11 @@ behavior.
 
 ## Re-verified 2026-08-17 (draft sweep)
 
-Still valid; **path moved**. The module is now
-`scripts/parity/pipeline/schema/node/dump.ts` (188 lines), not
-`scripts/parity/schema/node/dump.ts`. It still calls `main()` at import
-(`:185`, with `main()` defined at `:64`), so it is still un-importable from a
+Still valid. The module still calls `main()` at import, so it is still un-importable from a
 test and the `introspectIndexes` bug still has no regression test.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `packages/parity/lib/pipeline/schema/node/dump.ts` calls `main()` when it is imported, and only the canonicalizer has a test.

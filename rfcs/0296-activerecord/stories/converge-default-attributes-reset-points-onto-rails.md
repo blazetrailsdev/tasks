@@ -9,7 +9,7 @@ packages:
 deps:
   - cold-schema-construction-raises-decide-the-error-and-its-scope
 deps-rfc: []
-est-loc: 260
+est-loc: null
 priority: null
 pr: null
 claim: null
@@ -28,11 +28,11 @@ the memoized `_default_attributes`
 `reset_column_information`, not by an ordinary schema load. So in Rails a
 `define_attribute` write survives the model's first column reflection.
 
-trails (`packages/activerecord/src/attributes.ts`, `_defaultAttributes`) rebuilds
+trails (`packages/activerecord/lib/attributes.ts`, `_defaultAttributes`) rebuilds
 the set from `columnsHash` plus the pending-modification replay every time the
 `_cachedDefaultAttributes` memo is cleared, and trails clears it from more
 places than Rails does — notably the post-reflection path in
-`packages/activerecord/src/model-schema.ts` (`applyColumnsHash` →
+`packages/activerecord/lib/model-schema.ts` (`applyColumnsHash` →
 `resetDefaultAttributes`). An eager write made by `define_default_attribute`
 before schema load is therefore silently dropped, where Rails keeps it. PR #6961
 converged the two method bodies; this is the remaining divergence in the surface
@@ -53,12 +53,26 @@ schema load.
 
 ## Acceptance criteria
 
-- [ ] trails' `_defaultAttributes` memo is dropped only at the Rails reset
-      points; the trails-only post-reflection reset is gone or justified at the
-      call site with a Rails cite.
-- [ ] A test covers `defineAttribute` before schema load surviving the load.
-- [ ] `pnpm parity:api:calls` / `:args` add zero rows; parity deltas non-negative.
+These assume the dependency below is settled. It may re-cut them.
+
+- [ ] Building a model over a cold schema raises, with the error, message and exemptions that `cold-schema-construction-raises-decide-the-error-and-its-scope` records.
+- [ ] `applyColumnsHash` no longer clears `_cachedDefaultAttributes` or `_attributeTypes`. The memo is dropped only at the Rails reset points.
+- [ ] `_defaultAttributes` has no cold-schema replay arm. The `replayingOverColdSchema` flag goes with `enum-undeclared-type-raise-reads-no-cold-schema-replay-flag`, which owns its other reader in `enum.ts`.
+- [ ] A test covers `defineAttribute` before the schema load surviving the load, and fails before the change.
+- [ ] `pnpm parity:api:calls` and `:args` add no rows; parity deltas are non-negative.
 
 ## Owner decision (2026-10-08 blocked-story triage)
 
 Constructing a model over a cold schema raises. Rewrite this story around that rule: `_defaultAttributes` can then no longer be memoized before the columns land, so the trails-only reset in `applyColumnsHash` can go.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+This story still waits. Its dependency, `cold-schema-construction-raises-decide-the-error-and-its-scope`, is blocked on an operator decision: which error a cold `new` raises, whether an abstract model or one with no connection is exempt, and what the other sync readers answer. The wait is now that `deps` edge and not a `blocked-by` reason.
+
+Nothing in `packages/activerecord/lib` raises on a cold schema yet. The dependency decides and plans; it does not add the raise. No other story does either, so the raise is in this one unless the re-cut moves it. The size is unset for the same reason: the dependency also has to plan a warm step for the test models that are built cold, and it counted 76 such files.
+
+What is still there: `applyColumnsHash` (`packages/activerecord/lib/model-schema.ts:502-540`) clears `_cachedDefaultAttributes` and `_attributeTypes`, and `_defaultAttributes` in `packages/activerecord/lib/attributes.ts` still has a cold-schema replay arm (`replayingOverColdSchema`). Delete both once the raise is in. `loadSchemaFromAdapter` stays async (`model-schema.ts:546`).
+
+Read the close reason of `load-schema-bang-resets-memos-through-an-invented-apply-columns-hash` first. On 2026-10-18 the operator closed that related story as not worth pursuing. This one was kept because a `define_attribute` write made before the first load is lost here and kept in Rails (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/attributes.rb:290`). Start with a test that shows the loss. If it no longer happens, close this story as `FALSIFIED:`.

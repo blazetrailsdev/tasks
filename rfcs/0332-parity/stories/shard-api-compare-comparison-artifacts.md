@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The api-compare comparison reports under `scripts/api-compare/output/` are all
+The api-compare comparison reports under `packages/parity/lib/api-compare/output/` are all
 generated per (package, source file) and all read whole today:
 
 - `api-comparison.json` plus its `-public-only`, `-privates`, and
@@ -33,7 +33,7 @@ generated per (package, source file) and all read whole today:
 - `call-arg-mismatches.json` — the new advisory artifact from RFC 0095
 - `dep-lint.json` (`lint-deps.ts`, `ci.yml:1514`)
 
-Gitignored (`.gitignore:5`), so per RFC 0097 the motive is **diffability and
+Gitignored (`.gitignore:6`), so per RFC 0097 the motive is **diffability and
 single-file reads, not merge conflicts** — do not restate the conflict
 rationale here.
 
@@ -79,3 +79,9 @@ scope is read from `artifact.packages`, not inferred from row presence.
 
 Depends on the shared helper. Must not be in flight simultaneously with the
 test-compare output story if the two share a reader, and must not overlap PR 6334 / RFC 0095's `call-arg-mismatches` work in `report-call-args.ts`.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+RFC 0097 was superseded by RFC 0423 on 2026-12-24, which moved the committed registers to `packages/<pkg>/parity/`. This story was kept and moved to RFC 0332. `relPathFor` and `loadSplitBaseline` are still local to `packages/parity/lib/api-compare/lint-call-mismatches.ts` (`:213`, `:254`), and the generated artifacts are still single files. The arity and inheritance registers that were to share the helper have moved to each package's parity config, so few callers would be left. The operator is asked whether to keep the three shard stories.

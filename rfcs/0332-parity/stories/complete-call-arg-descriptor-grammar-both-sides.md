@@ -1,13 +1,13 @@
 ---
-title: "Complete the call-arg descriptor grammar and pin the braced-hash split on both sides"
+title: "Give four Ripper node kinds a call-argument descriptor on both extractors"
 status: draft
 updated: 2026-08-17
 rfc: "0332-parity"
 cluster: null
-packages: ["activerecord"]
+packages: ["parity"]
 deps: []
 deps-rfc: []
-est-loc: 450
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -18,19 +18,7 @@ closed-reason: null
 
 ## Context
 
-Combines two RFC 0025 drafts (swept 2026-08-17). Both extend the call-argument
-descriptor vocabulary, and the `extractor-skew` vocabulary pin
-(`ts-extractor-emit-call-arguments` AC4) means **any descriptor change must land
-on both extractors in one PR** — so they are one change in practice.
-
-### Missing Ripper node kinds fall through to opaque `?`
-
-`extract-ruby-api.rb#describe_arg` (landed #6298) implements the RFC 0025
-`## Call-argument fidelity` §1 table. Four Ripper node kinds are absent and fall
-through to bare `?`, which makes the **whole call site** opaque and skipped by
-the comparator (§2: "any argument list containing an opaque descriptor" is
-ignored). Measured over `vendor/rails/activerecord/lib` — 13,730 call sites,
-239 bare `?` positions:
+`describe_arg` in `packages/parity/lib/api-compare/extract-ruby-api.rb:5829-5871` has no arm for four Ripper node kinds. They fall through to `?`, which makes the comparator skip the whole call site. Counts over `activerecord/lib` when this was filed:
 
 | Ripper node       | count | source form      |
 | ----------------- | ----: | ---------------- |
@@ -39,42 +27,15 @@ ignored). Measured over `vendor/rails/activerecord/lib` — 13,730 call sites,
 | `:string_concat`  |    25 | `"a" "b"`        |
 | `:args_forward`   |    24 | `...`            |
 
-`:aref` and `:regexp_literal` are ~90% of the loss and both are mechanically
-describable: `:aref` → `aref` (mirroring TS `ElementAccessExpression`);
-`:regexp_literal` → `re:<source>` when uninterpolated (TS
-`RegularExpressionLiteral` gives the same text, so the sides compare
-byte-for-byte); `:args_forward` should set the existing `splat` flag, which
-already means arity-unknown.
+The other half of this story is done: `extract-ts-api.ts` (`:9093`, `:9104`) gives `hash` for an empty object literal and for one with a computed key, as the Ruby side does.
 
-### The braced-hash split is unpinned on the TS side
-
-`extract-ruby-api.rb` resolves a braced Ruby hash one of two ways: all-keyword-
-shaped assocs (`k:` / `:k =>`) → `kwargs{k=<desc>,…}`; string-keyed,
-dynamic-keyed and **empty** hashes → opaque `hash`. RFC 0025 §1's table has two
-rows that both claim `foo({ a: 1 })`, so the split is undocumented; #6298 broke
-the tie toward the TS side because `ts-extractor-emit-call-arguments` specifies
-`ObjectLiteralExpression` → `kwargs{…}`.
-
-AC4 pins the descriptor **vocabulary** but not this **semantic**: a TS side that
-renders `{}` or `{ [k]: v }` as `kwargs{}` where Ruby renders `hash` passes the
-vocabulary pin and mismatches on every such site. Measured at merge time over
-activerecord + activesupport + activemodel + actionpack: 697 `kwargs{…}` against
-70 surviving opaque `hash`, all of the latter genuinely empty
-(`each_with_object({})`) or non-keyword.
+The `extractor-skew` test pins one vocabulary for both extractors, so both must change in one PR.
 
 ## Acceptance criteria
 
-- `:aref`, `:regexp_literal`, `:string_concat` and `:args_forward` have
-  descriptors on both extractors; `:args_forward` sets `splat`.
-- The keyword-shaped/opaque split is written into RFC 0025 §1 as the tie-break
-  between its two competing rows, with the reasoning (TS
-  `ObjectLiteralExpression`), and the TS extractor applies the same rule: an
-  object literal whose properties are all plain identifier or
-  string-literal-identifier keys → `kwargs{…}`; empty or computed-key → `hash`.
-- Bare `?` positions over `vendor/rails/activerecord/lib` drop from 239 by at
-  least the `:aref` + `:regexp_literal` share (~312 of the 239 positions'
-  parent sites become comparable).
-- Both changes land in one PR so the `extractor-skew` vocabulary pin never sees
-  a one-sided vocabulary.
-- No `kind: "args"` row count rises; new rows exposed by newly-comparable sites
-  are converged or baselined with a reviewed reason.
+- `:aref` is `aref` on both sides (`ElementAccessExpression` in TypeScript).
+- `:regexp_literal` without interpolation is `re:<source>` on both sides.
+- `:string_concat` has a descriptor on both sides.
+- `:args_forward` sets the existing `splat` flag.
+- The PR reports the number of `?` positions over `activerecord/lib` before and after.
+- A row that a newly comparable call exposes is converged, or gets its own story. No baseline grows.

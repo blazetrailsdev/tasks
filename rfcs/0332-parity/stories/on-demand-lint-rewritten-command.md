@@ -1,13 +1,13 @@
 ---
-title: "Add an on-demand lint:rewritten command so the rebase fallback is not a hand-assembled pipeline"
+title: "parity lint:rewritten takes a commit range, and CONTRIBUTING's rebase fallback uses it"
 status: ready
 updated: 2026-07-30
 rfc: "0332-parity"
-packages: [scripts]
+packages: ["parity"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 40
+est-loc: 60
 priority: 10
 pr: null
 claim: null
@@ -18,43 +18,14 @@ closed-reason: null
 
 ## Context
 
-PR #5431 added `scripts/lint-rewritten-files.sh` plus `post-rewrite` /
-`post-merge` husky hooks, which lint the files each replayed commit touches
-after a rebase or merge. It only runs from a git hook. When the hook does not
-fire — a rebase driven by a tool that bypasses hooks, `--no-verify`, a
-hooks-less clone, or an agent that wants to check on demand — CONTRIBUTING.md
-(`## After a rebase: lint the auto-merged files`) tells the reader to
-hand-assemble a pipeline instead:
+After a rebase, a git hook runs `parity lint:rewritten` on the commit pairs git gives it, and the script lints the files each replayed commit touched. When the hook did not run, CONTRIBUTING.md's "Manual fallback" (`:196-211`) gives a hand-written `git diff ORIG_HEAD..HEAD | xargs eslint` pipeline. That pipeline has its own copy of the extension list and the empty-input guard, and it also lints files that only upstream changed.
 
-```bash
-moved=$(git diff --name-only ORIG_HEAD..HEAD -- '*.ts' '*.tsx' ...)
-if [ -n "$moved" ]; then echo "$moved" | xargs pnpm exec eslint; fi
-```
-
-That fallback is strictly worse than the hook it stands in for: it lints the
-whole `ORIG_HEAD..HEAD` span, so it also reports on files only the new upstream
-touched (byte-identical to upstream, already CI-linted), where the hook scopes
-to `<new>^!` per rewritten commit. It also duplicates the extension list and the
-empty-input guard, which can drift from the script.
+`parity lint:rewritten merge` cannot replace it. `packages/parity/lib/lint-rewritten-files.sh` reads the one pair `ORIG_HEAD HEAD`, ignores the old sha and lints `HEAD^!`. That is right after a merge. After a rebase of several commits it covers only the last one.
 
 ## Acceptance criteria
 
-- A `pnpm lint:rewritten` (or similar) script in `package.json` invokes the
-  same `scripts/lint-rewritten-files.sh` logic on demand, accepting an explicit
-  range or defaulting to `ORIG_HEAD..HEAD`, and reusing the existing
-  scoping/extension/guard logic rather than restating it.
-- CONTRIBUTING.md's manual fallback points at that command instead of an
-  inline pipeline; the "noisier than the hook" caveat can then go away.
-- The `git diff origin/main -- <file>` re-read step (step 2) stays — it covers
-  the semantic cases lint cannot.
-
-## Re-verified 2026-08-17 (ready sweep)
-
-Citations spot-checked against the current tree and still resolve; no path or
-mechanism in this body has been retired. Carried forward unchanged.
-
-General note from the sweep, applies to every `scripts/api-compare/` story: RFC 0092
-moved `conventions.ts`, `types.ts`, `shared-cache.ts` and `write-json-manifest.ts`
-to `scripts/parity/`, and RFC 0084 folded `call-mismatches-wide-exclude/` and
-`lint-call-mismatches-wide.ts` into the single `call-mismatches-exclude/` tree.
-Re-check any such reference before starting.
+- `parity lint:rewritten` takes a commit range, such as `origin/main..HEAD`, and lints the files of every commit in it, with the script's own extension list, deleted-file check and empty-input guard.
+- A test in `packages/parity/test/lint-rewritten-files.test.ts` runs it over a branch of three commits that touch different files, and all three files are linted.
+- The hook modes (`rebase`, `amend`, `merge`) behave as before.
+- The manual fallback in CONTRIBUTING.md uses the range form, and the inline pipeline is gone.
+- Step 2 there, which reads each changed file again against the new base, stays.

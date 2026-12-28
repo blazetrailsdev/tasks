@@ -36,3 +36,9 @@ aggregates before writing.
 - The call-set and call-args stats emit one row per package per merge
   (keeping or replacing the `all` rollup — sync consumer's choice, documented).
 - Backfill is out of scope; forward-only is fine.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open, but the work has moved. The live stats sync is trailmap's (`lib/stats-sync/sync.ts` in the trailmap repo). It reads `parity-stats.v1.json`, whose `callGate` holds only a `total` (`packages/parity/lib/parity-stats.v1.schema.json:36`). trails must add per-package rows to that contract, and trailmap must store them. The copy in `packages/parity/lib/sync-stats/` is not what fills `stats.db` now.

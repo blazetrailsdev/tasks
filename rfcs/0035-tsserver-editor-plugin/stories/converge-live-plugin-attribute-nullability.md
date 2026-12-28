@@ -25,7 +25,7 @@ deliberate divergence between the two declare-rendering paths:
   declares render `declare content: string | null;` (Rails attributes carry
   no NOT NULL constraint and accept `null` assignment).
 - The **live tsc-plugin / `virtualize` default**
-  (`packages/activerecord/src/type-virtualization/synthesize.ts`
+  (`packages/activerecord-cli/lib/type-virtualization/synthesize.ts`
   `renderAttribute`, gated by `SynthesizeOptions.attributesNullable ?? false`)
   still renders the bare `declare content: string;`.
 
@@ -42,7 +42,7 @@ Re-verified on `origin/main` 2026-08-09 — still open and unchanged:
 `synthesize.ts:140` still reads `opts.attributesNullable ?? false`, and
 `materialize-model-declares.ts:831` still passes `attributesNullable: true`.
 The shipped `ar-models` plugin
-(`packages/activerecord-cli/src/tsc-wrapper/ar-models-plugin.ts:75-79`) does
+(`packages/activerecord-cli/lib/tsc-wrapper/ar-models-plugin.ts`) does
 NOT pass the flag, so the live CLI/editor path takes the non-null default —
 i.e. the divergence now reaches the real tsc-wrapper, not just a hypothetical
 plugin.
@@ -62,3 +62,9 @@ Relevant code:
       pinned `virtualize.test.ts` assertions accordingly.
 - [ ] Live-plugin and generator output for attribute() declares match.
 - [ ] No phantom TS2322 in the IDE for `model.attr = null`.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open. The default is at `packages/activerecord-cli/lib/type-virtualization/synthesize.ts:139`, the option at `packages/activerecord-cli/lib/type-virtualization/virtualize.ts:42` and `:221`, and the generator passes `attributesNullable: true` at `packages/activerecord/scripts/materialize-model-declares.ts:658`. The pinned assertions moved to `packages/activerecord-cli/test/type-virtualization/virtualize.trails.test.ts`.

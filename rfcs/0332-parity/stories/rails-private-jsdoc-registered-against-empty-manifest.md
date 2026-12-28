@@ -22,11 +22,11 @@ Follow-up from #5422 (story
 `rails-file-structure-lint-rule-no-ops-in-lint-job`), which fixed the
 structural half of this problem for ONE rule only.
 
-`blazetrails/rails-private-jsdoc` reads `eslint/rails-private-methods.json`,
-built by `scripts/build-rails-privates-manifest.ts` from
-`scripts/api-compare/output/rails-api.json`. #5423 gave both manifest
+`blazetrails/rails-private-jsdoc` reads `packages/parity/eslint/rails-private-methods.json`,
+built by `packages/parity/lib/api-compare/build-rails-privates-manifest.ts` from
+`packages/parity/lib/api-compare/output/rails-api.json`. #5423 gave both manifest
 builders a shared missing-input policy
-(`scripts/api-compare/require-rails-api.ts`): a missing `rails-api.json` is a
+(`packages/parity/lib/api-compare/require-rails-api.ts`): a missing `rails-api.json` is a
 hard error unless the caller passes `--allow-missing`, which `prelint` does
 (package.json:14) — and therefore the Lint job does.
 
@@ -44,14 +44,14 @@ equivalent and was deliberately left out of #5422's scope.
 ## Acceptance criteria
 
 - [ ] `rails-private-jsdoc` is not registered when
-      `eslint/rails-private-methods.json` has no entries, mirroring the
+      `packages/parity/eslint/rails-private-methods.json` has no entries, mirroring the
       `railsFileStructureManifestReady` gate in `eslint.config.mjs`.
 - [ ] The skip is announced (notice naming the job that does enforce it), so
       an inert run is visible rather than silently green.
 - [ ] Unit coverage for the availability predicate's branches, alongside the
-      existing `eslint/rails-private-jsdoc.test.mjs`.
+      existing `packages/parity/eslint/rails-private-jsdoc.test.mjs`.
 - [ ] Enforcement in the Rails API/Test Comparison job is unchanged
-      (ci.yml:1394 still runs the builder without `--allow-missing`).
+      (the `privates-manifest` task in ci.yml still runs the builder without `--allow-missing`).
 - [ ] parity:api / parity:test delta non-negative.
 
 ## Notes
@@ -69,3 +69,9 @@ moved `conventions.ts`, `types.ts`, `shared-cache.ts` and `write-json-manifest.t
 to `scripts/parity/`, and RFC 0084 folded `call-mismatches-wide-exclude/` and
 `lint-call-mismatches-wide.ts` into the single `call-mismatches-exclude/` tree.
 Re-check any such reference before starting.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `eslint.config.mjs:559-588` registers the rule unconditionally, while the file-structure and test-name rules are behind availability checks (`:55-78`).

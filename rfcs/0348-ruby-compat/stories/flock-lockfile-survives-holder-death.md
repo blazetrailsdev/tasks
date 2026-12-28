@@ -64,3 +64,9 @@ lockfile out of `searchDir`'s key space (or out of the cache tree).
       `deleteMatched`.
 - [ ] The concurrent-increment regression test in
       `file-store-atomic-write.trails.test.ts` stays green.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open. `withFlock` is at `packages/ruby-compat/lib/fs-adapter.ts:223` and still takes the lock with a `<path>.lock` file. `File#flock` reaches it from `packages/ruby-compat/lib/file.ts:1276-1308`.

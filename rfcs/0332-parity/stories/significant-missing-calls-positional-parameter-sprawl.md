@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`significantMissingCalls` (`scripts/api-compare/compare.ts:245`) now takes
+`significantMissingCalls` (`packages/parity/lib/api-compare/compare.ts`) now takes
 **eight** positional parameters, the last five of which are defaulted
 collaborators:
 
@@ -57,10 +57,16 @@ Not urgent and not a fidelity issue: the function is pure and well covered by
       `significantMissingCalls` call in `compare.test.ts`.
 - [ ] No behavior change: `pnpm parity:api:calls` and the narrow
       `lint-call-mismatches.ts` gate both stay green with unchanged baseline
-      counts, and `scripts/api-compare/` tests pass.
+      counts, and the tests in `packages/parity/test/api-compare/` pass.
 
 ## Re-verified 2026-08-17 (ready sweep)
 
 **Line reference stale**: `significantMissingCalls` is now at
-`scripts/api-compare/compare.ts:403` (cited as `:245`). The eight-positional-parameter
+`packages/parity/lib/api-compare/compare.ts` (cited as `:245`). The eight-positional-parameter
 shape is unchanged, so the story holds.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open, and longer than when filed: the function takes 10 positional parameters (`packages/parity/lib/api-compare/compare.ts:1123-1135`).

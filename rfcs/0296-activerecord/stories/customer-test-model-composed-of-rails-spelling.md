@@ -25,13 +25,13 @@ Surfaced landing PR #6828 (`composed-of-local-derivations`, RFC 0099), which
 made `composedOf` accept Rails' class-name String and derive the
 `name.camelize` default, resolving it through activesupport's `constantize`
 registry inside the generated reader/writer
-(`vendor/rails/activerecord/lib/active_record/aggregations.rb:227`, `:249-253`,
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/aggregations.rb:227`, `:249-253`,
 `:262`).
 
-`packages/activerecord/src/test-helpers/models/customer.ts:94-146` still passes
+`packages/activerecord/test/models/customer.ts` still passes
 the value-object CLASS to every declaration and spells out a `mapping` even
 where Rails infers it. Rails
-(`vendor/rails/activerecord/test/models/customer.rb:6-14`):
+(`vendor/rails/v8.1.4.1/activerecord/test/models/customer.rb:6-14`):
 
 ```ruby
 composed_of :address, mapping: [ %w(address_street street), ... ], allow_nil: true
@@ -69,3 +69,9 @@ criterion is met. The `converter: "parse"` and `constructor` spellings belong to
 `composed-of-converter-symbol-arm` and `composed-of-constructor-option-key`. What remains here
 is the mappings Rails infers: `gpsLocation` / `nonBlankGpsLocation` still declare
 `[["gps_location", "gpsLocation"]]` (`:127-135`), where `customer.rb` declares none.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Only `gpsLocation` is left (`packages/activerecord/test/models/customer.ts:128-132`). `nonBlankGpsLocation` is right: `customer.rb` gives `non_blank_gps_location` an explicit mapping. The inferred mapping is built as `[name, name]` at `packages/activerecord/lib/aggregations.ts:38` and `packages/activerecord/lib/reflection.ts:498`. It still waits on the operator's decision about how a composed_of part name maps to its column.

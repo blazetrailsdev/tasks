@@ -10,6 +10,7 @@ packages:
   - "arel"
   - "activesupport"
   - "activemodel"
+  - "parity"
 clusters: []
 priority: 3
 ---

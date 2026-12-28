@@ -44,3 +44,9 @@ In trails: `pnpm parity:api:calls`, and
 `pnpm vitest run packages/activesupport/test/cache/cache-entry.test.ts`.
 
 _Moved from RFC 0084, which RFC 0106 superseded with this story still open._
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `packages/activesupport/lib/cache/entry.ts:114` returns early with `if (this._compressed) return this;`.

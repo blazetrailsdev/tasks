@@ -1,10 +1,10 @@
 ---
-title: "delete-trails-copy-of-tasks-cli"
+title: "Delete the dead tasks CLI copy in scripts/tasks"
 status: ready
 updated: 2026-12-22
 rfc: "0091-tasks-backlog-integrity"
 cluster: null
-packages: []
+packages: ["scripts"]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -65,3 +65,9 @@ need a pass to stay accurate.
   own `tasks/` checkout (not the canonical one).
 - `scripts/tasks/refine-done.sh` is already gone (trails#6658); do not expect it.
 - Blocked until tasks#63 is merged.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open; the wait on tasks#63 is over. `scripts/tasks/` holds `cli.ts`, `cli.test.ts` and `tasks.sh`. The references to remove are `vitest.config.ts:1388` and `.github/workflows/ci.yml:889`, and `scripts/ci-suite-coverage.test.ts` names the directory in several places. `scripts/ci/plan.mjs:64` lists `tasks` too and stays valid for `tasks.sh`.

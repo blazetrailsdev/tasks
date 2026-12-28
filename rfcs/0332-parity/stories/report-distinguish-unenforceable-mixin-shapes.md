@@ -22,7 +22,7 @@ Surfaced during review of PR #5231 (method-order: enforce order for Ruby mixin
 modules ported as TS classes). That PR eliminated the _recoverable_ module-as-
 class drops (`Foo::InstanceMethods`/`Foo::ClassMethods` of a class →
 `AcceptsMultiparameterTime`). After it merged, the `RAILS_STRUCTURE_REPORT=1`
-surface (`eslint/rails-file-structure-method-order.mjs`, `installReportHook`)
+surface (`packages/parity/eslint/rails-file-structure-method-order.mjs`, `installReportHook`)
 still lists ~20 `functions (no top-level fns)` entries in activemodel + arel
 (`conversion.ts`, `naming.ts`, `type/helpers/mutable.ts`, `validations/*.ts`,
 `crud.ts`, `expressions.ts`, …).
@@ -64,3 +64,9 @@ moved `conventions.ts`, `types.ts`, `shared-cache.ts` and `write-json-manifest.t
 to `scripts/parity/`, and RFC 0084 folded `call-mismatches-wide-exclude/` and
 `lint-call-mismatches-wide.ts` into the single `call-mismatches-exclude/` tree.
 Re-check any such reference before starting.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: see `packages/parity/eslint/rails-file-structure-method-order.mjs:73-90`.

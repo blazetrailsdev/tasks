@@ -21,11 +21,11 @@ closed-reason: null
 The two extraction manifests are the largest single documents in the repo's
 tooling and every downstream comparator reads them whole:
 
-- `scripts/api-compare/output/ts-api.json` — written by `extract-ts-api.ts`,
+- `packages/parity/lib/api-compare/output/ts-api.json` — written by `extract-ts-api.ts`,
   run at `.github/workflows/ci.yml:1380`.
-- `scripts/api-compare/output/rails-api.json` — written by
+- `packages/parity/lib/api-compare/output/rails-api.json` — written by
   `extract-ruby-api.rb`, run at `ci.yml:1376`.
-- `scripts/api-compare/output/body-hashes.json` — the per-method body hashes
+- `packages/parity/lib/api-compare/output/body-hashes.json` — the per-method body hashes
   `body-pins.ts:67-74` reads (`package`, `rubyFile`, `rubyName`, `tsFile`).
 
 All three are keyed per source file already, in their row shape — `ts-api` by
@@ -38,9 +38,9 @@ Interaction with the existing caches, which this story must **not** duplicate:
 
 - `extract-ts-api.ts:76-88` — the in-tree `output/ts-api-cache/<pkg>.json`
   cache, keyed on `packageFingerprint`.
-- `scripts/parity/shared-cache.ts:1-21` — a second, content-keyed layer
+- `packages/parity/lib/shared-cache.ts` — a second, content-keyed layer
   anchored at the git common dir so sibling worktrees reuse each other's work.
-- `scripts/api-compare/extractor-schema.ts:1-30` — the output-schema token that
+- `packages/parity/lib/api-compare/extractor-schema.ts` — the output-schema token that
   busts both when the emitted per-method shape changes. The PR #4020 trap
   (`:6-13`): a new field added without bumping the token served stale,
   field-less manifests and the call gate reported the inverse of reality.
@@ -72,8 +72,14 @@ artifacts. Sharding at file grain does not make extraction incremental, and RFC
    comparator counts.
 6. `API_COMPARE_FORCE=1 pnpm parity:api` and a warm-cache run produce the same
    tree.
-7. `.gitignore:5` already ignores `scripts/api-compare/output/` as a directory,
+7. `.gitignore:6` already ignores `packages/parity/lib/api-compare/output/` as a directory,
    so no change is needed — verify rather than assume, and state the result.
 8. `build-freshness.ts` / `orchestrate.ts` / `drift.ts` readers of `output/` are
    updated in step; `drift.ts:28` and `orchestrate.ts:82` each construct their
    own `OUTPUT_DIR`.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+RFC 0097 was superseded by RFC 0423 on 2026-12-24, which moved the committed registers to `packages/<pkg>/parity/`. This story was kept and moved to RFC 0332. `relPathFor` and `loadSplitBaseline` are still local to `packages/parity/lib/api-compare/lint-call-mismatches.ts` (`:213`, `:254`), and the generated artifacts are still single files. The arity and inheritance registers that were to share the helper have moved to each package's parity config, so few callers would be left. The operator is asked whether to keep the three shard stories.

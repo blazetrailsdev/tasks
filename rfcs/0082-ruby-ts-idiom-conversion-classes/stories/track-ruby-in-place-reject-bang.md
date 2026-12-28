@@ -1,13 +1,13 @@
 ---
-title: "Ruby in-place reject! has no single trails spelling (extract!, Duration#initialize)"
+title: "Duration#parts keeps zero parts: hold Rails' sparse hash and call reject!"
 status: draft
 updated: 2026-08-16
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
-packages: []
+packages: ["activesupport"]
 deps: []
 deps-rfc: []
-est-loc: 90
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -18,38 +18,28 @@ closed-reason: null
 
 ## Context
 
-Ruby's `reject!` mutates the receiver in place and is used in two ported bodies
-that do not reproduce it:
+`Array#extract!` has converged: `extractBang` in `packages/activesupport/lib/core-ext/array/extract.ts` removes the elements from the receiver, and its baseline row is gone. One body is left.
 
-- `vendor/rails/activesupport/lib/active_support/core_ext/array/extract.rb:15` —
-  `extract!` calls `reject!` on `self`, so the receiver loses the extracted
-  elements. trails' `extractBang` (`packages/activesupport/src/array-utils.ts`)
-  removes them with its own splice loop rather than a shared `rejectBang`.
-- `vendor/rails/activesupport/lib/active_support/duration.rb:228` —
-  `@parts.reject! { |k, v| v.zero? } unless value == 0`. trails' `Duration`
-  constructor (`packages/activesupport/src/duration.ts`) omits the zero-valued
-  parts while building the parts object, so nothing is rejected in place.
+`Duration#initialize` (`vendor/rails/v8.1.4.1/activesupport/lib/active_support/duration.rb:225-229`) keeps the hash it was given, runs `@parts.reject! { |k, v| v.zero? } unless value == 0` on it, and freezes it. So `parts` holds only the parts that are set and not zero.
 
-Both surfaced as call-mismatch baseline rows in PR #6604 — porting
-`DescendantsTracker.reject!` made the Ruby name resolvable to the gate, which
-then reported these two pre-existing omissions. Neither file was touched by that
-PR; the rows are in
-`scripts/api-compare/call-mismatches-exclude/activesupport/array-utils.json` and
-`.../duration.json`.
-
-This is the JS-has-no-`reject!` idiom class: `Array#reject!` / `Hash#reject!`
-have no JS counterpart, so every port open-codes a different in-place removal.
+The port (`packages/activesupport/lib/duration.ts:129-147`) splits that into two fields. `parts` is a plain object that always has all seven keys, zeros included. The private `_partKeys` is the filtered list of the keys that count. Nothing is rejected, and the constructor carries `@missingRailsCall reject! — PERMANENT`. The visible difference is that `parts` shows zeros where Rails has no key.
 
 ## Converged shape
 
-Decide one spelling for Ruby in-place `reject!` in trails (the existing
-`DescendantsTracker.rejectBang` is the precedent — reverse-index splice,
-returning the receiver), use it in both bodies at the Rails call site, and delete
-the two baseline rows.
+`parts` is a ruby-compat `Hash` with only the keys it was given. The constructor calls its `rejectBang` (`packages/ruby-compat/lib/hash.ts:1885`) under Rails' `value == 0` guard and then freezes it. `_partKeys` is deleted. A plain object would need an open-coded delete loop, because ruby-compat has no `rejectBang` for one.
+
+These readers use the dense object or `_partKeys` and change with it:
+
+- in `duration.ts`: `mergeParts` and its two callers (`:215`, `:226`), `transformValues` (`:285`), `encodeWith` (`:319`), `isEqualTo` (`:450`), the spread at `:497`, and `applyDurationToDate` and `applyDurationPreservingNs` (`:504-505`)
+- `_parts()` in `duration.ts:481` and its callers
+- `packages/activejob/lib/serializers/duration-serializer.ts:11`
+
+Callers that pass the constructor a plain object, such as the ActiveJob deserializer, must pass a `Hash` too.
 
 ## Acceptance criteria
 
-- [ ] `extractBang` and `Duration`'s constructor reject in place at the Rails
-      call site, with the same spelling.
-- [ ] Both baseline rows deleted (only-shrink); `pnpm parity:api:calls` clean.
-- [ ] `array-utils` and `duration` test files pass unchanged.
+- [ ] The constructor has Rails' three steps, and `_partKeys` is gone.
+- [ ] `parts` has no key for a zero part, unless the whole duration is zero. A test shows it, and fails before the change.
+- [ ] Every reader above reads the new `parts`.
+- [ ] The `@missingRailsCall reject!` receipt is deleted and `pnpm parity:api:calls` is clean.
+- [ ] The `duration` tests and ActiveJob's argument-serialization tests pass with no change to a Rails-named test.

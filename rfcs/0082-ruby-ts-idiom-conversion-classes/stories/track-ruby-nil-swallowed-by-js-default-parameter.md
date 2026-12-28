@@ -4,7 +4,7 @@ status: draft
 updated: 2026-08-16
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
-packages: []
+packages: ["arel", "activerecord"]
 deps: []
 deps-rfc: []
 est-loc: 250
@@ -18,70 +18,15 @@ closed-reason: null
 
 ## Context
 
-A Ruby method with an optional parameter distinguishes "argument omitted" from
-"argument passed as nil"; a TypeScript default parameter does not, because it
-substitutes its default for an explicitly-passed `undefined`. So a value the
-port spells as `undefined`-for-Ruby-nil is SILENTLY REPLACED by the callee's
-default at every such call site.
+Ruby tells "argument omitted" from "argument passed as nil". A TypeScript default parameter does not: it replaces an explicit `undefined` with the default. So a caller that spells Ruby nil as `undefined` silently gets the default. Typecheck and the call gates cannot see it.
 
-Live instance found in PR #6600. Arel's `distinct` mirrors Ruby's
-`def distinct(value = true)`:
+The case that surfaced it (trails#6600) was `arel.distinct(undefined)`, which took `distinct(value = true)` and wrote `SELECT DISTINCT` for every relation. That PR settled the single-value readers on `null`. CLAUDE.md describes the trap under kwargs. The sweep has not been done, and no lint exists.
 
-```ts
-// packages/arel/src/select-manager.ts
-distinct(value: unknown = true): this
-```
-
-Rails calls it with the (possibly nil) value method
-(`vendor/rails/activerecord/lib/active_record/relation/query_methods.rb`,
-`build_arel`):
-
-```ruby
-arel.distinct(distinct_value)
-```
-
-While `distinct_value` defaulted to `undefined`, `arel.distinct(undefined)`
-took the `= true` default and emitted `SELECT DISTINCT` on EVERY relation —
-~55 test failures across the relation/association suites, none of them near the
-call site. Passing `null` (also Ruby nil, but not a default-parameter trigger)
-fixed it. #6600 settled the whole `SINGLE_VALUE_METHODS` family on `null` for
-exactly this reason.
-
-The class is general and unswept: anywhere trails spells Ruby nil as
-`undefined` and hands it to a function whose parameter carries a TS default,
-the default silently wins. It is invisible to typecheck (`undefined` is
-assignable to an optional parameter) and to the call-set/call-arg parity gates
-(the call is made, with one argument, at the right name).
-
-CLAUDE.md already names the trap under "Ruby idioms that do not translate
-literally" → kwargs; this story is the sweep, alongside
-`track-ruby-truthiness-residuals`.
-
-## Converged shape
-
-Ruby nil handed to a Ruby-optional parameter must be spelled `null`, never
-`undefined`:
-
-```ts
-arel.distinct(this.distinctValue); // distinctValue reads back `null` when unset
-```
-
-Not `?? null` at the call site — the nil-producing READER should yield `null`,
-so every call site is correct by construction (the shape #6600 adopted for the
-generated `*_value` accessors in `defineValueMethods`).
+Arel's candidates today, in `packages/arel/lib/select-manager.ts`: `distinct(value = true)` at `:201` and `lock(locking = sql("FOR UPDATE"))` at `:87`. `skip` (`:71`) and `take` (`:285`) have no default and are safe.
 
 ## Acceptance criteria
 
-- Enumerate TS functions that carry a default parameter AND mirror a Ruby
-  method whose parameter has a Ruby default (start with `packages/arel` and the
-  `relation/` builders — `distinct`, `take`, `skip`, `lock` are the likely set).
-- For each, confirm every caller that can pass a Ruby nil passes `null`, not
-  `undefined`; fix by making the source reader yield `null` rather than
-  patching call sites.
-- Where a value legitimately means "omitted", keep it `undefined` and say so at
-  the call site — the two must not be used interchangeably in one signature.
-- Consider a lint rule under `eslint/` (see RFC 0025) that flags a
-  Ruby-nil-typed value flowing into a defaulted parameter; a regression here is
-  invisible to typecheck and to both call-parity gates, which is what let the
-  `distinct` instance ship.
-- No behavior change beyond the defects fixed; deltas non-negative.
+- List the functions in `packages/arel/lib` and `packages/activerecord/lib/relation` that have a default parameter where the Ruby method has one.
+- For each, every caller that can hold a Ruby nil passes `null`. Fix the reader that yields `undefined`, not the call site.
+- A regression test covers each defect found, and fails without the fix.
+- The PR says whether a lint for this is workable.

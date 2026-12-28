@@ -93,3 +93,9 @@ The value mismatches the old blocker note listed are gone. This story does the f
 - A package left out of the set stays under the ratchet in `assertion-ratchet.ts`. `actiondispatch` and `rack` are left out only if their one test is still open, and each then has a story for it.
 - A test shows a single new mismatch in an enforced package failing the check.
 - CONTRIBUTING.md § "Assertion-mismatch ratchet" says which packages are at hard zero.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Unblocked: the burndown it waited for is over. The comparison of main's CI at that commit gives the same numbers as 2026-12-14. Of 139 compared packages, only `actiondispatch` (1 count, 1 kind) and `rack` (1 count, 1 kind) are above zero. `GATE_ENFORCED_PACKAGES` is now at `packages/parity/lib/test-compare/compare.ts:114` and `enforceGateZero` at `:143`.
