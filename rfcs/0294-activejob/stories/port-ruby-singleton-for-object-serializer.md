@@ -1,5 +1,5 @@
 ---
-title: "Port Ruby Singleton and converge ObjectSerializer's hand-written instance()"
+title: "ObjectSerializer includes ruby-compat's Singleton instead of a hand-written instance()"
 status: draft
 updated: 2026-12-07
 rfc: "0294-activejob"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activejob"]
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 50
 priority: null
 pr: null
 claim: null

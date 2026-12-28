@@ -1,5 +1,5 @@
 ---
-title: "body-pins-cover-only-the-first-def-of-a-multiply-defined-name"
+title: "parity: a body pin covers only the first def of a name a Ruby file defines more than once"
 status: draft
 updated: 2026-10-10
 rfc: "0332-parity"
@@ -26,10 +26,11 @@ therefore gets ONE pin, digesting only the first def in file order. Upstream dri
 is invisible to `pnpm parity:api:pins`.
 
 `vendor/rails/v8.1.4.1/activerecord/lib/active_record/migration/compatibility.rb` is the worst case
-(found on trails#8756): `add_column` is defined at `:100` (V7_0), `:179` (V6_1) and `:392` (V5_0),
+(found on trails#8756): `add_column` is defined at `:124` (V7_0), `:201` (V6_1) and `:406` (V5_0),
 and the one pin (`1f8f45959c0c57ee`) is the V7_0 body. Likewise `change_column` x3, `create_table` x3,
 `add_reference` x4, `column` x4, `references` x3, `change` x2, `timestamps` x2, `add_timestamps` x2,
-`raise_on_if_exist_options` x5, `compatible_table_definition` x6. The file has 34 pins for 67 defs.
+`raise_on_if_exist_options` x6, `compatible_table_definition` x7. The file has 35 pins for 65 defs in
+Rails 8.1.4.1.
 
 `compare.ts` already keeps a second population keyed by (declaring class, name) for skeletons
 (`rubySkeletonByOwnerName`), because "one Ruby FILE can declare a name twice, and first-sighting
@@ -42,8 +43,8 @@ keying then hands the first one's body to BOTH matched pairs". Body digests have
       and drift-checked on its own.
 - [ ] Existing single-def pins keep their digest and `reason` across the re-key (no drift, no mass
       rewrite beyond the added owner field).
-- [ ] `migration/compatibility.rb` pins every def (67), each with `reason`
-      `activerecord-verify-and-pin-migration-compatibility` (all were verified by hand on trails#8756).
+- [ ] `migration/compatibility.rb` pins every def (65 in Rails 8.1.4.1), each with `reason`
+      `activerecord-verify-and-pin-migration-compatibility` (the 8.0.2 bodies were verified by hand on trails#8756; read any that changed since).
 - [ ] `packages/parity/test/api-compare/body-pins.test.ts` covers a file defining one name in two classes with
       different bodies: drift in the second is reported.
 

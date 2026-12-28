@@ -1,5 +1,5 @@
 ---
-title: "html-sanitizer: port the Parser/Scrubber/Serializer concerns so HTML4 and HTML5 vendors parse with their own fragment"
+title: "html-sanitizer: compose the six sanitizers from the Rails concerns, not repeated methods"
 status: draft
 updated: 2026-12-28
 rfc: "0315-html-sanitizer"
@@ -9,7 +9,7 @@ packages:
 deps:
   - nokogiri-html4-document-and-fragment
 deps-rfc: []
-est-loc: 300
+est-loc: 200
 priority: null
 pr: null
 claim: null

@@ -1,13 +1,13 @@
 ---
-title: "Association errors and Thor hand-roll what DidYouMean::Correctable now provides"
+title: "Association errors hand-roll what DidYouMean::Correctable now provides"
 status: draft
 updated: 2026-12-07
 rfc: "0296-activerecord"
 cluster: null
-packages: ["activerecord", "thor"]
+packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: 150
+est-loc: 80
 priority: null
 pr: null
 claim: null
@@ -33,14 +33,12 @@ still carry stand-ins:
   (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/errors.rb:17-18,46-47,87-88`)
   and defines only `corrections`. The hand-written method takes no `highlight:` /
   `did_you_mean:` and does not append the class name `super` appends.
-- `corrections` has two spellings: a getter on `ParameterMissing` and the three
-  association errors, a method on Thor's errors. The ported
-  `Correctable#detailedMessage` reads `this.corrections` as a property;
-  `ExceptionWrapper#corrections`
-  (`packages/actionpack/lib/action-dispatch/middleware/exception-wrapper.ts:193`)
-  reads it as a property too. Ruby calls a method (`name_error.rb:17`).
 
-`port-did-you-mean-correctable-onto-name-error` owns `Correctable#corrections`,
+All three already spell `corrections` as a getter, which is what the ported
+`Correctable#detailedMessage` and `ExceptionWrapper#corrections`
+(`packages/actionpack/lib/action-dispatch/middleware/exception-wrapper.ts:193`) read.
+
+`port-did-you-mean-correctable-onto-name-error` ported `Correctable#corrections`,
 `#spell_checker` and the `correct_error` registry; this story is the includers.
 
 Thor is out of scope. Its own `Correctable` overrides `to_s`
@@ -51,5 +49,5 @@ Thor is out of scope. Its own `Correctable` overrides `to_s`
 
 - The three association errors `include(…, Correctable)` from
   `@blazetrails/did-you-mean` and drop their own `detailedMessage`.
-- `corrections` is read the same way by `Correctable`, `ExceptionWrapper#corrections`
-  and every class that includes `DidYouMean::Correctable`.
+- `detailedMessage({ highlight, didYouMean })` on each of the three answers what
+  `Correctable` answers, covered by a test that fails on the baseline.

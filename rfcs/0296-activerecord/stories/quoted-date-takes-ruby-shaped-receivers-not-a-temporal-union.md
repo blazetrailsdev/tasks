@@ -1,14 +1,13 @@
 ---
-title: "activerecord: quoted_date takes Ruby-shaped receivers, not a Temporal union with private dispatch helpers"
+title: "activerecord: PostgreSQL quoted_date sends year to its receiver, not to a private helper"
 status: draft
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
-packages:
-  - "activerecord"
+packages: ["activerecord", "date"]
 deps: []
 deps-rfc: []
-est-loc: 400
+est-loc: 50
 priority: null
 pr: null
 claim: null

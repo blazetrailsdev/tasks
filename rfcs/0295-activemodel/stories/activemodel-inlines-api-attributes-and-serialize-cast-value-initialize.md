@@ -1,5 +1,5 @@
 ---
-title: "activemodel: API, Attributes and SerializeCastValue initialize are inlined into their includers' constructors"
+title: "activemodel: parity:api pairs API#initialize with the constructor that holds its body"
 status: draft
 updated: 2026-12-28
 rfc: "0295-activemodel"

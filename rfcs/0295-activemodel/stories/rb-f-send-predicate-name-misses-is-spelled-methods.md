@@ -25,8 +25,7 @@ name is spelled directly (`send`, `public_send`)" (ruled 2026-10-20) forbids
 widening the name guessing to make a call site work, so the story is rewritten
 as the call-site convergence of the one Rails body that motivated it.
 Absorbs `rb-f-send-finds-a-predicate-under-either-spelling` (closed as a
-duplicate). Whether the general `?` arm survives is decided by 0194
-`delete-send-name-guessing-arms`.
+duplicate).
 
 `NumericalityValidator#validate_each`
 (`vendor/rails/v8.1.4.1/activemodel/lib/active_model/validations/numericality.rb:14,50-51`)

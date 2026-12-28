@@ -1,5 +1,5 @@
 ---
-title: "kernel-array-converges-on-rb-f-array"
+title: "kernelArray call sites converge on ruby-compat's rbFArray"
 status: draft
 updated: 2026-10-18
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -20,7 +20,7 @@ closed-reason: null
 
 trails#9039 added `["Kernel#Array", "rbFArray"]` to `RUBY_COMPAT_EXPORTS` (`packages/parity/lib/ruby-compat.ts`)
 and converged `routing/mapper.ts` (`map_match`'s `check_via`, `Resource#actions` / `#available_actions`,
-`mapper.rb:1983` and the `Array(@except)` / `Array(@only)` sites) onto ruby-compat `rbFArray`
+`mapper.rb:2145` and the `Array(@except)` / `Array(@only)` sites) onto ruby-compat `rbFArray`
 (`Kernel#Array`, `vendor/ruby/v3.3.11/object.c:3825`). activesupport's `kernelArray`
 (`packages/activesupport/lib/array-utils.ts:2`) is a second spelling of the same Ruby call and is still
 named in 55 `lib` files: 37 in activerecord, 5 in activemodel, 4 in actionview, 3 in

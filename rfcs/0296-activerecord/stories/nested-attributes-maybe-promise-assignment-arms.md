@@ -32,7 +32,7 @@ is a promise while the association is unloaded. Both carry
   `record.assign_attributes(attributes.except(*UNASSIGNABLE_KEYS))` then
   `record.mark_for_destruction if has_destroy_flag?(attributes) && allow_destroy`. The port ends in
   `pending ? pending.then(markIfRequested) : markIfRequested()`.
-- `assignNestedAttributesForOneToOneAssociation` — Rails (`nested_attributes.rb:423-458`) reads
+- `assignNestedAttributesForOneToOneAssociation` — Rails (`nested_attributes.rb:427-462`) reads
   `existing_record = send(association_name)`. The port re-enters itself through
   `assoc.reader`'s promise when the association is unloaded, branches on
   `pending ? pending.then(...)` after `existingRecord.setAttributes(assignable)`, and on
@@ -43,7 +43,7 @@ is a promise while the association is unloaded. Both carry
 The collection twin (`assignNestedAttributesForCollectionAssociation`) chains the same
 maybe-promise through its `assignRecords` closure, and `raiseNestedAttributesRecordNotFoundBang`
 still takes the record as a parameter where Rails' is an instance method
-(`nested_attributes.rb:619-623`).
+(`nested_attributes.rb:622-626`).
 
 RFC 0087 settled `setAttributes` as the awaitable mass-assignment surface, so the convergence is in
 how these bodies consume it, not in making mass assignment synchronous.

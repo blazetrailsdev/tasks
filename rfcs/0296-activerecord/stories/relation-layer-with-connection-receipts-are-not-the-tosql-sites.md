@@ -1,5 +1,5 @@
 ---
-title: "activerecord: the four relation-layer with_connection receipts are not toSql's, and need their own owner"
+title: "activerecord: execMainQuery and loadAsync take a synchronous lease where Rails calls with_connection"
 status: blocked
 updated: 2026-12-28
 rfc: "0296-activerecord"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: 300
+est-loc: 150
 priority: null
 pr: null
 claim: "2026-10-09T01:00:23Z"

@@ -1,5 +1,5 @@
 ---
-title: "relation-load-path-and-references-to-s-invented-arms"
+title: "activerecord: loadAsync, load, execQueries and reset carry arms Rails does not have"
 status: blocked
 updated: 2026-10-09
 rfc: "0296-activerecord"
@@ -24,19 +24,19 @@ left in `pnpm parity:api:arms:report --package=activerecord --direction=invented
 question and cannot be converged one at a time (Rails lines are
 `vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation.rb`):
 
-- `relation.ts#loadAsync` — `+try +if +if +try` — `relation.rb:1138-1155`. Rails is
+- `relation.ts#loadAsync` — `+try +if +if +try` — `relation.rb:1166-1183`. Rails is
   `return load if !c.async_enabled?`, which blocks on the query. `loadAsync` is synchronous in trails, so
   the disabled arm starts `load()` without awaiting it, sets `_loaded`, and swallows the rejection behind a
   `_loadToken` check. The enabled arm stores a bare `Promise<Result>` in `_futureResult` when
   `exec_main_query(async: false)` runs inside a joinable transaction (Rails gets an Array there and takes
   the `result.is_a?(Array)` arm), and attaches a `catch` so an unobserved rejection is not unhandled.
-- `relation.ts#load` — `+if +try +if +if` — `relation.rb:1179-1186`. `_loadResult` is the in-flight
+- `relation.ts#load` — `+if +try +if +if` — `relation.rb:1207-1214`. `_loadResult` is the in-flight
   `load()` promise (trails#8668 made two concurrent loads share one query, and made readers wait for the
   disabled `loadAsync` arm), cleared in a `finally`; `_loadToken` keeps a load that was awaiting when
   `reset` ran from writing its rows.
-- `relation.ts#execQueries` — `+if +if +if` — `relation.rb:1403-1421`. Two `_loadToken` re-checks after
+- `relation.ts#execQueries` — `+if +if +if` — `relation.rb:1431-1453`. Two `_loadToken` re-checks after
   its awaits, and `future instanceof FutureResult ? future.result() : future` for the bare promise above.
-- `relation.ts#reset` — `+if` — `relation.rb:1194-1204` is `@future_result&.cancel`; the port tests
+- `relation.ts#reset` — `+if` — `relation.rb:1222-1232` is `@future_result&.cancel`; the port tests
   `instanceof FutureResult` for the same bare promise.
 
 The shape that removes all four: `loadAsync` becomes `async`, so its disabled arm is `return this.load()`

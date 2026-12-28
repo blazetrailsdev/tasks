@@ -43,7 +43,7 @@ association outside validation (`reply.errors.add("topic", ":invalid")`):
 unloaded singular association outside validation reads the reader's promise as value" pins the
 current arm. After validation the association is loaded and `value` is the record.
 
-`Error#message` (`error.rb:150-158`) is a synchronous getter, so it cannot await the read.
+`Error#message` (`error.rb:134-141`) is a synchronous getter, so it cannot await the read.
 
 ## Acceptance criteria
 

@@ -1,5 +1,5 @@
 ---
-title: "ruby-compat/date: a Temporal.PlainDate seat and the Date it seats are not == in both directions, nor one Hash key"
+title: "date: a Temporal.PlainDate and the Date it seats hash apart, and Date#=== answers nil"
 status: draft
 updated: 2026-12-07
 rfc: "0308-date"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["date"]
 deps: []
 deps-rfc: []
-est-loc: 150
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -24,9 +24,9 @@ between a `Date` and the `PlainDate` that seats it, in both directions. Two
 members still do not. Checked against trails `296bd62ad9` on 2026-12-28.
 
 - `rbHash` of the two differs (`Date#hash`, `packages/date/lib/date.ts:5557`;
-  `vendor/ruby/v3.3.11/ext/date/date_core.c:6841-6853`), so they are two keys of
+  `vendor/ruby/v3.3.11/ext/date/date_core.c:6942`), so they are two keys of
   one ruby-compat `Hash`.
-- `Date#===` (`caseEquals`, `date.ts:5538`; `date_core.c:6798-6820`) answers `nil`
+- `Date#===` (`caseEquals`, `date.ts:5538`; `date_core.c:6902`) answers `nil`
   for a `Temporal.PlainDate` of the same day.
 
 ## Acceptance criteria

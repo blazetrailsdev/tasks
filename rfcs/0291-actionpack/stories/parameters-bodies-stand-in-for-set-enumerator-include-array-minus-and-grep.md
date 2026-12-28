@@ -1,13 +1,13 @@
 ---
-title: "Parameters bodies use JS stand-ins for Set, Enumerator#include?, Array#- and grep"
+title: "Three Parameters bodies use JS stand-ins for Set, Array#- and grep"
 status: draft
 updated: 2026-12-07
 rfc: "0291-actionpack"
 cluster: null
-packages: ["actionpack", "ruby-compat"]
+packages: ["actionpack"]
 deps: []
 deps-rfc: []
-est-loc: 200
+est-loc: 60
 priority: null
 pr: null
 claim: null

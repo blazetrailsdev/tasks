@@ -25,7 +25,7 @@ cache"), and two trails-only guards cover the gap:
 
 - the `_defaultAttributes` reset in `applyColumnsHash`
   (`packages/activerecord/lib/model-schema.ts`; Rails `_default_attributes`,
-  `attributes.rb:241-252`)
+  `attributes.rb:253-265`)
 - the cold-schema replay flag (`packages/activerecord/lib/attributes.ts:51-56`)
 
 Rails has no cold case: `load_schema!`
@@ -35,7 +35,7 @@ because what the raise is has not been decided.
 
 Measured when the enum guard's removal was tried (2026-10-07): 162 files under
 `packages/` hold an ad-hoc `class X extends Base` with a declared attribute, 76
-of them in `activerecord/src` with no `fixtures()` warm, and 18 tests in
+of them in `packages/activerecord` with no `fixtures()` warm, and 18 tests in
 `attribute-methods.trails.test.ts` and `attributes.test.ts` go red.
 
 The third guard, the `!stiEnabled` disjunct, is gone:

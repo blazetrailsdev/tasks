@@ -33,8 +33,8 @@ trails#8682 added one assignment to the port (`packages/activerecord/lib/relatio
 
 `_fromLimitedIds` is a `WeakMap` from an eager-loaded, limited `from` source relation to the primary keys
 `Relation#_materializeDeferredDistinctPkPredicates` fetched for it. `QueryMethods#build_from`
-(`relation/query_methods.rb:1783-1796`) reads it so the executed SQL filters by ids, where Rails runs
-`distinct_relation_for_primary_key` in line (`relation/finder_methods.rb:473-477`).
+(`relation/query_methods.rb:1806-1819`) reads it so the executed SQL filters by ids, where Rails runs
+`distinct_relation_for_primary_key` in line (`relation/finder_methods.rb:474-478`).
 
 The carry exists because `pluck`, `ids` and the calculations (`packages/activerecord/lib/relation/calculations.ts`)
 drain the RECEIVER and then build the relation they run by copying it: `this.spawn()` in `pluck` and `ids`,

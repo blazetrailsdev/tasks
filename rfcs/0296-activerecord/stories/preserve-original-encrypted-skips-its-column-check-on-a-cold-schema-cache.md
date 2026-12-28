@@ -1,5 +1,5 @@
 ---
-title: "preserve-original-encrypted-skips-its-column-check-on-a-cold-schema-cache"
+title: "activerecord: preserve_original_encrypted skips its column check on a cold schema cache"
 status: blocked
 updated: 2026-10-09
 rfc: "0296-activerecord"
@@ -23,7 +23,7 @@ Left over from `encryption-preserve-original-column-check-waits-for-reflection` 
 removed the post-reflection re-check and its `_ignoreCasePreservedAttributes` bookkeeping.
 
 Rails' `preserve_original_encrypted`
-(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/encryption/encryptable_record.rb:99-107`) raises
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/encryption/encryptable_record.rb:98-107`) raises
 `Errors::Configuration` at declaration when `column_names` lacks `original_<name>`; `column_names`
 loads the schema in line.
 

@@ -1,10 +1,10 @@
 ---
-title: "globalid: URI::GID defines hash and eql? as URI::Generic does"
+title: "ruby-compat: URI::Generic defines hash and eql?, so URI::GID inherits both"
 status: ready
 updated: 2026-11-16
 rfc: "0314-globalid"
 cluster: null
-packages: []
+packages: ["globalid", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 60

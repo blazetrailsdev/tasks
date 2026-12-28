@@ -22,7 +22,7 @@ closed-reason: null
 (`packages/activerecord/lib/connection-adapters/abstract/connection-pool.ts:932`)
 carries a `CONVERGEABLE` receipt that cites this story.
 It is the synchronous connection lease: Rails' `ConnectionPool#with_connection`
-(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:294-326`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:452-471`)
 is the only form, and it is synchronous in Ruby because every query is.
 
 The receipt is re-pointed here because the story it cited is a pool-seam receipt

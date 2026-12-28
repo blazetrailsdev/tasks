@@ -27,7 +27,7 @@ closed-reason: null
 Everything it needs is ported: `Pathname#join`
 (`packages/ruby-compat/lib/pathname.ts`), and `File.join` takes anything that
 answers `toPath` (`packages/ruby-compat/lib/file.ts`). The test is still excluded
-at `parity/unscoped.ts:29-39`, with a reason that says neither exists. Checked against trails `296bd62ad9` on 2026-12-28.
+at `parity/unscoped.ts:27-36`, with a reason that says neither exists. Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 

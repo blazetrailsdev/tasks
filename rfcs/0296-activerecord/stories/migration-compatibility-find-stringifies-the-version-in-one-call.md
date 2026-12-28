@@ -39,7 +39,7 @@ number standing in for a Ruby Float; the audit in
       its `.0`), and the ternary and the `@inventedArm if` receipt are gone.
 - [ ] The decision on how a Ruby Float literal reaches a trails API (`Migration[8.0]` /
       `Migration.get(8.0)`) is recorded in the PR body with the call sites it covers
-      (`migration.ts:949`, `schema.rb:72`'s `ActiveRecord::Schema[…]`).
+      (`migration.ts:1006`, `schema.rb:72`'s `ActiveRecord::Schema[…]`).
 - [ ] If no single call can render `8` as `"8.0"` without the same arm inside it, the story is
       blocked with that blocker rather than closed by a justification.
 - [ ] `migration/compatibility.test.ts` and `migration.test.ts` stay green.

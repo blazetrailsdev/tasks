@@ -20,7 +20,7 @@ closed-reason: null
 ## Context
 
 Left by trails#8713, which moved `in_batches`' option validation ahead of `act_on_ignored_order`
-(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation/batches.rb:258-265`).
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation/batches.rb:259-265`).
 
 Rails' `ensure_valid_options_for_batching!` (`batches.rb:305-325`) reads
 `model.schema_cache.indexes(table_name)` in line and raises

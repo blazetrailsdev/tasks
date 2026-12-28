@@ -21,7 +21,7 @@ closed-reason: null
 trails#9017 made `stubConst` (`packages/activesupport/lib/testing/constant-stubbing.ts`)
 defer its restore until an async block settles, mirroring the `ensure` of
 `ActiveSupport::Testing::ConstantStubbing#stub_const`
-(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/testing/constant_stubbing.rb:28-45`).
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/testing/constant_stubbing.rb:28-51`).
 To stay under the LOC ceiling, its regression test
 (`packages/activesupport/test/testing/constant-stubbing.test.ts`) covers only the
 `exists: true` arm with a block that resolves. Two cases have no test: the

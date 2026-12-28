@@ -31,7 +31,7 @@ ruby-compat has no `Numeric === x` predicate. `rbFloatTypeP` and `rbIntegerTypeP
 
 ## Converged so far
 
-Checked against trails `5cb66df290` on 2026-12-14.
+Checked against trails `296bd62ad9` on 2026-12-28.
 
 - `rbObjIsKindOf(x, rbCNumeric)` is true for a number, a bigint and a `BigDecimal`, and `Rational` and `Complex` extend `rbCNumeric`.
 - sqlite3's `quote` still tests `typeof value === "number" || value instanceof BigDecimal` (`packages/activerecord/lib/connection-adapters/sqlite3/quoting.ts:30`).

@@ -1,5 +1,5 @@
 ---
-title: "ruby-compat: Hash#delete_if / keep_if / reject have no Map arm; reject dups through rb_obj_dup, not hash_dup_with_compare_by_id"
+title: "ruby-compat: Hash#reject keeps the default, and dup / deleteIf lose a bare Map's entries"
 status: draft
 updated: 2026-12-07
 rfc: "0348-ruby-compat"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 100
+est-loc: 70
 priority: null
 pr: null
 claim: null

@@ -1,5 +1,5 @@
 ---
-title: "ruby-compat/date: Marshal cannot dump a Temporal.PlainDateTime (DateTime seat) or a Time seat"
+title: "date: Marshal cannot dump a Temporal.PlainDateTime (the DateTime seat)"
 status: draft
 updated: 2026-12-07
 rfc: "0308-date"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["date", "ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 300
+est-loc: 100
 priority: null
 pr: null
 claim: null
