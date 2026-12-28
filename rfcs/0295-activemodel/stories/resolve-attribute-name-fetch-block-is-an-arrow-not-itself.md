@@ -19,13 +19,13 @@ closed-reason: "PERMANENT: Operator ruling 2026-12-28. An inline identity arrow,
 ## Context
 
 `ActiveModel::AttributeMethods::ClassMethods#resolve_attribute_name`
-(`vendor/rails/v8.0.2/activemodel/lib/active_model/attribute_methods.rb:396-398`) is
+(`vendor/rails/v8.1.4.1/activemodel/lib/active_model/attribute_methods.rb:396-398`) is
 
 ```ruby
 attribute_aliases.fetch(super, &:itself)
 ```
 
-`packages/activemodel/src/attribute-methods.ts` spells the block
+`packages/activemodel/lib/attribute-methods.ts` spells the block
 `block((key) => key)`: an arrow naming a parameter where Rails passes
 `Kernel#itself` (`rb_obj_itself`, `vendor/ruby/v3.3.11/object.c:614`) as the block.
 ruby-compat has no `itself`. The reviewer of trails PR 8409 raised it on each

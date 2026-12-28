@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-Found while shipping trails#8434 (`Attribute#initialize_dup`, `activemodel/lib/active_model/attribute.rb:155-159`, `@value = @value.dup`).
+Found while shipping trails#8434 (`Attribute#initialize_dup`, `activemodel/lib/active_model/attribute.rb:163-167`, `@value = @value.dup`).
 
-In Ruby every object answers `dup` through `Kernel#dup` (`vendor/ruby/v3.3.11/object.c:591` `rb_obj_dup`), so `value.send(:dup)` always dispatches. ruby-compat's `rbFSend(value, "dup")` (`packages/ruby-compat/src/object.ts`, `sendInternal`) only walks the prototype chain for a property named `dup`, and raises `NoMethodError: undefined method 'dup' for an instance of Array` (likewise for `Map`, `Set`, a plain object, `Time`, a JS `Date` and a plain class instance). `rbObjRespondTo(value, "dup")` answers false for the same values.
+In Ruby every object answers `dup` through `Kernel#dup` (`vendor/ruby/v3.3.11/object.c:591` `rb_obj_dup`), so `value.send(:dup)` always dispatches. ruby-compat's `rbFSend(value, "dup")` (`packages/ruby-compat/lib/object.ts`, `sendInternal`) only walks the prototype chain for a property named `dup`, and raises `NoMethodError: undefined method 'dup' for an instance of Array` (likewise for `Map`, `Set`, a plain object, `Time`, a JS `Date` and a plain class instance). `rbObjRespondTo(value, "dup")` answers false for the same values.
 
 So a Rails body that sends `dup` has to be ported as a direct `rbObjDup(value)` call, and a dynamic `send(name)` whose name happens to be `dup` (or `clone`) fails where Ruby succeeds.
 

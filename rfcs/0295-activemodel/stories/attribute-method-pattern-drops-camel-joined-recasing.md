@@ -19,7 +19,7 @@ closed-reason: null
 
 ## Context
 
-`vendor/rails/v8.0.2/activemodel/lib/active_model/attribute_methods.rb:476-493`:
+`vendor/rails/v8.1.4.1/activemodel/lib/active_model/attribute_methods.rb:476-493`:
 
     @regex = /\A(?:#{Regexp.escape(@prefix)})(.*)(?:#{Regexp.escape(@suffix)})\z/
     @method_name = "#{prefix}%s#{suffix}"
@@ -32,7 +32,7 @@ closed-reason: null
       @method_name % attr_name
     end
 
-`packages/activemodel/src/attribute-methods.ts`'s `AttributeMethodPattern` has an invented
+`packages/activemodel/lib/attribute-methods.ts`'s `AttributeMethodPattern` has an invented
 `camelJoined` getter: a prefix not ending in `_` is joined camelCase (`resetName`). `methodName`
 upcases the attribute and `match` re-cases `$1` through an invented private `attrName` helper.
 trails#8422 converged `match` to the one regex test; the re-casing helper is what is left. The

@@ -7,7 +7,7 @@ cluster: null
 packages: ["activesupport", "actionview"]
 deps: []
 deps-rfc: []
-est-loc: 60
+est-loc: 30
 priority: null
 pr: null
 claim: null
@@ -21,13 +21,13 @@ closed-reason: null
 `String#delete_suffix` (`vendor/ruby/v3.3.11/string.c:10878` `rb_str_delete_suffix`) has no
 exported ruby-compat function, so each Rails body that calls it open-codes it:
 
-- `packages/ruby-compat/src/string/method-table.ts:393-397` has a module-private
+- `packages/ruby-compat/lib/string/method-table.ts:393-397` has a module-private
   `deleteSuffix` (and `deletePrefix` beside it), reachable only through the `RString`
   method table.
-- `packages/activesupport/src/core-ext/load-error.ts:14-16` re-declares a local
+- `packages/activesupport/lib/core-ext/load-error.ts:14-16` re-declares a local
   `deleteSuffix` for `LoadError#is_missing?`
   (`activesupport/lib/active_support/core_ext/load_error.rb`).
-- `packages/actionview/src/helpers/form-helper.ts` `FormBuilder#fieldsFor` spells
+- `packages/actionview/lib/helpers/form-helper.ts` `FormBuilder#fieldsFor` spells
   `object_name.to_s.delete_suffix("[]")`
   (`actionview/lib/action_view/helpers/form_helper.rb:2312`) as an `endsWith` /
   `slice(0, -2)` pair (trails#8327 review finding 1).
@@ -37,12 +37,12 @@ rule.
 
 ## Converged so far
 
-Checked against trails `b93373ccb0` on 2026-12-01.
+Checked against trails `296bd62ad9` on 2026-12-28.
 
-- ruby-compat exports `deleteSuffix` (`packages/ruby-compat/lib/string/method-table.ts:626`).
+- ruby-compat exports `deleteSuffix` (`packages/ruby-compat/lib/string/method-table.ts:648`), and zeitwerk already imports it.
 
 ## Acceptance criteria
 
-- `packages/activesupport/lib/core-ext/load-error.ts:14` drops its local `deleteSuffix` and imports ruby-compat's.
-- `FormBuilder#fieldsFor` calls `deleteSuffix(String(objectName), "[]")` (`form_helper.rb:2311`) in place of the `endsWith` / `slice(0, -2)` pairs at `packages/actionview/lib/helpers/form-helper.ts:675-678` and `:805`.
-- `pnpm parity:api:extra:gate` stays green for ruby-compat.
+- [ ] `packages/activesupport/lib/core-ext/load-error.ts:14` drops its local `deleteSuffix` and imports ruby-compat's.
+- [ ] `FormBuilder#fieldsFor` calls `deleteSuffix(String(objectName), "[]")` in place of the `endsWith` / `slice(0, -2)` pairs at `packages/actionview/lib/helpers/form-helper.ts:679` and `:806`.
+- [ ] `pnpm parity:api:extra:gate` stays green for ruby-compat.

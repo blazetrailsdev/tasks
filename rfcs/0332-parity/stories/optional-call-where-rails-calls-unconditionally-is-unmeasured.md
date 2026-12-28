@@ -20,7 +20,7 @@ closed-reason: null
 
 Found while shipping `test-fixtures-is-a-live-module-so-before-setup-reaches-super` (trails PR 8355).
 
-Rails' `ActiveRecord::TestFixtures#before_setup` is `setup_fixtures; super` (`vendor/rails/v8.0.2/activerecord/lib/active_record/test_fixtures.rb:9-12`). The `super` is unconditional. trails' port in `packages/activerecord/src/test-fixtures.ts` is `TestFixtures.superMethod(this, "beforeSetup")?.()`, and `SharedRoutes#beforeSetup` (`packages/actionpack/src/test-helpers/abstract-unit.ts:101`) has the same `?.()`. An optional call turns a Ruby `NoMethodError` into a silent skip. It is a guard Rails does not have.
+Rails' `ActiveRecord::TestFixtures#before_setup` is `setup_fixtures; super` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/test_fixtures.rb:9-12`). The `super` is unconditional. trails' port in `packages/activerecord/lib/test-fixtures.ts` was `TestFixtures.superMethod(this, "beforeSetup")?.()`, and `SharedRoutes#beforeSetup` (`packages/actionpack/test/support/abstract-unit.ts`) had the same `?.()`. An optional call turns a Ruby `NoMethodError` into a silent skip. It is a guard Rails does not have.
 
 No gate measures it, and no receipt can record it:
 
@@ -30,11 +30,16 @@ No gate measures it, and no receipt can record it:
 
 So the deviation shipped with its story id only in the PR body, which is the place CLAUDE.md says a deviation must not be justified.
 
-The call extractor is `scripts/api-compare/extract-ts-api.ts`; the receipt audit is `scripts/api-compare/receipt-audit.ts`; the argument lint is `scripts/api-compare/lint-call-args.ts`.
+The call extractor is `packages/parity/lib/api-compare/extract-ts-api.ts`; the receipt audit is `packages/parity/lib/api-compare/receipt-audit.ts`; the argument lint is `packages/parity/lib/api-compare/lint-call-args.ts`.
+
+## Converged so far
+
+Checked against trails `296bd62ad9` on 2026-12-28.
+
+- Both known instances are converged (trails#8373), and no `superMethod(...)?.()` is left in the tree. There is still no gate.
 
 ## Acceptance criteria
 
-- A TS call spelled `x?.()` or `x?.m()` where the Ruby call is unconditional (no `&.`, no `respond_to?` / `defined?` guard in the Ruby body) is reported: either as a row of the call-argument gate, or by a lint of its own. `superMethod(...)?.()` against a bare Ruby `super` is the first case it must catch.
-- That row is receiptable at the call site with the existing `PERMANENT | CONVERGEABLE <story-id>` shape, and the receipt is not reported stale while the optional call is still there.
-- The two known instances (`test-fixtures.ts` `beforeSetup` / `afterTeardown`, `abstract-unit.ts` `SharedRoutes#beforeSetup`) are either converged by `test-fixtures-super-drops-its-optional-call-guard` first or carry the new receipt naming it.
-- The gate starts at its measured count and is only-shrink.
+- [ ] A TS call spelled `x?.()` or `x?.m()` where the Ruby call is unconditional (no `&.`, no `respond_to?` / `defined?` guard in the Ruby body) is reported, as a row of the call-argument gate or by a lint of its own. `superMethod(...)?.()` against a bare Ruby `super` is the first case it must catch, pinned by a fixture.
+- [ ] The row is receiptable at the call site with the existing `PERMANENT | CONVERGEABLE <story-id>` shape, and the receipt is not reported stale while the optional call is there.
+- [ ] The gate starts at its measured count and is only-shrink.

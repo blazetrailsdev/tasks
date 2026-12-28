@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`Enumerable#sum` is Ruby core, `vendor/ruby/v3.3.11/enum.c:4760` `enum_sum`, with its memo helpers at `enum.c:4530-4720` (`sum_iter`, `sum_iter_fixnum` / `_bignum` / `_rational` / `_some_value`, `sum_iter_Kahan_Babuska`, `sum_iter_normalize_memo`, `int_range_sum`). Rails does not define it: `core_ext/enumerable.rb:241-253` only overrides `Range#sum` and calls `super` into it.
+`Enumerable#sum` is Ruby core, `vendor/ruby/v3.3.11/enum.c:4760` `enum_sum`, with its memo helpers at `enum.c:4530-4720` (`sum_iter`, `sum_iter_fixnum` / `_bignum` / `_rational` / `_some_value`, `sum_iter_Kahan_Babuska`, `sum_iter_normalize_memo`, `int_range_sum`). Rails does not define it: `core_ext/enumerable.rb:253-265` only overrides `Range#sum` and calls `super` into it.
 
 trails#8271 ported it faithfully, but in `packages/activesupport/lib/enumerable-utils.ts` as the exported function `sum(collection, ...args)`, not in ruby-compat. Its supporting MRI pieces (`numericPlus`, `rbPlus`, `rbBigNorm`, `rbDbl2num`, `rbFloatTypeP`, `rbIntegerTypeP`, `Complex`) already live in `packages/ruby-compat/lib/numeric.ts` / `complex.ts`. ruby-compat's `Enumerable` module (`packages/ruby-compat/lib/enumerable.ts`, `Init_Enumerable` at `enum.c:5047`) is the mixin where `each`-derived members belong, and it holds `findAll` / `map` / `first` / `isAny` today.
 
@@ -28,7 +28,7 @@ trails#8271 ported it faithfully, but in `packages/activesupport/lib/enumerable-
 
 Checked against trails `68bf2aeacf` on 2026-12-01.
 
-- sum and its sumIter\* helpers live in ruby-compat/lib/enumerable.ts (:1062, :1188) and activesupport/lib/core-ext/enumerable.ts:249 keeps only Range#sum.
+- sum and its sumIter\* helpers live in ruby-compat/lib/enumerable.ts (:1157, :1222) and activesupport/lib/core-ext/enumerable.ts:243 keeps only Range#sum.
 - the Array#sum decision is not recorded.
 
 ## Acceptance criteria

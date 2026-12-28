@@ -1,5 +1,5 @@
 ---
-title: "Ruby flatten ported as .flat(Infinity) never sends to_ary: converge the 34 sites onto ruby-compat flatten"
+title: "activerecord: concat and delete do not flatten a relation, because .flat never sends to_ary"
 status: draft
 updated: 2026-10-02
 rfc: "0082-ruby-ts-idiom-conversion-classes"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 250
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -18,48 +18,21 @@ closed-reason: null
 
 ## Context
 
-Surfaced by the trails#8402 review of `ActiveModel::Access` (`activemodel/lib/active_model/access.rb:8-14`).
-Ruby's `Array#flatten` with no level (`vendor/ruby/v3.3.11/array.c:6305-6385` `flatten`, bound at
-`:6476` `rb_ary_flatten`) is not `Array.prototype.flat(Infinity)`:
+Ruby's `Array#flatten` (`vendor/ruby/v3.3.11/array.c:6476` `rb_ary_flatten`) sends `to_ary` to each
+element; JS `flat(Infinity)` flattens only native arrays. CLAUDE.md § "Native first" keeps
+`xs.flat(Infinity)` where every element is a plain value, and `ruby-compat-native-credits-and-sweep`
+(RFC 0332) owns that rule. This story is what is left: the sites where an element can answer `to_ary`.
 
-- each element goes through `rb_check_array_type` (`array.c:975`), so an object answering `to_ary`
-  is flattened in, and a `to_ary` answering a non-Array raises `conversion_mismatch`
-  (`vendor/ruby/v3.3.11/object.c:3132-3138`);
-- an array reached again on its own path raises `ArgumentError: tried to flatten recursive array`
-  (`array.c:6358-6363`), where `flat(Infinity)` overflows the stack.
+A loaded `Relation` answers `toAry` (`packages/activerecord/lib/relation.ts:770`), so Rails'
+`post.comments.concat(relation)` and `delete(relation)` take the relation's records. In trails:
 
-trails#8402 added ruby-compat's `flatten(ary)` (`packages/ruby-compat/src/array.ts`) with both arms
-and put `flatten` in `RECEIVER_AS_FIRST_ARG` (`scripts/api-compare/receiver-as-first-arg.ts`), but
-converged only `Access`. `grep -rn "\.flat(Infinity)" packages/*/src --include=*.ts | grep -v test.ts`
-lists 34 remaining sites, each porting a Ruby `flatten` / `flatten!`:
+- `CollectionAssociation#concat` is `records.flat()` (`packages/activerecord/lib/associations/collection-association.ts:201`), one level and native arrays only. Rails is `records = records.flatten` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/collection_association.rb:132`).
+- `CollectionAssociation#deleteOrDestroy` is `coerced.flat(Infinity)` (`:543`). Rails is `records = records.flatten` (`collection_association.rb:392`).
 
-- actionpack: `abstract-controller/helpers.ts:62,183`, `action-dispatch/routing/mapper.ts:1381`,
-  `action-dispatch/middleware/server-timing.ts:86`
-- actionview: `digestor.ts:35,163`, `helpers/asset-tag-helper.ts:327,382`, `helpers/form-tag-helper.ts:71`
-- activemodel: `validations/helper-methods.ts:36`, `error.ts:110`
-- activerecord: `store.ts:157`, `test-fixtures.ts:98`,
-  `associations/collection-association.ts:158,617,761`,
-  `connection-adapters/postgresql/oid/array.ts:203`,
-  `connection-adapters/postgresql/schema-statements.ts:463`,
-  `relation/finder-methods.ts:396,400`, `relation/predicate-builder.ts:72`, `relation/batches.ts:465`,
-  `relation/query-methods.ts:351,1229`
-- activesupport: `hash-utils.ts:364`, `tagged-logging.ts:112`
-- arel: `select-manager.ts:267`
-- i18n: `backend/flatten.ts:56`
-- rack-test: `utils.ts:101`
-- trailties: `thor/parser/argument.ts:98`, `thor/shell/basic.ts:254`
-
-`converge-array-flatten-depth-and-assert-routing-mutation` (this RFC) is the depth-1 `flat()` site in
-`strong-parameters.ts`; it converges onto the same helper.
+ruby-compat's `flatten` (`packages/ruby-compat/lib/array.ts`) sends `to_ary`.
 
 ## Acceptance criteria
 
-- [ ] Every site above whose Rails body calls `flatten` / `flatten!` calls ruby-compat's `flatten` (a site whose Rails body does not call `flatten` is listed in the PR body with its `file:line` instead).
-- [ ] `eslint/no-ruby-compat-reimplementation` (or the call mapping in `scripts/parity/conventions.ts`) flags a new `.flat(Infinity)` in a ported body.
-- [ ] `pnpm parity:api:calls` and `pnpm parity:api:calls:args` green with no new baseline row.
-
-## Verification
-
-```bash
-pnpm parity:api:calls && pnpm parity:api:calls:args && pnpm vitest run packages/ruby-compat/src/array.trails.test.ts
-```
+- [ ] Both sites call ruby-compat's `flatten`, with a test that passes a loaded relation to each and fails on the current code.
+- [ ] Any other `.flat(Infinity)` whose elements can answer `to_ary` is converged too; the rest stay native.
+- [ ] `pnpm parity:api:calls` and `pnpm parity:api:calls:args` green with no new row.

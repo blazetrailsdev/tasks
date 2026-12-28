@@ -21,7 +21,7 @@ closed-reason: null
 Surfaced by the `activerecord-audit-permanent-receipts-associations` audit: the receipt below was `PERMANENT`, no CLAUDE.md section ratifies it, and it is re-tagged `CONVERGEABLE` onto this story.
 
 `Preloader::ThroughAssociation` builds its two owner maps with `map`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/associations/preloader/through_association.rb:88-94`):
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/preloader/through_association.rb:88-94`):
 
 ```ruby
 def source_records_by_owner
@@ -34,7 +34,7 @@ end
 ```
 
 In trails `recordsByOwner()` is async, so
-`packages/activerecord/src/associations/preloader/through-association.ts` writes a `for … of` loop that
+`packages/activerecord/lib/associations/preloader/through-association.ts` writes a `for … of` loop that
 awaits each loader and pushes — a sequential `map` with no `map` call — and both methods carry
 `@missingRailsCall map`. `Promise.all(loaders.map(...))` would emit the call but starts every loader at
 once, where Ruby runs them in order.
@@ -55,5 +55,5 @@ lines; land the two together or in either order.
 ## Verification
 
 ```bash
-pnpm parity:api:calls && pnpm vitest run packages/activerecord/src/associations/nested-through-preloader.trails.test.ts packages/activerecord/src/associations/has-many-through-associations.test.ts
+pnpm parity:api:calls && pnpm vitest run packages/activerecord/test/cases/associations/nested-through-preloader.trails.test.ts packages/activerecord/test/cases/associations/has-many-through-associations.test.ts
 ```

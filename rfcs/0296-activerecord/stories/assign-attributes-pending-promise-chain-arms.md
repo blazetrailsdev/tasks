@@ -21,11 +21,11 @@ closed-reason: null
 
 ## Context
 
-`packages/activerecord/src/attribute-assignment.ts` `_assignAttributes` and
+`packages/activerecord/lib/attribute-assignment.ts` `_assignAttributes` and
 `assignNestedParameterAttributes` return `Promise<void> | void` and thread a `pending`
 promise through the loop, so an awaitable `_assignAttribute` (an association writer reached
 from `update` / `create`) is sequenced while the constructor path stays synchronous
-(RFC 0087). Rails' bodies (`vendor/rails/v8.0.2/activerecord/lib/active_record/attribute_assignment.rb:6-28`)
+(RFC 0087). Rails' bodies (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/attribute_assignment.rb:6-28`)
 are a plain `each` with three arms and two trailing `if`s. The chain adds four `if`s to
 `_assignAttributes` and two to `assignNestedParameterAttributes` in
 `pnpm parity:api:arms:report --package=activerecord --direction=invented`; both carry

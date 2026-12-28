@@ -22,10 +22,10 @@ closed-reason: null
 Surfaced converging `activerecord-converge-invented-control-flow-arms-associations-part-2` (RFC 0178).
 
 Rails' `CollectionAssociation#load_target`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/associations/collection_association.rb:272-279`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/collection_association.rb:276-283`)
 is one `if find_target?` arm, and `#reader` (`:35-44`) is `reload if stale_target?`.
 
-trails' `loadTarget` (`packages/activerecord/src/associations/collection-association.ts`) adds three
+trails' `loadTarget` (`packages/activerecord/lib/associations/collection-association.ts`) adds three
 arms Rails does not have: an in-flight memo (`if (this.#loadingTarget) return …`), a
 `if (!this.isLoaded())` re-check inside the `.then`, and the `.finally` that clears the memo.
 `reader` adds `if (reloaded instanceof Promise) reloaded.catch(() => {})`.

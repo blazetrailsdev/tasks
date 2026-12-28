@@ -20,7 +20,7 @@ closed-reason: null
 ## Context
 
 Rails' `with_role_and_shard`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_handling.rb:394-403`) is
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_handling.rb:397-407`) is
 
 ```ruby
 return_value = yield
@@ -30,7 +30,7 @@ return_value
 
 so a Relation the block returns is loaded while the role/shard entry is still
 on `connected_to_stack`. trails' `withRoleAndShard`
-(`packages/activerecord/src/connection-handling.ts`) takes the same two Rails
+(`packages/activerecord/lib/connection-handling.ts`) takes the same two Rails
 arms, plus one Rails does not have: when the block is `async` its value arrives
 through a promise, so the body tests `returnValue instanceof Promise` and runs
 the Relation check in a `.then`. `connection-handling.test.ts` "calls .load()

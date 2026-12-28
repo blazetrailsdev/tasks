@@ -18,19 +18,19 @@ closed-reason: null
 
 ## Context
 
-`packages/date/src/date.ts` and `time.ts` raise the JS global `TypeError` where the
-date gem raises Ruby's `TypeError` (`rb_eTypeError`): `date.ts:577,580,4105,4126,4296,4408,4478,5721,5763,6560,6602`
-and `time.ts:158,1530`. For example `check_numeric`
+`packages/date/lib/date.ts` and `time.ts` raise the JS global `TypeError` where the
+date gem raises Ruby's `TypeError` (`rb_eTypeError`): `date.ts:572,575,4113,4274,4386,4462,5725,5767,6537,6579`
+and `time.ts:149,1868,2198,2221`. For example `check_numeric`
 (`vendor/ruby/v3.3.11/ext/date/date_core.c`, called from `date_initialize` at `:3518-3524`) is
-`checkNumeric` at `date.ts:4408`.
+`checkNumeric` at `date.ts:4386`.
 
-The ported class already exists: `TypeError` in `packages/ruby-compat/src/type-error.ts`, which extends
+The ported class already exists: `TypeError` in `packages/ruby-compat/lib/type-error.ts`, which extends
 `StandardError` so a Ruby `rescue` can catch it by class. Because date raises the native one, a caller
 cannot tell a Ruby `TypeError` from a JS runtime fault.
 
 Surfaced by trails#8333: `ActiveModel::Type::Date#new_date`
-(`vendor/rails/v8.0.2/activemodel/lib/active_model/type/date.rb:66-70`, `::Date.new(year, mon, mday) rescue nil`)
-has to rescue `StandardError || TypeError` (native) at `packages/activemodel/src/type/date.ts:98`, which also
+(`vendor/rails/v8.1.4.1/activemodel/lib/active_model/type/date.rb:67-71`, `::Date.new(year, mon, mday) rescue nil`)
+has to rescue `StandardError || TypeError` (native) at `packages/activemodel/lib/type/date.ts:82`, which also
 swallows a genuine JS `TypeError` thrown inside `Date.new`.
 
 ## Converged shape
@@ -40,6 +40,6 @@ swallows a genuine JS `TypeError` thrown inside `Date.new`.
 
 ## Acceptance criteria
 
-- [ ] Every Ruby-`TypeError` raise site in `packages/date/src` constructs ruby-compat's `TypeError`.
-- [ ] `packages/activemodel/src/type/date.ts` `newDate` rescues `StandardError` only; a native `TypeError` propagates, with a test.
+- [ ] Every Ruby-`TypeError` raise site in `packages/date/lib` constructs ruby-compat's `TypeError`.
+- [ ] `packages/activemodel/lib/type/date.ts` `newDate` rescues `StandardError` only; a native `TypeError` propagates, with a test.
 - [ ] Date-package tests that assert `toThrow(TypeError)` name the ported class.

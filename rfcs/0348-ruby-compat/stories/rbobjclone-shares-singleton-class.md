@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`rbObjClone` (`packages/ruby-compat/src/include.ts`) gives the clone the receiver's prototype as-is. When the
+`rbObjClone` (`packages/ruby-compat/lib/include.ts`) gives the clone the receiver's prototype as-is. When the
 receiver has a singleton class (`rbObjSingletonClass`, `object.ts`), the clone therefore SHARES it.
 MRI's `rb_obj_clone_setup` (`vendor/ruby/v3.3.11/object.c:461-465`) calls
 `rb_singleton_class_clone_and_attach`, so the clone gets its own copy of the singleton class. So in Ruby,

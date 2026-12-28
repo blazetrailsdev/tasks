@@ -19,16 +19,21 @@ closed-reason: null
 
 ## Context
 
-`call-mismatches-exclude/activerecord/type-caster/connection.json` — `type_for_attribute` omits
-`with_connection`: `vendor/rails/v8.0.2/activerecord/lib/active_record/type_caster/connection.rb` reads
-`@klass.with_connection { |connection| connection.lookup_cast_type_from_column(column) }`. The port reads
-the column's cast type without a lease. This body is synchronous in Rails and reached from Arel type
-casting; CLAUDE.md § "Schema reflection peeks at a warm cache" scopes which sync leases are ratified
-(none).
+`TypeCaster::Connection#type_for_attribute` reads the cast type with
+`@klass.with_connection { |c| column.fetch_cast_type(c) }`
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/type_caster/connection.rb:23`). trails calls
+`this._klass.connectionPool().withConnectionSync((connection) => column.fetchCastType(connection))`
+(`packages/activerecord/lib/type-caster/connection.ts`), because the method is synchronous and reached
+from Arel type casting, while `withConnection` returns a promise. The missing `with_connection` call is
+baselined in `packages/activerecord/parity/call-mismatches-exclude/activerecord/type-caster/connection.json`,
+whose reason still says the body takes a permanent checkout.
+
+Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 
-- [ ] The body follows Rails through the settled sync shape available after RFC 0152 (a `withConnection` lease where the caller is async, or the ratified warm-cache peek) — name which in the PR; row deleted.
+- [ ] The body makes Rails' `with_connection` call through the settled sync shape, or no longer needs a connection here. Rails' own comment at the call site says the connection goes away after 8.1. Name the route in the PR.
+- [ ] The baseline row is deleted.
 
 ## Verification
 
