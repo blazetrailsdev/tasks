@@ -1,7 +1,7 @@
 ---
 title: "active_storage:install copies the compiled dist .js migration, not the .ts source"
-status: draft
-updated: 2026-11-19
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["activestorage"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "install-migrations-copies-ts-source-not-dist"
 blocked-by: null
 closed-reason: null
 ---

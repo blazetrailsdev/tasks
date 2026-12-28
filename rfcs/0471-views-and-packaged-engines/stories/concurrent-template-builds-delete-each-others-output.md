@@ -1,7 +1,7 @@
 ---
 title: "Two template builds in one worktree delete each other's output"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "concurrent-template-builds-delete-each-others-output"
 blocked-by: null
 closed-reason: null
 ---

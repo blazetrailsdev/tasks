@@ -1,6 +1,6 @@
 ---
 title: "rich-text-model-not-seated-when-actiontext-loads"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#11999
 claim: "2026-12-28T17:46:21Z"
 assignee: "activestorage-boot-loads-only-configured-services"
 blocked-by: null

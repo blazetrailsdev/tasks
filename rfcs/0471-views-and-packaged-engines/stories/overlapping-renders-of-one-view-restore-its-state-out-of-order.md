@@ -1,7 +1,7 @@
 ---
 title: "overlapping-renders-of-one-view-restore-its-state-out-of-order"
-status: draft
-updated: 2026-12-26
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "overlapping-renders-of-one-view-restore-its-state-out-of-order"
 blocked-by: null
 closed-reason: null
 ---

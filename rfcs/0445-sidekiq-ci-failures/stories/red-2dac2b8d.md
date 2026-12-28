@@ -1,6 +1,6 @@
 ---
 title: "Open the bump pull request failing on main @2dac2b8d"
-status: ready
+status: in-progress
 updated: 2026-12-28
 rfc: "0445-sidekiq-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#15
+claim: "2026-12-28T22:35:24Z"
+assignee: "red-2dac2b8d"
 blocked-by: null
 closed-reason: null
 ---

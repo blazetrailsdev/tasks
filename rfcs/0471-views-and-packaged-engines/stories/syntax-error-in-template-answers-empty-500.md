@@ -1,7 +1,7 @@
 ---
 title: "SyntaxErrorInTemplate answers an empty 500 instead of the DebugExceptions page"
-status: draft
-updated: 2026-11-25
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["actionview"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "syntax-error-in-template-answers-empty-500"
 blocked-by: null
 closed-reason: null
 ---

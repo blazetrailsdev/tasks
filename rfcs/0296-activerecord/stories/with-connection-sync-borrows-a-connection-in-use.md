@@ -1,6 +1,6 @@
 ---
 title: "with-connection-sync-borrows-a-connection-in-use"
-status: draft
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of with-connection-sync-borrows-in-use-connection-through-private-queue-any. Carry one criterion over: a synchronous reader on a saturated pool must not raise ConnectionTimeoutError in the case trails#9858 fixed."
 ---
 
 ## Context

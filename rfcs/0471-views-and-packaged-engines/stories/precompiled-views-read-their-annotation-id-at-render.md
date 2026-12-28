@@ -1,7 +1,7 @@
 ---
 title: "Precompiled views read their annotation id at render, not from the build machine"
-status: draft
-updated: 2026-12-14
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["trails-tsc", "actionview"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "precompiled-views-read-their-annotation-id-at-render"
 blocked-by: null
 closed-reason: null
 ---

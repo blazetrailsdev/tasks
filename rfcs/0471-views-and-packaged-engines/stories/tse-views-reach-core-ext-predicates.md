@@ -1,7 +1,7 @@
 ---
 title: "TSE views can call ActiveSupport core-ext predicates"
-status: draft
-updated: 2026-11-24
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["actionview"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "tse-views-reach-core-ext-predicates"
 blocked-by: null
 closed-reason: null
 ---

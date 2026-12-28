@@ -1,7 +1,7 @@
 ---
 title: "Engine calledFrom is undefined where import.meta.dirname is (browser, bundles)"
-status: draft
-updated: 2026-11-25
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "engine-called-from-undefined-without-import-meta-dirname"
 blocked-by: null
 closed-reason: null
 ---

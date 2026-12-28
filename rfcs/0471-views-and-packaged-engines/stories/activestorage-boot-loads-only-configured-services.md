@@ -1,7 +1,7 @@
 ---
 title: "Boot loads only the configured Active Storage services, as Rails' require does"
-status: draft
-updated: 2026-12-13
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "activestorage-boot-loads-only-configured-services"
 blocked-by: null
 closed-reason: null
 ---

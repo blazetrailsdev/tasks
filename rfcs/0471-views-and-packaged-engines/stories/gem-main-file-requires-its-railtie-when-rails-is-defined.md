@@ -1,7 +1,7 @@
 ---
 title: "A gem's main file loads its railtie when Trails is defined (rack-attack, jbuilder, geared-pagination)"
-status: draft
-updated: 2026-12-08
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["rack-attack"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "gem-main-file-requires-its-railtie-when-rails-is-defined"
 blocked-by: null
 closed-reason: null
 ---

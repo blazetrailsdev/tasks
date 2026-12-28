@@ -1,7 +1,7 @@
 ---
 title: "Bundler.require loads gem ports in devDependencies for the development and test groups"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "bundler-require-loads-development-and-test-groups"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Rescue templates print the Ruby class path, not constructor.name"
-status: draft
-updated: 2026-11-23
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["actionpack"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "rescue-templates-print-ruby-class-path"
 blocked-by: null
 closed-reason: null
 ---

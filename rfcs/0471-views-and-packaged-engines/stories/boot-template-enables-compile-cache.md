@@ -1,7 +1,7 @@
 ---
 title: "The boot template enables Node's compile cache where Rails requires bootsnap"
-status: draft
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:26Z"
+assignee: "boot-template-enables-compile-cache"
 blocked-by: null
 closed-reason: null
 ---

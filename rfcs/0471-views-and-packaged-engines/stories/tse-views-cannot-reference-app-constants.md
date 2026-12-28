@@ -1,7 +1,7 @@
 ---
 title: "tse-views-cannot-reference-app-constants"
-status: draft
-updated: 2026-12-10
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["tse-compiler"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "tse-views-cannot-reference-app-constants"
 blocked-by: null
 closed-reason: null
 ---

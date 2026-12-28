@@ -1,7 +1,7 @@
 ---
 title: "TagBuilder multi-word element names follow the Node-casing rule"
-status: draft
-updated: 2026-11-19
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["actionview"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "tag-builder-multi-word-element-casing"
 blocked-by: null
 closed-reason: null
 ---

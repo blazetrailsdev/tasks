@@ -1,7 +1,7 @@
 ---
 title: "TSE compiler errors carry the tag's source line"
-status: draft
-updated: 2026-12-02
+status: in-progress
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["tse-compiler"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-28T22:26:27Z"
+assignee: "tse-compiler-errors-carry-source-position"
 blocked-by: null
 closed-reason: null
 ---
