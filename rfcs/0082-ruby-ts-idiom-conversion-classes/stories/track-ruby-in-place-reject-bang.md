@@ -31,7 +31,10 @@ The port (`packages/activesupport/lib/duration.ts:129-147`) splits that into two
 These readers use the dense object or `_partKeys` and change with it:
 
 - in `duration.ts`: `mergeParts` and its two callers (`:215`, `:226`), `transformValues` (`:285`), `encodeWith` (`:319`), `isEqualTo` (`:450`), the spread at `:497`, and `applyDurationToDate` and `applyDurationPreservingNs` (`:504-505`)
+- `_parts()` in `duration.ts:481` and its callers
 - `packages/activejob/lib/serializers/duration-serializer.ts:11`
+
+Callers that pass the constructor a plain object, such as the ActiveJob deserializer, must pass a `Hash` too.
 
 ## Acceptance criteria
 
