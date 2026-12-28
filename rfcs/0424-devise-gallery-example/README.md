@@ -20,6 +20,7 @@ packages:
   - omniauth-openid
   - omniauth-rails-csrf-protection
   - rails-email-validator
+  - "omniauth-github"
 clusters:
   - letter-opener
   - playground-runtime
