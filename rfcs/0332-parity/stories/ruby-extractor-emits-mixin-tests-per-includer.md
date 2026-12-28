@@ -18,25 +18,19 @@ closed-reason: null
 
 ## Context
 
-`scripts/test-compare/extract-ruby-tests.rb#process_include` / the module
-flush emit a mixin module's tests once, with no class name, and the comparer
-matches them to the FIRST including class. MRI runs them once per includer.
-Example: `ActiveRecord::DelegationTests`
-(`vendor/rails/v8.0.2/activerecord/test/cases/relation/delegation_test.rb:10-53`)
-is included into `DelegationAssociationTest`, `DelegationRelationTest` and
-`DelegationRecordsTest`, and each runs the 46 `ARRAY_DELEGATES` checks against
-its own `target`. Because the extractor emits them once, trails#8153 had to put
-the Relation and records checks in `delegation.trails.test.ts`, which
-`parity:test` does not compare. A per-class port in the compared file would have
-scored as extra.
+MRI runs a test module's `test_*` methods once for each class that includes it.
+`flush_collected_modules` in `packages/parity/lib/test-compare/extract-ruby-tests.rb:755-765` emits them
+once, with no class name, so the comparer matches them to the first including class and the rest are
+never compared.
+
+The example is `ActiveRecord::DelegationTests`
+(`activerecord/test/cases/relation/delegation_test.rb`), included by `DelegationAssociationTest`,
+`DelegationRelationTest` and `DelegationRecordsTest`. The port now runs it under all three names
+(`packages/activerecord/test/cases/relation/delegation.test.ts:82-100`), so only the tooling is left.
 
 ## Acceptance criteria
 
-- The Ruby extractor emits a mixin's tests once per including class, under that
-  class's describe path.
-- The comparer matches per class. Measure every package's `parity:test` before
-  and after; any package whose `extra` or `missing` moves gets its TS twin
-  converged in the same change.
-- The `ARRAY_DELEGATES` checks for `DelegationRelationTest` /
-  `DelegationRecordsTest` move from `delegation.trails.test.ts` into
-  `delegation.test.ts` under their Rails class names.
+- The extractor emits a module's tests once per including class in the file, under that class's
+  describe path.
+- The comparer matches per class. Every package's `parity:test` is measured before and after, and a
+  package whose `extra` or `missing` moves has its TS twin converged in the same change.

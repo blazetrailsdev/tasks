@@ -36,19 +36,11 @@ Check for other consumers before deleting. These are published files in a git
 repo, so assume nothing — `search.json` sits beside them, and the RFC lists
 this as an open question.
 
-Resolve the velocity question first. ringo's README says `/graphs/velocity`
-treats the tasks git log as a timestamped event stream because "every tasks-CLI
-mutation is one commit". That looks stale — only `tasks new` still commits
-(`authoring.ts:170`), and `verbs.ts:5-6` describes commit-per-mutation in the
-past tense. Either way velocity must be reading the `events` table through the
-API before anything here is deleted.
+The velocity question is settled: `/graphs/velocity` reads trailmap's `/events`, and ringo no longer
+reads either file (btwhooks `3409c5d`, `8cfc9cb`).
 
 ## Acceptance criteria
 
-- `index.json`, `events.json` and `publishReadModels()` are deleted, and
-  mutations no longer republish.
-- A search for other consumers is done and recorded.
-- `/graphs/velocity` reads the `events` table via the API and renders the same
-  weekly figures.
-- `blazetrailsdev/tasks` holds only `rfcs/**/*.md`, a syntactic-validation
-  `scripts/`, and repo metadata.
+- A search for other consumers, `search.json` included, is done and recorded.
+- `index.json`, `events.json` and `publishReadModels()` are deleted, and mutations no longer republish.
+- `blazetrailsdev/tasks` holds only `rfcs/**/*.md`, a syntactic-validation `scripts/`, and repo metadata.

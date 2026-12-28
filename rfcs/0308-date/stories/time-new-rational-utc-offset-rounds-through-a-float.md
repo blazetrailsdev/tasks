@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-Surfaced in review of trails#8051. That PR let `@blazetrails/date`'s `Time.new` take a Rational `utc_offset`, so that `TimeZone#iso8601` / `#rfc3339` / `#parts_to_time` (`activesupport/lib/active_support/values/time_zone.rb:416-424,476-484,592-600`) can pass `parts.fetch(:offset, 0)`. `Date._parse` returns a Rational there for sub-second zone offsets (`dateZoneToDiff`, `packages/date/src/date.ts:827`).
+Surfaced in review of trails#8051. That PR let `@blazetrails/date`'s `Time.new` take a Rational `utc_offset`, so that `TimeZone#iso8601` / `#rfc3339` / `#parts_to_time` (`activesupport/lib/active_support/values/time_zone.rb:423-431,483-491,599-607`) can pass `parts.fetch(:offset, 0)`. `Date._parse` returns a Rational there for sub-second zone offsets (`dateZoneToDiff`, `packages/date/lib/date.ts:822`).
 
-MRI keeps that offset exact. `utc_offset_arg` (`vendor/ruby/time.c:2198`) ends in `num_exact(arg)` for any numeric, and the Rational is stored as-is in `vtm.utc_offset`, so `Time.new(2000, 1, 1, 0, 0, 0, Rational(1, 3)).utc_offset` answers `(1/3)`. trails' `utcOffsetArgument` (`packages/date/src/time.ts:44`) converts it with `zone.toF()`, and `#utcOffsetMemo` is a `number`. So `utcOffset` answers a float, and the instant `Time` derives is rounded to the nanosecond through a double.
+MRI keeps that offset exact. `utc_offset_arg` (`vendor/ruby/v3.3.11/time.c:2198`) ends in `num_exact(arg)` for any numeric, and the Rational is stored as-is in `vtm.utc_offset`, so `Time.new(2000, 1, 1, 0, 0, 0, Rational(1, 3)).utc_offset` answers `(1/3)`. trails' `utcOffsetArgument` (`packages/date/lib/time.ts:79`) converts it with `zone.toF()`, and `#utcOffsetMemo` is a `number`. So `utcOffset` answers a float, and the instant `Time` derives is rounded to the nanosecond through a double.
 
 ## Converged shape
 

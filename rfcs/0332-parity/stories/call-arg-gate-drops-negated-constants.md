@@ -23,13 +23,13 @@ which folded the NUMERIC half of this and left the rest measured but invisible.
 
 The Ruby extractor throws away WHICH unary operator was applied:
 
-- `scripts/api-compare/extract-ruby-api.rb#describe_unary` returns
+- `packages/parity/lib/api-compare/extract-ruby-api.rb#describe_unary` returns
   `"unary#{describe_arg(inner, flags)}"` for everything that is not a negated
   `@int`/`@float`, so `-Float::INFINITY`, `!x` and `~mask` all describe as
   `unary` + the operand alone.
-- `scripts/api-compare/extract-ts-api.ts#describeArg` does the same for a
+- `packages/parity/lib/api-compare/extract-ts-api.ts#describeArg` does the same for a
   `PrefixUnaryExpression` that is not `MinusToken` + `NumericLiteral`.
-- `scripts/api-compare/call-args.ts:363` returns `OPAQUE` for any descriptor
+- `packages/parity/lib/api-compare/call-args.ts:412` returns `OPAQUE` for any descriptor
   starting with `unary`, which makes the WHOLE call site uncomparable.
 
 Two consequences:
@@ -39,7 +39,7 @@ Two consequences:
    region) is opaque, and a port passing `Infinity` where Rails passes
    `-Float::INFINITY` is not flagged.
 2. `literals.ts`'s `NEGATIVE_INFINITY` row is reachable from the TS half only —
-   the comment at `literals.ts:155-158` says so explicitly. It is listed for
+   the comment at `literals.ts:246-249` says so explicitly. It is listed for
    symmetry with the positive one and no Ruby row can ever look it up.
 
 The fold PR #7350 shipped deliberately stopped at the numeric case, because
@@ -72,3 +72,7 @@ move together, and `extractor-skew.test.ts` will want the new shape.
 - [ ] `pnpm parity:api:calls` and `pnpm parity:api:calls:args` stay green; any
       surfaced row is converged or baselined with a reviewed reason, and any
       mark that tightens uses `pnpm parity:api:calls:tighten` — never a reseed.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still as described: `describe_unary` drops the operator (`extract-ruby-api.rb:5903-5908`), `describeArg` does the same (`extract-ts-api.ts:9080`), and `call-args.ts:412` treats every `unary` descriptor as opaque.

@@ -1,5 +1,5 @@
 ---
-title: "A literal constant cannot carry a @noRailsEquivalent receipt, forcing private as the only remedy"
+title: "A public static readonly literal cannot carry a @noRailsEquivalent receipt"
 status: draft
 updated: 2026-09-06
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 150
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -18,41 +18,17 @@ closed-reason: null
 
 ## Context
 
-`extractFileConstants` (`scripts/api-compare/extract-ts-api.ts:3970-3990`)
-collects every exported `const NAME = <literal>` and every PUBLIC
-`static readonly NAME = <literal>` into a per-file constants map holding only
-`{kind, value}` — no JSDoc, no `noRailsEquivalent` field. `collectTaggedEntries`
-(`scripts/api-compare/extra-surface.ts:677-760`) builds the receipt index from
-methods and class declarations only, so a constant reaching the scored surface
-through `walkTsFileSurface`'s `fileConstants` arm (`extra-surface.ts:1122-1125`)
-has no way to carry a `@noRailsEquivalent` receipt.
+A module-level `export const NAME = <literal>` can now carry `@noRailsEquivalent`:
+`extractFileConstantReceipts` (`packages/parity/lib/api-compare/extract-ts-api.ts:7110-7124`,
+trails#8977) records it and `collectTaggedEntries` reads it (`extra-surface.ts:848`).
 
-Hit in PR #7580: `Entry_::S_IF_DOOR` (`vendor/ruby/lib/fileutils.rb:2153`) is a
-faithful port of a Ruby constant in `packages/ruby-compat/src/file-utils.ts`, a
-file no Rails file maps onto. A `@noRailsEquivalent PERMANENT` receipt on it did
-not register — `ruby-compat novel: 0 → 1` stayed red — and the only remedy left
-was `private static readonly`, which drops it from the surface via the
-`memberVisibility` check. That works, but it makes TS visibility the receipt
-mechanism: the constant is public in Ruby, and the next such constant will hit
-the same dead end and reach for the same non-answer.
-
-The pinned-package remedy the gate prints — "Add the receipt, or delete the
-name" — is not available for this kind of declaration, which is what makes this
-a tooling gap rather than a porting decision.
-
-## Converged shape
-
-Carry a `noRailsEquivalent` (and `internal`) field on the `fileConstants`
-entries the way `MethodInfo` does, and push them in `collectTaggedEntries`, so a
-constant's receipt registers like any other declaration's. The reverse rule
-(`unbacked-internal-needs-receipt`) should see them too.
-
-Then restore `Entry_::S_IF_DOOR` to `static readonly` with its receipt.
+A public `static readonly NAME = <literal>` still cannot. `extractFileConstants` (`:7060-7082`) counts it
+as surface, but the receipt reader visits variable statements only. `Entry_::S_IF_DOOR`
+(`vendor/ruby/v3.3.11/lib/fileutils.rb:2153`), a public Ruby constant, is therefore still
+`private static readonly` in `packages/ruby-compat/lib/file-utils.ts:213` just to stay off the surface.
 
 ## Acceptance criteria
 
-- A public `static readonly` literal constant carrying
-  `@noRailsEquivalent PERMANENT` is scored `Allowed`, not `novel`.
-- An extractor test pins that the tag survives into `ts-api.json` for both the
-  `export const` and the `static readonly` arms.
-- `Entry_::S_IF_DOOR` is public again and `parity:api:extra:gate` stays green.
+- `extractFileConstantReceipts` reads the tag on a public `static readonly` literal, with a test beside
+  the `export const` one.
+- `Entry_::S_IF_DOOR` is public again with its receipt, and `pnpm parity:api:extra:gate` stays green.

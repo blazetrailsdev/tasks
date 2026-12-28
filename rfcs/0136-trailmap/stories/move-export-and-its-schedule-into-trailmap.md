@@ -1,5 +1,5 @@
 ---
-title: "Move export (DB to git) and the hourly ingest/export schedule into trailmap"
+title: "Port export (DB to git) into trailmap, in place of the shell-out to the tasks CLI"
 status: blocked
 updated: 2026-10-12
 rfc: "0136-trailmap"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["activerecord"]
 deps: ["move-the-tasks-cli-into-trailmap"]
 deps-rfc: []
-est-loc: 250
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -29,30 +29,13 @@ test: export writes only DB-owned fields and ingest reads only markdown-owned
 ones, so export's commits are inert to ingest. Break that and the two
 directions ping-pong forever.
 
-Both directions are scheduled from ringo today, not from the tasks repo:
-
-- `webhook/tasksingest.go:96-97` runs `ingest` then `export` hourly.
-- `:49` runs `ingest` immediately when a tasks PR merges, because the hourly
-  cron is only a backstop — a stale dependency can dispatch a story whose new
-  blocker is not recorded yet.
-
-After the cutover the schedule belongs in trailmap, which owns the database and
-the checkout. ringo keeps only the merge trigger, as an API call.
+RFC 0393 moved the callers: trailmap runs the tasks CLI's `ingest` and `export` from its own checkout, on
+the hourly schedule and on a tasks merge, and ringo's `webhook/tasksingest.go` is gone. What is left is
+the TypeScript port of `export` itself, which replaces that shell-out.
 
 ## Acceptance criteria
 
-- `export` runs inside trailmap on the same hourly schedule, writing the same
-  DB-owned fields and producing the same `state: sync` commits.
+- `export` runs inside trailmap without shelling out to the tasks CLI, writing the same DB-owned fields
+  and producing the same `state: sync` commits, byte for byte.
 - The anti-ping-pong property is preserved and still covered by a test.
-- The hourly `ingest`/`export` pair moves out of `webhook/tasksingest.go`.
-- The post-merge fast-path ingest becomes an API call from ringo, keeping its
-  current latency.
 - Export never runs in a mutation's request path.
-
-## Narrowed by RFC ringo-tasks-via-trailmap (2026-12-18)
-
-That RFC moves the _caller_: trailmap runs the existing tasks CLI from its own
-checkout (`trailmap-serves-tasks-new-via-cli`, `trailmap-runs-tasks-sync`), and
-ringo stops running it. That includes the hourly schedule and the on-merge
-ingest trigger. What remains here is the TypeScript port of the verb itself,
-which replaces the shell-out with behaviour that stays byte-identical.

@@ -21,7 +21,7 @@ closed-reason: null
 Shipped deliberately narrow in PR #7352 (RFC 0126), and worth widening once the
 population is measured.
 
-`crossPackageIncludedMethodNames` (`scripts/api-compare/compare.ts`) supplies
+`crossPackageIncludedMethodNames` (`packages/parity/lib/api-compare/compare.ts`) supplies
 the twin names `predicatePairedWithBareTwin` needs: `docs/ruby-ts-conventions.md`
 drops a predicate's trailing `?`, so `foo?` and `foo` produce the same TS
 spelling, and the param-name check must know when the bare camel name is
@@ -66,5 +66,9 @@ preserve.
       the pool is names-only by construction and must stay so.
 - [ ] `pnpm parity:api:params` still OK; any mark it frees is narrowed with
       `pnpm parity:api:params:tighten`, never rewritten upward.
-- [ ] Unit coverage in `scripts/api-compare/compare.test.ts` for the
+- [ ] Unit coverage in `packages/parity/test/api-compare/compare.test.ts` for the
       namespace-scoped short name and the transitive `include` chain.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still as described (`packages/parity/lib/api-compare/compare.ts:2885-2903`).

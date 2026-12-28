@@ -7,7 +7,6 @@ cluster: null
 packages:
   - "activerecord"
 deps:
-  - sync-collection-mass-assignment-refuses-rails-replace
   - recut-0087-era-stories-against-the-assignment-io-amendment
 deps-rfc: []
 est-loc: null
@@ -24,7 +23,7 @@ closed-reason: null
 Split out of `converge-invented-association-scope-and-key-helpers`, which
 converged `invokeScopeLambda`, `applyAssociationScope` and
 `normalizeAssociationKey` but could not delete `isThenable`
-(`packages/activerecord/src/associations/collection-association.ts`).
+(`packages/activerecord/lib/associations/collection-association.ts`).
 
 `isThenable` is the probe behind the collection writers' sync/async dual
 returns: `CollectionAssociation#concat`, `#concatRecords`, `#replace`,
@@ -32,16 +31,17 @@ returns: `CollectionAssociation#concat`, `#concatRecords`, `#replace`,
 (collection-association.ts), `HasManyAssociation#concatRecords`
 (has-many-association.ts) and the through writers in
 has-many-through-association.ts. Rails' bodies are plain awaitable-free
-sequences (`collection_association.rb:111-129` `concat`, `:242-256` `replace`,
-`:381-398` `delete_or_destroy`, `:400-414` `remove_records`, `:463-478`
-`concat_records`, `:521-533` `add_to_target`).
+sequences (`collection_association.rb:131` `concat`, `:246` `replace`, `:285` `add_to_target`,
+`:389` `delete_or_destroy`, `:403` `remove_records`, `:442` `concat_records`).
 
 The dual shape exists only so `CollectionAssociation#syncWrite` — reached from
 the constructor's association dispatch (`base.ts` `_dispatchAssociationAttrs`)
 — can run `replace` synchronously on a new owner. Making the bodies always
 `async` defers their target writes past the constructor's synchronous
-readers, so this cannot converge until that sync arm is settled by
-`sync-collection-mass-assignment-refuses-rails-replace` (RFC 0155).
+readers. `sync-collection-mass-assignment-refuses-rails-replace` closed `PERMANENT:` (trails#10975), so the sync
+arm stays for that dispatch. `recut-0087-era-stories-against-the-assignment-io-amendment` now has to sort each
+receipt here into a ratified refusal or one that can still converge, and this story waits on it. The criteria
+below cover the second kind only.
 
 ## Acceptance criteria
 

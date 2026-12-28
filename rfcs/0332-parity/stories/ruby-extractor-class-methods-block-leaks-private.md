@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 30
 priority: null
 pr: null
 claim: null
@@ -18,34 +18,19 @@ closed-reason: null
 
 ## Context
 
-`scripts/api-compare/extract-ruby-api.rb` records visibility from
-`@visibility_stack`, but its generic `:method_add_block` arm (`:576-598`) walks a
-block's children without pushing a visibility scope. So a bare `private` inside
-`class_methods do … end` flips the ENCLOSING module's visibility for the rest of
-the file.
+The extractor half has landed: `process_concern_class_methods`
+(`packages/parity/lib/api-compare/extract-ruby-api.rb:1774`, trails#10117) gives a
+`class_methods do … end` block its own visibility frame, so a bare `private` inside it no longer reaches
+the methods after it. `encrypted_attribute?`, `ciphertext_for`, `encrypt` and `decrypt` are public in
+`activerecord/lib/active_record/encryption/encryptable_record.rb`, and their ports in
+`packages/activerecord/lib/encryption/encryptable-record.ts` carry no `@internal`.
 
-Concrete instance: `vendor/rails/activerecord/lib/active_record/encryption/encryptable_record.rb`
-has `private` at `:69`, inside `class_methods do` (`:16-143`). Every
-instance method after the block — `encrypted_attribute?` (`:146`),
-`ciphertext_for` (`:157`), `encrypt` (`:166`), `decrypt` (`:171`), all public
-in Rails (the file's own `private` is at `:175`) — lands in
-`output/rails-api.json` as `"visibility":"private"`. `eslint/rails-private-methods.json`
-inherits it, and `blazetrails/rails-private-jsdoc` then DEMANDS `@internal` on
-the trails ports in `packages/activerecord/src/encryption/encryptable-record.ts`
-and on their `Base` interface declarations in `base.ts`, holding public Rails API
-out of the website reference.
-
-Surfaced by `relocate-encryption-hooks-onto-encryptable-record`, which had to
-keep those `@internal` tags to stay green.
+Their declarations on `Base` still do: `isEncryptedAttribute`, `ciphertextFor`, `encrypt` and `decrypt`
+at `packages/activerecord/lib/base.ts:1955-1962`. That keeps public Rails API out of the generated
+reference.
 
 ## Acceptance criteria
 
-- A `class_methods do … end` block (and any other Concern block the extractor
-  descends into) scopes its own `private`/`protected`/`public`: push a
-  visibility frame around the block walk and pop it after, so the module's
-  visibility after the block is what it was before it.
-- `encrypted_attribute?`, `ciphertext_for`, `encrypt`, `decrypt` extract as
-  public from `encryptable_record.rb`; a regression test in
-  `scripts/api-compare/` pins it.
-- The now-unearned `@internal` tags on those four in `encryptable-record.ts` and
-  `base.ts` are removed; re-check other files the fix flips.
+- The four `@internal` tags in `base.ts` are removed.
+- An extractor test pins the leak: a public method after a `class_methods` block that contains `private`
+  extracts as public.

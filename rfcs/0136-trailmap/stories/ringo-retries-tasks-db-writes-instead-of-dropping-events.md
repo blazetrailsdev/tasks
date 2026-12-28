@@ -1,5 +1,5 @@
 ---
-title: "ringo implements the write protocol's locked/migrating answer: ack after commit, retry on SQLITE_BUSY"
+title: "Prove ringo's pr_states write survives a locked or migrating database: ack after commit, retry on SQLITE_BUSY"
 status: ready
 updated: 2026-10-15
 rfc: "0136-trailmap"
@@ -19,9 +19,18 @@ closed-reason: null
 
 ## Context
 
-trailmap#25 established the shared-SQLite write protocol (`docs/write-protocol.md`, `config/write-protocol.ts` in trailmap). Its "When the database is locked or migrating" section is a REQUIREMENT on ringo, not a description of it: at btwhooks `39cca59c` ringo only opens `tasks.db` read-only (`webhook/tasksdb.go:97`, `webhook/parity.go:172`, `file:…?mode=ro&_pragma=busy_timeout(5000)`) and has no write path, so none of it is implemented.
+trailmap#25 established the shared-SQLite write protocol (`docs/write-protocol.md`, `config/write-protocol.ts` in
+trailmap). Its "When the database is locked or migrating" section is a requirement on ringo: a trailmap redeploy, or
+a migration holding the write lock, must not drop a webhook event.
 
-The first phase-B migration story that gives ringo a table must not land before this, or a trailmap redeploy (or a migration holding the write lock) can drop a webhook event.
+ringo has the mechanism, `webhook/taskswrite.go` in btwhooks (`0eeb2e1`): the retry, the backoff and the
+acknowledge-after-commit path. Nothing calls it, because ringo owns no table yet.
+`move-tracker-state-into-the-database` adds the first, `pr_states`, and its criteria say that table is written
+through this path from its first write. `tracker-state.json` stays the source of truth through that story's soak, so
+no event depends on the new path before it is proved here.
+
+This story comes after it. It moves the webhook acknowledgement behind the commit and proves the behaviour under a
+held lock.
 
 ## Acceptance criteria
 

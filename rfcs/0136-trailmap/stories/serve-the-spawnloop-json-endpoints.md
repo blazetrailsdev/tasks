@@ -43,3 +43,7 @@ phase F deletion provable rather than hopeful.
 - A gate script diffs both processes' output for every endpoint in scope and
   fails on any difference.
 - Nothing in ringo changes.
+
+## Re-checked 2026-12-27
+
+Checked against btwhooks `8cfc9cb`. The story was to prove the read models could be deleted from ringo. ringo commit `8cfc9cb` deleted them, and `/graphs/velocity` reads trailmap's `/events`, so two processes no longer compute the velocity answers. `config` and `crons` are ringo's own state. The operator decides whether trailmap still needs these endpoints; RFC 0136 and the soak story list them.

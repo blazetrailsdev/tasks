@@ -21,8 +21,8 @@ closed-reason: null
 
 `Integration#can_use_fast_cache_version?` reads
 `self.class.with_connection(&:default_timezone) == :utc`
-(`vendor/rails/activerecord/lib/active_record/integration.rb:180-187`). trails'
-`canUseFastCacheVersion` (`packages/activerecord/src/integration.ts`) reads the global
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/integration.rb:180-187`). trails'
+`canUseFastCacheVersion` (`packages/activerecord/lib/integration.ts`) reads the global
 `ActiveRecord.defaultTimezone()` instead, so a connection configured with its own
 `default_timezone` (`AbstractAdapter#defaultTimezone`, `abstract-adapter.ts`) is ignored.
 The blocker: `cacheVersion` is a synchronous reader and `withConnection` is async; only a

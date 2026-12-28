@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 `ActiveSupport::Concern#append_features`
-(`vendor/rails/activesupport/lib/active_support/concern.rb:129-140`) opens with
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/concern.rb:129-140`) opens with
 
 ```ruby
 return false if base < self
@@ -29,10 +29,10 @@ so including a Concern into a class that ALREADY has it is a genuine no-op: the
 `@_included_block` at `:138` does not re-run, and `ClassMethods` is not
 re-extended.
 
-trails' `Validations` (`packages/activemodel/src/validations.ts:55`) is a
+trails' `Validations` (`packages/activemodel/lib/validations.ts:75`) is a
 Concern port, but it carries its included body on the `[included]` symbol hook
 rather than on an `appendFeatures`. `include()`
-(`packages/ruby-compat/src/include.ts:615-623`) checks `featureHook(mod,
+(`packages/ruby-compat/lib/include.ts:1087`) checks `featureHook(mod,
 "appendFeatures")` FIRST and only then falls through to the
 already-included branch, which still fires `[included]`:
 
@@ -46,13 +46,13 @@ if (isModuleMethodTablePresent(klass, mod)) {
 ```
 
 That fall-through is correct for a plain Ruby module — `rb_mod_include` fires
-`id_included` unconditionally, once per call (`vendor/ruby/eval.c:1156-1160`,
+`id_included` unconditionally, once per call (`vendor/ruby/v3.3.11/eval.c:1156-1160`,
 as `prepend-has-no-prepended-hook` in this RFC already cites). It is wrong for
 a Concern, which suppresses the block itself.
 
 trails#7901 added the first re-include call site: `has_secure_password` now
 spells `include ActiveModel::Validations`
-(`activemodel/lib/active_model/secure_password.rb:128`), and every model that
+(`activemodel/lib/active_model/secure_password.rb:137`), and every model that
 extends `Model` already has it. So `Validations[included]` re-runs
 `defineCallbacks(base.prototype, "validate", …)` and
 `classAttribute(base, "_validators", { default: new Map() })` on that subclass.
@@ -73,7 +73,7 @@ respect the same condition for Concern-shaped modules.
 Checked against trails `5cb66df290` on 2026-12-14.
 
 - A plain module fires `included` on every `include()` call, as Ruby does.
-- `Validations` still carries its body on the `[included]` hook (`packages/activemodel/lib/validations.ts:87`), not on `Concern`'s `appendFeatures`, which has the `base < self` guard (`packages/activesupport/lib/concern.ts:53`).
+- `Validations` still carries its body on the `[included]` hook (`packages/activemodel/lib/validations.ts`), not on `Concern`'s `appendFeatures`, which has the `base < self` guard (`packages/activesupport/lib/concern.ts`).
 
 ## Acceptance criteria
 

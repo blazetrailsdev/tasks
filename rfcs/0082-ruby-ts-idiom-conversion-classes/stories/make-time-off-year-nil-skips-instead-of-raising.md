@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-`Time.parse`'s `make_time` (`vendor/ruby/lib/time.rb:195-272`, ported in
-PR #7484 as `Time.#makeTime` in `packages/date/src/time.ts`) sets `off_year` only
+`Time.parse`'s `make_time` (`vendor/ruby/v3.3.11/lib/time.rb:195-272`, ported in
+PR #7484 as `Time.#makeTime` in `packages/date/lib/time.ts`) sets `off_year` only
 under Ruby's `if year || now` guard (`time.rb:203-206`), then uses it
 unconditionally inside the `yday` branch:
 
@@ -27,7 +27,7 @@ unconditionally inside the `yday` branch:
 if day > 28 and day > (mday = month_days(off_year, mon))
 ```
 
-(`time.rb:217`). When `Time.parse(date, nil)` is called with a `yday`-only date,
+(`time.rb:219`). When `Time.parse(date, nil)` is called with a `yday`-only date,
 `off_year` is `nil` and Ruby raises `NoMethodError` from `month_days`'s
 `nil % 4`.
 

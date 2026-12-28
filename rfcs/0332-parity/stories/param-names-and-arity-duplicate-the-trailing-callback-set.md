@@ -22,15 +22,15 @@ closed-reason: null
 Ruby `&block`, so the strip that absorbs the convention can fire — is declared
 TWICE with identical contents:
 
-- `scripts/api-compare/arity.ts:135`, used by `stripTrailingCallback` at :175;
-- `scripts/api-compare/param-names.ts:23`, used by `tsForms` at :114
+- `packages/parity/lib/api-compare/arity.ts:140`, used by `stripTrailingCallback` at :175;
+- `packages/parity/lib/api-compare/param-names.ts:27`, used by `tsForms` at :114
   (added by PR #7162, RFC 0126).
 
 Both checks run over the SAME matched pairs and both use the set to decide
 whether a TS signature's last parameter is a ported block. `param-names.ts`
 already imports `stripThis` and `isReceiverParam` from `arity.ts`, so the
 receiver half of the convention IS shared and only this half is copied — the
-comment at `param-names.ts:22` says "kept in step with it", which is a promise
+comment at `param-names.ts:26` says "kept in step with it", which is a promise
 no mechanism keeps.
 
 The failure mode is silent and one-sided: adding a spelling (a port that names
@@ -45,8 +45,12 @@ disentangle, manufactured by the tooling instead of the port.
 - One declaration. `TRAILING_CALLBACK_NAMES` is exported from `arity.ts`
   (where the strip it serves already lives) and imported by `param-names.ts`,
   alongside the `stripThis` / `isReceiverParam` imports already there.
-- The `param-names.ts:22` comment promising the two stay in step goes with the
+- The `param-names.ts:26` comment promising the two stay in step goes with the
   duplicate — the import is the mechanism, so the comment stops being needed.
 - No verdict changes: `pnpm parity:api` params and arity figures unmoved
   (arel 560/560 and 709/709), `pnpm parity:api:params` OK, and
-  `pnpm vitest run scripts/api-compare/` green.
+  `pnpm vitest run packages/parity/test/api-compare/` green.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still declared twice: `packages/parity/lib/api-compare/arity.ts:140` and `param-names.ts:27`.

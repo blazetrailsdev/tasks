@@ -9,7 +9,7 @@ deps:
   - move-reviewers-and-usage-into-the-database
   - server-render-the-dashboards-pr-rows
 deps-rfc: []
-est-loc: 200
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -70,13 +70,12 @@ Depends on `move-reviewers-and-usage-into-the-database` for the table, and
 should follow `server-render-the-dashboards-pr-rows` so both halves of a PR row
 come from the same place.
 
+## What is left
+
+The line, its three states and the agent chip are on the dashboard, tested in `fleet-format.js`. The chip
+shows the agent's name instead of a logo, on purpose. The data still comes from a browser fetch of
+`/fleet/reviewers`, because `move-reviewers-and-usage-into-the-database` has not landed.
+
 ## Acceptance criteria
 
-- Dashboard PR rows show the reviewer line beside the worker line, with all
-  three states (unassigned, pinned-without-pane, live).
-- The agent logo renders per agent and dims when the reviewer is blocked by
-  usage, as `agentLogo` does.
-- The data comes from models, not from `/reviewer/list` and `/reviewer/config`
-  browser fetches.
-- The logo assets are served by trailmap.
-- `fleet-format.js`'s reviewer rendering is unit-tested like its neighbours.
+- The reviewer line is rendered from models, not from a browser fetch.

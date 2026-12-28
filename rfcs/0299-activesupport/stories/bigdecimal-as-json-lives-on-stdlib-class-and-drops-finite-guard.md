@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-trails#7853 moved `BigDecimal` into `packages/ruby-compat/src/big-decimal.ts` (Ruby stdlib, `vendor/ruby/ext/bigdecimal/bigdecimal.c`), but the stdlib class still carries `toJSON()` returning `toString("F")`. Ruby's stdlib has no JSON behaviour there: it is ActiveSupport's `BigDecimal#as_json` (`activesupport/lib/active_support/core_ext/object/json.rb:124-137`):
+trails#7853 moved `BigDecimal` into `packages/ruby-compat/lib/big-decimal.ts` (Ruby stdlib, `vendor/ruby/v3.3.11/ext/bigdecimal/bigdecimal.c`), but the stdlib class still carries `toJSON()` returning `toString("F")`. Ruby's stdlib has no JSON behaviour there: it is ActiveSupport's `BigDecimal#as_json` (`activesupport/lib/active_support/core_ext/object/json.rb:124-137`):
 
 ```ruby
 def as_json(options = nil) # :nodoc:
@@ -26,7 +26,7 @@ def as_json(options = nil) # :nodoc:
 end
 ```
 
-trails' port of that, `BigDecimal.asJson` in `packages/activesupport/src/core-ext/object/json.ts:74-78`, returns `value.toString()` with no `finite?` guard, so NaN/Infinity encode as `"NaN"` / `"Infinity"` where Rails gives `null`.
+trails' port of that, `BigDecimal.asJson` in `packages/activesupport/lib/core-ext/object/json.ts:155-159`, returns `value.toString()` with no `finite?` guard, so NaN/Infinity encode as `"NaN"` / `"Infinity"` where Rails gives `null`.
 
 ## Acceptance criteria
 

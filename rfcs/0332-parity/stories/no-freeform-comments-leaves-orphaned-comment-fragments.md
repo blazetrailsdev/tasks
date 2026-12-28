@@ -1,5 +1,5 @@
 ---
-title: "no-freeform-comments leaves orphaned comment fragments"
+title: "no-freeform-comments keeps any comment that starts with the word exported"
 status: draft
 updated: 2026-09-03
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 30
 priority: null
 pr: null
 claim: null
@@ -27,7 +27,7 @@ the next sweeper inherits it.
 
 **1. A `//` run loses its neighbours and keeps its middle line.**
 On the pre-sweep tree,
-`packages/actionpack/src/abstract-controller/trailties/routes-helpers.ts:126-128`
+`packages/actionpack/lib/abstract-controller/trailties/routes-helpers.ts`
 was a three-line run:
 
 ```ts
@@ -39,34 +39,34 @@ export { withRoutesHelpers as with };
 
 `--fix` deleted lines 126 and 128 and kept 127, leaving a dangling half
 sentence ending in "the descriptive". #7461 removed it by hand.
-`groupLineComments` (`eslint/no-freeform-comments.mjs`) is where the run is
-assembled; something splits this one into three groups and only reduces two of
-them.
+`DIRECTIVE_RE` (`packages/parity/eslint/no-freeform-comments.mjs:87`) is the cause: it reads any comment that
+starts with the word `exported`, in any case, as ESLint's `/* exported */` directive. The middle line starts
+with "Exported", so it splits the run and is kept.
 
-**2. A trailing `//` on a member is not seen at all.**
-`packages/activerecord-cli/src/generate-manifest.ts:15` survived the sweep
+**2. A trailing `//` that starts with `exported` is kept.**
+`packages/activerecord-cli/lib/generate-manifest.ts:21` survived the sweep
 untouched:
 
 ```ts
 isDefault: boolean; // exported as `export default class` vs a named export
 ```
 
-`onlyCommentOnItsLine` is false for it, which is what keeps it out of a run —
-but nothing then reports it on its own account, so a trailing comment is a
-silent opt-out from the policy anywhere in the repo. #7461 removed this one by
-hand; a repo-wide grep for the shape is part of this story.
+This is the same cause. A trailing `//` with any other text is reported and deleted. #7461 removed this one
+by hand.
 
 Both were found by reading the sweep diff, which is the only reason they are
 known — the rule reports neither.
 
 ## Acceptance criteria
 
-- [ ] A `//` run reduces as a unit: either the whole run goes or the kept lines
-      are a complete comment, never a middle line whose neighbours were deleted.
-      Regression test in `eslint/no-freeform-comments.test.mjs` built from the
+- [ ] `exported` counts as a directive only in a block comment, the one form ESLint reads. The run above is
+      deleted whole. Regression test in `packages/parity/eslint/no-freeform-comments.test.mjs` built from the
       `routes-helpers.ts` shape above.
-- [ ] A trailing `//` after code on the same line is reported and deleted like
-      any other freeform comment, with a test for the kept-directive case
+- [ ] The trailing `// exported as …` comment is reported and deleted, with a test for the kept-directive case
       (`x; // eslint-disable-line`) alongside it.
 - [ ] The repo is swept for both shapes under the enrolled trees; `pnpm lint`
       clean afterwards with no new exclusion row.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Both shapes still reproduce with the rule run on them.

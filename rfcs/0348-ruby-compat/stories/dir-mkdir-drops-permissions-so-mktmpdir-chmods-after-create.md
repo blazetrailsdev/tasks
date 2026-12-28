@@ -7,7 +7,7 @@ cluster: null
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 60
+est-loc: 40
 priority: null
 pr: null
 claim: null
@@ -18,12 +18,12 @@ closed-reason: null
 
 ## Context
 
-Ruby's `Dir.mkdir(path, perm)` (`vendor/ruby/dir.c:1494`) creates the directory with its mode. `Dir.mktmpdir` depends on that: it calls `mkdir(path, 0700)` (`vendor/ruby/lib/tmpdir.rb:95`), so the directory is never visible with a wider mode.
+Ruby's `Dir.mkdir(path, perm)` (`vendor/ruby/v3.3.11/dir.c:1494`) creates the directory with its mode. `Dir.mktmpdir` depends on that: it calls `mkdir(path, 0700)` (`vendor/ruby/v3.3.11/lib/tmpdir.rb:95`), so the directory is never visible with a wider mode.
 
-trails' `FsAdapter#mkdirSync` (`packages/ruby-compat/src/fs-adapter.ts:55`) takes only `{ recursive }`. So there are two consequences:
+trails' `FsAdapter#mkdirSync` (`packages/ruby-compat/lib/fs-adapter.ts:73`) takes only `{ recursive }`. So there are two consequences:
 
-- `Dir.mkdir` (`packages/ruby-compat/src/dir.ts`) has no `perm` parameter.
-- `Dir.mktmpdir` (trails#8118) and `fu_mkdir` (`packages/ruby-compat/src/file-utils.ts`, `fileutils.rb:396-404`) create the directory first and then `chmodSync` it. That leaves a window where it is visible with the umask default mode.
+- `Dir.mkdir` (`packages/ruby-compat/lib/dir.ts`) has no `perm` parameter.
+- `Dir.mktmpdir` (trails#8118) and `fu_mkdir` (`packages/ruby-compat/lib/file-utils.ts`, `fileutils.rb:396-404`) create the directory first and then `chmodSync` it. That leaves a window where it is visible with the umask default mode.
 
 ## Converged shape
 
@@ -36,3 +36,7 @@ trails' `FsAdapter#mkdirSync` (`packages/ruby-compat/src/fs-adapter.ts:55`) take
 - [ ] `Dir.mkdir` takes Ruby's `permissions` argument and creates the directory with it.
 - [ ] `Dir.mktmpdir` and `fuMkdir` no longer chmod after the create.
 - [ ] A trails test pins a `0o700` mode on `Dir.mkdir(path, 0o700)`.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. The async path is done: `Dir.mkdirAsync(dirname, permissions)` passes the mode to the create call (`packages/ruby-compat/lib/dir.ts:470`). Only the sync path is left: `mkdirSync` (`fs-adapter.ts:73`), `Dir.mkdir` (`dir.ts:458`), `Dir.mktmpdir` (`dir.ts:418-419`) and `fuMkdir` (`file-utils.ts:82-83`).

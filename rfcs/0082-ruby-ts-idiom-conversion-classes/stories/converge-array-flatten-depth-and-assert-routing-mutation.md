@@ -32,16 +32,16 @@ each_pair do |key, value|
 end
 ```
 
-`packages/actionpack/src/action-controller/metal/strong-parameters.ts:122-134`
+`packages/actionpack/lib/action-controller/metal/strong-parameters.ts:245-259`
 spells `Array.wrap(value).flatten` as
 `Array.isArray(value) ? value.flat() : [value]`. Ruby's `flatten` with no
-argument recurses to any depth (`vendor/ruby/array.c`, `rb_ary_flatten`); JS
+argument recurses to any depth (`vendor/ruby/v3.3.11/array.c`, `rb_ary_flatten`); JS
 `flat()` defaults to depth 1. A `Parameters` nested two arrays deep is never
 marked permitted, where Rails marks it. This is the `Array#flatten` instance of
 the idiom class this RFC enumerates.
 
 **2. `assert_routing` mutates the caller's hash; the port copies it.**
-`actionpack/lib/action_dispatch/testing/assertions/routing.rb:255-258`:
+`actionpack/lib/action_dispatch/testing/assertions/routing.rb:263-266`:
 
 ```ruby
 if controller && controller.include?(?/) && default_controller && default_controller.include?(?/)
@@ -49,7 +49,7 @@ if controller && controller.include?(?/) && default_controller && default_contro
 end
 ```
 
-`packages/actionpack/src/action-dispatch/testing/assertions/routing.ts:187`
+`packages/actionpack/lib/action-dispatch/testing/assertions/routing.ts:263`
 writes ``options = { ...options, controller: `/${controller}` }`` — a rebind, so
 the caller's hash is left unchanged where Rails leaves it rewritten. The
 subsequent `assert_generates` sees the same value either way, so no test

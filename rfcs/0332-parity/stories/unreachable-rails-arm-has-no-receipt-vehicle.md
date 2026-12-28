@@ -45,7 +45,7 @@ longer flagged`. `b` is not in `write_query?`'s flagged call set, so there is
    too, so it is not an artefact of porting.
 2. A prose note at the call site →
    `error blazetrails/no-freeform-comments: English-language comment`.
-   `KEPT_TAG_NAMES` (`eslint/no-freeform-comments.mjs:107`) is
+   `KEPT_TAG_NAMES` (`packages/parity/eslint/no-freeform-comments.mjs:110`) is
    `internal|noRailsEquivalent|missingRailsCall|missingRailsArgs|empty|deprecated`,
    and every one keeps only its permanence token — the English and the Rails
    cite are discarded by `renderTag`.
@@ -83,3 +83,7 @@ in the call ratchets rather than STALE.
 - The three `isWriteQuery` arms landed by #7565 (postgresql, mysql, sqlite3
   `database-statements.ts`) carry it.
 - `pnpm parity:api:calls` and `pnpm lint` stay clean.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. Still no such tag. The three arms are ported and unmarked: `packages/activerecord/lib/connection-adapters/postgresql/database-statements.ts:87-94`, `mysql/database-statements.ts:29-36` and `sqlite3/database-statements.ts:26-33`.

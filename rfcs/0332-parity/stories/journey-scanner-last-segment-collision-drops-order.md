@@ -1,5 +1,5 @@
 ---
-title: "journey/scanner.rb last-segment collision drops all file-structure order"
+title: "The nested Journey::Scanner::Scanner gets no member-order check, because it loses its last-segment collision"
 status: draft
 updated: 2026-08-28
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 80
 priority: null
 pr: null
 claim: null
@@ -18,38 +18,19 @@ closed-reason: null
 
 ## Context
 
-`scripts/build-rails-file-structure-manifest.ts` drops a member-order bucket —
-and, since PR #7146, a declaration name — whenever two Ruby classes in one file
-share the fqn's last segment, because the rule matches a TS class body to a
-bucket by exact name and cannot tell the two apart. The drop is warned, not
-silent:
+The manifest builder no longer drops the whole bucket when two Ruby classes in a file share a last
+segment: `resolveLastSegmentCollision`
+(`packages/parity/lib/api-compare/rails-file-structure-collisions.ts`, trails#7206) gives the name to the
+shallower class, and an unresolved collision fails the build. So the outer
+`ActionDispatch::Journey::Scanner` has its member order enforced again.
 
-```text
-[build-rails-file-structure-manifest] last-segment collision in
-actiondispatch/journey/scanner.rb: `Scanner` shared by
-ActionDispatch::Journey::Scanner, ActionDispatch::Journey::Scanner::Scanner
-— bucket DROPPED (no order enforced).
-```
-
-This is the ONLY collision repo-wide as of 2026-08-28 (1012 manifest files),
-so converging it retires the whole escape hatch's live population. It comes
-from `vendor/rails/actionpack/lib/action_dispatch/journey/scanner.rb`, where
-`ActionDispatch::Journey::Scanner` contains a nested `Scanner` — the Ruby
-Ripper-based scanner class inside the Journey scanner.
-
-Both `Scanner` entities currently get no member order and no declaration
-order enforced in `packages/actionpack/src/actiondispatch/journey/scanner.ts`.
+The nested one does not. `ActionDispatch::Journey::Scanner::Scanner < StringScanner`
+(`actionpack/lib/action_dispatch/journey/scanner.rb:20`) is ported as
+`static Scanner = class Scanner` (`packages/actionpack/lib/action-dispatch/journey/scanner.ts:17`), and
+its bucket is discarded as the loser of the collision, so nothing orders its members.
 
 ## Acceptance criteria
 
-- The two `Scanner` entities resolve independently: either the nested one takes
-  a distinct TS name (the settled trails shape for a nested Rails constant —
-  `Arel::Visitors::Dot::Node` → `DotNode`, see the rule's rename fallback), or
-  the bucket key stops being the bare last segment.
-- `pnpm tsx scripts/build-rails-file-structure-manifest.ts` emits ZERO
-  last-segment collision warnings.
-- `packages/actionpack/src/actiondispatch/journey/scanner.ts` has real member
-  and declaration order enforced against `journey/scanner.rb`, and is green
-  under the rule (converging any order it then surfaces).
-- The collision escape hatch itself stays — it is structural — but its live
-  population goes to zero.
+- The nested class keeps its own bucket, for example under the parent-qualified key `Scanner.Scanner`
+  that `qualifyByParent` already gives a tied collision.
+- The rule reads that key for a `static X = class` seat, and `journey/scanner.ts` is green under it.

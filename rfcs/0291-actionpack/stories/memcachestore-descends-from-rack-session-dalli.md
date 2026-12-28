@@ -1,5 +1,5 @@
 ---
-title: "MemCacheStore descends from CacheStore; converge onto a ported Rack::Session::Dalli"
+title: "MemCacheStore extends CacheStore, where Rails extends Rack::Session::Dalli"
 status: blocked
 updated: 2026-12-14
 rfc: "0291-actionpack"
@@ -7,7 +7,7 @@ cluster: null
 packages: ["actionpack"]
 deps: []
 deps-rfc: []
-est-loc: 400
+est-loc: 80
 priority: null
 pr: null
 claim: null
@@ -25,20 +25,17 @@ ancestry (`mem_cache_store.rb:24-26`). `Rack::Session::Dalli` does not descend
 from `AbstractStore`, so there those includes really do add the modules.
 
 trails#8117 left `MemCacheStore extends CacheStore`
-(`packages/actionpack/src/action-dispatch/middleware/session/mem-cache-store.ts`).
+(`packages/actionpack/lib/action-dispatch/middleware/session/mem-cache-store.ts`).
 `CacheStore < AbstractSecureStore` already includes the three modules
-(`abstract_store.rb:97-100`). The three `include` calls would have been skipped
-(`vendor/ruby/class.c:1281,1291,1296`), so #8117 removed them, and the class
-JSDoc records the divergence. The superclass itself is the remaining deviation:
-nothing in trails stands where `Rack::Session::Dalli` does, because the dalli gem
-is not vendored.
+(`abstract_store.rb:102-106`). The three `include` calls would have been skipped
+(`vendor/ruby/v3.3.11/class.c:1281,1291,1296`), so #8117 removed them, and the class
+JSDoc records the divergence. The superclass itself is the remaining
+deviation. `Rack::Session::Dalli` is ported now (`packages/dalli/lib/rack/session/dalli.ts`, trails#11838),
+so the class it should extend exists.
 
 ## Converged shape
 
-- Vendor the dalli gem's `rack/session/dalli.rb`.
-- Port `Rack::Session::Dalli` as an async wrapper over an npm memcached client,
-  like the other gem-backed ports (`cache-store-async-over-npm-clients`).
-- Make `MemCacheStore extends` it, restoring the three `include(MemCacheStore, …)`
+- Make `MemCacheStore` extend `Rack::Session::Dalli`, restoring the three `include(MemCacheStore, …)`
   calls, which then add the modules as Ruby's do.
 
 ## Acceptance criteria
@@ -47,3 +44,7 @@ is not vendored.
   `include`s match `mem_cache_store.rb:24-26`.
 - The class JSDoc's divergence note is removed.
 - `mem-cache-store.test.ts` keeps its test names.
+
+## Re-checked 2026-12-27
+
+Checked on trails main at dfe898c189. `MemCacheStore` still extends `CacheStore` (`mem-cache-store.ts:20`). The block is the operator's 2026-10-15 hold on memcached work, not a missing port.
