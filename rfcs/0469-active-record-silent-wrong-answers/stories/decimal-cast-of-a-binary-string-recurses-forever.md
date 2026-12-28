@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`Type::Decimal#cast_value` on a binary String (`Uint8Array`, CLAUDE.md "A String has no encoding tag either") never terminates. `packages/activemodel/lib/type/decimal.ts` tests `typeof value === "string"` for Rails' `when ::String` arm, so bytes fall to the `else` arm, whose `this.castValue(toS(value))` gets the same `Uint8Array` back from `toS` and recurses. Verified on 2026-12-14 after trails#11420: `new DecimalType().cast(new TextEncoder().encode("1.5"))`, and `deserialize` / `serialize`, raise "Maximum call stack size exceeded".
+`Type::Decimal#cast_value` on a binary String (`Uint8Array`, CLAUDE.md "A String has no encoding tag either") raises. `packages/activemodel/lib/type/decimal.ts` tests `typeof value === "string"` for Rails' `when ::String` arm, so bytes fall to the `else` arm. The cast raises a `TypeError`; it does not recurse. (On 2026-12-14, after trails#11420, `cast`, `deserialize` and `serialize` of `new TextEncoder().encode("1.5")` still raised "Maximum call stack size exceeded".)
 
 Rails: `vendor/rails/v8.1.4.1/activemodel/lib/active_model/type/decimal.rb`, `cast_value`: `when ::String` is `value.to_d rescue ArgumentError -> BigDecimal(0)`. Ruby answers `"1.5".b.to_d == 0.15e1`. A blob in a SQLite decimal column reaches this through `deserialize`.
 

@@ -39,3 +39,7 @@ Found by trailmap (story `hub-and-stats-connect-with-connects-to`). Its `Hub` an
 - [ ] `connectsTo` returns synchronously, and a query issued right after it, in the same tick, uses the registered pool.
 - [ ] An unknown database key raises from `connectsTo` itself, synchronously, as Rails' `resolve_config_for_connection` does.
 - [ ] A test declares `connectsTo` in an abstract class's static block and queries through a subclass without awaiting anything else.
+
+## Operator answer (2026-12-28)
+
+RFC 0469 asked whether the adapter file may load at the first checkout, so that `connectsTo` can be synchronous. The operator answered: **keep the ruling** in `packages/activerecord/CLAUDE.md` § "An adapter file is loaded by an awaited step". `ConnectionHandler#resolvePoolConfig` keeps awaiting `ConnectionAdapters.load`, so the converged shape above cannot be built as written. The story was left out of the RFC's PR and stays open. `await Hub.connectsTo(...)` after the class body is the working spelling.

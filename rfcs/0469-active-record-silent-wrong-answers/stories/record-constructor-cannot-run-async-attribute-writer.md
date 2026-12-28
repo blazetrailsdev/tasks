@@ -36,3 +36,9 @@ As a result, every Rails `Model.new(content: ...)` ports as `new Model()` follow
 - [ ] Operator decision recorded on how a record constructor reaches an async attribute writer (for example `Model.create`-style awaited construction, or a constructor that defers the writer to an awaited step before the record is read).
 - [ ] `new Message({ content })` (Rails `Message.new(content:)`) works, and reading `message.content.body` afterwards answers the loaded `Content`.
 - [ ] The converted call sites above return to the Rails shape.
+
+## Operator question (2026-12-28)
+
+RFC 0469 asked how a record constructor reaches an async attribute writer. The operator answered with a question, "should we use an async static .new", and not with a ruling. The story was left out of the RFC's PR and stays open until there is one.
+
+What bears on it: `packages/activerecord/CLAUDE.md` § "A record is built with `new Klass` only" rejects a static `Klass.new` (trails#8659), because it leaves two spellings for one operation. § "A create path awaits its block before saving" keeps `new` and `build` raising, and gives `create` and `setAttributes` as the awaited entry points.
