@@ -2,7 +2,7 @@
 title: "relation-built-on-a-cold-schema-bakes-unqualified-order-and-uncast-binds"
 status: draft
 updated: 2026-12-02
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
 deps: []

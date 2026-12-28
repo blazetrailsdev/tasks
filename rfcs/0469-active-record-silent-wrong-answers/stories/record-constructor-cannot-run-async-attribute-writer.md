@@ -2,7 +2,7 @@
 title: "Record constructor cannot run an async attribute writer (Message.new(content:))"
 status: draft
 updated: 2026-11-18
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
 deps: []

@@ -2,7 +2,7 @@
 title: "A relation reads a delegated class accessor as its value, not a function"
 status: draft
 updated: 2026-12-22
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: []
 deps: []

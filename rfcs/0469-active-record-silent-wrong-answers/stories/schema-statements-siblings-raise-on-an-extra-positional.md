@@ -2,7 +2,7 @@
 title: "Schema statements beyond removeIndex raise ArgumentError on an extra positional argument, as Ruby does"
 status: draft
 updated: 2026-12-24
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: []
 deps: []

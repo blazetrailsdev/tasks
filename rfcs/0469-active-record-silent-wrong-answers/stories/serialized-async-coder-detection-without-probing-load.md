@@ -2,7 +2,7 @@
 title: "Tell an async serialized coder apart without probing its load"
 status: draft
 updated: 2026-11-18
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
 deps: []

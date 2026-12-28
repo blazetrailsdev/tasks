@@ -2,7 +2,7 @@
 title: "trails server (development) reload leaves an establishConnection'd abstract class querying the primary"
 status: draft
 updated: 2026-11-17
-rfc: "0357-trailties"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["trailties"]
 deps: []

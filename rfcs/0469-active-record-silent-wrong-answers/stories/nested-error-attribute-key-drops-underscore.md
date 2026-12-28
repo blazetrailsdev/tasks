@@ -2,7 +2,7 @@
 title: "nested-error-attribute-key-drops-underscore"
 status: draft
 updated: 2026-11-26
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
 deps: []

@@ -2,7 +2,7 @@
 title: "A relation over a table with no columns compiles SELECT FROM, not SELECT table.*"
 status: draft
 updated: 2026-12-02
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
 deps: []

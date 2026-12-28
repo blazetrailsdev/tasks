@@ -2,7 +2,7 @@
 title: "encrypts-accepts-previous-option"
 status: draft
 updated: 2026-11-20
-rfc: "0296-activerecord"
+rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
 deps: []
