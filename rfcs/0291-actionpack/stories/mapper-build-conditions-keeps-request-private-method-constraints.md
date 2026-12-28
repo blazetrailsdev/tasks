@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-11-13T13:49:53Z"
 assignee: "authentication-generator-e2e-request-cycle"
-blocked-by: "Needs an operator decision on the per-class mechanism. No existing shape fits: #private and a run-time visibility table are ruled out (CLAUDE.md 'Method visibility is compile-time only'); the remaining candidates are (a) port Request's five Rails-private methods (check_method, default_session, read_body_stream, reset_stream, fallback_request_parameters, request.rb:496-540) as module-private this-typed functions in request.ts so rbModMethodDefined answers false, which moves them off the class and costs member parity, or (b) a module-private name list beside build_conditions in mapper.ts, which is an invented table. Pick one and unblock."
+blocked-by: "Needs an operator decision on the per-class mechanism. No existing shape fits: #private and a run-time visibility table are ruled out (CLAUDE.md 'Method visibility is compile-time only'); the remaining candidates are (a) port Request's five Rails-private methods (check_method, default_session, read_body_stream, reset_stream, fallback_request_parameters, request.rb:501-543) as module-private this-typed functions in request.ts so rbModMethodDefined answers false, which moves them off the class and costs member parity, or (b) a module-private name list beside build_conditions in mapper.ts, which is an invented table. Pick one and unblock."
 closed-reason: null
 ---
 
@@ -32,7 +32,7 @@ end
 
 so a constraint named after one of `ActionDispatch::Request`'s private methods —
 `check_method`, `default_session`, `read_body_stream`, `reset_stream`,
-`fallback_request_parameters` (`action_dispatch/http/request.rb:496-540`) — is dropped
+`fallback_request_parameters` (`action_dispatch/http/request.rb:501-543`) — is dropped
 and never becomes a route condition.
 
 trails' port (`packages/actionpack/lib/action-dispatch/routing/mapper.ts`, `buildConditions`)

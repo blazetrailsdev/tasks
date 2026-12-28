@@ -37,7 +37,7 @@ the includer. In trails:
   second `spliceMethodMissing` and calls both at module eval
   (`integration.ts:869`, `:888`).
 - `ActiveRecord::TestFixtures`' `included` block
-  (`packages/activerecord/lib/test-fixtures.ts:532`) is the other host
+  (`packages/activerecord/lib/test-fixtures.ts:533`) is the other host
   (`activerecord/lib/active_record/test_fixtures.rb:26-42`).
 
 The per-class decision for each definer is in

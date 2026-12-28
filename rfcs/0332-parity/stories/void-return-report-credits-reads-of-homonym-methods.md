@@ -22,7 +22,7 @@ Surfaced by trails#8398 (`activerecord-converge-void-returns-adapters`).
 
 `pnpm parity:api:returns` (`packages/parity/lib/api-compare/report-void-returns.ts`) decides that "a Rails caller reads the return value" from `extract-return-uses.rb`, whose reads are keyed by Ruby method name within the package (`uses[row.package]?.[row.rubyName]`, `voidReturnRows`). A read of any method with that name flags every pair sharing the name, whatever the receiver.
 
-Rows that were flagged only by a homonym, with the "first read" the report printed:
+Rows that were flagged only by a homonym, with the "first read" the report printed (line numbers are Rails v8.0.2's, as printed then):
 
 - `connection_adapters/abstract/connection_pool/reaper.rb#run` and `postgresql/oid/type_map_initializer.rb#run`: first read `activerecord/test/cases/fixtures_test.rb:616`, a different `run`.
 - `postgresql/schema_dumper.rb#extensions(stream)`: first read `activerecord/lib/active_record/associations/association.rb:173`. The dumper hook's Rails value is always `nil` (`postgresql/schema_dumper.rb:8-17` ends in `stream.puts` inside an `if`), so trails#8398 had to type the port `Promise<null | undefined>` to leave the report.

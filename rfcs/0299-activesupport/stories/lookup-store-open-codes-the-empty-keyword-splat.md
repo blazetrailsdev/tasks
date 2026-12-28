@@ -34,7 +34,7 @@ Converged shape: `new (retrieveStoreClass(store))(...parameters, ...keywordSplat
 Sweep for other open-coded spellings of the same rule while here
 (`git grep -nE "length (===|>) 0 \? \[" -- packages`).
 `migration/command-recorder.ts#invertDropTable`'s `if (Object.keys(options).length > 0)` is NOT one:
-Rails writes that guard itself (`migration/command_recorder.rb:216`, `args << options unless options.empty?`).
+Rails writes that guard itself (`migration/command_recorder.rb:229`, `args << options unless options.empty?`).
 
 ## Converged so far
 

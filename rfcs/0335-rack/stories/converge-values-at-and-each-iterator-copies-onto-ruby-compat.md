@@ -29,7 +29,7 @@ names that iterator. ruby-compat owns the `each`-to-iterator bridge
 Checked against trails `296bd62ad9` on 2026-12-28.
 
 - `Parameters#valuesAt` and `Journey::Nodes::Node` are converged.
-- `Rack::Headers#valuesAt` (`packages/rack/lib/headers.ts:233`) is `keys.map((key) => this.get(key))`, which is the vendored body `keys.map{|key| self[key]}` (`vendor/rack/v3.2.8/lib/rack/headers.rb:197-199`). `pnpm parity:structural-duplicates:report` still lists it because Rack writes the same body as ruby-compat; nothing is left to change there.
+- `Rack::Headers#valuesAt` (`packages/rack/lib/headers.ts:233`) is `keys.map((key) => this.get(key))`, which is the vendored body `keys.map{|key| self[key]}` (`vendor/rack/v3.2.8/lib/rack/headers.rb:198-200`). `pnpm parity:structural-duplicates:report` still lists it because Rack writes the same body as ruby-compat; nothing is left to change there.
 
 ## Acceptance criteria
 
