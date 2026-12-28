@@ -28,8 +28,8 @@ not ported.
 | `openid_connect`          | `v2.5.0`  | `3368bd4ed17dc819b24dca1a3718f302a0773c02` | `lib`          | `spec`     |
 | `json-jwt`                | `v1.17.2` | `5fc6faed950f9dff9fd41ca663cf35ef12f46575` | `lib`          | `spec`     |
 | `rack-oauth2`             | `v2.3.0`  | `de0c89d07dda8113d692386c6a99c44a66155fc8` | `lib`          | `spec`     |
-| `swd`                     | `v2.0.3`  | `7e5f51caada77c431ff1c70e616e8c4d150b9a5a` | `lib`          | `spec`     |
-| `webfinger`               | `v2.1.3`  | `1a50eed0d083f4d0a8388066ebf95eb060856abd` | `lib`          | `spec`     |
+| `swd`                     | `v2.0.3`  | `80cb364d6c710477bc6e08d09da616532a741495` | `lib`          | `spec`     |
+| `webfinger`               | `v2.1.3`  | `01be2076b2199c37c2bd2a27457aef1a09d33f46` | `lib`          | `spec`     |
 
 `swd` and `webfinger` are small, and `omniauth-openid-connect-client-adapter` reads both: `Config::Resource`
 is a subclass of `SWD::Resource`, and issuer discovery goes through `WebFinger`.
