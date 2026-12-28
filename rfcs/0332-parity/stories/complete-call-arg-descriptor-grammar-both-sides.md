@@ -1,13 +1,13 @@
 ---
-title: "Complete the call-arg descriptor grammar and pin the braced-hash split on both sides"
+title: "Give four Ripper node kinds a call-argument descriptor on both extractors"
 status: draft
 updated: 2026-08-17
 rfc: "0332-parity"
 cluster: null
-packages: ["activerecord"]
+packages: ["parity"]
 deps: []
 deps-rfc: []
-est-loc: 450
+est-loc: 250
 priority: null
 pr: null
 claim: null

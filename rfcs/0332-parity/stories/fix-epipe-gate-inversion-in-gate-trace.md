@@ -1,5 +1,5 @@
 ---
-title: "gate-trace.sh inverts its gates on a large diff (EPIPE + pipefail)"
+title: "Delete the unused scripts/phase-g-hunt, the last grep -q pipe under pipefail"
 status: draft
 updated: 2026-08-27
 rfc: "0332-parity"

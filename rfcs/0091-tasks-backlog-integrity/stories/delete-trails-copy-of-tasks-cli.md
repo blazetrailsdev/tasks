@@ -1,10 +1,10 @@
 ---
-title: "delete-trails-copy-of-tasks-cli"
+title: "Delete the dead tasks CLI copy in scripts/tasks"
 status: ready
 updated: 2026-12-22
 rfc: "0091-tasks-backlog-integrity"
 cluster: null
-packages: []
+packages: ["scripts"]
 deps: []
 deps-rfc: []
 est-loc: null

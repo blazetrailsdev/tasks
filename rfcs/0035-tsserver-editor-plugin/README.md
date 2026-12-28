@@ -8,6 +8,7 @@ owner: "@deanmarano"
 packages:
   - "activerecord"
   - "trails-tsc"
+  - "activerecord-cli"
 clusters: []
 related-rfcs:
   - "0003-activerecord-cli"

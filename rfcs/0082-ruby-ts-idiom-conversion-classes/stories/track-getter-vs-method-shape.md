@@ -1,8 +1,9 @@
 ---
-title: "Track: zero-arg method vs getter shape convention"
+title: "Decide getter or method for every zero-arg Ruby method, and list the ports that break the rule"
 status: ready
 updated: 2026-07-27
 rfc: "0082-ruby-ts-idiom-conversion-classes"
+packages: ["parity"]
 cluster: null
 deps: []
 deps-rfc: []

@@ -1,12 +1,13 @@
 ---
-title: "Track: symbol vs string argument arms"
+title: "Audit the 38 Active Record sites that branch on Symbol for a missing arm"
 status: ready
 updated: 2026-07-27
 rfc: "0082-ruby-ts-idiom-conversion-classes"
+packages: ["activerecord"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 300
+est-loc: 250
 priority: null
 pr: null
 claim: null

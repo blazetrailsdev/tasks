@@ -1,13 +1,13 @@
 ---
-title: "Nothing checks TimeZone's MAPPING against vendored Rails, or the zone tables against tzdata"
+title: "Nothing checks TimeZone's MAPPING against vendored Rails"
 status: draft
 updated: 2026-08-13
 rfc: "0299-activesupport"
 cluster: null
-packages: []
+packages: ["activesupport"]
 deps: []
 deps-rfc: []
-est-loc: 220
+est-loc: 80
 priority: null
 pr: null
 claim: null

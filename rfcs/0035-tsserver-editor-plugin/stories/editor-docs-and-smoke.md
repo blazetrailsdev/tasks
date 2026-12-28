@@ -1,14 +1,14 @@
 ---
-title: "Editor install docs + tsserver smoke; supersede plan Phase 2"
+title: "Write docs/editor-setup.md and correct the two READMEs on editor support"
 status: draft
 updated: 2026-06-17
 rfc: "0035-tsserver-editor-plugin"
-packages: [activerecord]
+packages: ["activerecord"]
 cluster: null
 deps:
   - lsp-perf-incremental
 deps-rfc: []
-est-loc: 200
+est-loc: 20
 priority: null
 pr: null
 claim: null

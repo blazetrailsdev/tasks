@@ -1,13 +1,13 @@
 ---
-title: "Add an on-demand lint:rewritten command so the rebase fallback is not a hand-assembled pipeline"
+title: "Point CONTRIBUTING's manual rebase fallback at parity lint:rewritten"
 status: ready
 updated: 2026-07-30
 rfc: "0332-parity"
-packages: [scripts]
+packages: ["scripts"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 40
+est-loc: 10
 priority: 10
 pr: null
 claim: null
@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The command exists: `parity lint:rewritten merge` (`packages/parity/lib/commands.ts:46`) lints the files that `ORIG_HEAD..HEAD` moved, with the same script the git hooks use. CONTRIBUTING.md does not know about it. Its "Manual fallback" (`:196-211`) still gives a hand-written `git diff | xargs eslint` pipeline, with its own copy of the extension list and the empty-input guard.
+The command exists: `pnpm exec parity lint:rewritten merge` (`packages/parity/lib/commands.ts:46`) lints the files that `ORIG_HEAD..HEAD` moved, with the same script the git hooks use. CONTRIBUTING.md does not know about it. Its "Manual fallback" (`:196-211`) still gives a hand-written `git diff | xargs eslint` pipeline, with its own copy of the extension list and the empty-input guard.
 
 ## Acceptance criteria
 

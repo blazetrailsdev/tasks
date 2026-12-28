@@ -1,13 +1,13 @@
 ---
-title: "Ruby in-place reject! has no single trails spelling (extract!, Duration#initialize)"
+title: "Duration#initialize filters its parts instead of calling reject!"
 status: draft
 updated: 2026-08-16
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
-packages: []
+packages: ["activesupport"]
 deps: []
 deps-rfc: []
-est-loc: 90
+est-loc: 30
 priority: null
 pr: null
 claim: null

@@ -14,6 +14,8 @@ packages:
   - "activemodel"
   - "arel"
   - "website"
+  - "actionview"
+  - "trailties"
 clusters:
   - "packages"
   - "close"

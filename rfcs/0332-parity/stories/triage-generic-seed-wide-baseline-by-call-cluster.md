@@ -1,13 +1,13 @@
 ---
-title: "Triage the 4871 generic-reason wide call-mismatch baseline entries by call cluster"
+title: "Converge the last seven call-mismatch rows with the RFC 0047 seed reason"
 status: ready
 updated: 2026-07-27
 rfc: "0332-parity"
-packages: [scripts]
+packages: ["actionview", "trailties"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 300
+est-loc: 120
 priority: 9
 pr: null
 claim: null

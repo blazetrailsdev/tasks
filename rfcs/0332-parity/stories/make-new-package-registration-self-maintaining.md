@@ -4,10 +4,10 @@ status: draft
 updated: 2026-08-17
 rfc: "0332-parity"
 cluster: null
-packages: []
+packages: ["website", "scripts"]
 deps: []
 deps-rfc: []
-est-loc: 300
+est-loc: 200
 priority: null
 pr: null
 claim: null

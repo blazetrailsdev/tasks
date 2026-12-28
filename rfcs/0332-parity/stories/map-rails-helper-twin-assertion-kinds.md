@@ -1,14 +1,13 @@
 ---
-title: "Map the Rails-helper-twin assertion kinds both sides leave unmapped"
+title: "Map the valid-value and suite-local assertion helpers both sides leave unmapped"
 status: ready
 updated: 2026-11-16
 rfc: "0332-parity"
 cluster: null
-packages:
-  - "arel"
+packages: ["parity"]
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 100
 priority: null
 pr: null
 claim: null

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-08-16
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
-packages: []
+packages: ["arel", "activerecord"]
 deps: []
 deps-rfc: []
 est-loc: 250

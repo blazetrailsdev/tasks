@@ -828,8 +828,9 @@ stable on 2026-11-24. Every story branches from `main` and stands alone.
 5. **Deferred.**
    - `port-trails-tsc-to-ts7-api` — blocked upstream; no solution-builder or
      watch API exists in 7.1 either.
-   - `recheck-ts7-api-surface` — at 7.1 stable (2026-11-24), confirm the pin
-     moves cleanly off the nightly and re-check the two gaps.
+   - `recheck-ts7-api-surface` — 7.1 is stable (npm `latest` was 7.1.2 on
+     2026-12-27), so re-check the two gaps now. `typescript-7-1-final-pin`
+     moves the pin.
    - `measure-editor-ls-latency` — postponed with the views pipeline.
 
 ## Verification

@@ -1,5 +1,5 @@
 ---
-title: "Extend the CI filter/gate drift guard past unit-tests to every gated job"
+title: "Extend the CI filter guard to non-package filters in every gated job"
 status: ready
 updated: 2026-07-27
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ packages: [scripts]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 90
+est-loc: 60
 priority: null
 pr: null
 claim: null

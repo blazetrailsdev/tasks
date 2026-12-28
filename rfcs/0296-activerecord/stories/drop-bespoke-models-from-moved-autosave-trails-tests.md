@@ -1,12 +1,13 @@
 ---
-title: "drop-bespoke-models-from-moved-autosave-trails-tests"
+title: "Move three autosave trails tests onto the canonical models"
 status: ready
 updated: 2026-07-27
 rfc: "0296-activerecord"
+packages: ["activerecord"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 80
 pr: null
 claim: null
 assignee: null

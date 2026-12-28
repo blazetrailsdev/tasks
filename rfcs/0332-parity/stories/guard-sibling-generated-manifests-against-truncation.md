@@ -1,13 +1,13 @@
 ---
-title: "Guard the callback/file-structure/tosql manifests against partial regeneration"
+title: "Guard the callback and to_sql manifests against partial regeneration"
 status: ready
 updated: 2026-07-27
 rfc: "0332-parity"
-packages: [scripts]
+packages: ["parity", "scripts"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 120
+est-loc: 100
 priority: 8
 pr: null
 claim: null

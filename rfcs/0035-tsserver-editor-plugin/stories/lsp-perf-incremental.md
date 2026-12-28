@@ -1,13 +1,13 @@
 ---
-title: "Incremental walker + perf budget"
+title: "Editor model plugin: stop rebuilding the registry on every edit, and measure it"
 status: draft
 updated: 2026-06-17
 rfc: "0035-tsserver-editor-plugin"
-packages: [trails-tsc]
+packages: ["activerecord-cli"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 350
+est-loc: 300
 priority: null
 pr: null
 claim: null

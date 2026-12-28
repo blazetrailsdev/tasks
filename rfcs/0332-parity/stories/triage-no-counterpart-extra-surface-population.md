@@ -1,9 +1,9 @@
 ---
-title: "Triage the 464 novel extras newly measured on files with no Rails counterpart"
+title: "Triage the extra surface of trailties and activesupport files with no Rails counterpart"
 status: ready
 updated: 2026-07-30
 rfc: "0332-parity"
-packages: [scripts]
+packages: ["trailties", "activesupport"]
 cluster: null
 deps: []
 deps-rfc: []
@@ -38,6 +38,6 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- Each file with no Rails counterpart in `trailties`, `activesupport`, `date` and `turbo-rails` is put in one class: (a) no Rails equivalent is possible, and the declaration gets a `@noRailsEquivalent` receipt; (b) trails invention, which gets a convergence story; (c) Rails does have the file, and the mapping is fixed.
+- Each file with no Rails counterpart in `trailties` and `activesupport` (184 names) is put in one class: (a) no Rails equivalent is possible, and the declaration gets a `@noRailsEquivalent` receipt; (b) trails invention, which gets a convergence story; (c) Rails does have the file, and the mapping is fixed.
 - The PR holds only (a) and (c). Nothing is tagged only to lower the number.
-- The PR reports the column for each package before and after. The packages not covered get a story each only where the number is worth it.
+- The PR reports the column for each package before and after. `turbo-rails`, `date` and `activerecord-test-support` each get a story, or a line that says why not.

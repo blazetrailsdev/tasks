@@ -93,7 +93,7 @@ A method that is declared as a property on `Base`, `ActionController::Base` or a
 ### Work in other RFCs
 
 - `story-pages-and-dashboard-render-through-instance-assigns` (RFC 0136, blocked) depends on `trails-tsc-views-strict-mode-types-helpers-and-locals-fed-views`. This RFC is the last to activate, so do that story early. It depends on nothing. See question 3.
-- `lsp-diagnostic-remap` (RFC 0035, draft) maps positions in the editor. `tse-view-diagnostics-map-to-tse-source` maps them on the command line. Both use `packages/trails-tsc/lib/remap.ts`, so the command-line story goes first and the editor reuses it.
+- `lsp-diagnostic-remap` (RFC 0035) is closed: the editor maps positions in `packages/activerecord-cli/lib/ts-plugin.ts`. `tse-view-diagnostics-map-to-tse-source` maps them on the command line and waits for nothing.
 - `model-type-plugin-registers-gem-class-macros` (RFC 0385, draft) changes the same model walker as `trails-tsc-resolves-spread-skip-time-zone-conversion-lists`.
 - RFC 0136 is where most `trails-tsc` faults were found. trailmap can delete its own workarounds when it takes a trails release with these fixes. That is not part of this RFC.
 
@@ -239,11 +239,7 @@ The example apps type-check, and the generated API description matches the app.
 
 4. **Settle the open questions.** The operator answers each one, or defers it to the story it blocks. That story then stays in draft and carries the question.
 5. **Edit the story files**, in the same PR that sets `cluster:`. Workers read the story, not this README. Make every change under "Edits to the story files", and cut the finished work listed under "Partly done already" from those stories.
-6. **Set the dependencies.** The ready queue follows `deps`, not this text.
-
-   ```bash
-   tasks set-deps lsp-diagnostic-remap --add tse-view-diagnostics-map-to-tse-source
-   ```
+6. **Check the dependencies.** The ready queue follows `deps`, not this text. None is left to add.
 
 7. **Activate**: `tasks rfc-status <rfc> active`.
 8. **Check each story, then mark it ready** with `tasks status-set <id> ready`, one cluster at a time:

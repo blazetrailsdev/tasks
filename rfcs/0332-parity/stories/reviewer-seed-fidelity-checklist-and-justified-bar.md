@@ -1,12 +1,13 @@
 ---
-title: "Reviewer seed omits locals/decomposition/member-order and accepts unconstrained 'justified'"
+title: "Reviewer prompt: treat an added deviation tag, or a seeded reason, as a finding"
 status: draft
 updated: 2026-08-03
 rfc: "0332-parity"
+packages: ["scripts"]
 cluster: null
 deps: []
 deps-rfc: []
-est-loc: 60
+est-loc: 10
 priority: null
 pr: null
 claim: null
