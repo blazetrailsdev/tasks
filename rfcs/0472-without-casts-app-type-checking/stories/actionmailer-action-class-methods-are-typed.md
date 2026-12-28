@@ -1,7 +1,7 @@
 ---
 title: "ActionMailer action class methods (method_missing) are statically typed"
-status: draft
-updated: 2026-11-22
+status: in-progress
+updated: 2026-12-28
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["actionmailer"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:18:31Z"
+assignee: "actionmailer-action-class-methods-are-typed"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "imageTag of a file in app/assets/images has no served, digested URL; trailmap copies its SVG to public/ instead"
-status: draft
-updated: 2026-11-16
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["vite-trails"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:17:51Z"
+assignee: "image-tag-cannot-serve-app-assets-images"
 blocked-by: null
 closed-reason: null
 ---

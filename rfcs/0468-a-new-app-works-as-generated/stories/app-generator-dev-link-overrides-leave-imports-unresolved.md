@@ -1,7 +1,7 @@
 ---
 title: "trails new --dev: link: overrides leave the app's template imports unresolvable"
-status: draft
-updated: 2026-11-24
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:15:37Z"
+assignee: "app-generator-dev-link-overrides-leave-imports-unresolved"
 blocked-by: null
 closed-reason: null
 ---

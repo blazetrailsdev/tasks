@@ -1,7 +1,7 @@
 ---
 title: "date-today-answers-a-ruby-date"
 status: blocked
-updated: 2026-12-08
+updated: 2026-12-28
 rfc: "0308-date"
 cluster: null
 packages: ["date"]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Subset of the ruby-date-value-is-the-owned-date-class-not-plain-date sweep (today is in its builder list); converging today alone splits ::Date into two values. Waits on that story's operator ruling."
+blocked-by: "Ruled by the operator 2026-12-28: Ruby's ::Date value stays Temporal.PlainDate, so Date.today keeps answering one. Closes PERMANENT with ruby-date-value-is-the-owned-date-class-not-plain-date."
 closed-reason: null
 ---
 

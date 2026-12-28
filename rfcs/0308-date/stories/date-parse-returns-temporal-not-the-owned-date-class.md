@@ -1,7 +1,7 @@
 ---
 title: "Date.parse / DateTime.parse answer Temporal values instead of the package's own Date / DateTime"
 status: blocked
-updated: 2026-11-19
+updated: 2026-12-28
 rfc: "0308-date"
 cluster: null
 packages:
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-11-19T19:10:29Z"
 assignee: "date-parse-returns-temporal-not-the-owned-date-class"
-blocked-by: "waiting on operator ruling + sweep in ruby-date-value-is-the-owned-date-class-not-plain-date: every ::Date builder/to_date answers Temporal.PlainDate package-wide; converging parse alone splits ::Date into two values"
+blocked-by: "Ruled by the operator 2026-12-28: Ruby's ::Date value stays Temporal.PlainDate, so Date.parse keeps answering one. Closes PERMANENT once its receipt in packages/activesupport/lib/message-pack/extensions.ts:218 is PERMANENT, with ruby-date-value-is-the-owned-date-class-not-plain-date."
 closed-reason: null
 ---
 

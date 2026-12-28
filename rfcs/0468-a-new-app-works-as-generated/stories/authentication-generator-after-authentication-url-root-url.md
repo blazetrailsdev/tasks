@@ -1,7 +1,7 @@
 ---
 title: 'Authentication generator: afterAuthenticationUrl falls back to "/" instead of root_url'
-status: draft
-updated: 2026-11-17
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:16:14Z"
+assignee: "authentication-generator-after-authentication-url-root-url"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Playground keeps the newest edit when two in-flight writes to one file fail"
-status: ready
+status: claimed
 updated: 2026-12-28
 rfc: "0270-browser-app-images"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T19:08:15Z"
+assignee: "playground-delete-file-undo-toast"
 blocked-by: null
 closed-reason: null
 ---

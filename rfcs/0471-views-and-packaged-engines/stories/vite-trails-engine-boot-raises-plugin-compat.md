@@ -1,7 +1,7 @@
 ---
 title: "vite-trails engine boot raises the vite-plugin-ruby compatibility check"
-status: draft
-updated: 2026-11-23
+status: closed
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["vite-assets"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: Rails raises here too. Gem::Requirement('~>5.2.5').satisfied_by?(Gem::Version.new('5.1.1')) is false, and vite_ruby v3.11.1 config.rb:126-129 runs verify_plugin_version in Config#initialize, which the engine's run_proxy? and set_source reach at boot. DEFAULT_PLUGIN_VERSION ^5.2.5 is upstream's own value, so an app on an older vite-plugin gets the same error from vite_ruby."
 ---
 
 ## Context

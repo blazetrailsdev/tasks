@@ -1,7 +1,7 @@
 ---
 title: "ruby-date-value-is-the-owned-date-class-not-plain-date"
 status: blocked
-updated: 2026-12-08
+updated: 2026-12-28
 rfc: "0308-date"
 cluster: null
 packages: ["date"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Acceptance criterion 1 is an operator ruling (port's ::Date value = owned Date, not Temporal.PlainDate) not yet given; origin/main date.ts:4806 Date.today still answers Temporal.PlainDate. Unblock once ruled."
+blocked-by: "Ruled by the operator 2026-12-28: Ruby's ::Date value stays Temporal.PlainDate in trails, so there is no sweep. Closes PERMANENT once the ruling is recorded in docs/porting and the CONVERGEABLE receipts naming this story are PERMANENT (packages/msgpack/parity/boundaries.ts:219 and the generated corpus/6.json)."
 closed-reason: null
 ---
 

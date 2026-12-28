@@ -1,7 +1,7 @@
 ---
 title: "activerecord: test-adapter.ts's three pool-configuration helpers fold into the inline pool setup Rails writes"
-status: blocked
-updated: 2026-10-08
+status: draft
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "parked by owner 2026-10-08: test-helper relocation across many call sites with no behaviour change; resume on an owner decision"
+blocked-by: null
 closed-reason: null
 ---
 

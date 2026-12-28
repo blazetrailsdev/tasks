@@ -1,7 +1,7 @@
 ---
 title: "activerecord: Relation#initialize_copy carries a from relation's materialized limited ids"
 status: blocked
-updated: 2026-10-10
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-10-10T12:39:39Z"
 assignee: "database-tasks-env-memoizes-to-s-and-db-dir-expands-by-hand"
-blocked-by: 'owner decision: may QueryMethods#build_subquery go async? Its this.except("optimizerHints").arel() copy (relation/query-methods.ts buildSubquery, relation/query_methods.rb build_subquery) is created and built in one synchronous expression, so it cannot be drained before its arel build; reached from buildCountSubquery''s relation.unscope(":order").buildSubquery(...) (relation/calculations.ts) and from relation.ts update_all/delete_all. Without the initializeCopy carry a limited count over an eager-loaded limited from relation sends IN (SELECT DISTINCT ... LIMIT ...), which MySQL rejects.'
+blocked-by: "Ruled by the operator 2026-12-28: QueryMethods#build_subquery becomes async, so each copied relation looks up its own limited ids and initializeCopy drops the _fromLimitedIds carry. Waiting only on tasks#488, which is open on this age group; then write the ruling into the story and set it to draft."
 closed-reason: null
 ---
 

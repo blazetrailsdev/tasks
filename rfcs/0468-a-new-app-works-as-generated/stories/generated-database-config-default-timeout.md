@@ -1,7 +1,7 @@
 ---
 title: "Generated database.ts: carry Rails' default: block keys (timeout: 5000)"
-status: draft
-updated: 2026-11-29
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:17:12Z"
+assignee: "generated-database-config-default-timeout"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "serverVersion takes the adapter lock, where Rails takes the pool's own monitor"
 status: blocked
-updated: 2026-12-14
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-09-26T00:17:11Z"
 assignee: "server-version-barrier-takes-the-connection-lock-first"
-blocked-by: "operator ruling on docs/infrastructure/per-flow-connection-lease.md (proposal, trails#10990). The design story is done; the document says this story closes PERMANENT if the proposal is accepted"
+blocked-by: "Ruled by the operator 2026-12-28: docs/infrastructure/per-flow-connection-lease.md is accepted, so the lock order in PoolConfig#serverVersion and the isMonOwned bypass in NullPool#serverVersion are permanent. Closes PERMANENT once that ruling is recorded in packages/activerecord/CLAUDE.md, in the adapter lock section, and in the design document."
 closed-reason: null
 ---
 

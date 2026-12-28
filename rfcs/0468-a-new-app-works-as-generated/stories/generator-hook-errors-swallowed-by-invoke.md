@@ -1,7 +1,7 @@
 ---
 title: "An error in a hook generator is swallowed instead of propagating out of Generators.invoke"
-status: draft
-updated: 2026-11-26
+status: closed
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: an error raised by a step of a hooked generator already propagates out of Generators.invoke on main; the test 'raises out of invoke when a step of a hooked generator raises' (trails#11991, packages/trailties/test/generators/base.trails.test.ts) passes against main's lib/generators/base.ts and thor's lib/group.ts."
 ---
 
 ## Context

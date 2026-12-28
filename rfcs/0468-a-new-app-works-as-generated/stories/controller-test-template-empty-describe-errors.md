@@ -1,7 +1,7 @@
 ---
 title: "controller-test-template-empty-describe-errors"
-status: draft
-updated: 2026-12-05
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:16:44Z"
+assignee: "controller-test-template-empty-describe-errors"
 blocked-by: null
 closed-reason: null
 ---

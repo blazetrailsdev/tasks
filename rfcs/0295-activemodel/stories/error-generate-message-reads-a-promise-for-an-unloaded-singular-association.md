@@ -1,7 +1,7 @@
 ---
 title: "activemodel: Error.generate_message's value is a promise for an unloaded singular association"
 status: blocked
-updated: 2026-10-09
+updated: 2026-12-28
 rfc: "0295-activemodel"
 cluster: null
 packages:
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-10-09T23:09:51Z"
 assignee: "schema-dumper-header-branches-on-the-ts-js-dump-language"
-blocked-by: "Owner decision: Error#message is sync (error.rb:150-158) and the singular association reader is async, so Error.generate_message (error.rb:66) needs an arm Rails lacks. Rule on the shape: (a) peek the association and pass value nil for an unloaded target, starting no query, or (b) take the reader's promise, swallow its rejection and pass nil. Either needs a PERMANENT receipt against a ratified section."
+blocked-by: "Ruled by the operator 2026-12-28: value is nil for an unloaded singular association, and no query is started. Work left: peek at the association in Error.generateMessage, record the arm in CLAUDE.md with a PERMANENT receipt, and update the pinned test. Waiting only on tasks#488, which edits this age group; then write the ruling into the story and set it to draft."
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "@blazetrails/turbo's entry loads its engine, as turbo-rails.rb requires turbo/engine"
-status: draft
-updated: 2026-11-22
+status: done
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["turbo"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#11962
 claim: null
 assignee: null
 blocked-by: null

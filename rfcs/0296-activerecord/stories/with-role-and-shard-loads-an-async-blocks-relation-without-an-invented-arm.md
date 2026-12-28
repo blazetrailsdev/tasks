@@ -1,7 +1,7 @@
 ---
 title: "activerecord: withRoleAndShard loads an async block's Relation without an invented arm"
 status: blocked
-updated: 2026-10-06
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-10-06T14:01:48Z"
 assignee: "conditional-get-modules-included-into-base-with-their-etaggers"
-blocked-by: "No settled repo-wide idiom exists for a sync body receiving a promised block value (every site open-codes instanceof Promise; rbEnsure's eProc gets no value). withRoleAndShard cannot go async: connectedTo with a sync block returns its value synchronously (connection-handling.trails.test.ts) and nested sync connectedTo tests read the stack right after. Needs the repo owner to ratify the arm in CLAUDE.md (AC option 2) or to sanction a new ruby-compat helper."
+blocked-by: "Ruled by the operator 2026-12-28: the repo-wide pattern for a synchronous method whose block may return a promise is an inline instanceof Promise check that finishes in .then; no ruby-compat helper. Work left: record the pattern in docs/porting/promises.md and turn this receipt PERMANENT. Closes with that change."
 closed-reason: null
 ---
 

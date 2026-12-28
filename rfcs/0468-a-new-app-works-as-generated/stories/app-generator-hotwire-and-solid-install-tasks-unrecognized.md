@@ -1,7 +1,7 @@
 ---
 title: "trails new: hotwire gems missing and turbo/stimulus/solid-cache/solid-cable install tasks unrecognized"
-status: draft
-updated: 2026-11-22
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:15:46Z"
+assignee: "app-generator-hotwire-and-solid-install-tasks-unrecognized"
 blocked-by: null
 closed-reason: null
 ---

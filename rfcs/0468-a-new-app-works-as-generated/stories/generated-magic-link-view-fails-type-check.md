@@ -1,7 +1,7 @@
 ---
 title: "devise-passwordless: the magic-link view its generator writes passes the type check"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:17:26Z"
+assignee: "generated-magic-link-view-fails-type-check"
 blocked-by: null
 closed-reason: null
 ---

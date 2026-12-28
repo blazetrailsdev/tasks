@@ -1,7 +1,7 @@
 ---
 title: "activerecord: in_batches skips the unique-index check on a cold index cache and validates twice"
 status: blocked
-updated: 2026-10-09
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: "2026-10-09T20:09:43Z"
 assignee: "core-inherited-seeding-leaves-the-generated-modules-and-find-by-cache-readers"
-blocked-by: "Owner decision needed: ratify the cold index peek in packages/activerecord/CLAUDE.md § 'Schema reflection peeks at a warm cache' (receipts -> PERMANENT), or name another shape. Convergence is not reachable: Rails' own test (batches_test.rb:795-796) clears the schema cache before calling in_batches, so warming indexes in loadSchemaFromAdapter never serves it and the block arm must await schemaCache().indexes; the blockless arm returns its BatchEnumerator synchronously and cannot run that query, so on a cold cache it cannot raise at the call. 'Validate once' and 'raise at the call for both arms' cannot both hold."
+blocked-by: "Ruled by the operator 2026-12-28: the cold index peek is permanent, and a bad cursor on a cold cache raises at iteration. Work left: ratify it in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache', and turn the three receipts in relation/batches.ts PERMANENT. Closes with that change."
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Generator invoke status names and hook values are kebab-case (active-record, test-unit, resource-route)"
-status: draft
-updated: 2026-11-30
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:17:42Z"
+assignee: "generator-invoke-status-names-are-kebab-case"
 blocked-by: null
 closed-reason: null
 ---

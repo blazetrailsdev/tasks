@@ -1,7 +1,7 @@
 ---
 title: "prepare-callbacks-run-before-app-files-load"
-status: draft
-updated: 2026-12-27
+status: blocked
+updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Operator decision: under the forced eager load (RFC 0286) both acceptance criteria cannot hold. Moving run_prepare_callbacks before the app's files load makes AC1 pass and breaks AC2: toPrepare blocks that read an app constant synchronously (examples/chat and examples/electron-writebook initializers, trailties/active-record.ts, configuration.test.ts) see it undefined. Options: (a) run the blocks first and have blocks load app constants with an awaited rbAutoloadLoad; (b) keep the current order."
 closed-reason: null
 ---
 

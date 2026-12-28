@@ -1,7 +1,7 @@
 ---
 title: "sqlite-database-tasks-import-an-optional-peer"
-status: draft
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-28
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11991
+claim: "2026-12-28T19:18:24Z"
+assignee: "sqlite-database-tasks-import-an-optional-peer"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "can_use_fast_cache_version? reads the global default_timezone, not the connection's"
 status: blocked
-updated: 2026-09-23
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages:
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "cacheVersion (integration.ts:73) is a synchronous reader and withConnection is async; the only sync route is an unblessed sync lease (withConnectionSync). Needs a ratified sync-lease/peek rule or an async cache_version path first — verified on origin/main 2026-09-23, receipt at integration.ts:170."
+blocked-by: "Ruled by the operator 2026-12-28: canUseFastCacheVersion reads the connection's defaultTimezone through withConnectionSync, and cacheVersion stays synchronous. Set to draft once with-connection-sync-is-a-lease-no-claude-md-section-ratifies lands and this story's text carries the ruling."
 closed-reason: null
 ---
 

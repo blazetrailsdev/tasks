@@ -1,6 +1,6 @@
 ---
 title: "activerecord: CollectionAssociation#load_target in-flight memo and #reader catch are arms Rails lacks"
-status: draft
+status: blocked
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Ruled by the operator 2026-12-28, replacing the earlier ruling of the same day: the shared in-flight load stays, permanently. Work left: record it in packages/activerecord/CLAUDE.md, turn the @inventedArm receipts on loadTarget and reader PERMANENT, and keep the five trails tests. Waiting only on tasks#489, which is open on the same age group; then write the ruling into the story and set it to draft."
 closed-reason: null
 ---
 

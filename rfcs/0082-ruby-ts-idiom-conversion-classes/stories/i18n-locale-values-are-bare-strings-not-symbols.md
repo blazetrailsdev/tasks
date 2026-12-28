@@ -1,7 +1,7 @@
 ---
 title: "I18n.locale and friends answer bare strings where Ruby answers Symbols"
-status: draft
-updated: 2026-09-26
+status: closed
+updated: 2026-12-28
 rfc: "0082-ruby-ts-idiom-conversion-classes"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: a locale is a bare string, "en". Decided 2026-12-28 from RFC 0466, as the operator directed: a position where Ruby does not tell a Symbol from a String is a name and stays bare. Ruby does not for a locale: I18n.locale= (vendor/i18n/v1.14.8/lib/i18n/config.rb:16), the fallbacks (locale/fallbacks.rb:63,71) and the backends (backend/simple.rb:42) all call to_sym on it. No receipt in trails names this story.'
 ---
 
 ## Context
