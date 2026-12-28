@@ -144,9 +144,13 @@ new package must be (`ci.yml` lanes, the workspace guard fixture).
 ### Infrastructure Campfire swaps out
 
 Campfire runs on Redis (cable adapter, cache store) and Resque (job adapter).
-The port uses the vendored Solid Cable, Solid Cache and Solid Queue instead,
-as the ActiveJob plan already directs (no third-party queue adapters). These
-are config changes in the app, each receipted where the file differs.
+The port keeps Redis for the cable and the cache (operator ruling, 2026-12-28)
+and replaces Resque with the vendored Solid Queue, as the ActiveJob plan already
+directs (no third-party queue adapters). The app was first ported onto Solid
+Cable and Solid Cache; `chat-redis-service-on-dokku` and
+`chat-cable-and-cache-on-redis` move it to Redis. The website playground has no
+server, so it keeps the async cable adapter and a memory cache. Each difference
+from upstream is receipted where the file differs.
 `remote_connections.where(current_user:).disconnect` works over any pub/sub
 adapter, so nothing in the models changes.
 
@@ -230,8 +234,8 @@ a split would land stories with nothing to verify.
 
 ## Non-goals
 
-- **`kredis`:** in the Gemfile, used nowhere in the app.
-- **`redis`, `resque`, `resque-pool`:** replaced by Solid Cable, Solid Cache and Solid Queue.
+- **Using `kredis`:** upstream v1.5.13 lists it, calls it nowhere, and later removed it. The port lists it the same way (trails#11957).
+- **`resque`, `resque-pool`:** replaced by Solid Queue.
 - **`sentry-ruby`, `sentry-rails`:** error reporting to a hosted service; the initializer is omitted.
 - **`thruster`:** an HTTP/2 proxy binary in front of Puma, not Ruby code.
 - **`importmap-rails`, `propshaft`:** out of scope repo-wide; Vite serves assets.
@@ -337,3 +341,5 @@ Each story's `deps` encode this order. Phases 1 and 2 and the four copy-only sto
 - 2026-12-18: the chat app joins the website playground (Design, "Chat in the
   playground"): five stories, run from `examples/chat` itself with a
   `playground` environment and a small seed
+- 2026-12-28: Action Cable and the cache move to Redis, as upstream; jobs stay on
+  Solid Queue. Two stories here and two in RFC 0381, whose baseline follows

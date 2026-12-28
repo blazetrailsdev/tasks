@@ -62,13 +62,19 @@ The web process runs alone on its pinned core, as in the conduit harness. The
 Solid Queue worker runs in its own unit on another core, with its CPU reported
 separately. Both sides use one web process and the same seed.
 
-### Rails baseline on the Solid stack
+### Rails baseline on chat's backends
 
-Upstream Campfire v1.5.13 uses Redis and Resque; the port uses Solid Cable, Solid
-Cache and Solid Queue. The baseline is upstream with a small checked-in patch
-that moves it to the same three gems, so the comparison measures the frameworks
-and not Redis against SQLite. Reports call it "Campfire on the Solid stack",
-never stock Campfire.
+The baseline runs the backends chat runs, so the comparison measures the
+frameworks. Upstream Campfire v1.5.13 uses Redis and Resque. Chat moves its cable
+and cache to Redis and keeps jobs on Solid Queue (operator ruling, 2026-12-28; RFC
+0262), so the baseline is upstream with a small checked-in patch that replaces
+Resque with Solid Queue. Reports call it "Campfire on Redis and Solid Queue",
+never stock Campfire. Until `chat-bench-rails-baseline-on-redis` lands, the patch
+also moves the cable and the cache to Solid Cable and Solid Cache, and reports say
+"Campfire on the Solid stack"; every figure before then was taken that way.
+
+Redis runs in its own unit off the measured core, and its CPU is reported
+separately.
 
 Upstream runs Rails `main` (8.2.0.alpha). trails targets Rails 8.1.4.1 and ports
 no 8.2 code, so the patch pins the baseline to Rails 8.1.4.1 too. Where Campfire
@@ -98,7 +104,7 @@ deleted by this RFC.
 - **Removing or altering the conduit benchmark.** Its harness, workflow jobs, release gate and `perf-data` history stay as they are (operator ruling, 2026-12-20).
 - **Changing RFC 0375.** Its targets are conduit figures and it finishes on conduit.
 - **Fixing what the benchmark finds.** `chat-bench-first-profile` files the stories.
-- **Stock Campfire on Redis and Resque.** It would mix the backend difference into every figure.
+- **Stock Campfire on Resque.** It would mix the queue difference into every figure.
 - **Upload, video and push delivery load.** They measure libvips, ffmpeg and remote services.
 - **Cluster mode and Postgres.** One process on SQLite, as conduit is measured.
 
@@ -114,10 +120,12 @@ deleted by this RFC.
 1. Workload: `chat-bench-seed-and-boot`, then `chat-bench-http-workload`, `chat-bench-http-harness`, `chat-bench-cable-pass`.
 2. Baseline, alongside phase 1 once the seed exists: `chat-bench-rails-solid-baseline`; then `chat-bench-paired-rig-and-calibration` and `chat-bench-first-profile`.
 3. Workflows: `chat-bench-daily-and-release-workflows` (release only; the daily run is removed).
+4. Redis: `chat-bench-harness-runs-redis`, then `chat-cable-and-cache-on-redis`
+   (RFC 0262), then `chat-bench-rails-baseline-on-redis`.
 
 ## Verification
 
-- Both passes run with one command each, for trails and for Campfire on the Solid stack, on one rig boot.
+- Both passes run with one command each, for trails and for the Rails baseline, on one rig boot.
 - An A/A calibration of at least 10 rounds is recorded, and the release gate's threshold comes from it.
 - Each `v*` release records chat's HTTP and cable results beside conduit's.
 - No scheduled perf run remains; conduit's harness, release job, gate and record fields are otherwise unchanged by this RFC.
@@ -156,3 +164,5 @@ RFC that follows `chat-bench-first-profile`, since no figure exists yet.
   `rbObjDup` 2.0%.
   Each framework site over 1% has a story, or its reason for staying, in the
   `chat-request-path-cost` RFC, which also proposes chat's targets
+- 2026-12-28: chat's cable and cache move to Redis (RFC 0262), and the harness and
+  the Rails baseline follow. Figures before the move are not comparable with those after
