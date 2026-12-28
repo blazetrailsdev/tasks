@@ -53,8 +53,16 @@ under `trails build` and in the editor (`ts-plugin`), reads the application's
 `package.json` dependencies, as `Bundler.require` does
 (`packages/ruby-compat/lib/bundler.ts`), resolves each dependency's
 `trails.modelMacros`, and loads it. The module exports, per macro name, a
-function from the call's literal string arguments to the interfaces (import
-specifier and export name) merged into the model's instance and static sides.
+function from the call's literal arguments (strings, and options objects with
+literal values) to what is merged into the model's instance and static sides:
+
+- interfaces, by import specifier and export name, as `devise("confirmable")`
+  needs;
+- named members, each a name and a type, as `hasOneAttached("avatar")` needs,
+  because the member's name comes from the argument.
+
+An argument or option value that is not a literal reaches the function marked
+as unknown, so it can leave out only the members that depend on it.
 
 Rejected: a hard-coded list in the plugin (the shape this story removes), and
 an app-side config file (every app would repeat what the package knows).
@@ -63,7 +71,9 @@ an app-side config file (every app would repeat what the package knows).
 
 - The model type plugin discovers `trails.modelMacros` from the application's
   dependencies, under `trails build` and in the editor, and merges the
-  interfaces a registered macro's arguments name.
+  interfaces and the named members a registered macro returns for its arguments.
+- A test registers a macro that takes a literal options object and names a member
+  from it, as `hasPaperTrail({ versions: ... })` does.
 - `@blazetrails/devise` registers `devise`, mapping each module name to the
   interfaces `devise-model-modules-have-no-public-types` exports.
 - Active Storage's `hasOneAttached` / `hasManyAttached` move onto the same
