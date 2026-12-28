@@ -34,8 +34,9 @@ position `Base` can give it. `ActiveModel::Dirty#init_internals` is included int
 runs above Core. `Validations#initInternals` (`packages/activemodel/lib/validations.ts`) is above
 Core and is no longer reached by a record, where Rails runs it.
 
-Nothing observes it today: its body is `@context_for_validation = nil` on an object that has just
-been allocated, and `context_for_validation` reads the ivar lazily (`validations.rb:479-481`).
+Its body is `super; @errors = nil; @context_for_validation = nil` (`validations.rb:457-461`). Nothing
+observes the skip on a new record: neither field is set on an object that has just been allocated, and
+both are read lazily (`errors`, `validations.rb:330-332`; `context_for_validation`, `:453-455`).
 
 ## Acceptance criteria
 

@@ -18,8 +18,8 @@ closed-reason: null
 
 ## Context
 
-`pnpm parity:structural-duplicates:report` still lists
-`actionview/src/template/resolver.ts:245 escapeEntry` against ruby-compat's `regexpEscape`
+`pnpm parity:structural-duplicates:report` listed
+`packages/actionview/lib/template/resolver.ts:257 escapeEntry` against ruby-compat's `regexpEscape`
 (`packages/ruby-compat/lib/regexp.ts:16`). It is a false positive: `escapeEntry` is a faithful port of
 `entry.gsub(/[*?{}\[\]]/, '\\\\\\&')`
 (`vendor/rails/v8.1.4.1/actionview/lib/action_view/template/resolver.rb`, `escape_entry`), which escapes

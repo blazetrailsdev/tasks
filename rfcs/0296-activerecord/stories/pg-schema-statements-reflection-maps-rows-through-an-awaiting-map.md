@@ -1,11 +1,11 @@
 ---
-title: "activerecord: PG indexes maps its rows through an awaiting map"
+title: "activerecord: PG indexes and unique_constraints build their rows in a loop, not a map"
 status: blocked
 updated: 2026-10-08
 rfc: "0296-activerecord"
 cluster: findings
 packages: ["activerecord"]
-deps: ["preloader-through-records-by-owner-map-awaits-each-loader"]
+deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
@@ -18,52 +18,28 @@ closed-reason: null
 
 ## Context
 
-Surfaced by the `activerecord-audit-permanent-receipts-ca-drivers` audit: the 3 receipts below were
-`@missingRailsCall … — PERMANENT`, no CLAUDE.md section ratifies them, and they are re-tagged
-`CONVERGEABLE` onto this story.
+`packages/activerecord/lib/connection-adapters/postgresql/schema-statements.ts` `indexes` (`:201-289`)
+builds its result with a `for … of` loop that pushes onto an array, and carries
+`@missingRailsCall order:split,map` for it (`:200`). Rails is `result.map do |row|`
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql/schema_statements.rb:115-161`). The loop no longer awaits anything: `columns` comes from the
+synchronous `decodeStringArray`. So a plain `result.map(...)` is enough, and no awaiting `map` is needed.
 
-`packages/activerecord/lib/connection-adapters/postgresql/schema-statements.ts`:
+The same body differs from Rails in ways the receipt hides:
 
-- `indexes` — `order:split,map`. Rails maps the result
-  (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql/schema_statements.rb:113-161`,
-  `result.map do |row| … end`), and `split` / the inner `map` run inside that block.
-- `foreignKeys` — `order:unquoteIdentifier,map` (`schema_statements.rb:600-626`, `fk_info.map do |row|`).
-- `uniqueConstraints` — `order:split,map` (`schema_statements.rb:710-724`, `unique_info.map do |row|`).
+- `indkey` is split with `/\s+/` plus a `filter`, where Rails has `row[2].split(" ").map(&:to_i)`.
+- The `inddef` captures are read through `match` and `?.[n]`, where Rails has `inddef.scan(...).flatten`.
+- `columns` is rebuilt with `filter`, where Rails has `columns.reject!`.
 
-In trails each block awaits `columnNamesFromColumnNumbers`, so all three bodies are `for … of` loops that
-push onto an array: a sequential `map` with no `map` call, which puts the first `map` the gate sees after
-the calls Rails makes inside it. `Promise.all(rows.map(...))` would emit the call but start every lookup
-at once on one connection.
-
-This is the shape `preloader-through-records-by-owner-map-awaits-each-loader` already owns for the
-preloader: ruby-compat has no awaiting `map`, and that story adds one. This story depends on it.
-
-The same three bodies deviate in ways the order row hides, and they are in front of whoever does this:
-
-- `indexes` splits `indkey` with `/\s+/` plus a `filter` where Rails has `row[2].split(" ")` (`:106`),
-  reads the `inddef` captures through `match` and `?.[n] ?? ""` where Rails has `scan(...).flatten`
-  (`:111`), builds `columns` with `filter` where Rails has `reject!` (`:123`), and passes
-  `include` / `nullsNotDistinct` / `comment` through hand-written ternaries where Rails has
-  `.presence` / `.present?` (`:146-148`).
-- `foreignKeys` reads `conkey` / `confkey` with `replace(/[{}]/g, "").split(",")` where Rails has
-  `scan(/\d+/).map(&:to_i)` (`:602-603`).
-- `uniqueConstraints` passes `nullsNotDistinct || undefined` where Rails passes the boolean (`:719`).
-
-## Converged so far
+`uniqueConstraints` in the same file passes `nullsNotDistinct || undefined` (`:1075`), where Rails passes the
+boolean (`schema_statements.rb:763`), and it also builds its result in a loop where Rails has
+`unique_info.map do |row|` (`:755`).
 
 Checked against trails `296bd62ad9` on 2026-12-28.
 
-- The receipts on `foreignKeys` and `uniqueConstraints` are gone. Only `indexes` still carries one (`packages/activerecord/lib/connection-adapters/postgresql/schema-statements.ts:200`).
-
 ## Acceptance criteria
 
-- [ ] `indexes` maps its rows through the awaiting `map` the dependency adds, and the hand-written loop is gone.
-- [ ] Its `@missingRailsCall order:split,map` receipt is deleted; `pnpm parity:api:calls` green with no new row.
-- [ ] The `indexes` deviations listed above are converged in the same PR, or each is filed with its Rails line.
+- [ ] `indexes` and `uniqueConstraints` map their rows with `map`, and the hand-written loops are gone.
+- [ ] The `@missingRailsCall order:split,map` receipt is deleted; `pnpm parity:api:calls` green with no new row.
+- [ ] `uniqueConstraints` passes `nullsNotDistinct` as the boolean.
+- [ ] The three `indexes` deviations above are converged, or each is filed with its Rails line.
 - [ ] The PostgreSQL schema-reflection tests pass on the PostgreSQL lane.
-
-## Verification
-
-```bash
-pnpm parity:api:calls && pnpm vitest run packages/activerecord/test/cases/connection-adapters/postgresql/schema-statements.trails.test.ts
-```

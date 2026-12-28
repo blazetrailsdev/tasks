@@ -29,13 +29,13 @@ the includer. In trails:
   (`packages/actionpack/lib/action-dispatch/testing/assertions/routing.ts:286`,
   `spliceMethodMissing`, `@noRailsEquivalent PERMANENT`) is placed by a
   `Concern.included.call(RoutingAssertions, null, ...)` block
-  (`routing.ts:425-435`, `@inventedArm if — PERMANENT`). Rails'
+  (`routing.ts:439-447`, `@inventedArm if — PERMANENT`). Rails'
   `RoutingAssertions` has **no** `included do` block
-  (`vendor/rails/v8.0.5.2/actionpack/lib/action_dispatch/testing/assertions/routing.rb:15-16`);
-  `method_missing` is at `routing.rb:265-271`.
+  (`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/testing/assertions/routing.rb:15-16`);
+  `method_missing` is at `routing.rb:273`.
 - `packages/actionpack/lib/action-dispatch/testing/integration.ts:819` defines a
   second `spliceMethodMissing` and calls both at module eval
-  (`integration.ts:872`, `:891`).
+  (`integration.ts:869`, `:888`).
 - `ActiveRecord::TestFixtures`' `included` block
   (`packages/activerecord/lib/test-fixtures.ts:532`) is the other host
   (`activerecord/lib/active_record/test_fixtures.rb:26-42`).

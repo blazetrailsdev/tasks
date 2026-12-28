@@ -18,14 +18,7 @@ closed-reason: null
 
 ## Context
 
-Rails' database tasks shell out through two Kernel methods. The first has
-landed: ruby-compat ports `Kernel#system` as `rbFSystem`, and all three
-`run_cmd` ports call it (`packages/activerecord/lib/tasks/sqlite-database-tasks.ts`,
-`mysql-database-tasks.ts:128-131`, `postgresql-database-tasks.ts:157-160`;
-`sqlite_database_tasks.rb:77-79`, `mysql_database_tasks.rb:110`,
-`postgresql_database_tasks.rb:120`).
-
-The backtick is still missing. `SQLiteDatabaseTasks#structure_load`
+`SQLiteDatabaseTasks#structure_load`
 (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/tasks/sqlite_database_tasks.rb:53-56`) is
 
 ```ruby
@@ -33,14 +26,8 @@ flags = extra_flags.join(" ") if extra_flags
 `sqlite3 #{flags} #{db_config.database} < "#{filename}"`
 ```
 
-ruby-compat has no ``Kernel#` `` (`rb_f_backquote`, `vendor/ruby/v3.3.11/io.c:10585`),
-so the port (`sqlite-database-tasks.ts:87-93`) splits `flags` on whitespace
-itself and calls `getChildProcessAsync().spawnSync("sqlite3", args, { in: filename })`
-with no shell.
-
-`thor-terminal-dynamic-width-needs-backtick-with-inherited-stdin` needs the
-same port (with the caller's stdin inherited, as Ruby's backtick does) and
-depends on this story.
+The port (`packages/activerecord/lib/tasks/sqlite-database-tasks.ts:85-92`) splits `flags` on whitespace
+itself and calls `getChildProcessAsync().spawnSync("sqlite3", args, { in: filename })` with no shell.
 
 ## Converged so far
 

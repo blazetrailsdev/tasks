@@ -18,18 +18,10 @@ closed-reason: null
 
 ## Context
 
-Pairing a module member and a top-level function of one name each with its own Rails body newly
-measures these pairs in `pnpm parity:api:arms:report`:
+Two module members report an arm Rails does not have in `pnpm parity:api:arms:report`:
 
-- `activesupport/src/callbacks.ts#runCallbacks` (`:1200`, the mixin member): its whole body is one
-  `runCallbacks` delegation, against Rails' full `run_callbacks`
-  (`vendor/rails/v8.1.4.1/activesupport/lib/active_support/callbacks.rb:97-148`): `count -if -if -if
--loop -if -if -try -loop`.
-- `activesupport/src/tagged-logging.ts#tagged` (`:192`): `count +if` against
-  `vendor/rails/v8.1.4.1/activesupport/lib/active_support/tagged_logging.rb:141-151`.
-- `actionview/src/helpers/cache-helper.ts#isCaching` (`:65`): `count +if`, `-or +and` against
-  `CachingRegistry.caching?`, `@caching ||= false`
-  (`vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/cache_helper.rb:300-302`).
+- `packages/activesupport/lib/tagged-logging.ts#tagged` (`:197-209`): `count +if`, from splitting the block off the arguments. Rails is `vendor/rails/v8.1.4.1/activesupport/lib/active_support/tagged_logging.rb`, `TaggedLogging#tagged`.
+- `packages/actionview/lib/helpers/cache-helper.ts#isCaching` (`:190-196`): `count +if`, `-or +and`. Rails is `ActiveSupport::IsolatedExecutionState[:action_view_caching] ||= false` (`vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/cache_helper.rb:300-302`).
 
 ## Converged so far
 

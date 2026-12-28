@@ -33,4 +33,4 @@ inherit from the Struct. `Arel::Attributes::Attribute` uses it.
 
 - [ ] `Rfc4646` does `include(Rfc4646, Struct.new("language", "script", "region", "variant", "extension", "privateuse", "grandfathered"))`, typed through `StructInstance`, with each member readable by name.
 - [ ] `rbEqual` / `rbEql` / `rbHash` over two `Rfc4646` tags with the same subtags agree, covered by a `.trails.test.ts`.
-- [ ] Add `i18n/src/locale/tag/rfc4646.ts` to the call sites of the `Struct` row in the ruby-compat README.
+- [ ] Add `i18n/lib/locale/tag/rfc4646.ts` to the call sites of the `Struct` row in the ruby-compat README.

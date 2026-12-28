@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 After `predicate-kind-residue-class-attribute-predicates`, one row is left in
-`scripts/api-compare/predicate-kind-mark.json` (`actiondispatch: 1`):
+`packages/actionpack/parity/predicate-kind-mark.json` (`actiondispatch: 1`):
 `routing/route_set.rb` `default_url_options?` on
 `ActionDispatch::Routing::RouteSet::MountedHelpers`, credited through
 `defaultUrlOptions` in `packages/actionpack/lib/action-dispatch/routing/route-set.ts`.

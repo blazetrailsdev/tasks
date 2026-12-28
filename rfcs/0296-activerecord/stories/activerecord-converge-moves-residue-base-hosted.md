@@ -1,5 +1,5 @@
 ---
-title: "activerecord: converge the 29 base-hosted rows parity:api:moves still reports"
+title: "activerecord: converge the 28 base-hosted rows parity:api:moves still reports"
 status: ready
 updated: 2026-09-30
 rfc: "0296-activerecord"
@@ -25,15 +25,16 @@ closed-reason: null
 `pnpm parity:api:moves` reports activerecord methods that match but live in the wrong file. This story
 owns the base-hosted pairs. The population was 298 when it was written; trails#8412, trails#8583,
 trails#8585 and trails#8417 took out the false positives and the other pairs, and 29 rows are left at
-trails `296bd62ad9` (measured 2026-12-28). All of them are on `base.ts`:
+trails `296bd62ad9` (measured 2026-12-28), all on `base.ts`. This story owns 28 of them; the other,
+`typeForAttribute`, belongs to `activerecord-relocate-persistence-model-schema-counter-cache-bodies`:
 
 - `querying.ts` (8): `find`, `findBy`, `findByBang`, `findSoleBy`, `createOrFindBy`, `createOrFindByBang`, `delete`, `where`
 - `scoping/default.ts` (6): `defaultScopes` (3), `defaultScopeOverride` (3)
 - `transactions.ts` (6): `_newRecordBeforeLastCommit` (2), `_lastTransactionReturnStatus` (2), `transaction`, `currentTransaction`
 - `attribute-methods.ts` (2): `attribute`, `initInternals`
-- `model-schema.ts` (2): `typeForAttribute`, `inheritanceColumn`
-- `scoping.ts` (2)
-- `attribute-methods/write.ts` (1)
+- `model-schema.ts` (1): `inheritanceColumn`
+- `scoping.ts` (2): `defaultScopes`, `defaultScopeOverride`
+- `attribute-methods/write.ts` (1): `attribute` (Rails' `attribute=`)
 - `core.ts` (1): `connectionHandler`
 - `scoping/named.ts` (1): `all`
 

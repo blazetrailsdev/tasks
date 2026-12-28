@@ -27,8 +27,8 @@ reads:
 1. **`context "..." do`** is not read as a describe at all. `vendor/bcrypt-ruby/v3.1.20/spec/bcrypt/engine_spec.rb:6`
    (`context 'a tiny upper time limit provided' do`) is flattened away, and
    `packages/bcrypt/test/engine.test.ts` had to drop that `describe` to match. Thirteen spec files under
-   `vendor/thor/v1.3.2/spec` and `vendor/rack-test/v2.2.0/spec` use `context`
-   (`grep -rlE "^\s*context " vendor/thor/v1.3.2/spec vendor/rack-test/v2.2.0/spec`).
+   `vendor/thor/v1.5.0/spec` and `vendor/rack-test/v2.2.0/spec` use `context`
+   (`grep -rlE "^\s*context " vendor/thor/v1.5.0/spec vendor/rack-test/v2.2.0/spec`).
 2. **A top-level constant-form `describe`** (`describe Thor::Actions do`) contributes no segment.
    trails#8402 made a constant `describe` push its name only when NESTED inside another describe
    (`desc ||= const_name_from_args(inner[2]) unless @describe_stack.empty?`), to leave thor's and
@@ -52,5 +52,5 @@ Checked against trails `296bd62ad9` on 2026-12-28.
 ## Verification
 
 ```bash
-pnpm parity:test && pnpm parity:test:assertions && pnpm vitest run scripts/test-compare
+pnpm parity:test && pnpm parity:test:assertions && pnpm vitest run packages/parity/test/test-compare
 ```

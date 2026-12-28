@@ -27,7 +27,8 @@ The `persistence.rb` and `counter_cache.rb` rows this story listed are gone. Six
 remain on `packages/activerecord/lib/base.ts` at trails `296bd62ad9` (measured 2026-12-28):
 `_ignoredColumns`, `_onlyColumns`, `_protectedEnvironments`, `_sequenceName`, `_tableName` and
 `typeForAttribute`. The remaining activerecord rows, from other modules, belong to
-`inlined-from-bucket-enroll-all`.
+`inlined-from-bucket-enroll-all`. `typeForAttribute` is also a `parity:api:moves` row; it is this story's,
+not `activerecord-converge-moves-residue-base-hosted`'s.
 
 ## Acceptance criteria
 

@@ -26,8 +26,8 @@ hand-roll it, and each answers `Number` / `Object` / `Date` where Ruby answers `
 - `packages/arel/lib/visitors/to-sql.ts:26` `constructorName`, used by `UnsupportedVisitError`
   (`vendor/rails/v8.1.4.1/activerecord/lib/arel/visitors/to_sql.rb:6-10`,
   `"Unsupported argument type: #{object.class.name}"`).
-- `packages/activerecord/lib/relation/query-methods.ts:852` `rubyClassNameOf`, used at `:857`
-  and `:1981`.
+- `packages/activerecord/lib/relation/query-methods.ts:852` `rubyClassNameOf`, used at `:874`
+  and `:2056`.
 - Three more named helpers: `classNameOf`
   (`packages/actionpack/lib/action-dispatch/http/param-builder.ts:278`), `classNameOf`
   (`packages/actionpack/lib/action-dispatch/request/session.ts:74`) and `nestedTypeName`
@@ -49,5 +49,5 @@ hand-roll it, and each answers `Number` / `Object` / `Date` where Ruby answers `
       `.class.name`).
 - [ ] `constructorName`, `rubyClassNameOf`, both `classNameOf` helpers and `nestedTypeName` are deleted.
 - [ ] `builtinClassName` is deleted and its callers use the existing `rbBuiltinClassName`. No second port is added.
-- [ ] No new row in `eslint/no-ruby-compat-reimplementation-exclude.json`.
+- [ ] No new row in `packages/parity/eslint/no-ruby-compat-reimplementation-exclude.json`.
 - [ ] `pnpm parity:api:calls:args` stays green.

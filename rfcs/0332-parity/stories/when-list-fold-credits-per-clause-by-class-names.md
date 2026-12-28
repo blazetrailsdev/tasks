@@ -20,7 +20,7 @@ closed-reason: null
 
 trails#8429 added `when:N` marks: the Ruby extractor emits one after the `if` of a `when` listing N values (`packages/parity/lib/api-compare/extract-ruby-api.rb#skeleton_when_list?`). The TS extractor emits one for an `||` chain of N type tests on one operand (`packages/parity/lib/api-compare/extract-ts-api.ts#whenListChain`). `compare.ts#foldSkeletonTokens` credits a TS `when:N` against ANY unclaimed Ruby `when:N` in the pair, as a multiset claim.
 
-So a credit can cross clauses. `activerecord/connection-adapters/abstract/quoting.ts#quote` ports `when String, Symbol, ActiveSupport::Multibyte::Chars` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/quoting.rb:74`) as `typeof value === "string" || value instanceof Chars`, which is `when:2`. That mark is claimed by the unrelated `when Date, Time` (`quoting.rb:85`). The verdict happens to be right today, but only by coincidence.
+So a credit can cross clauses. `activerecord/connection-adapters/abstract/quoting.ts#quote` ports `when String, Symbol, ActiveSupport::Multibyte::Chars` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/quoting.rb:74`) as `typeof value === "string" || value instanceof Chars`, which is `when:2`. That mark is claimed by the unrelated `when Date, Time` (`quoting.rb:84`). The verdict happens to be right today, but only by coincidence.
 
 ## Acceptance criteria
 
