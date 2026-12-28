@@ -1,7 +1,7 @@
 ---
 title: "DescendantsTracker.subclasses/descendants dispatch to klass.subclasses as Rails does"
-status: blocked
-updated: 2026-11-20
+status: closed
+updated: 2026-12-28
 rfc: "0299-activesupport"
 cluster: null
 packages:
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-11-20T21:54:35Z"
 assignee: "converge-code-generator-encrypted-config-file-update-checker-calls"
-blocked-by: "Needs an operator decision: Rails prepends ReloadedClassesFiltering onto Class (core_ext/class/subclasses.rb:23); trails cannot install on Function.prototype (CLAUDE.md 'Core extensions are not installed on native prototypes'), and classes that extend DescendantsTracker via callbacks.ts:1293 have no subclasses reader, so klass.subclasses dispatch breaks CurrentAttributes.defineCallbacks."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. Rails prepends ReloadedClassesFiltering onto Class (core_ext/class/subclasses.rb:23), so klass.subclasses works on every class. trails does not extend native prototypes (CLAUDE.md, 'Core extensions are not installed on native prototypes'), so DescendantsTracker.subclasses/descendants keep reading the registry in packages/activesupport/lib/descendants-tracker.ts. No receipt in the code names this story."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "Dry run devise_invitable v3.1.1 failing on main @da69cf3d"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0061-ci-failures"
 cluster: null

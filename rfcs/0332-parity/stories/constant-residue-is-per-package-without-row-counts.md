@@ -1,6 +1,6 @@
 ---
 title: "constant-residue-is-per-package-without-row-counts"
-status: draft
+status: in-progress
 updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11984
+claim: "2026-12-28T16:10:53Z"
+assignee: "constant-residue-is-per-package-without-row-counts"
 blocked-by: null
 closed-reason: null
 ---

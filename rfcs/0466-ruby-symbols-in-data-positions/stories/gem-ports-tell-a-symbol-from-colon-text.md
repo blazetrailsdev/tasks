@@ -1,7 +1,7 @@
 ---
 title: "hashie, oauth2, paper_trail and lograge: a colon in a key or value is text"
-status: ready
-updated: 2026-12-27
+status: claimed
+updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
 packages: ["hashie", "oauth2", "paper-trail", "lograge"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-28T16:07:13Z"
+assignee: "gem-ports-tell-a-symbol-from-colon-text"
 blocked-by: null
 closed-reason: null
 ---

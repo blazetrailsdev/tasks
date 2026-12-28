@@ -1,7 +1,7 @@
 ---
 title: "Extract the per-source-file shard helper into packages/parity/lib"
-status: ready
-updated: 2026-08-10
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: api-compare
 packages: [scripts]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: Operator ruling 2026-12-28, the remaining parity output sharding (RFC 0097) is not worth doing. Few callers are left for a shared helper, and the api-compare artifacts are gitignored, so sharding them prevents no merge conflicts."
 ---
 
 ## Context

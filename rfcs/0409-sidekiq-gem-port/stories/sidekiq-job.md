@@ -1,7 +1,7 @@
 ---
 title: "Port Job, its options and setters"
-status: ready
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-core
 packages: [sidekiq]
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#13
+claim: "2026-12-28T16:55:47Z"
+assignee: "sidekiq-job"
 blocked-by: null
 closed-reason: null
 ---

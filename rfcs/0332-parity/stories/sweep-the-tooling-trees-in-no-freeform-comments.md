@@ -1,7 +1,7 @@
 ---
 title: "sweep-the-tooling-trees-in-no-freeform-comments"
-status: draft
-updated: 2026-09-03
+status: closed
+updated: 2026-12-28
 rfc: "0332-parity"
 cluster: null
 packages: [website]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Obsolete: Operator ruling 2026-12-28, the tooling and site trees stay excluded from no-freeform-comments for good. CLAUDE.md gives them their own rule: comment only context the code cannot show."
 ---
 
 ## Context

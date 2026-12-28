@@ -2,6 +2,10 @@
 title: "activerecord: PG indexes and unique_constraints build their rows in a loop, not a map"
 status: blocked
 updated: 2026-10-08
+||||||| aa997e6ca
+title: "activerecord: PostgreSQL indexes / foreign_keys / unique_constraints map their rows through an awaiting map"
+status: blocked
+updated: 2026-10-08
 rfc: "0296-activerecord"
 cluster: findings
 packages: ["activerecord"]
@@ -12,7 +16,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "parked by owner 2026-10-08: clears a receipt with no behaviour change; resume on an owner decision"
+blocked-by: null
 closed-reason: null
 ---
 
