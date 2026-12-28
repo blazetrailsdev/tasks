@@ -20,11 +20,11 @@ closed-reason: null
 ## Context
 
 `ActiveRecord::Migration::Compatibility.find`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/migration/compatibility.rb:6-14`) opens with
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/migration/compatibility.rb:6-14`) opens with
 `version = version.to_s`. A migration is declared `ActiveRecord::Migration[8.0]`
 (`migration.rb:629-631`), a Float, and `8.0.to_s` is `"8.0"`.
 
-`packages/activerecord/src/migration/compatibility.ts:24-28` cannot make that one call: `Migration[8.0]`
+`packages/activerecord/lib/migration/compatibility.ts:22` cannot make that one call: `Migration[8.0]`
 reaches it as the JS number `8`, whose string is `"8"`, so the body has an extra arm,
 a ternary that appends `.0` to an integral number before stringifying. It
 carries `@inventedArm if`, tagged `PERMANENT` by trails#8547. No CLAUDE.md section ratifies a JS

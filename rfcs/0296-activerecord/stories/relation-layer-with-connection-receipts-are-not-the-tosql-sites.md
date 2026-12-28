@@ -18,73 +18,28 @@ closed-reason: null
 
 ## Context
 
-Four `@missingRailsCall with_connection` receipts in the relation layer cite
-`sync-reads-of-async-reflection-retire-with-rfc-0073`, which is the pool-seam
-receipt story in this RFC (0296). They do not belong to it: that story's remaining
-blocker is `acquireConnectionSync` and the pool-checkout chain, and these four
-sites are independent of it. Re-pointed here so they have an owner that is not
-blocked.
+This story owned the omitted `with_connection` at four relation-layer sites. Two
+have converged: `applyJoinDependency` calls `withConnection`
+(`packages/activerecord/lib/relation/finder-methods.ts:531`), and Rails 8.1's `arel` no longer calls
+`with_connection` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation/query_methods.rb:1623-1625`).
+Two still take the synchronous lease `ConnectionPool#withConnectionSync`. Checked against trails `296bd62ad9` on 2026-12-28.
 
-Sites on trails `deb7897894`:
+- `execMainQuery` (`packages/activerecord/lib/relation.ts:836`, leases at `:849` and `:861`), the one
+  receipt that still cites this story. Rails calls `model.with_connection` in both
+  arms (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation.rb:1455-1484`).
+- `loadAsync` (`packages/activerecord/lib/relation.ts:523`, lease at `:524`). Rails is
+  `with_connection do |c|` (`relation.rb:1166-1183`).
 
-- `packages/activerecord/src/relation.ts:477` `loadAsync`
-- `packages/activerecord/src/relation.ts:699` `execMainQuery`
-- `packages/activerecord/src/relation/finder-methods.ts:500` `applyJoinDependency`
-- `packages/activerecord/src/relation/query-methods.ts:1134` `arel`
-
-Each reaches the adapter through `ConnectionPool#withConnectionSync` where the
-Rails body wraps the work in `with_connection`:
-
-- `Relation#load_async` — `vendor/rails/v8.0.2/activerecord/lib/active_record/relation.rb:1138-1152`, `with_connection` at `:1139`
-- `Relation#exec_main_query` — `vendor/rails/v8.0.2/activerecord/lib/active_record/relation.rb:1423-1452`, `model.with_connection` TWICE, at `:1436` (the `eager_loading?` arm) and `:1449`
-- `FinderMethods#apply_join_dependency` — `vendor/rails/v8.0.2/activerecord/lib/active_record/relation/finder_methods.rb:457-478`, `model.with_connection` at `:474`
-- `QueryMethods#arel` — `vendor/rails/v8.0.2/activerecord/lib/active_record/relation/query_methods.rb:1594-1596`: `@arel ||= with_connection { |c| build_arel(c, aliases) }`
-
-**These are NOT covered by the landed CLAUDE.md § "`Relation` is evaluated by an
-async query".** That section ratifies `Relation#toSql` and the synchronous eager
-builders it runs through, and `toSql`'s own omitted calls are already re-cited
-`PERMANENT` at `relation.ts:1057-1058`. None of the four sites above is `toSql`.
-The section also explicitly defers the synchronous _lease_ itself to
-§ "Schema reflection peeks at a warm cache"'s scope boundary, which names
-`withConnectionSync` as staying CONVERGEABLE.
-
-**Prior decision on `arel`, do not re-litigate blind.**
-`port-with-connection-acquisition-seam-for-the-arel-reader` (RFC 0123) was
-CLOSED as "Ratified/delivered", reasoning that CLAUDE.md § "`Relation` is
-evaluated by an async query" (trails#7834) settles that a sync `with_connection`
-seam "can only serve an already-leased connection — 'the settled shape, not a
-gap'", and that `arel()`'s memoized `withConnectionSync` IS that shape. That
-close explicitly parked the surviving `@missingRailsCall with_connection`
-receipt on `sync-reads-of-async-reflection-retire-with-rfc-0073` rather than
-removing it, so the receipt stayed CONVERGEABLE and this story inherits only its
-ownership. **That close over-read the section, and the section's own words say so.** Read
-at CLAUDE.md:805-827, it enumerates exactly four members — `Relation#toSql`,
-`_buildEagerOperandManager`, `_applyEagerJoinDependency`,
-`_materializeDeferredDistinctPkPredicates`, "all `relation.ts`" — and `arel`
-lives in `query-methods.ts`, so it is not among them. It then closes: "This
-ratifies the sync builders and `toSql`'s sync surface **only**", and the
-section's final paragraph grants `PERMANENT` to "**`toSql`'s** omitted
-`apply_join_dependency` / `with_connection` calls". The "settled shape, not a
-gap" sentence the close leaned on is about whether a sync seam is expressible
-for `toSql`, not a blanket ratification of every caller that uses one. So
-`arel`'s omitted `with_connection` is **not** ratified, and converging it is in
-scope for this story. Do not promote it to `PERMANENT` against that section
-without amending the section itself.
-
-`loadAsync` is additionally touched by
-`load-async-disabled-arm-calls-load-and-dedupes-in-flight-load` (RFC 0180),
-whose diff keeps this receipt in place — it converges the `load` call, not the
-`with_connection` one. Land order between the two does not matter; whichever is
-second rebases onto the other's receipt block.
+`packages/activerecord/CLAUDE.md` § "`Relation` is evaluated by an async query"
+does not ratify either site: it covers the sync builders and `toSql` only.
+`load-async-null-executor-arm-floats-its-load-under-the-adapter-lock` and
+`relation-load-path-and-references-to-s-invented-arms` ask for the ruling on
+whether `loadAsync` becomes `async`, which decides both sites here.
 
 ## Acceptance criteria
 
-- Each of the four sites either calls `withConnection` as Rails does, or carries
-  a receipt naming a ratified CLAUDE.md section, or a receipt citing this story.
-- No receipt in `packages/activerecord/src` cites
-  `sync-reads-of-async-reflection-retire-with-rfc-0073` for a relation-layer
-  `with_connection` omission.
-- Where a site cannot converge because the enclosing body is synchronous, the
-  blocker names the specific synchronous reader that forces it, with its
-  `file:line` — not a general appeal to "JS has no synchronous await".
+- `execMainQuery` and `loadAsync` call `withConnection` as Rails does, or carry a
+  receipt that names a ratified section.
+- Where a site cannot converge because the body is synchronous, the blocker names
+  the synchronous reader that forces it, with its `file:line`.
 - `pnpm parity:api:calls` and `pnpm parity:api:calls:args` are green.

@@ -20,10 +20,10 @@ closed-reason: null
 ## Context
 
 Rails' `Relation#load_async` opens with `return load if !c.async_enabled?`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/relation.rb:1138-1140`): `load` runs in line and
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation.rb:1166-1168`): `load` runs in line and
 the rows are read before `load_async` returns.
 
-trails' `loadAsync` (`packages/activerecord/src/relation.ts`, the `!c.asyncEnabled()` arm) is
+trails' `loadAsync` (`packages/activerecord/lib/relation.ts`, the `!c.asyncEnabled()` arm) is
 synchronous and cannot await `load`. Since trails#8743 it starts the load inside
 `c.lock.synchronize(() => this.load())`, sets `_loaded = true` and returns. The monitor queues the
 entry synchronously, so the query is ordered ahead of the enclosing transaction's ROLLBACK / COMMIT.
@@ -38,7 +38,7 @@ Since trails#8820 the arm writes `_loaded = true` inside the locked block, after
 started, and the block returns early when a reader's own load is already in flight. A relation
 scheduled while the adapter lock is held therefore reads `isLoaded === false` until its entry runs,
 where Rails' in-line `load` (`relation.rb:1139`) leaves `loaded?` true as `load_async` returns
-(`vendor/rails/v8.0.2/activerecord/test/cases/relation/load_async_test.rb:23`). Whatever shape replaces the arm has to
+(`vendor/rails/v8.1.4.1/activerecord/test/cases/relation/load_async_test.rb:23`). Whatever shape replaces the arm has to
 close that window as well; the guard and the deferred write go with it.
 
 ## Acceptance criteria

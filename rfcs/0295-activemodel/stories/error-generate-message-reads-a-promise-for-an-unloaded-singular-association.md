@@ -21,25 +21,25 @@ closed-reason: null
 ## Context
 
 Surfaced landing trails#8663, which made `read_attribute_for_validation` `send`
-(`vendor/rails/v8.0.2/activemodel/lib/active_model/validations.rb:437`).
+(`vendor/rails/v8.1.4.1/activemodel/lib/active_model/validations.rb:439`).
 
 `Error.generate_message` reads the attribute's value for `%{value}` interpolation
-(`vendor/rails/v8.0.2/activemodel/lib/active_model/error.rb:66`):
+(`vendor/rails/v8.1.4.1/activemodel/lib/active_model/error.rb:65`):
 
 ```ruby
 value = (attribute != :base ? base.read_attribute_for_validation(attribute) : nil)
 ```
 
 In Ruby that is the association reader, which loads its target in line. In trails
-(`packages/activemodel/src/error.ts` `generateMessage`) the read is synchronous and
-`SingularAssociation#reader` (`packages/activerecord/src/associations/singular-association.ts`)
+(`packages/activemodel/lib/error.ts` `generateMessage`) the read is synchronous and
+`SingularAssociation#reader` (`packages/activerecord/lib/associations/singular-association.ts`)
 answers a promise when the association is not loaded. So for an error added to an unloaded singular
 association outside validation (`reply.errors.add("topic", ":invalid")`):
 
 - `value` is a `Promise`, and a `%{value}` message interpolates `[object Promise]`;
 - reading the message starts a query nobody awaits, whose rejection is unhandled.
 
-`packages/activerecord/src/validations/association-validation.trails.test.ts` "an error added to an
+`packages/activerecord/test/cases/validations/association-validation.trails.test.ts` "an error added to an
 unloaded singular association outside validation reads the reader's promise as value" pins the
 current arm. After validation the association is loaded and `value` is the record.
 

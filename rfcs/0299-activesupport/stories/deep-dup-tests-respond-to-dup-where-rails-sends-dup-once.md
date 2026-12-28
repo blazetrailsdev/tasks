@@ -20,8 +20,8 @@ closed-reason: null
 ## Context
 
 Touched on trails#8712 when a String began answering `respond_to?(:dup)`. Rails' `Object#deep_dup`
-(`vendor/rails/v8.0.2/activesupport/lib/active_support/core_ext/object/deep_dup.rb:15-17`) is
-`duplicable? ? dup : self`. The fallback arm of `deepDup` (`packages/activesupport/src/hash-utils.ts`) is
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/core_ext/object/deep_dup.rb:15-17`) is
+`duplicable? ? dup : self`. The fallback arm of `deepDup` (`packages/activesupport/lib/hash-utils.ts`) is
 
 ```ts
 if (isDuplicable(obj)) {

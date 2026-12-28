@@ -19,11 +19,11 @@ closed-reason: null
 ## Context
 
 Split out of `activerecord-converge-test-infra-convergeable-receipts` (800 LOC ceiling): the three
-pool-configuration helpers in `packages/activerecord/src/test-adapter.ts` are re-tagged
+pool-configuration helpers in `packages/activerecord/test/support/test-adapter.ts` are re-tagged
 `@noRailsEquivalent CONVERGEABLE` onto this story.
 
 Rails has no such helpers. The pool test builds its duplicate pool inline
-(`vendor/rails/v8.0.2/activerecord/test/cases/connection_pool_test.rb:16-30`):
+(`vendor/rails/v8.1.4.1/activerecord/test/cases/connection_pool_test.rb:19-31`):
 
 ```ruby
 config = ActiveRecord::Base.connection_pool.db_config
@@ -35,7 +35,7 @@ config = ActiveRecord::Base.connection_pool.db_config
 ```
 
 and a test that restores the suite connection calls `ActiveRecord::Base.establish_connection :arunit`
-(`vendor/rails/v8.0.2/activerecord/test/support/connection.rb:35`).
+(`vendor/rails/v8.1.4.1/activerecord/test/support/connection.rb:35`).
 
 trails hoisted three helpers:
 
@@ -58,6 +58,9 @@ trails hoisted three helpers:
 The driver caps are the open question: they exist so one trails adapter maps to one server connection.
 Whether the adapters need them from the test configuration, or should take them from the pool the way
 Rails' one-connection-per-adapter model does, decides the shape of the last two.
+
+The counts above are from the split; on trails `296bd62ad9` (2026-12-28) the three
+helpers have 36 references under `packages/activerecord/test`.
 
 ## Acceptance criteria
 

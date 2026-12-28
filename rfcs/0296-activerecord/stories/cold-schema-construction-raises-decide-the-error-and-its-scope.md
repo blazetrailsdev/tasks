@@ -21,18 +21,15 @@ closed-reason: null
 Owner ruling, 2026-10-08 (blocked-story triage, decision 5): constructing a
 model over a cold schema raises. Today a cold peek answers `undefined` and the
 model stays unloaded (trails CLAUDE.md § "Schema reflection peeks at a warm
-cache"), and three trails-only guards cover the gap:
+cache"), and two trails-only guards cover the gap:
 
-- the `!stiEnabled` disjunct in the STI `new` gate
-  (`packages/activerecord/src/inheritance.ts`; Rails
-  `vendor/rails/v8.0.2/activerecord/lib/active_record/inheritance.rb:56-78`)
 - the `_defaultAttributes` reset in `applyColumnsHash`
-  (`packages/activerecord/src/model-schema.ts`; Rails `_default_attributes`,
+  (`packages/activerecord/lib/model-schema.ts`; Rails `_default_attributes`,
   `attributes.rb:241-252`)
-- the cold-schema replay flag (`packages/activerecord/src/attributes.ts:49-54`)
+- the cold-schema replay flag (`packages/activerecord/lib/attributes.ts:51-56`)
 
 Rails has no cold case: `load_schema!`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/model_schema.rb:587-597`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/model_schema.rb:604-618`)
 reflects in line. The ruling was not written into CLAUDE.md with trails#8685,
 because what the raise is has not been decided.
 
@@ -40,6 +37,12 @@ Measured when the enum guard's removal was tried (2026-10-07): 162 files under
 `packages/` hold an ad-hoc `class X extends Base` with a declared attribute, 76
 of them in `activerecord/src` with no `fixtures()` warm, and 18 tests in
 `attribute-methods.trails.test.ts` and `attributes.test.ts` go red.
+
+The third guard, the `!stiEnabled` disjunct, is gone:
+`converge-new-sti-gate-drop-stienabled-disjunct` is done. On 2026-12-27 the operator
+ruled that a RELATION built over a cold schema resolves its types later and does
+not raise (`packages/activerecord/CLAUDE.md`). That ruling does not cover `new`.
+Checked against trails `296bd62ad9` on 2026-12-28.
 
 ## Acceptance criteria
 
@@ -49,7 +52,6 @@ of them in `activerecord/src` with no `fixtures()` warm, and 18 tests in
   readers other than `new` keep answering `undefined`.
 - A plan for the test models built with no warm step: how many, and the warm
   step they get.
-- `converge-new-sti-gate-drop-stienabled-disjunct`,
-  `converge-default-attributes-reset-points-onto-rails` and
+- `converge-default-attributes-reset-points-onto-rails` and
   `enum-undeclared-type-raise-reads-no-cold-schema-replay-flag` are re-cut
   against the decision and unblocked.

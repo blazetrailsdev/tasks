@@ -22,7 +22,7 @@ Residue of `activerecord-converge-invented-control-flow-arms-root-q-z-part-2-res
 `relation.ts#isNone` / `#isAny` / `#isOne` / `#toSql` / `#preloadAssociations`. Four `relation.ts` rows are
 left in `pnpm parity:api:arms:report --package=activerecord --direction=invented`. They are one design
 question and cannot be converged one at a time (Rails lines are
-`vendor/rails/v8.0.2/activerecord/lib/active_record/relation.rb`):
+`vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation.rb`):
 
 - `relation.ts#loadAsync` — `+try +if +if +try` — `relation.rb:1138-1155`. Rails is
   `return load if !c.async_enabled?`, which blocks on the query. `loadAsync` is synchronous in trails, so

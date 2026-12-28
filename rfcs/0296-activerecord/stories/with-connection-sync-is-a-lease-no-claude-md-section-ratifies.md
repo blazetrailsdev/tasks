@@ -19,10 +19,10 @@ closed-reason: null
 ## Context
 
 `ConnectionPool#withConnectionSync`
-(`packages/activerecord/src/connection-adapters/abstract/connection-pool.ts:734`)
-carries `@noRailsEquivalent CONVERGEABLE sync-reads-of-async-reflection-retire-with-rfc-0073`.
+(`packages/activerecord/lib/connection-adapters/abstract/connection-pool.ts:932`)
+carries a `CONVERGEABLE` receipt that cites this story.
 It is the synchronous connection lease: Rails' `ConnectionPool#with_connection`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:264-292`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:294-326`)
 is the only form, and it is synchronous in Ruby because every query is.
 
 The receipt is re-pointed here because the story it cited is a pool-seam receipt
@@ -45,10 +45,11 @@ relevant CLAUDE.md sections refuse it:
   `withConnectionSync` stays under § Schema reflection's scope boundary."
 
 So the member stays CONVERGEABLE until its callers retire, and this story is
-where that is tracked. Known callers reaching it today: `Relation#toSql`
-(ratified, § Relation), `reflectionAdapter` (`model-schema.ts:27-30`), and the
-four relation-layer sites in
-`relation-layer-with-connection-receipts-are-not-the-tosql-sites`.
+where that is tracked. Callers, checked against trails `296bd62ad9` on 2026-12-28
+(all under `packages/activerecord/lib`): `model-schema.ts:39`, `attributes.ts:63`,
+`base.ts:2318`, `sanitization.ts:59`, `:63`, `:69` and `:138`,
+`associations/alias-tracker.ts:26`, `type-caster/connection.ts:30`,
+`relation/finder-methods.ts:377`, and `relation.ts:524`, `:849`, `:861` and `:1245`.
 
 ## Acceptance criteria
 
@@ -58,8 +59,6 @@ four relation-layer sites in
 - If it survives, the receipt cites this story and the blocker enumerates every
   remaining caller with its `file:line`, each with the synchronous Rails-facing
   reader that forces it.
-- No receipt in `packages/activerecord/src` cites
-  `sync-reads-of-async-reflection-retire-with-rfc-0073` for `withConnectionSync`.
 - A new sync lease is not added beside an async one. `acquireConnectionSync`
   stays with the pool-checkout chain and is out of scope here.
 - `pnpm parity:api:extra:gate` is green (activerecord is rowless).

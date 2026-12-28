@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-Rails' `ActiveRecord::Base` includes `ActiveModel::API` directly (`vendor/rails/v8.0.2/activerecord/lib/active_record/base.rb:283`); it is not a subclass of `ActiveModel::Model`. trails' `Base extends Model`.
+Rails' `ActiveRecord::Base` includes `ActiveModel::API` directly (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/base.rb:283`); it is not a subclass of `ActiveModel::Model`. trails' `Base extends Model`.
 
-That inheritance edge is why `Base`'s constructor cannot be written as Rails' chain. `Core#initialize` (`vendor/rails/v8.0.2/activerecord/lib/active_record/core.rb:471-477`) sets `@new_record` and `@attributes`, calls `init_internals` and `initialize_internals_callback`, and only then calls `super`, landing in `API#initialize` (`vendor/rails/v8.0.2/activemodel/lib/active_model/api.rb:80-84`), which assigns attributes into that state. JS requires `super()` first, so an inherited `Model` constructor would assign before the attribute set exists.
+That inheritance edge is why `Base`'s constructor cannot be written as Rails' chain. `Core#initialize` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/core.rb:472-478`) sets `@new_record` and `@attributes`, calls `init_internals` and `initialize_internals_callback`, and only then calls `super`, landing in `API#initialize` (`vendor/rails/v8.1.4.1/activemodel/lib/active_model/api.rb:80-84`), which assigns attributes into that state. JS requires `super()` first, so an inherited `Model` constructor would assign before the attribute set exists.
 
 The same edge blocks `record-init-internals-never-reaches-activemodel-validations` (RFC 0174): `Model`'s API include puts the `ActiveModel::Validations` link above `Model.prototype`, so `Core#init_internals` cannot reach it, and `include()` skips a module already in the superclass ancestry.
 

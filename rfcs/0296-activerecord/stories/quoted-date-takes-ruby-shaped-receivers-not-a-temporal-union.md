@@ -19,40 +19,27 @@ closed-reason: null
 
 ## Context
 
-Surfaced by the review of trails#8704, which folded `sql-datetime.ts` into `Quoting#quoted_date`.
-
 `Quoting#quoted_date`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/abstract/quoting.rb:184-198`)
-dispatches on its receiver: `value.acts_like?(:time)`, `value.utc?`, `value.getutc`,
-`value.getlocal`, `value.to_fs(:db)`, `value.respond_to?(:usec)`, `value.usec`. Its `value` is a
-`Time`, an `ActiveSupport::TimeWithZone`, a `DateTime` or a `Date`.
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/quoting.rb:174-188`)
+sends `utc?`, `getutc`, `getlocal`, `to_fs` and `usec` to its receiver. trails'
+`quotedDate` (`packages/activerecord/lib/connection-adapters/abstract/quoting.ts:208-222`) now does the
+same: the seven private stand-ins are gone, and a Temporal value or a JS `Date`
+answers those sends through ruby-compat's `TEMPORAL_METHOD_TABLE`
+(`packages/ruby-compat/lib/object.ts:706`,
+`packages/date/lib/time.ts:2323`). Checked against trails `296bd62ad9` on 2026-12-28.
 
-`packages/activerecord/src/connection-adapters/abstract/quoting.ts` types `value` as
-`TemporalDateLike`: `TimeWithZone | Time | Date (JS) | Temporal.Instant | Temporal.ZonedDateTime |
-Temporal.PlainDateTime | Temporal.PlainDate`. The Temporal types and the JS `Date` carry none of
-those methods, so the file holds seven module-private functions that stand in for the receiver
-dispatch: `actsLikeTime`, `instantOf`, `isUtc`, `getutc`, `getlocal`, `toFs` and `usec`.
-`packages/activerecord/src/connection-adapters/postgresql/quoting.ts` holds an eighth, `year`, for
-`value.year` (`postgresql/quoting.rb:144`). They are private, so no gate measures them and no JSDoc
-receipt can sit on them (`parity:api:receipts:gate` reds a receipt on a declaration the extractor
-does not surface).
-
-`@blazetrails/date` already ports `Time`, `Date` and `DateTime`, and activesupport ports
-`TimeWithZone`; each carries `isUtc` / `getutc` / `getlocal` / `usec` / `year` and a `to_fs`.
+One stand-in is left. The PostgreSQL `quoted_date`
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql/quoting.rb:143-146`)
+reads `value.year`. trails calls a module-private `year(value)`
+(`packages/activerecord/lib/connection-adapters/postgresql/quoting.ts:305`, used at `:142-143`),
+because a `Temporal.Instant` and a JS `Date` answer no `year`
+(`rbFSend(instant, "year")` raises `NoMethodError`).
 
 ## Acceptance criteria
 
-- [ ] `quotedDate` / `quotedTime` take the Ruby-shaped receivers only (`Time`, `TimeWithZone`,
-      `DateTime`, `Date` from `@blazetrails/date` / activesupport), and every caller that passes a
-      Temporal value or a JS `Date` converts at its own boundary.
-- [ ] `quotedDate`'s body calls the receiver's own `isUtc` / `getutc` / `getlocal` / `toFs` / `usec`,
-      and the seven private functions in `abstract/quoting.ts` and `year` in `postgresql/quoting.ts`
-      are deleted.
-- [ ] `pnpm parity:api:calls` and `pnpm parity:api:calls:args` green with no new row;
-      `packages/activerecord/src/quoting.test.ts` and the quoting trails tests stay green.
-
-## Verification
-
-```bash
-pnpm parity:api:calls && pnpm vitest run packages/activerecord/src/quoting.test.ts
-```
+- [ ] `year` is dispatched to the receiver as the abstract body's sends are, with
+      a `year` entry for the `Temporal.Instant` and `Date` seats, and the private
+      `year` function is deleted.
+- [ ] A test covers a BCE `Temporal.Instant` and a BCE JS `Date` on PostgreSQL.
+- [ ] `pnpm parity:api:calls` and `pnpm parity:api:calls:args` are green with no
+      new row.

@@ -22,13 +22,13 @@ closed-reason: null
 ## Context
 
 Split out of `activerecord-converge-invented-control-flow-arms-root-g-p-part-2-residue`. Two
-`packages/activerecord/src/nested-attributes.ts` bodies still carry branches Rails does not have,
+`packages/activerecord/lib/nested-attributes.ts` bodies still carry branches Rails does not have,
 because `record.setAttributes(...)` answers `Promise<void> | void` and a one-to-one association read
 is a promise while the association is unloaded. Both carry
 `@inventedArm if — CONVERGEABLE nested-attributes-maybe-promise-assignment-arms`.
 
 - `assignToOrMarkForDestruction` — Rails
-  (`vendor/rails/v8.0.2/activerecord/lib/active_record/nested_attributes.rb:576-579`) is
+  (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/nested_attributes.rb:580-583`) is
   `record.assign_attributes(attributes.except(*UNASSIGNABLE_KEYS))` then
   `record.mark_for_destruction if has_destroy_flag?(attributes) && allow_destroy`. The port ends in
   `pending ? pending.then(markIfRequested) : markIfRequested()`.

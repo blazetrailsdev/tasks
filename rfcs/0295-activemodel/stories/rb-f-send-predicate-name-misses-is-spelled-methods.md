@@ -19,7 +19,7 @@ closed-reason: null
 ## Context
 
 Triaged under `triage-send-name-guessing-stories-against-the-direct-call-rule`:
-this story originally asked `sendInternal` (`packages/ruby-compat/src/object.ts`)
+this story originally asked `sendInternal` (`packages/ruby-compat/lib/object.ts`)
 to look every `foo?` up under its `isFoo` spelling. CLAUDE.md § "A dispatch by
 name is spelled directly (`send`, `public_send`)" (ruled 2026-10-20) forbids
 widening the name guessing to make a call site work, so the story is rewritten
@@ -29,17 +29,21 @@ duplicate). Whether the general `?` arm survives is decided by 0194
 `delete-send-name-guessing-arms`.
 
 `NumericalityValidator#validate_each`
-(`vendor/rails/v8.0.2/activemodel/lib/active_model/validations/numericality.rb:14,50-51`)
+(`vendor/rails/v8.1.4.1/activemodel/lib/active_model/validations/numericality.rb:14,50-51`)
 is `unless value.to_i.public_send(NUMBER_CHECKS[option])` over the closed table
 `NUMBER_CHECKS = { odd: :odd?, even: :even? }`. The port
-(`packages/activemodel/src/validations/numericality.ts:89-91,124`) keeps the
-Ruby symbols (`":odd?"`, `":even?"`) and sends them through `rbFPublicSend`,
-which only works because `sendInternal` carries a dedicated `isOdd` / `isEven`
-arm for an Integer receiver (`object.ts:1224-1229`, documented at `:1115-1121`).
+(`packages/activemodel/lib/validations/numericality.ts:87`, table at `:117`) keeps
+the Ruby symbols (`":odd?"`, `":even?"`) and sends them through `rbFSend`, which
+only works because `packages/ruby-compat/lib/object.ts` carries `isOdd` / `isEven`
+arms for an Integer receiver (`:897-898`, `:960`, `:1891`). Checked against trails `296bd62ad9` on 2026-12-28.
 
-The name set is closed (two Ruby predicates, `rb_int_odd_p` /
-`rb_int_even_p`, `vendor/ruby/v3.3.11/numeric.c:3564,3588`), so CLAUDE.md's
-first fallback applies: an explicit, module-private registry from the
+`delete-send-name-guessing-arms` landed as trails#9326. It recorded
+`numericality.ts` as the only caller that reaches the `odd?` / `even?` arm, so
+the arm goes with this call site.
+
+The name set is closed (`rb_int_odd_p` / `rb_int_even_p`,
+`vendor/ruby/v3.3.11/numeric.c:3564,3588`), so the first fallback in
+`docs/porting/dispatch.md` applies: a module-private registry from the
 Ruby-visible name to a typed function.
 
 ## Acceptance criteria
@@ -47,9 +51,7 @@ Ruby-visible name to a typed function.
 - [ ] `numericality.ts` dispatches `NUMBER_CHECKS[option]` through a
       module-private registry mapping `odd?` / `even?` to ruby-compat's Integer
       predicates (exported at their `is…` names with MRI citations if they are
-      not already), called on `toI(value)`; no `rbFPublicSend` for it.
-- [ ] `sendInternal`'s `isOdd` / `isEven` arm and its JSDoc sentence are
-      deleted, unless 0194 `delete-send-name-guessing-arms` records another
-      computed-name caller that reaches it.
+      not already), called on `toI(value)`; no `rbFSend` for it.
+- [ ] The `isOdd` / `isEven` arms in `object.ts` and their JSDoc are deleted.
 - [ ] The numericality odd/even tests stay green; `pnpm parity:api:sends`,
       `parity:api:calls` and `parity:api:extra:gate` are green.

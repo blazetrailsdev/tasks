@@ -19,12 +19,12 @@ closed-reason: null
 ## Context
 
 Left by trails#8759. `SQLite3::Quoting#quote`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/sqlite3/quoting.rb:53-64`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/sqlite3/quoting.rb:53-64`)
 is `case value when Numeric` then `if value.finite?`. The port
-(`packages/activerecord/src/connection-adapters/sqlite3/quoting.ts`, `quote`) spells `when Numeric`
+(`packages/activerecord/lib/connection-adapters/sqlite3/quoting.ts`, `quote`) spells `when Numeric`
 as `typeof value === "number" || value instanceof BigDecimal`, so a `bigint` or a ruby-compat
 `Rational` takes the `else` arm and never reaches `isFinite`. ruby-compat's `isFinite`
-(`packages/ruby-compat/src/numeric.ts`) already answers for a `bigint`; that arm has no caller.
+(`packages/ruby-compat/lib/numeric.ts`) already answers for a `bigint`; that arm has no caller.
 
 ruby-compat has no `Numeric === x` predicate. `rbFloatTypeP` and `rbIntegerTypeP` exist in
 `numeric.ts`; `Rational`, `Complex` and `BigDecimal` are separate classes.

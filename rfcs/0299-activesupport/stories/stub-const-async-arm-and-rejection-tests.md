@@ -18,12 +18,12 @@ closed-reason: null
 
 ## Context
 
-trails#9017 made `stubConst` (`packages/activesupport/src/testing/constant-stubbing.ts`)
+trails#9017 made `stubConst` (`packages/activesupport/lib/testing/constant-stubbing.ts`)
 defer its restore until an async block settles, mirroring the `ensure` of
 `ActiveSupport::Testing::ConstantStubbing#stub_const`
-(`vendor/rails/v8.0.2/activesupport/lib/active_support/testing/constant_stubbing.rb:28-45`).
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/testing/constant_stubbing.rb:28-45`).
 To stay under the LOC ceiling, its regression test
-(`packages/activesupport/src/testing/constant-stubbing.test.ts`) covers only the
+(`packages/activesupport/test/testing/constant-stubbing.test.ts`) covers only the
 `exists: true` arm with a block that resolves. Two cases have no test: the
 `exists: false` arm with an async block (`ensure` is `delete mod[constant]`), and
 a block that rejects (the `.finally(ensure)` path).

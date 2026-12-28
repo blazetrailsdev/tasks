@@ -22,8 +22,8 @@ trails#8625 taught `blazetrails/rails-error-parity`'s `inventedMessage` arm
 (`eslint/rails-error-parity.mjs`) to accept `throw new X(error)` inside the
 `catch (error)` it names when Rails' `X#initialize` reads `$!`, as
 `ActionDispatch::Session::SessionRestoreError` does
-(`vendor/rails/v8.0.2/actionpack/lib/action_dispatch/middleware/session/abstract_store.rb:13-20`).
-`scripts/parity/rails-bare-raises.rb` records those classes, and
+(`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/middleware/session/abstract_store.rb:13-20`).
+`packages/parity/lib/rails-bare-raises.rb` records those classes, and
 `scripts/build-rails-error-manifest.ts` writes them to the `errinfo` key of
 `eslint/rails-error-classes.json`.
 

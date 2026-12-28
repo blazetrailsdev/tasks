@@ -32,14 +32,11 @@ were never run on the box:
   unit test with a real rollback on an in-memory database, not against the
   deployed container and the live `tasks.db`.
 
-Also unconfirmed at merge: `tier1.migration-head` was red on the box because
-the running release predated the check. The first deploy after trailmap#55
-runs tiers 0 and 1 from `deploy.sh` and should turn it green.
+Tier 1 now passes on the box, `tier1.migration-head` included: the scheduled
+run at 2026-12-28 09:59 (`smoke-tier1.log`) has every assertion green.
 
 ## Acceptance criteria
 
-- [ ] After the deploy that ships trailmap#55, `./scripts/smoke-prod.sh --tier 1`
-      is run on the box and all five assertions pass; the output is recorded
 - [ ] With SSO taken off the public vhost in a controlled window, tier 1 fails
       naming `tier1.public-vhost-redirects`, and passes again once
       `dokku sso:protect trailmap` is re-applied

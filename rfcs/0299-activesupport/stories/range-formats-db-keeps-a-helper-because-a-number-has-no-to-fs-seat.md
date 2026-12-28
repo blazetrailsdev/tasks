@@ -24,12 +24,12 @@ on `RubyTime.prototype.toFs`, `Date#to_fs` and `DateTime#to_fs` are seated on ru
 `TEMPORAL_METHOD_TABLE`, and callers send `rbFSend(value, "toFs", format)`.
 
 `RANGE_FORMATS[:db]`
-(`vendor/rails/v8.0.2/activesupport/lib/active_support/core_ext/range/conversions.rb:9-28`) calls
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/core_ext/range/conversions.rb:9-28`) calls
 `start.to_fs(:db)` / `stop.to_fs(:db)` on the receiver, which for an Integer range is
 `ActiveSupport::NumericWithFormat#to_fs`
 (`activesupport/lib/active_support/core_ext/numeric/conversions.rb:113-140`).
 
-`packages/activesupport/src/core-ext/range/conversions.ts` keeps a private `toFsDb` helper that
+`packages/activesupport/lib/core-ext/range/conversions.ts` keeps a private `toFsDb` helper that
 answers `String(value)` for a JS number or bigint and sends `toFs` to every other receiver,
 because `rbFSend(1, "toFs", "db")` raises `NoMethodError`: ruby-compat has no method seat for a
 JS number, and `NumericWithFormat.toFs` (`core-ext/numeric/conversions.ts`) is a free function.

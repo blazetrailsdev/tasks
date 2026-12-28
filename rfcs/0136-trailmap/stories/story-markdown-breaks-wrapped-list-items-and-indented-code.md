@@ -33,7 +33,7 @@ and the page shows `static localPrefixes(): string[] { return […]; }` as
 running text. The renderer is `renderMarkdown` (`app/helpers/markdown-helper.ts`).
 
 `pnpm gate:markdown` reports the document EQUIVALENT to ringo's rendering, so
-ringo's renderer (`webhook/markdown.go`) has the same fault and the gate holds
+ringo's renderer (`core/markdown.go`) has the same fault and the gate holds
 trailmap to it. That is the same position as
 `support-lazy-continuation-in-the-markdown-renderer`, which covers the wrapped
 list items visible in the same screenshot and is blocked until ringo's renderer
