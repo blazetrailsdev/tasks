@@ -1,6 +1,6 @@
 ---
 title: "trailties-lane-uses-the-shard-queue"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0061-ci-failures"
 cluster: null

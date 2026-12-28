@@ -1,6 +1,6 @@
 ---
 title: "Readiness reads it as a block parameter on the Prism that Ruby 3.3 ships"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0394-rails-app-migration-parity"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "List json, base64, websocket and native-build gems as not needed"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0394-rails-app-migration-parity"
 cluster: null

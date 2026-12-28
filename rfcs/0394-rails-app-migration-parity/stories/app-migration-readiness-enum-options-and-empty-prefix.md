@@ -1,6 +1,6 @@
 ---
 title: "Readiness honours enum's scopes and instance_methods options, and an empty route prefix"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0394-rails-app-migration-parity"
 cluster: null
