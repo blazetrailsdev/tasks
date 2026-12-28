@@ -19,11 +19,11 @@ closed-reason: null
 ## Context
 
 trails PR 8456 added `["prepend", { form: "unshift", receivers: "explicit" }]` to
-`NATIVE_FORM_ANALOGUES` (`scripts/api-compare/enumerable-idioms.ts`), so a TS `.unshift(...)` call
+`NATIVE_FORM_ANALOGUES` (`packages/parity/lib/api-compare/enumerable-idioms.ts`), so a TS `.unshift(...)` call
 credits Ruby's `Array#prepend` (`vendor/ruby/v3.3.11/array.c:8640`). The credit refuses the
 receiver kinds `self`, `const` and unproven `ivar`, and makes no receiver-name match, because
 `__update_callbacks`
-(`vendor/rails/v8.0.2/activesupport/lib/active_support/callbacks.rb:691-696`) chains
+(`vendor/rails/v8.1.4.1/activesupport/lib/active_support/callbacks.rb:693-698`) chains
 `self.descendants.prepend(self)` where the port must hold the array in a local.
 
 So a `Module#prepend` off a local or an expression (`klass.prepend(mod)`,
@@ -32,7 +32,7 @@ So a `Module#prepend` off a local or an expression (`klass.prepend(mod)`,
 
 ## Converged shape
 
-The Ruby extractor (`scripts/api-compare/extract-ruby-api.rb#receiver_kind`) proves the receiver
+The Ruby extractor (`packages/parity/lib/api-compare/extract-ruby-api.rb#receiver_kind`) proves the receiver
 of a credited `prepend` an Array (an `array` kind, or a chain ending in an Array-returning method
 such as `descendants`), and the credit is refused for every other kind.
 
@@ -40,5 +40,5 @@ such as `descendants`), and the credit is refused for every other kind.
 
 - [ ] `significantCallsForReceivers({ prepend: ["local"] }, undefined, new Set(["unshift"]))`
       keeps `prepend` significant.
-- [ ] `ClassMethods.__updateCallbacks` (`packages/activesupport/src/callbacks.ts`) stays credited
+- [ ] `ClassMethods.__updateCallbacks` (`packages/activesupport/lib/callbacks.ts`) stays credited
       with no `@missingRailsCall` receipt, and `pnpm parity:api:calls` is green.

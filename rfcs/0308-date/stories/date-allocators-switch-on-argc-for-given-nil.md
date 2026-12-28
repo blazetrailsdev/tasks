@@ -21,7 +21,7 @@ closed-reason: null
 trails#8333 made `Date`'s constructor follow `date_initialize`'s `switch (argc)`
 (`vendor/ruby/v3.3.11/ext/date/date_core.c:3495-3526`) for `year` / `month` / `day`: an argument that is
 GIVEN is checked, so `Date.new(2020, nil)` raises `TypeError: invalid month (not numeric)`
-(`packages/date/src/date.ts`, the three `arguments.length` lines in the constructor).
+(`packages/date/lib/date.ts`, the three `arguments.length` lines in the constructor).
 
 The rest of the allocators still use TS default parameters, which swallow an explicitly passed
 `undefined` (Ruby `nil`) and substitute the default where MRI raises:

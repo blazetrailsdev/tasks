@@ -23,16 +23,16 @@ trails PR 8416 gave ruby-compat's `Hash` an `each` (`packages/ruby-compat/lib/ha
 (`hash.c:7184`). Three `Hash` subclasses still carry their own `each`, which their Ruby
 counterparts inherit:
 
-- `Rack::Headers` (`packages/rack/lib/headers.ts:68`): `vendor/rack/v3.1.14/lib/rack/headers.rb:8`
+- `Rack::Headers` (`packages/rack/lib/headers.ts:68`): `vendor/rack/v3.2.8/lib/rack/headers.rb:8`
   is `class Headers < Hash` and defines no `each`. The same holds for its `eachKey` /
   `eachValue` (`headers.ts:75,81`).
 - `ActiveSupport::HashWithIndifferentAccess`
-  (`packages/activesupport/lib/hash-with-indifferent-access.ts:465`):
-  `vendor/rails/v8.0.2/activesupport/lib/active_support/hash_with_indifferent_access.rb` defines
+  (`packages/activesupport/lib/hash-with-indifferent-access.ts:469`):
+  `vendor/rails/v8.1.4.1/activesupport/lib/active_support/hash_with_indifferent_access.rb` defines
   no `each`.
-- `ActiveSupport::OrderedHash` (`packages/activesupport/lib/ordered-hash.ts:130-170`): `each`,
+- `ActiveSupport::OrderedHash` (`packages/activesupport/lib/ordered-hash.ts:125-165`): `each`,
   `eachPair`, `eachKey` and `eachValue`, each with a blockless arm returning a `MapIterator`;
-  `vendor/rails/v8.0.2/activesupport/lib/active_support/ordered_hash.rb` defines none of them.
+  `vendor/rails/v8.1.4.1/activesupport/lib/active_support/ordered_hash.rb` defines none of them.
 
 The three overrides disagree on what the block receives (`(key, value)`, one pair, `(key, value)`)
 and one of them answers an iterator Ruby's `each` answers an Enumerator for.

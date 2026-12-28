@@ -21,10 +21,10 @@ closed-reason: null
 ## Context
 
 `Thor::Shell::Terminal.dynamic_width_stty` / `dynamic_width_tput`
-(`vendor/thor/v1.3.2/lib/thor/shell/terminal.rb:30-36`) run `` `stty size 2>/dev/null` `` and
+(`vendor/thor/v1.5.0/lib/thor/shell/terminal.rb:31-37`) run `` `stty size 2>/dev/null` `` and
 `` `tput cols 2>/dev/null` ``. Ruby's backtick inherits the caller's stdin, so `stty` reads the
-controlling terminal. `packages/trailties/src/thor/shell/terminal.ts` reaches them through
-`getChildProcess().spawnSync` (`packages/ruby-compat/src/child-process-adapter.ts`), which pipes
+controlling terminal. `packages/thor/lib/shell/terminal.ts` reaches them through
+`getChildProcess().spawnSync` (`packages/ruby-compat/lib/child-process-adapter.ts`), which pipes
 stdin: `stty size` then fails with "Inappropriate ioctl for device" and answers `""`, and
 `tput cols` falls back to the terminfo default. So `terminal_width` answers 80 on a real
 terminal unless `THOR_COLUMNS` is set.

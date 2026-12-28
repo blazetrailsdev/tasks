@@ -19,22 +19,22 @@ closed-reason: null
 ## Context
 
 `blazetrails/rails-file-structure-method-order` orders class members from
-`eslint/rails-file-structure-method-order.json`
-(`scripts/build-rails-file-structure-manifest.ts`). The entry for
-`packages/arel/src/select-manager.ts` starts `constructor, limit, taken,
+`packages/parity/eslint/rails-file-structure-method-order.json`
+(`packages/parity/lib/api-compare/build-rails-file-structure-manifest.ts`). The entry for
+`packages/arel/lib/select-manager.ts` starts `constructor, limit, taken,
 constraints, …` and has no `initializeCopy`, although
-`vendor/rails/v8.0.2/activerecord/lib/arel/select_manager.rb:14-17` declares
+`vendor/rails/v8.1.4.1/activerecord/lib/arel/select_manager.rb:14-17` declares
 `initialize_copy` directly after `initialize` (`:9-12`).
 
 A member absent from the manifest is sorted last, so the autofix moved
 `SelectManager#initializeCopy` to the bottom of the class in trails#8375, and
 placing it in Rails order fails the rule with "`limit` should precede
-`initializeCopy`". `packages/arel/src/nodes/window.ts` carries
+`initializeCopy`". `packages/arel/lib/nodes/window.ts` carries
 `Window#initializeCopy` / `NamedWindow#initializeCopy` last for the same
 reason (`arel/nodes/window.rb` declares them after `initialize`), as do the
 other arel copy hooks ported in trails#8302.
 
-`scripts/build-rails-privates-manifest.ts:660-670` treats
+`packages/parity/lib/api-compare/build-rails-privates-manifest.ts` treats
 `initialize_dup` / `initialize_clone` / `initialize_copy` specially; the
 method-order manifest drops them instead of mapping them to
 `initializeCopy` at their Rails position.

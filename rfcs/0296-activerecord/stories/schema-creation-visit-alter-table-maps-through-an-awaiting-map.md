@@ -20,7 +20,7 @@ closed-reason: null
 
 Surfaced by the `activerecord-audit-permanent-receipts-ca-abstract` audit: the receipt below was `PERMANENT`, no CLAUDE.md section ratifies it, and it is re-tagged `CONVERGEABLE` onto this story.
 
-`SchemaCreation#visit_AlterTable` (`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/abstract/schema_creation.rb:24-32`):
+`SchemaCreation#visit_AlterTable` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/schema_creation.rb:24-32`):
 
 ```ruby
 def visit_AlterTable(o)
@@ -36,7 +36,7 @@ end
 
 In trails `accept`, `visitAddForeignKey`, `visitAddCheckConstraint` and `visitDropCheckConstraint`
 are async (they reach `supports_*?` probes that query), so
-`packages/activerecord/src/connection-adapters/abstract/schema-creation.ts`'s `visitAlterTable` writes four `for … of` loops that await each visitor and
+`packages/activerecord/lib/connection-adapters/abstract/schema-creation.ts`'s `visitAlterTable` writes four `for … of` loops that await each visitor and
 push — a sequential `map` with no `map` call ahead of the visitor — and carries
 `@missingRailsCall order:accept,map`. `Promise.all(o.adds.map(...))` would restore the order row but
 starts every visitor at once, where Ruby runs them in order on one connection.
@@ -49,10 +49,10 @@ its export here.
 
 - [ ] `visitAlterTable` is six `sql += (await map(o.xs, (x) => this.visitX(x))).join(" ")` lines (the two synchronous visitors keep `Array#map`), with no hand-written loop and no local Rails does not have.
 - [ ] The `@missingRailsCall order:accept,map` receipt is deleted; `pnpm parity:api:calls` green with no new row.
-- [ ] The PostgreSQL `visit_AlterTable` override (`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/postgresql/schema_creation.rb`) is checked for the same loop and converged in the same PR if present.
+- [ ] The PostgreSQL `visit_AlterTable` override (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql/schema_creation.rb`) is checked for the same loop and converged in the same PR if present.
 
 ## Verification
 
 ```bash
-pnpm parity:api:calls && pnpm vitest run packages/activerecord/src/connection-adapters/abstract/schema-creation.trails.test.ts packages/activerecord/src/migration/foreign-key.test.ts
+pnpm parity:api:calls && pnpm vitest run packages/activerecord/test/cases/connection-adapters/abstract/schema-creation.trails.test.ts packages/activerecord/test/cases/migration/foreign-key.test.ts
 ```

@@ -20,7 +20,7 @@ closed-reason: null
 ## Context
 
 `call-mismatches-exclude/activerecord/type-caster/connection.json` — `type_for_attribute` omits
-`with_connection`: `vendor/rails/v8.0.2/activerecord/lib/active_record/type_caster/connection.rb` reads
+`with_connection`: `vendor/rails/v8.1.4.1/activerecord/lib/active_record/type_caster/connection.rb` reads
 `@klass.with_connection { |connection| connection.lookup_cast_type_from_column(column) }`. The port reads
 the column's cast type without a lease. This body is synchronous in Rails and reached from Arel type
 casting; CLAUDE.md § "Schema reflection peeks at a warm cache" scopes which sync leases are ratified

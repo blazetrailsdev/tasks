@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`rbEql` (`packages/ruby-compat/src/rb-equal.ts`, the port of `rb_eql`, `vendor/ruby/v3.3.11/object.c:159`) dispatches to a receiver's `eql` method. trails#8271 added `Rational#equals` (`nurat_eqeq_p`, `rational.c:1128`) and `Complex#equals` (`nucomp_eqeq_p`, `complex.c:1225`) but no `eql`. So `rbEql(Rational(1, 2), Rational(1, 2))` answers `false` (identity), where Ruby answers `true`:
+`rbEql` (`packages/ruby-compat/lib/rb-equal.ts`, the port of `rb_eql`, `vendor/ruby/v3.3.11/object.c:159`) dispatches to a receiver's `eql` method. trails#8271 added `Rational#equals` (`nurat_eqeq_p`, `rational.c:1128`) and `Complex#equals` (`nucomp_eqeq_p`, `complex.c:1225`) but no `eql`. So `rbEql(Rational(1, 2), Rational(1, 2))` answers `false` (identity), where Ruby answers `true`:
 
 - `Rational#eql?` is `Numeric#eql?`, `num_eql` (`vendor/ruby/v3.3.11/numeric.c:1559`, defined at `:6168`): same class and `==`.
 - `Complex#eql?` is `nucomp_eql_p` (`vendor/ruby/v3.3.11/complex.c:2590`).

@@ -7,7 +7,7 @@ cluster: null
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
@@ -46,12 +46,13 @@ This story is the rest. Each of these still reads `Object.getPrototypeOf(<class>
 
 ## Converged so far
 
-Checked against trails `68bf2aeacf` on 2026-12-01.
+Checked against trails `296bd62ad9` on 2026-12-28.
 
-- store.ts, model-schema.ts, core.ts, translation.ts and enum.ts now call rbClassSuperclass.
-- the other listed reads were not each re-checked.
+- `store.ts`, `model-schema.ts`, `translation.ts`, `enum.ts` and `validations/uniqueness.ts` call `rbClassSuperclass`; `persistence.ts`, `scoping/default.ts`, `no-touching.ts`, `associations.ts`, `has-and-belongs-to-many.ts` and `reflection.ts` have no such read left.
+- Reads left in `packages/activerecord/lib/` whose Rails body says `superclass`: `scoping.ts:94` (`scoping.rb:124`), `connection-handling.ts:318` (`connection_handling.rb:321`), `relation/delegation.ts:96` (`relation/delegation.rb:57`), `core.ts:554` `parentClass` (`core.rb:350`) and `core.ts:739` (`core.rb:419`), `migration.ts:349` (`migration.rb:619`) and `migration.ts:1274` (`migration.rb:688`).
+- Reads left with no `superclass` line found: `base.ts:373`, `attributes.ts:61`, `inheritance.ts:109`.
 
 ## Acceptance criteria
 
-- Every read above is checked against its Rails body. One that Rails spells `superclass` uses `rbClassSuperclass`; one that is a plain ancestor walk is left and noted in the PR body.
-- A test extends a `Module` onto a model class and exercises at least one converted read from each file touched.
+- [ ] Each of the seven reads in the first group uses `rbClassSuperclass`; the three in the second are checked against their Rails body and converted only where it says `superclass`.
+- [ ] A test extends a module onto a model class and exercises at least one converted read from each file touched.

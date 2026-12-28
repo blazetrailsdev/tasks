@@ -22,10 +22,10 @@ closed-reason: null
 Surfaced in review of trails#8482.
 
 Rails' `ConnectionPool#checkin`
-(`vendor/rails/v8.0.2/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:582-596`)
+(`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:667-677`)
 runs its body inside `conn.lock.synchronize do synchronize do ... end end`.
 
-trails' `checkin` (`packages/activerecord/src/connection-adapters/abstract/connection-pool.ts`) takes
+trails' `checkin` (`packages/activerecord/lib/connection-adapters/abstract/connection-pool.ts`) takes
 neither. The pool `synchronize` is covered by CLAUDE.md § "The pool monitor guards only sections that span
 an `await`": the body has no `await`. The `conn.lock.synchronize` is not covered: § "The adapter lock
 defaults to a monitor, not `NullLock`" records that a statement can be in flight on an adapter from the

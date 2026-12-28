@@ -20,18 +20,22 @@ closed-reason: null
 
 `pnpm parity:structural-duplicates:report` still lists
 `actionview/src/template/resolver.ts:245 escapeEntry` against ruby-compat's `regexpEscape`
-(`packages/ruby-compat/src/regexp.ts:16`). It is a false positive: `escapeEntry` is a faithful port of
+(`packages/ruby-compat/lib/regexp.ts:16`). It is a false positive: `escapeEntry` is a faithful port of
 `entry.gsub(/[*?{}\[\]]/, '\\\\\\&')`
-(`vendor/rails/v8.0.2/actionview/lib/action_view/template/resolver.rb`, `escape_entry`), which escapes
+(`vendor/rails/v8.1.4.1/actionview/lib/action_view/template/resolver.rb`, `escape_entry`), which escapes
 glob metacharacters, where `regexpEscape` escapes `/[.*+?^${}()|[\]\\]/`. Both bodies are one
 `replace(<regex>, "\\$&")`, and `extractCallArgs` records a regex literal argument as `?`, which
-`shapeOf` (`scripts/api-compare/report-structural-duplicates.ts`) drops. So the pattern, the only
+`shapeOf` (`packages/parity/lib/api-compare/report-structural-duplicates.ts`) drops. So the pattern, the only
 thing that differs, is erased.
+
+## Converged so far
+
+Checked against trails `296bd62ad9` on 2026-12-28.
+
+- `escapeEntry` no longer appears in the report, because `regexpEscape` (`packages/ruby-compat/lib/regexp.ts:16`) now replaces through a callback. The extractor still records a regex literal as `?`, so two bodies that differ only in their pattern still match.
 
 ## Acceptance criteria
 
-- [ ] `extractShapeTokens` (`scripts/api-compare/extract-ts-api.ts`) records a regex literal's source
-      (for example `re:[*?{}[\]]/g`), with a test in `extract-ts-api.test.ts` and one in
-      `report-structural-duplicates.test.ts` that fails on the current shape.
-- [ ] `escapeEntry` no longer matches `regexpEscape`; a body with the same pattern still does.
+- [ ] `extractShapeTokens` (`packages/parity/lib/api-compare/extract-ts-api.ts`) records a regex literal's source, with a test in `extract-ts-api.test.ts` and one in `report-structural-duplicates.test.ts` that fails on the current shape.
+- [ ] Two `replace(<regex>, "\\$&")` bodies with different patterns no longer match; two with the same pattern still do.
 - [ ] `pnpm parity:api:calls:args` is unchanged.

@@ -21,7 +21,7 @@ closed-reason: null
 
 ## Context
 
-`HasOneAssociation#replace` (`packages/activerecord/src/associations/has-one-association.ts`) is two bodies behind `if (save)`. The `save = true` arm is Rails' `replace` (`vendor/rails/v8.0.2/activerecord/lib/active_record/associations/has_one_association.rb:59-85`) with awaits. The `save = false` arm, reached from `syncWrite` and `setNewRecord` (`has_one_association.rb:91-93`), is a synchronous copy that skips `load_target` (`:62`), skips `transaction_if` (`:68`) and inlines the `else` arm of `remove_target!` (`:108-119`) instead of calling it, so a `:delete` / `:destroy` dependent is never applied on that path.
+`HasOneAssociation#replace` (`packages/activerecord/lib/associations/has-one-association.ts`) is two bodies behind `if (save)`. The `save = true` arm is Rails' `replace` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations/has_one_association.rb:59-85`) with awaits. The `save = false` arm, reached from `syncWrite` and `setNewRecord` (`has_one_association.rb:91-93`), is a synchronous copy that skips `load_target` (`:62`), skips `transaction_if` (`:68`) and inlines the `else` arm of `remove_target!` (`:108-119`) instead of calling it, so a `:delete` / `:destroy` dependent is never applied on that path.
 
 Two bodies hang off the same split:
 

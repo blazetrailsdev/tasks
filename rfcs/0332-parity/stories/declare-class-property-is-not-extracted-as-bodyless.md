@@ -20,10 +20,10 @@ closed-reason: null
 
 Found while burning activemodel's `parity:api:moves` rows to zero (trails PR 8423).
 
-`scripts/api-compare/extract-ts-api.ts` (the `ts.isPropertyDeclaration(member)`
+`packages/parity/lib/api-compare/extract-ts-api.ts` (the `ts.isPropertyDeclaration(member)`
 arm of the class walker, near line 3932) records a `declare` class property —
 `declare static modelName: ModelName` on `Model`
-(`packages/activemodel/src/model.ts`), `declare errors: Errors<this>` — as an
+(`packages/activemodel/lib/model.ts`), `declare errors: Errors<this>` — as an
 ordinary member with no `bodyless` flag. A `declare` property emits nothing at
 runtime: it is the type side of a member some `include()` / `extend()` installs,
 exactly what an `interface` signature is, and the interface case IS marked

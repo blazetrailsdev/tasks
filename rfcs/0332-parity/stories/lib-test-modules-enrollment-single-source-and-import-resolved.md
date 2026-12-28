@@ -22,9 +22,9 @@ Trails PR 8465 taught both test extractors to follow a lib module of tests, each
 own enrollment constant:
 
 - `LIB_TEST_MODULES = %w[ActiveModel::Lint::Tests]` in
-  `scripts/test-compare/extract-ruby-tests.rb`, keyed by the Ruby constant path;
-- `LIB_TEST_MODULES = { Tests: "packages/activemodel/src/lint.ts" }` in
-  `scripts/test-compare/extract-ts-core.ts`, keyed by the bare TS namespace name.
+  `packages/parity/lib/test-compare/extract-ruby-tests.rb`, keyed by the Ruby constant path;
+- `LIB_TEST_MODULES = { Tests: "packages/activemodel/lib/lint.ts" }` in
+  `packages/app-parity/lib/test-compare/extract-ts-core.ts`, keyed by the bare TS namespace name.
 
 Nothing ties the two together, so enrolling a module on one side only makes every mounted
 test an assertion-count mismatch (Ruby only) or folds assertions Rails never counted (TS
@@ -33,16 +33,20 @@ only). And `helperCalleeName` matches a call by the bare namespace name alone, s
 A second enrolled module named `Tests` (i18n's `I18n::Tests::*`, story
 `i18n-api-tests-mount-lib-test-modules-unmeasured`) cannot be expressed.
 
+## Converged so far
+
+Checked against trails `296bd62ad9` on 2026-12-28.
+
+- Nothing ties the two tables together yet, and they have drifted: `packages/parity/lib/test-compare/extract-ruby-tests.rb:646` lists 12 modules, `I18n::Tests::*` included, and `packages/app-parity/lib/test-compare/extract-ts-core.ts:91` lists only `Tests`.
+
 ## Acceptance criteria
 
-- [ ] One enrollment table (Ruby constant path -> TS file and namespace) is the source for
-      both extractors, or a scripts test fails when the two disagree.
-- [ ] The TS fold resolves the namespace through the test file's import of the enrolled lib
-      file, not by bare name.
-- [ ] A scripts test covers a same-named namespace imported from another file not folding.
+- [ ] One enrollment table (Ruby constant path -> TS file and namespace) is the source for both extractors, or a test fails when the two disagree.
+- [ ] The TS fold resolves the namespace through the test file's import of the enrolled lib file, not by bare name.
+- [ ] A case in `packages/parity/test/test-compare/lib-test-modules.test.ts` covers a same-named namespace imported from another file not folding.
 
 ## Verification
 
 ```bash
-pnpm vitest run scripts/test-compare/lib-test-modules.test.ts && pnpm parity:test:assertions
+pnpm vitest run packages/parity/test/test-compare/lib-test-modules.test.ts && pnpm parity:test:assertions
 ```

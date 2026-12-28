@@ -20,7 +20,7 @@ closed-reason: null
 
 Surfaced in review of trails PR 8423 (`activemodel-converge-moves-residue`).
 
-`scripts/api-compare/compare.ts`'s include-chain arm credits a flattened mixin
+`packages/parity/lib/api-compare/compare.ts`'s include-chain arm credits a flattened mixin
 expectation through whichever includer names the method first, and runs
 `checkArity` (arity, parameter names, calls, call arguments, body pins) against
 that includer's member. For a host that only DECLARES the member

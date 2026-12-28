@@ -26,21 +26,21 @@ remove NUL. So a `.strip` ported as `.trim()` alters input Ruby keeps:
 `" yes ".strip` is unchanged in Ruby and `"yes"` after `trim()`.
 
 trails#8372 added the faithful spelling: `strip(str)` exported from `@blazetrails/ruby-compat`
-(`packages/ruby-compat/src/string/method-table.ts`, over the `LSTRIP` / `RSTRIP` regexes the
+(`packages/ruby-compat/lib/string/method-table.ts`, over the `LSTRIP` / `RSTRIP` regexes the
 `STRING_METHOD_TABLE` already used), and converged the one site it touched
-(`Thor::Shell::Basic#ask_simply`, `vendor/thor/v1.3.2/lib/thor/shell/basic.rb:339`). The
+(`Thor::Shell::Basic#ask_simply`, `vendor/thor/v1.5.0/lib/thor/shell/basic.rb:338`). The
 reviewer rejected "`.trim()` as elsewhere in the repo" as a justification, so every other
 `.strip` port spelled `.trim()` is the same deviation.
 
 Scale: the Rails lib trees of the ported gems plus Thor hold 50 `.strip`, 4 `.rstrip` and
 1 `.lstrip` calls (`grep -rhoE "\.(strip|lstrip|rstrip)\b"` over
-`vendor/rails/v8.0.2/{activesupport,activemodel,activerecord,actionpack,actionview,railties}/lib`
-and `vendor/thor/v1.3.2/lib`). trails' `packages/*/src` (non-test) holds 148 `.trim()` calls;
+`vendor/rails/v8.1.4.1/{activesupport,activemodel,activerecord,actionpack,actionview,railties}/lib`
+and `vendor/thor/v1.5.0/lib`). trails' `packages/*/lib` (non-test) holds 148 `.trim()` calls;
 only those whose Rails line is a `.strip` are in scope. Git-merge-tool's
 `` `git config merge.tool`.rstrip `` (`shell/basic.rb:379`) is not ported yet and must use the
 faithful spelling when it is.
 
-`packages/trailties/src/thor/shell/terminal.ts:32` is NOT an instance: Ruby is
+`packages/thor/lib/shell/terminal.ts:36` is NOT an instance: Ruby is
 `` `stty size`.split[1].to_i `` (`shell/terminal.rb:32`) with no `strip`; its `.trim()` stands
 in for whitespace `split`'s leading-separator handling and is a different question.
 
@@ -50,7 +50,7 @@ call site needs it (ruby-compat rule 1).
 
 ## Acceptance criteria
 
-- [ ] Every non-test `.trim()` / `.trimStart()` / `.trimEnd()` in `packages/*/src` whose Rails
+- [ ] Every non-test `.trim()` / `.trimStart()` / `.trimEnd()` in `packages/*/lib` whose Rails
       counterpart line is `.strip` / `.lstrip` / `.rstrip` calls ruby-compat's `strip` (or a
       newly exported `lstrip` / `rstrip`) instead. Each converted site is checked against its
       `vendor/` `file:line`.

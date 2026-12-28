@@ -21,7 +21,7 @@ closed-reason: null
 
 Surfaced by the `activerecord-audit-permanent-receipts-root-a-m` audit: the receipt below was `PERMANENT`, no CLAUDE.md section ratifies it, and it is re-tagged `CONVERGEABLE` onto this story.
 
-`_enum`'s attribute decoration (`vendor/rails/v8.0.2/activerecord/lib/active_record/enum.rb:240-249`) raises whenever the subtype is still the
+`_enum`'s attribute decoration (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/enum.rb:241-250`) raises whenever the subtype is still the
 default value type:
 
 ```ruby
@@ -37,8 +37,8 @@ decorate_attributes([name]) do |_name, subtype|
 In Rails the decoration runs inside `_default_attributes`, after `load_schema` has reflected the
 table, so a column-backed enum never sees the default type.
 
-`packages/activerecord/src/enum.ts` adds a second condition, `&& !isReplayingOverColdSchema()`.
-`isReplayingOverColdSchema` (`packages/activerecord/src/attributes.ts`, `@noRailsEquivalent`) reads a
+`packages/activerecord/lib/enum.ts` adds a second condition, `&& !isReplayingOverColdSchema()`.
+`isReplayingOverColdSchema` (`packages/activerecord/lib/attributes.ts`, `@noRailsEquivalent`) reads a
 module-level flag `_defaultAttributes` sets around `applyPendingAttributeModifications` when the
 schema cache is cold, so a column-backed enum on a not-yet-reflected model does not raise.
 
@@ -57,7 +57,7 @@ is warm and rely on the replay having run.
 ## Acceptance criteria
 
 - [ ] `isReplayingOverColdSchema` and its flag are deleted; `_enum`'s decorator raises on `subtype === defaultValue()` alone.
-- [ ] `packages/activerecord/src/enum.test.ts` and the trails cold-schema enum tests stay green, or the cold-construction callers are listed with the blocker.
+- [ ] `packages/activerecord/test/cases/enum.test.ts` and the trails cold-schema enum tests stay green, or the cold-construction callers are listed with the blocker.
 - [ ] `pnpm parity:api:extra:gate` and `pnpm parity:api:receipts:gate` stay green.
 
 ## Owner decision (2026-10-08 blocked-story triage)

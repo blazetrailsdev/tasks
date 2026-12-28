@@ -1,5 +1,5 @@
 ---
-title: "Cut the full-tree ESLint heap footprint instead of raising the cap"
+title: "Run the full local lint in the CI shards and lower the ESLint heap cap"
 status: draft
 updated: 2026-10-02
 rfc: "0332-parity"
@@ -7,7 +7,7 @@ cluster: null
 packages: [scripts]
 deps: []
 deps-rfc: []
-est-loc: 80
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -28,9 +28,15 @@ Measured on main at 7d299048 with `node --max-old-space-size=14000 --trace-gc no
 
 The likely driver is the typed-lint block at `eslint.config.mjs:1066-1090`: `projectService` is enabled for `files: ["**/*.ts"]` to serve `@typescript-eslint/no-unnecessary-type-assertion` (and the `no-misused-promises` / `no-floating-promises` block below it), so one ESLint process holds a TypeScript program for every package's tsconfig at once. This is a hypothesis; the first step is to confirm it with a heap profile or by running with the typed block disabled.
 
+## Converged so far
+
+Checked against trails `296bd62ad9` on 2026-12-28.
+
+- CI no longer lints the tree in one process: the full run is split into nine package shards and `rest` (`scripts/ci/lint-shard-paths.mjs`, `pnpm lint:shard`). Its comment gives the cause: ESLint keeps every TypeScript project it opens until it exits.
+- `lint`, `lint:shard` and `lint:files` still set `--max-old-space-size=10240` (`package.json:25,28,29`), and a local `pnpm lint` is still one process.
+
 ## Acceptance criteria
 
-- The dominant contributor to the full-lint heap is identified by measurement and stated in the PR body.
-- The full `pnpm lint` peak live heap (largest post-mark-compact figure under `--trace-gc`) drops well below the 5993 MB baseline, by a route that keeps every rule enforced on every file it covers today. Candidate routes: lint per package in separate processes in the `__ALL__` arm of the Lint job so programs are released between packages; a dedicated lint tsconfig; narrowing the typed block's `files`.
-- No rule is disabled or narrowed to buy the memory, and no `eslint-disable` is added.
-- `--max-old-space-size` in `lint` and `lint:files` is lowered to match the new measured peak plus margin, and the PR body records the new figure.
+- [ ] `pnpm lint` runs the same shards, one process each, so its peak live heap is a shard's and not the tree's.
+- [ ] `--max-old-space-size` in `lint`, `lint:shard` and `lint:files` is lowered to the measured peak plus margin, and the PR body records the figures.
+- [ ] No rule is disabled or narrowed to buy the memory, and no `eslint-disable` is added.

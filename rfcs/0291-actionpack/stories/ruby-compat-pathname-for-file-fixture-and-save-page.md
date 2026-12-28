@@ -25,14 +25,14 @@ ported as Strings, and the members they reach (`dirname`, `mkpath`, `exist?`)
 are not ported:
 
 - `ActiveSupport::Testing::FileFixtures#file_fixture`
-  (`vendor/rails/v8.0.2/activesupport/lib/active_support/testing/file_fixtures.rb:26-33`)
+  (`vendor/rails/v8.1.4.1/activesupport/lib/active_support/testing/file_fixtures.rb:26-33`)
   is `Pathname.new(File.join(file_fixture_path, fixture_name))` followed by
   `path.exist?`. trails (`packages/activesupport/lib/testing/file-fixtures.ts:16-19`)
   returns `File.join(...)` and checks `File.isExist`.
   `activesupport/test/testing/file_fixtures_test.rb:10-13,26-29` asserts
   `assert_kind_of Pathname, path`, which the port can only check as a string.
 - `ActionDispatch::TestHelpers::PageDumpHelper#save_page`
-  (`vendor/rails/v8.0.2/actionpack/lib/action_dispatch/testing/test_helpers/page_dump_helper.rb:15-21`)
+  (`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/testing/test_helpers/page_dump_helper.rb:15-21`)
   does `path = Pathname.new(path); path.dirname.mkpath` and returns the
   Pathname. trails (`packages/actionpack/lib/action-dispatch/testing/test-helpers/page-dump-helper.ts`)
   uses `FileUtils.mkdirP(File.dirname(path))` and returns a string.

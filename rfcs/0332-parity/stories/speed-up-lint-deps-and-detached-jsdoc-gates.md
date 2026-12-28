@@ -20,8 +20,8 @@ closed-reason: null
 
 In the `rails-comparison` job two read-only gates dominate what is left of the background lane after trails#8289:
 
-- `Dependency lint`: `scripts/api-compare/lint-deps.ts`, 16.7s average on CI and 27–30s locally. It walks `COMPARED_TS_FILES` with `typescript-5` for each rule in `RULES` (`analyzeTsDepUsage`, called once per rule inside `main()`).
-- `Detached JSDoc tag blocks gate`: `scripts/api-compare/lint-detached-jsdoc-tags.ts`, 11.5s average on CI and 20s locally. `lintFileText` already skips files without `@internal`/`@noRailsEquivalent`, but for each matched file it calls `ts.createSourceFile` with `setParentNodes`, and `isCommentPosition` calls `getChildren` from the root for every unbound block match.
+- `Dependency lint`: `packages/parity/lib/api-compare/lint-deps.ts`, 16.7s average on CI and 27–30s locally. It walks `COMPARED_TS_FILES` with `typescript-5` for each rule in `RULES` (`analyzeTsDepUsage`, called once per rule inside `main()`).
+- `Detached JSDoc tag blocks gate`: `packages/parity/lib/api-compare/lint-detached-jsdoc-tags.ts`, 11.5s average on CI and 20s locally. `lintFileText` already skips files without `@internal`/`@noRailsEquivalent`, but for each matched file it calls `ts.createSourceFile` with `setParentNodes`, and `isCommentPosition` calls `getChildren` from the root for every unbound block match.
 
 Job measurements as of 2026-09-30 (last 37 successful runs): mean 260s, median 274s, range 190–307s. Per-step averages over the last 10: API comparison 30.6s, ESLint exclude baselines 24.6s, Rails-private JSDoc lint 23.1s, Extract Ruby tests 21.2s, Dependency lint 16.7s, test-name ratchet 12.1s, method-order lint 12.0s, detached JSDoc 11.5s.
 

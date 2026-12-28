@@ -24,13 +24,13 @@ Surfaced by trails PR 8401.
 Ruby's `nil.class` is `NilClass`, a real class. Rails relies on that where a
 value's class is taken without a nil check:
 `ActionController::TestCase::Behavior#setup_controller_request_and_response`
-(`vendor/rails/v8.0.2/actionpack/lib/action_controller/test_case.rb:582`) is
+(`vendor/rails/v8.1.4.1/actionpack/lib/action_controller/test_case.rb:582`) is
 `@request = TestRequest.create(@controller.class)`, so a test whose controller
 could not be constructed builds its request with `NilClass`, and
 `TestRequest#controller_class` (`:54`) answers `NilClass`.
 
 trails has no class object for `nil.class`. ruby-compat's `NilClass`
-(`packages/ruby-compat/src/nil-class.ts`) is a frozen null-prototype method
+(`packages/ruby-compat/lib/nil-class.ts`) is a frozen null-prototype method
 table (`toI`, `toF`, `toS`, `toA`, `toH`, `inspect`, `matchOperator`,
 `isNil`), read by `numeric.ts`, `string/method-table.ts` and activesupport's
 `delegation.ts` (`Object.hasOwn(NilClass, method)`). `rbObjClass(null)` answers
@@ -50,7 +50,7 @@ A class with static methods does not work as is: a class function owns `name`,
 
 Checked against trails `5cb66df290` on 2026-12-14.
 
-- `rbObjClass(null)` answers `rbCNilClass` (`packages/ruby-compat/lib/object.ts:397`), a class that `rbModToS` names `NilClass`.
+- `rbObjClass(null)` answers `rbCNilClass` (`packages/ruby-compat/lib/object.ts:401`), a class that `rbModToS` names `NilClass`.
 - The method table that `delegation.ts` probes is separate and can stay as it is.
 - `test-case.trails.test.ts:267` still asserts `request.controllerClass()` is `null`.
 

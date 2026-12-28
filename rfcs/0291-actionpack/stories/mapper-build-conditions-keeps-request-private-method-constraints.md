@@ -22,7 +22,7 @@ Surfaced by trails#8317, which retired ruby-compat's run-time visibility table (
 "Method visibility is compile-time only").
 
 Rails' `Mapping#build_conditions`
-(`vendor/rails/v8.0.2/actionpack/lib/action_dispatch/routing/mapper.rb:198-204`) is
+(`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/routing/mapper.rb:198-204`) is
 
 ```ruby
 conditions.keep_if do |k, _|
@@ -35,13 +35,13 @@ so a constraint named after one of `ActionDispatch::Request`'s private methods â
 `fallback_request_parameters` (`action_dispatch/http/request.rb:496-540`) â€” is dropped
 and never becomes a route condition.
 
-trails' port (`packages/actionpack/src/action-dispatch/routing/mapper.ts`, `buildConditions`)
+trails' port (`packages/actionpack/lib/action-dispatch/routing/mapper.ts`, `buildConditions`)
 calls `rbModPublicMethodDefined(requestClass, k)`, which now answers "defined": a JS method
 entry carries no visibility. Those five names are TS-`protected` members of `Request`
-(`packages/actionpack/src/action-dispatch/http/request.ts`), so a constraint keyed
+(`packages/actionpack/lib/action-dispatch/http/request.ts`), so a constraint keyed
 `checkMethod` / `defaultSession` / `readBodyStream` / `resetStream` /
 `fallbackRequestParameters` is KEPT as a condition where Rails drops it.
-`packages/actionpack/src/action-dispatch/routing/mapper.trails.test.ts`
+`packages/actionpack/test/action-dispatch/routing/mapper.trails.test.ts`
 ("keeps a constraint naming a Rails-private Request method") pins the divergent behaviour.
 
 The new CLAUDE.md section rules out a general visibility carrier and says code whose Rails
