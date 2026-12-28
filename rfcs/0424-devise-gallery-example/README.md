@@ -26,6 +26,7 @@ packages:
   - "omniauth-gitlab"
   - "omniauth-auth0"
   - "omniauth-entra-id"
+  - "omniauth-openid-connect"
 clusters:
   - letter-opener
   - playground-runtime
