@@ -7,6 +7,8 @@ updated: 2026-12-26
 owner: "@deanmarano"
 packages:
   - sidekiq
+  - "connection-pool"
+  - "ruby-compat"
 clusters:
   - sidekiq-setup
   - sidekiq-core
