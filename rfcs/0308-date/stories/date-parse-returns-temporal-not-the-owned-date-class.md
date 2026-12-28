@@ -28,8 +28,8 @@ Ruby's `Date.parse` answers a `::Date` and `DateTime.parse` a `::DateTime`
 Ruby-visible surface is `lib/date.rb`). trails' answer a third party's values
 instead:
 
-- `packages/date/src/date.ts:6869` — `Date.parse(...): Temporal.PlainDate`
-- `packages/date/src/date.ts:9280` — `DateTime.parse(...): Temporal.PlainDateTime | Temporal.ZonedDateTime`
+- `packages/date/lib/date.ts` — `Date.parse(...): Temporal.PlainDate`
+- `packages/date/lib/date.ts` — `DateTime.parse(...): Temporal.PlainDateTime | Temporal.ZonedDateTime`
 
 The classes themselves exist and are the port's `::Date` / `::DateTime`
 (`date.ts:6145`, `date.ts:8509`) — the builders just convert away from them on
@@ -41,13 +41,13 @@ That is what forced the deviation #6924 had to ship. Rails hangs
 `activesupport/lib/active_support/core_ext/date_time/acts_like.rb:6-13`), and a
 marker method needs an instance of the class to sit on. Where trails owns the
 class AND returns it, the port is literal: `Time#actsLikeTime`
-(`packages/date/src/time.ts`, mirroring
+(`packages/date/lib/time.ts`, mirroring
 `activesupport/lib/active_support/core_ext/time/acts_like.rb:5-8`) is a real
 marker that `Object.actsLike` finds through `respondTo`, exactly as Ruby does.
 Where trails returns `Temporal` values it cannot, so
-`packages/date/src/acts-like.ts` stands in with `actsLikeDate` / `actsLikeTime`
+`packages/date/lib/acts-like.ts` stands in with `actsLikeDate` / `actsLikeTime`
 predicates carrying `@noRailsEquivalent PERMANENT` receipts, and the
-`SCOPED_SKIP_GROUPS` entry in `scripts/parity/conventions.ts` records the lost
+`SCOPED_SKIP_GROUPS` entry in `packages/parity/lib/conventions.ts` records the lost
 Rails file path for those members (RFC 0098's reachable ceiling dropped by 1).
 
 Note this is scoped to what the two `parse` builders (and their `iso8601` /
@@ -77,10 +77,10 @@ behind the class.
       `lib/date.rb`.
 - [ ] `Date` and `DateTime` carry `actsLikeDate` / `actsLikeTime` marker
       methods, mirroring the reopened Rails classes.
-- [ ] `packages/date/src/acts-like.ts` shrinks to only the receivers that
+- [ ] `packages/date/lib/acts-like.ts` shrinks to only the receivers that
       genuinely cannot carry a marker — ideally to nothing — and every
       `@noRailsEquivalent` receipt it no longer needs is deleted.
-- [ ] The `SCOPED_SKIP_GROUPS` entry in `scripts/parity/conventions.ts` for the
+- [ ] The `SCOPED_SKIP_GROUPS` entry in `packages/parity/lib/conventions.ts` for the
       three `acts_like.rb` files is narrowed to whatever actually remains, and
       RFC 0098's changelog records the ceiling coming back up.
 - [ ] `activesupport/test/core_ext/string_ext_test.rb` `string to datetime` (`:759-765`) reports 0
@@ -88,3 +88,9 @@ behind the class.
       `DateTime` whose `offset` and `start` it asserts.
 - [ ] `pnpm parity:api`, `pnpm parity:test` deltas non-negative;
       `pnpm parity:api:extra` clean.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still blocked on the operator's ruling in `ruby-date-value-is-the-owned-date-class-not-plain-date`. The code is in `packages/date/lib/date.ts`; search for the two `parse` builders, since the line numbers above are old.

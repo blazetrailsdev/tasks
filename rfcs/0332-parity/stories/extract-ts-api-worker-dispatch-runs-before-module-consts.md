@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`scripts/api-compare/extract-ts-api.ts:183` dispatches the entire extraction
+`packages/parity/lib/api-compare/extract-ts-api.ts` dispatches the entire extraction
 from a `!isMainThread` block placed near the TOP of the module:
 
 ```ts
@@ -109,3 +109,9 @@ signal. This story is now about the guard, not the fix — either move the dispa
 to the bottom of the module, or add a lint/test that fails when a module-level
 `const` reachable from `extractPackage` is declared after the `!isMainThread`
 block. Title updated to match.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open. In `packages/parity/lib/api-compare/extract-ts-api.ts` the worker dispatch is at `:374-419`, and the comments that work around it are at `:3683`, `:7378`, `:7456` and `:10822`.

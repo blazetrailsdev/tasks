@@ -33,14 +33,14 @@ subclass file per backend:
   and `expansion_attack_error`.
 
 trails collapsed all three subclasses into
-`packages/activesupport/src/xml-mini/xml-mini-engine.test.ts`, which invokes
+`packages/activesupport/test/xml-mini/xml-mini-engine.test.ts`, which invokes
 `engineTests()` three times, and DELETED `xml-mini/nokogiri.test.ts` and
 `xml-mini/nokogirisax.test.ts`. Two things forced that:
 
 1. JavaScript has no `inherited` hook (CLAUDE.md, "Module mixins"), so
    `EngineTests` is a function and each Ruby subclass is a call to it.
 2. `parity:test` credits a Rails test file against its ONE convention TS file
-   (`scripts/test-compare/compare.ts:5-12`). Every one of the ~20 test names is
+   (`packages/parity/lib/test-compare/compare.ts`). Every one of the ~20 test names is
    defined in `xml_mini_engine_test.rb`, so they must be registered in
    `xml-mini-engine.test.ts` or that file drops from 20/20 to 0/20 and the names
    count as misplaced in whichever file does register them. A subclass file that
@@ -72,3 +72,9 @@ risk is `xml_mini_engine_test.rb`'s 20.
 - [ ] `parity:test --package activesupport` delta is non-negative and
       `xml_mini_engine_test.rb` stays at 20/20 with 0 misplaced and 0 wrong
       describe.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open. `packages/activesupport/test/xml-mini/xml-mini-engine.test.ts:261-289` now calls `engineTests` five times, with libxml and libxmlsax added. `rexml-engine.test.ts` and `jdom-engine.test.ts` exist; the nokogiri, nokogirisax, libxml and libxmlsax engine files do not.

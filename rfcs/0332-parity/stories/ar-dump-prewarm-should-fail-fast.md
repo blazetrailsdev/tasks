@@ -20,7 +20,7 @@ closed-reason: null
 
 ## Context
 
-`scripts/parity/pipeline/query/node/ar_dump.ts:173-181` wraps each model's
+`packages/parity/lib/pipeline/query/node/ar_dump.ts` wraps each model's
 `loadSchema()` in a try/catch that writes
 `parity ar_dump: warning: schema pre-warm failed for <Model>: <message>` to
 stderr and continues. The comment above it (:161-164) states the invariant the
@@ -50,3 +50,9 @@ rather than every fixture degrading silently.
 - [ ] `ar_dump.test.ts` covers the failure path (a fixture whose model cannot
       load produces a non-zero exit and the model name in stderr).
 - [ ] All existing fixtures still dump clean.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `packages/parity/lib/pipeline/query/node/ar_dump.ts:167-175` still warns and goes on.

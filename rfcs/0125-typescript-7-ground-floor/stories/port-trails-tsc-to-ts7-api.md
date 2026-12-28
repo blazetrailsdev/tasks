@@ -117,3 +117,9 @@ pnpm vitest run packages/trails-tsc/
 pnpm why typescript          # expect exactly one 7.x, no 5.x
 node -e "require('typescript/unstable/sync')"   # the API this package now uses
 ```
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still waits on `recheck-ts7-api-surface`, which can start: TypeScript 7.1 is stable (`latest` is 7.1.2). The schedule notes above are history. `API#createBuildOrchestrator` exists since 7.1.1-rc, so "no programmatic `--build` in TS 7" is no longer certain.

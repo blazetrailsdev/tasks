@@ -23,11 +23,11 @@ Surfaced in PR #6992 (`map-minitest-spec-assertion-forms`, RFC 0122).
 
 `assertionValueMismatch` compares each canonical kind's literal tokens as a
 multiset. PR #6992 introduced `LOOSE_RAILS_KINDS`
-(`scripts/test-compare/assertion-values.ts`) so that an operand asserted through
+(`packages/parity/lib/test-compare/assertion-values.ts`) so that an operand asserted through
 a whitespace-squeezing Rails helper compares whitespace-insensitively while a
 sibling `must_equal` in the same test still compares verbatim — Rails squeezes
 only the target and `other` of that one helper call before delegating
-(`vendor/rails/activerecord/test/cases/arel/helper.rb:10-13`).
+(`vendor/rails/v8.1.4.1/activerecord/test/cases/arel/helper.rb:10-13`).
 
 The Rails side carries that attribution per assertion index. **The trails side
 does not**: vitest spells both a `must_be_like` port and a `must_equal` port as
@@ -49,7 +49,7 @@ treatment, which is exactly what
 
 ## Acceptance criteria
 
-- The extractors (`scripts/test-compare/extract-ruby-tests.rb` and
+- The extractors (`packages/parity/lib/test-compare/extract-ruby-tests.rb` and
   `extract-ts-core.ts`) emit enough per-assertion information — assertion order
   is already lockstep with `assertionKinds`/`assertionValues` — for
   `assertionValueMismatch` to pair tokens positionally rather than by greedy
@@ -63,3 +63,9 @@ treatment, which is exactly what
 - No package's counters in `scripts/test-compare/assertion-mismatch-mark.json`
   rise. Report the before/after for all five gated packages; the mark is
   only-shrink.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `LOOSE_RAILS_KINDS` is at `packages/parity/lib/test-compare/assertion-values.ts:325` and the greedy pairing in `looseMismatch` at `:433-458`.

@@ -41,3 +41,9 @@ of scope there (that PR fixed a hard build failure, this is a rendering defect).
   render as `Foo<T>` on the built site.
 - Existing `escapeForVue` unit tests keep passing; add cases for `\<` input.
 - `pnpm --filter @blazetrails/website run docs:build` stays green.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `packages/website/scripts/escape-typedoc.mjs:253` still runs `line.replace(/</g, "&lt;")` with no arm for an already escaped `\<`, and no test covers one.

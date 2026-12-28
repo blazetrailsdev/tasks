@@ -24,7 +24,7 @@ closed-reason: null
 
 Raised in review of PR #5336 (`extra-surface-mixin-pseudo-module-host-leak`).
 
-`scripts/api-compare/extractor-schema.ts:52` — `EXTRACTOR_OUTPUT_FIELDS` is the
+`packages/parity/lib/api-compare/extractor-schema.ts` — `EXTRACTOR_OUTPUT_FIELDS` is the
 auditable half of the ts-api cache token (the PR #4020 trap: a field added to
 the extractor without a token bump makes stale cache entries serve manifests
 missing that field, and the dependent gate reports the inverse of reality).
@@ -33,13 +33,13 @@ The list is scoped to per-METHOD fields mirroring `MethodInfo`. Entity-level
 `ClassInfo` fields are not tracked and never have been: `includes`, `extends`,
 `superclass`, `name`, `file`, and now `synthesizedMixin`
 (`scripts/api-compare/types.ts:105`, emitted at
-`scripts/api-compare/extract-ts-api.ts:587`).
+`packages/parity/lib/api-compare/extract-ts-api.ts`).
 
 No live gap today. An entity-level field only needs its own token input when it
 can change without any per-method field changing, and every entity-level field
 so far shipped alongside the per-method field its consumer reads —
 `synthesizedMixin` pairs with `declaredIn`
-(`scripts/api-compare/extra-surface.ts:412`, which gates on BOTH), so
+(`packages/parity/lib/api-compare/extra-surface.ts`, which gates on BOTH), so
 registering `declaredIn` already evicts every entry predating the pair.
 
 The gap is forward-looking: a future change that adds or re-semantics an
@@ -68,9 +68,15 @@ Citations in this body predate the RFC 0092 `parity:*` consolidation, which move
 several modules out of `scripts/api-compare/` into `scripts/parity/`. Verified
 current locations:
 
-- `scripts/api-compare/types.ts` -> `scripts/parity/types.ts`
+- `scripts/api-compare/types.ts` -> `packages/parity/lib/types.ts`
 
 ## Re-verified 2026-08-17 (ready sweep)
 
-`scripts/api-compare/types.ts` moved to `scripts/parity/types.ts`;
+`scripts/api-compare/types.ts` moved to `packages/parity/lib/types.ts`;
 `extractor-schema.ts` stayed in `scripts/api-compare/`.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open: `packages/parity/lib/api-compare/extractor-schema.ts:17` and `:41-66` still name this story as the reason entity-level fields are not checked.

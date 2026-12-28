@@ -21,7 +21,7 @@ closed-reason: null
 The per-source-file sharding mechanism exists exactly once, inside the call
 gate, and three of its consumers cannot reuse it:
 
-- `scripts/api-compare/lint-call-mismatches.ts:169` — `relPathFor(k)` maps an
+- `packages/parity/lib/api-compare/lint-call-mismatches.ts` — `relPathFor(k)` maps an
   entry to `<package>/<tsFile with .ts→.json>` and **throws** if `tsFile` does
   not end in `.ts`, because a shard written with any other extension would be
   written and then skipped by the `.json` reload glob (silent round-trip data
@@ -36,7 +36,7 @@ gate, and three of its consumers cannot reuse it:
 - `:163` `BASELINE_DIR`, `:186-192` `MARK_DIR` — two sibling trees deliberately
   sharded on the same boundary.
 
-`scripts/api-compare/body-pins.ts:168` records the blocker in prose: the call
+`packages/parity/lib/api-compare/body-pins.ts` records the blocker in prose: the call
 gate's helper "cannot be reused directly: body-pins keys on `rubyFile`, not
 `tsFile`/call." `arity-exclude.ts:7,25-29` and `inheritance-exclude.ts:12` key
 on `rubyFile` too. So the one generalization needed is: **the source-file field
@@ -71,11 +71,11 @@ on-disk bytes. It is the dependency of every other story in RFC 0097.
    (vitest alias + both dx-test tsconfigs) — `pnpm typecheck` alone does not
    catch a missing registration.
 5. `writeSharded` writes committed trees through `serializeBaseline`
-   (`scripts/api-compare/baseline-json.ts`) only; the em-dash-escaping trap is
+   (`packages/parity/lib/api-compare/baseline-json.ts`) only; the em-dash-escaping trap is
    preserved. It still deletes converged shards rather than writing `[]`, and
    still prunes emptied directories.
 6. Byte-identical output: after this PR, `pnpm exec tsx
-scripts/api-compare/lint-call-mismatches.ts --write` leaves
+packages/parity/lib/api-compare/lint-call-mismatches.ts --write` leaves
    `call-mismatches-exclude/`, `call-mismatches-wide-exclude/`, and
    `call-mismatches-unreviewed/` with a clean `git diff` (the CI drift step at
    `.github/workflows/ci.yml:1452-1469` is the oracle).
@@ -89,3 +89,9 @@ scripts/api-compare/lint-call-mismatches.ts --write` leaves
 Touches `lint-call-mismatches.ts` and `build.ts`. Must **not** be in flight at
 the same time as PR #6334 (call-argument ratchet), which is editing the same
 trees. Land after it merges, or coordinate.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+RFC 0097 was superseded by RFC 0423 on 2026-12-24, which moved the committed registers to `packages/<pkg>/parity/`. This story was kept and moved to RFC 0332. `relPathFor` and `loadSplitBaseline` are still local to `packages/parity/lib/api-compare/lint-call-mismatches.ts` (`:213`, `:254`), and the generated artifacts are still single files. The arity and inheritance registers that were to share the helper have moved to each package's parity config, so few callers would be left. The operator is asked whether to keep the three shard stories.

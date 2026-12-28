@@ -18,50 +18,17 @@ closed-reason: null
 
 ## Context
 
-PR #5430 closed the partial-regeneration failure class for ONE of the manifests
-emitted by `scripts/build-rails-privates-manifest.ts`:
-`eslint/rails-deprecated-methods.json` now refuses to be written from an
-incomplete vendored Ruby tree (`buildDeprecatedManifest()` returns `null`), and
-`--check-deprecated` fails CI on drift (the `Deprecation manifest up to date`
-step in `rails-comparison`).
+Some ESLint rules read a committed manifest generated from the vendored Ruby. A run over an incomplete tree can write a shorter manifest, and a lost entry only means that the rule stops enforcing it. `packages/parity/eslint/rails-deprecated-methods.json` is guarded: its builder refuses an incomplete tree, and CI runs `--check-deprecated`.
 
-Its siblings have neither guard. The same script also emits
-`eslint/rails-callback-invocations.json` via `emitCallbackInvocationsManifest()`
-(`scripts/build-rails-privates-manifest.ts`), which scans the vendored Ruby the
-same way, `continue`s past a missing lib dir, and is written as a whole-file
-replace through `writeJsonManifest` — so a truncated run silently drops entries
-and with them the `blazetrails/rails-callback-invocations` coverage for those
-methods. `scripts/build-rails-file-structure-manifest.ts` and
-`scripts/build-rails-tosql-manifest.ts` are the same shape.
+Two committed siblings have no such check (trails `dfe898c189`):
 
-A dropped entry is indistinguishable from "Rails does not do this here", which
-is why nothing notices: the rule simply stops enforcing.
+- `packages/parity/eslint/rails-callback-invocations.json`, written by `packages/parity/lib/api-compare/build-rails-privates-manifest.ts` (`CALLBACK_OUT`). When the Ruby directory is missing it writes an empty manifest.
+- `packages/parity/eslint/rails-tosql-classes.json`, written by `scripts/build-rails-tosql-manifest.ts`.
 
-The comparison logic to reuse already exists and is pure:
-`diffDeprecatedManifest()` in `scripts/deprecated-manifest-diff.ts` (tested in
-`scripts/deprecated-manifest-diff.test.ts`) — it is keyed `file → names`, which
-is the shape of the callback and tosql manifests too.
+The CI path filter is no longer a problem: the comparison gate matches everything under `packages/`. The file-structure manifest is not committed.
 
 ## Acceptance criteria
 
-- Each of the sibling generated manifests either refuses to write when its
-  vendored source is incomplete, or is merged into rather than replaced.
-- A CI check fails when any of them is stale or has LOST entries relative to a
-  full recompute, wired into `rails-comparison` alongside the existing
-  `Deprecation manifest up to date` step.
-- Each manifest path is added to `COMPARISON_RE` in `.github/workflows/ci.yml`
-  so a commit that only truncates the manifest still runs the job that checks
-  it — the hole caught in review on #5430 (`eslint/` matches neither
-  `INFRA_RE` nor the package/vendor clauses).
-- Reuses `diffDeprecatedManifest` rather than reimplementing the comparison.
-
-## Re-verified 2026-08-17 (ready sweep)
-
-Citations spot-checked against the current tree and still resolve; no path or
-mechanism in this body has been retired. Carried forward unchanged.
-
-General note from the sweep, applies to every `scripts/api-compare/` story: RFC 0092
-moved `conventions.ts`, `types.ts`, `shared-cache.ts` and `write-json-manifest.ts`
-to `scripts/parity/`, and RFC 0084 folded `call-mismatches-wide-exclude/` and
-`lint-call-mismatches-wide.ts` into the single `call-mismatches-exclude/` tree.
-Re-check any such reference before starting.
+- Each of the two builders refuses to write when its Ruby source is missing or incomplete.
+- CI fails when either committed file differs from a fresh build, beside the "Deprecation manifest up to date" step.
+- The comparison reuses the one the deprecation manifest uses.

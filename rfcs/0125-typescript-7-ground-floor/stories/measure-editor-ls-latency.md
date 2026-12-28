@@ -72,3 +72,9 @@ timings.
 
 Independent of the TS 7 decision: the same measurement is the baseline for any
 future editor-performance work.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+The block's first reason is out of date. The ActiveRecord model plugin now ships and `packages/activerecord-cli/lib/tsconfig-merge.ts` puts it in a generated app's `tsconfig.json`, so there is an editor integration to measure. The second reason holds as far as was checked: 7.1.1-rc types `CompilerOptions.plugins` as parsed only so that tools can report that native TypeScript does not support them. `recheck-ts7-api-surface` reads that again on 7.1.2.

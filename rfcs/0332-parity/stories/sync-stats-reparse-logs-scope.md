@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-PR #5721 added `--reparse-logs` to `scripts/sync-stats/sync.ts`: a no-network
+PR #5721 added `--reparse-logs` to `packages/parity/lib/sync-stats/sync.ts`: a no-network
 mode that re-parses already-stored `raw_job_logs` rows. To make partial
 per-package gaps recoverable it drops `MISSING_STATS_PREDICATE` entirely, so
 every stored log is revisited on every invocation — currently 3,289 job logs,
@@ -42,3 +42,9 @@ pass. Re-running it to repair a known-bad window costs a full-history walk.
 Still valid. Kept separate from `sync-stats-compare-parse-hygiene` (the merged
 parsing-hygiene story): this is a CLI ergonomics change to `--reparse-logs`, not a
 parser correctness fix.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+The flag still has no scope (`packages/parity/lib/sync-stats/sync.ts:2347-2413`), but that file is no longer the live sync. trailmap's `lib/stats-sync/sync.ts` fills `stats.db` and reads job logs only for commits older than `parity-stats.v1.json`. The operator is asked whether to close this.

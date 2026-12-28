@@ -17,15 +17,10 @@ blocked-by: null
 
 ## Context
 
-Post-MVP. On large repos the walker must not run per keystroke. Re-virtualize
-only the changed file on snapshot-version change; rebuild the model registry
-only on program-identity change. Hoist the fast pre-filter; memoize the walker
-keyed on scanned `ts.SourceFile`s.
+The model plugin works in an editor (trails#10960 and later), but its cost was never measured. `pluginFor()` in `packages/activerecord-cli/lib/ts-plugin.ts` rebuilds the model registry (`collectImportedBaseDescendants`) on every project version change, which means on every keystroke. Per-file parse caches (`extends`, state machines, constant tables) absorb part of that. There is no perf harness.
 
 ## Acceptance criteria
 
-- Per-file incremental snapshot; registry rebuild only on program identity
-  change.
-- Perf harness over synthetic repos (N∈{10,100,500}); p95 file-open overhead
-  under an agreed budget; no per-keystroke walker invocations.
-- Under the LOC ceiling; harness may land as a non-blocking CI job initially.
+- An edit that does not change what the registry reads does not rebuild it; a test counts the rebuilds.
+- Only the changed file is virtualized again after an edit.
+- A perf harness over synthetic repos of 10, 100 and 500 models reports the p95 overhead of opening a file and of one edit. It can start as a non-blocking CI job.

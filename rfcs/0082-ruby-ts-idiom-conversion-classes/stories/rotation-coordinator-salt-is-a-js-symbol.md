@@ -17,7 +17,7 @@ closed-reason: null
 
 ## Context
 
-`packages/activesupport/src/messages/rotation-coordinator.ts` types a codec salt
+`packages/activesupport/lib/messages/rotation-coordinator.ts` types a codec salt
 as `export type Salt = string | symbol` and `RotationCoordinator#get` /
 `#set` accept a JS `Symbol`. `rotation_coordinator.rb:82,84` does
 `@codecs[salt] ||= ... build(salt.to_s, **options)` — a Ruby Symbol, which the
@@ -27,7 +27,7 @@ repo convention models as a colon-prefixed STRING (`":salt"`), never a JS
 
 Surfaced while retiring the RotationCoordinator harness (PR #6096): the TS-only
 case `stringifies a symbol salt before building` (now in
-`packages/activesupport/src/message-verifiers.trails.test.ts`) drives the
+`packages/activesupport/test/message-verifiers.trails.test.ts`) drives the
 divergence with `coordinator.get(Symbol.for("salt"))`.
 
 ## Converged shape
@@ -48,3 +48,9 @@ ORIGINAL form, so the block must see `":salt"`, not the stripped name.
 - No `symbol` in `rotation-coordinator.ts`'s public types.
 - `message-verifiers.trails.test.ts`'s symbol-salt case passes with `":salt"`.
 - `pnpm parity:api` stays 11/11 for `messages/rotation_coordinator.rb`.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Still open. `Salt = string | symbol` is at `packages/activesupport/lib/messages/rotation-coordinator.ts:17` and `saltToS` at `:155`. The test is `packages/activesupport/test/message-verifiers.trails.test.ts:13`. RFC 0466 does not change the target: a developer writes the salt, so it is a code-only position and is spelled `":salt"`.

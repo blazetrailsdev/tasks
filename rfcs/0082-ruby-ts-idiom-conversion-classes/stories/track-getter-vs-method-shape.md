@@ -15,31 +15,14 @@ blocked-by: null
 closed-reason: null
 ---
 
-# Track: zero-arg method vs getter shape convention
-
 ## Context
 
-A Ruby zero-arg method can port as a TS `get` accessor or a `()` method; the
-wrong pick changes every call site (`x.foo` vs `x.foo()`) and the api-compare
-args gate counts the mismatch. There is currently no written rule in
-`scripts/api-compare/conventions.ts` deciding which shape a Ruby attr-reader or
-zero-arg method takes, so ports pick inconsistently. Known cases:
-`joinSources` is a getter but should be a method
-(`packages/arel/src/select-manager.ts:436`; Rails
-`vendor/rails/activerecord/lib/arel/select_manager.rb` `join_sources`);
-`hasChangesToSave` is a getter; the export-let-to-accessor sweep exposed wide
-call-site mismatches when shapes flipped.
+A Ruby zero-arg method can port as a `get` accessor or as a `()` method, and the choice changes every call site. Half of the rule is written: `docs/porting/attribute-readers.md` says an `attr_reader`-shaped reader ports as an accessor property. Nothing says which shape a zero-arg method that computes or has effects takes, `docs/ruby-ts-conventions.md` does not mention the choice, and no gate reports a port that picked the wrong one.
 
-Existing scattered stories (reference, do not re-home):
-`arel-join-sources-getter-should-be-method` (0072, ready),
-`route-fixture-machinery-off-deprecated-getter` (0073, done). Writer-side
-siblings live in RFC 0081-writer-accessor-convergence (not this story's scope).
+The case that started this, `arel-join-sources-getter-should-be-method`, is done (trails#5631).
 
 ## Acceptance criteria
 
-- A decided convention rule (getter vs method for Ruby zero-arg
-  methods/attr-readers) added to `conventions.ts` and thus the generated
-  docs/ruby-ts-conventions.md.
-- Extractor-driven inventory of shape mismatches against that rule; divergent
-  sites fixed or registered as child stories here.
-- The ready story above resolved consistently with the new rule.
+- The rule for every zero-arg Ruby method is in `packages/parity/lib/conventions.ts` and so in the generated `docs/ruby-ts-conventions.md`, and agrees with `docs/porting/attribute-readers.md`.
+- The extractors' output gives a list of the members whose shape breaks the rule.
+- Each one is fixed or has a story.

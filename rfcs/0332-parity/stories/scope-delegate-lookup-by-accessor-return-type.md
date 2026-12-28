@@ -23,7 +23,7 @@ closed-reason: null
 > not a package, so it belongs with the fidelity-verification tooling.
 
 Follow-up to #5346, which added delegation transparency to the call-parity gates
-(`isDelegatingWrapper` / `effectiveTsCalls`, `scripts/api-compare/compare.ts`).
+(`isDelegatingWrapper` / `effectiveTsCalls`, `packages/parity/lib/api-compare/compare.ts`).
 
 When a matched TS body is a one-line forwarder — `return
 this.pgSchemaStatements().indexes(tableName)` — the gate compares it against the
@@ -69,10 +69,16 @@ Citations in this body predate the RFC 0092 `parity:*` consolidation, which move
 several modules out of `scripts/api-compare/` into `scripts/parity/`. Verified
 current locations:
 
-- `scripts/api-compare/types.ts` -> `scripts/parity/types.ts`
+- `scripts/api-compare/types.ts` -> `packages/parity/lib/types.ts`
 
 ## Re-verified 2026-08-17 (ready sweep)
 
-`scripts/api-compare/types.ts` moved to `scripts/parity/types.ts`;
+`scripts/api-compare/types.ts` moved to `packages/parity/lib/types.ts`;
 `compare.ts` stayed put and `isDelegatingWrapper` / `effectiveTsCalls` are
 unchanged.
+
+## Re-checked 2026-12-27
+
+Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
+
+Unchanged: `packages/parity/lib/api-compare/compare.ts:1656` and `:1832-1864`. No real case has been recorded since this was filed, and the text says not to start without one.

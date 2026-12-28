@@ -18,38 +18,12 @@ closed-reason: null
 
 ## Context
 
-Ruby's `reject!` mutates the receiver in place and is used in two ported bodies
-that do not reproduce it:
+`Array#extract!` has converged: `extractBang` in `packages/activesupport/lib/core-ext/array/extract.ts` removes the elements from the receiver, and its baseline row is gone. One body is left.
 
-- `vendor/rails/activesupport/lib/active_support/core_ext/array/extract.rb:15` —
-  `extract!` calls `reject!` on `self`, so the receiver loses the extracted
-  elements. trails' `extractBang` (`packages/activesupport/src/array-utils.ts`)
-  removes them with its own splice loop rather than a shared `rejectBang`.
-- `vendor/rails/activesupport/lib/active_support/duration.rb:228` —
-  `@parts.reject! { |k, v| v.zero? } unless value == 0`. trails' `Duration`
-  constructor (`packages/activesupport/src/duration.ts`) omits the zero-valued
-  parts while building the parts object, so nothing is rejected in place.
-
-Both surfaced as call-mismatch baseline rows in PR #6604 — porting
-`DescendantsTracker.reject!` made the Ruby name resolvable to the gate, which
-then reported these two pre-existing omissions. Neither file was touched by that
-PR; the rows are in
-`scripts/api-compare/call-mismatches-exclude/activesupport/array-utils.json` and
-`.../duration.json`.
-
-This is the JS-has-no-`reject!` idiom class: `Array#reject!` / `Hash#reject!`
-have no JS counterpart, so every port open-codes a different in-place removal.
-
-## Converged shape
-
-Decide one spelling for Ruby in-place `reject!` in trails (the existing
-`DescendantsTracker.rejectBang` is the precedent — reverse-index splice,
-returning the receiver), use it in both bodies at the Rails call site, and delete
-the two baseline rows.
+`Duration#initialize` (`vendor/rails/v8.1.4.1/activesupport/lib/active_support/duration.rb:228`) runs `@parts.reject! { |k, v| v.zero? } unless value == 0` on the hash it was given. The port (`packages/activesupport/lib/duration.ts:129-145`) builds a new parts object without the zero parts, and carries `@missingRailsCall reject! — PERMANENT`. No language limit forces that: ruby-compat has `rejectBang` for a hash (`packages/ruby-compat/lib/hash.ts:1881`).
 
 ## Acceptance criteria
 
-- [ ] `extractBang` and `Duration`'s constructor reject in place at the Rails
-      call site, with the same spelling.
-- [ ] Both baseline rows deleted (only-shrink); `pnpm parity:api:calls` clean.
-- [ ] `array-utils` and `duration` test files pass unchanged.
+- [ ] The `Duration` constructor calls `rejectBang` on the parts at Rails' call site, under Rails' `value == 0` guard, and then freezes them.
+- [ ] The `@missingRailsCall reject!` receipt is deleted and `pnpm parity:api:calls` is clean.
+- [ ] The `duration` test files pass unchanged.
