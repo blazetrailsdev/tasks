@@ -68,4 +68,4 @@ is an accident.
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. Still reproduces: the lone multi-line block reports one error and `--fix` rewrites it to the one-line form. The one-line and two-tag forms pass.
+Checked on trails main at dfe898c189. The lone multi-line block still reports one error. `--fix` now rewrites it to the one-line form, so the choice left is between accepting the block and naming the one-line form in the message.

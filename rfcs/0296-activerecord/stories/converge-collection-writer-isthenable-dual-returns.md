@@ -32,9 +32,8 @@ returns: `CollectionAssociation#concat`, `#concatRecords`, `#replace`,
 (collection-association.ts), `HasManyAssociation#concatRecords`
 (has-many-association.ts) and the through writers in
 has-many-through-association.ts. Rails' bodies are plain awaitable-free
-sequences (`collection_association.rb:111-129` `concat`, `:242-256` `replace`,
-`:381-398` `delete_or_destroy`, `:400-414` `remove_records`, `:463-478`
-`concat_records`, `:521-533` `add_to_target`).
+sequences (`collection_association.rb:131` `concat`, `:246` `replace`, `:285` `add_to_target`,
+`:389` `delete_or_destroy`, `:403` `remove_records`, `:442` `concat_records`).
 
 The dual shape exists only so `CollectionAssociation#syncWrite` — reached from
 the constructor's association dispatch (`base.ts` `_dispatchAssociationAttrs`)

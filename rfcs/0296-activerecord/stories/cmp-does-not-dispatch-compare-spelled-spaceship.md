@@ -22,7 +22,7 @@ Surfaced in review of trails#8087, which added ruby-compat's `sort` (Ruby `Array
 
 `cmp` (`packages/ruby-compat/lib/comparable.ts`) is Ruby's `a <=> b`. It dispatches to the receiver's own `<=>` only when that is spelled `compareTo` (`isComparable`) or `cmp` (`isCmpSpelling`). The repo's settled spelling for a ported `<=>` is `compare`: `ActiveRecord::Core#<=>` (`activerecord/lib/active_record/core.rb:666`) is `compare` in `packages/activerecord/lib/core.ts`. `cmp` never reaches it, so it falls through to `rb_obj_cmp` (`rbEqual(a, b) ? 0 : null`).
 
-Consequence: `sort([topic2, topic1])` for two unequal records of the same class raises `ArgumentError: comparison of Topic with Topic failed`. In Ruby, `base_test.rb:660-664` (`test_comparison_with_same_class`, not yet ported through `sort`) gets `[topic_1, topic_2]`, ordered by id.
+Consequence: `sort([topic2, topic1])` for two unequal records of the same class raises `ArgumentError: comparison of Topic with Topic failed`. In Ruby, `test_successful_comparison_of_like_class_records` (`vendor/rails/v8.1.4.1/activerecord/test/cases/base_test.rb:663`) gets `[topic_1, topic_2]`, ordered by id.
 
 ## Converged so far
 

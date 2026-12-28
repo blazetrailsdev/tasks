@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`collectTaggedEntries` (`packages/parity/lib/api-compare/extra-surface.ts`, ~:694) dedupes by
+`collectTaggedEntries` (`packages/parity/lib/api-compare/extra-surface.ts:770`) dedupes by
 (package, tsFile, name) with first-push-wins. A mixin property's copy of a written tag
 carries `noRailsEquivalentInherited: true` and is pushed from the host class or module
 first. That means the WRITTEN tag on the file function is dropped, and the entry that
@@ -29,8 +29,8 @@ Found in #8014. `model-schema.ts` `loadSchemaFromAdapter` and `connection-handli
 `collectTaggedEntries(ts)` over `output/ts-api.json`). Inherited entries are excluded
 from `tagged.total`, from `gateStale`, from `gateRedundant` and from the permanence
 classification (`gateUnclassified`). So these written receipts are never judged by any
-of the four gates. For example, `model-schema.ts:677` `warmColumnsHashSync` carries an
-unclassified receipt that `gateUnclassified` does not flag.
+of the four gates. `adapterClassSync` has since been
+deleted; `loadSchemaFromAdapter` (`packages/activerecord/lib/model-schema.ts:546`) is the example left.
 
 ## Acceptance criteria
 

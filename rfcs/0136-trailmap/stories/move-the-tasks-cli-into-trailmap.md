@@ -32,7 +32,7 @@ database because it _is_ the data access layer, needing a checkout with
 `node_modules`, a vendored `tsx`, and cwd-based resolution of which working
 tree it acts on. As a client it needs a URL.
 
-Four call sites change, and they must change together — a half-migrated
+Three call sites change, and they must change together — a half-migrated
 `tasks` that resolves to two implementations depending on cwd is worse than
 either:
 
@@ -40,19 +40,16 @@ either:
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
 | trails' `pnpm tasks`    | `scripts/tasks/tasks.sh` probes `$TASKS_DIR`, `$RFCS_DIR`, `$PWD/tasks`, `~/github/blazetrailsdev/tasks` for `bin/tasks` | Execs the installed binary; probe list deleted |
 | `tasks` on `PATH`       | Installed by `start-worktree.sh` into a tasks checkout                                                                   | Installed from trailmap; location-independent  |
-| ringo's Go side         | Resolves `tasksCLIRel` + vendored `tsx`, shells out (`mergesweep.go:85`)                                                 | An HTTP request                                |
 | trails' `CLAUDE.md:174` | "The `tasks` CLI itself lives in the tasks repo"                                                                         | Points at trailmap                             |
+
+ringo already reaches tasks over HTTP through trailmap (RFC 0393), so it is not in the table.
 
 ## Acceptance criteria
 
 - `bin/tasks` lives in trailmap and speaks HTTP only.
 - Every verb prints byte-identical stdout to the current CLI for the same
   inputs, and leaves identical database state.
-- All four call sites are updated in the same change.
+- All three call sites are updated in the same change.
 - `tasks` works identically from a trails worktree, the tasks checkout, and an
   unrelated directory.
 - A clear error names the app when it is unreachable.
-
-## Re-checked 2026-12-27
-
-RFC 0393 has done the ringo row of the table: ringo reaches tasks over HTTP through trailmap and shells out to no tasks CLI. Three call sites are left.

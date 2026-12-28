@@ -25,7 +25,7 @@ uses `k.inspect` / `valid_keys.map(&:inspect)`. Rails distinguishes a String
 key (`"model_class"`) from a Symbol key (`:if`) in the message.
 
 Most trails callers pass option names that are Symbols in Rails but plain JS
-keys in trails (`activemodel/src/callbacks.ts`, `activerecord/src/aggregations.ts`,
+keys in trails (`packages/activemodel/lib/callbacks.ts:108`, `packages/activerecord/lib/aggregations.ts:32`,
 schema-statements, association builder), and their tests assert the `:name`
 form. At least one caller passes Rails String keys:
 `vendor/rails/v8.1.4.1/activerecord/lib/active_record/fixture_set/file.rb:67`
@@ -37,10 +37,10 @@ Surfaced in review of trails#7840.
 
 ## Acceptance criteria
 
-- `assertValidKeys` formats keys with `rbInspect`, so a String key prints quoted and a Symbol (`":name"`) prints `:name`.
-- Every caller passes Symbol-valued option names as `":name"` (or otherwise distinguishes them) so their messages keep Rails' `:name` form; the fixture-set caller keeps String keys.
+- A caller whose Rails keys are Strings can say so, and its message prints both lists as Ruby inspects Strings. `fixture-set/file.ts` does this, and a test pins `Unknown key: "x". Valid keys are: "model_class", "ignore"`.
+- Every other caller keeps its bare camelCase option keys (CLAUDE.md, "`symbolize_keys` on an option hash") and Rails' `:name` message. No caller switches to `":name"` keys.
 - Existing "Unknown key" assertions across activemodel/activerecord/actionview still match Rails' messages.
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. Still as described: `assertValidKeys` prints `:key` for every key. The second criterion conflicts with the later rule that an option-hash key is a bare camelCase string (CLAUDE.md, "`symbolize_keys` on an option hash"), so callers must not switch to `":name"` keys. The caller has to tell the function that its keys are Strings instead; `packages/activerecord/lib/fixture-set/file.ts` is the one that needs it.
+Checked on trails main at dfe898c189. Still as described: `assertValidKeys` prints `:key` for every key. The criteria were rewritten because they asked for `":name"` option keys, which CLAUDE.md now rules out.

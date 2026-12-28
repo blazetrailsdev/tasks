@@ -66,6 +66,6 @@ Checked against trails `5cb66df290` on 2026-12-14.
 ## Acceptance criteria
 
 - [ ] A single ruby-compat port of the `Class === x` test, named per `docs/ruby-ts-conventions.md`, with the two-arm body above and its `object.c` cite. Check first for an existing `rbObjIsKindOf`-style export.
-- [ ] `CallTemplate.build` (Rails `when ::Proc`, `activesupport/lib/active_support/callbacks.rb:501`) and `reflection.ts:372` use it, and their inline regexes are deleted.
+- [ ] `CallTemplate.build` (Rails `when ::Proc`, `activesupport/lib/active_support/callbacks.rb:501`) and `packages/activerecord/lib/reflection.ts:367` use it, and their inline regexes are deleted.
 - [ ] `ensure_option_not_given_as_class!` raises for `class/**/{}` and for a Proxy of a class, each with a regression test that fails on the old regex.
 - [ ] `parity:api:calls`, `parity:api:calls:args` and `parity:api:extra:gate` stay green.

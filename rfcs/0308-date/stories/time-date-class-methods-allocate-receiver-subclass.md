@@ -24,9 +24,9 @@ asserts `TimeSubclass.now.class == TimeSubclass` (also `Date.today`, `DateTime.n
 outside `travel`. In trails it is `it.skip` in `packages/activesupport/test/time-travel.test.ts`:
 `packages/date/lib/time.ts` `Time.now` / `Time.at` build through `Time.#atInstant` (hard-coded
 `Time`, private static so `this` cannot reach it from a subclass), so a subclass receiver
-allocates the base class. `Date.today` / `DateTime.now` / `.jd` (`packages/date/lib/date.ts`)
-likewise. Ruby's `time_s_now` / `time_s_at` allocate `klass` (`vendor/ruby/v3.3.11/time.c`).
-The travel stubs in `testing/time-helpers.ts` already dispatch on `this` (`time_helpers.rb:179-191`).
+allocates the base class. `Date.jd` and `Date.today` (`packages/date/lib/date.ts:4708,4789`) return a
+`Temporal.PlainDate`, which is not a trails `Date` at all. `DateTime.now` (`:6327`) does return a `DateTime`. Ruby's `time_s_now` / `time_s_at` allocate `klass` (`vendor/ruby/v3.3.11/time.c`).
+The travel stubs in `testing/time-helpers.ts` already dispatch on `this` (`time_helpers.rb`, `travel_to`).
 
 ## Acceptance criteria
 

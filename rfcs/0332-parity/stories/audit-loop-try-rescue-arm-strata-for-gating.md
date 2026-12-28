@@ -68,7 +68,7 @@ unchanged. Suppress lowering artefacts at the source first, as the halt-helper
 fold did, so the seeded mark is not padded with known-false rows.
 
 A stratum that does NOT clear stays report-only, and the figure is recorded in
-`docs/infrastructure/arm-mismatch-noise-floor.md` beside the other three so the
+the tasks repo's `archive/trails-docs/infrastructure/arm-mismatch-noise-floor.md` beside the other three so the
 next reader does not re-derive it.
 
 ## Acceptance criteria
@@ -76,7 +76,7 @@ next reader does not re-derive it.
 - [ ] `loop`, `try` and `rescue` missing-direction strata each read in full and
       classified, with the per-row verdict table delivered as an audit report.
 - [ ] Each stratum's non-real rate and 95% interval recorded in
-      `docs/infrastructure/arm-mismatch-noise-floor.md`.
+      the tasks repo's `archive/trails-docs/infrastructure/arm-mismatch-noise-floor.md`.
 - [ ] Any stratum clearing the ⅓ tripwire is gated on the `arm-throw-mark.ts`
       pattern, only-shrink, seeded from the CURRENT measurement.
 - [ ] Any stratum that does not clear stays report-only, with the figure
@@ -84,4 +84,4 @@ next reader does not re-derive it.
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. Still open. The noise-floor record moved to the tasks repo, `archive/trails-docs/infrastructure/arm-mismatch-noise-floor.md`; record the new rates there. The counts are from trails#7554, so measure again. `activerecord-gate-report-only-arm-tokens` needs this result.
+Checked on trails main at dfe898c189. No later audit covers these three strata. The counts are from trails#7554, so measure again. `activerecord-gate-report-only-arm-tokens` needs this result.

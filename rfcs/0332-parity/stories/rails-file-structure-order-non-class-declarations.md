@@ -31,12 +31,12 @@ arms were left out because the Ruby extract carries no source POSITION for
 them relative to the classes:
 
 - Standalone Ruby modules bucket their methods into `functions`
-  (`build-rails-file-structure-manifest.ts:279-300`), a flat per-file list with
+  (`build-rails-file-structure-manifest.ts:309-330`), a flat per-file list with
   no position against the file's classes.
 - `fileConstants` is emitted by `extract-ruby-api.rb` but carries no line, so a
   constant cannot be placed between two classes.
 - Entities themselves have no `line` field (`normalize_class_info`,
-  `extract-ruby-api.rb:3356-3366`); PR #7146 relied on the extractor's
+  `extract-ruby-api.rb:6500`); PR #7146 relied on the extractor's
   encounter order, which orders classes against each other but cannot
   interleave a `def` or a constant among them.
 
@@ -57,7 +57,7 @@ stays green.
   against class declarations, keeping PR #7146's evaluation-order guard
   (`declarationReorderIsSafe`): a `const` is not hoisted, so the guard must
   extend to a const whose initializer names a sibling.
-- `pnpm eslint packages/arel/src packages/activemodel/src --max-warnings 0`
+- `pnpm eslint packages/arel/lib packages/activemodel/lib --max-warnings 0`
   stays green, or the hits it surfaces are converged in the same PR.
 
 ## Re-checked 2026-12-27

@@ -24,16 +24,16 @@ trails#7716 added a private `#scheduled` field to `FutureResult`
 stores its in-flight `session.synchronize` promise there, and `executeOrWait`
 awaits it before checking `#executing`. The field stands in for the
 `Thread.pass` in `schedule_query`
-(`activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:885-887`):
+(`activerecord/lib/active_record/connection_adapters/abstract/connection_pool.rb:889-891`):
 without it, a fresh-lease checkout lets the foreground `result()` claim the
 query first, and `LoadAsyncTest > notification forwarding` gets
 `payload.async == false`.
 
 Rails has no such field. `FutureResult` holds `@mutex = Mutex.new`
-(`future_result.rb:58`). `execute_or_skip` does `return unless @mutex.try_lock`
-inside `with_connection` (`future_result.rb:106-117`). `execute_or_wait` does
+(`future_result.rb:67`). `execute_or_skip` does `return unless @mutex.try_lock`
+inside `with_connection` (`future_result.rb:100-122`). `execute_or_wait` does
 `@mutex.synchronize { if pending? ... else @lock_wait = ... }`
-(`future_result.rb:144-159`). trails models `try_lock` with `#executing` instead
+(`future_result.rb:146-161`). trails models `try_lock` with `#executing` instead
 of a mutex.
 
 ## Converged shape
@@ -42,7 +42,7 @@ of a mutex.
   `rb_mutex_trylock`) if it is missing. `executeOrSkip` and `executeOrWait` then
   follow Rails line for line, and `#executing` and `#scheduled` are deleted.
 - Supply the `Thread.pass` ordering at its Rails site. Either `scheduleQuery`
-  yields the way `connection_pool.rb:698` does, or the executor takes `@mutex`
+  yields the way `connection_pool.rb:891` does, or the executor takes `@mutex`
   before the foreground can. If neither is expressible, block the story with
   the specific language limit.
 

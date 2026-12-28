@@ -25,10 +25,9 @@ registrations that must stay in sync:
 - `PACKAGE_DIRS` in `scripts/build-rails-test-names-manifest.ts`
 - `ENROLLED` in `scripts/tighten-rails-test-name-parity.ts`
 - the rule's `files` block in `eslint.config.mjs`
-- the `Rails test-name parity ratchet` step in `.github/workflows/ci.yml`
+- the `test-names` gate in `.github/workflows/ci.yml:2759`
 
-Enrolled so far: `arel` (#7125/#7131), `date` (#7155), and `did-you-mean` +
-`i18n` (both seeded to nothing, since their `parity:test` extra counts were 0).
+Enrolled so far: `actionview`, `arel`, `date`, `did-you-mean`, `globalid` and `i18n`.
 
 `activesupport` has 447 TS-only tests as of 2026-08-28, so it seeds to a real mark and then
 burns down.
@@ -45,4 +44,4 @@ burns down.
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. `activesupport` is still not enrolled. `actionview` and `globalid` have joined since. The mark is now `packages/parity/eslint/rails-test-name-parity-mark.json`, and the CI registration is the `test-names` gate in `.github/workflows/ci.yml:2759`. The test count is from 2026-08-28; seed the mark from a fresh run.
+Checked on trails main at dfe898c189. `activesupport` is still not enrolled. The test count above is from 2026-08-28; seed the mark (`packages/parity/eslint/rails-test-name-parity-mark.json`) from a fresh run.

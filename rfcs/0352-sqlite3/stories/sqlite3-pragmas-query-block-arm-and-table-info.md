@@ -19,25 +19,18 @@ closed-reason: null
 
 ## Context
 
-trails#7996 ported the Pragmas getters, the per-pragma readers and the
-`&block` arm of `get_query_pragma` / `Database#execute` into
-`packages/activerecord/src/sqlite/pragmas.ts` and the four bindings under
-`src/sqlite/`. One part of `vendor/sqlite3/v2.9.4/lib/sqlite3/pragmas.rb` is still
-missing:
-
-- **`table_info` (`:525-556`)**, with its private helpers `version_compare`
-  (`:560-571`) and `tweak_default` (`:576-585`). It needs:
-  - `prepare`;
-  - `Statement#columns`, which expo-sqlite's binding stubs to `[]` today;
-  - `SQLite3.libversion`, which trails does not port.
-
-(The story slug still names the block arm, which trails#7996 shipped.)
+trails#7996 and trails#10694 ported `vendor/sqlite3/v2.9.4/lib/sqlite3/pragmas.rb`, `table_info`,
+`version_compare` and `tweak_default` included, into `packages/sqlite3/lib/pragmas.ts`. (The slug names that
+finished work.) One part is left. `table_info` reads `SQLite3.libversion`, which the gem takes from the C
+function `sqlite3_libversion`. The trails engines run `select sqlite_version()` instead
+(`packages/sqlite3/lib/engine/better-sqlite3.ts:222`, `bun-sqlite.ts:251`, `node-sqlite.ts:255`), because no
+binding exports that function.
 
 ## Acceptance criteria
 
-- [ ] `tableInfo`, `versionCompare` and `tweakDefault` are ported into `sqlite/pragmas.ts` with gem names and bodies, including the block arm.
-- [ ] `SQLite3.libversion` is available to `tableInfo` without a trails-only query standing in for it.
+- [ ] `libversion()` answers without a trails-only query, or the operator has accepted the query as permanent
+      and its receipt is `PERMANENT`.
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. `tableInfo`, `versionCompare` and `tweakDefault` are ported (trails#10694), now in `packages/sqlite3/lib`. What is left is the version read: the engine's `libversion()` runs `select sqlite_version()` (`packages/sqlite3/lib/engine/better-sqlite3.ts:222`, `bun-sqlite.ts:251`, `node-sqlite.ts:255`), because no binding exports `sqlite3_libversion`. The operator decides whether that query is accepted as permanent.
+Checked on trails main at dfe898c189. The next step is the operator's decision above.

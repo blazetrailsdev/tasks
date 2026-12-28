@@ -23,21 +23,21 @@ Surfaced in PR #7395 (RFC 0126) while wiring `packageOf` through
 
 `ancestorChain` (`packages/parity/lib/api-compare/compare.ts:7464-7471`) walks a TS class's
 `superclass` chain to compare it against the Rails ancestor chain, resolving
-each step through `resolveAncestor` (`:4705-4706`):
+each step through `resolveAncestor` (`:7461-7462`):
 
 ```ts
 const resolveAncestor = (name: string, childFile: string, declFile?: string) =>
   resolveEntityByDeclaringFile(tsByShort.get(name) || [], childFile, declFile);
 ```
 
-`tsByShort` is built at `:4696-4703` from `Object.values(tsPkg.classes)` — the
+`tsByShort` is built at `:7452-7459` from `Object.values(tsPkg.classes)` — the
 CURRENT package only. So when a superclass resolves to another workspace
 package, its `superclassFile` carries `pkg:<package>:<path>` (PR #7395), no
 candidate in `tsByShort` is from that package, and the walk resolves to nothing
 and stops.
 
 The two `resolveEntityByDeclaringFile` call sites disagree: the inheritance-walk
-one (`resolveParent`, `:3465-3472`) is given both a candidate pool spanning dep
+one (`resolveParent`, `:5502-5510`) is given both a candidate pool spanning dep
 packages (`buildEntitiesByName`, which calls `addPkg` for every
 `blazetrailsDepKeys(pkg)`) and a `packageOf` accessor; `resolveAncestor` is
 given neither.

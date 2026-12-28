@@ -56,6 +56,6 @@ that RFC's Design §1–§3 and its rollout stories
   moves onto the async `checkout` path per RFC 0152's design, retiring this
   method entirely, or the RFC's Non-goals are revisited to explicitly own this
   gap with a `@noRailsEquivalent PERMANENT` receipt citing RFC 0152 directly
-  at `connection-pool.ts:544-547`.
+  at `connection-pool.ts:1027`.
 - No change makes `acquireConnectionSync` itself await anything — that
   contradicts its reason for existing.

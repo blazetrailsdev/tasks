@@ -79,7 +79,7 @@ widening.
   `vendor/ruby/v3.3.11/string.c:9766` citation and a `@noRailsEquivalent PERMANENT`
   receipt, and returns `null` exactly where MRI returns `nil` (verify against
   `ruby -e`, which is on PATH).
-- `text-helper.ts:253` calls it, and `wordWrap`'s signature reflects the
+- `text-helper.ts:228` calls it, and `wordWrap`'s signature reflects the
   nullable return.
 - Every `wordWrap` caller handles the `null` arm the way its Rails counterpart
   handles `nil`.

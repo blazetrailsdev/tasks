@@ -27,7 +27,7 @@ unconditionally inside the `yday` branch:
 if day > 28 and day > (mday = month_days(off_year, mon))
 ```
 
-(`time.rb:217`). When `Time.parse(date, nil)` is called with a `yday`-only date,
+(`time.rb:219`). When `Time.parse(date, nil)` is called with a `yday`-only date,
 `off_year` is `nil` and Ruby raises `NoMethodError` from `month_days`'s
 `nil % 4`.
 

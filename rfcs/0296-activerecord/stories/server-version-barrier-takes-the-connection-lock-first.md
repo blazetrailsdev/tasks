@@ -39,7 +39,7 @@ connection.lock.synchronize(() => this.synchronize(async () => { ... }))
 
 Without it the A/B lock inversion from #7592 returns: flow A holds the barrier
 and awaits the probe, whose `queryValue` goes through `withRawConnection` ->
-`this.lock.synchronize` (`abstract-adapter.ts:1892`); flow B holds that adapter
+`this.lock.synchronize` (`abstract-adapter.ts:1811`); flow B holds that adapter
 lock and blocks on the barrier. Ruby never assembles the cycle because a
 connection is leased to one thread, so the `@lock` a probe re-enters through
 `with_raw_connection` is never held by a foreign flow —

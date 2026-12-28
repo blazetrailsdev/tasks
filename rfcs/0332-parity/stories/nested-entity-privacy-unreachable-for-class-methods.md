@@ -18,7 +18,8 @@ closed-reason: null
 
 ## Context
 
-PR #7471 added `entityInstanceFiles` to `eslint/rails-private-methods.json` — the
+PR #7471 added `entityInstanceFiles` to the generated `rails-private-methods.json`
+(`packages/parity/eslint/`) — the
 privates fold run per Ruby entity rather than per file — so a nested entity's
 private member survives a sibling entity publishing the same name in the same
 `.rb`. That is what let `LoaderRecords#loadRecords` / `#loaderQuery` carry
@@ -47,16 +48,16 @@ nested one, so `ActiveModel::Attributes` would fold its private instance
 over-tagging on the static side. The instance fold escapes this because
 `isClassMethodsHalf` excludes the `ClassMethods` host from it entirely.
 
-No confirmed instance is in hand; the first job is to find one (or to establish
-there is none and close this, which is a legitimate outcome).
+Two instances exist. `ActionMailer::Preview` makes `preview_paths` and `show_previews` private inside
+`class << self` (`actionmailer/lib/action_mailer/preview.rb:120-133`), while `ActionMailer::Previews` in the
+same file publishes both through `mattr_accessor` (`:14,22`). `Rack::Cache::EntityStore::Disk.resolve` is
+protected where its sibling stores publish `resolve` (`entity_store.rb`). The two Preview ports are TS
+`private static` (`packages/actionmailer/lib/preview.ts:134,139`), so they are hidden without an `@internal`
+tag. The gap shows only for a member that needs the tag.
 
 ## Acceptance criteria
 
-- Establish whether a nested Rails entity declares a private/protected CLASS
-  method whose name a sibling entity in the same `.rb` publishes, and whose TS
-  port is a static member. Cite the Rails `file:line` pair. If no instance
-  exists, close the story with that finding rather than building the fold.
-- If one exists: the manifest carries the class-method twin of
+- The manifest carries the class-method twin of
   `entityInstanceFiles`, and `rails-private-jsdoc` /
   `unbacked-internal-needs-receipt` consult it for a STATIC member the same way
   they consult `entityInstanceFiles` for an instance member — additively, after
@@ -67,7 +68,3 @@ there is none and close this, which is a legitimate outcome).
 - `pnpm lint` and CI's
   `eslint --no-inline-config --config packages/parity/eslint/rails-private-jsdoc.config.mjs packages`
   stay clean; `pnpm parity:api:extra:gate` stays green.
-
-## Re-checked 2026-12-27
-
-Checked on trails main at dfe898c189. The first criterion is met: instances exist. `ActionMailer::Preview` makes `preview_paths` and `show_previews` private inside `class << self` (`actionmailer/lib/action_mailer/preview.rb:120-133`), while `ActionMailer::Previews` in the same file publishes both through `mattr_accessor` (`:14,22`). `Rack::Cache::EntityStore::Disk.resolve` is protected where its sibling stores publish `resolve` (`entity_store.rb`). The two Preview ports are TS `private static` (`packages/actionmailer/lib/preview.ts:134,139`), so they are hidden without an `@internal` tag; the gap shows only for a member that needs the tag.

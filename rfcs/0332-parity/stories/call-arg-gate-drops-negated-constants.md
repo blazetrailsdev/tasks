@@ -39,7 +39,7 @@ Two consequences:
    region) is opaque, and a port passing `Infinity` where Rails passes
    `-Float::INFINITY` is not flagged.
 2. `literals.ts`'s `NEGATIVE_INFINITY` row is reachable from the TS half only —
-   the comment at `literals.ts:155-158` says so explicitly. It is listed for
+   the comment at `literals.ts:246-249` says so explicitly. It is listed for
    symmetry with the positive one and no Ruby row can ever look it up.
 
 The fold PR #7350 shipped deliberately stopped at the numeric case, because

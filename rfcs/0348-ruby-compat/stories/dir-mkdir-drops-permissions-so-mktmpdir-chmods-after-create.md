@@ -39,4 +39,4 @@ trails' `FsAdapter#mkdirSync` (`packages/ruby-compat/lib/fs-adapter.ts:73`) take
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. The async path is done: `Dir.mkdirAsync(dirname, permissions)` passes the mode to the create call (`packages/ruby-compat/lib/dir.ts:470`). The sync path is not: `mkdirSync` takes no mode (`fs-adapter.ts:73`), `Dir.mkdir` has no `permissions` parameter (`dir.ts:458`), and `Dir.mktmpdir` (`dir.ts:418-419`) and `fuMkdir` (`file-utils.ts:82-83`) still chmod after the create.
+Checked on trails main at dfe898c189. The async path is done: `Dir.mkdirAsync(dirname, permissions)` passes the mode to the create call (`packages/ruby-compat/lib/dir.ts:470`). Only the sync path is left: `mkdirSync` (`fs-adapter.ts:73`), `Dir.mkdir` (`dir.ts:458`), `Dir.mktmpdir` (`dir.ts:418-419`) and `fuMkdir` (`file-utils.ts:82-83`).

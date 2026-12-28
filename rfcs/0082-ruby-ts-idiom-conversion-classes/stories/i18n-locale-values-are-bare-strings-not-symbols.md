@@ -45,4 +45,4 @@ colon-spelled Symbols, `locale=` performs `to_sym`, and the `stringToSym` maps i
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. Still as described: `I18n.config` stores `toSym(locale).slice(1)` and `lookup-context.ts:427-434` calls `stringToSym`. CLAUDE.md's Symbol table (RFC 0466) now gives a bare string to a closed value and `":name"` only to a code-only position where Ruby tells the two apart. It does not name a locale, so the operator decides whether the bare spelling is the rule. If it is, this story closes `FALSIFIED:`.
+Checked on trails main at dfe898c189. `I18n.config` still stores `toSym(locale).slice(1)`, and `lookup-context.ts:427-434` calls `stringToSym`. Decide before starting: CLAUDE.md's Symbol table (RFC 0466) gives a bare string to a closed value, and `":name"` only to a code-only position where Ruby tells the two apart. It does not name a locale. If the operator rules that a locale is a closed value, this story closes `FALSIFIED:`.

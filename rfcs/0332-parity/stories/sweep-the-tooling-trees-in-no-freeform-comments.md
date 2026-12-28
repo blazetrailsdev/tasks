@@ -30,11 +30,12 @@ Remaining rows (`eslint.config.mjs`, the block whose rule is
 - `examples/**`
 - `eslint/**`
 - `scripts/**`
+- `packages/parity/**`, and four files of `packages/app-parity/lib/test-compare/`
 - `eslint.config.mjs`
 - `vitest.config.ts`
 - `vitest.dx-tests.config.ts`
 
-`scripts/test-compare/output/**` is the one PERMANENT row and stays.
+`packages/parity/lib/test-compare/output/**` is the one PERMANENT row and stays.
 
 These trees are the ones whose comments are most likely to be load-bearing:
 `packages/parity/eslint/no-freeform-comments.mjs` documents the keep-set the rule enforces,
@@ -48,7 +49,7 @@ down to 65 entries, all under these rows; it empties when the last row goes.
 ## Acceptance criteria
 
 - [ ] Each remaining row is deleted from the `no-freeform-comments` `ignores`
-      block, never re-added, with `scripts/test-compare/output/**` the sole
+      block, never re-added, with `packages/parity/lib/test-compare/output/**` the sole
       survivor.
 - [ ] The sweep is the rule's `--fix` output; anything rescued by hand is
       named in the PR body with what reads it.
@@ -57,4 +58,4 @@ down to 65 entries, all under these rows; it empties when the last row goes.
 
 ## Re-checked 2026-12-27
 
-Checked on trails main at dfe898c189. The rows are still there (`eslint.config.mjs`, the `no-freeform-comments` `ignores` block), with `packages/parity/**` added. CLAUDE.md now gives these trees their own rule, "comment only context the code cannot show, never to narrate a line", which reads as if the exclusion is meant to stay. The operator decides which holds.
+Checked on trails main at dfe898c189. The rows are still there. CLAUDE.md now gives these trees their own rule, "comment only context the code cannot show, never to narrate a line", which reads as if the exclusion is meant to stay. The operator decides which holds before anyone starts.

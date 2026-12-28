@@ -24,7 +24,7 @@ Three tests are parked with `BLOCKED: association-async-load-target-uses-async-e
 - `async load belongs to`
   (`packages/activerecord/test/cases/associations/belongs-to-associations.test.ts:2396`)
 - `async load has one` (`has-one-associations.test.ts:1297`)
-- the skip at `has-many-associations.test.ts:3927`
+- `async load has many` (`has-many-associations.test.ts:3927`)
 
 Rails calls `association.async_load_target`, then `wait_for_async_query`, then subscribes to
 `sql.active_record` around the reader. It asserts one event with `payload[:async] == true`: the load ran
