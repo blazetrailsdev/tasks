@@ -5,7 +5,8 @@ updated: 2026-12-28
 rfc: "0368-website"
 cluster: null
 packages: []
-deps: []
+deps:
+  - turbo-broadcasts-to-awaits-its-stream
 deps-rfc: []
 est-loc: 60
 priority: null
