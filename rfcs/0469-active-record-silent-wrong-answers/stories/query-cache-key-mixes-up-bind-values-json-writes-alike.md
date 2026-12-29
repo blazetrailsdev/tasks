@@ -1,6 +1,6 @@
 ---
 title: "The query cache key mixes up bind values that JSON writes alike"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12032
+claim: "2026-12-29T18:15:51Z"
+assignee: "query-cache-key-mixes-up-bind-values-json-writes-alike"
 blocked-by: null
 closed-reason: null
 ---

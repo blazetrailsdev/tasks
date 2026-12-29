@@ -1,6 +1,6 @@
 ---
 title: "nokogiri-node-content-returns-nil"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12033
+claim: "2026-12-29T18:45:47Z"
+assignee: "nokogiri-node-content-returns-nil"
 blocked-by: null
 closed-reason: null
 ---

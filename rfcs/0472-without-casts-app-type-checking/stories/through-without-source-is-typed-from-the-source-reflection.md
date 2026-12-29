@@ -1,6 +1,6 @@
 ---
 title: "through-without-source-is-typed-from-the-source-reflection"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
