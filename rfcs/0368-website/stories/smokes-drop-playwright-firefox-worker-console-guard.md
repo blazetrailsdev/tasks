@@ -2,7 +2,7 @@
 title: "Drop the smokes' Playwright 1.60 Firefox worker-console guard once Playwright fixes the race"
 status: ready
 updated: 2026-12-09
-rfc: "0270-browser-app-images"
+rfc: "0368-website"
 cluster: null
 packages: []
 deps:

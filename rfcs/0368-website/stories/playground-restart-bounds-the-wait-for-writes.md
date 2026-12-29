@@ -2,7 +2,7 @@
 title: "Playground restarts even when a hung request never answers a write"
 status: draft
 updated: 2026-12-28
-rfc: "0270-browser-app-images"
+rfc: "0368-website"
 cluster: null
 packages: []
 deps: []

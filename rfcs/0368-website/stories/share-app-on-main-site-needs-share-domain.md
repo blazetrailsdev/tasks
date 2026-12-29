@@ -2,7 +2,7 @@
 title: "Share app on the main site: a share domain on Cloudflare"
 status: blocked
 updated: 2026-12-13
-rfc: "0270-browser-app-images"
+rfc: "0368-website"
 cluster: null
 packages: ["website"]
 deps: []
