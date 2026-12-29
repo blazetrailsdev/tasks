@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The bump dry run runs the candidate a second time with the seed ledgered, but only through `LEDGERED_STEPS` (`packages/parity/lib/bump-dry-run/steps.ts:328-345`). "Raise-message ratchet" is not in that set, although its gate reads the ledger: `skipLedgered(all, (await loadLedgerScope()).pair)` at `packages/parity/lib/api-compare/lint-raise-messages.ts:124`. "Visibility ratchet" is missing the same way (`packages/parity/lib/api-compare/lint-visibility.ts:`).
+The bump dry run runs the candidate a second time with the seed ledgered, but only through `LEDGERED_STEPS` (`packages/parity/lib/bump-dry-run/steps.ts:328-345`). "Raise-message ratchet" is not in that set, although its gate reads the ledger: `skipLedgered(all, (await loadLedgerScope()).pair)` at `packages/parity/lib/api-compare/lint-raise-messages.ts:124`. "Visibility ratchet" is missing the same way (`packages/parity/lib/api-compare/lint-visibility.ts:304`).
 
 So a red raise-message step has two gaps:
 
