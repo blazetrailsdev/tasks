@@ -1,6 +1,6 @@
 ---
 title: "query-cast-attribute-reads-binary-string-as-byte-list"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null

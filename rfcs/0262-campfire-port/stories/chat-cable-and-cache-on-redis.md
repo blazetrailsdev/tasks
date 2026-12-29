@@ -1,7 +1,7 @@
 ---
 title: "Chat: Action Cable and the cache on Redis, as upstream"
-status: ready
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: campfire-app
 packages: [examples]
@@ -9,9 +9,9 @@ deps: [chat-redis-service-on-dokku, chat-bench-harness-runs-redis]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12017
+claim: "2026-12-29T13:15:31Z"
+assignee: "chat-cable-and-cache-on-redis"
 blocked-by: null
 closed-reason: null
 ---
