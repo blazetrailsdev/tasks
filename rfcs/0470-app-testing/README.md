@@ -91,7 +91,7 @@ The stories sit in these package RFCs until they are moved: 0357-trailties (8), 
 - **RFC 0206 (draft)** replaces the Minitest helpers with Vitest's `expect` and deletes them from `packages/activesupport/lib/testing/assertions.ts`. The five eager messages listed above are all in helpers it deletes. It also adds matchers to `packages/vitest-matchers/lib/index.ts`, the file both `toBeEmpty` stories change. See question 3.
 - `read-story-fixtures-through-accessors` (RFC 0136, ready) depends on `autorun-test-context-augments-vitest-runner`. That story is 30 LOC and depends on nothing, so do it first.
 - `trailties-lanes-slower-after-vitest-5` (RFC 0061, blocked) depends on `mountable-engine-loads-twice-when-the-framework-is-external`. It is about slow CI, not a failure, so it can wait for this RFC. Do that one second.
-- `autorun-seats-bodies-with-settestfn-once-vitest-fixes-it` (RFC 0284, blocked) and `autorun-runs-setup-and-teardown-method-lists` (RFC 0206, draft) change `testing/autorun.ts`, as two stories here do.
+- `autorun-seats-bodies-with-settestfn-once-vitest-fixes-it` (RFC 0299, blocked) and `autorun-runs-setup-and-teardown-method-lists` (RFC 0206, draft) change `testing/autorun.ts`, as two stories here do.
 
 ### `parallel-tests` (6)
 

@@ -2,7 +2,7 @@
 title: "autorun-seats-bodies-with-settestfn-once-vitest-fixes-it"
 status: blocked
 updated: 2026-12-24
-rfc: "0284-npm-dependency-upgrades"
+rfc: "0299-activesupport"
 cluster: null
 packages: []
 deps: []
