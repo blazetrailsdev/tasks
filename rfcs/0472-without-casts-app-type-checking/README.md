@@ -1,9 +1,9 @@
 ---
 rfc: "0472-without-casts-app-type-checking"
 title: "Type-checking an app needs no casts"
-status: draft
+status: active
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - actionmailer
