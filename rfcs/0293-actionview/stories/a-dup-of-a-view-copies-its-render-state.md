@@ -26,6 +26,13 @@ overlapping async renders each read their own. `rbObjDup(view)` copies the refer
 views are independent. Nothing in `packages/*/lib` dups a view today. Introduced by trails#11999 (finding 30 of its
 review).
 
+Tried in trails#11999 and taken back: an `initializeCopy` on `Base` that replaces the state object works once the
+constructor declares the symbol property `writable: true` (`rbObjClone` copies its descriptor), but Rails'
+`ActionView::Base` has no `initialize_copy`, so it raises the extra-surface mark (`allowed` with a receipt, `internal`
+without one). Keying the state by view instead loses the state of a view that is dup'ed during a render. The copy has
+to start from `IsolatedExecutionState.get(state) ?? state`, so that a dup taken inside a render sees that render's
+buffer, as Ruby's does.
+
 ## Acceptance criteria
 
 - A `rbObjDup` or `rbObjClone` of a view starts with the original's render state, and a write to either is not seen by
