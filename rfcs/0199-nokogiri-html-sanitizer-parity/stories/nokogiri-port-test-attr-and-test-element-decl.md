@@ -1,7 +1,7 @@
 ---
 title: "Port the rest of test_attr.rb"
-status: ready
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: ["nokogiri"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12009
+claim: "2026-12-29T03:45:33Z"
+assignee: "nokogiri-port-test-attr-and-test-element-decl"
 blocked-by: null
 closed-reason: null
 ---

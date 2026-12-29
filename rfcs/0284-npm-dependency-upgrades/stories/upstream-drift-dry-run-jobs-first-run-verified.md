@@ -1,7 +1,7 @@
 ---
 title: "Verify the upstream drift workflow's Ruby dry-run jobs on GitHub"
-status: blocked
-updated: 2026-12-24
+status: ready
+updated: 2026-12-29
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Waits for the scheduled Upstream drift run of Monday 2026-12-28, the first that can start a dry run: the weekly limit of 5 was spent by run 51450936046, whose failures trails#11773 (merged) fixes."
+blocked-by: null
 closed-reason: null
 ---
 
