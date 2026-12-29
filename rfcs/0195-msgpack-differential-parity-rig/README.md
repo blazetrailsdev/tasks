@@ -1,9 +1,9 @@
 ---
 rfc: "0195-msgpack-differential-parity-rig"
 title: "A differential parity rig for @blazetrails/msgpack, fuzzed against the msgpack gem"
-status: draft
+status: active
 created: 2026-10-16
-updated: 2026-10-16
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - msgpack
