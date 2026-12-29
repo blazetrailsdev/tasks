@@ -1,0 +1,33 @@
+---
+title: "Copy a view's render state when it is dup'ed"
+status: draft
+updated: 2026-12-29
+rfc: "0293-actionview"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 30
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`ActionView::Base` keeps `virtualPath`, `currentTemplate`, `outputBuffer` and its other per-render fields in one object
+under a private symbol, `threadRenderState` (`packages/actionview/lib/base.ts:65`, set in the constructor), so that
+overlapping async renders each read their own. `rbObjDup(view)` copies the reference, so after
+`const d = rbObjDup(view); d.virtualPath = "b"`, `view.virtualPath` is `"b"` as well. In Ruby they are instance variables
+(`vendor/rails/v8.1.4.1/actionview/lib/action_view/base.rb`, `initialize` and `_run`), which `dup` copies, so the two
+views are independent. Nothing in `packages/*/lib` dups a view today. Introduced by trails#11999 (finding 30 of its
+review).
+
+## Acceptance criteria
+
+- A `rbObjDup` or `rbObjClone` of a view starts with the original's render state, and a write to either is not seen by
+  the other: `Base` copies the state object in `initializeCopy`, the hook both helpers dispatch.
+- A test in `packages/actionview/test/base.trails.test.ts` covers it, and the overlapping-render tests there still pass.
