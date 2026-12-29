@@ -35,8 +35,16 @@ Rails sends the method to the relation's own model:
 `vendor/rails/v8.1.4.1/activerecord/lib/active_record/relation/delegation.rb:117-130`
 (`ClassSpecificRelation#method_missing`, `model.public_send`).
 
-Converged shape: a marker unique to the class and not nameable on a record, for
-example a `unique symbol` key the model's module does not export (not tried).
+Converged shape: emit the marker as a protected class member, which TypeScript
+matches by declaration, in place of both branches at `synthesize.ts:217-219`:
+
+    out.push(`${INDENT}declare protected ${nominal}: void;`);
+
+The reviewer of trails#12027 patched the built file this way: both faults went,
+a child still reached its parent's static, and the existing cases passed. Only
+one load order was tried. The fixture
+`packages/activerecord-cli/test/type-virtualization/fixtures/26-class-methods/expected.ts`
+changes with it.
 Both were found in review of trails#12027.
 
 ## Acceptance criteria
