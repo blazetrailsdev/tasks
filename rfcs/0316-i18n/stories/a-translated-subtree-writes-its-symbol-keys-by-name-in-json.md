@@ -1,7 +1,7 @@
 ---
 title: "A translated subtree writes its Symbol keys by name in JSON"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0316-i18n"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12000
+claim: "2026-12-29T04:02:56Z"
+assignee: "a-translated-subtree-writes-its-symbol-keys-by-name-in-json"
 blocked-by: null
 closed-reason: null
 ---
