@@ -1,6 +1,6 @@
 ---
 title: "A relation tells same-named models apart by class, with a marker no record exposes"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

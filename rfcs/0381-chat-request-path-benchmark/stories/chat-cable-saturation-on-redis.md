@@ -1,6 +1,6 @@
 ---
 title: "Chat bench: measure the cable pass by socket count on Redis"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0381-chat-request-path-benchmark"
 cluster: null

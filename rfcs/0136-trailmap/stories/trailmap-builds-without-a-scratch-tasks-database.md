@@ -1,6 +1,6 @@
 ---
 title: "trailmap-builds-without-a-scratch-tasks-database"
-status: ready
+status: claimed
 updated: 2026-12-29
 rfc: "0136-trailmap"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T20:45:12Z"
+assignee: "hub-and-stats-connect-through-connects-to"
 blocked-by: null
 closed-reason: null
 ---

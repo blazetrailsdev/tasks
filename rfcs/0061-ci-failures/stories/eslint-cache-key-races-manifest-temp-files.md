@@ -1,7 +1,7 @@
 ---
 title: "eslint-cache key reds with ENOENT when it races a manifest's temp file"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null
 packages: ["parity"]

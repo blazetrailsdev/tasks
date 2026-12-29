@@ -1,6 +1,6 @@
 ---
 title: "An AR test worker's booted flag can outlive its boot-laid table snapshot"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

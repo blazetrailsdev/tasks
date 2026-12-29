@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-self-named-association-resolves-to-top-level-model"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

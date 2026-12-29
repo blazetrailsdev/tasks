@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat's tarball budget has 22 bytes left, so the next PR that adds to it reds CI"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

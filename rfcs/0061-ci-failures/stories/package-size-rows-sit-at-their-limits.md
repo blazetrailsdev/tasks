@@ -1,6 +1,6 @@
 ---
 title: "Four package-size rows sit at their limits, so the next small PR reds main"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "The dead-port gate caches its parse per file and runs once per parity:changed"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

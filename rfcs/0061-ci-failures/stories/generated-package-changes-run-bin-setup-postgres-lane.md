@@ -1,6 +1,6 @@
 ---
 title: "Run the bin/setup PostgreSQL lane on PRs that change a generated app's packages"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

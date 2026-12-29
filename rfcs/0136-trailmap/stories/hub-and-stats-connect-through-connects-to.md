@@ -1,7 +1,7 @@
 ---
 title: "Hub and Stats connect through connectsTo, as the Rails twin does"
-status: ready
-updated: 2026-10-28
+status: claimed
+updated: 2026-12-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T20:45:12Z"
+assignee: "hub-and-stats-connect-through-connects-to"
 blocked-by: null
 closed-reason: null
 ---

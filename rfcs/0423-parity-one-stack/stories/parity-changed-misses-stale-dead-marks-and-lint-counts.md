@@ -1,7 +1,7 @@
 ---
 title: "parity:changed fails on a stale dead-port mark and on a grown ESLint count, as CI does"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

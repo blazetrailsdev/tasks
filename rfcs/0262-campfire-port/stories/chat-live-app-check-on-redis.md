@@ -1,6 +1,6 @@
 ---
 title: "chat-live-app-check-on-redis"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: 1
-pr: null
+pr: trails#12035
 claim: "2026-12-29T19:15:35Z"
 assignee: "chat-live-app-check-on-redis"
 blocked-by: null

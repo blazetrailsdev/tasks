@@ -1,6 +1,6 @@
 ---
 title: "ActionView::Base.logger and Action Cable's config.logger are typed, not unknown"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "colon-text pluck test depends on SQLite's DQS setting and fails under Bun"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

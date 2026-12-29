@@ -1,9 +1,9 @@
 ---
 rfc: "0469-active-record-silent-wrong-answers"
 title: "Active Record: silent wrong answers and second databases"
-status: active
+status: closed
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - actiontext

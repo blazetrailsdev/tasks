@@ -1,7 +1,7 @@
 ---
 title: "app-parity-reads-minitest-spec-blocks"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-29
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []

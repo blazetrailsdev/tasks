@@ -1,6 +1,6 @@
 ---
 title: "connectsTo is synchronous, as Rails' is, so a class body can call it"
-status: blocked
+status: closed
 updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-29T02:15:34Z"
 assignee: "connects-to-is-synchronous-and-callable-from-a-class-body"
-blocked-by: "Operator decision needed: the 2026-12-28 answer keeps the ruling that an adapter file is loaded by an awaited step (packages/activerecord/CLAUDE.md), which rules out this story's converged shape. Either change the acceptance criteria to 'await Hub.connectsTo(...)' or close the story."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: ESM has no synchronous load of a module named by a path, so resolvePoolConfig awaits the adapter file and connectsTo stays async (packages/activerecord/CLAUDE.md, 'An adapter file is loaded by an awaited step'). The operator kept that ruling on 2026-12-28 and closed this on 2026-12-29. The spelling is await Hub.connectsTo(...) after the class body."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "Record constructor cannot run an async attribute writer (Message.new(content:))"
-status: blocked
+status: closed
 updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-29T02:15:34Z"
 assignee: "connects-to-is-synchronous-and-callable-from-a-class-body"
-blocked-by: "Operator decision needed: how a record constructor reaches an async attribute writer. The 2026-12-28 answer was a question (an async static new?), and packages/activerecord/CLAUDE.md 'A record is built with new Klass only' rejects a static Klass.new."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: a JavaScript constructor cannot await, so new Record({ body }) keeps raising when the attribute's writer is async. A static async Klass.new is ruled out by packages/activerecord/CLAUDE.md, 'A record is built with new Klass only', because it leaves two spellings for one operation. The awaited entry points are create and setAttributes. Operator ruling, 2026-12-29."
 ---
 
 ## Context

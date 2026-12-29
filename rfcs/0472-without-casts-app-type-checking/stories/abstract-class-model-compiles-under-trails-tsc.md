@@ -1,6 +1,6 @@
 ---
 title: "abstract-class-model-compiles-under-trails-tsc"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

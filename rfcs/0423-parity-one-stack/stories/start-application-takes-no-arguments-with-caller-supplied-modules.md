@@ -1,7 +1,7 @@
 ---
 title: "start-application-takes-no-arguments-with-caller-supplied-modules"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []

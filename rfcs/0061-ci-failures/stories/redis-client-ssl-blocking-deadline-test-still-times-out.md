@@ -1,6 +1,6 @@
 ---
 title: 'redis-client: the SSL "deadline refuses blocking calls that cannot fit" test still times out in CI'
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Chat delivers a broadcast later than Rails on Redis: find and converge the cost"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0381-chat-request-path-benchmark"
 cluster: null

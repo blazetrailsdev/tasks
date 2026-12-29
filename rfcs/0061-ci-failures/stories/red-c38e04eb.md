@@ -1,6 +1,6 @@
 ---
 title: "Build & Type Check failing on main @c38e04eb"
-status: ready
+status: done
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
-claim: null
-assignee: null
+pr: trails#12036
+claim: "2026-12-29T20:06:02Z"
+assignee: "red-c38e04eb"
 blocked-by: null
 closed-reason: null
 ---

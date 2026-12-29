@@ -1,9 +1,9 @@
 ---
 rfc: "0284-npm-dependency-upgrades"
 title: "Dependency upgrades: the bumps the 2026-12-08 npm sweep left, and a plan to automate npm and upstream Ruby upgrades"
-status: active
+status: closed
 created: 2026-12-08
-updated: 2026-12-21
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - scripts

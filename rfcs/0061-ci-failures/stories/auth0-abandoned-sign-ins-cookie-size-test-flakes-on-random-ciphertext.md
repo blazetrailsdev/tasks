@@ -1,6 +1,6 @@
 ---
 title: "omniauth-auth0: the abandoned sign-ins test bounds a cookie length that varies with random data"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

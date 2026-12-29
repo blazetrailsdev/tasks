@@ -1,7 +1,7 @@
 ---
 title: "Readiness names a mounted app with the app's own acronyms"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
