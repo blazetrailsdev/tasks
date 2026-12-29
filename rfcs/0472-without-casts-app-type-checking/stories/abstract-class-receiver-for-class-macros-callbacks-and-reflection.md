@@ -19,9 +19,9 @@ closed-reason: null
 ## Context
 
 `abstract-class-receiver-for-remaining-base-statics` gave the `Querying` delegators, finders,
-calculations, scoping readers, schema readers and connection handling an `AbstractModel` receiver
-(`packages/activerecord/lib/base.ts`). The class macros and the helpers under them did not fit in that
-PR's 1000 LOC. They still type their receiver as `this: typeof Base` or `T extends typeof Base`, so
+calculations, scoping readers, schema readers and part of connection handling an `AbstractModel`
+receiver (`packages/activerecord/lib/base.ts`). The class macros, some connection helpers and the
+helpers under them did not fit in that PR's 1000 LOC. They still type their receiver as `this: typeof Base` or `T extends typeof Base`, so
 inside `abstract class ApplicationRecord extends Base { static { … } }` these calls are rejected:
 
 - `belongsTo`, `hasOne`, `hasMany`, `hasAndBelongsToMany` (`associations.ts:84-150`)
@@ -29,12 +29,18 @@ inside `abstract class ApplicationRecord extends Base { static { … } }` these 
   `afterRollback`, `setCallback` (`transactions.ts:160-216`)
 - `enum` (`enum.ts`), `store` (`store.ts`), `composedOf` (`aggregations.ts`), `delegatedType`,
   `acceptsNestedAttributesFor`, `attrReadonly`, `hasSecureToken`, `authenticateBy`
+- in `connection-handling.ts`: `connectedToMany`, `connectedToAllShards`, `whilePreventingWrites`,
+  `clearQueryCachesForCurrentThread`, `releaseConnection`, `connectionDbConfig`, `retrieveConnection`,
+  `connection`, `removeConnection`, `schemaCache`, `clearCacheBang`, `isSharded`
+- `cache` and `uncached` (`query-cache.ts`), and the internals `stiName`, `polymorphicName`,
+  `computeType`, `subclassFromAttributes` (`inheritance.ts`), `typeCaster` and
+  `currentPreventingWrites` (`core.ts`)
 - the reflection readers (`reflection.ts`, `ClassMethods`), the counter-cache methods and
   `lookupAncestors`
 
 Rails runs every one of them on an abstract class. `belongs_to`
 (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/associations.rb`) only adds a reflection to
-the class. Only `new`, `create` and `create!` raise
+the class. Only `new` and what reaches it raise
 (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/inheritance.rb:56-78`).
 
 The change is mechanical: swap the bound for `AbstractModel` and let `pnpm typecheck` name the
@@ -46,6 +52,9 @@ parameter, the `EnumMethods` class, and `lookupAncestors`, whose return type mus
 
 ## Acceptance criteria
 
-- [ ] Every static on `Base` except `build`, `create` and `createBang` accepts an abstract class.
+- [ ] Every static on `Base` that does not construct accepts an abstract class. These construct and stay
+      concrete: `build`, `create`, `createBang`, `findOrCreateBy`, `findOrCreateByBang`,
+      `findOrInitializeBy`, `createOrFindBy`, `createOrFindByBang`, `firstOrCreate`,
+      `firstOrCreateBang`, `firstOrInitialize`.
 - [ ] `dx-tests/abstract-class.test-d.ts` calls `belongsTo`, `beforeSave`, `afterCommit`, `enum` and
       `reflectOnAssociation` on the abstract class, the macros from its static block.
