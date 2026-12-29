@@ -1,6 +1,6 @@
 ---
 title: "Build & Type Check failing on main @02f4fcaa"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null

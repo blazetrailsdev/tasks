@@ -1,6 +1,6 @@
 ---
 title: "Migration.get cannot name its adapter, so t.jsonb fails tsc in a PG migration"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12007
+claim: "2026-12-29T02:15:34Z"
+assignee: "connects-to-is-synchronous-and-callable-from-a-class-body"
 blocked-by: null
 closed-reason: null
 ---

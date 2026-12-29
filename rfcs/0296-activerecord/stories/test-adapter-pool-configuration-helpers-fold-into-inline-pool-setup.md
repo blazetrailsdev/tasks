@@ -1,7 +1,7 @@
 ---
 title: "activerecord: test-adapter.ts's three pool-configuration helpers fold into the inline pool setup Rails writes"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]

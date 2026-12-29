@@ -1,7 +1,7 @@
 ---
 title: "Record constructor cannot run an async attribute writer (Message.new(content:))"
-status: ready
-updated: 2026-12-28
+status: blocked
+updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-29T02:15:34Z"
+assignee: "connects-to-is-synchronous-and-callable-from-a-class-body"
+blocked-by: "Operator decision needed: how a record constructor reaches an async attribute writer. The 2026-12-28 answer was a question (an async static new?), and packages/activerecord/CLAUDE.md 'A record is built with new Klass only' rejects a static Klass.new."
 closed-reason: null
 ---
 

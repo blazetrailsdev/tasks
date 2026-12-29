@@ -1,7 +1,7 @@
 ---
 title: "Close out parity and publish @blazetrails/sidekiq"
-status: ready
-updated: 2026-12-26
+status: blocked
+updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
 packages: [sidekiq]
@@ -21,9 +21,9 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-29T02:45:36Z"
+assignee: "sidekiq-parity-closeout-and-publish"
+blocked-by: "parity:api is 1,049/1,051 (sidekiq#16 has the audit). Needs: (1) the trails 0.1.0-alpha0.20 bump for Job.drain_all; branch trails-0.1.0-alpha0.20 is pushed, but the workflow failed because GitHub Actions is not permitted to create pull requests; (2) parity-inlined-from-pairs-a-module-that-only-a-module-includes merged in trails, released and bumped here, for Job::Iterable#initialize; (3) the operator's rulings on RFC 0409 open questions 1 and 2 (use of the Sidekiq name, LGPL legal review) before publishing; (4) a check that trailmap /packages/sidekiq matches CI, which is behind SSO."
 closed-reason: null
 ---
 

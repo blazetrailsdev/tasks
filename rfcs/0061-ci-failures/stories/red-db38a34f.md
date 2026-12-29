@@ -1,6 +1,6 @@
 ---
 title: "Build & Type Check failing on main @db38a34f"
-status: ready
+status: closed
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -10,10 +10,10 @@ deps-rfc: []
 est-loc: null
 priority: 0
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T02:26:31Z"
+assignee: "red-db38a34f"
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by merged trails#12003 (cf595a657c): vite-trails shipped types importing @blazetrails/rack without declaring it as a dependency, failing consumer-types.ts. #11993 (db38a34f) was unrelated and landed on an already-red main. Full main CI run 52432593886 at cf595a657c is green."
 ---
 
 ## Context

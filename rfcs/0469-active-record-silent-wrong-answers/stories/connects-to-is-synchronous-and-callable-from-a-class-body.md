@@ -1,7 +1,7 @@
 ---
 title: "connectsTo is synchronous, as Rails' is, so a class body can call it"
-status: ready
-updated: 2026-12-28
+status: blocked
+updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: ["activerecord"]
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-29T02:15:34Z"
+assignee: "connects-to-is-synchronous-and-callable-from-a-class-body"
+blocked-by: "Operator decision needed: the 2026-12-28 answer keeps the ruling that an adapter file is loaded by an awaited step (packages/activerecord/CLAUDE.md), which rules out this story's converged shape. Either change the acceptance criteria to 'await Hub.connectsTo(...)' or close the story."
 closed-reason: null
 ---
 

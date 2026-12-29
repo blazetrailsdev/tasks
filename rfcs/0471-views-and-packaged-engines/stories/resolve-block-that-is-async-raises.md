@@ -1,6 +1,6 @@
 ---
 title: "Rule on what an async resolve block does"
-status: blocked
+status: in-progress
 updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: "Operator decision: does an async resolve block raise (what trails#11999 does), or do polymorphicUrl, polymorphicPath, linkTo and redirectTo answer a promise for such a record?"
+pr: trails#11999
+claim: "2026-12-29T02:13:39Z"
+assignee: "resolve-block-that-is-async-raises"
+blocked-by: null
 closed-reason: null
 ---
 

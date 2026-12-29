@@ -1,6 +1,6 @@
 ---
 title: "sidekiqload's progress line prints the time, not [object Object]"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#16
+claim: "2026-12-29T02:45:36Z"
+assignee: "sidekiq-parity-closeout-and-publish"
 blocked-by: null
 closed-reason: null
 ---

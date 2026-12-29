@@ -1,6 +1,6 @@
 ---
 title: "Re-run the dev-tooling-time audit after round 2"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
@@ -19,7 +19,7 @@ deps:
 deps-rfc: []
 est-loc: 0
 priority: null
-pr: null
+pr: trails#12008
 claim: "2026-12-29T01:16:12Z"
 assignee: "chat-bench-harness-runs-redis"
 blocked-by: null

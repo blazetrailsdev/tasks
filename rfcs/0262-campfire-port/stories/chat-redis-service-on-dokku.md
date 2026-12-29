@@ -1,6 +1,6 @@
 ---
 title: "Chat: a Redis service for the live Dokku app"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: campfire-app
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#12008
 claim: "2026-12-29T01:16:12Z"
 assignee: "chat-bench-harness-runs-redis"
 blocked-by: null
