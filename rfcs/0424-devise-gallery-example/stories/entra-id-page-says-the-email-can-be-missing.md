@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: say on the Entra ID page that the email can be missing"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 5
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12043
+claim: "2026-12-29T22:46:04Z"
+assignee: "entra-id-page-says-the-email-can-be-missing"
 blocked-by: null
 closed-reason: null
 ---

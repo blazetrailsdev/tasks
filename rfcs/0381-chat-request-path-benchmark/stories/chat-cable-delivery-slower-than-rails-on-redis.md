@@ -1,6 +1,6 @@
 ---
 title: "Chat delivers a broadcast later than Rails on Redis: find and converge the cost"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12041
 claim: "2026-12-29T21:46:34Z"
 assignee: "chat-cable-delivery-slower-than-rails-on-redis"
 blocked-by: null

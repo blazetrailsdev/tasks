@@ -1,6 +1,6 @@
 ---
 title: "writebook-pool-of-one-starves-active-storage-analyze-job"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12042
+claim: "2026-12-29T22:15:43Z"
+assignee: "app-migration-readiness-mixed-shallow-nesting"
 blocked-by: null
 closed-reason: null
 ---
