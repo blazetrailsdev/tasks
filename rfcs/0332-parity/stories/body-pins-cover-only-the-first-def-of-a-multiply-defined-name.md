@@ -22,8 +22,9 @@ A body pin is keyed by `(package, rubyFile, rubyName)` (`packages/parity/lib/api
 `compare.ts` feeds it a first-sighting digest per name (`rubyBodyDigestByName`, the
 "First-sighting Ruby body digest per name" map; `currentDigests` in `body-pins.ts` then collapses
 duplicate records to the first). A Ruby file that defines one name in several classes or modules
-therefore gets ONE pin, digesting only the first def in file order. Upstream drift in any later def
-is invisible to `pnpm parity:api:pins`.
+therefore gets ONE pin, digesting only the def `compare.ts` visits first. That need not be the first in
+the file (see `core.rb` below), so the re-key must match an existing pin to its owner by digest, not by
+position. Upstream drift in any other def is invisible to `pnpm parity:api:pins`.
 
 `vendor/rails/v8.1.4.1/activerecord/lib/active_record/migration/compatibility.rb` is the worst case
 (found on trails#8756): `add_column` is defined at `:124` (V7_0), `:201` (V6_1) and `:406` (V5_0),
@@ -31,6 +32,12 @@ and the one pin (`1f8f45959c0c57ee`) is the V7_0 body. Likewise `change_column` 
 `add_reference` x4, `column` x4, `references` x4, `change` x2, `timestamps` x2, `add_timestamps` x2,
 `raise_on_if_exist_options` x6, `compatible_table_definition` x7. The file has 35 pins for 65 defs in
 Rails 8.1.4.1.
+
+`core.rb` is a second case (found on trails#12007). `Core#pretty_print` (`core.rb:801`, digest
+`ff237d57795a662f`) and `InspectionMask#pretty_print` (`core.rb:862`, digest `0d5572901f7fa326`) share
+one key, and the `core.rb` pin holds the later one. `Core#pretty_print` was covered only by a duplicate
+`base.rb` row, which that PR removed when `prettyPrint` became an interface method, so no pin covers it
+now.
 
 `compare.ts` already keeps a second population keyed by (declaring class, name) for skeletons
 (`rubySkeletonByOwnerName`), because "one Ruby FILE can declare a name twice, and first-sighting
@@ -45,6 +52,7 @@ keying then hands the first one's body to BOTH matched pairs". Body digests have
       rewrite beyond the added owner field).
 - [ ] `migration/compatibility.rb` pins every def (65 in Rails 8.1.4.1), each with `reason`
       `activerecord-verify-and-pin-migration-compatibility` (the 8.0.2 bodies were verified by hand on trails#8756; read any that changed since).
+- [ ] `core.rb` pins both `pretty_print` bodies, `Core`'s and `InspectionMask`'s.
 - [ ] `packages/parity/test/api-compare/body-pins.test.ts` covers a file defining one name in two classes with
       different bodies: drift in the second is reported.
 
