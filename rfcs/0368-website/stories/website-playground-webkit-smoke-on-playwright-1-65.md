@@ -2,7 +2,7 @@
 title: "Move the workspace to playwright 1.65 with the WebKit playground smoke green"
 status: blocked
 updated: 2026-12-25
-rfc: "0284-npm-dependency-upgrades"
+rfc: "0368-website"
 cluster: website
 packages: ["website", "browser-runtime", "actiontext"]
 deps: []
