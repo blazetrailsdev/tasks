@@ -40,9 +40,16 @@ The port already does what Ruby does at run time, and the gate reads the source 
 
 - `packages/libxml-ruby/lib/attr.ts:126` and `document.ts:108`: `UnknownType` is never defined in the gem, so Ruby raises `NameError`, as the port does (`vendor/libxml-ruby/6.0.0/lib/libxml/attr.rb:83`, `document.rb:143`).
 
+Two more rows are outside trails, in the sidekiq repository, which has no `raise-message-mark.json`. They keep its parity job red since 0.1.0-alpha0.20 (sidekiq#18), and nothing there may work around them:
+
+- `render` in `lib/sidekiq/web/action.ts` (sidekiq 8.1.8, `lib/sidekiq/web/action.rb:144`): the message names `erb`, which that repository's `parity.config.ts` renames to `tse` in `conventions.tokenRenames`. `folded` hard-codes the Rails to Trails rename and does not read `tokenRenames`.
+- `session` in `lib/sidekiq/web/action.ts` (`lib/sidekiq/web/action.rb:70-94`): the hint quotes setup code, which the port writes in TypeScript. It needs a `PERMANENT` receipt, added in the sidekiq repository once a release reads one.
+
 ## Acceptance criteria
 
 - Each of the 16 rows is re-read against the Ruby line above, and converged where the port can raise the same class and text.
 - A term the conventions translate everywhere is folded in `lint-raise-messages.ts`, not receipted per site.
 - `pnpm parity:api:raises` reads a `PERMANENT` receipt at the raise's method, in a tag `no-freeform-comments` keeps, and fails on one that explains no differing raise.
 - Every row still differing carries that receipt, and `raise-message-mark.json` is empty for each package above.
+- The gate folds the `tokenRenames` of the `parity.config.ts` it runs under, so a message that differs only by such a rename (`erb` for `tse`) is no row. A test covers a rename other than Rails to Trails.
+- The receipt works in a repository that is one gem and has no `raise-message-mark.json`: a receipted raise is no row there.
