@@ -1,7 +1,7 @@
 ---
 title: "omniauth-saml compares the certificate of a signature inside an EncryptedAssertion"
-status: draft
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0453-omniauth-saml-via-npm"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12021
+claim: "2026-12-29T16:02:25Z"
+assignee: "omniauth-saml-compares-cert-inside-encrypted-assertion"
 blocked-by: null
 closed-reason: null
 ---

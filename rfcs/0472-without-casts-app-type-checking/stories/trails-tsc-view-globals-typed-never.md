@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-view-globals-typed-never"
-status: claimed
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12011
 claim: "2026-12-29T15:05:05Z"
 assignee: "abstract-class-receiver-for-class-macros-callbacks-and-reflection"
 blocked-by: null

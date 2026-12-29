@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the gates, GateValues and FeatureCheckContext"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core

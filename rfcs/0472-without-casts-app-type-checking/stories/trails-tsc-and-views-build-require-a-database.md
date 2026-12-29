@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc and the views build connect to the database, so building needs a database file"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12023
 claim: "2026-12-29T15:05:05Z"
 assignee: "abstract-class-receiver-for-class-macros-callbacks-and-reflection"
 blocked-by: null

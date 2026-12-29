@@ -1,7 +1,7 @@
 ---
 title: "vendor/README.md describes the omniauth-saml and ruby-saml anchors"
-status: draft
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0453-omniauth-saml-via-npm"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 12
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12021
+claim: "2026-12-29T16:02:37Z"
+assignee: "vendor-readme-omniauth-saml-anchor"
 blocked-by: null
 closed-reason: null
 ---

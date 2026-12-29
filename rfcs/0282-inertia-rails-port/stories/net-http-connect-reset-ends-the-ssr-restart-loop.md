@@ -1,6 +1,6 @@
 ---
 title: "net-http-connect-reset-ends-the-ssr-restart-loop"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0282-inertia-rails-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trailmap-builds-without-a-scratch-tasks-database"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0136-trailmap"
 cluster: null

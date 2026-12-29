@@ -1,6 +1,6 @@
 ---
 title: "The dead-port gate passes the methods the Ruby runtime calls itself"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null

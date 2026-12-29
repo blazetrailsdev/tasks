@@ -1,7 +1,7 @@
 ---
 title: "raise-message-rows-left-on-the-mark-need-receipts"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12025
+claim: "2026-12-29T16:10:36Z"
+assignee: "raise-message-rows-left-on-the-mark-need-receipts"
 blocked-by: null
 closed-reason: null
 ---

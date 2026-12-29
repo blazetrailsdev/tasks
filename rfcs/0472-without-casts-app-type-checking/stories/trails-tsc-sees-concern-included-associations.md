@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types associations declared in a concern included hook"
-status: claimed
+status: ready
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-29T15:05:05Z"
-assignee: "abstract-class-receiver-for-class-macros-callbacks-and-reflection"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
