@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc resolves spread/computed skipTimeZoneConversionForAttributes lists"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12034
+claim: "2026-12-29T19:45:30Z"
+assignee: "trails-tsc-model-registry-by-class-identity"
 blocked-by: null
 closed-reason: null
 ---

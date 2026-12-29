@@ -1,6 +1,6 @@
 ---
 title: "File the stories that give every remaining package a type test"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests

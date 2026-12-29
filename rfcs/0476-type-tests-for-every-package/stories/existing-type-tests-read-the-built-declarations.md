@@ -1,6 +1,6 @@
 ---
 title: "The five existing type-test projects read the built declarations"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates

@@ -1,6 +1,6 @@
 ---
 title: "Packages whose declarations need Node's types declare @types/node"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates

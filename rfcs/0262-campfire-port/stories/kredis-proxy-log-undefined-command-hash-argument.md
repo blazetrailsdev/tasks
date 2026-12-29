@@ -1,6 +1,6 @@
 ---
 title: "Kredis proxy log prints a hash passed to an undefined redis command as keywords"
-status: ready
+status: claimed
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: 2
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T19:15:35Z"
+assignee: "chat-live-app-check-on-redis"
 blocked-by: null
 closed-reason: null
 ---

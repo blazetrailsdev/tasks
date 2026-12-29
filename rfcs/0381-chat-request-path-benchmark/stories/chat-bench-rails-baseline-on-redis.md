@@ -1,6 +1,6 @@
 ---
 title: "Chat bench: move the Rails baseline to Redis, and record new figures"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0381-chat-request-path-benchmark"
 cluster: baseline

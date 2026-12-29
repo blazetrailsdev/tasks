@@ -1,6 +1,6 @@
 ---
 title: "A type test that declares a model runs under trails-tsc"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
