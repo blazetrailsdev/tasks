@@ -1,6 +1,6 @@
 ---
 title: "A float column's value is a boxed Number at runtime but trails-tsc types it number"
-status: in-progress
+status: ready
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: trails#12011
-claim: "2026-12-29T04:15:59Z"
-assignee: "add-delivery-method-is-callable-on-a-subclass"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
