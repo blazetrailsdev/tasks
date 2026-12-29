@@ -5,7 +5,8 @@ updated: 2026-12-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
 packages: []
-deps: []
+deps:
+  - nokogiri-node-text-aliases-and-reader-pointer-guards
 deps-rfc: []
 est-loc: null
 priority: null
