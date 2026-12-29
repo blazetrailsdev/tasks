@@ -1,9 +1,9 @@
 ---
 rfc: "0453-omniauth-saml-via-npm"
 title: "@blazetrails/omniauth-saml: port the omniauth-saml strategy over npm @node-saml/node-saml, which stands in for ruby-saml's cryptography"
-status: draft
+status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - omniauth-saml
