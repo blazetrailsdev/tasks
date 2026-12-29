@@ -1,9 +1,9 @@
 ---
 rfc: "0452-omniauth-openid-connect-via-npm"
 title: "@blazetrails/omniauth-openid-connect: port the omniauth_openid_connect strategy over npm oauth4webapi and @blazetrails/jwt, which stand in for the openid_connect gem"
-status: draft
+status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - omniauth-openid-connect
