@@ -2,7 +2,7 @@
 title: "Turn on Dependabot alerts and security updates"
 status: blocked
 updated: 2026-12-22
-rfc: "0284-npm-dependency-upgrades"
+rfc: "0332-parity"
 cluster: automation
 packages: [scripts]
 deps: []

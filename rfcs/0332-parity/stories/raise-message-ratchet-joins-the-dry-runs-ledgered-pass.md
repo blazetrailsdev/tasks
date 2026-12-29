@@ -2,7 +2,7 @@
 title: "Run the raise-message and visibility ratchets in the bump dry run's ledgered pass and name their rows"
 status: draft
 updated: 2026-12-29
-rfc: "0284-npm-dependency-upgrades"
+rfc: "0332-parity"
 cluster: null
 packages: []
 deps: []

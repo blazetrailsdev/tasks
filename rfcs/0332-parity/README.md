@@ -27,6 +27,7 @@ clusters:
   - "arm-parity-tooling"
   - "lint"
   - "arms"
+  - "automation"
 ---
 
 # RFC 0332 — parity
