@@ -1,6 +1,6 @@
 ---
 title: "Test the bump dry run's refusal check in steps.ts"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0284-npm-dependency-upgrades"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12012
+claim: "2026-12-29T10:15:34Z"
+assignee: "bump-dry-run-refusal-check-is-tested"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "query-cast-attribute-reads-binary-string-as-byte-list"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12013
+claim: "2026-12-29T10:45:30Z"
+assignee: "query-cast-attribute-reads-binary-string-as-byte-list"
 blocked-by: null
 closed-reason: null
 ---

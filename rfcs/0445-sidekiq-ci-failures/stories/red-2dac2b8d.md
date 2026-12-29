@@ -1,7 +1,7 @@
 ---
 title: "Open the bump pull request failing on main @2dac2b8d"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0445-sidekiq-ci-failures"
 cluster: null
 packages: []
