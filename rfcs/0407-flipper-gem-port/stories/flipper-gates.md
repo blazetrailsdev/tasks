@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the gates, GateValues and FeatureCheckContext"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-29
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-expression", "flipper-types-and-actors"]
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12019
+claim: "2026-12-29T15:08:38Z"
+assignee: "flipper-gates"
 blocked-by: null
 closed-reason: null
 ---

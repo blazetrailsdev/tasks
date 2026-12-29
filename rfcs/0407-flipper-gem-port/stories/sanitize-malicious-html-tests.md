@@ -1,7 +1,7 @@
 ---
 title: "sanitize: port the malicious HTML tests"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-29
 rfc: "0407-flipper-gem-port"
 cluster: flipper-sanitize
 packages: ["sanitize"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 430
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T15:45:42Z"
+assignee: "sanitize-malicious-html-tests"
 blocked-by: null
 closed-reason: null
 ---

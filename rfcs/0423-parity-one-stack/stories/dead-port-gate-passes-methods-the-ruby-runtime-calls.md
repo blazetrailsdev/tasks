@@ -1,6 +1,6 @@
 ---
 title: "The dead-port gate passes the methods the Ruby runtime calls itself"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12020
+claim: "2026-12-29T15:58:43Z"
+assignee: "dead-port-gate-passes-methods-the-ruby-runtime-calls"
 blocked-by: null
 closed-reason: null
 ---

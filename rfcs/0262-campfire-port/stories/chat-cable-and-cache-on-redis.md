@@ -1,6 +1,6 @@
 ---
 title: "Chat: Action Cable and the cache on Redis, as upstream"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: campfire-app

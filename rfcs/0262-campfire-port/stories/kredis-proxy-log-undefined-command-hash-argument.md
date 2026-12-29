@@ -1,14 +1,14 @@
 ---
 title: "Kredis proxy log prints a hash passed to an undefined redis command as keywords"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 30
-priority: null
+priority: 2
 pr: null
 claim: null
 assignee: null

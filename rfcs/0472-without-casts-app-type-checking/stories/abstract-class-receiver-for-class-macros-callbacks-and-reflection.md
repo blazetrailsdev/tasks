@@ -1,6 +1,6 @@
 ---
 title: "abstract-class-receiver-for-class-macros-callbacks-and-reflection"
-status: draft
+status: claimed
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T15:05:05Z"
+assignee: "abstract-class-receiver-for-class-macros-callbacks-and-reflection"
 blocked-by: null
 closed-reason: null
 ---

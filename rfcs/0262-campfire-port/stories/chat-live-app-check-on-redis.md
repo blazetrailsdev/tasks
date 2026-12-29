@@ -1,6 +1,6 @@
 ---
 title: "chat-live-app-check-on-redis"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null
@@ -9,7 +9,7 @@ deps:
   - chat-cable-and-cache-on-redis
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null
