@@ -7,6 +7,7 @@ cluster: null
 packages: []
 deps:
   - trails-tsc-and-views-build-require-a-database
+  - bump-trailmap-to-the-release-with-trails-12023
 deps-rfc: []
 est-loc: null
 priority: null
