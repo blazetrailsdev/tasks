@@ -46,7 +46,7 @@ definitions.
 
 ## Acceptance criteria
 
-- [ ] `packages/aasm` exists, is published and parity-enrolled, and depends only on `@blazetrails/ruby-compat`.
+- [ ] `packages/aasm` exists, is published and parity-enrolled, and depends only on `@blazetrails/ruby-compat`, and on `@blazetrails/date` for the `Time.now` that `timestamps` writes (`base.rb:282`).
 - [ ] `compareApi` and `compareTests` are on, and `pnpm guards` is green.
 - [ ] The files in RFC § Non-goals are `PERMANENT` `unportedFiles` rows, each with its reason, and their specs are not counted as missing.
 - [ ] `may` is in `ALREADY_PREDICATE_PREFIXES`, and no other package's parity result changes.
