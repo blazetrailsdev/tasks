@@ -1,6 +1,6 @@
 ---
 title: "The double-cast count gate covers every package"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:44Z"
+assignee: "double-cast-count-covers-every-package"
 blocked-by: null
 closed-reason: null
 ---

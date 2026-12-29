@@ -1,6 +1,6 @@
 ---
 title: "A type test that declares a model runs under trails-tsc"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
@@ -9,9 +9,9 @@ deps: ["package-type-tests-read-the-built-declarations"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:37Z"
+assignee: "type-tests-with-a-model-run-under-trails-tsc"
 blocked-by: null
 closed-reason: null
 ---

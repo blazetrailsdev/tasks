@@ -1,9 +1,9 @@
 ---
 rfc: "0283-pagy-kaminari-port"
 title: "@blazetrails/kaminari and @blazetrails/pagy: port the two pagination gems"
-status: active
+status: closed
 created: 2026-12-08
-updated: 2026-12-26
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - kaminari

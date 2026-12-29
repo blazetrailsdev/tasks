@@ -1,6 +1,6 @@
 ---
 title: "raise-message-rows-left-on-the-mark-need-receipts"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0423-parity-one-stack"
 cluster: null

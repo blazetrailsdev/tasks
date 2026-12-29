@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types the members Active Record's own macros create"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:56Z"
+assignee: "active-record-macros-typed-by-trails-tsc"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Type tests run for any package, against its built declarations"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:31Z"
+assignee: "package-type-tests-read-the-built-declarations"
 blocked-by: null
 closed-reason: null
 ---

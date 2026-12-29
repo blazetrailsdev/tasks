@@ -1,6 +1,6 @@
 ---
 title: "Package README examples type-check in CI"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -9,9 +9,9 @@ deps: ["type-tests-with-a-model-run-under-trails-tsc"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:54Z"
+assignee: "package-readme-examples-type-check"
 blocked-by: null
 closed-reason: null
 ---

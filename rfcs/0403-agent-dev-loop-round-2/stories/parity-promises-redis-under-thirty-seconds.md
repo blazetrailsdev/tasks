@@ -1,6 +1,6 @@
 ---
 title: "parity-promises-redis-under-thirty-seconds"
-status: ready
+status: claimed
 updated: 2026-12-29
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T17:45:54Z"
+assignee: "parity-promises-redis-under-thirty-seconds"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "A package's count of members typed bare unknown cannot rise"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:47Z"
+assignee: "bare-unknown-count-per-package"
 blocked-by: null
 closed-reason: null
 ---

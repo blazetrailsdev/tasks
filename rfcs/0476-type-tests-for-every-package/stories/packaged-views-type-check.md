@@ -1,6 +1,6 @@
 ---
 title: "The views a package ships are type-checked when it builds"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:59Z"
+assignee: "packaged-views-type-check"
 blocked-by: null
 closed-reason: null
 ---

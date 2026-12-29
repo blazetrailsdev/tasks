@@ -1,6 +1,6 @@
 ---
 title: "Packages whose declarations need Node's types declare @types/node"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:51Z"
+assignee: "packages-declare-types-node"
 blocked-by: null
 closed-reason: null
 ---

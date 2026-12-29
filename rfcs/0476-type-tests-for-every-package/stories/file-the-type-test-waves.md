@@ -1,6 +1,6 @@
 ---
 title: "File the stories that give every remaining package a type test"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
@@ -9,9 +9,9 @@ deps: ["type-tests-for-pundit-kaminari-and-jwt", "guard-every-package-has-a-type
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:36:05Z"
+assignee: "file-the-type-test-waves"
 blocked-by: null
 closed-reason: null
 ---

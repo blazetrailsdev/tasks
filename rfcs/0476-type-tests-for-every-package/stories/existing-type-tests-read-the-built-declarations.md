@@ -1,6 +1,6 @@
 ---
 title: "The five existing type-test projects read the built declarations"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -9,9 +9,9 @@ deps: ["package-type-tests-read-the-built-declarations"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12030
+claim: "2026-12-29T17:35:34Z"
+assignee: "existing-type-tests-read-the-built-declarations"
 blocked-by: null
 closed-reason: null
 ---

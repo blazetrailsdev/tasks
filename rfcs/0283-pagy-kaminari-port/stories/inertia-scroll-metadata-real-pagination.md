@@ -1,7 +1,7 @@
 ---
 title: "Run inertia's ScrollMetadata adapters against the real Kaminari and Pagy"
-status: ready
-updated: 2026-12-26
+status: done
+updated: 2026-12-29
 rfc: "0283-pagy-kaminari-port"
 cluster: pg-integration
 packages: ["inertia", "kaminari", "pagy"]
@@ -9,9 +9,9 @@ deps: ["kaminari-activerecord", "pagy-offset"]
 deps-rfc: ["0282-inertia-rails-port"]
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11896
+claim: "2026-12-29T17:12:50Z"
+assignee: "inertia-scroll-metadata-real-pagination"
 blocked-by: null
 closed-reason: null
 ---

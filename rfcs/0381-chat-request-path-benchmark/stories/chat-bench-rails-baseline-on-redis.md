@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: move the Rails baseline to Redis, and record new figures"
-status: ready
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0381-chat-request-path-benchmark"
 cluster: baseline
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [chat-cable-and-cache-on-redis, chat-bench-harness-runs-redis]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12029
+claim: "2026-12-29T17:15:35Z"
+assignee: "chat-bench-rails-baseline-on-redis"
 blocked-by: null
 closed-reason: null
 ---
