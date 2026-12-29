@@ -1,6 +1,6 @@
 ---
 title: "The query cache key mixes up bind values that JSON writes alike"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null

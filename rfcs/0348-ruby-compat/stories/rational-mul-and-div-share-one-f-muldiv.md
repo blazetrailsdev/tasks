@@ -1,6 +1,6 @@
 ---
 title: "rational-mul-and-div-share-one-f-muldiv"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0348-ruby-compat"
 cluster: null

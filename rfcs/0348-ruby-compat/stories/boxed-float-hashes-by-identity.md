@@ -1,6 +1,6 @@
 ---
 title: "boxed-float-hashes-by-identity"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0348-ruby-compat"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "active_storage:install copies the compiled dist .js migration, not the .ts source"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["activestorage"]

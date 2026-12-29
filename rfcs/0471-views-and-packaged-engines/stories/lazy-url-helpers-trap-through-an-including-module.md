@@ -1,7 +1,7 @@
 ---
 title: "trailties: lazy url helpers reload routes for a class that includes them through another module"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["trailties", "ruby-compat"]

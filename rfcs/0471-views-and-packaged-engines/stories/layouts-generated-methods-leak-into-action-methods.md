@@ -1,7 +1,7 @@
 ---
 title: "Generated _layout/_layoutFromProc leak into action_methods once the _ filter is dropped"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["actionview"]

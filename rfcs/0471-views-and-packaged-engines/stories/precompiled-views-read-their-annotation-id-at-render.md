@@ -1,7 +1,7 @@
 ---
 title: "Precompiled views read their annotation id at render, not from the build machine"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["trails-tsc", "actionview"]

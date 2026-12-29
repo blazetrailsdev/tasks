@@ -1,7 +1,7 @@
 ---
 title: "A view stays stale when a request lands between its edit and its rebuild"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: ["actionview"]

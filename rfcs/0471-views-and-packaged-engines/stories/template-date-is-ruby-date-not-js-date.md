@@ -1,7 +1,7 @@
 ---
 title: "A template's Date is Ruby's Date from TopLevel, so new Date(iso) throws"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []

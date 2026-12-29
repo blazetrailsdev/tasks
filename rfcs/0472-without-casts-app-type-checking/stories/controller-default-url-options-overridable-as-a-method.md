@@ -1,6 +1,6 @@
 ---
 title: "controller-default-url-options-overridable-as-a-method"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

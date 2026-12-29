@@ -1,6 +1,6 @@
 ---
 title: "Node#text aliases Node's own content; blank? and attribute_nodes check the pointer"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null

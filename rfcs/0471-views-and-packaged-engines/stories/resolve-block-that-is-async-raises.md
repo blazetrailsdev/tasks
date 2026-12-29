@@ -1,6 +1,6 @@
 ---
 title: "Rule on what an async resolve block does"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0471-views-and-packaged-engines"
 cluster: null

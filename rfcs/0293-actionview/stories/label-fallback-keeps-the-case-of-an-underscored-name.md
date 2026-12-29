@@ -1,6 +1,6 @@
 ---
 title: "Pass a name that already has an underscore to humanize as written"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0293-actionview"
 cluster: null

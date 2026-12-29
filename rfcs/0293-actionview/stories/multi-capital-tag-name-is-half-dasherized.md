@@ -1,6 +1,6 @@
 ---
 title: "multi-capital-tag-name-is-half-dasherized"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0293-actionview"
 cluster: null

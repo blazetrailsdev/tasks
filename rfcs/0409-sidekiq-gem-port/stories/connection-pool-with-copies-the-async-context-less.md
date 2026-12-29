@@ -1,6 +1,6 @@
 ---
 title: "ConnectionPool#with makes fewer async context switches"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout

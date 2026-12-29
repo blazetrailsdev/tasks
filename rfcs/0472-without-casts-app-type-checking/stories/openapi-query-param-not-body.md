@@ -1,6 +1,6 @@
 ---
 title: "openapi-query-param-not-body"
-status: ready
+status: claimed
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T14:45:40Z"
+assignee: "editor-plugin-reports-a-promise-as-a-view-condition"
 blocked-by: null
 closed-reason: null
 ---
