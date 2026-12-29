@@ -5,7 +5,8 @@ updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - chat-cable-and-cache-on-redis
 deps-rfc: []
 est-loc: null
 priority: null
