@@ -1,13 +1,13 @@
 ---
-title: "thor-class-macros-type-check-in-a-subclass"
+title: "Thor's class macros type-check in a subclass"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
+cluster: package-type-tests
+packages: ["thor", "trailties", "activerecord-cli"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null

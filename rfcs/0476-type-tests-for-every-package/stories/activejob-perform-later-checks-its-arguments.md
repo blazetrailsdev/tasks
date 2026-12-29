@@ -1,13 +1,13 @@
 ---
-title: "activejob-perform-later-checks-its-arguments"
+title: "performLater and performNow check their arguments against perform"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: package-type-tests
+packages: ["activejob"]
+deps: ["guard-every-package-has-a-type-test"]
 deps-rfc: []
-est-loc: null
+est-loc: 80
 priority: null
 pr: null
 claim: null

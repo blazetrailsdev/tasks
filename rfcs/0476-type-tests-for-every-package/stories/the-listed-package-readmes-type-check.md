@@ -1,13 +1,14 @@
 ---
-title: "the-listed-package-readmes-type-check"
+title: "The READMEs still on the pending list type-check"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: gates
+packages:
+  ["activerecord", "activerecord-cli", "app-parity", "paper-trail", "pundit", "strong-migrations"]
+deps: ["package-readme-examples-type-check"]
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null

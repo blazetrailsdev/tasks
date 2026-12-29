@@ -1,13 +1,14 @@
 ---
-title: "type-tests-for-the-devise-extensions"
+title: "The Devise extensions have type tests"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: package-type-tests
+packages:
+  ["devise-i18n", "devise-invitable", "devise-passwordless", "devise-security", "devise-two-factor"]
+deps: ["gem-model-macros-registered-with-trails-tsc", "devise-model-modules-have-no-public-types"]
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null

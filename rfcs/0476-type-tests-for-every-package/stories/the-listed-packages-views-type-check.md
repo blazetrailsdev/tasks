@@ -1,13 +1,13 @@
 ---
-title: "the-listed-packages-views-type-check"
+title: "The packaged views still on the pending list type-check"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: type-checker-integration
+packages: ["trails-tsc"]
+deps: ["packaged-views-type-check", "trails-tsc-view-globals-typed-never"]
 deps-rfc: []
-est-loc: null
+est-loc: 400
 priority: null
 pr: null
 claim: null

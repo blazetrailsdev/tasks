@@ -1,13 +1,20 @@
 ---
-title: "type-tests-for-discard-and-the-state-machine-integrations"
+title: "discard and the state machine integrations have type tests"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: package-type-tests
+packages:
+  [
+    "discard",
+    "state-machines-activemodel",
+    "state-machines-activerecord",
+    "state-machines-audit-trail",
+    "state-machines-diagram",
+  ]
+deps: ["gem-model-macros-registered-with-trails-tsc"]
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null

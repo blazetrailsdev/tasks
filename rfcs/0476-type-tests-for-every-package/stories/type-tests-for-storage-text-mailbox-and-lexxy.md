@@ -1,13 +1,13 @@
 ---
-title: "type-tests-for-storage-text-mailbox-and-lexxy"
+title: "Active Storage, Action Text, Action Mailbox and lexxy have type tests"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: package-type-tests
+packages: ["activestorage", "actiontext", "actionmailbox", "lexxy"]
+deps: ["type-tests-with-a-model-run-under-trails-tsc"]
 deps-rfc: []
-est-loc: null
+est-loc: 250
 priority: null
 pr: null
 claim: null

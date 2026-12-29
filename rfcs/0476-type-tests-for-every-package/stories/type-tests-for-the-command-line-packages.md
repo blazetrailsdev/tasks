@@ -1,13 +1,13 @@
 ---
-title: "type-tests-for-the-command-line-packages"
+title: "The command-line packages have type tests"
 status: draft
 updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
-cluster: null
-packages: []
-deps: []
+cluster: package-type-tests
+packages: ["activerecord-cli", "ember-cli-trails", "omniauth-rails-csrf-protection"]
+deps: ["guard-every-package-has-a-type-test"]
 deps-rfc: []
-est-loc: null
+est-loc: 100
 priority: null
 pr: null
 claim: null

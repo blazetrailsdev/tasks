@@ -21,6 +21,25 @@ packages:
   - paper-trail
   - actiontext
   - activemodel
+  - thor
+  - activestorage
+  - actionmailbox
+  - lexxy
+  - devise-i18n
+  - devise-invitable
+  - devise-passwordless
+  - devise-security
+  - devise-two-factor
+  - discard
+  - state-machines-activemodel
+  - state-machines-activerecord
+  - state-machines-audit-trail
+  - state-machines-diagram
+  - ember-cli-trails
+  - omniauth-rails-csrf-protection
+  - app-parity
+  - strong-migrations
+  - activejob
 clusters:
   - gates
   - package-type-tests
@@ -150,11 +169,12 @@ A test that only shows valid code compiling does not meet the bar: `unknown` par
 1. **Gates.** `package-type-tests-read-the-built-declarations`, then `guard-every-package-has-a-type-test`. After the first of those, `existing-type-tests-read-the-built-declarations` and `type-tests-with-a-model-run-under-trails-tsc`. After the second of those two, `package-readme-examples-type-check`. In any order: `double-cast-count-covers-every-package`, `bare-unknown-count-per-package`, `packages-declare-types-node`.
    Independent of the gates: `active-record-macros-typed-by-trails-tsc` and `packaged-views-type-check`. `gem-model-macros-registered-with-trails-tsc` waits for the registration story in RFC 0385.
 2. **Pilot.** `type-tests-for-pundit-kaminari-and-jwt`. It settles the shape of a test and what one package costs, faults included.
-3. **Waves.** `file-the-type-test-waves` writes them after the pilot, from its measured cost, and the RFC stays open until they close. Suggested order, by how directly an app calls the package:
-   - `turbo`, `actioncable`, `activejob`, `actionmailer`, `activestorage`, `stimulus`, `jbuilder`, `activemodel`, `activesupport`
-   - `devise` and its extensions, `warden`, `omniauth` and its strategies
-   - gems an app adds for one feature: `flipper`, `pagy`, `paper-trail`, `discard`, `strong-migrations`, `state-machines` and its extensions
-   - the rest: drivers, parsers and Rack middleware
+3. **Waves.** trails#12030 covers 100 packages. Its cost was about 25 lines a package, faults included. The other 18 are each in one story, in this order:
+   - `type-tests-for-storage-text-mailbox-and-lexxy`
+   - `type-tests-for-the-devise-extensions` and `type-tests-for-discard-and-the-state-machine-integrations`, which wait for `gem-model-macros-registered-with-trails-tsc`
+   - `thor-class-macros-type-check-in-a-subclass`
+   - `type-tests-for-the-command-line-packages`
+4. **Lists.** The gates start with a list of packages that fail them. `the-listed-package-readmes-type-check` and `the-listed-packages-views-type-check` empty two. `activejob-perform-later-checks-its-arguments` is a loose type the waves found and did not fix.
 
 ## Verification
 
