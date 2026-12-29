@@ -166,3 +166,24 @@ RFC that follows `chat-bench-first-profile`, since no figure exists yet.
   `chat-request-path-cost` RFC, which also proposes chat's targets
 - 2026-12-28: chat's cable and cache move to Redis (RFC 0262), and the harness and
   the Rails baseline follow. Figures before the move are not comparable with those after
+- 2026-12-29: the Rails baseline runs on Redis and Solid Queue, as chat does (trails#12029).
+  Trails `ef36cfc038` beside it on one c7i.4xlarge boot, two rounds of each pass. The change of
+  backend is not the only one since 2026-12-22: the plain pass now sends 601 fixed requests at
+  2 users instead of 25 users for a set time, and both builds are newer. Compare the ratios, not
+  the absolute figures.
+
+  | metric                             | 2026-12-22, Solid Cable and Cache | 2026-12-29, Redis            |
+  | ---------------------------------- | --------------------------------- | ---------------------------- |
+  | web CPU per request, trails        | 143, 155 ms (169 ms at 2 users)   | 127, 126 ms                  |
+  | web CPU per request, Rails         | 79, 72 ms (79 ms at 2 users)      | 80, 80 ms                    |
+  | ratio                              | 1.97× (2.1× at 2 users)           | 1.58×                        |
+  | p95, trails against Rails          | 7.1, 7.1 s against 4.5, 3.8 s     | 633, 628 against 374, 372 ms |
+  | web CPU per delivery, trails       | 805, 788 µs                       | 820, 807 µs                  |
+  | web CPU per delivery, Rails        | 641, 614 µs                       | 668, 638 µs                  |
+  | ratio                              | 1.27×                             | 1.25×                        |
+  | delivery p95, trails against Rails | 156, 135 against 173, 171 ms      | 97, 94 against 74, 69 ms     |
+  | memory per socket, trails          | 195, 193 KB                       | 110, 118 KB                  |
+  | memory per socket, Rails           | 415, 450 KB                       | 300, 306 KB                  |
+
+  Trails delivered sooner than Rails on Solid Cable and delivers later on Redis. The A/A
+  calibrations on Redis, and the limits set from them, are in `scripts/bench/chat/README.md`
