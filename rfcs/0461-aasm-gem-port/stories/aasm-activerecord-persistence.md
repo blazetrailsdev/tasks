@@ -1,7 +1,7 @@
 ---
 title: "Active Record: initial state, saving and enums"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-activerecord
 packages: ["aasm"]
@@ -9,9 +9,9 @@ deps: ["aasm-overlapping-records"]
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12037
+claim: "2026-12-29T21:44:41Z"
+assignee: "aasm-activerecord-persistence"
 blocked-by: null
 closed-reason: null
 ---

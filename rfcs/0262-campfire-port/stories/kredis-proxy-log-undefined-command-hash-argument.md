@@ -1,6 +1,6 @@
 ---
 title: "Kredis proxy log prints a hash passed to an undefined redis command as keywords"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "number-parameters-accept-a-boxed-float"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

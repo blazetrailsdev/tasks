@@ -1,7 +1,7 @@
 ---
 title: "Records that fire at the same time do not share state"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-core
 packages: ["aasm"]
@@ -9,9 +9,9 @@ deps: ["aasm-dsl-and-instance"]
 deps-rfc: []
 est-loc: 220
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12037
+claim: "2026-12-29T21:44:42Z"
+assignee: "aasm-overlapping-records"
 blocked-by: null
 closed-reason: null
 ---

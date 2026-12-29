@@ -1,6 +1,6 @@
 ---
 title: "Hub and Stats connect through connectsTo, as the Rails twin does"
-status: claimed
+status: done
 updated: 2026-12-29
 rfc: "0136-trailmap"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["connects-to-is-synchronous-and-callable-from-a-class-body"]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trailmap#309
 claim: "2026-12-29T20:45:12Z"
 assignee: "hub-and-stats-connect-through-connects-to"
 blocked-by: null

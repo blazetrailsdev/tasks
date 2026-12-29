@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the percentage-of-actors specs and pin the buckets to Ruby"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-29
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-gates"]
 deps-rfc: []
 est-loc: 230
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12039
+claim: "2026-12-29T21:15:31Z"
+assignee: "flipper-memory-adapter"
 blocked-by: null
 closed-reason: null
 ---

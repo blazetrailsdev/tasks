@@ -1,6 +1,6 @@
 ---
 title: "editor-plugin-reports-a-promise-as-a-view-condition"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

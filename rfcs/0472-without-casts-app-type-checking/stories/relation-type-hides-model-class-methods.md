@@ -1,6 +1,6 @@
 ---
 title: "Relation<T> does not type the model's class methods that the runtime delegates"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

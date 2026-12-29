@@ -1,7 +1,7 @@
 ---
 title: "Guard specs and the complex examples"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-core-specs
 packages: ["aasm"]
@@ -9,9 +9,9 @@ deps: ["aasm-dsl-and-instance"]
 deps-rfc: []
 est-loc: 770
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12037
+claim: "2026-12-29T21:44:42Z"
+assignee: "aasm-guard-and-complex-specs"
 blocked-by: null
 closed-reason: null
 ---

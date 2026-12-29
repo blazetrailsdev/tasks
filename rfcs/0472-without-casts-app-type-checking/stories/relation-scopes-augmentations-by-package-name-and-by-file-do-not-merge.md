@@ -1,6 +1,6 @@
 ---
 title: "RelationScopes augmentations by package name and by file do not merge"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

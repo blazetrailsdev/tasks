@@ -1,6 +1,6 @@
 ---
 title: "Generated OpenAPI oneOf repeats identical branches, so every body of that shape drifts"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

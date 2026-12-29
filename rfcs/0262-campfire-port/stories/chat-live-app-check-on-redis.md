@@ -1,6 +1,6 @@
 ---
 title: "chat-live-app-check-on-redis"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: null

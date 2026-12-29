@@ -1,7 +1,7 @@
 ---
 title: "Vitest matchers and test assertions"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-tools
 packages: ["aasm"]
@@ -9,9 +9,9 @@ deps: ["aasm-dsl-and-instance"]
 deps-rfc: []
 est-loc: 340
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12037
+claim: "2026-12-29T21:44:42Z"
+assignee: "aasm-test-helpers"
 blocked-by: null
 closed-reason: null
 ---

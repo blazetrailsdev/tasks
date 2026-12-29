@@ -1,6 +1,6 @@
 ---
 title: "trailmap-builds-without-a-scratch-tasks-database"
-status: claimed
+status: blocked
 updated: 2026-12-29
 rfc: "0136-trailmap"
 cluster: null
@@ -14,7 +14,7 @@ priority: null
 pr: null
 claim: "2026-12-29T20:45:12Z"
 assignee: "hub-and-stats-connect-through-connects-to"
-blocked-by: null
+blocked-by: "Needs a published @blazetrails release with trails#12023, which merged after 0.1.0-alpha0.20 (the newest on npm), and the trailmap bump to it: bump-trailmap-to-the-release-with-trails-12023. On alpha0.19 the production views build still fails without TASKS_DATABASE."
 closed-reason: null
 ---
 

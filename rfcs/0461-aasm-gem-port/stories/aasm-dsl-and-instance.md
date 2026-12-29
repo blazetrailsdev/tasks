@@ -1,7 +1,7 @@
 ---
 title: "The aasm block, the generated methods and firing an event"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-core
 packages: ["aasm"]
@@ -9,9 +9,9 @@ deps: ["aasm-machine"]
 deps-rfc: []
 est-loc: 830
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12037
+claim: "2026-12-29T21:44:41Z"
+assignee: "aasm-dsl-and-instance"
 blocked-by: null
 closed-reason: null
 ---

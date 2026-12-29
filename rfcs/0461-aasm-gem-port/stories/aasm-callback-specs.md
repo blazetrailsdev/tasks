@@ -1,7 +1,7 @@
 ---
 title: "Callback order specs"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-core-specs
 packages: ["aasm"]
@@ -9,9 +9,9 @@ deps: ["aasm-event-specs"]
 deps-rfc: []
 est-loc: 750
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12037
+claim: "2026-12-29T21:44:41Z"
+assignee: "aasm-callback-specs"
 blocked-by: null
 closed-reason: null
 ---
