@@ -1,6 +1,6 @@
 ---
 title: "editor-plugin-reports-a-promise-as-a-view-condition"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12011
 claim: "2026-12-29T04:15:59Z"
 assignee: "add-delivery-method-is-callable-on-a-subclass"
 blocked-by: null

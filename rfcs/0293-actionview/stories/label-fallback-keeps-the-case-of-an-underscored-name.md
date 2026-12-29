@@ -1,6 +1,6 @@
 ---
 title: "Pass a name that already has an underscore to humanize as written"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0293-actionview"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-29T05:45:58Z"
+assignee: "label-fallback-keeps-the-case-of-an-underscored-name"
 blocked-by: null
 closed-reason: null
 ---

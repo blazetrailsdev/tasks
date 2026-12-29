@@ -1,6 +1,6 @@
 ---
 title: "Copy a view's render state when it is dup'ed"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0293-actionview"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#11999
+claim: "2026-12-29T05:45:56Z"
+assignee: "a-dup-of-a-view-copies-its-render-state"
 blocked-by: null
 closed-reason: null
 ---
