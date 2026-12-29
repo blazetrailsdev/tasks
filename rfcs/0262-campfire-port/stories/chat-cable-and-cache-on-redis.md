@@ -44,3 +44,5 @@ Upstream's `test` environment uses the test adapter, and chat's system tests run
 
 - `kredis` is not part of this: upstream v1.5.13 lists it and never calls it, and chat already does the same.
 - A bug in either Redis adapter is filed against its package and fixed there.
+- `:redis_cache_store` needs `import "@blazetrails/activesupport/cache/redis-cache-store"` in the environment file, as in `examples/electron-writebook/config/environments/production.ts:4`. Without it `retrieveStoreClass` (`packages/activesupport/lib/cache.ts`) raises. A cable pass of the bench ran on Redis with it (trails#12008).
+- `scripts/bench/chat/run.sh` reads the adapter from `config/cable.ts` and the store from `config/environments/{performance,production}.ts`, and uses `config/redis.conf` once chat has one. The first release after the switch is reported and not gated, because the two sides' backends differ.
