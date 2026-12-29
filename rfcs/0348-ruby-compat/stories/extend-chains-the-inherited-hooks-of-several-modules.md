@@ -20,7 +20,7 @@ closed-reason: null
 
 `extend` (`packages/ruby-compat/lib/include.ts:2332-2339`) copies a module's `[inherited]` hook to the class only when the class has none. A second module's hook is dropped, and a hook has no `super` to call: `rbCallSuper` finds slots by string key.
 
-In Ruby both run. `Kaminari::ActiveRecordExtension::ClassMethods#inherited` (`vendor/kaminari/v1.3.3/kaminari-activerecord/lib/kaminari/activerecord/active_record_extension.rb:11-14`) calls `super` first, then includes its model extension. The port (`packages/kaminari/lib/activerecord/active-record-extension.ts`, `[inherited]`) leaves the `super` out. Nothing in the repo clashes today: kaminari's is the only `[inherited]` that arrives through `extend`.
+In Ruby both run. `Kaminari::ActiveRecordExtension::ClassMethods#inherited` (`vendor/kaminari/v1.3.3/kaminari-activerecord/lib/kaminari/activerecord/active_record_extension.rb:11-14`) calls `super` first, then includes its model extension. The port (`packages/kaminari/lib/activerecord/active-record-extension.ts`, `[inherited]`) leaves the `super` out. `@blazetrails/aasm`'s `ClassMethods[inherited]` (`packages/aasm/lib/aasm.ts`, from `vendor/aasm/v6.0.0/lib/aasm/aasm.rb:21`) also arrives through `extend`, and does call `rbCallSuper`. With both on one class only one hook runs; aasm then clones a subclass's machine when it is first asked for.
 
 ## Acceptance criteria
 
