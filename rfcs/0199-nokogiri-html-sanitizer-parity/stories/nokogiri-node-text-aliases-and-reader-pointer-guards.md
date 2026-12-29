@@ -1,6 +1,6 @@
 ---
 title: "Node#text aliases Node's own content; blank? and attribute_nodes check the pointer"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0199-nokogiri-html-sanitizer-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12016
+claim: "2026-12-29T12:45:30Z"
+assignee: "nokogiri-node-text-aliases-and-reader-pointer-guards"
 blocked-by: null
 closed-reason: null
 ---

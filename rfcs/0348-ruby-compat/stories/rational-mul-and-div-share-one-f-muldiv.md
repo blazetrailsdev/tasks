@@ -1,6 +1,6 @@
 ---
 title: "rational-mul-and-div-share-one-f-muldiv"
-status: draft
+status: in-progress
 updated: 2026-12-29
 rfc: "0348-ruby-compat"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12014
+claim: "2026-12-29T12:14:03Z"
+assignee: "rational-mul-and-div-share-one-f-muldiv"
 blocked-by: null
 closed-reason: null
 ---

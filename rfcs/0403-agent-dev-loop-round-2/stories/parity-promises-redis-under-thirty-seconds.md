@@ -1,6 +1,6 @@
 ---
 title: "parity-promises-redis-under-thirty-seconds"
-status: draft
+status: ready
 updated: 2026-12-29
 rfc: "0403-agent-dev-loop-round-2"
 cluster: null

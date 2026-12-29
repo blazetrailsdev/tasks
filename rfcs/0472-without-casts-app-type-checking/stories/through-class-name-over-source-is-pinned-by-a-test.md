@@ -1,6 +1,6 @@
 ---
 title: "through-class-name-over-source-is-pinned-by-a-test"
-status: draft
+status: closed
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Shipped in trails#12011: the className test row and the template cleanup. The route-types note is covered by run-twitter-clone-typecheck-in-ci, which replaces the script with a full trails build."
 ---
 
 ## Context
