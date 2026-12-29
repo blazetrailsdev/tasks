@@ -25,11 +25,11 @@ closed-reason: null
 
 The comment in hub.ts gives the reason: `connectsTo` raised `AdapterNotSpecified` because only the `trails db` commands registered `Base.configurations`. On trails main that is no longer true. `packages/trailties/src/trailties/active-record.ts:248-256` (`active_record.initialize_database`) sets `Base.configurations(await databaseConfiguration())` at boot, as Rails' `activerecord/lib/active_record/railtie.rb:256-262` does.
 
-The remaining blocker is framework-side and already filed: `connectsTo` is async in trails, so a class body cannot call it (`connects-to-is-synchronous-and-callable-from-a-class-body`, 0296).
+`connectsTo` stays async in trails, so a class body cannot call it. `connects-to-is-synchronous-and-callable-from-a-class-body` asked for a synchronous one and was closed `PERMANENT:` on 2026-12-29: an adapter file is loaded by an awaited step (trails `packages/activerecord/CLAUDE.md`). The spelling is `await Hub.connectsTo(...)` after the class body.
 
 ## Acceptance criteria
 
-- After re-vendoring a trails that has both fixes, Hub and Stats declare `connectsTo` in their class bodies, as the twin does.
+- `hub.ts` and `stats.ts` each `await` `connectsTo` right after the class body, with the twin's `database` arguments. No promise is left unawaited.
 - The hand-written establishConnection initializers for hub and stats are deleted.
 - The hub.ts / stats.ts comments describing the workaround are removed.
 - The pages that read hub and stats data still render. Include screenshots per CLAUDE.md.
