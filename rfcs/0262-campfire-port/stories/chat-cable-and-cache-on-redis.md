@@ -38,7 +38,7 @@ Upstream's `test` environment uses the test adapter, and chat's system tests run
 - [ ] The check runs in the `chat-system-tests` CI job, which has Playwright and gains the Redis service `chat-tests` already has. With Redis unreachable the check fails; it never skips in CI
 - [ ] In the same check, a broadcast from a job in `worker` reaches a browser connected to `web`
 - [ ] After the deploy, the live app passes the same check in two browsers, and users, messages and uploads are intact. Only then are the unused cable and cache database files removed from its storage, never the primary or queue ones
-- [ ] `examples/chat/README.md` says Redis is required, and its load test, benchmark and Dokku sections are updated
+- [ ] `examples/chat/README.md` says Redis is required, and its load test and benchmark sections are updated. It does not mention Dokku (operator, 2026-12-28)
 
 ## Notes
 

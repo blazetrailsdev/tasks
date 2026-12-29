@@ -27,7 +27,7 @@ The Dokku app `chat` is live at `chat.deanoftech.com` with a `web` and a `worker
 - [ ] The official `dokku-redis` plugin is installed, and a service `chat-redis` is created and linked to `chat`, which sets `REDIS_URL`
 - [ ] Both the `web` and `worker` containers can reach the service; it is not exposed outside the host
 - [ ] The app still serves `/up` and a message still reaches a second session after the link restarts it (it is still on Solid Cable at this point)
-- [ ] `examples/chat/README.md` gains a Dokku section (it has none today): how the app is deployed, its `web` and `worker` processes, its storage mount and config variable names, and the commands that create and link `chat-redis`. It holds no secret values, and `REDIS_URL` is not printed in logs or the PR
+- [ ] `examples/chat/README.md` does not mention Dokku (operator, 2026-12-16 and again 2026-12-28: the host is the operator's own system and not part of trails). `REDIS_URL` is not printed in logs or the PR
 
 ## Notes
 
