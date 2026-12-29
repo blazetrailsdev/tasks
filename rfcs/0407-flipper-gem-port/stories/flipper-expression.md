@@ -1,6 +1,6 @@
 ---
 title: "flipper: port Expression, Constant and the builder"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12001
 claim: "2026-12-29T00:45:28Z"
 assignee: "flipper-expression"
 blocked-by: null

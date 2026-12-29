@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: a setup page for omniauth-saml, once RFC 0453 lands"
-status: ready
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["omniauth-saml"]
@@ -9,9 +9,9 @@ deps: ["devise-gallery-github-setup-page", "omniauth-saml-single-logout"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12006
+claim: "2026-12-29T01:45:46Z"
+assignee: "devise-gallery-saml-setup-page"
 blocked-by: null
 closed-reason: null
 ---

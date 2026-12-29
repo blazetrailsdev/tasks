@@ -1,7 +1,7 @@
 ---
 title: "ConnectionPool#with makes fewer async context switches"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
 packages: ["connection-pool", "ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12004
+claim: "2026-12-29T01:11:46Z"
+assignee: "connection-pool-with-copies-the-async-context-less"
 blocked-by: null
 closed-reason: null
 ---

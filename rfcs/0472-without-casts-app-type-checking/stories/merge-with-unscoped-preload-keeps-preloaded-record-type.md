@@ -1,7 +1,7 @@
 ---
 title: "Relation#merge with a relation that unscopes the preload still types records Preloaded"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["activerecord"]

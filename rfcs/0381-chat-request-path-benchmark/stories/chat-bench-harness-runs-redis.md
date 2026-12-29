@@ -1,7 +1,7 @@
 ---
 title: "Chat bench: run Redis beside the app, and measure either cable backend"
-status: ready
-updated: 2026-12-28
+status: claimed
+updated: 2026-12-29
 rfc: "0381-chat-request-path-benchmark"
 cluster: workload
 packages: [scripts, examples]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-29T01:16:12Z"
+assignee: "chat-bench-harness-runs-redis"
 blocked-by: null
 closed-reason: null
 ---

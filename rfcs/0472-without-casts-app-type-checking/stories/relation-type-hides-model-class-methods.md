@@ -1,7 +1,7 @@
 ---
 title: "Relation<T> does not type the model's class methods that the runtime delegates"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["activerecord"]

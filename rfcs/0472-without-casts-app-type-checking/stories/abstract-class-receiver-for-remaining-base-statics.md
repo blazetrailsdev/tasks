@@ -1,7 +1,7 @@
 ---
 title: "abstract-class-receiver-for-remaining-base-statics"
-status: draft
-updated: 2026-11-12
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["activerecord"]

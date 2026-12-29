@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc: a template local named like a global (global) types as globalThis"
-status: draft
-updated: 2026-11-17
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["trails-tsc"]

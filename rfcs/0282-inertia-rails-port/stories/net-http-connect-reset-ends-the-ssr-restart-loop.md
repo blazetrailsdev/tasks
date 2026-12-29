@@ -1,6 +1,6 @@
 ---
 title: "net-http-connect-reset-ends-the-ssr-restart-loop"
-status: claimed
+status: in-progress
 updated: 2026-12-29
 rfc: "0282-inertia-rails-port"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12002
 claim: "2026-12-29T00:45:44Z"
 assignee: "inertia-generated-app-passes-its-check-script"
 blocked-by: null

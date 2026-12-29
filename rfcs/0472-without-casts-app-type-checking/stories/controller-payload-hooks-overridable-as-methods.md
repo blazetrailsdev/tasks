@@ -1,7 +1,7 @@
 ---
 title: "actionpack: a controller cannot override appendInfoToPayload or cleanupViewRuntime with a method"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []

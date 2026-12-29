@@ -1,7 +1,7 @@
 ---
 title: "includes / preload / eagerLoad type nested preload specs as Preloaded"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["activerecord"]

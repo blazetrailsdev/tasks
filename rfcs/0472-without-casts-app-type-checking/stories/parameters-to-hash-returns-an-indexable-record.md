@@ -1,7 +1,7 @@
 ---
 title: "Parameters#toHash returns a type you can index without a cast"
-status: draft
-updated: 2026-11-17
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["actionpack"]

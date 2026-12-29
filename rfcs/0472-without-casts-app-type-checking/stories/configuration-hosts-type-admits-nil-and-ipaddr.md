@@ -1,7 +1,7 @@
 ---
 title: "Configuration#hosts type admits nil and IPAddr as Rails does"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["trailties"]

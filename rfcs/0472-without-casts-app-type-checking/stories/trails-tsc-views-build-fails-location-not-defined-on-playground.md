@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc-views build fails with 'location is not defined' on the bookshelf playground app"
-status: draft
-updated: 2026-12-06
+status: ready
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["trails-tsc"]

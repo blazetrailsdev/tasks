@@ -1,7 +1,7 @@
 ---
 title: "sidekiqload's progress line prints the time, not [object Object]"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
 packages: ["sidekiq"]
