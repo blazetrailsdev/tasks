@@ -5,7 +5,8 @@ updated: 2026-12-29
 rfc: "0136-trailmap"
 cluster: null
 packages: []
-deps: []
+deps:
+  - trails-tsc-and-views-build-require-a-database
 deps-rfc: []
 est-loc: null
 priority: null
