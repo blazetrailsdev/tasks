@@ -2,7 +2,7 @@
 title: "File the stories that give every remaining package a type test"
 status: draft
 updated: 2026-12-28
-rfc: "0000-type-tests-for-every-package"
+rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
 packages: ["scripts"]
 deps: ["type-tests-for-pundit-kaminari-and-jwt", "guard-every-package-has-a-type-test"]

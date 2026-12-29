@@ -2,7 +2,7 @@
 title: "Package README examples type-check in CI"
 status: draft
 updated: 2026-12-28
-rfc: "0000-type-tests-for-every-package"
+rfc: "0476-type-tests-for-every-package"
 cluster: gates
 packages: ["scripts"]
 deps: ["type-tests-with-a-model-run-under-trails-tsc"]

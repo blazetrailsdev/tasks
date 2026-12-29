@@ -1,5 +1,5 @@
 ---
-rfc: "0000-type-tests-for-every-package"
+rfc: "0476-type-tests-for-every-package"
 title: "Every package's types meet a quality bar, held by a type test"
 status: draft
 created: 2026-12-28
@@ -34,9 +34,7 @@ related-rfcs:
 priority: 5
 ---
 
-<!-- Unnumbered until merge: `scripts/finalize-rfc.mjs` swaps 0000 for the assigned number at merge. -->
-
-# RFC — Every package's types meet a quality bar, held by a type test
+# RFC 0476 — Every package's types meet a quality bar, held by a type test
 
 ## Summary
 

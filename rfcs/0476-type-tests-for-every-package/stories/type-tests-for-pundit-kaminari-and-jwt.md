@@ -2,7 +2,7 @@
 title: "Type tests for pundit, kaminari and jwt"
 status: draft
 updated: 2026-12-28
-rfc: "0000-type-tests-for-every-package"
+rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
 packages: ["pundit", "kaminari", "jwt"]
 deps: ["package-type-tests-read-the-built-declarations"]

@@ -2,7 +2,7 @@
 title: "The five existing type-test projects read the built declarations"
 status: draft
 updated: 2026-12-28
-rfc: "0000-type-tests-for-every-package"
+rfc: "0476-type-tests-for-every-package"
 cluster: gates
 packages: ["activerecord", "actionpack", "actionview", "rack", "trailties"]
 deps: ["package-type-tests-read-the-built-declarations"]

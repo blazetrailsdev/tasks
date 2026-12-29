@@ -2,7 +2,7 @@
 title: "A type test that declares a model runs under trails-tsc"
 status: draft
 updated: 2026-12-28
-rfc: "0000-type-tests-for-every-package"
+rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
 packages: ["scripts", "activerecord", "activerecord-cli", "trailties"]
 deps: ["package-type-tests-read-the-built-declarations"]
