@@ -23,8 +23,9 @@ calculations, scoping readers, schema readers and part of connection handling an
 receiver (`packages/activerecord/lib/base.ts`). The class macros, some connection helpers and the
 helpers under them did not fit in that PR's 1000 LOC. They still type their receiver as `this: typeof Base` or `T extends typeof Base`, so
 inside `abstract class ApplicationRecord extends Base { static { … } }` these calls are rejected.
-The list groups what is left; this command, run at the root of trails, finds every site, the statics
-that stay concrete included:
+The list groups what is left; this command, run at the root of trails, finds every receiver, the
+statics that stay concrete included. It misses a helper that takes the class as a parameter, such as
+`stiName(modelClass)`:
 
 ```bash
 grep -rnE 'this: typeof Base|(T|K) extends typeof Base' packages/activerecord/lib
