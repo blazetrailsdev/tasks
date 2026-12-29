@@ -21,9 +21,9 @@ closed-reason: null
 ## Context
 
 `rb_xml_node_content` (`vendor/nokogiri/v1.19.7/ext/nokogiri/xml_node.c:767-781`)
-returns `Qnil` when `xmlNodeGetContent` returns NULL, as it does for a DTD.
+returns `Qnil` when `xmlNodeGetContent` returns NULL, as it does for an `ElementDecl`.
 `packages/nokogiri/lib/xml/node.ts:672` returns `""` there and is typed `string`,
-so `DTD#content` is `""` where Nokogiri gives `nil`. Found in the review of
+so `ElementDecl#content` is `""` where Nokogiri gives `nil`. Found in the review of
 trails#12009, which made `content` read through `pointerId`.
 
 NULL is lost in the wrapper: `moveUtf8ToString` in upstream libxml2-wasm's
@@ -49,7 +49,7 @@ It also makes both `@ts-expect-error TS2416` tags on `EntityDecl#content`
 ## Acceptance criteria
 
 - [ ] `Node#content` returns `null` when `xmlNodeGetContent` returns NULL, and
-      `DTD#content` is `null`. A test covers it and fails on the old code.
+      `ElementDecl#content` is `null`. A test covers it and fails on the old code.
 - [ ] `content`, `innerText` and `text` are typed `string | null` on `Node`.
 - [ ] Each caller handles `null` as its Ruby counterpart handles `nil`, not
       with a blanket `?? ""`.
