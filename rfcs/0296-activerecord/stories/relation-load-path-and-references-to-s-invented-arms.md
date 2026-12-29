@@ -1,6 +1,6 @@
 ---
 title: "activerecord: loadAsync, load, execQueries and reset carry arms Rails does not have"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-10-09T22:39:42Z"
 assignee: "relation-load-path-and-references-to-s-invented-arms"
-blocked-by: "Ruled by the operator 2026-12-28: loadAsync stays synchronous and FutureResult stays thenable, so the in-flight load handle and the reset token are permanent. Work left: ratify them in packages/activerecord/CLAUDE.md, in the section on Relation being evaluated by an async query, and receipt the arms of loadAsync, load, execQueries and reset PERMANENT. Closes with that change."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. loadAsync stays synchronous and FutureResult stays thenable, so the in-flight load handle, the reset token and the promise in _futureResult are permanent. Recorded in packages/activerecord/CLAUDE.md, 'Relation is evaluated by an async query'. The arms left in the report are owned by relation-load-serialized-and-prerequisite-arms-have-no-rails-counterpart. Merged in trails#11996."
 ---
 
 ## Context

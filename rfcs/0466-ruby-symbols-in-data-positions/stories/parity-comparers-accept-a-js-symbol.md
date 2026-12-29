@@ -1,6 +1,6 @@
 ---
 title: 'Parity comparers read Symbol.for("name") as the Ruby Symbol :name'
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: rule-and-tooling
@@ -9,7 +9,7 @@ deps: ["data-symbol-rule-in-claude-md"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#12000
 claim: "2026-12-28T16:04:56Z"
 assignee: "parity-comparers-accept-a-js-symbol"
 blocked-by: null

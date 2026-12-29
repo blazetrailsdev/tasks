@@ -1,6 +1,6 @@
 ---
 title: "SyntaxErrorInTemplate answers an empty 500 instead of the DebugExceptions page"
-status: in-progress
+status: closed
 updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11999
 claim: "2026-12-28T22:26:27Z"
 assignee: "syntax-error-in-template-answers-empty-500"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: does not reproduce on main. With the workaround removed from examples/browser-sqlite, a view with a syntax error renders the debug page, not an empty 500. trails#11999 breaks a view two ways in that example's smoke and checks for the page."
 ---
 
 ## Context

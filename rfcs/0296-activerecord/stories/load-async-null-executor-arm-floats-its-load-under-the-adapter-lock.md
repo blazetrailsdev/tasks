@@ -1,6 +1,6 @@
 ---
 title: "activerecord: loadAsync's null-executor arm floats its load under the adapter lock"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-10-10T17:09:39Z"
 assignee: "load-async-null-executor-arm-floats-its-load-under-the-adapter-lock"
-blocked-by: "Ruled by the operator 2026-12-28: loadAsync stays synchronous and FutureResult stays thenable, so the load started under the adapter lock is permanent. Work left: ratify it in packages/activerecord/CLAUDE.md and turn the two receipts on loadAsync PERMANENT. Closes with relation-load-path-and-references-to-s-invented-arms."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. loadAsync stays synchronous, so its load starts under the adapter lock and is not awaited. Recorded in packages/activerecord/CLAUDE.md, 'Relation is evaluated by an async query'. The window in which loaded? reads false is not ruled on and stays open in load-async-leaves-loaded-false-while-the-adapter-lock-is-held. Merged in trails#11996."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "Playground smoke's greeting wait allows for two boots"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0270-browser-app-images"
 cluster: null

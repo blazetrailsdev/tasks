@@ -1,6 +1,6 @@
 ---
 title: "Engine calledFrom is undefined where import.meta.dirname is (browser, bundles)"
-status: in-progress
+status: blocked
 updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11999
 claim: "2026-12-28T22:26:26Z"
 assignee: "engine-called-from-undefined-without-import-meta-dirname"
-blocked-by: null
+blocked-by: "Operator decision: engines now register with import.meta.url (trails#11999), but the browser smoke cannot pass without the importMetaPaths plugin, because in a bundle import.meta.url is the chunk's URL and no longer names the package. Options: (a) keep a build-time plugin and drop that criterion; (b) name another build-time source for the path."
 closed-reason: null
 ---
 

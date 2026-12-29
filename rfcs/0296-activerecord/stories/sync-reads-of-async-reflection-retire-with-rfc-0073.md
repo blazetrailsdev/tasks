@@ -1,7 +1,7 @@
 ---
 title: "sync-reads-of-async-reflection-retire-with-rfc-0073"
-status: blocked
-updated: 2026-10-07
+status: closed
+updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
 packages: [activerecord]
@@ -17,8 +17,8 @@ priority: null
 pr: null
 claim: "2026-09-04T17:20:47Z"
 assignee: "sync-reads-of-async-reflection-retire-with-rfc-0073"
-blocked-by: "Narrowed 2026-10-07 (trails#8651): only acquireConnectionSync (connection-pool.ts:779) still cites this story. The other six citations left it, all still CONVERGEABLE - nothing was ratified. withConnectionSync -> with-connection-sync-is-a-lease-no-claude-md-section-ratifies; the four relation-layer with_connection sites (loadAsync, execMainQuery, applyJoinDependency, arel) -> relation-layer-with-connection-receipts-are-not-the-tosql-sites; internalSchemaCache -> internal-schema-cache-is-the-sync-twin-of-schema-reflection-cache (all RFC 0180). internalSchemaCache was briefly promoted to PERMANENT in trails#8651 and REVERTED in the same PR: Rails has a counterpart, the private SchemaReflection#cache(pool) (schema_cache.rb:106-108), already ported async at schema-cache.ts:177-181, so the getter is its sync twin with Rails' load_cache(pool) arm dropped - an omitted query, not a warm-memo peek, which CLAUDE.md section 'Schema reflection peeks at a warm cache' does not ratify. Remaining blocker unchanged: connection-leasing-queue-internal-poll-carries-a-promise-arm -> sync-acquire-cannot-complete-reap-before-retry."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. Synchronous leases stay, so acquireConnectionSync, the last site citing this story, is permanent. Recorded in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache', under 'Synchronous leases'. Merged in trails#11996."
 ---
 
 ## Context

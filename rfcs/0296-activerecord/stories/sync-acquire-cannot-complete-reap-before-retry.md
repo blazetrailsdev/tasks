@@ -1,6 +1,6 @@
 ---
 title: "acquireConnectionSync fires reap() fire-and-forget and cannot await its checkin/remove tail"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-09-23T20:53:28Z"
 assignee: "connection-leasing-queue-internal-poll-carries-a-promise-arm"
-blocked-by: "Ruled by the operator 2026-12-28: synchronous leases stay, so acquireConnectionSync is permanent. Closes PERMANENT once with-connection-sync-is-a-lease-no-claude-md-section-ratifies lands the CLAUDE.md section and receipts."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. Synchronous leases stay, so acquireConnectionSync cannot wait for reap. Recorded in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache', under 'Synchronous leases'. Merged in trails#11996."
 ---
 
 ## Context

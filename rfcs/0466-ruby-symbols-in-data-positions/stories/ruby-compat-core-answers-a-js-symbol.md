@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: inspect, to_s, class and equality answer a JS symbol as a Ruby Symbol"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: ruby-compat-core
@@ -9,7 +9,7 @@ deps: ["data-symbol-rule-in-claude-md"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#12000
 claim: "2026-12-28T16:04:44Z"
 assignee: "ruby-compat-core-answers-a-js-symbol"
 blocked-by: null

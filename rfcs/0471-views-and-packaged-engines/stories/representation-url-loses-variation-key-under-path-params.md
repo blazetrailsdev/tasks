@@ -1,6 +1,6 @@
 ---
 title: "Representation URL loses variation key under request path params"
-status: in-progress
+status: closed
 updated: 2026-12-28
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#11999
 claim: "2026-12-28T22:26:27Z"
 assignee: "representation-url-loses-variation-key-under-path-params"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: does not reproduce on main. The routing test for a route helper with every positional argument under path params passes with and without trails#11999. The null-positional arm in handlePositionalArgs is the operator ruling of 2026-10-14 in packages/actionpack/CLAUDE.md."
 ---
 
 ## Context

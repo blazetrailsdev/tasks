@@ -1,6 +1,6 @@
 ---
 title: "Playground keeps the newest edit when two in-flight writes to one file fail"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0270-browser-app-images"
 cluster: null

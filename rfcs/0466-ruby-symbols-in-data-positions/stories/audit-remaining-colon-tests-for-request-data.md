@@ -1,6 +1,6 @@
 ---
 title: "Audit the remaining colon tests for values a request can reach"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: close
@@ -9,7 +9,7 @@ deps: ["data-symbol-rule-in-claude-md"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#12000
 claim: "2026-12-28T16:07:25Z"
 assignee: "audit-remaining-colon-tests-for-request-data"
 blocked-by: null

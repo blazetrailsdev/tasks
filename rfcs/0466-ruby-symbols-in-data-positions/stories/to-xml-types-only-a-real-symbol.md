@@ -1,6 +1,6 @@
 ---
 title: "toXml: text that starts with a colon is a string node"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
@@ -9,7 +9,7 @@ deps: ["ruby-compat-core-answers-a-js-symbol", "builder-colon-text-is-a-string"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#12000
 claim: "2026-12-28T16:06:33Z"
 assignee: "to-xml-types-only-a-real-symbol"
 blocked-by: null

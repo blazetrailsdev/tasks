@@ -1,6 +1,6 @@
 ---
 title: "redirectTo and urlFor treat text that starts with a colon as a path"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
@@ -9,7 +9,7 @@ deps: ["ruby-compat-core-answers-a-js-symbol"]
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
+pr: trails#12000
 claim: "2026-12-28T16:06:59Z"
 assignee: "url-arguments-read-colon-text-as-a-path"
 blocked-by: null

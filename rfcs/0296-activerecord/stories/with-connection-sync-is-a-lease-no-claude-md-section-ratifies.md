@@ -1,6 +1,6 @@
 ---
 title: "activerecord: withConnectionSync is a synchronous lease that no CLAUDE.md section ratifies"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-10-08T14:35:12Z"
 assignee: "internal-schema-cache-is-the-sync-twin-of-schema-reflection-cache"
-blocked-by: "Ruled by the operator 2026-12-28: synchronous leases stay. Work left: ratify withConnectionSync, acquireConnectionSync and the promise arm in ConnectionLeasingQueue#internalPoll in packages/activerecord/CLAUDE.md (its 'Scope boundary' and the toSql bullet now say the opposite), then turn the CONVERGEABLE receipts in abstract/connection-pool.ts PERMANENT. Waiting only on tasks#488, which edits this file; then write the ruling into the story and set it to draft."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. Synchronous connection leases stay, because arel, toSql, the sanitizers and loadAsync cannot await a checkout. Recorded in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache', under 'Synchronous leases'. The borrow of a busy connection is not ruled on and stays open in with-connection-sync-borrows-in-use-connection-through-private-queue-any. Merged in trails#11996."
 ---
 
 ## Context

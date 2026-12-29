@@ -1,6 +1,6 @@
 ---
 title: "ruby-date-value-is-the-owned-date-class-not-plain-date"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0308-date"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Ruled by the operator 2026-12-28: Ruby's ::Date value stays Temporal.PlainDate in trails, so there is no sweep. Closes PERMANENT once the ruling is recorded in docs/porting and the CONVERGEABLE receipts naming this story are PERMANENT (packages/msgpack/parity/boundaries.ts:219 and the generated corpus/6.json)."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. A Ruby ::Date value is a Temporal.PlainDate, for every Date builder and to_date. Recorded in docs/porting/dates.md. Merged in trails#11996."
 ---
 
 ## Context

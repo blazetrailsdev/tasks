@@ -1,6 +1,6 @@
 ---
 title: "activerecord: execMainQuery and loadAsync take a synchronous lease where Rails calls with_connection"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-10-09T01:00:23Z"
 assignee: "relation-layer-with-connection-receipts-are-not-the-tosql-sites"
-blocked-by: "Ruled by the operator 2026-12-28: loadAsync stays synchronous and FutureResult stays thenable, and synchronous leases stay, so execMainQuery and loadAsync keep withConnectionSync. Work left: ratify both sites in packages/activerecord/CLAUDE.md and turn the execMainQuery receipt PERMANENT. Closes with with-connection-sync-is-a-lease-no-claude-md-section-ratifies."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. loadAsync stays synchronous and FutureResult stays thenable, so loadAsync and execMainQuery lease with withConnectionSync. Recorded in packages/activerecord/CLAUDE.md, 'Relation is evaluated by an async query'. Merged in trails#11996."
 ---
 
 ## Context

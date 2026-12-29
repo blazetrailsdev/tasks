@@ -1,7 +1,7 @@
 ---
 title: "The pre-push hook runs the units parity:changed has not passed, instead of refusing"
-status: ready
-updated: 2026-12-22
+status: closed
+updated: 2026-12-28
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback
 packages: [parity]
@@ -18,6 +18,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
+closed-reason: "Obsolete: operator ruling 2026-12-28, shipped in trails#11997. A push no longer needs a parity:changed pass, so the hook has no missing units to run; CI runs the comparison gates."
 ---
 
 ## Context

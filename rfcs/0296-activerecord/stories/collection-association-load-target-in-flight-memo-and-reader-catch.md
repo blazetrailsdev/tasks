@@ -1,6 +1,6 @@
 ---
 title: "activerecord: CollectionAssociation#load_target in-flight memo and #reader catch are arms Rails lacks"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Ruled by the operator 2026-12-28, replacing the earlier ruling of the same day: the shared in-flight load stays, permanently. Work left: record it in packages/activerecord/CLAUDE.md, turn the @inventedArm receipts on loadTarget and reader PERMANENT, and keep the five trails tests. Waiting only on tasks#489, which is open on the same age group; then write the ruling into the story and set it to draft."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. A collection association shares its load in flight; without it a load overwrites an assignment made while it runs, and two loads both merge. Recorded in packages/activerecord/CLAUDE.md, 'Relation is evaluated by an async query'. Merged in trails#11996."
 ---
 
 ## Context

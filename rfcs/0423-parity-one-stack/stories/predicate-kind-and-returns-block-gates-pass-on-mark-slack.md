@@ -1,6 +1,6 @@
 ---
 title: "The predicate-kind and returns-block gates fail on a mark above the measurement"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null

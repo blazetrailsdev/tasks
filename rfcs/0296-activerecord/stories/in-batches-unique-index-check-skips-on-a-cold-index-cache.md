@@ -1,6 +1,6 @@
 ---
 title: "activerecord: in_batches skips the unique-index check on a cold index cache and validates twice"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-10-09T20:09:43Z"
 assignee: "core-inherited-seeding-leaves-the-generated-modules-and-find-by-cache-readers"
-blocked-by: "Ruled by the operator 2026-12-28: the cold index peek is permanent, and a bad cursor on a cold cache raises at iteration. Work left: ratify it in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache', and turn the three receipts in relation/batches.ts PERMANENT. Closes with that change."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. in_batches may check for a unique index late: on a cold index cache a bad cursor raises at iteration. Recorded in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache'. Merged in trails#11996."
 ---
 
 ## Context

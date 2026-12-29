@@ -1,6 +1,6 @@
 ---
 title: "rails-public-singleton-methods-ported-protected"
-status: in-progress
+status: done
 updated: 2026-12-28
 rfc: "0423-parity-one-stack"
 cluster: null

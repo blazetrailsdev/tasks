@@ -1,7 +1,7 @@
 ---
 title: "numeric-casts-read-colon-prefixed-input-as-a-symbol"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2026-12-28
 rfc: "0295-activemodel"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12000
+claim: "2026-12-28T23:08:06Z"
+assignee: "numeric-casts-read-colon-prefixed-input-as-a-symbol"
 blocked-by: null
 closed-reason: null
 ---

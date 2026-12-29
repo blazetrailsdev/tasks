@@ -1,6 +1,6 @@
 ---
 title: "Marshal: a string that starts with a colon dumps as a String"
-status: claimed
+status: in-progress
 updated: 2026-12-28
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: serializers
@@ -9,7 +9,7 @@ deps: ["ruby-compat-core-answers-a-js-symbol"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#12000
 claim: "2026-12-28T16:05:25Z"
 assignee: "marshal-tells-a-symbol-from-colon-text"
 blocked-by: null

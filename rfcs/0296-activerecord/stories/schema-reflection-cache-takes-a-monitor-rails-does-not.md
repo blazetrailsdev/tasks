@@ -1,6 +1,6 @@
 ---
 title: "activerecord: SchemaReflection#cache runs under a synchronize Rails does not have"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-10-10T02:09:38Z"
 assignee: "enum-private-enum-body-is-a-line-for-line-port"
-blocked-by: "Ruled by the operator 2026-12-28: the synchronize in SchemaReflection#cache is permanent. Work left: record it in packages/activerecord/CLAUDE.md. Closes PERMANENT with that change."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. The synchronize in SchemaReflection#cache stays, because loadCache is awaited and two cold callers would each store a cache. Recorded in packages/activerecord/CLAUDE.md, 'Schema reflection peeks at a warm cache'. Merged in trails#11996."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "activerecord: withRoleAndShard loads an async block's Relation without an invented arm"
-status: blocked
+status: closed
 updated: 2026-12-28
 rfc: "0296-activerecord"
 cluster: null
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: "2026-10-06T14:01:48Z"
 assignee: "conditional-get-modules-included-into-base-with-their-etaggers"
-blocked-by: "Ruled by the operator 2026-12-28: the repo-wide pattern for a synchronous method whose block may return a promise is an inline instanceof Promise check that finishes in .then; no ruby-compat helper. Work left: record the pattern in docs/porting/promises.md and turn this receipt PERMANENT. Closes with that change."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: Operator ruling 2026-12-28. A synchronous method whose block may return a promise checks instanceof Promise inline and finishes in .then, with no helper. Recorded in docs/porting/promises.md. Merged in trails#11996."
 ---
 
 ## Context
