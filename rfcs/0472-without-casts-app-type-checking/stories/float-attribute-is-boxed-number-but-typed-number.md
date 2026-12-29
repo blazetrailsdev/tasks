@@ -5,7 +5,8 @@ updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["activerecord", "trails-tsc"]
-deps: []
+deps:
+  - number-parameters-accept-a-boxed-float
 deps-rfc: []
 est-loc: 80
 priority: null
