@@ -1,6 +1,6 @@
 ---
 title: "Chat: a Redis service for the live Dokku app"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0262-campfire-port"
 cluster: campfire-app

@@ -1,6 +1,6 @@
 ---
 title: "Relation#merge with a relation that unscopes the preload still types records Preloaded"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

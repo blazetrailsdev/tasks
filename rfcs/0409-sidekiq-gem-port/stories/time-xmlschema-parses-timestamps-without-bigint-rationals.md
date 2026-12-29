@@ -1,6 +1,6 @@
 ---
 title: "Time.xmlschema parses ordinary timestamps without repeated Rational arithmetic"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12014
+claim: "2026-12-29T11:15:08Z"
+assignee: "time-xmlschema-parses-timestamps-without-bigint-rationals"
 blocked-by: null
 closed-reason: null
 ---

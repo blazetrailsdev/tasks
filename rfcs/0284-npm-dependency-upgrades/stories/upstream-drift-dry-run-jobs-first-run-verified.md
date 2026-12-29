@@ -1,6 +1,6 @@
 ---
 title: "Verify the upstream drift workflow's Ruby dry-run jobs on GitHub"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0284-npm-dependency-upgrades"
 cluster: null

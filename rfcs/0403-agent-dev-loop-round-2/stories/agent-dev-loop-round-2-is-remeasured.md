@@ -1,6 +1,6 @@
 ---
 title: "Re-run the dev-tooling-time audit after round 2"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0403-agent-dev-loop-round-2"
 cluster: gate-feedback

@@ -1,7 +1,7 @@
 ---
 title: "I18n interpolation keeps a leading colon in a String value"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0316-i18n"
 cluster: null
 packages: ["i18n", "activemodel"]

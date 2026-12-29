@@ -1,6 +1,6 @@
 ---
 title: "Test the bump dry run's refusal check in steps.ts"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0284-npm-dependency-upgrades"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Confirm the devise_invitable and pagy dry runs complete after the citation fix"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0284-npm-dependency-upgrades"
 cluster: null

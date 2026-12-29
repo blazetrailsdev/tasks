@@ -1,7 +1,7 @@
 ---
 title: "hashie, oauth2, paper_trail and lograge: a colon in a key or value is text"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0466-ruby-symbols-in-data-positions"
 cluster: values
 packages: ["hashie", "oauth2", "paper-trail", "lograge"]

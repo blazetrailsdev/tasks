@@ -1,7 +1,7 @@
 ---
 title: "numeric-casts-read-colon-prefixed-input-as-a-symbol"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0295-activemodel"
 cluster: null
 packages: []

@@ -1,9 +1,9 @@
 ---
 rfc: "0466-ruby-symbols-in-data-positions"
 title: "Ruby Symbols in data positions: a string is always a String"
-status: active
+status: closed
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-29
 owner: "@deanmarano"
 packages:
   - actioncable

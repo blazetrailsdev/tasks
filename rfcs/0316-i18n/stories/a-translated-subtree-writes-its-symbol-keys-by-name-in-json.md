@@ -1,6 +1,6 @@
 ---
 title: "A translated subtree writes its Symbol keys by name in JSON"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0316-i18n"
 cluster: null
