@@ -1,7 +1,7 @@
 ---
 title: "generated-app-smoke-runs-the-generated-ci-commands"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []

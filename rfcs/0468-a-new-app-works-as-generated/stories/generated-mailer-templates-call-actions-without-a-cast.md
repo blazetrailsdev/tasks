@@ -1,7 +1,7 @@
 ---
 title: "Generated mailer call sites (passwords controller, previews) call the action without a cast"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]

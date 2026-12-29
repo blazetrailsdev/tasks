@@ -1,7 +1,7 @@
 ---
 title: "ActionMailer action class methods (method_missing) are statically typed"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["actionmailer"]

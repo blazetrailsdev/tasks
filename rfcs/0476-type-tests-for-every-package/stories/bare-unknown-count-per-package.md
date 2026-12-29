@@ -1,7 +1,7 @@
 ---
 title: "A package's count of members typed bare unknown cannot rise"
 status: draft
-updated: 2026-12-28
+updated: 2026-12-29
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
 packages: ["parity"]

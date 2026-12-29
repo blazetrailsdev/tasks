@@ -1,7 +1,7 @@
 ---
 title: "imageTag of a file in app/assets/images has no served, digested URL; trailmap copies its SVG to public/ instead"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["vite-trails"]

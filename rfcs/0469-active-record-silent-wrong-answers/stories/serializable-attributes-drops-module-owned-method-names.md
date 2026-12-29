@@ -1,7 +1,7 @@
 ---
 title: "serializable_attributes filters out names an included module's method shares, where Rails' generated reader shadows the method"
-status: in-progress
-updated: 2026-12-28
+status: done
+updated: 2026-12-29
 rfc: "0469-active-record-silent-wrong-answers"
 cluster: null
 packages: []
