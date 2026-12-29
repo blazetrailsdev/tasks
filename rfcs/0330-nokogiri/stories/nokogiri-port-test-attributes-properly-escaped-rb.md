@@ -2,7 +2,7 @@
 title: "nokogiri: port html4/test_attributes_properly_escaped.rb"
 status: draft
 updated: 2026-12-29
-rfc: "0199-nokogiri-html-sanitizer-parity"
+rfc: "0330-nokogiri"
 cluster: null
 packages: []
 deps: []
