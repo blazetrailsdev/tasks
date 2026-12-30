@@ -24,7 +24,7 @@ gets this from `Capybara.reset_sessions!` in `after_teardown`
 (`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/system_testing/test_helpers/setup_and_teardown.rb`),
 whose `Session#reset!` calls `wait_for_pending_requests`. `afterTeardown`
 (`packages/actionpack/lib/action-dispatch/system-testing/test-helpers/setup-and-teardown.ts`)
-now does the same with `Server.waitForPendingRequests()`.
+now does the same with `vite.waitForPendingRequests()`.
 
 About 25 system tests build a `SystemTestCase` inside a Vitest `describe` and end with
 `await t._context?.close()` instead: `packages/lexxy/test/system/*`, `packages/turbo/test/**`,
