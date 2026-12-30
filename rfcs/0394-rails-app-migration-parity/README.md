@@ -8,6 +8,7 @@ owner: "@deanmarano"
 packages:
   - parity
   - app-parity
+  - "website"
 clusters:
   - app-levels
   - app-readiness
