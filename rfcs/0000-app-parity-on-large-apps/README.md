@@ -9,6 +9,9 @@ packages:
   - app-parity
   - parity
   - actionpack
+  - activerecord
+  - activemodel
+  - activerecord-cli
   - scripts
 clusters:
   - app-tooling
@@ -17,6 +20,7 @@ clusters:
   - gems
   - extraction
   - scaffold
+  - models-dump
 ---
 
 <!-- Unnumbered until merge: scripts/finalize-rfc.mjs assigns the number. -->
@@ -30,7 +34,8 @@ never seen. It did not crash, and what it extracts is right: macros, filters, ac
 routes and tests agree with separate counts almost item for item. What it says **about**
 them is not good enough yet: readiness, the gem order, the scaffold, and what it leaves
 out in silence. This RFC fixes those, and settles how app parity treats the app's Rails
-version.
+version. It also covers `ar models:dump`, the other way to start a port, which was run on
+the schema of the same app.
 
 ## Motivation
 
@@ -50,6 +55,12 @@ Each defect has an invented reproduction in its story.
   skipped method name are not mentioned, so 100% does not mean that the port is complete.
 - **The Rails version hardly shows.** An app on Rails 7.1 is compared with Rails 8.1, and
   one gem's drift note says so.
+
+- **`ar models:dump` gives a working start with the wrong names and half the
+  associations.** Every class it wrote loads, and every association joins. But the names
+  are snake_case, `hasOne`, `optional`, join tables and polymorphic columns are lost, and
+  an acronym of the app is not known. The `db/schema.ts` it reads did not parse, because
+  of one kind of default.
 
 ## Design
 
@@ -87,6 +98,18 @@ Signatures are skipped, `T.must(x)` is read as `x`, its gems are `not-needed`, a
 `T::Struct` and `T::Enum` are scaffolded as plain TypeScript. No trails package gets a
 Sorbet name.
 
+### Starting from the database
+
+`trails-parity scaffold` starts from the Rails models, and `ar models:dump` from the
+schema. For a Rails app the first is better: its models declare names, options and
+callbacks that no schema has. The second is for a database without a Rails app, and its
+output should look the same as what the first writes.
+
+- What the schema states becomes code: a unique index is a `hasOne`, a nullable key is
+  `optional`, a join table is a `hasAndBelongsToMany`.
+- What the schema only suggests is a guess, behind `--infer`, and marked in the output.
+- `db/schema.ts` has to be TypeScript in every case, since nothing else works without it.
+
 ### Nothing is left out in silence
 
 A file or method that the tool does not judge is counted somewhere the user can see.
@@ -120,6 +143,10 @@ writebook, and moves its floors only where the count of items changed.
   the app's own version.
 - **Upgrade advice:** the tool names the gap. What to change is in the Rails upgrade
   guide.
+- **More from a `structure.sql`:** functions, triggers and storage parameters are not in
+  `db/schema.ts`, as they are not in Rails' `schema.rb`.
+- **`ar models:dump` on SQL files:** it reads `db/schema.ts` only. A database is the way
+  from SQL to that file.
 - **Porting more gems:** `plan gems` ranks them for an app. Each port is a decision of its
   own.
 - **Booting the app:** extraction stays static.
@@ -168,6 +195,15 @@ writebook, and moves its floors only where the count of items changed.
 6. **The rest of the scaffold, and `plan`:** `scaffold-overrides-an-inherited-property`,
    `scaffold-writes-sorbet-data-classes-as-typescript`,
    `plan-names-the-links-that-tie-a-large-step`
+7. **`ar models:dump`**, which depends on nothing above:
+   `schema-dump-writes-infinity-as-typescript`, `index-opclass-type-accepts-one-name` and
+   `models-dump-names-associations-in-camel-case` first, then
+   `models-dump-reads-cardinality-and-null`,
+   `models-dump-reads-join-tables-and-polymorphic-pairs`,
+   `models-dump-writes-one-file-per-model`,
+   `models-dump-output-is-stable-and-explains-gaps`,
+   `models-dump-uses-the-apps-inflections`, and last
+   `models-dump-infers-associations-without-foreign-keys`
 
 ## Verification
 
@@ -181,6 +217,10 @@ writebook, and moves its floors only where the count of items changed.
   every report.
 - On a generated app, a warm `--readiness` and `plan` take no more than five times as long
   for four times the code.
+- `ar db:schema:dump` on a database with infinite defaults and a trigram index writes a
+  file that type-checks and loads.
+- `ar models:dump` of the fixture's schema gives each association of its Rails models that
+  the schema states, under the name `scaffold` gives it.
 - The operator repeats the audit: no false unported API, and no Sorbet gem in `plan gems`.
 
 ## Open questions
@@ -193,37 +233,48 @@ writebook, and moves its floors only where the count of items changed.
 
 ## Stories
 
-26 stories, about 2,630 LOC.
+35 stories, about 3,210 LOC.
 
-| Story                                               | Est. LOC | Deps                                                                                       |
-| --------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------ |
-| `app-parity-fixture-with-large-app-idioms`          | 250      | none                                                                                       |
-| `app-parity-reports-the-rails-version-gap`          | 140      | none                                                                                       |
-| `app-parity-lists-gem-upgrades-before-the-port`     | 70       | `app-parity-reports-the-rails-version-gap`                                                 |
-| `readiness-credits-delegated-config-accessors`      | 60       | none                                                                                       |
-| `readiness-reads-configured-paths-and-engines`      | 140      | none                                                                                       |
-| `readiness-takes-columns-from-structure-sql`        | 60       | `app-migration-schema-structure-sql`                                                       |
-| `app-parity-skips-sorbet-annotations`               | 130      | `app-parity-fixture-with-large-app-idioms`                                                 |
-| `readiness-resolves-calls-to-ported-gems`           | 80       | none                                                                                       |
-| `readiness-and-plan-look-names-up-once`             | 70       | `app-parity-fixture-with-large-app-idioms`                                                 |
-| `gem-map-covers-sorbet-dev-tools-and-stdlib`        | 60       | none                                                                                       |
-| `parity-output-stays-readable-on-a-large-app`       | 90       | `app-parity-fixture-with-large-app-idioms`                                                 |
-| `init-keeps-the-schema-level-for-structure-sql`     | 90       | none                                                                                       |
-| `class-without-methods-is-an-item`                  | 110      | none                                                                                       |
-| `routes-level-reads-gem-blocks-and-skips-constants` | 110      | none                                                                                       |
-| `app-parity-counts-duplicate-example-titles`        | 40       | none                                                                                       |
-| `app-parity-names-what-it-does-not-read`            | 90       | none                                                                                       |
-| `app-parity-reads-rake-tasks`                       | 110      | `app-parity-names-what-it-does-not-read`, `readiness-reads-configured-paths-and-engines`   |
-| `jobs-and-other-levels-take-macros`                 | 90       | `class-without-methods-is-an-item`                                                         |
-| `app-parity-reads-macros-on-the-included-base`      | 30       | none                                                                                       |
-| `database-yml-notes-only-what-is-undecided`         | 20       | none                                                                                       |
-| `scaffold-imports-every-constant-trails-ports`      | 350      | `app-parity-fixture-with-large-app-idioms`                                                 |
-| `parity-scores-classes-held-in-static-members`      | 50       | none                                                                                       |
-| `scaffold-writes-policy-scopes-as-static-members`   | 110      | `parity-scores-classes-held-in-static-members`, `app-parity-fixture-with-large-app-idioms` |
-| `scaffold-overrides-an-inherited-property`          | 70       | `scaffold-imports-every-constant-trails-ports`, `app-parity-fixture-with-large-app-idioms` |
-| `scaffold-writes-sorbet-data-classes-as-typescript` | 120      | `app-parity-skips-sorbet-annotations`, `app-parity-fixture-with-large-app-idioms`          |
-| `plan-names-the-links-that-tie-a-large-step`        | 90       | none                                                                                       |
+| Story                                                  | Est. LOC | Deps                                                                                            |
+| ------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------- |
+| `app-parity-fixture-with-large-app-idioms`             | 250      | none                                                                                            |
+| `app-parity-reports-the-rails-version-gap`             | 140      | none                                                                                            |
+| `app-parity-lists-gem-upgrades-before-the-port`        | 70       | `app-parity-reports-the-rails-version-gap`                                                      |
+| `readiness-credits-delegated-config-accessors`         | 60       | none                                                                                            |
+| `readiness-reads-configured-paths-and-engines`         | 140      | none                                                                                            |
+| `readiness-takes-columns-from-structure-sql`           | 60       | `app-migration-schema-structure-sql`                                                            |
+| `app-parity-skips-sorbet-annotations`                  | 130      | `app-parity-fixture-with-large-app-idioms`                                                      |
+| `readiness-resolves-calls-to-ported-gems`              | 80       | none                                                                                            |
+| `readiness-and-plan-look-names-up-once`                | 70       | `app-parity-fixture-with-large-app-idioms`                                                      |
+| `gem-map-covers-sorbet-dev-tools-and-stdlib`           | 60       | none                                                                                            |
+| `parity-output-stays-readable-on-a-large-app`          | 90       | `app-parity-fixture-with-large-app-idioms`                                                      |
+| `init-keeps-the-schema-level-for-structure-sql`        | 90       | none                                                                                            |
+| `class-without-methods-is-an-item`                     | 110      | none                                                                                            |
+| `routes-level-reads-gem-blocks-and-skips-constants`    | 110      | none                                                                                            |
+| `app-parity-counts-duplicate-example-titles`           | 40       | none                                                                                            |
+| `app-parity-names-what-it-does-not-read`               | 90       | none                                                                                            |
+| `app-parity-reads-rake-tasks`                          | 110      | `app-parity-names-what-it-does-not-read`, `readiness-reads-configured-paths-and-engines`        |
+| `jobs-and-other-levels-take-macros`                    | 90       | `class-without-methods-is-an-item`                                                              |
+| `app-parity-reads-macros-on-the-included-base`         | 30       | none                                                                                            |
+| `database-yml-notes-only-what-is-undecided`            | 20       | none                                                                                            |
+| `scaffold-imports-every-constant-trails-ports`         | 350      | `app-parity-fixture-with-large-app-idioms`                                                      |
+| `parity-scores-classes-held-in-static-members`         | 50       | none                                                                                            |
+| `scaffold-writes-policy-scopes-as-static-members`      | 110      | `parity-scores-classes-held-in-static-members`, `app-parity-fixture-with-large-app-idioms`      |
+| `scaffold-overrides-an-inherited-property`             | 70       | `scaffold-imports-every-constant-trails-ports`, `app-parity-fixture-with-large-app-idioms`      |
+| `scaffold-writes-sorbet-data-classes-as-typescript`    | 120      | `app-parity-skips-sorbet-annotations`, `app-parity-fixture-with-large-app-idioms`               |
+| `plan-names-the-links-that-tie-a-large-step`           | 90       | none                                                                                            |
+| `schema-dump-writes-infinity-as-typescript`            | 60       | none                                                                                            |
+| `index-opclass-type-accepts-one-name`                  | 20       | none                                                                                            |
+| `models-dump-names-associations-in-camel-case`         | 40       | none                                                                                            |
+| `models-dump-reads-cardinality-and-null`               | 70       | `models-dump-names-associations-in-camel-case`                                                  |
+| `models-dump-reads-join-tables-and-polymorphic-pairs`  | 110      | `models-dump-names-associations-in-camel-case`                                                  |
+| `models-dump-infers-associations-without-foreign-keys` | 70       | `models-dump-reads-cardinality-and-null`, `models-dump-reads-join-tables-and-polymorphic-pairs` |
+| `models-dump-writes-one-file-per-model`                | 110      | `models-dump-names-associations-in-camel-case`                                                  |
+| `models-dump-output-is-stable-and-explains-gaps`       | 50       | none                                                                                            |
+| `models-dump-uses-the-apps-inflections`                | 50       | none                                                                                            |
 
 ## Changelog
 
 - 2026-12-30: initial RFC
+- 2026-12-30: review, on versions, Sorbet data classes and unread files
+- 2026-12-30: add the `models-dump` cluster
