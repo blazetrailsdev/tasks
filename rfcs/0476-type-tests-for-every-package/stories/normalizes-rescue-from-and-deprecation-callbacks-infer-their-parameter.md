@@ -1,6 +1,6 @@
 ---
 title: "normalizes, rescueFrom and deprecation callbacks type their parameter"
-status: draft
+status: claimed
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: never-types
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T19:36:04Z"
+assignee: "normalizes-rescue-from-and-deprecation-callbacks-infer-their-parameter"
 blocked-by: null
 closed-reason: null
 ---

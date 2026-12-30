@@ -1,7 +1,7 @@
 ---
 title: "A generated app passes its own bin/eslint, Prettier half included"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-30
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []

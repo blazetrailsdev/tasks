@@ -1,6 +1,6 @@
 ---
 title: "Measure moving the parity type-checker tools to the TS 7 API"
-status: draft
+status: claimed
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T19:43:14Z"
+assignee: "port-parity-checker-programs-to-ts7-api"
 blocked-by: null
 closed-reason: null
 ---

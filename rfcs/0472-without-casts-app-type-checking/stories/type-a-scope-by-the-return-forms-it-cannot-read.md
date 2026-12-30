@@ -1,6 +1,6 @@
 ---
 title: "type-a-scope-by-the-return-forms-it-cannot-read"
-status: claimed
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-30T18:18:56Z"
-assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

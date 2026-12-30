@@ -1,6 +1,6 @@
 ---
 title: "rbModToS accepts what it handles, and a member that returns is not typed never"
-status: draft
+status: claimed
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: never-types
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T19:36:04Z"
+assignee: "normalizes-rescue-from-and-deprecation-callbacks-infer-their-parameter"
 blocked-by: null
 closed-reason: null
 ---

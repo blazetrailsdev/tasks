@@ -1,6 +1,6 @@
 ---
 title: "Await a block helper called inside a larger expression"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0471-views-and-packaged-engines"
 cluster: null

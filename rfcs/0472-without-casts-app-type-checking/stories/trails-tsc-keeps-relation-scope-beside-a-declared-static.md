@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc keeps a scope on relations when the model declares its static by hand"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12081
 claim: "2026-12-30T18:18:56Z"
 assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
 blocked-by: null

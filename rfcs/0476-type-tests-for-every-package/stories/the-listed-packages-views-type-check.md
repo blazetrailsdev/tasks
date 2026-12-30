@@ -1,6 +1,6 @@
 ---
 title: "The packaged views still on the pending list type-check"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
@@ -9,7 +9,7 @@ deps: ["packaged-views-type-check", "trails-tsc-view-globals-typed-never"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#12082
 claim: "2026-12-30T18:26:12Z"
 assignee: "the-listed-packages-views-type-check"
 blocked-by: null

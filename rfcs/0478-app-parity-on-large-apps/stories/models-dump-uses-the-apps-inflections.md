@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump uses the app's inflections"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
+pr: trails#12083
 claim: "2026-12-30T18:48:47Z"
 assignee: "thor-class-macros-type-check-in-a-subclass"
 blocked-by: null

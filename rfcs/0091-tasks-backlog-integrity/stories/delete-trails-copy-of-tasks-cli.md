@@ -1,6 +1,6 @@
 ---
 title: "Delete the dead tasks CLI copy in scripts/tasks"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0091-tasks-backlog-integrity"
 cluster: null

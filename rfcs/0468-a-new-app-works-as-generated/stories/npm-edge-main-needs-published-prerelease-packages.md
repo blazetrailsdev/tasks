@@ -1,7 +1,7 @@
 ---
 title: "npm-edge-main-needs-published-prerelease-packages"
-status: draft
-updated: 2026-11-21
+status: ready
+updated: 2026-12-30
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]

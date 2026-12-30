@@ -1,6 +1,6 @@
 ---
 title: "Port the OpenAPI plugin to the TS 7 API and ts-json-schema-generator 3"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra

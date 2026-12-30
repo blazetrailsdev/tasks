@@ -1,6 +1,6 @@
 ---
 title: "Re-check the two trails-tsc API gaps on TypeScript 7.1.2"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
