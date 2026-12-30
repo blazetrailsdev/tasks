@@ -76,4 +76,4 @@ Against trails `b4a4ce85df`. Where this note and the text above disagree, this n
 
 Ran: a process took `LOCK_EX` and was killed with SIGKILL. The `.lock` file stayed, and `LOCK_EX | LOCK_NB` from a new process answered `false`.
 
-Open question 3 of this RFC decides the mechanism.
+The open question of this RFC decides the mechanism.

@@ -5,7 +5,7 @@ updated: 2026-12-23
 rfc: "0000-running-an-app-in-production"
 cluster: connections
 packages: ["oauth2"]
-deps: []
+deps: ["http-adapter-connect-timeout-misses-an-accepted-connection"]
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -38,6 +38,10 @@ Against trails `b4a4ce85df`. Where this note and the text above disagree, this n
 
 Read: both raises are still there (`packages/oauth2/lib/connection.ts:606`, `:611`).
 
-The text above offers `node:https` or undici. ruby-compat's `Net::HTTP` (`packages/ruby-compat/lib/net/http.ts`) also has `openTimeout` and a proxy address, and connects through ruby-compat's TLS code. It adds no dependency. Open question 4 of this RFC decides.
+The text above offers `node:https` or undici. ruby-compat's `Net::HTTP` (`packages/ruby-compat/lib/net/http.ts`) also has `openTimeout` and a proxy address, and connects through ruby-compat's TLS code. It adds no dependency.
 
-If the answer is `Net::HTTP`, add `http-adapter-connect-timeout-misses-an-accepted-connection` to `deps`: its `openTimeout` would come from the connect path that story fixes.
+It follows `http-adapter-connect-timeout-misses-an-accepted-connection`: its `openTimeout` comes from the connect path that story fixes.
+
+## Ruling 2026-12-30
+
+The operator chose ruby-compat's `Net::HTTP`, used only when `ssl`, `proxy` or `openTimeout` is set. Otherwise `fetch` stays.

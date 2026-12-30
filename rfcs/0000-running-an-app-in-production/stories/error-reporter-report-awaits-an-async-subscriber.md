@@ -98,4 +98,8 @@ Against trails `b4a4ce85df`. Where this note and the text above disagree, this n
 
 Ran with an async subscriber that rejects and a logger set. `report` answered `null`, `logger.fatal` was not called, and the rejection was unhandled.
 
-Open question 1 of this RFC asks for the ruling this story is blocked on.
+The ruling this story was blocked on is below.
+
+## Ruling 2026-12-30
+
+The operator chose (a): `report` answers `null`, or a promise when a subscriber answered one. The acceptance criteria above are written for (a) and stand as they are.

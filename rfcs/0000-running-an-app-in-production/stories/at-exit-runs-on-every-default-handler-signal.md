@@ -50,4 +50,8 @@ Against trails `b4a4ce85df`. Where this note and the text above disagree, this n
 
 Ran with `atExit(() => console.log("end"))`. SIGTERM prints `end`. SIGQUIT, SIGALRM and SIGUSR2 print nothing. SIGTERM after `trap("TERM", "SYSTEM_DEFAULT")` prints `end`, where Ruby prints nothing.
 
-Open question 2 of this RFC decides SIGUSR1.
+SIGUSR1 is ruled on below.
+
+## Ruling 2026-12-30
+
+The operator chose to leave SIGUSR1 out. The second criterion is met by a receipt at the call site that gives Node's debugger as the reason.

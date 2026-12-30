@@ -92,6 +92,13 @@ One story is new: `a-production-app-survives-a-killed-worker-a-restart-and-a-ter
 - An option that trails accepts must act or raise. It must not be ignored.
 - A test that waits says what it waits for. It does not sleep for a fixed time and hope.
 
+### Decided by the operator (2026-12-30)
+
+- **Async error subscribers:** `report` answers `null`, or a promise when a subscriber answered one. A rejection then reaches the reporter's own rescue, and code with only synchronous subscribers does not change.
+- **`at_exit` and SIGUSR1:** the hooks do not run for it, because Node uses that signal to start its debugger. A receipt gives this reason.
+- **OAuth's `ssl`, `proxy` and `openTimeout`:** ruby-compat's `Net::HTTP` carries them, and only when one of the three is set. This reverses the refusal recorded in RFC 0413, open question 1.
+- **Log rotation:** `Logger#write` may use synchronous file calls.
+
 ### Partly done already
 
 Each story file has a "Re-checked 2026-12-30" note with what is left. These have less work than their original text suggests:
@@ -108,7 +115,7 @@ The story files carry these dependencies in `deps`, because the stories change t
 - `pg-sslmode-prefer…` comes before the other two `pg` stories.
 - `vendor-puma…` comes before every story that ports Puma. After it, `…spawn-workers-tops-up`, `…worker-shutdown-timeout` and `cluster-restart…` run in that order, and the thread pool story comes before `…worker-ping-stats`.
 - `error-reporter-report-awaits…` comes before the other two error reporter stories.
-- `http-adapter-connect-timeout…` comes before `io-waits…`, which changes the same connect function.
+- `http-adapter-connect-timeout…` comes before `io-waits…`, which changes the same connect function, and before `oauth2-default-adapter…`, which takes its open timeout from it.
 - `flock-lockfile…` comes before `ruby-compat-logger…`. Rotation takes a file lock, so a process killed while rotating would otherwise block the next one inside `Logger#write`.
 - `a-production-app…` comes after the stories it exercises.
 
@@ -156,7 +163,7 @@ Requests stay apart while the process runs, and it starts, stops and dies cleanl
 
 What went wrong is recorded, and the numbers are right.
 
-- `error-reporter-report-awaits-an-async-subscriber`: a failing error tracker is logged, not lost. Ran; needs a decision.
+- `error-reporter-report-awaits-an-async-subscriber`: a failing error tracker is logged, not lost. Ran.
 - `error-reporter-callers-await-report`: the framework waits for the report. Read by its author on 2026-12-09.
 - `error-reporter-handle-and-record-rescue-an-async-block`: `handle` and `record` wait for it too. Ran.
 - `overlapping-queries-are-counted-once-in-db-runtime`: database time is never more than elapsed time. Ran.
@@ -182,9 +189,9 @@ What went wrong is recorded, and the numbers are right.
 ## Rollout
 
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves 29 rows and adds one.
-2. **Settle the open questions.** The operator answers each one, or defers it to the stories it blocks. Those stories then stay out of the ready queue and carry the question. `ruby-compat-logger-log-device-file-arms` is already `ready`, so unless question 5 is settled, move it back before step 3: `tasks status-set ruby-compat-logger-log-device-file-arms draft --from ready`.
+2. **Settle the open question**, or defer it to `flock-lockfile-survives-holder-death`. That story then stays in draft and carries the question. `ruby-compat-logger-log-device-file-arms` is already `ready`, but its `deps` keep it out of the queue until the lock story is done.
 3. **Activate**: `tasks rfc-status <rfc> active`.
-4. **Mark stories ready**, one cluster at a time. `ruby-compat-kernel-at-exit` is already `ready`, and can stay so: no question blocks it. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence.
+4. **Mark stories ready**, one cluster at a time. `error-reporter-report-awaits-an-async-subscriber` is `blocked` on a ruling it now has, so move it too: `tasks status-set error-reporter-report-awaits-an-async-subscriber ready --from blocked`. `ruby-compat-kernel-at-exit` is already `ready`, and can stay so. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence.
 5. **Order of work.** Past the dependencies this is a preference. Start with these four, which are small or affect every app:
    1. `with-locale-isolates-an-async-block`
    2. `pg-sslmode-prefer-and-allow-try-tls`
@@ -203,16 +210,9 @@ What went wrong is recorded, and the numbers are right.
 
 ## Open questions
 
-1. **How does the error reporter own an async subscriber's promise?** The choices are (a) `report` answers `null`, or a promise when a subscriber answered one; (b) `report` stays synchronous and the subscriber runs on a `Thread`; (c) `report` is always async. Recommendation: (a). A rejection then reaches the reporter's own rescue, and code with only synchronous subscribers does not change.
-   Blocks: the three `error-reporter-*` stories.
-2. **Does `at_exit` cover SIGUSR1?** Node uses that signal to start its debugger. Recommendation: leave it out, with a receipt that gives this reason.
-   Blocks: one criterion of `at-exit-runs-on-every-default-handler-signal`.
-3. **What replaces the lock file?** Node has no `flock(2)`. The choices are a native addon, or a lock file that records its holder's process id and start time, so that a later locker can tell that the holder is dead. Recommendation: the second. It adds no native dependency, but it does not work between machines that share a disk, so the story must say so. It also needs a place other than beside the file, for read-only directories.
+1. **What replaces the lock file?** Node has no `flock(2)`. The choices are a native addon, or a lock file that records its holder's process id and start time, so that a later locker can tell that the holder is dead. Recommendation: the second. It adds no native dependency, but it does not work between machines that share a disk, so the story must say so. It also needs a place other than beside the file, for read-only directories.
    Blocks: `flock-lockfile-survives-holder-death`, and `ruby-compat-logger-log-device-file-arms` through it.
-4. **What carries `ssl`, `proxy` and `openTimeout` for OAuth?** The choices are undici, `node:https`, or ruby-compat's `Net::HTTP`. This reverses the refusal recorded in RFC 0413, open question 1. Recommendation: `Net::HTTP`, which adds no dependency, and only when one of the three options is set. The story then also depends on `http-adapter-connect-timeout-misses-an-accepted-connection`, since its `openTimeout` would come from that connect path.
-   Blocks: `oauth2-default-adapter-ssl-proxy-open-timeout`.
-5. **May the logger use synchronous file calls?** Rotation renames and reopens the file inside `write`, which is synchronous. Recommendation: yes. The device is already opened with the synchronous `File.open`, and rotation is rare.
-   Blocks: `ruby-compat-logger-log-device-file-arms`.
+   The operator put this one off on 2026-12-30.
 
 ## Changelog
 
