@@ -23,7 +23,7 @@ related-rfcs:
   - "0295-activemodel"
   - "0136-trailmap"
   - "0375-request-path-tail-latency-and-gc-promotion"
-  - "0385-twitter-clone-full"
+  - "0424-devise-gallery-example"
   - "0432-state-machines-gem-port"
   - "0466-ruby-symbols-in-data-positions"
 priority: 2

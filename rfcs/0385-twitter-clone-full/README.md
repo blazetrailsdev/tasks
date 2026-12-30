@@ -1,9 +1,10 @@
 ---
 rfc: "0385-twitter-clone-full"
 title: "twitter-clone: Devise with no workarounds, served through Vite with a Tailwind UI"
-status: draft
+status: superseded
+superseded-by: "0424-devise-gallery-example"
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - "actionpack"
@@ -18,6 +19,8 @@ clusters: []
 ---
 
 # RFC 0385 — twitter-clone: Devise with no workarounds, served through Vite with a Tailwind UI
+
+> **Superseded by [RFC 0424](../0424-devise-gallery-example/README.md) on 2026-12-30:** `examples/devise-gallery` is the full Devise example. The five open port-gap stories moved there. The three Vite and Tailwind stories for twitter-clone were closed without being built.
 
 ## Summary
 
@@ -156,3 +159,4 @@ package's macros, is settled in Design (`package.json` `trails.modelMacros`).
   discovery decided; `est-loc` on every story.
 - 2026-12-16: add the Vite in-process boot and Tailwind UI stories; package
   attribution on every story.
+- 2026-12-30: superseded by RFC 0424. `devise-model-modules-have-no-public-types` landed here (trails#12045).

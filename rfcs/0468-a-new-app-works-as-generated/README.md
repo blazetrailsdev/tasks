@@ -24,7 +24,7 @@ related-rfcs:
   - "0357-trailties"
   - "0061-ci-failures"
   - "0263-app-parity-for-rails-apps"
-  - "0385-twitter-clone-full"
+  - "0424-devise-gallery-example"
   - "0394-rails-app-migration-parity"
   - "0403-agent-dev-loop-round-2"
 priority: 5
@@ -93,7 +93,6 @@ Keep the second story of each pair in draft, so that nobody claims it alone.
 ### Work in other RFCs
 
 - `generated-app-installs-rc-packages-over-the-release` (RFC 0061, ready) changes the version range in `app-base.ts`, the file that the driver and `--edge` stories also change. It also looks into why install steps abort in a released app, so read its result before closing `app-generator-hotwire-and-solid-install-tasks-unrecognized`.
-- `twitter-clone-boots-through-vite-plugin-trails` (RFC 0385, draft) uses the one-process server that `generated-app-smoke-boots-the-in-process-app-itself` tests.
 
 ### `database-and-storage-config` (8)
 
@@ -157,7 +156,7 @@ Generator names, errors and plugin output.
 
 - **Migrating an existing Rails app:** RFC 0263 and RFC 0394 own that.
 - **The cost of trails' own test runs and CI:** RFC 0403. This RFC changes the generated-app smoke test only to cover more of the app.
-- **Generated views that other packages own:** Devise's views in twitter-clone are RFC 0385. The one exception here is the magic-link view.
+- **Generated views that other packages own:** Devise's views in twitter-clone are RFC 0424. The one exception here is the magic-link view.
 - **Red CI jobs:** a failing run is a story in RFC 0061, even when a generated app causes it.
 
 ## Alternatives considered

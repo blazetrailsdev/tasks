@@ -3,7 +3,7 @@ rfc: "0424-devise-gallery-example"
 title: "examples/devise-gallery: every ported Devise plugin in one app, on Node and in the playground, with mail opened by letter_opener"
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - letter-opener
@@ -64,8 +64,11 @@ browser tab, so the visitor follows the link as a real user would. To do that, p
 the `letter_opener` gem to `@blazetrails/letter-opener`, with the npm `open` package
 standing in for `launchy`. In the playground, the editor page opens the tab.
 
-The work is 23 stories, about 9,700 estimated lines. The first version covers the
-plugins ported today. A two-factor page follows when RFC 0419 lands.
+The gallery is planned as 23 stories, about 9,700 estimated lines. The first version covers
+the plugins ported today. A two-factor page follows when RFC 0419 lands.
+
+This RFC also supersedes RFC 0385 and takes its five open stories, about 1,600 lines. They
+close gaps in the ports that `examples/twitter-clone` works around (§ 10).
 
 ## Motivation
 
@@ -282,8 +285,27 @@ only, so the app adds its few strings.
 
 `examples/twitter-clone` builds with `--no-check`, because Devise's helpers are
 untyped. That is worse here: the playground's editor type-checks the open app and would
-mark its views as errors. RFC 0385 already has stories for Devise itself. This RFC adds
-one for the plugin packages, and the gallery drops its workarounds when both land.
+mark its views as errors. The types for Devise's model modules
+landed under RFC 0385 (`devise-model-modules-have-no-public-types`, trails#12045). Its
+view-helper and per-mapping-helper stories are now in this RFC (§ 10), which also types the
+plugin packages. The gallery drops its workarounds when all of these land.
+
+### 10. Port gaps from RFC 0385
+
+`examples/twitter-clone` stays the plain Devise app. RFC 0385 planned to remove its
+workarounds by fixing the ports behind them, and this RFC finishes that work:
+
+- `devise-view-helpers-untyped-in-app-views` types Devise's fixed view helpers, URL helpers
+  and template constants.
+- `devise-per-mapping-helpers-untyped` has `trails build` type the helpers each `deviseFor`
+  mapping defines, such as `currentUser`. twitter-clone then drops `--no-check` and its
+  controller's `declare` lines.
+- `model-type-plugin-registers-gem-class-macros` lets a package register its model macros in
+  its `package.json`. twitter-clone's `User` then drops its Devise interface merge.
+- `test-env-leaves-schema-cache-cold-for-sync-new` warms the schema cache in trailties' test
+  setup. twitter-clone then drops the warm in its `test/test-helper.ts`.
+- `devise-install-readme-flash-snippet-needs-await` corrects the flash snippet in
+  `devise:install`'s README to `<%= await notice %>`.
 
 ## Non-goals
 
@@ -294,8 +316,10 @@ one for the plugin packages, and the gallery drops its workarounds when both lan
   strategy only.
 - **Mongoid, reCAPTCHA and EasyCaptcha:** optional integrations of these gems that are
   not ported.
-- **Changing twitter-clone:** it can move from `MailboxController` to
-  `@blazetrails/letter-opener` later.
+- **Moving twitter-clone off `MailboxController`:** it can use `@blazetrails/letter-opener`
+  later. The only changes to twitter-clone here are the removed workarounds in § 10.
+- **A Vite and Tailwind UI for twitter-clone:** RFC 0385 planned one. Its three stories are
+  closed.
 - **Running the gems' generators in the playground's Generate dialog:** it lists
   trailties' generators only.
 
@@ -303,7 +327,7 @@ one for the plugin packages, and the gallery drops its workarounds when both lan
 
 - **One realistic app instead of a gallery.** Closer to real code, but visitors would
   have to find features such as password expiry themselves. Not chosen by the operator.
-- **Extend `examples/twitter-clone`.** Rejected: RFC 0385 makes it the plain Devise app
+- **Extend `examples/twitter-clone`.** Rejected: it is the plain Devise app
   a Rails developer would write, and four account types would undo that.
 - **A delivery method inside the example.** Rejected by the operator: not reusable, and
   not how a Rails app does it.
@@ -349,13 +373,29 @@ the playground, watch the email open, and confirm the account.
 |     6 | `devise-gallery-type-checks`                         | Drop `--no-check` and the hand-written declarations            |     250 |
 |     7 | `devise-gallery-two-factor`                          | Two-factor page, once RFC 0419 lands                           |     450 |
 
+The port gaps from RFC 0385 (§ 10) are a separate track:
+
+| Step | Story                                             | Waits for                                                    | est-loc |
+| ---: | ------------------------------------------------- | ------------------------------------------------------------ | ------: |
+|    1 | `devise-view-helpers-untyped-in-app-views`        | —                                                            |     400 |
+|    1 | `test-env-leaves-schema-cache-cold-for-sync-new`  | —                                                            |      80 |
+|    1 | `devise-install-readme-flash-snippet-needs-await` | —                                                            |      20 |
+|    1 | `model-type-plugin-registers-gem-class-macros`    | `devise-model-modules-have-no-public-types` (RFC 0385, done) |     600 |
+|    2 | `devise-per-mapping-helpers-untyped`              | `devise-view-helpers-untyped-in-app-views`                   |     500 |
+
+RFC 0385 kept these in draft until trails#11502 merged, which it did on 2026-12-16. No other
+work blocks step 1. They stay in draft only until the operator marks them ready.
+
+Two ready stories wait for this track:
+
+- `devise-gallery-type-checks` needs `devise-view-helpers-untyped-in-app-views` and
+  `devise-per-mapping-helpers-untyped`. It also needs
+  `devise-passwordless-module-has-public-types`, a draft in this RFC.
+- `gem-model-macros-registered-with-trails-tsc` (RFC 0476) needs
+  `model-type-plugin-registers-gem-class-macros`.
+
 Dependencies outside this RFC:
 
-- The two typing stories need RFC 0385, which is a draft.
-  `devise-extension-modules-have-public-types` needs
-  `devise-model-modules-have-no-public-types`. `devise-gallery-type-checks` needs that
-  story, `devise-view-helpers-untyped-in-app-views` and
-  `devise-per-mapping-helpers-untyped`. Nothing else here waits for them.
 - `devise-gallery-two-factor` needs `devise-two-factor-backupable` and
   `devise-two-factor-generator` from RFC 0419. This RFC stays open until they land.
 
@@ -372,6 +412,11 @@ Dependencies outside this RFC:
 - Opening the blog, Bookshelf or chat requests none of the gallery's chunks.
 - When the RFC closes, the gallery builds with type checking on, and the playground's
   editor shows no problems in it.
+- When the RFC closes, `examples/twitter-clone` builds with type checking on, its suite is
+  green, and it holds none of RFC 0385's workarounds: no `--no-check` in `package.json`, no
+  Devise `declare` line or interface merge in `app/models/user.ts` or
+  `app/controllers/application-controller.ts`, and no schema warm in `test/test-helper.ts`.
+- `devise:install`'s README shows `<%= await notice %>`.
 
 **Not yet checked.** This design comes from reading the code. No Devise app has been
 booted in a playground tab, and the five Devise packages have not been booted together.
@@ -396,3 +441,5 @@ find out. Any port bug they turn up is its own story in that package's RFC.
   over npm `open`; a new tab with a fallback notice; OmniAuth's developer strategy only,
   with omniauth-oauth2 and omniauth-openid listed with code; demo buttons for time;
   ship without two-factor and add it when RFC 0419 lands.
+- 2026-12-30: supersedes RFC 0385 and takes its five open port-gap stories (§ 10), with their
+  order in Rollout and the removal of twitter-clone's workarounds in Verification.
