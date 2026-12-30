@@ -18,15 +18,19 @@ closed-reason: null
 
 ## Context
 
-The Rails policy holds for gems too: a trails package ports one version of its gem. The `gems` level
-marks a different major or minor as `drift` and still counts the gem as ported. An app with
-`discard 1.4.0` is told that it is ported from 2.0.0, one gem at a time, among all the others.
+The Rails policy holds for gems too: a trails package ports one version of its gem. The
+`gems` level marks a different major or minor as `drift` and still counts the gem as
+ported. An app with `discard 1.4.0` is told that it is ported from 2.0.0, one gem at a
+time, among all the others.
 
 `classifyGems` is at `packages/app-parity/lib/deps.ts:124`.
 
 ## Acceptance criteria
 
-- [ ] The `gems` level prints one list of upgrades to make in the Ruby app before the port: each drifted gem that trails ports, its locked version and the ported version.
-- [ ] A gem that is newer in the app than in trails is listed apart, since upgrading does not help there.
-- [ ] The drift notes on the single gem lines and the `drifted` count stay. The score does not change.
+- [ ] The `gems` level prints one list of upgrades to make in the Ruby app before the
+      port: each drifted gem that trails ports, its locked version and the ported version.
+- [ ] A gem that is newer in the app than in trails is listed apart, since upgrading does
+      not help there.
+- [ ] The drift notes on the single gem lines and the `drifted` count stay. The score does
+      not change.
 - [ ] `--json` carries the direction of each drift.

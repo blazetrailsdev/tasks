@@ -139,7 +139,9 @@ adopter once its port has models.
   surface counts names only.
 - **`structure.sql` apps:** moved to the `rails-app-migration-parity` RFC
   (`app-migration-schema-structure-sql`). Until that story lands, `init`
-  disables the `schema` surface for such an app and says so.
+  disables the `schema` surface for such an app and says so. That ends with
+  `init-keeps-the-schema-level-for-structure-sql` (the `app-parity-on-large-apps` RFC),
+  because its migrations are counted now.
 - **RSpec:** moved to the `rails-app-migration-parity` RFC
   (`app-migration-tests-level-rspec`). Until that story lands, `spec/` is
   detected and the `tests` surface is turned off.

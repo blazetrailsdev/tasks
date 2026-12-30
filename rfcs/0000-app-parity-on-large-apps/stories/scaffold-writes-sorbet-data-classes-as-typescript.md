@@ -30,15 +30,21 @@ class PaperStock < T::Enum
 end
 ```
 
-`scaffold` writes `class Page extends Struct` and `class PaperStock extends Enum`, with `Struct` and `Enum` declared as `any`
-under a `TODO` that says that they have no known port. They never will have one: TypeScript has native types. Both classes throw on load,
+`scaffold` writes `class Page extends Struct` and `class PaperStock extends Enum`, with
+`Struct` and `Enum` declared as `any` under a `TODO` that says that they have no known
+port. They never will have one: TypeScript has native types. Both classes throw on load,
 and the fields and values are lost.
 
 ## Acceptance criteria
 
-- [ ] A `T::Struct` becomes a class with no superclass, whose constructor takes an object with the declared fields. A `const` is `readonly`, a default is kept when it is a literal, and a field with a default is optional.
-- [ ] A `T::Enum` becomes a `const` object with its literal values, and a type of the same name.
-- [ ] Field types are mapped for the scalar types, `T.nilable`, `T::Array`, `T::Hash`, `T.any` and the app's own classes. Any other type is `unknown`.
+- [ ] A `T::Struct` becomes a class with no superclass, whose constructor takes an object
+      with the declared fields. A `const` is `readonly`, a default is kept when it is a
+      literal, and a field with a default is optional.
+- [ ] A `T::Enum` becomes a `const` object with its literal values, and a type of the same
+      name.
+- [ ] Field types are mapped for the scalar types, `T.nilable`, `T::Array`, `T::Hash`,
+      `T.any` and the app's own classes. Any other type is `unknown`.
 - [ ] Methods that such a class defines are written as in any other class.
 - [ ] No generated file has an import, a comment or a name from Sorbet.
-- [ ] Nothing is added to a trails package at runtime. Signatures of other methods are not translated.
+- [ ] Nothing is added to a trails package at runtime. Signatures of other methods are not
+      translated.
