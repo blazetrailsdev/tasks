@@ -123,3 +123,13 @@ node -e "require('typescript/unstable/sync')"   # the API this package now uses
 Against trails `dfe898c189`. Where this note and the text above disagree, this note is current.
 
 Still waits on `recheck-ts7-api-surface`, which can start: TypeScript 7.1 is stable (`latest` is 7.1.2). The schedule notes above are history. `API#createBuildOrchestrator` exists since 7.1.1-rc, so "no programmatic `--build` in TS 7" is no longer certain.
+
+## Re-checked 2026-12-30 on TypeScript 7.1.2
+
+This note is current where it disagrees with the text above. The evidence is in the RFC, § "Re-check on TypeScript 7.1.2".
+
+- **`packages/tsc-core/lib/build.ts`: blocked.** Missing API: a public `API#createBuildOrchestrator`. The method exists at runtime and builds source rewritten through `new API({ fs: { readFile } })`, but it is `@internal`, absent from the `.d.ts`, and outside the 7.x compatibility promise ([microsoft/TypeScript#64709](https://github.com/microsoft/TypeScript/issues/64709)).
+- **`packages/trails-tsc/lib/lsp-plugin.ts` and `packages/activerecord-cli/lib/ts-plugin.ts`: blocked.** Missing API: a language-service extension that can rewrite `.ts` files. `CompilerOptions.plugins` is unsupported. A content mapper can serve `.tse`, but the compiler refuses to register one for `.ts` (TS18066).
+- **Not blocked:** `createSourceFile` from text, `createProgram`, the type checker and the diagnostic formatters are all public. `port-openapi-plugin-to-ts7-api` takes `openapi.ts`. `build-views.ts`, `build-autoload.ts`, `build-templates.ts`, `promise-conditions.ts`, `plugins/tse.ts` and `plugins/tse-diagnose.ts` can be ported on their own too, but that does not remove the 5.x dependency while the two above remain.
+
+When the build API goes public, check these against it: 7.1.2 ignores `dry` and `force` (a `dry` call writes files), returns no verbose status for `onStatus`, and calls `readFile` with no project, while `pluginFactory` is per config.

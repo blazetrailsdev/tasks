@@ -41,3 +41,9 @@ solution builder or up-to-date API (RFC 0125 § "What it does not close:
       `staleBuildMessage`.
 - [ ] `packages/parity/test/api-compare/build-freshness.test.ts` still builds real projects.
       No stubbed oracle for the up-to-date cases.
+
+## Re-checked 2026-12-30 on TypeScript 7.1.2
+
+`recheck-ts7-api-surface` found no API that can do this. `API#createBuildOrchestrator` is `@internal`, and its response has a status, diagnostics and three counts (`Projects`, `ProjectsBuilt`, `TimestampUpdates`), with no per-project reason.
+
+Do not try it with `{ dry: true }`: 7.1.2 and 7.2.0-dev.20261217.1 ignore the flag and really build. The details are in RFC 0125, § "Re-check on TypeScript 7.1.2".

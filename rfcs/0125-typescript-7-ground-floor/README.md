@@ -3,7 +3,7 @@ rfc: "0125-typescript-7-ground-floor"
 title: "Make TypeScript 7 the ground-floor version for trails"
 status: draft
 created: 2026-08-25
-updated: 2026-12-10
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - scripts
@@ -14,6 +14,8 @@ packages:
   - "activerecord"
   - "activesupport"
   - "activemodel"
+  - "parity"
+  - "website"
 clusters:
   - "build-infra"
 priority: 7
@@ -58,6 +60,10 @@ Targeting 7.0.2 means writing shims for things 7.1 gives us in thirteen weeks.
 Given no external dependents, that trade is not worth making.
 
 ### What 7.1 still does not give us
+
+**Updated 2026-12-30 by § "Re-check on TypeScript 7.1.2".** Both gaps are still open on 7.1.2. A build API
+now exists but is internal, and the plugin gap also holds back the models plugin
+that `trails new` installs. The paragraph below is the August finding.
 
 `trails-tsc`'s two gaps are **unchanged on the newest code** — verified against
 `7.1.0-dev.20260825.1` by both a content grep of `dist/` and the exported-name
@@ -401,6 +407,8 @@ tracking exactly the gaps below.
 
 ### API-surface mapping for our compiler-API consumers
 
+Superseded for 7.1.2 by § "Re-check on TypeScript 7.1.2".
+
 **Correction to the framing inherited from #59:** this repo has **four**
 compiler-API consumers, not two. `grep -rn 'from "typescript"'` across
 `packages/` (2026-08-25) finds **34 import sites**. Four more consumers sit
@@ -471,6 +479,8 @@ would be reworkable onto the snapshot API. The two above are not.
 **This is the whole remaining blocker, and it is one package.**
 
 #### Root-level tooling consumers (found 2026-09-23)
+
+Superseded for 7.1.2 by § "Re-check on TypeScript 7.1.2".
 
 The survey above counted the four **package** consumers of the compiler API.
 It missed four more. Three are dev tooling: two at the repo root and typedoc
@@ -559,7 +569,7 @@ This residue retires per consumer:
 - typescript-eslint and typedoc, when each publishes a peer range that admits 7.x.
 - `scripts/`, when TS 7 ships a programmatic build API.
 
-`recheck-ts7-api-surface` re-checks all three at 7.1 stable.
+`recheck-ts7-api-surface` re-checked all three on 7.1.2: see § "Re-check on TypeScript 7.1.2".
 
 ### What the virtual FS closes (measured 2026-08-25, TS 7.0.2)
 
@@ -603,6 +613,8 @@ is a short reimplementation rather than a gap.
 
 #### What it does **not** close: `--build`
 
+For 7.1.2, see § "Re-check on TypeScript 7.1.2": the internal build API does read source through `fs`.
+
 `trails-tsc/src/build.ts` is not merely a `--build` driver — it is a
 **virtualizing** build. `buildCompilerHost` (`src/host.ts`) intercepts `readFile`
 so plugins rewrite source text before the compiler sees it, and
@@ -629,6 +641,192 @@ in 7.1). Rebuilding those **is** reimplementing the solution builder.
 
 `trails-tsc` therefore stays blocked on both counts, and this is now a measured
 conclusion rather than an inference from the missing exports.
+
+### Re-check on TypeScript 7.1.2 (2026-12-30)
+
+`npm view typescript dist-tags` on 2026-12-30: `latest` 7.1.2, `rc` 7.1.1-rc, `next`
+7.2.0-dev.20261217.1. This section re-runs § "API-surface mapping" against the shipped `.d.ts` of
+`typescript@7.1.2` (git head [`715a8bf8`][ts712]) and replaces it where the two disagree. Trails
+still pins `7.1.1-rc`; `typescript-7-1-final-pin` moves it.
+
+| gap                          | closed in 7.1.2? | why                                                                                                                                                          |
+| ---------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| programmatic `--build`       | **no**           | It works at runtime and builds virtualized source, but it is [`@internal`][bo-internal], left out of the `.d.ts`, and outside the 7.x compatibility promise. |
+| language-service plugin host | **no**           | [`CompilerOptions.plugins`][plugins] is "parsed only so tools can report that native TypeScript does not support them".                                      |
+
+So `port-trails-tsc-to-ts7-api` stays blocked, on the build (`tsc-core`'s `build.ts` and `host.ts`)
+and the two editor plugins (`trails-tsc`'s `lsp-plugin.ts` and `activerecord-cli`'s `ts-plugin.ts`).
+Everything else it covers can be ported now.
+
+`✓` public · `~` reachable with rework · `!` runs, but internal · `✗` no equivalent
+
+| TS 5.x symbol                                                                                              | 7.1.2 | TS 7.1.2 replacement                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| node type guards, `SyntaxKind`, `ScriptTarget`, `ScriptKind`                                               | ✓     | `typescript/ast`                                                                                                                      |
+| `ModuleKind`; `Diagnostic`, `CompilerOptions`, `Program` types                                             | ✓     | `typescript/sync`                                                                                                                     |
+| `forEachChild`                                                                                             | ✓     | a method on `Node`                                                                                                                    |
+| `createScanner`, `getLeadingCommentRanges`                                                                 | ✓     | `typescript/ast/scanner`                                                                                                              |
+| **`createSourceFile` (parse from text)**                                                                   | ✓     | **was ✗.** `API.createSourceFile(fileName, text)` returns a lease whose `sourceFile` is the AST. Run on 7.1.2; no project needed      |
+| `createProgram`                                                                                            | ✓     | `API.createProgram`, or `createSnapshot({ openProjects })`                                                                            |
+| `createCompilerHost`, `createIncrementalCompilerHost`                                                      | ~     | `new API({ fs })` callbacks, or `createFileSystemLayer` for a fixed set of files (`typescript/fs`). `createVirtualFileSystem` is gone |
+| `getPreEmitDiagnostics`                                                                                    | ~     | composed from the `Program` getters; done in `activerecord-cli`'s `ar-program.ts`                                                     |
+| `readConfigFile`, `parseJsonConfigFileContent`                                                             | ✓     | the same names on `API`, plus `parseConfigFile`                                                                                       |
+| `findConfigFile`, `ts.sys`, `getDefaultLibFilePath`, `ExitStatus`                                          | ✗     | trivial                                                                                                                               |
+| `formatDiagnostics`, `formatDiagnosticsWithColorAndContext`, `sortAndDeduplicateDiagnostics`               | ✓     | **was ✗.** Exported from `typescript/sync`                                                                                            |
+| `flattenDiagnosticMessageText`                                                                             | ✓     | **was ✗.** `flattenDiagnosticMessage` takes the whole diagnostic                                                                      |
+| `transpileModule`, `Program.emit`                                                                          | ✓     | `API.transpileModule`, `Program.emit`, `emitToString`                                                                                 |
+| **`createSolutionBuilder`, `createSolutionBuilderHost`, `createEmitAndSemanticDiagnosticsBuilderProgram`** | !     | `API#createBuildOrchestrator`. See below                                                                                              |
+| watch builder                                                                                              | ✗     | none                                                                                                                                  |
+| **`LanguageServiceHost`, `ScriptSnapshot`, decorating a `LanguageService`**                                | ✗     | `LanguageService` has six methods, all queries. There is no host to supply and nothing to decorate                                    |
+
+#### `createBuildOrchestrator` does build virtualized source
+
+The probe is a two-project solution, `b` referencing `a`. A `readFile` callback adds a member to
+`a/src/post.ts` that is not on disk, and `b` uses it:
+
+```js
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { serverFS } from "typescript/fs";
+import { API } from "typescript/sync";
+
+const cwd = mkdtempSync(join(tmpdir(), "orchestrator-"));
+const write = (path, text) => {
+  mkdirSync(dirname(join(cwd, path)), { recursive: true });
+  writeFileSync(join(cwd, path), typeof text === "string" ? text : JSON.stringify(text));
+};
+const compilerOptions = {
+  composite: true,
+  outDir: "dist",
+  rootDir: "src",
+  module: "nodenext",
+  types: [],
+};
+write("tsconfig.json", { files: [], references: [{ path: "a" }, { path: "b" }] });
+write("a/tsconfig.json", { compilerOptions, include: ["src"] });
+write("a/src/post.ts", "export class Post {}\n");
+write("b/tsconfig.json", { compilerOptions, include: ["src"], references: [{ path: "../a" }] });
+write(
+  "b/src/use.ts",
+  'import { Post } from "../../a/src/post.js";\nexport const t: string = new Post().title;\n',
+);
+
+const names = "directoryExists fileExists getAccessibleEntries realpath stat writeFile removeFile";
+const fs = Object.fromEntries(names.split(" ").map((name) => [name, serverFS.useOS]));
+fs.readFile = (path) =>
+  path.endsWith("a/src/post.ts")
+    ? "export class Post { declare title: string; }\n"
+    : serverFS.useOS;
+
+for (const options of [{ fs: undefined }, { fs }]) {
+  const api = new API({ cwd, ...options });
+  const orchestrator = api.createBuildOrchestrator([cwd], { cwd });
+  orchestrator.clean();
+  const { status, diagnostics = [] } = orchestrator.build();
+  console.log(
+    status,
+    diagnostics.map((d) => d.text),
+  );
+  api.close();
+}
+console.log(readFileSync(join(cwd, "a/dist/post.d.ts"), "utf8"));
+```
+
+Run it as an `.mjs` file beside an installed `typescript@7.1.2`. It prints status 2 with TS2339's text,
+then status 0 and no errors, then a `post.d.ts` that has `title`. The other rows below are variations on
+it.
+
+| check                                           | result on 7.1.2                                                                                                                                                                                                            |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| without the virtual text                        | TS2339 in `b`, status 2                                                                                                                                                                                                    |
+| with it                                         | status 0. `a/dist/post.d.ts` has the virtual member, and `b` reads it through the reference                                                                                                                                |
+| second build                                    | nothing rebuilt                                                                                                                                                                                                            |
+| virtual text changes, file on disk does not     | nothing rebuilt. `tsc-core`'s TS 5 build does the same, so this is parity                                                                                                                                                  |
+| virtual text changes and the file's mtime moves | both projects rebuilt, new text emitted                                                                                                                                                                                    |
+| diagnostics                                     | returned as data with virtual positions, so `remapDiagnostics` in `ar-program.ts` applies                                                                                                                                  |
+| `clean()`                                       | deletes outputs and lists them                                                                                                                                                                                             |
+| `{ dry: true }`, `{ force: true }`              | **ignored. A `dry` call really builds and writes.** The client sends the flags flat; the [server][bo-params] reads them from `buildOptions`. Passing `{ buildOptions: { dry: true } }` works. Same on 7.2.0-dev.20261217.1 |
+| `verbose`                                       | no output: the server's build writer is [`io.Discard`][bo-discard], so `onStatus` has no source                                                                                                                            |
+| response                                        | status, diagnostics and three counts. No per-project up-to-date reason                                                                                                                                                     |
+
+What is missing is a **public** `API#createBuildOrchestrator`. The TypeScript team
+[says][api-status] that watch, incremental and build orchestrator APIs "will not land as stable in
+7.1 but may be added in future releases", and that this method is `@internal` and excluded from the
+declaration files.
+
+`readFile` is also told only the path, not the project. `pluginFactory` in `build.ts` makes one
+plugin set per config, so a port has to map each file to its project itself.
+
+#### Content mappers replace part of the plugin, and only for `.tse`
+
+7.1 has a new extension point, [content mappers][mapper-schema]: a separate process, named in
+`tsconfig.json`, that turns a file into TypeScript text plus a position map. The probe registered a
+mapper for `.tse`, then for `.ts`:
+
+| check                               | result on 7.1.2                                                                                                      |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `.tse` with `tsc -p` and `tsc -b`   | works. The error is at its position in the template, and `view.d.tse.ts` is emitted. No JavaScript is emitted for it |
+| `.tse` through `API` `openProjects` | works                                                                                                                |
+| `.tse` through the orchestrator     | fails with TS18099. Works on 7.2.0-dev.20261217.1 ([microsoft/TypeScript#65670][mapper-pr])                          |
+| `.ts`                               | **refused**, TS18066: an extension that [ends in a built-in one][mapper-reserved] cannot be registered               |
+
+Every run needs `--runExternalCode`. The editor side was not tested.
+
+So a mapper can take over the template half of `trails-tsc/lib/lsp-plugin.ts`. It cannot take over
+its `promiseConditionDiagnostics`, which need a type checker, or any of
+`activerecord-cli/lib/ts-plugin.ts`, which rewrites `.ts` model files. That second plugin is shipped
+DX now: `trails new` writes `@blazetrails/trails-tsc/ts-plugin` into the app's `tsconfig.json`, and
+it loads the models plugin.
+
+#### Cost of the rewrite alternative
+
+§ "Alternatives considered" rejects rewriting `trails-tsc` to do without the two APIs. Costed on
+2026-12-30. Current sizes are `wc -l`; new sizes are estimates.
+
+| piece                      | today                                                | rewrite                                                                                              | new LOC (est.) | what is lost                                                                                                                      |
+| -------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| build                      | `tsc-core` `build.ts` + `host.ts`, 216 lines         | write the virtualized sources to a shadow tree, run `tsc -b` there, and map paths and positions back | 400–600        | in-place outputs and `.tsbuildinfo`; relative paths out of the tree need rewriting                                                |
+| build, on the internal API | the same 216 lines                                   | `createBuildOrchestrator` with a `readFile` callback, and an exact `typescript` pin                  | 200–300        | any promise that the next 7.x still has it                                                                                        |
+| `.tse` in the editor       | `lsp-plugin.ts`, 233 lines                           | a content mapper process, and `contentMappers` in the generated `tsconfig.json`                      | 250–400        | promise-condition diagnostics in the editor; works only where external code is trusted                                            |
+| models in the editor       | `ts-plugin.ts`, 992 lines, with 1,049 lines of tests | generate declaration files for the models on disk                                                    | not estimated  | unsaved edits do not show until the generator runs. Needs its own design, since it replaces virtualization rather than porting it |
+
+**Decision: still rejected, and still waiting on upstream.** The build and `.tse` rows are
+affordable, but the models row has no TS 7 mechanism, so doing the others leaves 5.x in place under
+the editor. If the 5.x build ever becomes a problem on its own, the internal-API row is the cheap
+one.
+
+#### Tools that hold an older `typescript`
+
+Checked with `npm view` on 2026-12-30.
+
+| tool                                        | `typescript` range                             | trails resolves | can leave now?                                                                                                              |
+| ------------------------------------------- | ---------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `typescript-eslint` 8.79.0                  | `>=4.8.4 <6.1.0`, same on `canary`             | 6.0.3           | no. [typescript-eslint#13496][tse-issue] tracks it                                                                          |
+| `ts-api-utils` 2.5.1                        | `>=4.8.4`                                      | 6.0.3           | no. It goes with typescript-eslint                                                                                          |
+| `@vitest/eslint-plugin` 1.6.30              | `>=6.0.0`                                      | 6.0.3           | no. It goes with typescript-eslint                                                                                          |
+| `typedoc` 0.28.20                           | `5.0.x` to `6.0.x`                             | 6.0.3           | no. [typedoc#3098][typedoc-issue] tracks it, with no date                                                                   |
+| `@sveltejs/kit` 3.7.0                       | `^6.0.0 \|\| ^7.1.0`                           | 5.9.3           | **yes.** `svelte-kit sync` ran with only 7.1.2 installed. Story `svelte-kit-and-expo-leave-the-ts5-pin`                     |
+| `@expo/require-utils` 58.0.6                | `^5.0.0 \|\| ^5.0.0-0 \|\| ^6.0.0 \|\| ^7.0.0` | 5.9.3           | **yes.** It loaded an `app.config.ts` with only 7.1.2 installed. Same story                                                 |
+| `ts-json-schema-generator` 3.0.0            | dependency `^7.1.2` (trails has 2.10.0)        | 5.9.3           | **yes, with a port**, once the pin is 7.1.2. `openapi.ts` hands it a TS 5 `Program`. Story `port-openapi-plugin-to-ts7-api` |
+| parity tooling and `scripts/`, parse only   | `typescript-5` alias                           | 5.9.3           | **yes.** `API.createSourceFile` was the missing piece. Story `port-parity-parsers-to-ts7-api`                               |
+| parity tooling and `scripts/`, type checker | `typescript-5` alias                           | 5.9.3           | **yes, no API is missing.** Speed and identical output are unproven. Story `port-parity-checker-programs-to-ts7-api`        |
+
+The parity tooling no longer uses `createSolutionBuilder`: `build-freshness.ts` runs
+`tsc --build --dry`. So it stopped waiting for a build API, and § "Root-level tooling consumers" is
+out of date on that point.
+
+[ts712]: https://github.com/microsoft/TypeScript/tree/715a8bf8d11b6ffac48be74167ea8caefa09e7a7
+[bo-internal]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/packages/typescript/src/api/sync/api.ts#L630-L631
+[bo-params]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/tsc/internal/api/proto.go#L1069-L1075
+[bo-discard]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/tsc/internal/api/session.go#L2080-L2081
+[plugins]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/packages/typescript/src/api/compilerOptions.generated.ts#L91
+[api-status]: https://github.com/microsoft/TypeScript/issues/64709
+[mapper-schema]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/packages/typescript/schemas/contentmapper.schema.json
+[mapper-reserved]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/tsc/internal/contentmapper/contentmapper.go#L79
+[mapper-pr]: https://github.com/microsoft/TypeScript/pull/65670
+[tse-issue]: https://github.com/typescript-eslint/typescript-eslint/issues/13496
+[typedoc-issue]: https://github.com/TypeStrong/typedoc/issues/3098
 
 ### Compatibility survey, re-verified 2026-08-25
 
@@ -727,12 +925,14 @@ fear, not a measurement; the real thing is a 15-file allowlist.
   programmatic `--build`, no LS plugin hosting (both measured, § "What it does
   not close"). It keeps a pinned 5.x. This is **not** on the ground-floor path —
   it publishes only `trails-tsc-views`, serving the roadmap-stage TSE views
-  pipeline.
-- **Migrating the root dev tooling to a TS 7 API.** That covers
-  typescript-eslint, typedoc and the `scripts/` parity tooling. Two are blocked
-  upstream and one is blocked on the missing build API (§ "Root-level tooling
-  consumers"). They keep a scoped 5.9.3 alias, and none of it is published or
-  under the shipped DX.
+  pipeline. (2026-12-30: no longer true. It also publishes the editor plugin that
+  `trails new` installs, so it is part of the shipped DX. The two gaps are still
+  open. See Open question 1.)
+- **Migrating typescript-eslint and typedoc to a TS 7 API.** Both are blocked
+  upstream and keep a scoped 6.0.3. Neither is published or under the shipped
+  DX. (2026-12-30: the `scripts/` and parity tooling was listed here too, as
+  blocked on the missing build API. It no longer needs one, so it has stories
+  now: § "Re-check on TypeScript 7.1.2".)
 - **Migrating `activerecord-cli`'s build mode off the TS 5.x solution
   builder** (added 2026-09-23, `scope-activerecord-cli-build-mode-ts5-seam`).
   `trails-tsc --build` is `createArSolutionBuilder`
@@ -754,10 +954,14 @@ fear, not a measurement; the real thing is a 15-file allowlist.
 - **Re-proposing #59's split.** That split was permanent, load-bearing, and sat
   under the shipped DX. This RFC puts the entire shipped DX on TS 7 and leaves a
   5.x dependency only in a package whose blocked feature is not yet a product.
+  (2026-12-30: no longer true. The editor plugins and `trails-tsc --build` are
+  shipped, and both run on 5.x. Whether that is the split #59 was rejected for is
+  the operator's call, in Open question 1.)
 - **Measuring or optimising editor / language-service latency.** Deliberately
   postponed: the TSE language-service plugin is not wired into any `tsconfig` or
   editor config in this repo, so there is no editor integration to regress or
-  improve yet. Revisit when the views pipeline ships.
+  improve yet. Revisit when the views pipeline ships. (2026-12-30: no longer
+  true. `trails new` and five example apps list the plugin in `tsconfig.json`.)
 - **Building the dual-run diagnostic-parity gate from RFC #59.** The measured
   diagnostic delta is 2 errors in 1 file and the `.d.ts` delta is 14 files. A
   parity harness is disproportionate to a 15-row allowlist; if we migrate, the
@@ -791,6 +995,7 @@ fear, not a measurement; the real thing is a 15-file allowlist.
   as premature: the shell-out is structurally impossible (§ "What it does not
   close"), and the package is off the ground-floor path anyway, so the rewrite
   buys nothing a pinned 5.x does not.
+  Costed on 2026-12-30 in § "Re-check on TypeScript 7.1.2", and still rejected.
 - **Adopt TS 7 for CI only, keep TS 5.x locally.** Rejected: drift between what
   CI checks and what developers check, for the axis with the smallest payoff.
 
@@ -826,12 +1031,18 @@ stable on 2026-11-24. Every story branches from `main` and stands alone.
      `account-for-root-ts5-api-consumers` records that decision.
 
 5. **Deferred.**
-   - `port-trails-tsc-to-ts7-api` — blocked upstream; no solution-builder or
-     watch API exists in 7.1 either.
-   - `recheck-ts7-api-surface` — 7.1 is stable (npm `latest` was 7.1.2 on
-     2026-12-27), so re-check the two gaps now. `typescript-7-1-final-pin`
-     moves the pin.
+   - `port-trails-tsc-to-ts7-api` — blocked upstream on two things: a public
+     `API#createBuildOrchestrator`, and any way to host a language-service
+     plugin that rewrites `.ts` files.
+   - `recheck-ts7-api-surface` — done 2026-12-30 on 7.1.2. Neither gap closed.
+     It found four consumers that can leave 5.9.3 now:
+     `svelte-kit-and-expo-leave-the-ts5-pin`, `port-openapi-plugin-to-ts7-api`,
+     `port-parity-parsers-to-ts7-api` and
+     `port-parity-checker-programs-to-ts7-api`.
    - `measure-editor-ls-latency` — postponed with the views pipeline.
+     (2026-12-30: that reason no longer holds, since `trails new` installs the
+     plugin. It stays blocked because TS 7 cannot host the plugin, so there is no
+     like-for-like editor to compare.)
 
 ## Verification
 
@@ -864,7 +1075,9 @@ stable on 2026-11-24. Every story branches from `main` and stands alone.
    _Recommendation:_ it does not — the rejected split sat under the shipped DX,
    this residue sits under an unshipped pipeline. If the reviewer disagrees, the
    fallback is Rollout phase 1 alone (fix the peer ranges), which is correct
-   either way.
+   either way. (2026-12-30: the premise has changed. `trails new` now installs the
+   editor plugin, so part of the 5.x residue is under the shipped DX. No TS 7 API
+   can host it, so this is still the operator's call.)
 2. **Should `activerecord`'s `type-virtualization` consume the TS 7 API at all?**
    It is published surface, the API is out-of-process (~99ms spawn, where today's
    parse is in-process), and it is exported under `unstable/` with no semver
@@ -930,3 +1143,9 @@ dist-tags time`, queried 2026-08-25.
   activesupport test. The first three keep a scoped 5.9.3 alias as dev-only
   tooling, and the test moves to the 7.1 API in the flip. Found while claiming
   `flip-build-to-ts7` (story `account-for-root-ts5-api-consumers`).
+
+- 2026-12-30: added § "Re-check on TypeScript 7.1.2" (story
+  `recheck-ts7-api-surface`). Neither `trails-tsc` gap closed. The build
+  orchestrator builds virtualized source but is internal, and plugins are still
+  unsupported. `createSourceFile` and the diagnostic formatters are public now,
+  so the parity tooling is no longer blocked.
