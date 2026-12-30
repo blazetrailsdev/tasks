@@ -40,10 +40,23 @@ packages:
   - app-parity
   - strong-migrations
   - activejob
+  - activesupport
+  - ruby-compat
+  - warden
+  - omniauth
+  - oauth2
+  - lograge
+  - jbuilder
+  - msgpack
+  - zeitwerk
+  - inertia
+  - i18n
+  - actioncable
 clusters:
   - gates
   - package-type-tests
   - type-checker-integration
+  - never-types
 related-rfcs:
   - "0100-package-size-and-publish-shape"
   - "0242-activerecord-actionpack-type-polish"
@@ -136,6 +149,15 @@ A test that only shows valid code compiling does not meet the bar: `unknown` par
 - **What is counted:** the emitted `.d.ts`, as in the figures above, so an inferred `unknown` counts the same as a written one. The gate builds the base ref in a temporary worktree and compares each declaration file on both sides.
 - **The receipt:** `@returnsUnknown PERMANENT` in the member's JSDoc, for a value Ruby itself does not know, or `@returnsUnknown CONVERGEABLE <story-id>` for one to fix later. These are the two shapes `docs/parity-gates.md` allows, with no prose. `tsc` keeps JSDoc in the declaration, so the gate reads the receipt there. A receipted member is not counted, so a new port can merge with a correct `unknown`.
 
+### Parameters and casts typed `never`
+
+An audit of every `never` on 2026-12-30 (trails `b4a4ce85df`) found 2,891. Most are correct: functions that throw, conditional types and constraints. Two uses are not, and the `never-types` cluster has them:
+
+- **A callback parameter typed `never`.** `(value: never) => unknown` accepts any callback, but one written without an annotation cannot use its argument. `normalizes("email", { with: (email) => email.trim() })` does not compile. A scan found 75 public methods in 18 packages. Each gets the type its Ruby passes, and a count per declaration file keeps new ones out.
+- **`as never` as a double cast.** It discards what `as unknown as` does and no gate counted it. The count covers `lib/` only: 1,259 of the casts that may hide a mismatch (1,517 at most) are in tests, mostly partial mocks and deliberately invalid input. Removing those is not a goal.
+
+The callback stories come first, since an app meets those faults. No story in the cluster waits for another.
+
 ### Checking README examples
 
 - **No `any` preamble.** The guide checker declares `user`, `post`, `User` and others as `any`, and a call on `any` checks nothing. READMEs do not get it.
@@ -198,3 +220,4 @@ None. The operator settled both on 2026-12-28:
 
 - 2026-12-28: initial RFC
 - 2026-12-28: settle the `unknown` receipt, the README rules and the pending-list rule; add the wave story and the `trails-tsc` stories
+- 2026-12-30: add the `never-types` cluster, from an audit of every `never` type
