@@ -24,15 +24,18 @@ gets this from `Capybara.reset_sessions!` in `after_teardown`
 (`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/system_testing/test_helpers/setup_and_teardown.rb`),
 whose `Session#reset!` calls `wait_for_pending_requests`. `afterTeardown`
 (`packages/actionpack/lib/action-dispatch/system-testing/test-helpers/setup-and-teardown.ts`)
-now does the same with `Promise.allSettled(vite.pendingRequests)`.
+now does the same: it closes the context, then polls `vite.pendingRequests` every 10ms, and
+after 60 seconds raises Capybara's "Requests did not finish in 60 seconds" with their URIs.
 
 About 25 system tests build a `SystemTestCase` inside a Vitest `describe` and end with
 `await t._context?.close()` instead: `packages/lexxy/test/system/*`, `packages/turbo/test/**`,
-`packages/devise-passwordless/test/application-system-test-case.ts`,
-`packages/actiontext/test/system/system-test-helper.system.test.ts`, `examples/chat/test` and
-`examples/electron-writebook/test/system`. They cannot call `afterTeardown`: its fixture
-teardown looks up a method named after the test and raises `NameError`. Only
-`rich-text-editor.system.test.ts` waits by hand, since it was the one seen to fail.
+`packages/devise-passwordless/test/application-system-test-case.ts`, `examples/chat/test` and
+`examples/electron-writebook/test/system`.
+
+Called as it is, `afterTeardown` raises `NameError` there: its check for missing assertions
+looks up a method named after the test. Setting the assertion count first avoids that. Both
+system tests in `packages/actiontext/test/system/` do it in `afterEach`, and are the pattern
+to follow: `t.assertions = expect.getState().assertionCalls;`, then `await t.afterTeardown();`.
 
 ## Acceptance criteria
 
