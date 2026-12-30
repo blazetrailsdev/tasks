@@ -1,0 +1,54 @@
+---
+title: "Logger rotates its log file"
+status: ready
+updated: 2026-12-18
+rfc: "0000-running-an-app-in-production"
+cluster: errors-and-logs
+packages: ["ruby-compat"]
+deps: []
+deps-rfc: []
+est-loc: 500
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/ruby-compat/src/logger/log-device.ts` ports stdlib `Logger::LogDevice`
+(`vendor/ruby/v3.3.11/lib/logger/log_device.rb`) for its IO arm only. Left out,
+each receipted `CONVERGEABLE ruby-compat-logger-log-device-file-arms`:
+
+- `include MonitorMixin` / `mon_initialize` and the `synchronize` blocks in
+  `write`, `close`, `reopen` (`log_device.rb:12,17,33,54,66`). ruby-compat's
+  `Monitor#synchronize` is async; `write` is synchronous.
+- Log rotation: `include Period` (`period.rb`), `next_rotate_time`,
+  `check_shift_log`, `lock_shift_log`, `shift_log_age`, `shift_log_period`
+  (`log_device.rb:22-27,35-41,125-206`).
+- `open_logfile` opens `File::WRONLY | File::APPEND` and falls to
+  `create_logfile` (`CREAT | EXCL`, `flock`, `add_log_header`) on `ENOENT`
+  (`log_device.rb:95-123`). ruby-compat `File.open` takes only a string mode,
+  so the port opens `"a"` and never writes the header.
+- `set_dev` checks `respond_to?(:close)` as well as `:write`
+  (`log_device.rb:80`); the port drops it because existing callers pass
+  write-only sinks.
+
+## Acceptance criteria
+
+- `File.open` accepts an integer mode (`rb_io_extract_modeenc`), and
+  `open_logfile` / `create_logfile` / `add_log_header` are ported as written.
+- Rotation and `Period` ported; a size-shift test mirrors Ruby's
+  `test/logger/test_logdevice.rb`.
+- `synchronize` and the `close` check converge or are ratified; every
+  `CONVERGEABLE ruby-compat-logger-log-device-file-arms` receipt is gone.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran: a `Logger` with a shift size of 1,000 bytes wrote one file of 30,600 bytes and never rotated. trails already passes a size: `config.logFileSize` reaches `new Logger(file, 1, size)` (`packages/trailties/lib/application/bootstrap.ts:75`), so the setting does nothing today. It is 100 MB in development and test (`configuration.ts:375`), and unset in production, where a generated app logs to STDOUT. The apps affected in production are those that log to a file.
+
+The file is now `packages/ruby-compat/lib/logger/log-device.ts`. Open question 5 of this RFC decides whether `write` may use synchronous file calls.
