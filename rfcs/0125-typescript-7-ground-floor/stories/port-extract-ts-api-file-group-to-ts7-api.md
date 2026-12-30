@@ -5,7 +5,8 @@ updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
 packages: ["parity"]
-deps: []
+deps:
+  - choose-extraction-cache-key-for-ts7-checker
 deps-rfc: []
 est-loc: 700
 priority: null
