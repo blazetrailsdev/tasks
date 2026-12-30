@@ -24,11 +24,14 @@ closed-reason: null
 - `base.skipTimeZoneConversionForAttributes = ["sent_at"]` in a hook gives `TimeWithZone | Time`; in the class body it gives `Time`.
 - `const concern = extend(Acc, Concern); concern.included(null, function () {})`, the spelling of `examples/conduit/app/controllers/concerns/authentication.ts:61-63`, is typed as nothing (`hooksOf`).
 - An expression-bodied hook, `[included]: (base) => base.hasMany("users")`, is typed as nothing.
+- `export default defineModule({...})`, `defineModule({...}) as Y`, `defineModule({...} satisfies X)` and `(base as any).hasMany("users")` inside the hook are typed as nothing.
+- A relative `import("../user.js").User` in a scope parameter's type becomes `unknown`; its specifier could be rebased onto the model's directory.
 - A scope parameter type the concern exports with `export { Opt }` becomes `unknown` (`qualifiedType`); `export interface Opt` gives `import("...").Opt`.
 
 ## Acceptance criteria
 
 - `serialize` and a literal skip list in an `included` hook type the column as the same statement in the class body does, in `trails-tsc` and the editor plugin.
-- Both hook spellings above type their macros on the including model.
+- Every hook spelling above types its macros on the including model.
+- A relative `import(...)` type is written with a specifier the model file resolves to the same file.
 - A type exported by an `export { Opt }` or `export { Opt as Other }` clause is written as an `import(...)` of the exported name.
 - Each has a case in `packages/activerecord-cli/test/type-virtualization/transitive-extends-walker.trails.test.ts`.

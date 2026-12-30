@@ -23,9 +23,10 @@ closed-reason: null
 - `Object.defineProperties(Post, { skipTimeZoneConversionForAttributes: { value: [...] } })` (`readDefinedList` handles only `defineProperty` and `Reflect.set`).
 - `Post[K] = [...]` where the `const K` is imported (`literalText` reads same-file constants only).
 - `Object.assign(Post, attrs)` where only a package's `.d.ts` says that `attrs` has the key.
+- An in-place change to an exported `const` list through three namespace forms (`isImported` in `module-links.ts` accepts only `ns.name` where `ns` is a direct `import * as`): `const { LIST: l } = ls; l.push(...)`, `ls["LIST"].push(...)`, and `export * as lists from "./lists.js"` in a barrel followed by `lists.LIST.push(...)`.
 - A list passed to a class's static method declared in another file (`importedNodes` in `module-links.ts` does not follow an import into a class declaration).
 
 ## Acceptance criteria
 
-- Each write above types the model's datetime columns `TimeWithZone | Time` in `trails-tsc` and the editor plugin, with a case each in `packages/activerecord-cli/test/type-virtualization/transitive-extends-walker.trails.test.ts`.
+- Each write or change above types the model's datetime columns `TimeWithZone | Time` in `trails-tsc` and the editor plugin, with a case each in `packages/activerecord-cli/test/type-virtualization/transitive-extends-walker.trails.test.ts`.
 - A static method that only reads the list changes no column.
