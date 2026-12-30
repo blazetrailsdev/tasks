@@ -94,7 +94,7 @@ A method that is declared as a property on `Base`, `ActionController::Base` or a
 
 - `story-pages-and-dashboard-render-through-instance-assigns` (RFC 0136, blocked) depends on `trails-tsc-views-strict-mode-types-helpers-and-locals-fed-views`. This RFC is the last to activate, so do that story early. It depends on nothing. See question 3.
 - `lsp-diagnostic-remap` (RFC 0035) is closed: the editor maps positions in `packages/activerecord-cli/lib/ts-plugin.ts`. `tse-view-diagnostics-map-to-tse-source` maps them on the command line and waits for nothing.
-- `model-type-plugin-registers-gem-class-macros` (RFC 0385, draft) changes the same model walker as `trails-tsc-resolves-spread-skip-time-zone-conversion-lists`.
+- `model-type-plugin-registers-gem-class-macros` (RFC 0424, draft) changes the same model walker as `trails-tsc-resolves-spread-skip-time-zone-conversion-lists`.
 - RFC 0136 is where most `trails-tsc` faults were found. trailmap can delete its own workarounds when it takes a trails release with these fixes. That is not part of this RFC.
 
 ### `views-and-trails-tsc` (10)

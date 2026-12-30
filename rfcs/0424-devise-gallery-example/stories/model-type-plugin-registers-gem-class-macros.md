@@ -2,7 +2,7 @@
 title: "model-type-plugin-registers-gem-class-macros"
 status: draft
 updated: 2026-12-16
-rfc: "0385-twitter-clone-full"
+rfc: "0424-devise-gallery-example"
 cluster: null
 packages:
   - "activerecord-cli"

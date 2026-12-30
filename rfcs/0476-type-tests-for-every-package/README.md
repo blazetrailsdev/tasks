@@ -146,7 +146,7 @@ A test that only shows valid code compiling does not meet the bar: `unknown` par
 ### Where the type checker comes in
 
 - A type test that declares a model runs under `trails-tsc`; every other test runs under `tsc`. A README block with a model does the same.
-- Active Record's own macros are read by the walker. A gem's macro is registered by the gem, through the `trails.modelMacros` entry that `model-type-plugin-registers-gem-class-macros` (RFC 0385) adds, so the walker does not grow a case per gem. `aasm` has its own story in RFC 0461.
+- Active Record's own macros are read by the walker. A gem's macro is registered by the gem, through the `trails.modelMacros` entry that `model-type-plugin-registers-gem-class-macros` (RFC 0424) adds, so the walker does not grow a case per gem. `aasm` has its own story in RFC 0461.
 - Not every macro needs this. Turbo's `broadcastsTo` and Kaminari's `paginatesPer` create no members named by the call, and a plain declaration already types them.
 
 ## Non-goals

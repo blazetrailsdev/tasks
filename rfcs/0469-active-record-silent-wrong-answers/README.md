@@ -90,7 +90,7 @@ For a relation built on a cold schema, the operator ruled on 2026-12-27 that the
 ### Work in other RFCs
 
 - `hub-and-stats-connect-through-connects-to` (RFC 0136, ready) waits for `connects-to-is-synchronous-and-callable-from-a-class-body`. It is the first real user of the fix, so its two classes are a good test case.
-- `test-env-leaves-schema-cache-cold-for-sync-new` (RFC 0385, draft) also changes the schema warm-up in `packages/trailties/lib/trailties/active-record.ts`. Do it and `schema-cache-warm-reaches-unmerged-database-config-under-database-url` one after the other, not side by side.
+- `test-env-leaves-schema-cache-cold-for-sync-new` (RFC 0424, draft) also changes the schema warm-up in `packages/trailties/lib/trailties/active-record.ts`. Do it and `schema-cache-warm-reaches-unmerged-database-config-under-database-url` one after the other, not side by side.
 
 ### `queries-and-writes` (9)
 

@@ -28,6 +28,9 @@ packages:
   - "omniauth-entra-id"
   - "omniauth-openid-connect"
   - "omniauth-saml"
+  - "trailties"
+  - "activerecord-cli"
+  - "activestorage"
 clusters:
   - letter-opener
   - playground-runtime

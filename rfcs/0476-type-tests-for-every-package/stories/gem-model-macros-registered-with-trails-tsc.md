@@ -21,7 +21,7 @@ closed-reason: null
 
 `this.hasPaperTrail()` type-checks, because `packages/paper-trail/lib/has-paper-trail.ts` declares it on `Base`. What it adds to the model does not: `post.versions` and `post.paperTrail` are errors under `trails-tsc` (run on 2026-12-28). The package exports a `PaperTrailModel` interface that an app must merge by hand.
 
-`model-type-plugin-registers-gem-class-macros` (RFC 0385) lets a package register its macros with a `trails.modelMacros` entry in `package.json`, and moves Devise and Active Storage to it. A registration receives literal strings and options, and returns interfaces, named members or both. `hasRichText("body")` needs named members, and `hasPaperTrail({ versions: … })` needs both. Action Text's `hasRichText` stays hard-coded in `walker.ts`.
+`model-type-plugin-registers-gem-class-macros` (RFC 0424) lets a package register its macros with a `trails.modelMacros` entry in `package.json`, and moves Devise and Active Storage to it. A registration receives literal strings and options, and returns interfaces, named members or both. `hasRichText("body")` needs named members, and `hasPaperTrail({ versions: … })` needs both. Action Text's `hasRichText` stays hard-coded in `walker.ts`.
 
 ## Acceptance criteria
 
