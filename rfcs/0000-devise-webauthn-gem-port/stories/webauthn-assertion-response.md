@@ -25,7 +25,7 @@ RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
-- [ ] `authenticator_assertion_response_spec.rb:1-328,603-640` passes, with its shared examples used 29 times. The top-origin table between them is in `webauthn-top-origin-checks`.
+- [ ] `authenticator_assertion_response_spec.rb:1-328,634-640` passes, with its shared examples used 28 times. The top-origin table (329-602) is in `webauthn-top-origin-checks`, and the migrated U2F credential (604-632) is in `webauthn-fido-u2f-and-apple-attestation`.
 - [ ] A bad signature with a bad count raises `SignatureVerificationError`.
 - [ ] The count must rise unless both values are 0. A stored `0n` and a stored `0` behave the same.
 - [ ] `verify` and `valid?` are synchronous, and `valid?` is `false` for a wrong signature.

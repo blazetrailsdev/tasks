@@ -328,9 +328,9 @@ browsers also need the 3 stories marked with a plus sign.
 |     8 | `devise-webauthn-challenge-stores` ★          | Challenge stores and the credential parameter                                    |     550 | 20               |
 |     8 | `webauthn-attestation-response` ★             | Shared response checks and `AuthenticatorAttestationResponse`                    |     700 | 8, and 26 shared |
 |     9 | `webauthn-packed-attestation`                 | `packed` attestation, and certificate chains per relying party                   |     600 | 21               |
-|     9 | `webauthn-assertion-response` ★               | `AuthenticatorAssertionResponse`                                                 |     500 | 4, used 29 times |
+|     9 | `webauthn-assertion-response` ★               | `AuthenticatorAssertionResponse`                                                 |     500 | 4, used 28 times |
 |     9 | `webauthn-credential-with-attestation` ★      | `Credential.from_create` and `PublicKeyCredentialWithAttestation`                |     450 | 17               |
-|    10 | `webauthn-fido-u2f-and-apple-attestation`     | `fido-u2f` and `apple` attestation, and `U2fMigrator`                            |     650 | 20               |
+|    10 | `webauthn-fido-u2f-and-apple-attestation`     | `fido-u2f` and `apple` attestation, and `U2fMigrator`                            |     650 | 20, and 2 shared |
 |    10 | `webauthn-android-key-attestation`            | `android-key` attestation                                                        |     400 | 14               |
 |    10 | `webauthn-tpm-attestation`                    | `tpm` attestation                                                                |     650 | 27               |
 |    10 | `devise-webauthn-passkey-registration` ★      | Passkey registration and removal                                                 |     600 | 24               |
