@@ -1,7 +1,7 @@
 ---
 title: "solid-queue async processes lifecycle setup races worker registration"
-status: in-progress
-updated: 2026-12-29
+status: done
+updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

@@ -1,6 +1,6 @@
 ---
 title: "Bump sidekiq to the first trails release that contains trails#12004"
-status: ready
+status: blocked
 updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-30T02:45:13Z"
+assignee: "sidekiq-bumps-to-the-trails-release-with-trails-12004"
+blocked-by: "Waits for the operator to cut the trails release after 0.1.0-alpha0.20 (the newest on npm on 2026-12-29). trails main has the three fixes (bd3287e072, 7445e8195b, ddf21d2bb1); no tag contains them. Nothing is changed in sidekiq yet. When it is on npm: take the bump pull request trails-release.yml opens, carry over the constant-residue and README commits of sidekiq#18, cherry-pick 58453f2 (the transactionalPushBang port, unpushed, on local branch trails-0.1.0-alpha0.20), add the PERMANENT receipt at session in lib/sidekiq/web/action.ts, then close sidekiq#18."
 closed-reason: null
 ---
 

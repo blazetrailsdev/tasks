@@ -1,6 +1,6 @@
 ---
 title: "ActionView::Base.logger and Action Cable's config.logger are typed, not unknown"
-status: in-progress
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: trails#12050
-claim: "2026-12-30T00:22:14Z"
-assignee: "abstract-class-model-compiles-under-trails-tsc"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

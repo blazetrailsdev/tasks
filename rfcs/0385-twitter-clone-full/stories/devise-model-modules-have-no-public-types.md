@@ -1,6 +1,6 @@
 ---
 title: "devise-model-modules-have-no-public-types"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0385-twitter-clone-full"
 cluster: null

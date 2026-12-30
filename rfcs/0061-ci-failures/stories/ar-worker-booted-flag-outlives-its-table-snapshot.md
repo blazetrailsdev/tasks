@@ -1,7 +1,7 @@
 ---
 title: "An AR test worker's booted flag can outlive its boot-laid table snapshot"
-status: in-progress
-updated: 2026-12-29
+status: done
+updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

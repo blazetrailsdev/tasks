@@ -1,6 +1,6 @@
 ---
 title: "Executor run!: cost per Action Cable worker task"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0381-chat-request-path-benchmark"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "JSON.encode: cost per Action Cable delivery"
-status: claimed
+status: done
 updated: 2026-12-30
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#12053
 claim: "2026-12-30T01:15:36Z"
 assignee: "association-scope-cost-per-chat-post"
 blocked-by: null

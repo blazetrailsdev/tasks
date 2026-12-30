@@ -1,7 +1,7 @@
 ---
 title: "JobsLifecycleTest times out on a failing job and takes the file down (SQLite shard 2)"
-status: in-progress
-updated: 2026-12-29
+status: done
+updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

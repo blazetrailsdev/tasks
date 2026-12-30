@@ -1,6 +1,6 @@
 ---
 title: "flipper: keep the cause of errors raised from a rescue in Typecast and Groups"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: null

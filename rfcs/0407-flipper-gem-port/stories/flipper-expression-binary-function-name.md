@@ -1,6 +1,6 @@
 ---
 title: "flipper: find an expression function named by a binary String"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: null

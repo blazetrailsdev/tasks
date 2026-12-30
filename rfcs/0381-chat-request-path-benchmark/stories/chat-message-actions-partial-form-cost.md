@@ -1,6 +1,6 @@
 ---
 title: "Chat's message actions partial: form and tag helper cost"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
