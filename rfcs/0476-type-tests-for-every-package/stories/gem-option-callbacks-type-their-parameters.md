@@ -1,6 +1,6 @@
 ---
 title: "Callbacks passed to jwt, oauth2, lograge, jbuilder and msgpack type their parameters"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: never-types

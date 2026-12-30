@@ -1,6 +1,6 @@
 ---
 title: "flipper: port ReadOnly and ActorLimit, with the Strict specs"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
@@ -9,7 +9,7 @@ deps: ["flipper-wrapping-adapters"]
 deps-rfc: []
 est-loc: 470
 priority: null
-pr: null
+pr: trails#12092
 claim: "2026-12-30T21:07:27Z"
 assignee: "flipper-chain"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "rbModToS accepts what it handles, and a member that returns is not typed never"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: never-types

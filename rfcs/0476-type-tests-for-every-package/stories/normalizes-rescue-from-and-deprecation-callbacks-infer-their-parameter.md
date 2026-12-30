@@ -1,6 +1,6 @@
 ---
 title: "normalizes, rescueFrom and deprecation callbacks type their parameter"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: never-types

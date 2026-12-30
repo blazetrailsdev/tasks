@@ -1,6 +1,6 @@
 ---
 title: "ci-test-comparison-passes-extra-test-paths"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0332-parity"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: 1
-pr: null
+pr: trails#12092
 claim: "2026-12-30T21:07:27Z"
 assignee: "flipper-chain"
 blocked-by: null

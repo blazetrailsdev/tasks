@@ -1,6 +1,6 @@
 ---
 title: "flipper: port SetupEnv and Memoizer"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app
@@ -9,7 +9,7 @@ deps: ["flipper-entry-and-dsl-specs", "flipper-sync-adapter", "flipper-cache-ada
 deps-rfc: []
 est-loc: 590
 priority: null
-pr: null
+pr: trails#12092
 claim: "2026-12-30T21:07:27Z"
 assignee: "flipper-chain"
 blocked-by: null

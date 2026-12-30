@@ -1,6 +1,6 @@
 ---
 title: "json-unsafe-walks-a-ruby-compat-hash"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#21
+claim: "2026-12-30T22:48:12Z"
+assignee: "json-unsafe-walks-a-ruby-compat-hash"
 blocked-by: null
 closed-reason: null
 ---

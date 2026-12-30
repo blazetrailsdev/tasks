@@ -1,6 +1,6 @@
 ---
 title: "flipper: port CacheBase and the ActiveSupport cache adapter"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
@@ -9,7 +9,7 @@ deps: ["flipper-guard-adapters"]
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
+pr: trails#12092
 claim: "2026-12-30T21:07:27Z"
 assignee: "flipper-chain"
 blocked-by: null

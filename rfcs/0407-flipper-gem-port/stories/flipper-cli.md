@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the flipper command"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app
@@ -9,7 +9,7 @@ deps: ["flipper-engine", "ruby-compat-option-parser-order-and-permute"]
 deps-rfc: []
 est-loc: 430
 priority: null
-pr: null
+pr: trails#12092
 claim: "2026-12-30T21:07:27Z"
 assignee: "flipper-chain"
 blocked-by: null

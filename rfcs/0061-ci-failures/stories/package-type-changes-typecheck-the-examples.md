@@ -1,6 +1,6 @@
 ---
 title: "A PR that changes a package's public types typechecks the examples"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12093
+claim: "2026-12-30T22:18:32Z"
+assignee: "package-type-changes-typecheck-the-examples"
 blocked-by: null
 closed-reason: null
 ---
