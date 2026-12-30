@@ -24,7 +24,7 @@ known macros are items. So these files are in no level, no total and no missing 
 ```ruby
 class Novel < Book; end
 class PageNotFound < StandardError; end
-class BookSerializer < ApplicationSerializer
+class BookSerializer < ShelfSerializer
   attributes :id, :title
 end
 ```

@@ -23,14 +23,14 @@ class Page < T::Struct
   const :number, Integer
   prop :text, T.nilable(String)
 end
-class Kind < T::Enum
+class PaperStock < T::Enum
   enums do
     Paper = new("paper")
   end
 end
 ```
 
-`scaffold` writes `class Page extends Struct` and `class Kind extends Enum`, with `Struct` and `Enum` declared as `any`
+`scaffold` writes `class Page extends Struct` and `class PaperStock extends Enum`, with `Struct` and `Enum` declared as `any`
 under a `TODO` that says that they have no known port. They never will have one: TypeScript has native types. Both classes throw on load,
 and the fields and values are lost.
 
