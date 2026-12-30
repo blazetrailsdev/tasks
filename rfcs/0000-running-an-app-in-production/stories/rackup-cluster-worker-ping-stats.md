@@ -2,10 +2,10 @@
 title: "rackup cluster: carry Puma's stats in the worker ping and port Cluster#stats"
 status: draft
 updated: 2026-12-01
-rfc: "0343-rackup"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: server
 packages: ["rackup"]
-deps: []
+deps: ["rack-node-thread-pool-trim-shutdown-and-thread-options"]
 deps-rfc: []
 est-loc: 150
 priority: null
@@ -28,10 +28,18 @@ and `Cluster#stats` (`cluster.rb:274-295`) reports each worker's `started_at`,
 In trails, the primary's monitor loop in `packages/rackup/lib/cluster.ts` parses only the pid,
 and the worker loop in `packages/rackup/lib/handler/node.ts` (inside `Node.run`) writes no stats.
 
-## Converged shape
+## Acceptance criteria
 
-- The worker writes `p<pid>{ ...stats }` from the Node handler's thread pool
-  (`spawned`, `waiting`, `max` → Puma's `running`, `pool_capacity`, `max_threads`, `backlog`).
-- The primary parses the hash into `lastStatus` (Puma's `ping!`).
-- `Cluster#stats` returns Puma's shape.
-- A port of `test_worker_status` / `test_stats` from `test/test_integration_cluster.rb` at v8.0.2.
+- [ ] The worker writes `p<pid>{ ...stats }` from the Node handler's thread pool
+      (`spawned`, `waiting`, `max` → Puma's `running`, `pool_capacity`, `max_threads`, `backlog`).
+- [ ] The primary parses the hash into `lastStatus` (Puma's `ping!`).
+- [ ] `Cluster#stats` returns Puma's shape.
+- [ ] A port of `test_worker_status` / `test_stats` from `test/test_integration_cluster.rb` at v8.0.2.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: the worker still writes only `p<pid>` (`packages/rackup/lib/handler/node.ts`, in `run`).
+
+The stats come from the thread pool, so it follows the thread pool story.

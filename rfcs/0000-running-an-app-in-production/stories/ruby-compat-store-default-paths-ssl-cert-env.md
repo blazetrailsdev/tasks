@@ -2,9 +2,9 @@
 title: "ruby-compat: set_default_paths honors SSL_CERT_FILE and SSL_CERT_DIR"
 status: draft
 updated: 2026-12-21
-rfc: "0348-ruby-compat"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["ruby-compat", "redis"]
 deps: []
 deps-rfc: []
 est-loc: 100
@@ -27,3 +27,11 @@ closed-reason: null
 - [ ] With `SSL_CERT_FILE` set, a store with default paths trusts the certificates in that file, for `Net::HTTP` and the redis client.
 - [ ] With `SSL_CERT_DIR` set, it trusts the certificates found there by subject hash.
 - [ ] Tests cover both variables.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: neither variable appears in any package's `lib/`.
+
+`SSLContext#_setup()` now reads a `caPath` directory, keeping only names of the form `<8 hex digits>.<n>` (`packages/ruby-compat/lib/openssl.ts:695-701`). `SSL_CERT_DIR` can use the same reader, so this story does not wait for `ruby-compat-ssl-context-ca-path`. What that story has left is the check that the name is the certificate's own subject hash.

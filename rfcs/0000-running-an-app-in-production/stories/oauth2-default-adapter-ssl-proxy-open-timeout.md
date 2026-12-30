@@ -2,10 +2,10 @@
 title: "oauth2's default adapter honours ssl, proxy and openTimeout"
 status: draft
 updated: 2026-12-23
-rfc: "0414-oauth2"
-cluster: null
-packages: []
-deps: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["oauth2"]
+deps: ["http-adapter-connect-timeout-misses-an-accepted-connection"]
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -31,3 +31,17 @@ RFC 0413, open question 1, records the refusal of `ssl` and `proxy`. `openTimeou
 - `proxy` sends the request through the given proxy, tested against a local proxy server.
 - The matching `NotImplementedError` raises in `connection.ts` are deleted, and `packages/oauth2/README.md` and RFC 0413 open question 1 are updated.
 - An adapter passed from the connection block keeps receiving the options it receives now.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: both raises are still there (`packages/oauth2/lib/connection.ts:606`, `:611`).
+
+The text above offers `node:https` or undici. ruby-compat's `Net::HTTP` (`packages/ruby-compat/lib/net/http.ts`) also has `openTimeout` and a proxy address, and connects through ruby-compat's TLS code. It adds no dependency.
+
+It follows `http-adapter-connect-timeout-misses-an-accepted-connection`: its `openTimeout` comes from the connect path that story fixes.
+
+## Ruling 2026-12-30
+
+The operator chose ruby-compat's `Net::HTTP`, used only when `ssl`, `proxy` or `openTimeout` is set. Otherwise `fetch` stays.

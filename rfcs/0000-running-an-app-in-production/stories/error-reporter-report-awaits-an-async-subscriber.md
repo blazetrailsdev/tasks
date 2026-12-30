@@ -2,8 +2,8 @@
 title: "ErrorReporter#report owns the promise an async subscriber answers"
 status: blocked
 updated: 2026-12-13
-rfc: "0299-activesupport"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: errors-and-logs
 packages: ["activesupport"]
 deps: []
 deps-rfc: []
@@ -91,3 +91,15 @@ pnpm vitest run packages/activesupport/test/error-reporter
 pnpm parity:promises
 pnpm parity:changed
 ```
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran with an async subscriber that rejects and a logger set. `report` answered `null`, `logger.fatal` was not called, and the rejection was unhandled.
+
+The ruling this story was blocked on is below.
+
+## Ruling 2026-12-30
+
+The operator chose (a): `report` answers `null`, or a promise when a subscriber answered one. The acceptance criteria above are written for (a) and stand as they are.

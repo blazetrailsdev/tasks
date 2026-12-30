@@ -1,13 +1,13 @@
 ---
-title: "vendor-puma-for-rackup-cluster-citations"
+title: "Vendor Puma v8.0.2 so the rackup cluster's citations are checkable"
 status: draft
 updated: 2026-12-01
-rfc: "0343-rackup"
-cluster: null
-packages: ["rackup"]
+rfc: "0000-running-an-app-in-production"
+cluster: server
+packages: ["rackup", "solid-queue"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: null
@@ -37,3 +37,11 @@ the released gem's files (e.g. `cluster.rb:174-182`, `cluster.rb:612-624`,
 - `vendor/sources.lock.json` pins `puma` at `v8.0.2` / `8085b75e79e3f7f1a96e5b488d74a71f62edd24d`, mirrored like the other sources.
 - Every Puma cite in `packages/rackup` and `packages/solid-queue/lib/puma` is rewritten to `vendor/puma/v8.0.2/...` and passes `pnpm vendor:recite`.
 - The rackup cluster/DSL tests that port Puma tests are matched by the test-compare tooling, or the reason they cannot be is recorded.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: `vendor/sources.lock.json` has no Puma entry.
+
+The four `rackup-cluster-*` and `cluster-restart-*` stories in this RFC, and the thread pool story, port Puma code. They wait for this one, so that each can cite a pinned file.

@@ -2,8 +2,8 @@
 title: "activerecord: queries that overlap in one request are counted once in db_runtime"
 status: draft
 updated: 2026-12-24
-rfc: "0296-activerecord"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: errors-and-logs
 packages: ["activerecord"]
 deps: []
 deps-rfc: []
@@ -46,3 +46,9 @@ Probe on 0.1.0-alpha0.18, sqlite3 `:memory:`, one connection, the same `selectAl
 - [ ] Sequential queries still give the sum of their durations.
 - [ ] A template render that overlaps queries never reports a negative `view_runtime`; a test covers it.
 - [ ] `loadAsync` queries keep the `asyncSqlRuntime` accounting Rails has.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran on `node-sqlite`: one query took 702 ms and counted 706 ms. The same query four times in `Promise.all` took 3,028 ms and counted 9,204 ms.

@@ -2,10 +2,10 @@
 title: "pg: sslrootcert, sslcert, sslkey and channel_binding reach the connection"
 status: draft
 updated: 2026-12-30
-rfc: "0333-pg"
-cluster: null
-packages: []
-deps: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["pg"]
+deps: ["pg-sslmode-prefer-and-allow-try-tls"]
 deps-rfc: []
 est-loc: 200
 priority: null
@@ -34,3 +34,11 @@ trails#12040 made the certificate name check follow libpq. It added no test for 
 - `channel_binding` `disable`, `prefer` and `require` behave as in libpq, or `require` raises where node-pg cannot enforce it.
 - A test connects with `verify-full` to a server whose certificate only `sslrootcert` trusts; it fails on the current code. `packages/pg/test/support/ssl/` holds a certificate to use.
 - A test covers `verify-full` with only `hostaddr` being refused.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: `_clientConfig` (`packages/pg/lib/engine/node-pg.ts:218-249`) still reads `sslmode`, `sslsni` and `requiressl` only.
+
+It follows `pg-sslmode-prefer-and-allow-try-tls`, which reshapes the same function.

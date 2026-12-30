@@ -2,12 +2,12 @@
 title: "bin/jobs exits once its supervisor has shut down, with a database connection open"
 status: draft
 updated: 2026-12-27
-rfc: "0351-solid-queue"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: process-lifecycle
+packages: ["solid-queue", "trailties"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -28,3 +28,11 @@ Under dokku that means every deploy waits the app's whole stop timeout and then 
 
 - [ ] `bin/jobs` exits with status 0 once its supervisor has shut down, with a PostgreSQL connection open in the supervisor process.
 - [ ] A test starts it against an application that holds such a connection, sends TERM and sees the process exit.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: `Cli.start` still awaits the supervisor and returns, and the generated `bin/jobs` ends on `await Cli.start(rbArgv())`. The hang was not reproduced here.
+
+`packages/trailties/lib/bin.ts` already has the shape to copy: it calls `exit()` once `invoke` returns (trails#10754). An app that has its `bin/jobs` already does not get a change to the template, so fix it where such an app gets it too, or say in the release notes what to add.

@@ -2,9 +2,9 @@
 title: "redis: hset, hsetex and the mapped_* writers send the pairs of a Map or Hash"
 status: draft
 updated: 2026-12-27
-rfc: "0373-redis"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["redis"]
 deps: []
 deps-rfc: []
 est-loc: 90
@@ -32,3 +32,9 @@ The gem calls `Hash#flatten`, which works for any Hash: `vendor/redis/v6.1.1/lib
 - `hset`, `hsetex`, `mappedHmset`, `mappedMset` and `mappedMsetnx` send the pairs of a `Map` and of a ruby-compat `Hash`, as the gem's `Hash#flatten` does.
 - A plain object argument sends the same command as before.
 - A `*.trails.test.ts` case for each method fails before the change.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran for `hset`, `mappedHmset`, `mappedMset` and `mappedMsetnx` with `new Map([["f", "v"]])`. `hset` sends the `Map` object itself. The other three send the key, if any, and an empty list. `hsetex` was read, and has the same line as `hset`.

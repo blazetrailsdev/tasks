@@ -2,9 +2,9 @@
 title: "Mysql2 Client#connect passes the driver only the gem's connect arguments"
 status: draft
 updated: 2026-12-12
-rfc: "0328-mysql2"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["mysql2"]
 deps: []
 deps-rfc: []
 est-loc: 80
@@ -55,3 +55,9 @@ trails-only plumbing in `buildAdapterArg`, before the gem was ported. The gem's
   sees no "Ignoring invalid configuration option" warning. It fails on the
   current code.
 - The mysql2 gem specs and the MariaDB lane stay green.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: `connect` still spreads `queryOptions` and deletes `NOT_DRIVER_OPTIONS` (`packages/mysql2/lib/client.ts:510`, `:941-944`).

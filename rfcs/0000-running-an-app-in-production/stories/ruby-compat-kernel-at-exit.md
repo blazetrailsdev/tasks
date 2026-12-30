@@ -1,13 +1,13 @@
 ---
-title: "ruby-compat-kernel-at-exit"
+title: "Solid Queue deletes its pidfile when the process exits"
 status: ready
 updated: 2026-12-18
-rfc: "0348-ruby-compat"
-cluster: null
-packages: ["ruby-compat"]
+rfc: "0000-running-an-app-in-production"
+cluster: process-lifecycle
+packages: ["solid-queue"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 30
 priority: null
 pr: null
 claim: null
@@ -32,3 +32,11 @@ Node's `exit` event runs synchronously only, so an async block (Pidfile's
 
 - ruby-compat ports `Kernel#at_exit` (LIFO, as MRI runs them) over a process-adapter hook.
 - `Pidfile#setAtExitHook` registers `delete if Process.pid == pid` and its receipt is removed.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+The first criterion is done: `atExit` exists (`packages/ruby-compat/lib/process-adapter.ts:578`, trails#11964). Only the second is left. `setAtExitHook` is still empty (`packages/solid-queue/lib/supervisor/pidfile.ts:72`).
+
+`atExit` takes a synchronous block, so the hook deletes the file with the synchronous `File` methods. The question of what an async block does no longer needs an answer here.

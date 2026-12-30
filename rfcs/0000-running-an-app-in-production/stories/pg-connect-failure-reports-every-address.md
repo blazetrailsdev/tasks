@@ -2,10 +2,10 @@
 title: "pg: a failed connect reports every address it tried, not only the last"
 status: draft
 updated: 2026-12-30
-rfc: "0333-pg"
-cluster: null
-packages: []
-deps: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["pg"]
+deps: ["pg-sslmode-prefer-and-allow-try-tls"]
 deps-rfc: []
 est-loc: 80
 priority: null
@@ -32,3 +32,11 @@ Found in trails#12040, deploying to Netlify Database. Each IPv4 address was refu
 - Each line names the host, address and port in libpq's form.
 - The `_connectError` arm is gone, or keeps only what a trails caller needs from it (the `cause`, or the SQLSTATE class `translate_exception` reads), stated by a test.
 - A test with two addresses that fail for different reasons sees both; it fails on the current code.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran with `host: "a,b"` and `hostaddr: "127.0.0.1,127.0.0.2"`, where the first address accepts and closes, and the second refuses. The message was only `connect ECONNREFUSED 127.0.0.2:1`.
+
+It follows `pg-sslmode-prefer-and-allow-try-tls`, whose second attempt per address adds more lines to the same message.

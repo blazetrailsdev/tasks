@@ -1,13 +1,13 @@
 ---
-title: "rackup-node-handler-writes-the-bytes-of-a-binary-string-body"
+title: "The Node handler writes the bytes of a binary String body"
 status: draft
 updated: 2026-12-26
-rfc: "0343-rackup"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: server
+packages: ["rackup"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -27,3 +27,9 @@ Reproduction: serve `[200, {}, [strNew(gzipSync("hello"))]]` through `Node.run` 
 - [ ] The reproduction is a test and the client receives the bytes that were sent, in the array, streaming and hijack arms.
 - [ ] `content-length` is the chunk's Ruby `bytesize`.
 - [ ] A chunk with no lone surrogate takes no measurably slower path.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran the reproduction: 25 bytes sent as `1f8b08…`, 39 bytes received as `1fefbfbd08…`.

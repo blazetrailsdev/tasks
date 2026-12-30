@@ -2,9 +2,9 @@
 title: "pg: sslmode prefer (the default) and allow try TLS as libpq does"
 status: draft
 updated: 2026-12-30
-rfc: "0333-pg"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["pg"]
 deps: []
 deps-rfc: []
 est-loc: 150
@@ -30,3 +30,9 @@ The engine already walks a list of attempts in `_connectStart`, which is where l
 - `sslmode=allow` connects unencrypted, and retries over TLS when the server refuses that.
 - Neither tries TLS on a Unix socket, as libpq does not.
 - Tests cover a server that offers TLS and one that does not; the `prefer` one fails on the current code.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran against a local listener that records the first packet: with no `sslmode`, and with `prefer`, trails sends a plain startup message. With `require` it sends an SSLRequest.

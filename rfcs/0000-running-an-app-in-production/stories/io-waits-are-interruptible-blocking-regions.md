@@ -1,13 +1,13 @@
 ---
-title: "io-waits-are-interruptible-blocking-regions"
+title: "Rack::Timeout cuts short a request that waits on a socket"
 status: draft
 updated: 2026-12-24
-rfc: "0348-ruby-compat"
-cluster: null
-packages: []
-deps: []
+rfc: "0000-running-an-app-in-production"
+cluster: process-lifecycle
+packages: ["ruby-compat", "rack-timeout"]
+deps: ["http-adapter-connect-timeout-misses-an-accepted-connection"]
 deps-rfc: []
-est-loc: null
+est-loc: 250
 priority: null
 pr: null
 claim: null
@@ -33,3 +33,19 @@ Found while porting rack-timeout. `Rack::Timeout` raises `RequestTimeoutExceptio
 - A thread waiting on a socket read, a pipe read or a `Net::HTTP` response is interrupted at once by `Thread#raise` and `Thread#kill`, and its `finally` blocks run.
 - An interrupted wait leaves no queued waiter that consumes later data, and no listener on the handle.
 - A trails test shows `Rack::Timeout` ending a request that is blocked on a socket read before the peer answers.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Partly done: `BasicSocket#waitReadable` and `#waitWritable` go through `Thread.blockingRegion` (`packages/ruby-compat/lib/socket.ts:232`, `:423`).
+
+Left:
+
+- `BasicSocket#readBlocking` (`socket.ts:176`);
+- the pipe waits (`packages/ruby-compat/lib/io.ts:2179`, `:2219`, `:2234`);
+- the HTTP adapter's waits (`packages/ruby-compat/lib/http-adapter.ts:236`, `:415`, `:441`).
+
+Ran for the adapter's socket, which `TCPSocket.open` answers: 1 s after `Thread#raise`, a thread in `waitReadable` was still alive. A thread in `Kernel#sleep` had ended.
+
+It follows `http-adapter-connect-timeout-misses-an-accepted-connection`, which rewrites the timer in `_nodeConnectSocket`, the function at `:441`.

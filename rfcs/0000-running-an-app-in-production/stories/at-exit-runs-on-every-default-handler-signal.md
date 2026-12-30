@@ -2,9 +2,9 @@
 title: "at_exit runs on every signal default_handler raises for, and not after SYSTEM_DEFAULT"
 status: draft
 updated: 2026-12-28
-rfc: "0348-ruby-compat"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: process-lifecycle
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 60
@@ -43,3 +43,15 @@ that signal explicitly.
 - SIGUSR1 does the same, or its omission is receipted at the call site with the inspector limit as the reason.
 - After `trap(signal, "SYSTEM_DEFAULT")` the signal ends the process without running the blocks.
 - `packages/ruby-compat/test/kernel-at-exit.trails.test.ts` covers each case, and each new test fails on the old code.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran with `atExit(() => console.log("end"))`. SIGTERM prints `end`. SIGQUIT, SIGALRM and SIGUSR2 print nothing. SIGTERM after `trap("TERM", "SYSTEM_DEFAULT")` prints `end`, where Ruby prints nothing.
+
+SIGUSR1 is ruled on below.
+
+## Ruling 2026-12-30
+
+The operator chose to leave SIGUSR1 out. The second criterion is met by a receipt at the call site that gives Node's debugger as the reason.

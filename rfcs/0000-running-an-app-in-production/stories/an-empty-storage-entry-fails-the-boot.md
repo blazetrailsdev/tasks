@@ -1,10 +1,10 @@
 ---
-title: "an-empty-storage-entry-fails-the-boot"
+title: "An empty entry in config/storage.ts for an unused service does not fail the boot"
 status: draft
 updated: 2026-12-29
-rfc: "0298-activestorage"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: process-lifecycle
+packages: ["activestorage"]
 deps: []
 deps-rfc: []
 est-loc: 10
@@ -27,3 +27,9 @@ Rails reads an entry only when that service is built: `build` calls `config_for(
 - [ ] `Configurator.load` skips an entry that is `null` or `undefined`, so an app that uses another service boots, as in Rails.
 - [ ] Building the empty service itself still raises, as `config.fetch(:service)` on `nil` does in Rails.
 - [ ] `packages/activestorage/test/service/configurator.trails.test.ts` covers an empty entry beside a used one, and fails without the fix.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran: `Configurator.load` with `amazon: undefined` beside a `Disk` service raises the `TypeError`.

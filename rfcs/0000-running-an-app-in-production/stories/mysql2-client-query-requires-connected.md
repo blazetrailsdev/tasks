@@ -2,8 +2,8 @@
 title: "Mysql2::Client#query calls REQUIRE_CONNECTED (client.c:856)"
 status: draft
 updated: 2026-12-07
-rfc: "0328-mysql2"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: connections
 packages: ["mysql2"]
 deps: []
 deps-rfc: []
@@ -36,3 +36,9 @@ review on trails#11244, which ported `CONNECTED` as the `connected` field.
 - Adapter tests in `packages/activerecord/test/cases/adapter.test.ts` still pass
   on both MariaDB lanes (Rails maps "not connected" to `ConnectionNotEstablished`,
   `mysql2_adapter.rb:175-180`).
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: `_query` (`packages/mysql2/lib/client.ts:1109`) reconnects when `reconnect` is on, and otherwise still never calls `requireConnected()`.

@@ -2,9 +2,9 @@
 title: "A connect timeout is reported for a connection that was accepted while the event loop was blocked"
 status: draft
 updated: 2026-12-27
-rfc: "0348-ruby-compat"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: connections
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 30
@@ -36,3 +36,9 @@ take one more timer turn, in which the sockets are polled, before they report a 
 - A connect that is still pending raises the same `Errno::ETIMEDOUT` with the same message as today.
 - A regression test beside "sees a response that arrived while the event loop was blocked past the read timeout"
   (`packages/ruby-compat/test/http-adapter.test.ts`) fails before the change.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran as the text describes: 10 of 20 accepted connections were reported as `ETIMEDOUT`.

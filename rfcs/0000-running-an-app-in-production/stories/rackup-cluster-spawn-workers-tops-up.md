@@ -2,10 +2,10 @@
 title: "rackup cluster: re-fork any dead worker from check_workers' spawn_workers, as Puma does"
 status: draft
 updated: 2026-12-01
-rfc: "0343-rackup"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: server
 packages: ["rackup"]
-deps: []
+deps: ["vendor-puma-for-rackup-cluster-citations"]
 deps-rfc: []
 est-loc: 60
 priority: null
@@ -27,9 +27,15 @@ replaced, so the cluster runs short. Puma has no such guard:
 whatever the reason a worker died. trails#10986 added the `timedOut` flag only
 to get past this guard.
 
-## Converged shape
+## Acceptance criteria
 
-- Drop the `listenedOnce` / `timedOut` gate. `checkWorkers` calls a
-  `spawnWorkers` that fills empty slots up to `options.workers`, as Puma's does.
-- The exit handler only records the exit (Puma's `wait_workers`).
-- A test: a worker that exits before listening is replaced on the next check.
+- [ ] Drop the `listenedOnce` / `timedOut` gate. `checkWorkers` calls a
+      `spawnWorkers` that fills empty slots up to `options.workers`, as Puma's does.
+- [ ] The exit handler only records the exit (Puma's `wait_workers`).
+- [ ] A test: a worker that exits before listening is replaced on the next check.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran with a worker that exits at once, `workers: 1` and a 0.2 s check interval. After 4 s the cluster had forked once and had no worker.

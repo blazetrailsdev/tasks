@@ -1,13 +1,13 @@
 ---
-title: "cluster-restart-honours-stop-during-reboot"
+title: "A stop during a cluster restart leaves no worker running"
 status: draft
 updated: 2026-12-07
-rfc: "0343-rackup"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: server
 packages: ["rackup"]
-deps: []
+deps: ["rackup-cluster-worker-shutdown-timeout"]
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -24,3 +24,11 @@ closed-reason: null
 
 - `restart` abandons the reboot when `stopping` becomes true at any await after the workers stop, and no worker or `#background` thread outlives `stop()`.
 - A test in `packages/rackup/test/cluster.trails.test.ts` calls `cluster.stop()` from an `afterStopped` hook and from a plugin `start` during the reboot, and asserts `cluster.workers` is empty after the restart resolves.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Read: `restart` checks `stopping` after the workers stop and after `fireBeforeRestart` (`packages/rackup/lib/cluster.ts:256`, `:259`), and nowhere after that.
+
+It follows `rackup-cluster-worker-shutdown-timeout`, which changes how `restart` and `stop` wait for workers.

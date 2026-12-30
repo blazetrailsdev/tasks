@@ -2,8 +2,8 @@
 title: "Callers of ErrorReporter#report await it"
 status: draft
 updated: 2026-12-09
-rfc: "0299-activesupport"
-cluster: null
+rfc: "0000-running-an-app-in-production"
+cluster: errors-and-logs
 packages: ["activesupport", "activerecord", "actionpack", "solid-queue"]
 deps: ["error-reporter-report-awaits-an-async-subscriber"]
 deps-rfc: []
@@ -74,3 +74,9 @@ pnpm lint
 pnpm parity:promises
 pnpm vitest run packages/actionpack/test/action-dispatch/dispatch/executor
 ```
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Not re-listed: run the `grep` again when the story it depends on lands, since the line numbers above are from 2026-12-09.

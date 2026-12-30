@@ -1,13 +1,13 @@
 ---
-title: "with-locale-isolates-an-async-block"
+title: "I18n.withLocale keeps an async block's locale to itself"
 status: draft
 updated: 2026-12-25
-rfc: "0316-i18n"
-cluster: null
-packages: []
+rfc: "0000-running-an-app-in-production"
+cluster: process-lifecycle
+packages: ["i18n", "devise", "activejob"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -33,3 +33,9 @@ race and now runs in `Thread.forkVariable(":i18n_config", block)`.
 - `withLocale` with an async block runs in its own copy of the `:i18n_config` thread variable.
 - A `.trails.test.ts` test overlaps two async `withLocale` blocks, and each reads its own locale after
   an `await`; the outer locale is unchanged afterwards. The test fails on the current code.
+
+## Re-checked 2026-12-30
+
+Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
+
+Ran with two overlapping blocks, `fr` for 10 ms and `de` for 30 ms, over a default of `en`. The `fr` block read `de`, the `de` block read `en`, and the locale afterwards was `fr`. So one overlap leaves the process in the wrong locale until something sets it again.
