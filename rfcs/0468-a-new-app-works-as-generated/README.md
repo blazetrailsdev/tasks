@@ -1,9 +1,9 @@
 ---
 rfc: "0468-a-new-app-works-as-generated"
 title: "A new app works as generated"
-status: draft
+status: active
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - activerecord
