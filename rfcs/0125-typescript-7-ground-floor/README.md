@@ -875,6 +875,10 @@ scanning tokens is slower. Eleven of the twelve files in `port-parity-parsers-to
 token scan that 7.x does not have. For its 13,566 files the scan takes 4.6s, and parsing them on 7.x
 takes 28s, or 34s in batches (one run each).
 
+`scripts/package-size/consumer-types.ts` moved too and got slower. The part that changed went from 4.0s
+to 5.9s (median of three), because it sends about 5,000 declaration files to the compiler process. The
+rest of the script runs `tsc`.
+
 `API.transpileModule` panics on a `.d.ts` file in 7.1.1-rc ("Output generation failed"), and a source
 file parsed on its own does not carry its parse errors. A one-file program with
 `getSyntacticDiagnostics` gives both.
