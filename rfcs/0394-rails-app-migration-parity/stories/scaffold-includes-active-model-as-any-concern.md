@@ -2,7 +2,7 @@
 title: "scaffold writes include ActiveModel::Model like any other concern"
 status: ready
 updated: 2026-12-27
-rfc: "0263-app-parity-for-rails-apps"
+rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
 deps:
