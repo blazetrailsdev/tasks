@@ -20,7 +20,7 @@ blocked-by: null
 ## Context
 
 `tpm-key_attestation` (Apache-2.0, `6820e5d5d35ccd5a58ec59b04f7133a7a4ba5c0f`) reads the TPM's `S_ATTEST` and
-`T_PUBLIC` structures with BinData: 378 Ruby lines, a spec helper and one spec. Depends on Open question 3.
+`T_PUBLIC` structures with BinData: 378 Ruby lines, a spec helper and one spec. Depends on Open question 2.
 
 RFC sections: § 3, § 7 and § 8.
 

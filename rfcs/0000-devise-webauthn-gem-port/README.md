@@ -39,7 +39,7 @@ related-rfcs:
 
 Port [devise-webauthn](https://github.com/cedarcode/devise-webauthn) 0.6.0, which adds passkey
 sign-in and security keys as a second factor to Devise. Under it, port
-[webauthn](https://github.com/cedarcode/webauthn-ruby) 3.5.2 as its own package, whole except for Android SafetyNet (Open question 2), so
+[webauthn](https://github.com/cedarcode/webauthn-ruby) 3.5.2 as its own package, whole except for Android SafetyNet (see Non-goals), so
 `devise-webauthn` depends on it just as the Ruby gem does, and other apps can use it alone. The
 [cbor](https://github.com/cabo/cbor-ruby) gem it reads browser data with is ported too.
 
@@ -48,7 +48,7 @@ signatures and `tiny-cbor` for CBOR. The operator turned down npm for CBOR in fa
 gem. The signature helper is dropped too: it would replace about 200 lines, make every check
 async, and need extra guards (§ 2). `webauthn` is therefore synchronous, with one exception (§ 5).
 
-The work is 46 stories, about 23,960 estimated lines, more than half of them tests. Five
+The work is 46 stories, about 23,960 estimated lines, more than half of them tests. Four
 questions need the operator before the RFC can be active (see Open questions).
 
 ## Motivation
@@ -93,7 +93,7 @@ its pin is the commit that set the version. It is a C extension forked from msgp
 `packages/msgpack` is the model for porting it.
 
 Three dependencies get no package: `bindata`, `openssl-signature_algorithm` 1.3.0 (the few lines
-webauthn needs are folded in), and `safety_net_attestation` 0.5.0 (Open question 2).
+webauthn needs are folded in), and `safety_net_attestation` 0.5.0 (see Non-goals).
 
 The first two were the latest releases on RubyGems on 2026-12-30. None of the gems is in Rails'
 `Gemfile.lock`, so this RFC is the pins' authority. `NOTICE` carries each licence.
@@ -154,7 +154,7 @@ The other candidates fit less well. They were read, not run: `@oslojs/webauthn` 
 | `PublicKey`, `COSE::Key`, `COSE::Key::Curve`, `COSE::Algorithm`                            | Line by line, over ruby-compat's `OpenSSL::PKey`                            |
 | `AttestationStatement::{Base, None, Packed, FidoU2f, Apple}`                               | Line by line; certificates and chains through ruby-compat's `OpenSSL::X509` |
 | `AttestationStatement::{AndroidKey, TPM}`                                                  | Line by line, over the two ported gems                                      |
-| `AttestationStatement::AndroidSafetynet`                                                   | Not ported (Open question 2)                                                |
+| `AttestationStatement::AndroidSafetynet`                                                   | Unported. The format raises `FormatNotSupportedError`                       |
 | `FakeClient`, `FakeAuthenticator`, `U2fMigrator`                                           | Line by line. Public: apps and devise-webauthn's tests use them             |
 
 **Chains stay offline and refuse by default.** ruby-compat's `X509.Store` was **Checked**: it
@@ -219,7 +219,7 @@ generators. Three parts need care:
   `@blazetrails/devise-webauthn/webauthn.js`, and the generator adds the import to the app's
   Vite entrypoint, as `turbo:install` does. importmap is out of scope in trails, so four
   generator examples do not port. `@simplewebauthn/browser` is not needed.
-- **Parameter names.** The form field becomes `publicKeyCredential` (Open question 4). JSON keys
+- **Parameter names.** The form field becomes `publicKeyCredential` (Open question 3). JSON keys
   inside the credential are WebAuthn's own and do not change.
 
 ### 7. Security
@@ -234,7 +234,7 @@ generators. Three parts need care:
 | Cross-origin frames | Not checked unless `verify_cross_origin`                                                                                                                                                                                                                | Same, in the README                                                                                                                                                            |
 | Sign count          | Must rise unless both are 0. Most synced passkeys always send 0, so it does not stop their replay                                                                                                                                                       | Same. By reading, `sign_count` comes back as a number, not a bigint, in the 32-bit range                                                                                       |
 | User verification   | Required for passkeys. Not for the second factor, where the password came first                                                                                                                                                                         | Same                                                                                                                                                                           |
-| Malformed input     | Only `WebAuthn::Error` is rescued. A wrong `type`, bad base64, bad CBOR or a malformed ECDSA signature raises something else, so by reading it is a 500, not a refused sign-in page                                                                     | Same; no user is signed in (Open question 5)                                                                                                                                   |
+| Malformed input     | Only `WebAuthn::Error` is rescued. A wrong `type`, bad base64, bad CBOR or a malformed ECDSA signature raises something else, so by reading it is a 500, not a refused sign-in page                                                                     | Same; no user is signed in (Open question 4)                                                                                                                                   |
 | Lockable            | Neither strategy calls `valid_for_authentication?`, so failed keys do not count towards a lock                                                                                                                                                          | Same. A locked user is still refused by Devise's activatable hook                                                                                                              |
 | Two-factor token    | Encrypted, for one purpose, 5 minutes. A password change does not cancel it                                                                                                                                                                             | Same                                                                                                                                                                           |
 
@@ -268,7 +268,10 @@ from the right credential, a locked user, two requests at once, or a replayed co
 
 ## Non-goals
 
-- **`safety_net_attestation`:** Open question 2.
+- **Android SafetyNet** (`attestation_statement/android_safetynet.rb` and the `safety_net_attestation`
+  gem): unported, by the operator's decision. Google scheduled its
+  [shutdown](https://developer.android.com/training/safetynet/attestation) for January 2025. The file
+  is listed under `unportedFiles` in webauthn's `parity.config.ts`, and its 8 examples carry a permanent skip.
 - **The full `cose` gem** (encryption, MAC and signed messages): webauthn does not call it.
 - **BinData and `openssl-signature_algorithm`:** implementation details of the gems.
 - **FIDO metadata service (MDS):** the gem has only the finder hook, which is ported.
@@ -377,20 +380,16 @@ recommended answer.
    default is safer, but sign-in would fail in an app whose cache is a `NullStore`, or is local to
    one process when it runs several. _Affects `devise-webauthn-challenge-stores` and
    `devise-webauthn-install-generators`._
-2. **Leave out Android SafetyNet?** Google scheduled its
-   [shutdown](https://developer.android.com/training/safetynet/attestation) for January 2025, so
-   devices should not be able to make new ones. Recommendation: **yes, leave it out**, at a cost
-   of 8 examples. Porting it needs one more gem and about 450 lines. _A yes needs no story; a no adds one._
-3. **Port the TPM and Android key formats?** They cost about 3,150 lines and matter only to apps that ask
+2. **Port the TPM and Android key formats?** They cost about 3,150 lines and matter only to apps that ask
    for attestation. Recommendation: **yes, last**. Without them such an app would refuse Windows
    Hello and Android keys that Rails accepts. _A no drops six stories, the ones with `tpm` or
    `android-key` in their names._
-4. **`publicKeyCredential` or `public_key_credential` as the parameter?** Native apps send it, and
+3. **`publicKeyCredential` or `public_key_credential` as the parameter?** Native apps send it, and
    `two_factor_token`, in JSON. Recommendation: **camelCase**, following the standing casing
    ruling and `otpAttempt` in devise-two-factor. A native app written for a Rails server then has
    to change both names. _Affects the two passkey stories, the two second-factor stories and
    `devise-webauthn-views-helpers-and-javascript`._
-5. **Should malformed credentials be a refused sign-in instead of a 500?** Recommendation: **match
+4. **Should malformed credentials be a refused sign-in instead of a 500?** Recommendation: **match
    upstream**, and report it there. No one gets in either way. _Affects `devise-webauthn-security-regression-tests`._
 
 ## Changelog
@@ -398,3 +397,4 @@ recommended answer.
 - 2026-12-30: initial RFC
 - 2026-12-30: `cbor` is ported instead of using an npm package, by the operator's decision, and signatures go
   through ruby-compat, so `webauthn` is synchronous
+- 2026-12-30: the operator decided that Android SafetyNet stays unported

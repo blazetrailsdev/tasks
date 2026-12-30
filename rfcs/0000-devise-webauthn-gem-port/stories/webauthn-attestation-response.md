@@ -34,4 +34,5 @@ RFC sections: § 3 to § 5.
 - [ ] `verify` and `valid?` are synchronous.
 - [ ] Two allowed origins with no `rp_id` are refused.
 - [ ] `expected_origin` takes an array or a Set, not a String, so an origin is never matched as a substring.
-- [ ] A format not ported yet raises `FormatNotSupportedError`, naming the format.
+- [ ] A format not ported yet raises `FormatNotSupportedError`, naming the format. For `android-safetynet` this is permanent.
+- [ ] The 5 examples of `android_safetynet_spec.rb` and the 3 SafetyNet cases of the response spec carry a permanent skip.

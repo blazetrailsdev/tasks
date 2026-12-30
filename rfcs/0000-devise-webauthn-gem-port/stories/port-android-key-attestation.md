@@ -20,7 +20,7 @@ blocked-by: null
 ## Context
 
 A small gem (MIT, `402b4019db8488e6924076da163560ec9ae359cb`) that reads Android's key description from a
-certificate extension and checks the chain to Google's root. Depends on Open question 3.
+certificate extension and checks the chain to Google's root. Depends on Open question 2.
 
 RFC sections: § 3, § 7 and § 8.
 

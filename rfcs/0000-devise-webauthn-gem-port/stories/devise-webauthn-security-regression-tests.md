@@ -29,5 +29,5 @@ RFC sections: § 7 and § 8.
 - [ ] For both strategies: wrong origin, wrong RP ID, wrong signature, old sign count, and a locked user are refused.
 - [ ] Two requests with one `:cache` challenge at the same time sign in once.
 - [ ] A replayed session cookie with a zero-count credential is shown to work with `:session` and to be refused with `:cache`.
-- [ ] Malformed credentials (bad JSON, base64, CBOR, type, id and ECDSA signature) never sign in, and each result matches Open question 5.
+- [ ] Malformed credentials (bad JSON, base64, CBOR, type, id and ECDSA signature) never sign in, and each result matches Open question 4.
 - [ ] Sign-in after a password reset is shown to skip the second factor, as upstream.

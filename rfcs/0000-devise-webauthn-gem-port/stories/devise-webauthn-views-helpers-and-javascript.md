@@ -29,5 +29,5 @@ RFC sections: § 6.
 
 - [ ] The 12 examples of `credentials_helper_spec.rb` pass.
 - [ ] The script ships unchanged as `@blazetrails/devise-webauthn/webauthn.js`, with no dependency on the server code.
-- [ ] The form field uses the spelling chosen in Open question 4, in the helper and the controllers.
+- [ ] The form field uses the spelling chosen in Open question 3, in the helper and the controllers.
 - [ ] Every string comes from the locale file.
