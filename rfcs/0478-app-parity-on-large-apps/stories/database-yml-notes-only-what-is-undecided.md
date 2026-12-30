@@ -1,6 +1,6 @@
 ---
 title: "database.yml notes name only what the report could not read"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

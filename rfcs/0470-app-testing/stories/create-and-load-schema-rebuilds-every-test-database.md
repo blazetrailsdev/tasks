@@ -1,6 +1,6 @@
 ---
 title: "TestDatabases.createAndLoadSchema rebuilds every test database, with no way to give a worker its own copy of just one"
-status: in-progress
+status: closed
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#12075
 claim: "2026-12-30T16:48:36Z"
 assignee: "the-listed-package-readmes-type-check"
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the acceptance criteria ask for a per-database filter on createAndLoadSchema, which Rails does not have (vendor/rails/v8.1.4.1/activerecord/lib/active_record/test_databases.rb:26). The operator ruled for Rails' shape on 2026-12-30: an app sets parallelizeTestDatabases = false and rebuilds one database with the public calls, as the testing guide shows since trails#12075."
 ---
 
 ## Context

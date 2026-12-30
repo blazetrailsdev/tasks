@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump output is stable and says what it left out"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump

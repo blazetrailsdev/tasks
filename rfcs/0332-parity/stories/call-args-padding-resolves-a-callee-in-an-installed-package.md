@@ -1,7 +1,7 @@
 ---
 title: "call-args-padding-resolves-a-callee-in-an-installed-package"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2026-12-30
 rfc: "0332-parity"
 cluster: null
 packages: []

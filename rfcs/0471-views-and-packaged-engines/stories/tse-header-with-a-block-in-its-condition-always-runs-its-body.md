@@ -1,6 +1,6 @@
 ---
 title: "tse-header-with-a-block-in-its-condition-always-runs-its-body"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0471-views-and-packaged-engines"
 cluster: null

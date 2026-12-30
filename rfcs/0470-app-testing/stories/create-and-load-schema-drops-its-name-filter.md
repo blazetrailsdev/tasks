@@ -1,6 +1,6 @@
 ---
 title: "createAndLoadSchema drops its name filter, as Rails has none"
-status: draft
+status: closed
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the name filter this story would remove never reached main. The operator ruled for Rails' shape on 2026-12-30, and trails#12075 dropped the filter before merging."
 ---
 
 ## Context

@@ -1,6 +1,6 @@
 ---
 title: "init keeps the schema level for a structure.sql app and names what no level claims"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

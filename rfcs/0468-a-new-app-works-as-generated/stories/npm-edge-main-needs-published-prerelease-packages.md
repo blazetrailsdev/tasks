@@ -1,6 +1,6 @@
 ---
 title: "npm-edge-main-needs-published-prerelease-packages"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T20:33:03Z"
+assignee: "generated-app-passes-its-own-prettier-check"
 blocked-by: null
 closed-reason: null
 ---

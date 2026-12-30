@@ -1,6 +1,6 @@
 ---
 title: "Publish the Sidekiq port to npm"
-status: draft
+status: blocked
 updated: 2026-12-30
 rfc: "0444-sidekiq"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Operator decision: RFC 0409 open questions 1 and 2, use of the Sidekiq name and the LGPL legal review."
 closed-reason: null
 ---
 

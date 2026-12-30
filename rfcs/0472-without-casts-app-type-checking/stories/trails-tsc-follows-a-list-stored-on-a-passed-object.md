@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-follows-a-list-stored-on-a-passed-object"
-status: draft
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12081
+claim: "2026-12-30T20:42:46Z"
+assignee: "trails-tsc-follows-a-list-stored-on-a-passed-object"
 blocked-by: null
 closed-reason: null
 ---

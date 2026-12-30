@@ -1,6 +1,6 @@
 ---
 title: "A file's count of casts to never cannot rise"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: never-types
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12084
 claim: "2026-12-30T19:36:04Z"
 assignee: "normalizes-rescue-from-and-deprecation-callbacks-infer-their-parameter"
 blocked-by: null

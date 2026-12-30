@@ -1,6 +1,6 @@
 ---
 title: "Methods of a class held in a static member are scored"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

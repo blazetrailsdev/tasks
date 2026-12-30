@@ -1,6 +1,6 @@
 ---
 title: "Thor's class macros type-check in a subclass"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests

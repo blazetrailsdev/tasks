@@ -1,6 +1,6 @@
 ---
 title: "unawaited-redirect-with-flash-inertia-or-live-falls-through"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null

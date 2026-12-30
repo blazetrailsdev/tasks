@@ -1,6 +1,6 @@
 ---
 title: "One port test no longer satisfies several examples of the same name"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

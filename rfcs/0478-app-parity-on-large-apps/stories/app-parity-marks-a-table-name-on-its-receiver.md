@@ -1,6 +1,6 @@
 ---
 title: "A table name or abstract flag is recorded for the class it is set on"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "Port the fake and inline testing modes, and the Active Job tests"
-status: blocked
-updated: 2026-12-27
+status: done
+updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-jobs
 packages: [sidekiq]
@@ -9,10 +9,10 @@ deps: [sidekiq-api-sets]
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
+pr: sidekiq#19
 claim: "2026-12-27T00:58:35Z"
 assignee: "sidekiq-testing"
-blocked-by: "Needs a @blazetrails/parity release that contains trails#11914 (merged). Then one sidekiq PR: bump trails, and respell Job's Object.defineProperties in lib/sidekiq/test-api.ts as one Object.defineProperty(Job, name, { value: fn }) per method (jobs, clearAll, drainAll). Measured with the fix applied to a scratch parity: test_api.rb reads 31/31. Everything else is on main (sidekiq#1): 44 tests pass, 1 of rails_test.rb is PERMANENT-SKIP under the 2026-12-17 load-hook ruling."
+blocked-by: null
 closed-reason: null
 ---
 

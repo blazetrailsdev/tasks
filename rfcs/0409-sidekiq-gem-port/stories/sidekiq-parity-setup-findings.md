@@ -1,7 +1,7 @@
 ---
 title: "File what the setup taught us about parity, and fix what blocks the port"
 status: blocked
-updated: 2026-12-27
+updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-27T20:58:06Z"
 assignee: "sidekiq-load-benchmark"
-blocked-by: "Findings are filed and the questions answered in sidekiq#7. Still needs, from trails: parity-api-credits-generated-members-of-a-plain-object-module, include-and-extend-from-ruby-compat-are-recorded, call-args-padding-resolves-a-callee-in-an-installed-package and parity-readme-covers-what-the-first-outside-port-needed merged, a trails release, the version bump here, and trails' own hook timings."
+blocked-by: "Needs, from trails: include-and-extend-from-ruby-compat-are-recorded, call-args-padding-resolves-a-callee-in-an-installed-package and parity-readme-covers-what-the-first-outside-port-needed merged, a trails release and the version bump here. Also trails' own hook timings. The generated-members fix is no longer needed: sidekiq#13 respelled those methods."
 closed-reason: null
 ---
 

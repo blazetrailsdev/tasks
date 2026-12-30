@@ -1,6 +1,6 @@
 ---
 title: "Assertion messages render values through a local inspect, not mu_pp"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T20:50:22Z"
+assignee: "assertion-default-messages-evaluate-on-the-passing-path"
 blocked-by: null
 closed-reason: null
 ---

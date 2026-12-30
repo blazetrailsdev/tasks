@@ -1,6 +1,6 @@
 ---
 title: "A class with no method or macro is an item of its level"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

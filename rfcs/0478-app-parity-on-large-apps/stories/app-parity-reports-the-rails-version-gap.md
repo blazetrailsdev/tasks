@@ -1,6 +1,6 @@
 ---
 title: "trails-parity says when the app is not on the Rails version trails ports"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: rails-version

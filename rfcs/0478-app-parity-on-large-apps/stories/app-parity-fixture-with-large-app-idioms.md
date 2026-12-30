@@ -1,6 +1,6 @@
 ---
 title: "A fixture app holds the idioms app-parity misread, and its scaffold type-checks"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: app-tooling

@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump uses the app's inflections"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump

@@ -1,7 +1,7 @@
 ---
 title: "Correct the parity README's section on setting up a repository"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-30
 rfc: "0332-parity"
 cluster: packages
 packages: ["parity"]

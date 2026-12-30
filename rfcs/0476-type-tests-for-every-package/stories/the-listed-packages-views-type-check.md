@@ -1,6 +1,6 @@
 ---
 title: "The packaged views still on the pending list type-check"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration

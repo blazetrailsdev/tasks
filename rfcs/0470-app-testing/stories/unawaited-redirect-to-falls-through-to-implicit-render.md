@@ -1,6 +1,6 @@
 ---
 title: "An un-awaited redirectTo falls through to the implicit render; Rails' redirect_to marks performed? synchronously"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
