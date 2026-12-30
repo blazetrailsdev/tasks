@@ -5,9 +5,9 @@ updated: 2026-12-30
 rfc: "0000-app-parity-on-large-apps"
 cluster: models-dump
 packages: [activerecord-cli]
-deps: [models-dump-names-associations-in-camel-case]
+deps: [models-dump-reads-cardinality-and-null]
 deps-rfc: []
-est-loc: 110
+est-loc: 130
 priority: null
 pr: null
 claim: null
@@ -29,11 +29,21 @@ Two shapes that Rails apps use everywhere are lost:
 
 ## Acceptance criteria
 
-- [ ] A table with no primary key whose only columns are two foreign keys, or two `_id`
-      columns that each name a table, gives `hasAndBelongsToMany` on both models, with
-      `joinTable` when the name is not Rails' default.
-- [ ] A pair `x_type` and `x_id` gives `belongsTo("x", { polymorphic: true })`, with
-      `optional: true` when the id is nullable. The other side is not guessed.
+- [ ] A table with no primary key whose only columns are two foreign keys gives
+      `hasAndBelongsToMany` on both models, with `joinTable` when the name is not Rails'
+      default.
+- [ ] `--infer` is added here, for the shapes that only column names show. Each line it
+      adds ends in `// inferred from the column name`, and without the flag none is
+      written.
+- [ ] With `--infer`, a table with no primary key whose only columns are two `_id` columns
+      that each name a table gives `hasAndBelongsToMany` too.
+- [ ] With `--infer`, a pair `x_type` and `x_id` gives
+      `belongsTo("x", { polymorphic: true })`, with `optional: true` when the id is
+      nullable. The other side is not guessed.
 - [ ] A table with no primary key and other columns is still skipped. The note says that
       it has no primary key, and does not call it a view.
-- [ ] Tests cover each case, and one joins through a dumped `hasAndBelongsToMany`.
+- [ ] The package has one test schema, a `db/schema.ts`, with a unique foreign key, a
+      nullable one, both kinds of join table and a polymorphic pair, and the expected
+      associations of each table written beside it, with and without `--infer`. A test
+      compares the dump with them.
+- [ ] One test joins through a dumped `hasAndBelongsToMany`.

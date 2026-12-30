@@ -5,7 +5,7 @@ updated: 2026-12-30
 rfc: "0000-app-parity-on-large-apps"
 cluster: models-dump
 packages: [activerecord-cli]
-deps: [models-dump-reads-cardinality-and-null, models-dump-reads-join-tables-and-polymorphic-pairs]
+deps: [models-dump-reads-join-tables-and-polymorphic-pairs]
 deps-rfc: []
 est-loc: 70
 priority: null
@@ -27,10 +27,14 @@ A guess can be wrong, so it has to be asked for, and to be visible.
 
 ## Acceptance criteria
 
-- [ ] `--infer` adds a `belongsTo` and its inverse for each `x_id` column with no foreign
-      key whose name gives an existing table by Rails' convention.
+- [ ] `--infer`, which `models-dump-reads-join-tables-and-polymorphic-pairs` adds, also
+      writes a `belongsTo` and its inverse for each `x_id` column with no foreign key
+      whose name gives an existing table by Rails' convention.
 - [ ] The column type has to match the type of that table's primary key.
-- [ ] Each inferred line ends in `// inferred from the column name`. Without the flag the
-      output does not change.
+- [ ] An `x_id` that is part of a polymorphic pair is not inferred from, even when its
+      name gives a table: `comments.subject_id` with a `subjects` table gives only the
+      polymorphic `belongsTo`. Neither is a column of an inferred join table.
+- [ ] Each inferred line is marked as in that story. Without the flag the output does not
+      change, apart from the count below.
 - [ ] Without the flag, the command prints how many columns it would infer from.
 - [ ] `x_id` columns that name no table are never guessed.
