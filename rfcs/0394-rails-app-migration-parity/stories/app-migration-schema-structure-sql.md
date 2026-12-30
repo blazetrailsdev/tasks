@@ -1,7 +1,7 @@
 ---
 title: "Schema level: compare a structure.sql app by static SQL DDL parsing"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: app-levels
 packages: [app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T16:48:36Z"
+assignee: "the-listed-package-readmes-type-check"
 blocked-by: null
 closed-reason: null
 ---

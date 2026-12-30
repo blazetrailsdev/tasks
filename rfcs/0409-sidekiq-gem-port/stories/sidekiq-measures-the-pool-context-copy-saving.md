@@ -1,6 +1,6 @@
 ---
 title: "Measure what the cheaper ConnectionPool#with saves Sidekiq, and re-profile the drain"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: null

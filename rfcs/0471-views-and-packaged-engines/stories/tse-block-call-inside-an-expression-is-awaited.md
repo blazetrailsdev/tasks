@@ -1,6 +1,6 @@
 ---
 title: "Await a block helper called inside a larger expression"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12073
+claim: "2026-12-30T16:15:30Z"
+assignee: "tse-block-call-inside-an-expression-is-awaited"
 blocked-by: null
 closed-reason: null
 ---

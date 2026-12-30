@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc flags only the models an indirect skipTimeZoneConversionForAttributes write reaches"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

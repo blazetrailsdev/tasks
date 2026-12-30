@@ -1,6 +1,6 @@
 ---
 title: "Cut the longest trailties test files, which set the Trailties Tests lane time"
-status: in-progress
+status: closed
 updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: trails#12058
 claim: "2026-12-30T02:15:31Z"
 assignee: "trailties-lane-bounded-by-longest-test-files"
 blocked-by: null
-closed-reason: null
+closed-reason: "Operator decision: trails#12058 closed unmerged. It forked each isolated test with fork(2) through Node's experimental node:ffi. configuration.test.ts fell 33.2% on the same CI runner (1015.5s to 678.5s over four runners, run 52698523204), but CI as a whole did not get significantly faster: Trailties runner time was 55.5 min in one full run against 56 to 67 on main, and Playground Smoke, Unit Tests (2) and the PostgreSQL jobs take as long as the slowest Trailties leg. The gain does not justify depending on an experimental Node feature and on V8 and libuv internals. trails#12044 shipped the earlier part (configuration.test.ts concurrency, engine-scaffold-typecheck split) and stays. Do not retry forking without new evidence."
 ---
 
 ## Context

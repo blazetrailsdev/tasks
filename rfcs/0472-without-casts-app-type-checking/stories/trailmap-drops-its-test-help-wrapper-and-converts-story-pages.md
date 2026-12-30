@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-30T03:45:51Z"
 assignee: "actionview-and-actioncable-logger-slots-are-typed"
-blocked-by: "Waits on trails#12050 and trails#12060 merging, then on trailmap installing a trails release that carries both."
+blocked-by: "trails#12050 and trails#12060 are merged. Waits on trailmap installing a trails release that carries both."
 closed-reason: null
 ---
 
