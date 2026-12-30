@@ -1,0 +1,30 @@
+---
+title: "`AuthenticatorAssertionResponse`"
+status: draft
+updated: 2026-12-30
+rfc: "0000-devise-webauthn-gem-port"
+cluster: webauthn-core
+packages:
+  - webauthn
+deps:
+  - "webauthn-attestation-response"
+deps-rfc: []
+est-loc: 550
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+`authenticator_assertion_response.rb:40-60` runs the shared checks, then the signature, then the sign count.
+npm checks the count first, which is one reason its main function is not used.
+
+## Acceptance criteria
+
+- [ ] `authenticator_assertion_response_spec.rb` passes, with its shared examples used 59 times.
+- [ ] A bad signature with a bad count raises `SignatureVerificationError`.
+- [ ] The count must rise unless both values are 0. A stored `0n` and a stored `0` behave the same.
+- [ ] `valid?` returns a promise, and a test shows a wrong signature resolves to `false`.

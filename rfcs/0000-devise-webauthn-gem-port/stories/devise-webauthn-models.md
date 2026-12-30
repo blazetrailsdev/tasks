@@ -1,0 +1,29 @@
+---
+title: "Model modules for passkeys and the second factor"
+status: draft
+updated: 2026-12-30
+rfc: "0000-devise-webauthn-gem-port"
+cluster: devise-webauthn-core
+packages:
+  - devise-webauthn
+deps:
+  - "devise-webauthn-package-setup"
+deps-rfc: []
+est-loc: 450
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+`models/{passkey_authenticatable,webauthn_two_factor_authenticatable,webauthn_credential_authenticatable}.rb`:
+associations, `webauthn_id`, `webauthn_user_name` and `second_factor_enabled?`.
+
+## Acceptance criteria
+
+- [ ] The 5, 6, 3 and 1 examples of the four specs pass on all three databases.
+- [ ] `second_factor_enabled?` is async, and every caller awaits it.
+- [ ] `sign_count` reads back as a number, not a bigint, on each database.

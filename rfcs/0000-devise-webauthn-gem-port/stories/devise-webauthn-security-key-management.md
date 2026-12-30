@@ -1,0 +1,30 @@
+---
+title: "Security key registration, removal and upgrade to a passkey"
+status: draft
+updated: 2026-12-30
+rfc: "0000-devise-webauthn-gem-port"
+cluster: devise-webauthn-core
+packages:
+  - devise-webauthn
+deps:
+  - "devise-webauthn-passkey-registration"
+deps-rfc: []
+est-loc: 650
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+`second_factor_webauthn_credentials_controller.rb` and `security_key_registration_options_controller.rb`. A security key
+becomes a passkey only if it is discoverable and had user verification when added.
+
+## Acceptance criteria
+
+- [ ] The 30 and 8 examples of the two specs pass.
+- [ ] Upgrading needs both `discoverable` and `uv_initialized`.
+- [ ] A response to the passkey options is refused here, and the reverse.
+- [ ] Removing the last key turns the second factor off, as upstream.

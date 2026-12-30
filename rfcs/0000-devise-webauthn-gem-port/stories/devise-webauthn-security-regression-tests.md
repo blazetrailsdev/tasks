@@ -1,0 +1,31 @@
+---
+title: "Tests for the attacks upstream does not cover"
+status: draft
+updated: 2026-12-30
+rfc: "0000-devise-webauthn-gem-port"
+cluster: devise-webauthn-close
+packages:
+  - devise-webauthn
+deps:
+  - "devise-webauthn-second-factor-sign-in"
+  - "devise-webauthn-security-key-management"
+deps-rfc: []
+est-loc: 450
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+RFC § 8 lists what no upstream test covers. These are trails-only tests and go in the package's trails test files.
+
+## Acceptance criteria
+
+- [ ] For both strategies: wrong origin, wrong RP ID, wrong signature, old sign count, and a locked user are refused.
+- [ ] Two requests with one `:cache` challenge at the same time sign in once.
+- [ ] A replayed session cookie with a zero-count credential is shown to work with `:session` and to be refused with `:cache`.
+- [ ] Malformed credentials (bad JSON, base64, CBOR, type and id) never sign in, and each result matches Open question 6.
+- [ ] Sign-in after a password reset is shown to skip the second factor, as upstream.
