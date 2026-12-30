@@ -1,7 +1,7 @@
 ---
 title: "A relation tells same-named models apart by class, with a marker no record exposes"
-status: ready
-updated: 2026-12-29
+status: claimed
+updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T00:22:14Z"
+assignee: "abstract-class-model-compiles-under-trails-tsc"
 blocked-by: null
 closed-reason: null
 ---

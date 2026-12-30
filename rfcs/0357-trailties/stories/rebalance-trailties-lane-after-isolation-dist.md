@@ -1,7 +1,7 @@
 ---
 title: "Refresh trailties shard durations and split configuration-multi-dbs after isolation-dist"
-status: draft
-updated: 2026-11-25
+status: closed
+updated: 2026-12-30
 rfc: "0357-trailties"
 cluster: null
 packages: ["trailties"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "FALSIFIED: the configuration-multi-dbs matrix leg this story splits no longer exists; configuration.test.ts and rake/multi-dbs.test.ts run in the six numbered shards, and the trailties duration table has been refreshed since trails#10729. Balancing the current layout is trailties-lane-bounded-by-longest-test-files (trails#12044)."
 ---
 
 ## Context

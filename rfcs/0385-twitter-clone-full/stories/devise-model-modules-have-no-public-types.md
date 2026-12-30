@@ -1,7 +1,7 @@
 ---
 title: "devise-model-modules-have-no-public-types"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-30
 rfc: "0385-twitter-clone-full"
 cluster: null
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12045
+claim: "2026-12-30T00:41:17Z"
+assignee: "devise-model-modules-have-no-public-types"
 blocked-by: null
 closed-reason: null
 ---

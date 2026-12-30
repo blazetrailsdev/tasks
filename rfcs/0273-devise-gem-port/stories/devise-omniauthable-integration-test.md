@@ -1,7 +1,7 @@
 ---
 title: "devise: port integration/omniauthable_test.rb and the test app's Users::OmniauthCallbacksController"
-status: ready
-updated: 2026-12-20
+status: in-progress
+updated: 2026-12-30
 rfc: "0273-devise-gem-port"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12046
+claim: "2026-12-30T00:19:02Z"
+assignee: "devise-test-app-initializer-omniauth-providers"
 blocked-by: null
 closed-reason: null
 ---

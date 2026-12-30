@@ -1,7 +1,7 @@
 ---
 title: "app-migration-readiness-table-names-apply-app-acronyms"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []

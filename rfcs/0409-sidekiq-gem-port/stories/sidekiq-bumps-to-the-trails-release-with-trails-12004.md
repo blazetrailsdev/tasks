@@ -1,7 +1,7 @@
 ---
 title: "Bump sidekiq to the first trails release that contains trails#12004"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: []

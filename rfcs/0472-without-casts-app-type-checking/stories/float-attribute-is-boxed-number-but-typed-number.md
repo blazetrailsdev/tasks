@@ -1,7 +1,7 @@
 ---
 title: "A float column's value is a boxed Number at runtime but trails-tsc types it number"
-status: ready
-updated: 2026-12-29
+status: claimed
+updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: ["activerecord", "trails-tsc"]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T00:22:14Z"
+assignee: "abstract-class-model-compiles-under-trails-tsc"
 blocked-by: null
 closed-reason: null
 ---

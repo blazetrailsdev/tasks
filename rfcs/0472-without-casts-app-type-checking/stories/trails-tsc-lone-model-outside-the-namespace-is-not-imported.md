@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc does not import a lone model from an unrelated namespace"
-status: draft
-updated: 2026-12-29
+status: in-progress
+updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12049
+claim: "2026-12-30T00:45:32Z"
+assignee: "trails-tsc-flags-skip-time-zone-writes-made-outside-the-model-file"
 blocked-by: null
 closed-reason: null
 ---

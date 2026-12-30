@@ -1,6 +1,6 @@
 ---
 title: "JSON.encode: cost per Action Cable delivery"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0381-chat-request-path-benchmark"
 cluster: null

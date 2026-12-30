@@ -1,7 +1,7 @@
 ---
 title: "extra:tighten rewrites mark files it does not narrow"
-status: ready
-updated: 2026-12-29
+status: in-progress
+updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12047
+claim: "2026-12-30T00:15:39Z"
+assignee: "dead-port-gate-caches-its-parse-per-file"
 blocked-by: null
 closed-reason: null
 ---
