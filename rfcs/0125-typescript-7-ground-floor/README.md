@@ -14,6 +14,8 @@ packages:
   - "activerecord"
   - "activesupport"
   - "activemodel"
+  - "parity"
+  - "website"
 clusters:
   - "build-infra"
 priority: 7
@@ -798,17 +800,17 @@ one.
 
 Checked with `npm view` on 2026-12-30.
 
-| tool                                        | `typescript` range                             | trails resolves | can leave now?                                                                                                       |
-| ------------------------------------------- | ---------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `typescript-eslint` 8.79.0                  | `>=4.8.4 <6.1.0`, same on `canary`             | 6.0.3           | no. [typescript-eslint#13496][tse-issue] tracks it                                                                   |
-| `ts-api-utils` 2.5.1                        | `>=4.8.4`                                      | 6.0.3           | no. It goes with typescript-eslint                                                                                   |
-| `@vitest/eslint-plugin` 1.6.30              | `>=6.0.0`                                      | 6.0.3           | no. It goes with typescript-eslint                                                                                   |
-| `typedoc` 0.28.20                           | `5.0.x` to `6.0.x`                             | 6.0.3           | no. [typedoc#3098][typedoc-issue] tracks it, with no date                                                            |
-| `@sveltejs/kit` 3.7.0                       | `^6.0.0 \|\| ^7.1.0`                           | 5.9.3           | **yes.** `svelte-kit sync` ran with only 7.1.2 installed. Story `svelte-kit-and-expo-leave-the-ts5-pin`              |
-| `@expo/require-utils` 58.0.6                | `^5.0.0 \|\| ^5.0.0-0 \|\| ^6.0.0 \|\| ^7.0.0` | 5.9.3           | **yes.** It loaded an `app.config.ts` with only 7.1.2 installed. Same story                                          |
-| `ts-json-schema-generator` 3.0.0            | dependency `^7.1.2` (trails has 2.10.0)        | 5.9.3           | **yes, with a port.** `openapi.ts` hands it a TS 5 `Program`. Story `port-openapi-plugin-to-ts7-api`                 |
-| parity tooling and `scripts/`, parse only   | `typescript-5` alias                           | 5.9.3           | **yes.** `API.createSourceFile` was the missing piece. Story `port-parity-parsers-to-ts7-api`                        |
-| parity tooling and `scripts/`, type checker | `typescript-5` alias                           | 5.9.3           | **yes, no API is missing.** Speed and identical output are unproven. Story `port-parity-checker-programs-to-ts7-api` |
+| tool                                        | `typescript` range                             | trails resolves | can leave now?                                                                                                              |
+| ------------------------------------------- | ---------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `typescript-eslint` 8.79.0                  | `>=4.8.4 <6.1.0`, same on `canary`             | 6.0.3           | no. [typescript-eslint#13496][tse-issue] tracks it                                                                          |
+| `ts-api-utils` 2.5.1                        | `>=4.8.4`                                      | 6.0.3           | no. It goes with typescript-eslint                                                                                          |
+| `@vitest/eslint-plugin` 1.6.30              | `>=6.0.0`                                      | 6.0.3           | no. It goes with typescript-eslint                                                                                          |
+| `typedoc` 0.28.20                           | `5.0.x` to `6.0.x`                             | 6.0.3           | no. [typedoc#3098][typedoc-issue] tracks it, with no date                                                                   |
+| `@sveltejs/kit` 3.7.0                       | `^6.0.0 \|\| ^7.1.0`                           | 5.9.3           | **yes.** `svelte-kit sync` ran with only 7.1.2 installed. Story `svelte-kit-and-expo-leave-the-ts5-pin`                     |
+| `@expo/require-utils` 58.0.6                | `^5.0.0 \|\| ^5.0.0-0 \|\| ^6.0.0 \|\| ^7.0.0` | 5.9.3           | **yes.** It loaded an `app.config.ts` with only 7.1.2 installed. Same story                                                 |
+| `ts-json-schema-generator` 3.0.0            | dependency `^7.1.2` (trails has 2.10.0)        | 5.9.3           | **yes, with a port**, once the pin is 7.1.2. `openapi.ts` hands it a TS 5 `Program`. Story `port-openapi-plugin-to-ts7-api` |
+| parity tooling and `scripts/`, parse only   | `typescript-5` alias                           | 5.9.3           | **yes.** `API.createSourceFile` was the missing piece. Story `port-parity-parsers-to-ts7-api`                               |
+| parity tooling and `scripts/`, type checker | `typescript-5` alias                           | 5.9.3           | **yes, no API is missing.** Speed and identical output are unproven. Story `port-parity-checker-programs-to-ts7-api`        |
 
 The parity tooling no longer uses `createSolutionBuilder`: `build-freshness.ts` runs
 `tsc --build --dry`. So it stopped waiting for a build API, and § "Root-level tooling consumers" is
@@ -923,7 +925,9 @@ fear, not a measurement; the real thing is a 15-file allowlist.
   programmatic `--build`, no LS plugin hosting (both measured, § "What it does
   not close"). It keeps a pinned 5.x. This is **not** on the ground-floor path —
   it publishes only `trails-tsc-views`, serving the roadmap-stage TSE views
-  pipeline.
+  pipeline. (2026-12-30: no longer true. It also publishes the editor plugin that
+  `trails new` installs, so it is part of the shipped DX. The two gaps are still
+  open. See Open question 1.)
 - **Migrating typescript-eslint and typedoc to a TS 7 API.** Both are blocked
   upstream and keep a scoped 6.0.3. Neither is published or under the shipped
   DX. (2026-12-30: the `scripts/` and parity tooling was listed here too, as
@@ -950,6 +954,9 @@ fear, not a measurement; the real thing is a 15-file allowlist.
 - **Re-proposing #59's split.** That split was permanent, load-bearing, and sat
   under the shipped DX. This RFC puts the entire shipped DX on TS 7 and leaves a
   5.x dependency only in a package whose blocked feature is not yet a product.
+  (2026-12-30: no longer true. The editor plugins and `trails-tsc --build` are
+  shipped, and both run on 5.x. Whether that is the split #59 was rejected for is
+  the operator's call, in Open question 1.)
 - **Measuring or optimising editor / language-service latency.** Deliberately
   postponed: the TSE language-service plugin is not wired into any `tsconfig` or
   editor config in this repo, so there is no editor integration to regress or
@@ -1033,6 +1040,9 @@ stable on 2026-11-24. Every story branches from `main` and stands alone.
      `port-parity-parsers-to-ts7-api` and
      `port-parity-checker-programs-to-ts7-api`.
    - `measure-editor-ls-latency` — postponed with the views pipeline.
+     (2026-12-30: that reason no longer holds, since `trails new` installs the
+     plugin. It stays blocked because TS 7 cannot host the plugin, so there is no
+     like-for-like editor to compare.)
 
 ## Verification
 

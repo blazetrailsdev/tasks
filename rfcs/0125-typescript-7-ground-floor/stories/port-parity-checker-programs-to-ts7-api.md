@@ -1,10 +1,10 @@
 ---
-title: "Measure and start moving the parity type-checker tools to the TS 7 API"
+title: "Measure moving the parity type-checker tools to the TS 7 API"
 status: draft
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
-packages: ["scripts"]
+packages: ["parity", "scripts"]
 deps: []
 deps-rfc: []
 est-loc: 300
@@ -28,9 +28,13 @@ Five files in the parity tooling and `scripts/` create a TypeScript 5 program th
 
 TypeScript 7.1.2 has a public `createProgram` and type checker in `typescript/sync`, so no API is missing (RFC 0125, § "Re-check on TypeScript 7.1.2"). What is unproven is speed and identical output. The checker runs in another process, so each query is a request unless it is batched.
 
+`extract-ts-api.ts` cannot move alone. It exchanges nodes with `callable-class.ts`, `guarded-assignment.ts`, `consulted-declarations.ts`, `lint-deps.ts` and `lint-detached-jsdoc-tags.ts`, and `class-paths.ts` and `constant-table.ts` use the first two. Those eight files move together or not at all.
+
+So this story ports the one small file and measures the rest. It does not port `extract-ts-api.ts`.
+
 ## Acceptance criteria
 
-- [ ] `scripts/package-size/consumer-types.ts`, the smallest, is ported first, with its time before and after.
-- [ ] A measured prototype of `extract-ts-api.ts` on one package says whether the rest is worth porting. The number goes in RFC 0125.
-- [ ] If it is, the other files are filed as one story each. If it is not, the reason is recorded in RFC 0125 § "Re-check on TypeScript 7.1.2".
-- [ ] The output of each ported tool is byte-identical before and after.
+- [ ] `scripts/package-size/consumer-types.ts` is ported. Its output is byte-identical, and the PR body has its time before and after.
+- [ ] The checker queries that `extract-ts-api.ts --package activerecord` makes are counted by method, then replayed on the 7.x API with batching. Program creation and parsing are timed too. `activerecord` is the package to use because it is the largest.
+- [ ] The result decides the rest. It is worth porting if the 7.x total is at most 1.5 times the TypeScript 5 time for the same work, as the median of three runs. Both numbers go in RFC 0125 § "Re-check on TypeScript 7.1.2".
+- [ ] If it is worth porting, stories are filed for the eight files above and for `lint-calls.ts`, each requiring byte-identical output. If it is not, the RFC records that these files stay on 5.9.3 and why.
