@@ -1,7 +1,7 @@
 ---
 rfc: "0479-running-an-app-in-production"
 title: "Running an app in production"
-status: draft
+status: active
 created: 2026-12-30
 updated: 2026-12-30
 owner: "@deanmarano"
