@@ -1,10 +1,10 @@
 ---
-title: "devise-invitable, devise-passwordless and devise-security: public types for their model and controller members"
+title: "devise-invitable and devise-security: public types for their model and controller members"
 status: claimed
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: gallery
-packages: ["devise-invitable", "devise-passwordless", "devise-security"]
+packages: ["devise-invitable", "devise-security"]
 deps: ["devise-model-modules-have-no-public-types"]
 deps-rfc: []
 est-loc: 400
@@ -20,10 +20,12 @@ closed-reason: null
 
 RFC § Design 9. RFC 0385 types Devise's own modules in
 `devise-model-modules-have-no-public-types`. The plugin packages add members that story
-does not cover: `inviteBang`, `acceptInvitationBang`, `sendMagicLink`,
-`encodePasswordlessToken`, `needChangePasswordBang`, `updateUniqueSessionIdBang`,
+does not cover: `inviteBang`, `acceptInvitationBang`, `needChangePasswordBang`, `updateUniqueSessionIdBang`,
 `generateParanoidCode` and others, and controller methods such as
-`afterInvitePathFor` and `afterMagicLinkSentPathFor`.
+`afterInvitePathFor`.
+
+devise-passwordless is in `devise-passwordless-module-has-public-types`: the three packages
+together are over the 1,000-line ceiling.
 
 ## Acceptance criteria
 

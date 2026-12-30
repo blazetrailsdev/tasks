@@ -1,13 +1,13 @@
 ---
-title: "devise-passwordless-module-has-public-types"
+title: "devise-passwordless: public types for its model module"
 status: draft
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null
-packages: []
+packages: ["devise-passwordless"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 170
 priority: null
 pr: null
 claim: null
