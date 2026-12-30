@@ -25,12 +25,14 @@ closed-reason: null
 - `const concern = extend(Acc, Concern); concern.included(null, function () {})`, the spelling of `examples/conduit/app/controllers/concerns/authentication.ts:61-63`, is typed as nothing (`hooksOf`).
 - An expression-bodied hook, `[included]: (base) => base.hasMany("users")`, is typed as nothing.
 - `export default defineModule({...})`, `defineModule({...}) as Y`, `defineModule({...} satisfies X)` and `(base as any).hasMany("users")` inside the hook are typed as nothing.
+- `include(Post, Acc)` written in a file other than the model's types nothing on `Post`: `readIncludedCalls` reads only the class's own file.
 - A relative `import("../user.js").User` in a scope parameter's type becomes `unknown`; its specifier could be rebased onto the model's directory.
 - A scope parameter type the concern exports with `export { Opt }` becomes `unknown` (`qualifiedType`); `export interface Opt` gives `import("...").Opt`.
 
 ## Acceptance criteria
 
 - `serialize` and a literal skip list in an `included` hook type the column as the same statement in the class body does, in `trails-tsc` and the editor plugin.
+- An `include(Post, Acc)` in another file of the program types the hook's macros on `Post`.
 - Every hook spelling above types its macros on the including model.
 - A relative `import(...)` type is written with a specifier the model file resolves to the same file.
 - A type exported by an `export { Opt }` or `export { Opt as Other }` clause is written as an `import(...)` of the exported name.
