@@ -37,7 +37,13 @@ looks up a method named after the test. Setting the assertion count first avoids
 system tests in `packages/actiontext/test/system/` do it in `afterEach`, and are the pattern
 to follow: `t.assertions = expect.getState().assertionCalls;`, then `await t.afterTeardown();`.
 
+Rails' `after_teardown` body is that one call and `super`
+(`setup_and_teardown.rb`, `after_teardown`). The port has the loop, the `if` and the `throw`
+of Capybara's wait inline there, with no receipt. Moving the close and the wait into the one
+reset call converges the body.
+
 ## Acceptance criteria
 
+- [ ] `afterTeardown`'s body is the reset call, then `super` in `finally`, with no arm Rails lacks.
 - [ ] Every system test resets its session through one call that closes the context and waits
       for the pending requests; none calls `_context.close()` itself.
