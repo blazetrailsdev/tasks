@@ -6,12 +6,11 @@ rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["website"]
 deps:
-  [
-    "devise-extension-modules-have-public-types",
-    "devise-view-helpers-untyped-in-app-views",
-    "devise-per-mapping-helpers-untyped",
-    "devise-gallery-playground-smoke",
-  ]
+  - devise-extension-modules-have-public-types
+  - devise-view-helpers-untyped-in-app-views
+  - devise-per-mapping-helpers-untyped
+  - devise-gallery-playground-smoke
+  - devise-passwordless-module-has-public-types
 deps-rfc: []
 est-loc: 250
 priority: null
