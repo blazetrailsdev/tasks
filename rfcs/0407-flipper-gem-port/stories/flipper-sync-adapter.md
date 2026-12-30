@@ -43,3 +43,4 @@ that holds it. Here `Sync` becomes the class, with `FeatureSynchronizer`,
 - [ ] `Synchronizer` runs the existing `FeatureSynchronizer`, and `Flipper.Adapters.Sync` is the class.
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] `Flipper.import` and `Flipper.export` round-trip a feature set.
+- [ ] `Adapter#import`'s default (`packages/flipper/lib/adapter.ts`, `lib/flipper/adapter.rb`) works, so both shared suites pass on an adapter with no `import` of its own, and the paragraph in `packages/flipper/README.md` ("Testing an adapter") that says two examples fail is deleted.
