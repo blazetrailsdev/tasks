@@ -1,13 +1,13 @@
 ---
-title: "port-parity-checker-programs-to-ts7-api"
+title: "Measure and start moving the parity type-checker tools to the TS 7 API"
 status: draft
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
-cluster: null
-packages: []
+cluster: build-infra
+packages: ["scripts"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 300
 priority: null
 pr: null
 claim: null

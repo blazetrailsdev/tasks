@@ -59,6 +59,10 @@ Given no external dependents, that trade is not worth making.
 
 ### What 7.1 still does not give us
 
+**Updated 2026-12-30 by § "Re-check on TypeScript 7.1.2".** Both gaps are still open on 7.1.2. A build API
+now exists but is internal, and the plugin gap also holds back the models plugin
+that `trails new` installs. The paragraph below is the August finding.
+
 `trails-tsc`'s two gaps are **unchanged on the newest code** — verified against
 `7.1.0-dev.20260825.1` by both a content grep of `dist/` and the exported-name
 index: there is **no solution-builder, build, or watch API at all**. So
@@ -607,6 +611,8 @@ is a short reimplementation rather than a gap.
 
 #### What it does **not** close: `--build`
 
+For 7.1.2, see § "Re-check on TypeScript 7.1.2": the internal build API does read source through `fs`.
+
 `trails-tsc/src/build.ts` is not merely a `--build` driver — it is a
 **virtualizing** build. `buildCompilerHost` (`src/host.ts`) intercepts `readFile`
 so plugins rewrite source text before the compiler sees it, and
@@ -646,8 +652,9 @@ still pins `7.1.1-rc`; `typescript-7-1-final-pin` moves it.
 | programmatic `--build`       | **no**           | It works at runtime and builds virtualized source, but it is [`@internal`][bo-internal], left out of the `.d.ts`, and outside the 7.x compatibility promise. |
 | language-service plugin host | **no**           | [`CompilerOptions.plugins`][plugins] is "parsed only so tools can report that native TypeScript does not support them".                                      |
 
-So `port-trails-tsc-to-ts7-api` stays blocked, on those two modules only. Everything else it covers
-can be ported now.
+So `port-trails-tsc-to-ts7-api` stays blocked, on the build (`tsc-core`'s `build.ts` and `host.ts`)
+and the two editor plugins (`trails-tsc`'s `lsp-plugin.ts` and `activerecord-cli`'s `ts-plugin.ts`).
+Everything else it covers can be ported now.
 
 `✓` public · `~` reachable with rework · `!` runs, but internal · `✗` no equivalent
 
@@ -676,9 +683,57 @@ The probe is a two-project solution, `b` referencing `a`. A `readFile` callback 
 `a/src/post.ts` that is not on disk, and `b` uses it:
 
 ```js
-const api = new API({ cwd, fs: { ...useOSForEveryOther, readFile } });
-api.createBuildOrchestrator([cwd], { cwd }).build();
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { serverFS } from "typescript/fs";
+import { API } from "typescript/sync";
+
+const cwd = mkdtempSync(join(tmpdir(), "orchestrator-"));
+const write = (path, text) => {
+  mkdirSync(dirname(join(cwd, path)), { recursive: true });
+  writeFileSync(join(cwd, path), typeof text === "string" ? text : JSON.stringify(text));
+};
+const compilerOptions = {
+  composite: true,
+  outDir: "dist",
+  rootDir: "src",
+  module: "nodenext",
+  types: [],
+};
+write("tsconfig.json", { files: [], references: [{ path: "a" }, { path: "b" }] });
+write("a/tsconfig.json", { compilerOptions, include: ["src"] });
+write("a/src/post.ts", "export class Post {}\n");
+write("b/tsconfig.json", { compilerOptions, include: ["src"], references: [{ path: "../a" }] });
+write(
+  "b/src/use.ts",
+  'import { Post } from "../../a/src/post.js";\nexport const t: string = new Post().title;\n',
+);
+
+const names = "directoryExists fileExists getAccessibleEntries realpath stat writeFile removeFile";
+const fs = Object.fromEntries(names.split(" ").map((name) => [name, serverFS.useOS]));
+fs.readFile = (path) =>
+  path.endsWith("a/src/post.ts")
+    ? "export class Post { declare title: string; }\n"
+    : serverFS.useOS;
+
+for (const options of [{ fs: undefined }, { fs }]) {
+  const api = new API({ cwd, ...options });
+  const orchestrator = api.createBuildOrchestrator([cwd], { cwd });
+  orchestrator.clean();
+  const { status, diagnostics = [] } = orchestrator.build();
+  console.log(
+    status,
+    diagnostics.map((d) => d.text),
+  );
+  api.close();
+}
+console.log(readFileSync(join(cwd, "a/dist/post.d.ts"), "utf8"));
 ```
+
+Run it as an `.mjs` file beside an installed `typescript@7.1.2`. It prints status 2 with TS2339's text,
+then status 0 and no errors, then a `post.d.ts` that has `title`. The other rows below are variations on
+it.
 
 | check                                           | result on 7.1.2                                                                                                                                                                                                            |
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -696,7 +751,7 @@ api.createBuildOrchestrator([cwd], { cwd }).build();
 What is missing is a **public** `API#createBuildOrchestrator`. The TypeScript team
 [says][api-status] that watch, incremental and build orchestrator APIs "will not land as stable in
 7.1 but may be added in future releases", and that this method is `@internal` and excluded from the
-declaration files. The `dry` bug is the kind of thing that status allows.
+declaration files.
 
 `readFile` is also told only the path, not the project. `pluginFactory` in `build.ts` makes one
 plugin set per config, so a port has to map each file to its project itself.
@@ -869,11 +924,11 @@ fear, not a measurement; the real thing is a 15-file allowlist.
   not close"). It keeps a pinned 5.x. This is **not** on the ground-floor path —
   it publishes only `trails-tsc-views`, serving the roadmap-stage TSE views
   pipeline.
-- **Migrating the root dev tooling to a TS 7 API.** That covers
-  typescript-eslint, typedoc and the `scripts/` parity tooling. Two are blocked
-  upstream and one is blocked on the missing build API (§ "Root-level tooling
-  consumers"). They keep a scoped 5.9.3 alias, and none of it is published or
-  under the shipped DX.
+- **Migrating typescript-eslint and typedoc to a TS 7 API.** Both are blocked
+  upstream and keep a scoped 6.0.3. Neither is published or under the shipped
+  DX. (2026-12-30: the `scripts/` and parity tooling was listed here too, as
+  blocked on the missing build API. It no longer needs one, so it has stories
+  now: § "Re-check on TypeScript 7.1.2".)
 - **Migrating `activerecord-cli`'s build mode off the TS 5.x solution
   builder** (added 2026-09-23, `scope-activerecord-cli-build-mode-ts5-seam`).
   `trails-tsc --build` is `createArSolutionBuilder`
@@ -1010,7 +1065,9 @@ stable on 2026-11-24. Every story branches from `main` and stands alone.
    _Recommendation:_ it does not — the rejected split sat under the shipped DX,
    this residue sits under an unshipped pipeline. If the reviewer disagrees, the
    fallback is Rollout phase 1 alone (fix the peer ranges), which is correct
-   either way.
+   either way. (2026-12-30: the premise has changed. `trails new` now installs the
+   editor plugin, so part of the 5.x residue is under the shipped DX. No TS 7 API
+   can host it, so this is still the operator's call.)
 2. **Should `activerecord`'s `type-virtualization` consume the TS 7 API at all?**
    It is published surface, the API is out-of-process (~99ms spawn, where today's
    parse is in-process), and it is exported under `unstable/` with no semver

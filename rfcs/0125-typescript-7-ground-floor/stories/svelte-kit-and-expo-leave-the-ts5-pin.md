@@ -1,14 +1,14 @@
 ---
-title: "svelte-kit-and-expo-leave-the-ts5-pin"
+title: "Drop the TypeScript 5.9.3 pin for SvelteKit and Expo"
 status: draft
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
-cluster: null
-packages: []
+cluster: build-infra
+packages: ["scripts"]
 deps:
   - typescript-7-1-final-pin
 deps-rfc: []
-est-loc: null
+est-loc: 30
 priority: null
 pr: null
 claim: null

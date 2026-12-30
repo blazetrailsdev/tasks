@@ -1,14 +1,14 @@
 ---
-title: "port-openapi-plugin-to-ts7-api"
+title: "Port the OpenAPI plugin to the TS 7 API and ts-json-schema-generator 3"
 status: draft
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
-cluster: null
-packages: []
+cluster: build-infra
+packages: ["trails-tsc"]
 deps:
   - typescript-7-1-final-pin
 deps-rfc: []
-est-loc: null
+est-loc: 500
 priority: null
 pr: null
 claim: null

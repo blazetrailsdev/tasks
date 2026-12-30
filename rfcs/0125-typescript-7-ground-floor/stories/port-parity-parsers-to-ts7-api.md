@@ -1,13 +1,13 @@
 ---
-title: "port-parity-parsers-to-ts7-api"
+title: "Move the parse-only parity tools off TypeScript 5.9.3"
 status: draft
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
-cluster: null
-packages: []
+cluster: build-infra
+packages: ["scripts"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 600
 priority: null
 pr: null
 claim: null
@@ -24,6 +24,7 @@ RFC 0125 kept the parity tooling and `scripts/` on the `typescript-5` alias beca
 
 ## Acceptance criteria
 
-- [ ] Every parse-only file in those three trees that shares no nodes with a checker program uses the 7.1 API. If that is more than one PR, ship the part that fits and file the rest.
+- [ ] Every parse-only file under 300 lines in those three trees that shares no nodes with a checker program uses the 7.1 API.
+- [ ] The larger files are filed as follow-up stories, with the measured times below.
 - [ ] The output of each ported gate is byte-identical before and after on `main`.
-- [ ] The run time of each ported gate is recorded before and after, and none is slower by more than 20%.
+- [ ] The run time of each ported gate is recorded before and after in the PR. `API` starts a process, so a short script may get slower; the total must not.
