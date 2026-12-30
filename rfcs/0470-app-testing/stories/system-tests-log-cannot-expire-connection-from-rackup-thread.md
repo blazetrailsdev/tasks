@@ -1,6 +1,6 @@
 ---
 title: "system-tests-log-cannot-expire-connection-from-rackup-thread"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12075
 claim: "2026-12-30T16:48:36Z"
 assignee: "the-listed-package-readmes-type-check"
 blocked-by: null

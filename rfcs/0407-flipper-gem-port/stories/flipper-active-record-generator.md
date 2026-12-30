@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the migration generators"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-active-record-adapter"]
 deps-rfc: []
 est-loc: 410
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12076
+claim: "2026-12-30T17:18:35Z"
+assignee: "flipper-active-record-generator"
 blocked-by: null
 closed-reason: null
 ---

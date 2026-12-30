@@ -1,6 +1,6 @@
 ---
 title: "An un-awaited redirectTo falls through to the implicit render; Rails' redirect_to marks performed? synchronously"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T17:48:44Z"
+assignee: "actionpack-testing-entry-leaves-actioncontroller-testcase-undefined"
 blocked-by: null
 closed-reason: null
 ---

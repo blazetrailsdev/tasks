@@ -1,6 +1,6 @@
 ---
 title: "The READMEs still on the pending list type-check"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: gates
@@ -10,7 +10,7 @@ deps: ["package-readme-examples-type-check"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#12075
 claim: "2026-12-30T16:48:36Z"
 assignee: "the-listed-package-readmes-type-check"
 blocked-by: null

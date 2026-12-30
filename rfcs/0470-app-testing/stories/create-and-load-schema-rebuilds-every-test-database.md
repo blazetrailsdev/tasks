@@ -1,6 +1,6 @@
 ---
 title: "TestDatabases.createAndLoadSchema rebuilds every test database, with no way to give a worker its own copy of just one"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12075
 claim: "2026-12-30T16:48:36Z"
 assignee: "the-listed-package-readmes-type-check"
 blocked-by: null

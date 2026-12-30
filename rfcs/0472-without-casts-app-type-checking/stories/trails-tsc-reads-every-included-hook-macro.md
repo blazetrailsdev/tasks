@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-reads-every-included-hook-macro"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12074
 claim: "2026-12-30T16:45:29Z"
 assignee: "trails-tsc-reads-every-included-hook-macro"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "action-mailer-integration-test-hook-loads-test-helper"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
