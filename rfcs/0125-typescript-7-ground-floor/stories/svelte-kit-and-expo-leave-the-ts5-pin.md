@@ -5,7 +5,8 @@ updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: []
-deps: []
+deps:
+  - typescript-7-1-final-pin
 deps-rfc: []
 est-loc: null
 priority: null
