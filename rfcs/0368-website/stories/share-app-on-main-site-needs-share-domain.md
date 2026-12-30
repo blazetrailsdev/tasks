@@ -26,5 +26,8 @@ Cloudflare Pages takes no wildcard custom domain, so the Worker serves the playg
 
 - [ ] The operator names a domain that hosts nothing else, with its zone on Cloudflare, a proxied wildcard DNS record and a certificate covering `*.<SHARE_DOMAIN>`.
 - [ ] `CLOUDFLARE_API_TOKEN` has Workers Routes edit access on that zone, `vars.SHARE_DOMAIN` is set, and the Share signaling and Pages workflows pass with it.
-- [ ] The domain is submitted to the Public Suffix List, so one share's app cannot set a cookie other shares read.
 - [ ] A share started on `https://blazetrails.dev/playground/` connects a guest on `https://<share-id>.<SHARE_DOMAIN>`, and the guest can submit a form.
+
+## Not required: the Public Suffix List
+
+The operator dropped the Public Suffix List submission on 2026-12-30: the list usually declines small projects. The gap it would have closed stays open. `trailsapps.dev` is not a public suffix, so one share's app can set a cookie for the whole domain, and other shares' pages can read it.
