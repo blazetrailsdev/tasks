@@ -1,6 +1,6 @@
 ---
 title: "scaffold-override-options-in-the-place-of-a-block"
-status: ready
+status: done
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12087
+claim: "2026-12-30T21:19:40Z"
+assignee: "app-parity-schema-level-applies-app-inflections"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "A production app over TLS survives a killed worker, a restart and a TERM"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle

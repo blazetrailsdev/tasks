@@ -1,7 +1,7 @@
 ---
 title: "devise-view-helpers-untyped-in-app-views"
-status: draft
-updated: 2026-12-16
+status: in-progress
+updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages:
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12088
+claim: "2026-12-30T21:17:32Z"
+assignee: "devise-install-readme-flash-snippet-needs-await"
 blocked-by: null
 closed-reason: null
 ---

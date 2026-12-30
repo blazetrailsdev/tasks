@@ -1,7 +1,7 @@
 ---
 title: "I18n.withLocale keeps an async block's locale to itself"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["i18n", "devise", "activejob"]

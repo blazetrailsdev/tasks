@@ -21,6 +21,7 @@ clusters:
   - extraction
   - scaffold
   - models-dump
+priority: 5
 ---
 
 # RFC 0478 — App parity gives right answers on a large app

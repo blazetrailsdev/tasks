@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Rails engine and TestHelp"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app
 packages: ["flipper"]
@@ -16,8 +16,8 @@ deps-rfc: []
 est-loc: 350
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T21:07:27Z"
+assignee: "flipper-chain"
 blocked-by: null
 closed-reason: null
 ---

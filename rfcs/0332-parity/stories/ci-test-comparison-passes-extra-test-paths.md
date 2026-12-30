@@ -1,17 +1,17 @@
 ---
 title: "ci-test-comparison-passes-extra-test-paths"
-status: draft
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-30
 rfc: "0332-parity"
 cluster: null
 packages: []
 deps: []
 deps-rfc: []
 est-loc: 60
-priority: null
+priority: 1
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T21:07:27Z"
+assignee: "flipper-chain"
 blocked-by: null
 closed-reason: null
 ---

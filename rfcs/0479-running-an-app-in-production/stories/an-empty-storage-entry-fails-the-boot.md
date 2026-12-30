@@ -1,7 +1,7 @@
 ---
 title: "An empty entry in config/storage.ts for an unused service does not fail the boot"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["activestorage"]

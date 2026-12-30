@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: set_default_paths honors SSL_CERT_FILE and SSL_CERT_DIR"
-status: draft
-updated: 2026-12-21
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["ruby-compat", "redis"]

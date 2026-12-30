@@ -1,6 +1,6 @@
 ---
 title: "The editor plugin follows an awaited model whose name the file also imports"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

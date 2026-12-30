@@ -1,6 +1,6 @@
 ---
 title: "maintain_test_schema still races parallel vitest workers on a fresh test database"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12089
 claim: "2026-12-30T20:50:22Z"
 assignee: "assertion-default-messages-evaluate-on-the-passing-path"
 blocked-by: null

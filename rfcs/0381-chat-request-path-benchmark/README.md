@@ -1,9 +1,9 @@
 ---
 rfc: "0381-chat-request-path-benchmark"
 title: "Benchmark the chat app beside conduit"
-status: active
+status: closed
 created: 2026-12-13
-updated: 2026-12-22
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - "examples"

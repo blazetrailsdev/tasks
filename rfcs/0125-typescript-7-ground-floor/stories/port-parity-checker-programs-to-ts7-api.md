@@ -1,6 +1,6 @@
 ---
 title: "Measure moving the parity type-checker tools to the TS 7 API"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra

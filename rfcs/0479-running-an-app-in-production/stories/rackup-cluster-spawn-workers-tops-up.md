@@ -1,7 +1,7 @@
 ---
 title: "rackup cluster: re-fork any dead worker from check_workers' spawn_workers, as Puma does"
-status: draft
-updated: 2026-12-01
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: server
 packages: ["rackup"]

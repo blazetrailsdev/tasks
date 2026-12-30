@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc follows a static method called by alias"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

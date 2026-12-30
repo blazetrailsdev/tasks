@@ -1,7 +1,7 @@
 ---
 title: "test-env-leaves-schema-cache-cold-for-sync-new"
-status: draft
-updated: 2026-12-16
+status: ready
+updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages:

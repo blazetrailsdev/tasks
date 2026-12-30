@@ -1,7 +1,7 @@
 ---
 title: "The server honours its configured thread counts, and shuts its thread pool down"
-status: draft
-updated: 2026-11-21
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: server
 packages: ["rackup"]

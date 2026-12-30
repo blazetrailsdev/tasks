@@ -1,7 +1,7 @@
 ---
 title: "Rack::Timeout cuts short a request that waits on a socket"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["ruby-compat", "rack-timeout"]

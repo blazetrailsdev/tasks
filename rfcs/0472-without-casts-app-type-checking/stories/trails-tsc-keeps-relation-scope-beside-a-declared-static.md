@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc keeps a scope on relations when the model declares its static by hand"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "plan names the line of a link that a reopened model declares"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

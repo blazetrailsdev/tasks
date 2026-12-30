@@ -1,6 +1,6 @@
 ---
 title: "skip-javascript-app-serves-its-layout-stylesheet"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12090
 claim: "2026-12-30T20:33:03Z"
 assignee: "generated-app-passes-its-own-prettier-check"
 blocked-by: null

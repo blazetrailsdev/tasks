@@ -1,6 +1,6 @@
 ---
 title: "plan reads the Rails version without a second Ruby process"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

@@ -1,7 +1,7 @@
 ---
 title: "activerecord: queries that overlap in one request are counted once in db_runtime"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["activerecord"]

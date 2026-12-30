@@ -1,7 +1,7 @@
 ---
 title: "redis: hset, hsetex and the mapped_* writers send the pairs of a Map or Hash"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["redis"]

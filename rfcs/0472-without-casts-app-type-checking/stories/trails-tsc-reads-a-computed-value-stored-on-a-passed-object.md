@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads a computed value stored on a passed object"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

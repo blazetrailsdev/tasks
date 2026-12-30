@@ -1,6 +1,6 @@
 ---
 title: "pg: sslrootcert, sslcert, sslkey and channel_binding reach the connection"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: connections

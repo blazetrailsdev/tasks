@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-narrows-members-of-a-receiver-with-an-unknown-owner"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

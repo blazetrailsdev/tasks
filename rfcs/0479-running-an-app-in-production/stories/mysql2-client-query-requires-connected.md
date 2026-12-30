@@ -1,7 +1,7 @@
 ---
 title: "Mysql2::Client#query calls REQUIRE_CONNECTED (client.c:856)"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-30
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["mysql2"]

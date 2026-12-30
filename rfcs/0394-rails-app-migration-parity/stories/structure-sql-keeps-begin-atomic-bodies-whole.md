@@ -1,6 +1,6 @@
 ---
 title: "structure.sql keeps a BEGIN ATOMIC function body whole"
-status: draft
+status: done
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 25
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12087
+claim: "2026-12-30T21:19:40Z"
+assignee: "app-parity-schema-level-applies-app-inflections"
 blocked-by: null
 closed-reason: null
 ---

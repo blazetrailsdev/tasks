@@ -1,6 +1,6 @@
 ---
 title: "callback-objects-and-listeners-type-their-parameters"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: null

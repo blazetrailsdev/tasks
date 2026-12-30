@@ -1,6 +1,6 @@
 ---
 title: "trailties: Rails::Generators::Base extends Thor::Group without a cast or a hand-written static list"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
