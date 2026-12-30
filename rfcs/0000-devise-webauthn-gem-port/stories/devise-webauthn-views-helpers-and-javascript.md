@@ -23,6 +23,8 @@ blocked-by: null
 Four views, `credentials_helper.rb`, `en.yml` and `app/assets/javascript/devise/webauthn.js`, 202 lines that define
 `webauthn-create` and `webauthn-get`. Vite serves browser code in trails.
 
+RFC sections: § 7.
+
 ## Acceptance criteria
 
 - [ ] The 12 examples of `credentials_helper_spec.rb` pass.

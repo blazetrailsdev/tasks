@@ -23,6 +23,8 @@ devise-webauthn 0.6.0 is pinned at `aecb5ec57e14ba5c9e67c48015fbf52e0c6beb00`. `
 (`passkey_authenticatable`, and `webauthn_two_factor_authenticatable` with `strategy: false`), the helpers and a
 `two_factor_token` parameter filter. Its test app is `spec/internal`. The survey did not run its suite.
 
+RFC sections: § 6 to § 8.
+
 ## Acceptance criteria
 
 - [ ] The pin, `NOTICE`, `namespaces.ts`, `parity.config.ts` and CI enrolment are done, and `pnpm guards` passes.

@@ -14,6 +14,8 @@ deps:
   - "webauthn-fido-u2f-and-apple-attestation"
   - "webauthn-android-key-attestation"
   - "webauthn-tpm-attestation"
+  - "webauthn-relying-party-verification"
+  - "webauthn-top-origin-checks"
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -26,6 +28,8 @@ blocked-by: null
 ## Context
 
 The last step: the numbers in the RFC's Verification section, and the warnings its § 8 promises.
+
+RFC sections: § 8 and § 9.
 
 ## Acceptance criteria
 

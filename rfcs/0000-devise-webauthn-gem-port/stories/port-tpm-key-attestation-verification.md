@@ -7,9 +7,9 @@ cluster: webauthn-attestation
 packages:
   - tpm-key-attestation
 deps:
-  - "port-tpm-key-attestation-structures"
+  - "port-tpm-key-attestation-certificates"
 deps-rfc: []
-est-loc: 600
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -19,11 +19,12 @@ blocked-by: null
 
 ## Context
 
-`TPM::KeyAttestation` and `TPM::CertifyValidator`: signature, nonce, name and certificate chain. The gem
+`key_attestation.rb` and `certify_validator.rb`: signature, nonce, name and certificate chain, with a 522-line spec. The gem
 verifies through `openssl-signature_algorithm`, which ruby-compat's `OpenSSL` replaces.
+
+RFC sections: § 3 to § 5, and § 9 for counts.
 
 ## Acceptance criteria
 
-- [ ] All 47 examples pass.
+- [ ] The 34 examples of `key_attestation_spec.rb` pass.
 - [ ] The chain is checked against the given roots, and no roots refuses.
-- [ ] Certificate requirements (version, empty subject, key usage, SAN) match the gem's.

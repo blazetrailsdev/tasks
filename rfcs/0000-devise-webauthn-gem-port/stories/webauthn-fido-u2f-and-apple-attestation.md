@@ -8,8 +8,9 @@ packages:
   - webauthn
 deps:
   - "webauthn-packed-attestation"
+  - "webauthn-assertion-response"
 deps-rfc: []
-est-loc: 600
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -21,6 +22,8 @@ blocked-by: null
 
 `attestation_statement/{fido_u2f,apple}.rb` and `u2f_migrator.rb`, which turns an old U2F registration into
 a WebAuthn credential. Apple's root certificate is in the source.
+
+RFC sections: § 3 to § 5, and § 9 for counts.
 
 ## Acceptance criteria
 

@@ -9,6 +9,7 @@ packages:
 deps:
   - "devise-webauthn-challenge-stores"
   - "devise-webauthn-models"
+  - "webauthn-credential-with-attestation"
 deps-rfc: []
 est-loc: 600
 priority: null
@@ -22,6 +23,8 @@ blocked-by: null
 
 `passkeys_controller.rb` and `passkey_registration_options_controller.rb`, with HTML and JSON answers. The controller
 uses up the challenge in an `ensure`.
+
+RFC sections: § 6 to § 8.
 
 ## Acceptance criteria
 

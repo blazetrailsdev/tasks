@@ -10,6 +10,7 @@ deps:
   - "warden-awaits-strategy-validity"
   - "devise-webauthn-challenge-stores"
   - "devise-webauthn-models"
+  - "webauthn-credential-with-assertion"
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -23,6 +24,8 @@ blocked-by: null
 
 `strategies/passkey_authenticatable.rb`, `passkey_authentication_options_controller.rb` and the route. The strategy
 uses up the challenge first, finds the user by `userHandle`, requires user verification, then saves the count.
+
+RFC sections: § 6 to § 8.
 
 ## Acceptance criteria
 

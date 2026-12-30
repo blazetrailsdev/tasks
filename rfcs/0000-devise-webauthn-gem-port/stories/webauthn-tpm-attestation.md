@@ -10,7 +10,7 @@ deps:
   - "port-tpm-key-attestation-verification"
   - "webauthn-packed-attestation"
 deps-rfc: []
-est-loc: 500
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -21,6 +21,8 @@ blocked-by: null
 ## Context
 
 `attestation_statement/tpm.rb`, over the ported gem. Windows Hello uses this format.
+
+RFC sections: § 3 to § 5, and § 9 for counts.
 
 ## Acceptance criteria
 

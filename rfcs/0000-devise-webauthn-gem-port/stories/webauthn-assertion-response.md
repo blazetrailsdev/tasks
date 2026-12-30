@@ -9,7 +9,7 @@ packages:
 deps:
   - "webauthn-attestation-response"
 deps-rfc: []
-est-loc: 550
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -21,6 +21,8 @@ blocked-by: null
 
 `authenticator_assertion_response.rb:40-60` runs the shared checks, then the signature, then the sign count.
 npm checks the count first, which is one reason its main function is not used.
+
+RFC sections: § 3 to § 6.
 
 ## Acceptance criteria
 

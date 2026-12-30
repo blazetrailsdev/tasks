@@ -8,7 +8,7 @@ packages:
   - devise-webauthn
 deps:
   - "devise-webauthn-package-setup"
-  - "webauthn-credential-and-relying-party"
+  - "webauthn-fake-client"
 deps-rfc: []
 est-loc: 550
 priority: null
@@ -24,10 +24,12 @@ blocked-by: null
 key is the purpose and a digest of the challenge, and the result of `delete` decides who used it. Session and cache are
 async in trails. Follow the answer to Open question 2.
 
+RFC sections: § 6 to § 8.
+
 ## Acceptance criteria
 
 - [ ] The 4, 6, 4 and 6 examples of the four specs pass.
 - [ ] Consuming the same cached challenge twice at the same time gives it to one caller only, for the memory and Redis stores.
-- [ ] The file store is checked for the same race. If two callers can both win, the README says not to use it.
+- [ ] The file store is tested too: `file-store.ts:174-186` returns `false` to the caller whose delete finds the file gone.
 - [ ] A `NullStore` refuses every challenge.
 - [ ] `pending?` returns a promise, and every caller awaits it.

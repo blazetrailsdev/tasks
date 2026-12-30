@@ -23,6 +23,8 @@ runtime): `OpenSSL.secure_compare` (challenge check, `authenticator_response.rb:
 `X509::Certificate#find_extension` and `#subject_key_identifier`, `X509::Extension#value_der`
 (attestation certificates) and `PKey::EC#check_key`.
 
+RFC sections: § 1, § 5 and § 6.
+
 ## Acceptance criteria
 
 - [ ] All five exist under their Rails-style names, each checked against MRI 3.3 output.

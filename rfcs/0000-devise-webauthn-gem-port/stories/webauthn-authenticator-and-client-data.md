@@ -7,9 +7,9 @@ cluster: webauthn-core
 packages:
   - webauthn
 deps:
-  - "webauthn-cbor-and-cose-keys"
+  - "webauthn-cbor-and-public-key"
 deps-rfc: []
-est-loc: 450
+est-loc: 500
 priority: null
 pr: null
 claim: null
@@ -21,6 +21,8 @@ blocked-by: null
 
 The gem describes these with BinData records. The port reads the bytes with a `DataView` and keeps
 the public fields and methods. The public key's length comes from the first CBOR item.
+
+RFC sections: § 3 to § 6.
 
 ## Acceptance criteria
 

@@ -22,6 +22,8 @@ blocked-by: null
 
 `spec/api` runs the flows as a native app would: the `:cache` store, no session, and the two-factor token in the body.
 
+RFC sections: § 8 and § 9.
+
 ## Acceptance criteria
 
 - [ ] The 11 examples of `api_client_spec.rb` pass.

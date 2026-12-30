@@ -9,7 +9,7 @@ packages:
 deps:
   - "devise-webauthn-passkey-registration"
 deps-rfc: []
-est-loc: 650
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -21,6 +21,8 @@ blocked-by: null
 
 `second_factor_webauthn_credentials_controller.rb` and `security_key_registration_options_controller.rb`. A security key
 becomes a passkey only if it is discoverable and had user verification when added.
+
+RFC sections: § 6 to § 8.
 
 ## Acceptance criteria
 

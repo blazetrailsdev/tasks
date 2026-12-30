@@ -9,7 +9,7 @@ packages:
 deps:
   - "devise-webauthn-package-setup"
 deps-rfc: []
-est-loc: 450
+est-loc: 350
 priority: null
 pr: null
 claim: null
@@ -21,6 +21,8 @@ blocked-by: null
 
 `models/{passkey_authenticatable,webauthn_two_factor_authenticatable,webauthn_credential_authenticatable}.rb`:
 associations, `webauthn_id`, `webauthn_user_name` and `second_factor_enabled?`.
+
+RFC sections: § 6 to § 8.
 
 ## Acceptance criteria
 

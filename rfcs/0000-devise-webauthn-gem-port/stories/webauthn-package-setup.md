@@ -21,6 +21,8 @@ blocked-by: null
 webauthn 3.5.2 is pinned at `8a2b1d8229d8d1243922ce8cebfd9604145d8df7`. No trails package or vendored
 source exists for it. The RFC's survey read its spec suite but did not run it.
 
+RFC sections: § 1, § 5 and § 6.
+
 ## Acceptance criteria
 
 - [ ] `vendor/sources.ts` pins the tag and SHA, and `NOTICE` carries the MIT licence.

@@ -8,8 +8,9 @@ packages:
   - webauthn
 deps:
   - "webauthn-authenticator-and-client-data"
+  - "webauthn-configuration-and-encoders"
 deps-rfc: []
-est-loc: 500
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -21,6 +22,8 @@ blocked-by: null
 
 `fake_client.rb` and `fake_authenticator.rb` (553 lines) ship in the gem. Its own specs, devise-webauthn's
 request specs and apps all sign with them. They need key generation, signing and CBOR encoding.
+
+RFC sections: § 3 to § 6.
 
 ## Acceptance criteria
 

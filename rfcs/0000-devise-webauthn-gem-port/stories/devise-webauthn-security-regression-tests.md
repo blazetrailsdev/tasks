@@ -22,6 +22,8 @@ blocked-by: null
 
 RFC § 8 lists what no upstream test covers. These are trails-only tests and go in the package's trails test files.
 
+RFC sections: § 8 and § 9.
+
 ## Acceptance criteria
 
 - [ ] For both strategies: wrong origin, wrong RP ID, wrong signature, old sign count, and a locked user are refused.

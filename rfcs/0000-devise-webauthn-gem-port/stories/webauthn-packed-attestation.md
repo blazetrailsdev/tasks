@@ -22,10 +22,12 @@ blocked-by: null
 `attestation_statement/packed.rb` and the chain code in `base.rb:104-174`. Finder objects give the roots for
 each relying party. ruby-compat's `X509.Store` was checked: no roots or a wrong root refuses, the right root accepts.
 
+RFC sections: § 3 to § 5, and § 9 for counts.
+
 ## Acceptance criteria
 
 - [ ] The 21 examples of `packed_spec.rb` and the packed cases of the response spec pass.
-- [ ] A certificate from an unknown CA is refused with no roots, and with other roots.
+- [ ] `AttestationStatement::Base` is ported. A certificate from an unknown CA is refused with no roots, and with other roots.
 - [ ] Two relying parties with different roots, verifying at the same time, do not affect each other.
 - [ ] A corrupt signature raises `OpenSSL.PKey.PKeyError`, as the spec expects.
 - [ ] No network request is made, even when the certificate names a CRL.

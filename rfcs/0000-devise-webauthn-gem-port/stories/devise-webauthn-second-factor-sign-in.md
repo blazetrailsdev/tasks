@@ -10,7 +10,7 @@ deps:
   - "devise-webauthn-passkey-sign-in"
   - "devise-webauthn-password-strategy-and-token"
 deps-rfc: []
-est-loc: 650
+est-loc: 700
 priority: null
 pr: null
 claim: null
@@ -22,6 +22,8 @@ blocked-by: null
 
 `strategies/webauthn_two_factor_authenticatable.rb`, `two_factor_authentications_controller.rb` and
 `security_key_authentication_options_controller.rb`. The strategy runs only when named.
+
+RFC sections: § 6 to § 8.
 
 ## Acceptance criteria
 

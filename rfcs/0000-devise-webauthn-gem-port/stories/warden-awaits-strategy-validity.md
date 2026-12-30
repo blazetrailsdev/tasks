@@ -24,6 +24,8 @@ strategies ask the challenge store in `valid?` (`lib/devise/strategies/passkey_a
 and both stores are async in trails. A promise is truthy, so without this change the passkey
 strategy would run on every sign-in.
 
+RFC sections: § 1, § 5 and § 6.
+
 ## Acceptance criteria
 
 - [ ] `_runStrategiesFor` awaits `isValid()`, and the type allows a promise of a boolean.

@@ -7,7 +7,8 @@ cluster: devise-webauthn-close
 packages:
   - devise-webauthn
 deps:
-  - "devise-webauthn-generators"
+  - "devise-webauthn-install-generators"
+  - "ruby-compat-openssl-ed25519-pkey"
   - "devise-webauthn-second-factor-sign-in"
   - "devise-webauthn-security-key-management"
 deps-rfc: []
@@ -21,8 +22,10 @@ blocked-by: null
 
 ## Context
 
-Upstream uses Selenium's virtual authenticator (`test/authenticator_helpers.rb`). Playwright reaches the same Chromium
+Upstream uses Selenium's virtual authenticator (`lib/devise/webauthn/test/authenticator_helpers.rb`). Playwright reaches the same Chromium
 feature through a CDP session (`WebAuthn.addVirtualAuthenticator`), which the survey checked. The helper is public in the gem.
+
+RFC sections: § 8 and § 9.
 
 ## Acceptance criteria
 
