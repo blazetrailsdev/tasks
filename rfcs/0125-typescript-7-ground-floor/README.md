@@ -809,12 +809,77 @@ Checked with `npm view` on 2026-12-30.
 | `@sveltejs/kit` 3.7.0                       | `^6.0.0 \|\| ^7.1.0`                           | 5.9.3           | **yes.** `svelte-kit sync` ran with only 7.1.2 installed. Story `svelte-kit-and-expo-leave-the-ts5-pin`                     |
 | `@expo/require-utils` 58.0.6                | `^5.0.0 \|\| ^5.0.0-0 \|\| ^6.0.0 \|\| ^7.0.0` | 5.9.3           | **yes.** It loaded an `app.config.ts` with only 7.1.2 installed. Same story                                                 |
 | `ts-json-schema-generator` 3.0.0            | dependency `^7.1.2` (trails has 2.10.0)        | 5.9.3           | **yes, with a port**, once the pin is 7.1.2. `openapi.ts` hands it a TS 5 `Program`. Story `port-openapi-plugin-to-ts7-api` |
-| parity tooling and `scripts/`, parse only   | `typescript-5` alias                           | 5.9.3           | **yes.** `API.createSourceFile` was the missing piece. Story `port-parity-parsers-to-ts7-api`                               |
-| parity tooling and `scripts/`, type checker | `typescript-5` alias                           | 5.9.3           | **yes, no API is missing.** Speed and identical output are unproven. Story `port-parity-checker-programs-to-ts7-api`        |
+| parity tooling and `scripts/`, parse only   | `typescript-5` alias                           | 5.9.3           | **in progress.** 11 files moved. See "Speed of the parse-only parity tools" below                                           |
+| parity tooling and `scripts/`, type checker | `typescript-5` alias                           | 5.9.3           | **yes, once its cache key changes.** See "Speed of the parity type-checker tools" below                                     |
 
 The parity tooling no longer uses `createSolutionBuilder`: `build-freshness.ts` runs
 `tsc --build --dry`. So it stopped waiting for a build API, and § "Root-level tooling consumers" is
 out of date on that point.
+
+#### Speed of the parity type-checker tools
+
+**Decision: port them.** For the compiler work `extract-ts-api.ts` does on `activerecord`, the largest
+package, the 7.x API takes 0.62 times as long as TypeScript 5. The limit set in
+`port-parity-checker-programs-to-ts7-api` was 1.5.
+
+Measured on 2026-12-30 with 7.1.1-rc, the version trails pins, on a shared 24-core host under load.
+Every checker call the extractor made was recorded with where its arguments came from, then replayed
+in a fresh process on each version. Each cell is the median of three interleaved runs, so the rows do not add up to the
+total exactly.
+
+| step                             | TS 5.9.3    | 7.1.1-rc, batched | 7.1.1-rc, one request per query |
+| -------------------------------- | ----------- | ----------------- | ------------------------------- |
+| start, create the program, parse | 4,161ms     | 464ms             | 238ms                           |
+| fetch the 391 source files       | none        | 779ms             | 505ms                           |
+| walk every node in them once     | 71ms        | 356ms             | 187ms                           |
+| 91,313 checker queries           | 3,018ms     | 2,786ms           | 5,997ms                         |
+| **total**                        | **7,171ms** | **4,452ms**       | **6,927ms**                     |
+| compared with TS 5.9.3           |             | **0.62**          | **0.97**                        |
+
+So the port does not need batching to break even. About half the queries (47,283) repeat an earlier
+one. The replay covers `activerecord`'s own program. `--package activerecord` also extracts the
+packages it depends on, each in a program of its own.
+
+| checker method                      | queries |     | checker method              | queries |
+| ----------------------------------- | ------- | --- | --------------------------- | ------- |
+| `getSignaturesOfType`               | 29,504  |     | `getTypeFromTypeNode`       | 1,385   |
+| `getTypeAtLocation`                 | 22,709  |     | `getPropertiesOfType`       | 1,175   |
+| `getReturnTypeOfSignature`          | 6,417   |     | `getIndexTypeOfType`        | 1,089   |
+| `getSignatureFromDeclaration`       | 6,402   |     | `getTypeOfSymbolAtLocation` | 693     |
+| `getSymbolAtLocation`               | 5,924   |     | `getAliasedSymbol`          | 688     |
+| `getAwaitedType`                    | 4,656   |     | `getBaseTypes`              | 393     |
+| `getPropertyOfType`                 | 2,365   |     | `getExportsOfModule`        | 391     |
+| `isTupleType`                       | 2,061   |     | `getNonNullableType`        | 374     |
+| `isArrayType`                       | 1,890   |     | `getTypeArguments`          | 192     |
+| `getShorthandAssignmentValueSymbol` | 1,557   |     | `isArrayLikeType`           | 26      |
+| `getIndexInfosOfType`               | 1,422   |     |                             |         |
+
+What the replay does not prove:
+
+- **Identical output.** It answered 88,724 queries where TypeScript 5 answered 89,054. One known cause:
+  `getExportsOfModule` returns the same names in a different order for 87 of the 391 files, and the
+  extractor loops over that list.
+- **The cache key.** `consulted-declarations.ts` patches the in-process checker to learn which files it
+  read, and the extraction cache is keyed on them. The 7.x checker is in another process and has no
+  such hook. This corrects the claim that no API is missing. Story
+  `choose-extraction-cache-key-for-ts7-checker` comes first.
+
+Stories: `port-extract-ts-api-file-group-to-ts7-api` for the eight files, and
+`port-lint-calls-to-ts7-api`.
+
+#### Speed of the parse-only parity tools
+
+A full parse is usually faster on 7.x, even though each file is a request to another process. Only
+scanning tokens is slower. Eleven of the twelve files in `port-parity-parsers-to-ts7-api` moved.
+**`scripts/project-references.test.ts` stays on 5.9.3.** It lists imports with `preProcessFile`, a
+token scan that 7.x does not have. For its 13,566 files the scan takes 4.6s, and parsing them on 7.x
+takes 28s, or 34s in batches (one run each).
+
+`API.transpileModule` panics on a `.d.ts` file in 7.1.1-rc ("Output generation failed"), and a source
+file parsed on its own does not carry its parse errors. A one-file program with
+`getSyntacticDiagnostics` gives both.
+
+Follow-ups: `port-app-parity-parsers-to-ts7-api` and `port-remaining-parity-parsers-to-ts7-api`.
 
 [ts712]: https://github.com/microsoft/TypeScript/tree/715a8bf8d11b6ffac48be74167ea8caefa09e7a7
 [bo-internal]: https://github.com/microsoft/TypeScript/blob/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/packages/typescript/src/api/sync/api.ts#L630-L631
@@ -1149,3 +1214,8 @@ dist-tags time`, queried 2026-08-25.
   orchestrator builds virtualized source but is internal, and plugins are still
   unsupported. `createSourceFile` and the diagnostic formatters are public now,
   so the parity tooling is no longer blocked.
+
+- 2026-12-30: added the two speed measurements to § "Re-check on TypeScript
+  7.1.2" (stories `port-parity-checker-programs-to-ts7-api` and
+  `port-parity-parsers-to-ts7-api`). `extract-ts-api.ts` is worth porting, and
+  its cache key is the one part with no 7.x equivalent.
