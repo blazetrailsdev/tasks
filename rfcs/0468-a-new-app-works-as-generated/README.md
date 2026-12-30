@@ -75,7 +75,6 @@ These stories stay in the RFC with less work than their text suggests:
 - `app-generator-hotwire-and-solid-install-tasks-unrecognized`: the turbo and stimulus packages are now listed, and the install tasks are registered. What is left is a full `trails new` run that proves it.
 - `authentication-generator-templates-fail-at-runtime`: the session views and `ApplicationMailer` are fixed. The concern still indexes the session.
 - `pwa-controller-serves-manifest-and-service-worker`: the controller and its test exist. A generated app has no `app/views/pwa` templates.
-- `npm-edge-main-needs-published-prerelease-packages`: packages are now published from tags and release branches, so its "no publish workflow" text is out of date. `main` is still not published.
 
 ### Overlapping pairs
 
@@ -133,7 +132,7 @@ The commands an app is given do what they say, and CI runs them.
 
 - `app-generator-hotwire-and-solid-install-tasks-unrecognized`: the install tasks that `trails new` calls are recognized. Read; partly done.
 - `app-generator-dev-link-overrides-leave-imports-unresolved`: `--dev` resolves every package its templates import. Read.
-- `npm-edge-main-needs-published-prerelease-packages`: `--edge` and `--main` have packages to install. Read; partly done.
+- `npm-edge-main-needs-published-prerelease-packages`: `--edge` and `--main` are refused; an app installs published versions only. Read.
 - `generated-bin-dev-stops-its-commands-not-only-their-shells`: stopping `bin/dev` stops the server and Vite. Read.
 - `generated-bins-import-config-by-a-relative-specifier`: `bin/trails` and `bin/ci` start on Windows. Read.
 - `ci-template-installs-the-ci-packages`: the CI workflow installs the system packages the app needs. Ran.
@@ -260,9 +259,9 @@ The smoke test also runs the authentication, mailer and system-test generators, 
 
 1. **How should the mailer story get its dependency?** `generated-mailer-templates-call-actions-without-a-cast` waits for `actionmailer-action-class-methods-are-typed`, which is listed in "Type-checking an app needs no casts", the last RFC to activate. Recommendation: move that one story into this RFC when the stories are moved. Otherwise the mailer story waits for the last RFC, and the four mailer casts stay in the templates until then.
    Blocks: `generated-mailer-templates-call-actions-without-a-cast`.
-2. **Are `--edge` and `--main` worth publishing for?** They need prereleases published from `main`. Recommendation: defer the story until the operator decides how often to publish.
-   Blocks: `npm-edge-main-needs-published-prerelease-packages`.
+2. **Are `--edge` and `--main` worth publishing for?** Decided 2026-12-30: no. Trails does not publish from `main`. `trails new` refuses both flags and points to `--dev`, which `npm-edge-main-needs-published-prerelease-packages` now covers.
 
 ## Changelog
 
 - 2026-12-27: initial RFC
+- 2026-12-30: `--edge` and `--main` are refused instead of published for (open question 2)
