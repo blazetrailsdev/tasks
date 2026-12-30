@@ -1,6 +1,6 @@
 ---
 title: "ActionMailer railtie: drop the IntegrationTest guard so the integration-test hook always sees TestHelper"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T15:42:43Z"
+assignee: "action-mailer-integration-test-hook-loads-test-helper"
 blocked-by: null
 closed-reason: null
 ---

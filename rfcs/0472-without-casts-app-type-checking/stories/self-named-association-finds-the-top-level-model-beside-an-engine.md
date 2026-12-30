@@ -1,6 +1,6 @@
 ---
 title: "A self-named association finds the top-level model when an engine has one of the same name"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12068
 claim: "2026-12-30T14:09:42Z"
 assignee: "controller-render-object-spread-leaves-the-view-unresolved"
 blocked-by: null

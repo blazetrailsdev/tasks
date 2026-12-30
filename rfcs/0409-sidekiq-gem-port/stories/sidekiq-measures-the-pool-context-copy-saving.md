@@ -1,6 +1,6 @@
 ---
 title: "Measure what the cheaper ConnectionPool#with saves Sidekiq, and re-profile the drain"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#20
+claim: "2026-12-30T15:02:31Z"
+assignee: "sidekiq-measures-the-pool-context-copy-saving"
 blocked-by: null
 closed-reason: null
 ---

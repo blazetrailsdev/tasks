@@ -1,6 +1,6 @@
 ---
 title: "trails new's test setup builds Vite assets once before parallel workers"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12070
+claim: "2026-12-30T15:15:32Z"
+assignee: "action-mailer-integration-test-hook-loads-test-helper"
 blocked-by: null
 closed-reason: null
 ---

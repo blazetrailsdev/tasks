@@ -1,7 +1,7 @@
 ---
 title: "Chat: deploy the reset-password exit fix to the live app"
-status: draft
-updated: 2026-12-29
+status: blocked
+updated: 2026-12-30
 rfc: "0262-campfire-port"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "Needs the operator to approve and run (or authorize) a production deploy of the live chat app; the deploy script is the operator's, outside the repo. No code is left: trails#12035 merged 2026-12-29 (8a56e0417d) and is on main. Once a deploy containing it is approved or done, set this ready for the post-deploy checks."
 closed-reason: null
 ---
 

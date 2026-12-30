@@ -1,6 +1,6 @@
 ---
 title: "render of a strict-locals partial accepts its declared locals"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12068
 claim: "2026-12-30T14:09:42Z"
 assignee: "controller-render-object-spread-leaves-the-view-unresolved"
 blocked-by: null

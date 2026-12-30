@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the ActiveRecord adapter"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
@@ -9,7 +9,7 @@ deps: ["flipper-shared-adapter-tests"]
 deps-rfc: []
 est-loc: 380
 priority: null
-pr: null
+pr: trails#12069
 claim: "2026-12-30T14:45:32Z"
 assignee: "flipper-active-record-adapter"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-reads-every-included-hook-macro"
-status: claimed
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-30T14:09:42Z"
-assignee: "controller-render-object-spread-leaves-the-view-unresolved"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
