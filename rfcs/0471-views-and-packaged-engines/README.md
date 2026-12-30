@@ -1,9 +1,9 @@
 ---
 rfc: "0471-views-and-packaged-engines"
 title: "Views and packaged engines"
-status: draft
+status: active
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - actionmailbox
