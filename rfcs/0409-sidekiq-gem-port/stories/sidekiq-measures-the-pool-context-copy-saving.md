@@ -34,6 +34,17 @@ The profile behind `connection-pool-with-copies-the-async-context-less` (sidekiq
 The same profile put 5.6 µs per job of self time in `thread.ts`, mostly `handleInterrupt`. trails#12004 left that code
 as it was, apart from the scope it now carries.
 
+sidekiq#19 bumped trails to 0.1.0-alpha0.21, the first release that contains `bd3287e072`. The commits to compare, both on
+sidekiq's `main`:
+
+| Side   | Commit    | trails          |
+| ------ | --------- | --------------- |
+| before | `30ab8bd` | 0.1.0-alpha0.19 |
+| after  | `a956807` | 0.1.0-alpha0.21 |
+
+The bump skips alpha0.20, so the figure contains that release's changes too. sidekiq#19 also changed
+`bin/sidekiqload.js`: its Active Job argument now has a Symbol key, as in Ruby.
+
 ## Acceptance criteria
 
 - [ ] The trails packages are bumped to a release that contains trails#12004.
