@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: "2026-12-30T03:45:51Z"
-assignee: "actionview-and-actioncable-logger-slots-are-typed"
+claim: "2026-12-30T04:45:46Z"
+assignee: "trails-tsc-follows-skip-time-zone-lists-across-imports"
 blocked-by: null
 closed-reason: null
 ---

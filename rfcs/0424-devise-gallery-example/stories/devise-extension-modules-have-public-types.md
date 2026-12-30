@@ -1,6 +1,6 @@
 ---
 title: "devise-invitable and devise-security: public types for their model and controller members"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,7 +9,7 @@ deps: ["devise-model-modules-have-no-public-types"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#12059
 claim: "2026-12-30T03:38:59Z"
 assignee: "devise-extension-modules-have-public-types"
 blocked-by: null

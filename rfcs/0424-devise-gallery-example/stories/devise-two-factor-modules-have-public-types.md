@@ -1,6 +1,6 @@
 ---
 title: "devise-two-factor: public types for its model members"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12061
+claim: "2026-12-30T04:15:30Z"
+assignee: "devise-two-factor-modules-have-public-types"
 blocked-by: null
 closed-reason: null
 ---

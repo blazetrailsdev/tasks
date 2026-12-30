@@ -1,6 +1,6 @@
 ---
 title: "order({ rowid }) type-checks on a SQLite model"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12060
 claim: "2026-12-30T03:45:51Z"
 assignee: "actionview-and-actioncable-logger-slots-are-typed"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the expression specs"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
@@ -9,7 +9,7 @@ deps: ["flipper-dsl-and-entry"]
 deps-rfc: []
 est-loc: 670
 priority: null
-pr: null
+pr: trails#12062
 claim: "2026-12-30T03:41:17Z"
 assignee: "flipper-entry-and-dsl-specs"
 blocked-by: null

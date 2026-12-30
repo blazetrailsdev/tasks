@@ -1,6 +1,6 @@
 ---
 title: "render of a strict-locals partial accepts its declared locals"
-status: claimed
+status: blocked
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-30T03:45:51Z"
 assignee: "actionview-and-actioncable-logger-slots-are-typed"
-blocked-by: null
+blocked-by: "Waits on trails#12050, still open: it adds the code this story changes (the strict-locals render types in actionview)."
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "trailmap drops its test-help wrapper and converts story-pages"
-status: claimed
+status: blocked
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-30T03:45:51Z"
 assignee: "actionview-and-actioncable-logger-slots-are-typed"
-blocked-by: null
+blocked-by: "Waits on trails#12050 and trails#12060 merging, then on trailmap installing a trails release that carries both."
 closed-reason: null
 ---
 
