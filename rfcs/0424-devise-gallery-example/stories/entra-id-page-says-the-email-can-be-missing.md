@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: say on the Entra ID page that the email can be missing"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0424-devise-gallery-example"
 cluster: null

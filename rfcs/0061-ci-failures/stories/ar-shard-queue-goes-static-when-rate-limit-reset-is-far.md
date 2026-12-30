@@ -1,6 +1,6 @@
 ---
 title: "AR shard queue sleeps past the job timeout when the API budget runs out"
-status: ready
+status: in-progress
 updated: 2026-12-29
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12044
+claim: "2026-12-29T23:15:45Z"
+assignee: "ar-shard-queue-goes-static-when-rate-limit-reset-is-far"
 blocked-by: null
 closed-reason: null
 ---

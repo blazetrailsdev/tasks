@@ -1,6 +1,6 @@
 ---
 title: "Guard specs and the complex examples"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-core-specs

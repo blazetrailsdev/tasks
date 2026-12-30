@@ -1,6 +1,6 @@
 ---
 title: "Create @blazetrails/aasm with its configuration, errors and DSL helper"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-setup

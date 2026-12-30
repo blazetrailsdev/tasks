@@ -1,6 +1,6 @@
 ---
 title: "Records that fire at the same time do not share state"
-status: in-progress
+status: done
 updated: 2026-12-29
 rfc: "0461-aasm-gem-port"
 cluster: aasm-core

@@ -1,6 +1,6 @@
 ---
 title: "Measure what the cheaper ConnectionPool#with saves Sidekiq, and re-profile the drain"
-status: ready
+status: blocked
 updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2026-12-29T23:45:23Z"
+assignee: "sidekiq-measures-the-pool-context-copy-saving"
+blocked-by: "Needs a published @blazetrails release with trails#12004, which merged after 0.1.0-alpha0.20 (the newest on npm on 2026-12-29), and the sidekiq bump to it: sidekiq-bumps-to-the-trails-release-with-trails-12004. Nothing is measured yet; the bench also needs a quiet machine."
 closed-reason: null
 ---
 
