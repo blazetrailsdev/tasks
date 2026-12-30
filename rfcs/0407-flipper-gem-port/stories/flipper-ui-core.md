@@ -39,8 +39,12 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `spec/flipper/ui/actions/file_spec.rb` (21 lines, 2 examples)
 - `spec/flipper/ui/util_spec.rb` (41 lines, 7 examples)
 
+`build_app` (`spec/support/spec_helpers.rb:14-18`) and the `app` that `included`
+sets are not in `packages/flipper/test/support/spec-helpers.ts` yet (trails PR 12051).
+
 ## Acceptance criteria
 
+- [ ] `build_app` ported to the spec helpers.
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] `version_check_enabled` defaults to `false`, recorded in
       `packages/flipper/CLAUDE.md` as a deliberate difference (or `true`, if

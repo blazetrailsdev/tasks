@@ -33,8 +33,14 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `lib/flipper/api/parameter_parsing.rb` (150 lines)
 - `lib/flipper-api.rb` (1 lines)
 
+The spec helpers of `spec/support/spec_helpers.rb` that need the API are not in
+`packages/flipper/test/support/spec-helpers.ts` yet (trails PR 12051): `build_api`,
+`json_response`, `raw_api_get`, `call_without_rack_input`, `call_app`,
+`api_error_code_reference_url` and the `api_*_response` helpers (`:22-96`).
+
 ## Acceptance criteria
 
+- [ ] The spec helpers listed above ported.
 - [ ] Every file above ported.
 - [ ] Bodies over 1 MiB, unsupported content encodings and mismatched
       parameter shapes answer `request_invalid`.
