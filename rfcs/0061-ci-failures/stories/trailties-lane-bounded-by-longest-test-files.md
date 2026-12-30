@@ -30,6 +30,20 @@ Median times over 12 green main pushes (2026-12-28):
 
 `trailties-configuration-test-runtime-headroom` (trails#10729) cut the first one once already. `rebalance-trailties-lane-after-isolation-dist` (draft, RFC 0357) describes a matrix layout that no longer exists.
 
+### Progress in trails#12044
+
+The first describe of `configuration.test.ts` (197 tests) now runs concurrently, as Rails' `Isolation` does (`vendor/rails/v8.1.4.1/activesupport/lib/active_support/testing/isolation.rb:11-15`), and three tests of `engine-scaffold-typecheck.trails.test.ts` moved to `engine-build.trails.test.ts`. Three runs (52642111662, 52648442354, 52651235810):
+
+- `configuration.test.ts`: 291s, 409s and 300s, against a median of 488s.
+- Slowest numbered leg: 10.8, 10.7 and 9.7 min, against 11.9, 11.1, 10.4, 9.5, 10.5 and 10.3 on main. Other long files now set it: `scaffold-generator.test.ts`, `multi-dbs.test.ts`, `scaffold-controller-generator.test.ts`, `rake/migrations.test.ts`.
+
+What is left is the shared per-test cost, which did not change. Each isolated test starts a Node process (`packages/trailties/test/support/isolation/child/runner.mjs`, `hooks.mjs`) where MRI forks one that already holds the framework. Measured locally with `ISOLATION_DIST=1` and a warm compile cache:
+
+- a test that only builds an `Application`: 1.75s wall, 2.6s CPU, 2,327 modules;
+- a test that boots a generated app: 2.2s wall, 3.5s CPU, 2,514 modules, 25 of them TypeScript;
+- about 0.45s of the wall time is setup files (746 modules) and about 0.8s the test file and the framework;
+- in a CPU profile, Node's own module loader is the largest group, about a fifth of the samples, then `ruby-compat`.
+
 ## Acceptance criteria
 
 - Profile `configuration.test.ts` and record where a test's time goes (app build, boot, subprocess start).
