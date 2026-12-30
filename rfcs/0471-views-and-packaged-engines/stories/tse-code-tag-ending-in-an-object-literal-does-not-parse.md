@@ -1,6 +1,6 @@
 ---
 title: "tse-code-tag-ending-in-an-object-literal-does-not-parse"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0471-views-and-packaged-engines"
 cluster: null

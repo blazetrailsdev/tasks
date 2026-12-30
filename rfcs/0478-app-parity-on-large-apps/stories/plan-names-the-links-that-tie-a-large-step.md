@@ -1,6 +1,6 @@
 ---
 title: "plan shows which links tie a large step together"
-status: draft
+status: claimed
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 90
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T18:29:38Z"
+assignee: "app-parity-counts-duplicate-example-titles"
 blocked-by: null
 closed-reason: null
 ---

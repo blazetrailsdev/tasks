@@ -1,6 +1,6 @@
 ---
 title: "json-unsafe-walks-a-ruby-compat-hash"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0409-sidekiq-gem-port"
 cluster: null

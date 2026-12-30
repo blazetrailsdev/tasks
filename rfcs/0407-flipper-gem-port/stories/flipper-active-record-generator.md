@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the migration generators"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app

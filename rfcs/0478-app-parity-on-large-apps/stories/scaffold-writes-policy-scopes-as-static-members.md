@@ -1,6 +1,6 @@
 ---
 title: "scaffold writes a nested class that its owner's subclasses override as a static member"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

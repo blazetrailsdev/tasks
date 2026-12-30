@@ -1,7 +1,7 @@
 ---
 title: "twitter-clone-tailwind-through-vite"
-status: draft
-updated: 2026-12-16
+status: closed
+updated: 2026-12-30
 rfc: "0385-twitter-clone-full"
 cluster: null
 packages:
@@ -15,7 +15,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "RFC 0385 superseded by 0424-devise-gallery-example"
 ---
 
 ## Context

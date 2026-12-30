@@ -1,6 +1,6 @@
 ---
 title: "devise-passwordless: public types for its model module"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null

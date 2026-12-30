@@ -1,6 +1,6 @@
 ---
 title: "Drifted gems are listed as upgrades to make before the port"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: rails-version

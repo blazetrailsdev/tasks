@@ -1,6 +1,6 @@
 ---
 title: "Reports stay readable on a large app"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: app-tooling

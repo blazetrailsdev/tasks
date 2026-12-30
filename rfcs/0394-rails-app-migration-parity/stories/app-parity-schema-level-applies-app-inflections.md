@@ -1,6 +1,6 @@
 ---
 title: "app-parity-schema-level-applies-app-inflections"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null

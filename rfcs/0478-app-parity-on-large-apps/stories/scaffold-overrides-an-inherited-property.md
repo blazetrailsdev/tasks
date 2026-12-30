@@ -1,6 +1,6 @@
 ---
 title: "scaffold writes an override of an inherited property as a property"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

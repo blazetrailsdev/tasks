@@ -1,6 +1,6 @@
 ---
 title: "Readiness knows the columns of a structure.sql app"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness

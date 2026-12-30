@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc follows a model reached through a module held in an any local"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

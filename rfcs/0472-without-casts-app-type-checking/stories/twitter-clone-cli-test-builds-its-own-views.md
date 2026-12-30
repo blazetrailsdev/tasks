@@ -1,6 +1,6 @@
 ---
 title: "The twitter-clone CLI test does not read stale generated views"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

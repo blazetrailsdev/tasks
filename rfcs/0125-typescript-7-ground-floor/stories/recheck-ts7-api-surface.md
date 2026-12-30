@@ -1,7 +1,7 @@
 ---
 title: "Re-check the two trails-tsc API gaps on TypeScript 7.1.2"
-status: draft
-updated: 2026-12-28
+status: claimed
+updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: build-infra
 packages: ["trails-tsc", "tsc-core"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: 5
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T18:35:31Z"
+assignee: "recheck-ts7-api-surface"
 blocked-by: null
 ---
 

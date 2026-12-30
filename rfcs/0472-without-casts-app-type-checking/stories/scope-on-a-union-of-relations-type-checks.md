@@ -1,6 +1,6 @@
 ---
 title: "A scope type-checks on a value that may be one of several relations"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-reads-the-result-of-another-files-call-as-computed"
-status: draft
+status: claimed
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T18:18:56Z"
+assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
 blocked-by: null
 closed-reason: null
 ---

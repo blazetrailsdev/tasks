@@ -1,6 +1,6 @@
 ---
 title: "trailmap-deploy-screen-drops-render-parameter"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null

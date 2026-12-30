@@ -1,6 +1,6 @@
 ---
 title: "Importing @blazetrails/actionpack/testing leaves ActionController.TestCase undefined"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#12077
 claim: "2026-12-30T17:48:44Z"
 assignee: "actionpack-testing-entry-leaves-actioncontroller-testcase-undefined"
 blocked-by: null

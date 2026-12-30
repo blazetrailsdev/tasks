@@ -1,6 +1,6 @@
 ---
 title: "tse-output-tag-takes-a-block-that-is-not-the-last-argument"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0471-views-and-packaged-engines"
 cluster: null

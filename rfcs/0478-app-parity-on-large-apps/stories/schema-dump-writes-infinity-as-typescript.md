@@ -1,6 +1,6 @@
 ---
 title: "db/schema.ts writes an infinite or NaN default as TypeScript"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump

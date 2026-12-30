@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump reads hasOne and optional from the schema"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump

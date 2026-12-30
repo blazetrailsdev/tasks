@@ -1,6 +1,6 @@
 ---
 title: "A self-named association finds the top-level model when an engine has one of the same name"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

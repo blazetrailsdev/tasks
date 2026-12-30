@@ -1,6 +1,6 @@
 ---
 title: "system-tests-reset-their-session-through-one-call"
-status: draft
+status: ready
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
