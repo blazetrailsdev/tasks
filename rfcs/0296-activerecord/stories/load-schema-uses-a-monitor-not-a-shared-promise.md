@@ -1,13 +1,13 @@
 ---
-title: "load-schema-uses-a-monitor-not-a-shared-promise"
+title: "Base.loadSchema takes a load-schema monitor instead of sharing one in-flight promise"
 status: draft
 updated: 2026-12-30
 rfc: "0296-activerecord"
 cluster: null
-packages: []
+packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: null
