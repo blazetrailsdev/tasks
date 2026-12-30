@@ -9,7 +9,7 @@ packages:
 deps:
   - "webauthn-attestation-response"
 deps-rfc: []
-est-loc: 700
+est-loc: 500
 priority: null
 pr: null
 claim: null
@@ -20,13 +20,12 @@ blocked-by: null
 ## Context
 
 `authenticator_assertion_response.rb:40-60` runs the shared checks, then the signature, then the sign count.
-The order matters: a caller that sees a count error knows the signature was good.
 
 RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
-- [ ] `authenticator_assertion_response_spec.rb` passes, with its shared examples used 59 times.
+- [ ] `authenticator_assertion_response_spec.rb:1-328,603-640` passes, with its shared examples used 29 times. The top-origin table between them is in `webauthn-top-origin-checks`.
 - [ ] A bad signature with a bad count raises `SignatureVerificationError`.
 - [ ] The count must rise unless both values are 0. A stored `0n` and a stored `0` behave the same.
 - [ ] `verify` and `valid?` are synchronous, and `valid?` is `false` for a wrong signature.

@@ -27,7 +27,7 @@ RFC sections: § 3, § 7 and § 8.
 ## Acceptance criteria
 
 - [ ] The 21 examples of `packed_spec.rb` and the packed cases of the response spec pass.
-- [ ] `AttestationStatement::Base` is ported. A certificate from an unknown CA is refused with no roots, and with other roots.
+- [ ] The rest of `AttestationStatement::Base` is ported: certificates, chains, roots and `valid_signature?`. A certificate from an unknown CA is refused with no roots, and with other roots.
 - [ ] Two relying parties with different roots, verifying at the same time, do not affect each other.
 - [ ] A corrupt signature raises `OpenSSL.PKey.PKeyError`, as the spec expects.
 - [ ] No network request is made, even when the certificate names a CRL.

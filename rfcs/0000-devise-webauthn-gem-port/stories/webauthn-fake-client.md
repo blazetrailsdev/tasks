@@ -7,10 +7,9 @@ cluster: webauthn-core
 packages:
   - webauthn
 deps:
-  - "webauthn-authenticator-and-client-data"
-  - "webauthn-configuration-and-encoders"
+  - "webauthn-authenticator-data"
 deps-rfc: []
-est-loc: 650
+est-loc: 500
 priority: null
 pr: null
 claim: null
@@ -20,8 +19,8 @@ blocked-by: null
 
 ## Context
 
-`fake_client.rb` and `fake_authenticator.rb` (553 lines) ship in the gem. Its own specs, devise-webauthn's
-request specs and apps all sign with them. They need key generation, signing and CBOR encoding.
+`fake_client.rb`, `fake_authenticator.rb` and `fake_authenticator/attestation_object.rb` (397 lines) ship in the gem. Its own
+specs, devise-webauthn's request specs and apps all sign with them.
 
 RFC sections: § 3 to § 5.
 

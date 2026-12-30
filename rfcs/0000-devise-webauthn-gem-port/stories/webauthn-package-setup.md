@@ -28,6 +28,6 @@ RFC sections: § 1, § 4 and § 5.
 - [ ] `vendor/sources.ts` pins the tag and SHA, and `NOTICE` carries the MIT licence.
 - [ ] The package is enrolled in `namespaces.ts`, its `parity.config.ts` and CI, and `pnpm guards` passes.
 - [ ] The package has no npm runtime dependency. `@simplewebauthn/server` is a dev dependency, used only by the cross-check tests.
-- [ ] Upstream's own suite is run once at the pin, and the PR body gives its example count and any failures.
-- [ ] `WebAuthn::Error` and `VerificationError` exist, `spec/spec_helper.rb` and `spec/support/seeds.rb` are ported, and package size is recorded.
 - [ ] `attestation_statement/android_safetynet.rb` is listed under `unportedFiles` in `parity.config.ts`, with the reason from the RFC's Non-goals, and `safety_net_attestation` is not vendored.
+- [ ] Upstream's own suite is run once at the pin, and the PR body gives its example count and any failures.
+- [ ] `WebAuthn::Error` and `VerificationError` exist, `spec/support/seeds.rb` and the parts of `spec/spec_helper.rb` that need no other class are ported, and package size is recorded.

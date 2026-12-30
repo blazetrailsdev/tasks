@@ -7,7 +7,7 @@ cluster: devise-webauthn-app
 packages:
   - devise-webauthn
 deps:
-  - "devise-webauthn-views-helpers-and-javascript"
+  - "devise-webauthn-browser-script"
   - "devise-webauthn-model-and-view-generators"
 deps-rfc: []
 est-loc: 400

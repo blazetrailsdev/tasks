@@ -29,4 +29,6 @@ RFC sections: § 5 to § 7.
 - [ ] The 30 and 8 examples of the two specs pass.
 - [ ] Upgrading needs both `discoverable` and `uv_initialized`.
 - [ ] A response to the passkey options is refused here, and the reverse.
+- [ ] A failed verification saves nothing, and a test fails without the `await` on the verify-and-save step (`second_factor_webauthn_credentials_controller.rb:61`).
+- [ ] The `ensure` step is awaited, and a second request with the same response is refused.
 - [ ] Removing the last key turns the second factor off, as upstream.

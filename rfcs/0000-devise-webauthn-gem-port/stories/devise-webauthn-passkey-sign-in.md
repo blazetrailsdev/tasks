@@ -1,5 +1,5 @@
 ---
-title: "Passkey sign-in: strategy, options endpoint and routes"
+title: "Passkey sign-in: strategy and options endpoint"
 status: draft
 updated: 2026-12-30
 rfc: "0000-devise-webauthn-gem-port"
@@ -9,7 +9,7 @@ packages:
 deps:
   - "warden-awaits-strategy-validity"
   - "devise-webauthn-challenge-stores"
-  - "devise-webauthn-models"
+  - "devise-webauthn-views-and-helpers"
   - "webauthn-credential-with-assertion"
 deps-rfc: []
 est-loc: 650
@@ -22,7 +22,7 @@ blocked-by: null
 
 ## Context
 
-`strategies/passkey_authenticatable.rb`, `passkey_authentication_options_controller.rb` and the route. The strategy
+`strategies/passkey_authenticatable.rb`, `passkey_authentication_options_controller.rb`. The strategy
 uses up the challenge first, finds the user by `userHandle`, requires user verification, then saves the count.
 
 RFC sections: § 5 to § 7.

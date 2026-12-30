@@ -8,7 +8,7 @@ packages:
   - devise-webauthn
 deps:
   - "devise-webauthn-challenge-stores"
-  - "devise-webauthn-models"
+  - "devise-webauthn-views-and-helpers"
   - "webauthn-credential-with-attestation"
 deps-rfc: []
 est-loc: 600

@@ -7,7 +7,7 @@ cluster: webauthn-core
 packages:
   - webauthn
 deps:
-  - "webauthn-configuration-and-encoders"
+  - "webauthn-cose-algorithms-and-public-key"
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -29,4 +29,4 @@ RFC sections: § 3 to § 5.
 - [ ] The 13 examples of `creation_options_spec.rb` and 8 of `credential_creation_options_spec.rb` pass.
 - [ ] JSON keys match the gem's exactly (`pubKeyCredParams`, `excludeCredentials`), and unset ones are left out.
 - [ ] The challenge is 32 random bytes in the configured encoding.
-- [ ] An unknown algorithm name raises here, as in the gem.
+- [ ] Algorithm names become COSE ids through `COSE::Algorithm.by_name` (`creation_options.rb:89`), and an unknown name raises, as in the gem.

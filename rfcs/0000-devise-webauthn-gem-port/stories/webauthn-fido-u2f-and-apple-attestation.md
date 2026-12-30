@@ -28,5 +28,6 @@ RFC sections: § 3, § 7 and § 8.
 ## Acceptance criteria
 
 - [ ] The 11, 3 and 5 examples of the three specs pass, with the matching cases of the response spec.
+- [ ] `authenticator_attestation_response_spec.rb:1083-1123` passes: `verify_attestation_statement` on and off.
 - [ ] `apple` accepts only a chain to the embedded root unless the app supplies others.
 - [ ] A migrated U2F credential verifies an assertion that uses the `appid` extension.

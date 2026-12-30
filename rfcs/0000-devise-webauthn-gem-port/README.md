@@ -48,7 +48,7 @@ signatures and `tiny-cbor` for CBOR. The operator turned down npm for CBOR in fa
 gem. The signature helper is dropped too: it would replace about 200 lines, make every check
 async, and need extra guards (§ 2). `webauthn` is therefore synchronous, with one exception (§ 5).
 
-The work is 46 stories, about 23,960 estimated lines, more than half of them tests. Four
+The work is 48 stories, about 24,610 estimated lines, more than half of them tests. Four
 questions need the operator before the RFC can be active (see Open questions).
 
 ## Motivation
@@ -290,66 +290,72 @@ from the right credential, a locked user, two requests at once, or a replayed co
 
 ## Rollout
 
-The **smallest useful slice** is the 24 stories marked with a star, about 12,160 lines: a
+The **smallest useful slice** is the 26 stories marked with a star, about 12,910 lines: a
 user registers a passkey and signs in with it, in tests that use the fake authenticator. Real
 browsers also need the 3 stories marked with a plus sign.
 
-| Phase | Story                                            | Scope                                                                            | est-loc | Examples         |
-| ----: | ------------------------------------------------ | -------------------------------------------------------------------------------- | ------: | ---------------- |
-|     1 | `warden-awaits-strategy-validity` ★              | Await a strategy's validity check in Warden's proxy                              |      60 | —                |
-|     1 | `ruby-compat-openssl-certificate-readers` ★      | ruby-compat: `OpenSSL.secure_compare` and the X509 and EC readers webauthn calls |     300 | —                |
-|     1 | `webauthn-package-setup` ★                       | Scaffold `@blazetrails/webauthn`: pin, enrolment, errors and test helper         |     350 | —                |
-|     1 | `ruby-compat-openssl-ed25519-pkey` ★             | ruby-compat: Ed25519 keys in `OpenSSL::PKey`                                     |     300 | —                |
-|     1 | `cbor-package-setup-and-encoding` ★              | Port `cbor` 0.6.2.2: package setup and encoding                                  |     600 | part of 85       |
-|     2 | `port-android-key-attestation`                   | Port `android_key_attestation` 0.3.0                                             |     500 | 16               |
-|     2 | `devise-webauthn-package-setup` ★                | Scaffold `@blazetrails/devise-webauthn`: pin, module registration and test app   |     500 | —                |
-|     2 | `webauthn-configuration-and-encoders` ★          | `Configuration`, `RelyingParty` settings and encoders                            |     550 | 35               |
-|     2 | `port-tpm-key-attestation-structures`            | Port `tpm-key_attestation` 0.14.3: TPM structures                                |     500 | 2                |
-|     2 | `ruby-compat-openssl-native-verify` ★            | ruby-compat: signature checks through the platform's crypto                      |     350 | —                |
-|     2 | `cbor-decoding` ★                                | Port `cbor` 0.6.2.2: decoding                                                    |     700 | rest of 85       |
-|     2 | `cbor-buffer`                                    | Port `cbor` 0.6.2.2: `Buffer`                                                    |     700 | 27               |
-|     3 | `devise-webauthn-models` ★                       | Model modules for passkeys and the second factor                                 |     350 | 15               |
-|     3 | `webauthn-cose-ec2-keys` ★                       | `COSE::Key`: base, curves and EC2 keys                                           |     650 | 25 of cose       |
-|     3 | `webauthn-creation-options` ★                    | Registration options                                                             |     650 | 21               |
-|     3 | `port-tpm-key-attestation-certificates`          | Port `tpm-key_attestation` 0.14.3: AIK certificates and vendor roots             |     400 | 11               |
-|     3 | `cbor-buffer-io-and-streaming`                   | Port `cbor` 0.6.2.2: IO and streaming                                            |     700 | 58               |
-|     4 | `devise-webauthn-password-strategy-and-token`    | Second step after the password, and `TwoFactorToken`                             |     450 | 6                |
-|     4 | `webauthn-cose-okp-and-rsa-keys` ★               | `COSE::Key`: OKP and RSA keys                                                    |     600 | 25 of cose       |
-|     4 | `webauthn-request-options` ★                     | Sign-in options                                                                  |     300 | 17               |
-|     4 | `port-tpm-key-attestation-verification`          | Port `tpm-key_attestation` 0.14.3: verification                                  |     700 | 34               |
-|     4 | `devise-webauthn-model-and-view-generators` +    | Migration, model, view and controller generators                                 |     450 | 14               |
-|     5 | `webauthn-cose-algorithms-and-public-key` ★      | COSE algorithms and `PublicKey`                                                  |     600 | 13               |
-|     6 | `webauthn-authenticator-and-client-data` ★       | `AuthenticatorData`, `AttestedCredentialData` and `ClientData`                   |     500 | 19               |
-|     7 | `webauthn-fake-client` ★                         | `FakeAuthenticator` and `FakeClient`                                             |     650 | 3                |
-|     8 | `devise-webauthn-challenge-stores` ★             | Challenge stores and the credential parameter                                    |     550 | 20               |
-|     8 | `webauthn-attestation-response` ★                | Shared response checks and `AuthenticatorAttestationResponse` with `none`        |     700 | 13               |
-|     9 | `webauthn-assertion-response` ★                  | `AuthenticatorAssertionResponse`                                                 |     700 | 4, used 59 times |
-|     9 | `webauthn-packed-attestation`                    | `packed` attestation, and certificate chains per relying party                   |     600 | 21               |
-|     9 | `webauthn-top-origin-checks`                     | Cross-origin frames: `verify_cross_origin` and `allowed_top_origins`             |     450 | 1, and 45 shared |
-|     9 | `webauthn-credential-with-attestation` ★         | `Credential` and `PublicKeyCredentialWithAttestation`                            |     500 | 20               |
-|    10 | `webauthn-fido-u2f-and-apple-attestation`        | `fido-u2f` and `apple` attestation, and `U2fMigrator`                            |     650 | 19               |
-|    10 | `webauthn-android-key-attestation`               | `android-key` attestation                                                        |     400 | 14               |
-|    10 | `webauthn-tpm-attestation`                       | `tpm` attestation                                                                |     650 | 27               |
-|    10 | `devise-webauthn-passkey-registration` ★         | Passkey registration and removal                                                 |     600 | 24               |
-|    10 | `webauthn-credential-with-assertion` ★           | `PublicKeyCredentialWithAssertion`                                               |     450 | 18               |
-|    11 | `devise-webauthn-passkey-sign-in` ★              | Passkey sign-in: strategy, options endpoint and routes                           |     650 | 12               |
-|    11 | `devise-webauthn-security-key-management`        | Security key registration, removal and upgrade to a passkey                      |     700 | 38               |
-|    11 | `webauthn-relying-party-verification`            | `RelyingParty#verify_registration` and `#verify_authentication`                  |     550 | 14               |
-|    12 | `devise-webauthn-second-factor-sign-in`          | Second-factor sign-in with a security key                                        |     700 | 26               |
-|    12 | `devise-webauthn-views-helpers-and-javascript` + | Views, form helpers, locale and the browser script                               |     600 | 12               |
-|    13 | `devise-webauthn-json-api-tests`                 | JSON API flows and sign-in without a session                                     |     350 | 11               |
-|    13 | `devise-webauthn-security-regression-tests`      | Tests for the attacks upstream does not cover                                    |     450 | —                |
-|    13 | `devise-webauthn-install-generators` +           | Install and JavaScript generators                                                |     400 | 10               |
-|    14 | `devise-webauthn-system-tests`                   | Browser tests with Chromium's virtual authenticator                              |     500 | 12               |
-|    15 | `devise-webauthn-parity-closeout-and-docs`       | Parity closeout, READMEs and an upgrade note from Rails                          |     400 | —                |
+| Phase | Story                                         | Scope                                                                            | est-loc | Examples         |
+| ----: | --------------------------------------------- | -------------------------------------------------------------------------------- | ------: | ---------------- |
+|     1 | `warden-awaits-strategy-validity` ★           | Await a strategy's validity check in Warden's proxy                              |      60 | —                |
+|     1 | `ruby-compat-openssl-certificate-readers` ★   | ruby-compat: `OpenSSL.secure_compare` and the X509 and EC readers webauthn calls |     300 | —                |
+|     1 | `webauthn-package-setup` ★                    | Scaffold `@blazetrails/webauthn`: pin, enrolment, errors and test helper         |     350 | —                |
+|     1 | `ruby-compat-openssl-ed25519-pkey` ★          | ruby-compat: Ed25519 keys in `OpenSSL::PKey`                                     |     300 | —                |
+|     1 | `cbor-package-setup-and-encoding` ★           | Port `cbor` 0.6.2.2: package setup and encoding                                  |     600 | part of 85       |
+|     2 | `port-android-key-attestation`                | Port `android_key_attestation` 0.3.0                                             |     500 | 16               |
+|     2 | `devise-webauthn-package-setup` ★             | Scaffold `@blazetrails/devise-webauthn`: pin, modules, routes and test app       |     650 | —                |
+|     2 | `webauthn-configuration-and-encoders` ★       | `Configuration`, `RelyingParty` settings, encoders and `ClientData`              |     600 | 35               |
+|     2 | `port-tpm-key-attestation-structures`         | Port `tpm-key_attestation` 0.14.3: TPM structures                                |     500 | 2                |
+|     2 | `ruby-compat-openssl-native-verify` ★         | ruby-compat: signature checks through the platform's crypto                      |     350 | —                |
+|     2 | `cbor-decoding` ★                             | Port `cbor` 0.6.2.2: decoding                                                    |     700 | rest of 85       |
+|     2 | `cbor-buffer`                                 | Port `cbor` 0.6.2.2: `Buffer`                                                    |     700 | 27               |
+|     3 | `devise-webauthn-models` ★                    | Model modules for passkeys and the second factor                                 |     350 | 15               |
+|     3 | `webauthn-cose-ec2-keys` ★                    | `COSE::Key`: base, curves and EC2 keys                                           |     650 | 25 of cose       |
+|     3 | `port-tpm-key-attestation-certificates`       | Port `tpm-key_attestation` 0.14.3: AIK certificates and vendor roots             |     400 | 11               |
+|     3 | `cbor-buffer-io-and-streaming`                | Port `cbor` 0.6.2.2: IO and streaming                                            |     700 | 58               |
+|     4 | `devise-webauthn-password-strategy-and-token` | Second step after the password, and `TwoFactorToken`                             |     450 | 6                |
+|     4 | `webauthn-cose-okp-and-rsa-keys` ★            | `COSE::Key`: OKP and RSA keys                                                    |     600 | 25 of cose       |
+|     4 | `port-tpm-key-attestation-verification`       | Port `tpm-key_attestation` 0.14.3: verification                                  |     700 | 34               |
+|     4 | `devise-webauthn-views-and-helpers` ★         | Views, form helpers and locale                                                   |     450 | 12               |
+|     5 | `devise-webauthn-model-and-view-generators` + | Migration, model, view and controller generators                                 |     450 | 14               |
+|     5 | `webauthn-cose-algorithms-and-public-key` ★   | COSE algorithms and `PublicKey`                                                  |     600 | 13               |
+|     5 | `devise-webauthn-browser-script` +            | The browser script, served by Vite                                               |     300 | —                |
+|     6 | `webauthn-creation-options` ★                 | Registration options                                                             |     650 | 21               |
+|     6 | `devise-webauthn-install-generators` +        | Install and JavaScript generators                                                |     400 | 10               |
+|     6 | `webauthn-authenticator-data` ★               | `AuthenticatorData`, `AttestedCredentialData` and the fake that builds them      |     650 | 19               |
+|     7 | `webauthn-request-options` ★                  | Sign-in options                                                                  |     300 | 17               |
+|     7 | `webauthn-none-attestation` ★                 | `AttestationObject`, `AttestationStatement.from` and `none`                      |     300 | 4                |
+|     7 | `webauthn-fake-client` ★                      | `FakeAuthenticator` and `FakeClient`                                             |     500 | 3                |
+|     8 | `devise-webauthn-challenge-stores` ★          | Challenge stores and the credential parameter                                    |     550 | 20               |
+|     8 | `webauthn-attestation-response` ★             | Shared response checks and `AuthenticatorAttestationResponse`                    |     700 | 8, and 26 shared |
+|     9 | `webauthn-packed-attestation`                 | `packed` attestation, and certificate chains per relying party                   |     600 | 21               |
+|     9 | `webauthn-assertion-response` ★               | `AuthenticatorAssertionResponse`                                                 |     500 | 4, used 29 times |
+|     9 | `webauthn-credential-with-attestation` ★      | `Credential.from_create` and `PublicKeyCredentialWithAttestation`                |     450 | 17               |
+|    10 | `webauthn-fido-u2f-and-apple-attestation`     | `fido-u2f` and `apple` attestation, and `U2fMigrator`                            |     650 | 20               |
+|    10 | `webauthn-android-key-attestation`            | `android-key` attestation                                                        |     400 | 14               |
+|    10 | `webauthn-tpm-attestation`                    | `tpm` attestation                                                                |     650 | 27               |
+|    10 | `devise-webauthn-passkey-registration` ★      | Passkey registration and removal                                                 |     600 | 24               |
+|    10 | `webauthn-top-origin-checks`                  | Cross-origin frames: `verify_cross_origin` and `allowed_top_origins`             |     650 | 60 shared        |
+|    10 | `webauthn-credential-with-assertion` ★        | `Credential.from_get` and `PublicKeyCredentialWithAssertion`                     |     500 | 21               |
+|    11 | `devise-webauthn-passkey-sign-in` ★           | Passkey sign-in: strategy and options endpoint                                   |     650 | 12               |
+|    11 | `devise-webauthn-security-key-management`     | Security key registration, removal and upgrade to a passkey                      |     700 | 38               |
+|    11 | `webauthn-relying-party-verification`         | `RelyingParty#verify_registration` and `#verify_authentication`                  |     550 | 14               |
+|    12 | `devise-webauthn-second-factor-sign-in`       | Second-factor sign-in with a security key                                        |     700 | 26               |
+|    13 | `devise-webauthn-system-tests`                | Browser tests with Chromium's virtual authenticator                              |     500 | 12               |
+|    13 | `devise-webauthn-json-api-tests`              | JSON API flows and sign-in without a session                                     |     350 | 11               |
+|    13 | `devise-webauthn-security-regression-tests`   | Tests for the attacks upstream does not cover                                    |     450 | —                |
+|    14 | `devise-webauthn-parity-closeout-and-docs`    | Parity closeout, READMEs and an upgrade note from Rails                          |     400 | —                |
 
-Total: 46 stories, about 23,960 lines. The webauthn rows add up to 258 examples. The other 20 are
+Total: 48 stories, about 24,610 lines. The webauthn rows add up to 258 examples. The other 20 are
 the per-format cases in `authenticator_attestation_response_spec.rb:156-531`, and each goes with its
-format's story.
+format's story. "Shared" counts uses of the specs' shared examples.
 
 - **Order.** Phases follow `deps`, and stories in one phase can run at the same time. The longest
-  chain is 15 stories, about 8,700 lines: CBOR, COSE keys, the fake client, the response classes, then
+  chain is 14 stories, about 8,250 lines: CBOR, COSE keys, the fake client, the response classes, then
   Devise. Those come first.
+- **Specs that cross stories.** Each story's examples pass with only its `deps` merged. So two spec files are
+  split by line range (`authenticator_attestation_response_spec.rb` and
+  `authenticator_assertion_response_spec.rb`), `credential_spec.rb` is split by method, and the Devise views,
+  helpers, routes and URL helpers come before the controllers whose specs use them.
 - **Independent work.** The attestation stories do not hold up the Devise side: devise-webauthn never asks
   for attestation, so browsers normally send `none`. Until they land, their formats raise
   `FormatNotSupportedError`. The last two `cbor` stories hold up only the closeout.
@@ -388,9 +394,9 @@ recommended answer.
    `two_factor_token`, in JSON. Recommendation: **camelCase**, following the standing casing
    ruling and `otpAttempt` in devise-two-factor. A native app written for a Rails server then has
    to change both names. _Affects the two passkey stories, the two second-factor stories and
-   `devise-webauthn-views-helpers-and-javascript`._
+   `devise-webauthn-views-and-helpers`._
 4. **Should malformed credentials be a refused sign-in instead of a 500?** Recommendation: **match
-   upstream**, and report it there. No one gets in either way. _Affects `devise-webauthn-security-regression-tests`._
+   upstream**, and report it there; `devise-webauthn-security-regression-tests` drafts the issue. No one gets in either way. _Affects `devise-webauthn-security-regression-tests`._
 
 ## Changelog
 

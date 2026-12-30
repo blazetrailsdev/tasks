@@ -1,5 +1,5 @@
 ---
-title: "`AuthenticatorData`, `AttestedCredentialData` and `ClientData`"
+title: "`AuthenticatorData`, `AttestedCredentialData` and the fake that builds them"
 status: draft
 updated: 2026-12-30
 rfc: "0000-devise-webauthn-gem-port"
@@ -9,7 +9,7 @@ packages:
 deps:
   - "webauthn-cose-algorithms-and-public-key"
 deps-rfc: []
-est-loc: 500
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -19,8 +19,9 @@ blocked-by: null
 
 ## Context
 
-The gem describes these with BinData records. The port reads the bytes with a `DataView` and keeps
-the public fields and methods. The public key's length comes from the first CBOR item.
+The gem describes these with BinData records. The port reads the bytes with a `DataView` and keeps the public fields and
+methods. The public key's length comes from the first CBOR item. `authenticator_data_spec.rb:7` builds its input with
+`FakeAuthenticator::AuthenticatorData`, so `fake_authenticator/authenticator_data.rb` (156 lines) lands here too.
 
 RFC sections: § 3 to § 5.
 

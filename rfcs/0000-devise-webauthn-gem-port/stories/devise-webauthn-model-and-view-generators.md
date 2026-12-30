@@ -7,7 +7,7 @@ cluster: devise-webauthn-app
 packages:
   - devise-webauthn
 deps:
-  - "devise-webauthn-models"
+  - "devise-webauthn-views-and-helpers"
 deps-rfc: []
 est-loc: 450
 priority: null

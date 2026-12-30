@@ -8,6 +8,7 @@ packages:
   - webauthn
 deps:
   - "webauthn-cose-okp-and-rsa-keys"
+  - "webauthn-configuration-and-encoders"
   - "ruby-compat-openssl-native-verify"
 deps-rfc: []
 est-loc: 600
@@ -22,7 +23,8 @@ blocked-by: null
 
 `PublicKey` (`lib/webauthn/public_key.rb`) reads a COSE key, or an old raw 65-byte point, and verifies with
 `COSE::Algorithm#verify` (`cose/algorithm*.rb`, `lib/cose/rsapkcs1_algorithm.rb`). ruby-compat's `OpenSSL` checks the signature. The
-few lines of `openssl-signature_algorithm` these files call are folded in.
+few lines of `openssl-signature_algorithm` these files call are folded in. `attestation_statement/fido_u2f/public_key.rb`, which
+tells the raw point apart, lands here too.
 
 RFC sections: § 3 to § 5.
 

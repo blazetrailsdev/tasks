@@ -7,9 +7,9 @@ cluster: webauthn-core
 packages:
   - webauthn
 deps:
-  - "webauthn-attestation-response"
+  - "webauthn-assertion-response"
 deps-rfc: []
-est-loc: 450
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -19,13 +19,14 @@ blocked-by: null
 
 ## Context
 
-`authenticator_response.rb` checks `topOrigin` only when the relying party sets `verify_cross_origin`. Its spec is one long table of
-cases (`authenticator_attestation_response_spec.rb:658-1123`). Until this story lands, turning the setting on raises.
+`authenticator_response.rb` checks `topOrigin` only when the relying party sets `verify_cross_origin`. Two spec tables cover it, one for
+registration (`authenticator_attestation_response_spec.rb:658-932`) and one for sign-in
+(`authenticator_assertion_response_spec.rb:329-602`), with 30 uses of the shared examples each.
 
 RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
-- [ ] The spec's 45 uses of the shared examples and its own example pass.
+- [ ] Both tables pass, 60 uses in all.
 - [ ] With the setting off, `crossOrigin` and `topOrigin` are ignored, as in the gem.
 - [ ] `TopOriginVerificationError` is raised after the origin check and before authenticator data.

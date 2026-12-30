@@ -1,5 +1,5 @@
 ---
-title: "`Credential` and `PublicKeyCredentialWithAttestation`"
+title: "`Credential.from_create` and `PublicKeyCredentialWithAttestation`"
 status: draft
 updated: 2026-12-30
 rfc: "0000-devise-webauthn-gem-port"
@@ -10,7 +10,7 @@ deps:
   - "webauthn-attestation-response"
   - "webauthn-request-options"
 deps-rfc: []
-est-loc: 500
+est-loc: 450
 priority: null
 pr: null
 claim: null
@@ -27,7 +27,7 @@ RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
-- [ ] The 6 and 14 examples of the two specs pass.
+- [ ] The 3 `.from_create` examples of `credential_spec.rb` and the 14 of `public_key_credential_with_attestation_spec.rb` pass.
 - [ ] `"invalid type"` and `"invalid id"` are plain errors, not `WebAuthn::Error`, as in the gem.
 - [ ] All three encodings work: base64url, base64 and none.
 - [ ] `verify` is synchronous and returns the gem's value.
