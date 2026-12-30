@@ -2,7 +2,7 @@
 title: "Conduit's release-perf artifact uploads four copies of the 249 MB feed database"
 status: blocked
 updated: 2026-12-24
-rfc: "0381-chat-request-path-benchmark"
+rfc: "0061-ci-failures"
 cluster: null
 packages: []
 deps: []
