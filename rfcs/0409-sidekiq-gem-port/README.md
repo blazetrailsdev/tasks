@@ -44,6 +44,9 @@ operator moved this RFC to `active` with these rulings:
 - Everything in scope ships in one PR there, with no LOC ceiling.
 - The `ringo-` and `trailmap-` stories and npm publishing are not part of it.
 
+On 2026-12-30 the operator took npm publishing out of this RFC. It is
+`sidekiq-publish-to-npm` in RFC 0444, and this RFC closes without it.
+
 ## Motivation
 
 - Sidekiq is the usual Redis-backed job system for Rails apps. An app moving to
@@ -241,6 +244,7 @@ The 43 stories are estimated at about 19,400 lines in total.
 ## Open questions
 
 The first two are settled before anything is published (operator, 2026-12-26).
+They do not hold this RFC open: `sidekiq-publish-to-npm` (RFC 0444) waits for them.
 
 1. **Name and trademark.** Whether the package and repository may use the name
    "Sidekiq". The LGPL covers the code, not the name. Recommendation: ask
@@ -259,3 +263,4 @@ The first two are settled before anything is published (operator, 2026-12-26).
   and gate.
 - 2026-12-22: added the workflow, parity feedback, and trailmap and ringo stories.
 - 2026-12-26: moved to `active` with the operator's rulings, and measured counts.
+- 2026-12-30: moved npm publishing to RFC 0444.

@@ -1,5 +1,5 @@
 ---
-title: "Close out parity and publish @blazetrails/sidekiq"
+title: "Close out parity for @blazetrails/sidekiq"
 status: blocked
 updated: 2026-12-29
 rfc: "0409-sidekiq-gem-port"
@@ -29,12 +29,13 @@ closed-reason: null
 
 ## Context
 
-The last step. Until it lands the package stays `private: true`.
+The last step. The package stays `private: true`: on 2026-12-30 the operator moved publishing to
+`sidekiq-publish-to-npm` in RFC 0444, so the story id is wider than the story.
 
 ## Acceptance criteria
 
 - [ ] `parity:api` and `parity:test` read 100% outside the unported files, and every skip is `PERMANENT-SKIP`.
-- [ ] The published tarball contains the licence texts and the NOTICE.
+- [ ] The tarball `pnpm pack` builds contains the licence texts and the NOTICE.
 - [ ] No package in the trails repository depends on `@blazetrails/sidekiq`, and `trails new` does not offer it by default.
 - [ ] trailmap syncs this repository, and `/packages/sidekiq` shows the same numbers as CI.
 - [ ] Every parity problem met during the port has a story in the `parity` backlog RFC. This repository has no local patch or workaround for one.
