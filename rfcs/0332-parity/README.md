@@ -29,6 +29,7 @@ clusters:
   - "arms"
   - "automation"
   - "stats"
+  - "stack"
 ---
 
 # RFC 0332 — parity
