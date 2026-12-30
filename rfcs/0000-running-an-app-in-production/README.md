@@ -98,6 +98,7 @@ One story is new: `a-production-app-survives-a-killed-worker-a-restart-and-a-ter
 - **`at_exit` and SIGUSR1:** the hooks do not run for it, because Node uses that signal to start its debugger. A receipt gives this reason.
 - **OAuth's `ssl`, `proxy` and `openTimeout`:** ruby-compat's `Net::HTTP` carries them, and only when one of the three is set. This reverses the refusal recorded in RFC 0413, open question 1.
 - **Log rotation:** `Logger#write` may use synchronous file calls.
+- **File locks:** trails takes the real `flock(2)` lock through a program the system has: `flock`, or `perl` or `lockf` on macOS. Where there is none, such as on Windows, today's lock file stays, with a warning. It costs milliseconds per lock. FFI, SQLite and a native addon were considered and not chosen.
 
 ### Partly done already
 
@@ -189,10 +190,9 @@ What went wrong is recorded, and the numbers are right.
 ## Rollout
 
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves 29 rows and adds one.
-2. **Settle the open question**, or defer it to `flock-lockfile-survives-holder-death`. That story then stays in draft and carries the question. `ruby-compat-logger-log-device-file-arms` is already `ready`, but its `deps` keep it out of the queue until the lock story is done.
-3. **Activate**: `tasks rfc-status <rfc> active`.
-4. **Mark stories ready**, one cluster at a time. `error-reporter-report-awaits-an-async-subscriber` is `blocked` on a ruling it now has, so move it too: `tasks status-set error-reporter-report-awaits-an-async-subscriber ready --from blocked`. `ruby-compat-kernel-at-exit` is already `ready`, and can stay so. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence.
-5. **Order of work.** Past the dependencies this is a preference. Start with these four, which are small or affect every app:
+2. **Activate**: `tasks rfc-status <rfc> active`.
+3. **Mark stories ready**, one cluster at a time. `error-reporter-report-awaits-an-async-subscriber` is `blocked` on a ruling it now has, so move it too: `tasks status-set error-reporter-report-awaits-an-async-subscriber ready --from blocked`. `ruby-compat-kernel-at-exit` and `ruby-compat-logger-log-device-file-arms` are already `ready`, and can stay so: the logger story's `deps` hold it back until the lock story is done. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence.
+4. **Order of work.** Past the dependencies this is a preference. Start with these four, which are small or affect every app:
    1. `with-locale-isolates-an-async-block`
    2. `pg-sslmode-prefer-and-allow-try-tls`
    3. `rackup-node-handler-writes-the-bytes-of-a-binary-string-body`
@@ -210,9 +210,7 @@ What went wrong is recorded, and the numbers are right.
 
 ## Open questions
 
-1. **What replaces the lock file?** Node has no `flock(2)`. The choices are a native addon, or a lock file that records its holder's process id and start time, so that a later locker can tell that the holder is dead. Recommendation: the second. It adds no native dependency, but it does not work between machines that share a disk, so the story must say so. It also needs a place other than beside the file, for read-only directories.
-   Blocks: `flock-lockfile-survives-holder-death`, and `ruby-compat-logger-log-device-file-arms` through it.
-   The operator put this one off on 2026-12-30.
+None. The operator answered all five on 2026-12-30: see "Decided by the operator".
 
 ## Changelog
 
