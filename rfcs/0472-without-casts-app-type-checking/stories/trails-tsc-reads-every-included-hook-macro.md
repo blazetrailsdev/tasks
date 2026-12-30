@@ -26,7 +26,9 @@ closed-reason: null
 - An expression-bodied hook, `[included]: (base) => base.hasMany("users")`, is typed as nothing.
 - `export default defineModule({...})`, `defineModule({...}) as Y`, `defineModule({...} satisfies X)` and `(base as any).hasMany("users")` inside the hook are typed as nothing.
 - `include(Post, Acc)` written in a file other than the model's types nothing on `Post`: `readIncludedCalls` reads only the class's own file.
-- A relative `import("../user.js").User` in a scope parameter's type becomes `unknown`; its specifier could be rebased onto the model's directory.
+- Any `import(...)` type in a scope parameter's type makes it `unknown`; a package specifier could be kept and a relative one rebased onto the model's directory.
+- `base.scope("by", function <T extends User>(u: T) {...})` is written as `(u: T)` with no `T` in scope.
+- Every derived scope returns a relation, but a scope body may return something else: `firstPage`, `lastPage`, `pageBefore`, `pageAfter`, `pageCreatedSince` and `pageUpdatedSince` in `examples/chat/app/models/message/pagination.ts` return a page. `examples/chat/app/models/message.ts` declares the first two and `pageUpdatedSince` by hand; the other three are typed as a relation. Rails returns whatever the body returns when it is not `nil` or `false` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/scoping/named.rb:154-188`).
 - A scope parameter type the concern exports with `export { Opt }` becomes `unknown` (`qualifiedType`); `export interface Opt` gives `import("...").Opt`.
 
 ## Acceptance criteria
@@ -34,6 +36,8 @@ closed-reason: null
 - `serialize` and a literal skip list in an `included` hook type the column as the same statement in the class body does, in `trails-tsc` and the editor plugin.
 - An `include(Post, Acc)` in another file of the program types the hook's macros on `Post`.
 - Every hook spelling above types its macros on the including model.
-- A relative `import(...)` type is written with a specifier the model file resolves to the same file.
+- An `import(...)` type is written with a specifier the model file resolves to the same file.
+- A type parameter of the scope function itself is never written as an unresolved name.
+- A scope whose body returns a non-relation is typed by what the body returns, and the three hand-written page scopes in `examples/chat/app/models/message.ts` are deleted.
 - A type exported by an `export { Opt }` or `export { Opt as Other }` clause is written as an `import(...)` of the exported name.
 - Each has a case in `packages/activerecord-cli/test/type-virtualization/transitive-extends-walker.trails.test.ts`.
