@@ -2,7 +2,7 @@
 title: "Measure the scoped comparison job's CI duration after it runs parity comparison"
 status: blocked
 updated: 2026-12-27
-rfc: "0423-parity-one-stack"
+rfc: "0332-parity"
 cluster: null
 packages: []
 deps: []
