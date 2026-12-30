@@ -1,9 +1,9 @@
 ---
 rfc: "0185-ruby-ts-codegen"
 title: "ruby-ts-codegen: an IR-based Ruby-to-TypeScript generator, piloted on activejob"
-status: draft
+status: active
 created: 2026-10-07
-updated: 2026-10-07
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - "scripts"
