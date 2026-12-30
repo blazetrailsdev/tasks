@@ -2,7 +2,7 @@
 title: "Seven days of stats rows written from the artifact, checked against the logs"
 status: blocked
 updated: 2026-12-24
-rfc: "0423-parity-one-stack"
+rfc: "0332-parity"
 cluster: stats
 packages: [parity]
 deps:

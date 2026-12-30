@@ -28,6 +28,7 @@ clusters:
   - "lint"
   - "arms"
   - "automation"
+  - "stats"
 ---
 
 # RFC 0332 — parity
