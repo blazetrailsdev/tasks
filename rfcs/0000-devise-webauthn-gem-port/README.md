@@ -39,7 +39,7 @@ related-rfcs:
 
 Port [devise-webauthn](https://github.com/cedarcode/devise-webauthn) 0.6.0, which adds passkey
 sign-in and security keys as a second factor to Devise. Under it, port
-[webauthn](https://github.com/cedarcode/webauthn-ruby) 3.5.2 in full as its own package, so
+[webauthn](https://github.com/cedarcode/webauthn-ruby) 3.5.2 as its own package, whole except for Android SafetyNet (Open question 2), so
 `devise-webauthn` depends on it just as the Ruby gem does, and other apps can use it alone. The
 [cbor](https://github.com/cabo/cbor-ruby) gem it reads browser data with is ported too.
 
@@ -67,9 +67,9 @@ questions need the operator before the RFC can be active (see Open questions).
   authenticator; a probe of ruby-compat's `OpenSSL` and of MRI 3.3.11's; and a Playwright script that registered
   a credential with Chromium's virtual authenticator. Claims from these say **Checked**.
   None of the probe code is in any repo.
-- **Read only:** both gems, the source of the three other npm packages, the gems' dependencies, and trails.
-  **Neither gem's test suite was
-  run**, because running them was not permitted when this RFC was written. The setup stories run them first.
+- **Read only:** both gems, their dependencies, the three other npm packages, and trails. **No gem's test
+  suite was run.** Running webauthn's and devise-webauthn's was not permitted when this RFC was written,
+  so their setup stories do it first.
 - Example counts are `it` blocks counted in the source, not a test run's total.
 
 Upstream paths below are relative to the gem at its pinned tag. Nothing is vendored yet.
