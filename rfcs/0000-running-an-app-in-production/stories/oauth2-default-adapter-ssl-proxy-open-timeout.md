@@ -39,3 +39,5 @@ Against trails `b4a4ce85df`. Where this note and the text above disagree, this n
 Read: both raises are still there (`packages/oauth2/lib/connection.ts:606`, `:611`).
 
 The text above offers `node:https` or undici. ruby-compat's `Net::HTTP` (`packages/ruby-compat/lib/net/http.ts`) also has `openTimeout` and a proxy address, and connects through ruby-compat's TLS code. It adds no dependency. Open question 4 of this RFC decides.
+
+If the answer is `Net::HTTP`, add `http-adapter-connect-timeout-misses-an-accepted-connection` to `deps`: its `openTimeout` would come from the connect path that story fixes.

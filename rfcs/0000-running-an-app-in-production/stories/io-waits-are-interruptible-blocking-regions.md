@@ -5,7 +5,7 @@ updated: 2026-12-24
 rfc: "0000-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["ruby-compat", "rack-timeout"]
-deps: []
+deps: ["http-adapter-connect-timeout-misses-an-accepted-connection"]
 deps-rfc: []
 est-loc: 250
 priority: null
@@ -47,3 +47,5 @@ Left:
 - the HTTP adapter's waits (`packages/ruby-compat/lib/http-adapter.ts:236`, `:415`, `:441`).
 
 Ran for the adapter's socket, which `TCPSocket.open` answers: 1 s after `Thread#raise`, a thread in `waitReadable` was still alive. A thread in `Kernel#sleep` had ended.
+
+It follows `http-adapter-connect-timeout-misses-an-accepted-connection`, which rewrites the timer in `_nodeConnectSocket`, the function at `:441`.

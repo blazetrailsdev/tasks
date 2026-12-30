@@ -30,17 +30,14 @@ Probe with better-sqlite3 13.0.3, `timeout: 0`, another connection holding `BEGI
 
 - On a fresh connection to a database another connection holds exclusively, `totalChanges` and `changes` answer 0 instead of raising, as the gem's do.
 - A query on that connection raises BusyException from its own prepare or step, not from the change counter.
-- A test in `packages/sqlite3` covers it for each synchronous engine, or records why an engine cannot.
+- A test in `packages/sqlite3` covers it for each synchronous engine, or records why an engine cannot. The test holds the lock from a separate process: POSIX file locks belong to a process, so two SQLite builds in one process do not see each other's.
 
 ## Re-checked 2026-12-30
 
 Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
 
-Ran on a fresh connection while another held `BEGIN EXCLUSIVE`:
+Nothing is done yet. Ran on a fresh connection while a separate process held `BEGIN EXCLUSIVE`: `totalChanges` and `changes` raise `database is locked` on both `better-sqlite3` and `node-sqlite`. `better-sqlite3` prepares its two statements lazily at `packages/sqlite3/lib/engine/better-sqlite3.ts:470-474`.
 
-| Engine           | `totalChanges` and `changes` |
-| ---------------- | ---------------------------- |
-| `better-sqlite3` | answer 0: this half is done  |
-| `node-sqlite`    | raise `database is locked`   |
+`libsql`, `bun-sqlite` and `expo-sqlite` also prepare SQL on the first call. They were read, not run.
 
-`libsql`, `bun-sqlite` and `expo-sqlite` still prepare SQL on the first call. They were read, not run.
+`solid-queue-bin-jobs-child-exits-1-in-install-generator-test` (RFC 0061) waits for this story.

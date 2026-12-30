@@ -27,12 +27,12 @@ replaced, so the cluster runs short. Puma has no such guard:
 whatever the reason a worker died. trails#10986 added the `timedOut` flag only
 to get past this guard.
 
-## Converged shape
+## Acceptance criteria
 
-- Drop the `listenedOnce` / `timedOut` gate. `checkWorkers` calls a
-  `spawnWorkers` that fills empty slots up to `options.workers`, as Puma's does.
-- The exit handler only records the exit (Puma's `wait_workers`).
-- A test: a worker that exits before listening is replaced on the next check.
+- [ ] Drop the `listenedOnce` / `timedOut` gate. `checkWorkers` calls a
+      `spawnWorkers` that fills empty slots up to `options.workers`, as Puma's does.
+- [ ] The exit handler only records the exit (Puma's `wait_workers`).
+- [ ] A test: a worker that exits before listening is replaced on the next check.
 
 ## Re-checked 2026-12-30
 

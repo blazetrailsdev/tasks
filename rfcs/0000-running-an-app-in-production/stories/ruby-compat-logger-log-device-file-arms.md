@@ -5,9 +5,9 @@ updated: 2026-12-18
 rfc: "0000-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["ruby-compat"]
-deps: []
+deps: ["flock-lockfile-survives-holder-death"]
 deps-rfc: []
-est-loc: 500
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -38,8 +38,7 @@ each receipted `CONVERGEABLE ruby-compat-logger-log-device-file-arms`:
 
 ## Acceptance criteria
 
-- `File.open` accepts an integer mode (`rb_io_extract_modeenc`), and
-  `open_logfile` / `create_logfile` / `add_log_header` are ported as written.
+- `open_logfile` / `create_logfile` / `add_log_header` are ported as written.
 - Rotation and `Period` ported; a size-shift test mirrors Ruby's
   `test/logger/test_logdevice.rb`.
 - `synchronize` and the `close` check converge or are ratified; every
@@ -52,3 +51,7 @@ Against trails `b4a4ce85df`. Where this note and the text above disagree, this n
 Ran: a `Logger` with a shift size of 1,000 bytes wrote one file of 30,600 bytes and never rotated. trails already passes a size: `config.logFileSize` reaches `new Logger(file, 1, size)` (`packages/trailties/lib/application/bootstrap.ts:75`), so the setting does nothing today. It is 100 MB in development and test (`configuration.ts:375`), and unset in production, where a generated app logs to STDOUT. The apps affected in production are those that log to a file.
 
 The file is now `packages/ruby-compat/lib/logger/log-device.ts`. Open question 5 of this RFC decides whether `write` may use synchronous file calls.
+
+`File.open` takes integer `O_*` flags now (`packages/ruby-compat/lib/file.ts:177`), so that part of the first criterion is done and was removed. What is left is about 250 lines of Ruby (`log_device.rb` and `period.rb`) with their tests, so the estimate went from 500 to 400.
+
+This story waits for `flock-lockfile-survives-holder-death`. `create_logfile` and `lock_shift_log` take `LOCK_EX` (`log_device.rb:106`, `:150`), and trails' synchronous `flock` retries for as long as `<path>.lock` exists. If a process were killed while rotating, the next one to rotate would block its event loop inside `Logger#write`.

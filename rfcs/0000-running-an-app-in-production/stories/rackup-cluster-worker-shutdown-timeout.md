@@ -25,12 +25,12 @@ escalates to KILL once `worker_shutdown_timeout` (default 30,
 and `Cluster#stop_workers` (`cluster.rb:33-46`) re-sends `term` while
 it waits on the workers. So a worker that ignores TERM blocks restart and stop indefinitely.
 
-## Converged shape
+## Acceptance criteria
 
-- DSL `workerShutdownTimeout`, plus `DEFAULTS.workerShutdownTimeout = 30`.
-- The worker handle records `firstTermSent`. A `term` past the timeout switches the signal to KILL.
-- `stopWorker` / `stop` re-send `term` while waiting, as `stop_workers` does.
-- A test: a worker that traps TERM is killed after the timeout.
+- [ ] DSL `workerShutdownTimeout`, plus `DEFAULTS.workerShutdownTimeout = 30`.
+- [ ] The worker handle records `firstTermSent`. A `term` past the timeout switches the signal to KILL.
+- [ ] `stopWorker` / `stop` re-send `term` while waiting, as `stop_workers` does.
+- [ ] A test: a worker that traps TERM is killed after the timeout.
 
 ## Re-checked 2026-12-30
 

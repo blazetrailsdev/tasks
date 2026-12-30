@@ -1,13 +1,13 @@
 ---
-title: "trails server listens on every address of localhost"
+title: "node-handler-binds-every-localhost-address"
 status: draft
 updated: 2026-12-21
-rfc: "0000-running-an-app-in-production"
-cluster: server
-packages: ["rackup", "trailties"]
+rfc: "0343-rackup"
+cluster: null
+packages: []
 deps: []
 deps-rfc: []
-est-loc: 80
+est-loc: null
 priority: null
 pr: null
 claim: null
@@ -26,9 +26,3 @@ So a client that connects to the other address is refused. Seen on CI on 2026-12
 
 - With the default development host, `trails server` accepts connections on both `127.0.0.1` and `::1` wherever `localhost` resolves to both, as Puma does.
 - `packages/trailties/test/engine/commands.test.ts`'s "server command broadcast logs" requests `http://127.0.0.1:<port>/`, as `commands_test.rb` does, and passes on CI.
-
-## Re-checked 2026-12-30
-
-Against trails `b4a4ce85df`. Where this note and the text above disagree, this note is current.
-
-Read: `run` still makes one `listen` call for one host (`packages/rackup/lib/handler/node.ts:281`). The refusal was not reproduced: on the machine used, `localhost` resolves to `127.0.0.1` only.

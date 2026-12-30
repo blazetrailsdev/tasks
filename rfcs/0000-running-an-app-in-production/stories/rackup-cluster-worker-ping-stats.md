@@ -28,13 +28,13 @@ and `Cluster#stats` (`cluster.rb:274-295`) reports each worker's `started_at`,
 In trails, the primary's monitor loop in `packages/rackup/lib/cluster.ts` parses only the pid,
 and the worker loop in `packages/rackup/lib/handler/node.ts` (inside `Node.run`) writes no stats.
 
-## Converged shape
+## Acceptance criteria
 
-- The worker writes `p<pid>{ ...stats }` from the Node handler's thread pool
-  (`spawned`, `waiting`, `max` → Puma's `running`, `pool_capacity`, `max_threads`, `backlog`).
-- The primary parses the hash into `lastStatus` (Puma's `ping!`).
-- `Cluster#stats` returns Puma's shape.
-- A port of `test_worker_status` / `test_stats` from `test/test_integration_cluster.rb` at v8.0.2.
+- [ ] The worker writes `p<pid>{ ...stats }` from the Node handler's thread pool
+      (`spawned`, `waiting`, `max` → Puma's `running`, `pool_capacity`, `max_threads`, `backlog`).
+- [ ] The primary parses the hash into `lastStatus` (Puma's `ping!`).
+- [ ] `Cluster#stats` returns Puma's shape.
+- [ ] A port of `test_worker_status` / `test_stats` from `test/test_integration_cluster.rb` at v8.0.2.
 
 ## Re-checked 2026-12-30
 

@@ -48,7 +48,7 @@ priority: 5
 
 ## Summary
 
-An app that works on a laptop should still work under load, behind TLS, through a deploy, and when something it depends on fails. Today a trails app connects to PostgreSQL without encryption unless told otherwise, can show one visitor another visitor's language, ignores its thread setting, and loses the errors an async error tracker fails to send. This RFC takes 30 open stories from the package RFCs about connecting, serving, stopping and reporting.
+An app that works on a laptop should still work under load, behind TLS, through a deploy, and when something it depends on fails. Today a trails app connects to PostgreSQL without encryption unless told otherwise, can show one visitor another visitor's language, ignores its thread setting, and loses the errors an async error tracker fails to send. This RFC takes 29 open stories from the package RFCs, and adds one end-to-end check, about connecting, serving, stopping and reporting.
 
 ## Motivation
 
@@ -77,11 +77,11 @@ Every story below was read, and its claims were compared with trails `main` at `
 
 **Real deployments met some of this.** The PostgreSQL stories come from deploying to Netlify Database. The `bin/jobs` hang, the double-counted database time and the locked change counter come from trailmap.
 
-The estimates add up to 4,030 LOC.
+The estimates add up to 4,100 LOC.
 
 ### Where the stories come from
 
-The stories were moved here, in the PR that adds this RFC, from these package RFCs: 0348-ruby-compat (7), 0343-rackup (8), 0333-pg (3), 0299-activesupport (3), 0328-mysql2 (2), 0296-activerecord (1), 0298-activestorage (1), 0316-i18n (1), 0351-solid-queue (1), 0352-sqlite3 (1), 0373-redis (1), 0414-oauth2 (1).
+One story is new: `a-production-app-survives-a-killed-worker-a-restart-and-a-term`, the end-to-end check. The other 29 were moved here, in the PR that adds this RFC, from these package RFCs: 0348-ruby-compat (7), 0343-rackup (7), 0333-pg (3), 0299-activesupport (3), 0328-mysql2 (2), 0296-activerecord (1), 0298-activestorage (1), 0316-i18n (1), 0351-solid-queue (1), 0352-sqlite3 (1), 0373-redis (1), 0414-oauth2 (1).
 
 ## Design
 
@@ -99,7 +99,7 @@ Each story file has a "Re-checked 2026-12-30" note with what is left. These have
 - `ruby-compat-kernel-at-exit`: `atExit` exists. Only Solid Queue's pidfile hook is left.
 - `error-reporter-handle-and-record-rescue-an-async-block`: a rejected block is rescued now. Waiting for the report is left.
 - `io-waits-are-interruptible-blocking-regions`: `BasicSocket#waitReadable` and `#waitWritable` can be interrupted. Blocking reads, pipes and the HTTP adapter cannot.
-- `sqlite3-total-changes-answers-without-a-statement`: `better-sqlite3` answers. `node-sqlite` still raises.
+- `ruby-compat-logger-log-device-file-arms`: `File.open` takes integer flags now. Creating the file, rotating it and the locks around both are left.
 
 ### Order inside this RFC
 
@@ -108,6 +108,9 @@ The story files carry these dependencies in `deps`, because the stories change t
 - `pg-sslmode-prefer…` comes before the other two `pg` stories.
 - `vendor-puma…` comes before every story that ports Puma. After it, `…spawn-workers-tops-up`, `…worker-shutdown-timeout` and `cluster-restart…` run in that order, and the thread pool story comes before `…worker-ping-stats`.
 - `error-reporter-report-awaits…` comes before the other two error reporter stories.
+- `http-adapter-connect-timeout…` comes before `io-waits…`, which changes the same connect function.
+- `flock-lockfile…` comes before `ruby-compat-logger…`. Rotation takes a file lock, so a process killed while rotating would otherwise block the next one inside `Logger#write`.
+- `a-production-app…` comes after the stories it exercises.
 
 ### `connections` (10)
 
@@ -124,7 +127,7 @@ The app reaches its databases and services, encrypted, and says why when it cann
 - `redis-hash-arguments-drop-map-entries`: Redis writers send the pairs of a `Map`. Ran.
 - `sqlite3-total-changes-answers-without-a-statement`: a locked database does not fail the change counter. Ran for two engines.
 
-### `server` (8)
+### `server` (7)
 
 `trails server` obeys its configuration and keeps its workers alive.
 
@@ -135,9 +138,8 @@ The app reaches its databases and services, encrypted, and says why when it cann
 - `rackup-cluster-worker-ping-stats`: the cluster can report what its workers are doing. Read.
 - `rack-node-thread-pool-trim-shutdown-and-thread-options`: the configured thread counts take effect. Ran.
 - `rackup-node-handler-writes-the-bytes-of-a-binary-string-body`: a binary body arrives unchanged. Ran.
-- `node-handler-binds-every-localhost-address`: `localhost` answers on IPv4 and IPv6. Read.
 
-### `process-lifecycle` (7)
+### `process-lifecycle` (8)
 
 Requests stay apart while the process runs, and it starts, stops and dies cleanly.
 
@@ -148,6 +150,7 @@ Requests stay apart while the process runs, and it starts, stops and dies cleanl
 - `at-exit-runs-on-every-default-handler-signal`: exit hooks run for every signal that Ruby runs them for. Ran.
 - `flock-lockfile-survives-holder-death`: a killed process does not leave its lock behind. Ran.
 - `io-waits-are-interruptible-blocking-regions`: `Rack::Timeout` ends a request that waits on a socket. Ran for one wait.
+- `a-production-app-survives-a-killed-worker-a-restart-and-a-term`: the end-to-end check for this RFC. New.
 
 ### `errors-and-logs` (5)
 
@@ -166,6 +169,7 @@ What went wrong is recorded, and the numbers are right.
 - **Memcached:** `memcachestore-descends-from-rack-session-dalli` stays in 0291-actionpack, under the operator's hold of 2026-10-15.
 - **Faster Solid Queue boot:** `solid-queue-fork-supervisor-boot-fits-rails-timeouts` waits for a separate ruling on V8 snapshots.
 - **SQLite deadlock detection and online backup:** real work, but each is about one engine's fidelity, not about keeping an app up. They stay in 0352-sqlite3.
+- **The development server's address:** `node-handler-binds-every-localhost-address` stays in 0343-rackup. It is about the development default host.
 - **Bundled and edge targets:** Cloudflare Workers and single-file boots have different limits.
 
 ## Alternatives considered
@@ -177,10 +181,10 @@ What went wrong is recorded, and the numbers are right.
 
 ## Rollout
 
-1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves the 30 rows.
-2. **Settle the open questions.** A story whose question is open stays out of the ready queue.
+1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves 29 rows and adds one.
+2. **Settle the open questions.** The operator answers each one, or defers it to the stories it blocks. Those stories then stay out of the ready queue and carry the question. `ruby-compat-logger-log-device-file-arms` is already `ready`, so unless question 5 is settled, move it back before step 3: `tasks status-set ruby-compat-logger-log-device-file-arms draft --from ready`.
 3. **Activate**: `tasks rfc-status <rfc> active`.
-4. **Mark stories ready**, one cluster at a time. `bin-jobs-exits…` and the refusal in `node-handler-binds…` were not reproduced here, so reproduce them first. If one is gone, close it with the evidence.
+4. **Mark stories ready**, one cluster at a time. `ruby-compat-kernel-at-exit` is already `ready`, and can stay so: no question blocks it. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence.
 5. **Order of work.** Past the dependencies this is a preference. Start with these four, which are small or affect every app:
    1. `with-locale-isolates-an-async-block`
    2. `pg-sslmode-prefer-and-allow-try-tls`
@@ -189,13 +193,13 @@ What went wrong is recorded, and the numbers are right.
 
 ## Verification
 
-| Measure                                                                                                                                                                  | Now         | Target   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- | -------- |
-| Rows of the table under "What I ran" that match Ruby or Rails, each held by a test                                                                                       | 0 of 10     | 10 of 10 |
-| Settings under "Three settings are accepted and do nothing" that act or raise                                                                                            | 0 of 3      | 3 of 3   |
-| Stories closed by a code change whose test failed before it                                                                                                              | none yet    | all      |
-| One test app on PostgreSQL over TLS, with 2 workers and Solid Queue: kill a worker, restart, then TERM it. It exits with status 0 and leaves no process, pidfile or lock | not written | passes   |
-| Stories open                                                                                                                                                             | 30          | 0        |
+| Measure                                                                                  | Now         | Target   |
+| ---------------------------------------------------------------------------------------- | ----------- | -------- |
+| Rows of the table under "What I ran" that match Ruby or Rails, each held by a test       | 0 of 10     | 10 of 10 |
+| Settings under "Three settings are accepted and do nothing" that act or raise            | 0 of 3      | 3 of 3   |
+| Stories closed by a code change whose test failed before it                              | none yet    | all      |
+| The end-to-end check in `a-production-app-survives-a-killed-worker-a-restart-and-a-term` | not written | passes   |
+| Stories open                                                                             | 30          | 0        |
 
 ## Open questions
 
@@ -204,8 +208,8 @@ What went wrong is recorded, and the numbers are right.
 2. **Does `at_exit` cover SIGUSR1?** Node uses that signal to start its debugger. Recommendation: leave it out, with a receipt that gives this reason.
    Blocks: one criterion of `at-exit-runs-on-every-default-handler-signal`.
 3. **What replaces the lock file?** Node has no `flock(2)`. The choices are a native addon, or a lock file that records its holder's process id and start time, so that a later locker can tell that the holder is dead. Recommendation: the second. It adds no native dependency, but it does not work between machines that share a disk, so the story must say so. It also needs a place other than beside the file, for read-only directories.
-   Blocks: `flock-lockfile-survives-holder-death`.
-4. **What carries `ssl`, `proxy` and `openTimeout` for OAuth?** The choices are undici, `node:https`, or ruby-compat's `Net::HTTP`. This reverses the refusal recorded in RFC 0413, open question 1. Recommendation: `Net::HTTP`, which adds no dependency, and only when one of the three options is set.
+   Blocks: `flock-lockfile-survives-holder-death`, and `ruby-compat-logger-log-device-file-arms` through it.
+4. **What carries `ssl`, `proxy` and `openTimeout` for OAuth?** The choices are undici, `node:https`, or ruby-compat's `Net::HTTP`. This reverses the refusal recorded in RFC 0413, open question 1. Recommendation: `Net::HTTP`, which adds no dependency, and only when one of the three options is set. The story then also depends on `http-adapter-connect-timeout-misses-an-accepted-connection`, since its `openTimeout` would come from that connect path.
    Blocks: `oauth2-default-adapter-ssl-proxy-open-timeout`.
 5. **May the logger use synchronous file calls?** Rotation renames and reopens the file inside `write`, which is synchronous. Recommendation: yes. The device is already opened with the synchronous `File.open`, and rotation is rare.
    Blocks: `ruby-compat-logger-log-device-file-arms`.
