@@ -21,10 +21,10 @@ blocked-by: null
 
 `relying_party.rb:114-151`. devise-webauthn does not call these; apps with several relying parties do.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
 - [ ] The 14 examples of `relying_party_spec.rb:30-138,306-621` pass.
-- [ ] `verify_authentication` awaits its block, so the block may load the stored credential.
+- [ ] `verify_authentication` is async, because its block loads the stored credential. Nothing else in the package is.
 - [ ] A credential registered with one relying party is refused by another.

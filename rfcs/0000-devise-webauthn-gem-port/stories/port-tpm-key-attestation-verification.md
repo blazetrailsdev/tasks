@@ -22,7 +22,7 @@ blocked-by: null
 `key_attestation.rb` and `certify_validator.rb`: signature, nonce, name and certificate chain, with a 522-line spec. The gem
 verifies through `openssl-signature_algorithm`, which ruby-compat's `OpenSSL` replaces.
 
-RFC sections: § 3 to § 5, and § 9 for counts.
+RFC sections: § 3, § 7 and § 8.
 
 ## Acceptance criteria
 

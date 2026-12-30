@@ -22,9 +22,9 @@ blocked-by: null
 
 `challenge_stores/{session,cache}.rb`, `challenge_store_access.rb` and `public_key_credential_param.rb`. The cache
 key is the purpose and a digest of the challenge, and the result of `delete` decides who used it. Session and cache are
-async in trails. Follow the answer to Open question 2.
+async in trails. Follow the answer to Open question 1.
 
-RFC sections: § 6 to § 8.
+RFC sections: § 5 to § 7.
 
 ## Acceptance criteria
 

@@ -22,7 +22,7 @@ blocked-by: null
 
 `cose/key/{okp,rsa}.rb`, 218 Ruby lines and 362 of specs. `Symmetric` is not ported: webauthn never makes one.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 

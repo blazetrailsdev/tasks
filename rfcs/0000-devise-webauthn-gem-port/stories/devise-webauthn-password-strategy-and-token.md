@@ -23,7 +23,7 @@ The gem replaces Devise's own `strategies/database_authenticatable.rb` by shippi
 second factor it issues an encrypted token and stops, with a redirect or a 401 in JSON. The port swaps the class in
 `Devise.Strategies` and `Warden.Strategies` when the package loads.
 
-RFC sections: § 6 to § 8.
+RFC sections: § 5 to § 7.
 
 ## Acceptance criteria
 

@@ -22,7 +22,7 @@ blocked-by: null
 `aik_certificate.rb` checks the version, empty subject, key usage and SAN of the TPM's certificate. The gem ships 25 vendor
 root certificates.
 
-RFC sections: § 3 to § 5, and § 9 for counts.
+RFC sections: § 3, § 7 and § 8.
 
 ## Acceptance criteria
 

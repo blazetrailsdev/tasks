@@ -8,6 +8,7 @@ packages:
   - webauthn
 deps:
   - "webauthn-package-setup"
+  - "cbor-decoding"
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -23,7 +24,7 @@ webauthn calls the `cose` gem's keys and algorithm lookups. They live in `packag
 unit in the package's `parity.config.ts`, the way `packages/actionview` holds `rails-dom-testing`. This story
 covers `cose/key.rb` and `cose/key/{base,curve,curve_key,ec2}.rb`, 323 Ruby lines and 354 of specs.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 

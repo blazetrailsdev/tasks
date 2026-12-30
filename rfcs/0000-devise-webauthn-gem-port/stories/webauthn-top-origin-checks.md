@@ -22,7 +22,7 @@ blocked-by: null
 `authenticator_response.rb` checks `topOrigin` only when the relying party sets `verify_cross_origin`. Its spec is one long table of
 cases (`authenticator_attestation_response_spec.rb:658-1123`). Until this story lands, turning the setting on raises.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 

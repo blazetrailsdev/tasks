@@ -16,6 +16,7 @@ deps:
   - "webauthn-tpm-attestation"
   - "webauthn-relying-party-verification"
   - "webauthn-top-origin-checks"
+  - "cbor-buffer-io-and-streaming"
 deps-rfc: []
 est-loc: 400
 priority: null
@@ -27,13 +28,13 @@ blocked-by: null
 
 ## Context
 
-The last step: the numbers in the RFC's Verification section, and the warnings its § 8 promises.
+The last step: the numbers in the RFC's Verification section, and the warnings its § 7 promises.
 
-RFC sections: § 8 and § 9.
+RFC sections: § 7 and § 8.
 
 ## Acceptance criteria
 
 - [ ] `parity:api`, `parity:test` and `parity:promises` match the RFC's Verification section.
 - [ ] The READMEs cover the challenge stores, cross-origin frames, the ways in that skip the second factor, and not listing `devise-two-factor`'s strategy with this one.
 - [ ] A database written by the Rails gems is used on trails: a passkey signs in with no change to the row.
-- [ ] Both package backlogs exist, and every open deviation has a story.
+- [ ] Every new package has a backlog RFC, and every open deviation has a story.

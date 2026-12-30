@@ -23,7 +23,7 @@ blocked-by: null
 `attestation_statement/{fido_u2f,apple}.rb` and `u2f_migrator.rb`, which turns an old U2F registration into
 a WebAuthn credential. Apple's root certificate is in the source.
 
-RFC sections: § 3 to § 5, and § 9 for counts.
+RFC sections: § 3, § 7 and § 8.
 
 ## Acceptance criteria
 

@@ -22,7 +22,7 @@ blocked-by: null
 
 `attestation_statement/android_key.rb`, over the ported gem.
 
-RFC sections: § 3 to § 5, and § 9 for counts.
+RFC sections: § 3, § 7 and § 8.
 
 ## Acceptance criteria
 

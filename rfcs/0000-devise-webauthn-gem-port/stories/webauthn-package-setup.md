@@ -21,12 +21,12 @@ blocked-by: null
 webauthn 3.5.2 is pinned at `8a2b1d8229d8d1243922ce8cebfd9604145d8df7`. No trails package or vendored
 source exists for it. The RFC's survey read its spec suite but did not run it.
 
-RFC sections: § 1, § 5 and § 6.
+RFC sections: § 1, § 4 and § 5.
 
 ## Acceptance criteria
 
 - [ ] `vendor/sources.ts` pins the tag and SHA, and `NOTICE` carries the MIT licence.
 - [ ] The package is enrolled in `namespaces.ts`, its `parity.config.ts` and CI, and `pnpm guards` passes.
-- [ ] `@simplewebauthn/server` and `@levischuck/tiny-cbor` are pinned, normal dependencies, and only one file imports each.
+- [ ] The package has no npm runtime dependency. `@simplewebauthn/server` is a dev dependency, used only by the cross-check tests.
 - [ ] Upstream's own suite is run once at the pin, and the PR body gives its example count and any failures.
 - [ ] `WebAuthn::Error` and `VerificationError` exist, `spec/spec_helper.rb` and `spec/support/seeds.rb` are ported, and package size is recorded.

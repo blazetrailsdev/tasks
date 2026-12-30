@@ -25,13 +25,13 @@ authenticator data, RP ID, user presence, user verification, backup flags. The f
 `WebAuthn::<Item>VerificationError`. Attestation adds three checks (`authenticator_attestation_response.rb:44-54`).
 This story also ports `AttestationObject`, `AttestationStatement.from` and `None`.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
 - [ ] `none_spec.rb` (4 examples) and `authenticator_attestation_response_spec.rb:1-155,532-657` pass.
 - [ ] A response with several faults raises the error for the first one in the gem's order.
-- [ ] `verify_item` awaits its check, and a test for each async check fails without the `await`.
+- [ ] `verify` and `valid?` are synchronous.
 - [ ] Two allowed origins with no `rp_id` are refused.
 - [ ] `expected_origin` takes an array or a Set, not a String, so an origin is never matched as a substring.
 - [ ] A format not ported yet raises `FormatNotSupportedError`, naming the format.

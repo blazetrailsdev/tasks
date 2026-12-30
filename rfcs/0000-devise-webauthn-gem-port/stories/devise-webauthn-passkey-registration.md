@@ -24,7 +24,7 @@ blocked-by: null
 `passkeys_controller.rb` and `passkey_registration_options_controller.rb`, with HTML and JSON answers. The controller
 uses up the challenge in an `ensure`.
 
-RFC sections: § 6 to § 8.
+RFC sections: § 5 to § 7.
 
 ## Acceptance criteria
 

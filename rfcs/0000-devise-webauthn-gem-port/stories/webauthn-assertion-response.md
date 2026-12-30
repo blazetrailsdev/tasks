@@ -20,13 +20,14 @@ blocked-by: null
 ## Context
 
 `authenticator_assertion_response.rb:40-60` runs the shared checks, then the signature, then the sign count.
-npm checks the count first, which is one reason its main function is not used.
+The order matters: a caller that sees a count error knows the signature was good.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
 - [ ] `authenticator_assertion_response_spec.rb` passes, with its shared examples used 59 times.
 - [ ] A bad signature with a bad count raises `SignatureVerificationError`.
 - [ ] The count must rise unless both values are 0. A stored `0n` and a stored `0` behave the same.
-- [ ] `valid?` returns a promise, and a test shows a wrong signature resolves to `false`.
+- [ ] `verify` and `valid?` are synchronous, and `valid?` is `false` for a wrong signature.
+- [ ] A malformed ECDSA signature raises `PKeyError` from both, as in the gem.

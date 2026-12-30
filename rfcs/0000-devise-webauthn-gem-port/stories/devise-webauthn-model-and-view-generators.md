@@ -21,7 +21,7 @@ blocked-by: null
 
 `webauthn_credential_model`, `webauthn_id`, `views` and `controllers`, all under `devise:webauthn`.
 
-RFC sections: § 7.
+RFC sections: § 6.
 
 ## Acceptance criteria
 

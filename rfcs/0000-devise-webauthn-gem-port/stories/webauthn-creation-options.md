@@ -22,11 +22,11 @@ blocked-by: null
 `public_key_credential/{options,creation_options,entity,rp_entity,user_entity}.rb`, the deprecated
 `credential_creation_options.rb` and its entities, and `RelyingParty#options_for_registration`.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
 - [ ] The 13 examples of `creation_options_spec.rb` and 8 of `credential_creation_options_spec.rb` pass.
 - [ ] JSON keys match the gem's exactly (`pubKeyCredParams`, `excludeCredentials`), and unset ones are left out.
 - [ ] The challenge is 32 random bytes in the configured encoding.
-- [ ] An algorithm npm or ruby-compat cannot verify is still accepted here, as in the gem, and refused at verification.
+- [ ] An unknown algorithm name raises here, as in the gem.

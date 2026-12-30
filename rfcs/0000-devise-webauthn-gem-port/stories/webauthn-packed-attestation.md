@@ -22,7 +22,7 @@ blocked-by: null
 `attestation_statement/packed.rb` and the chain code in `base.rb:104-174`. Finder objects give the roots for
 each relying party. ruby-compat's `X509.Store` was checked: no roots or a wrong root refuses, the right root accepts.
 
-RFC sections: § 3 to § 5, and § 9 for counts.
+RFC sections: § 3, § 7 and § 8.
 
 ## Acceptance criteria
 

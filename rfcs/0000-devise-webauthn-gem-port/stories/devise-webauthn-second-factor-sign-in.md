@@ -23,7 +23,7 @@ blocked-by: null
 `strategies/webauthn_two_factor_authenticatable.rb`, `two_factor_authentications_controller.rb` and
 `security_key_authentication_options_controller.rb`. The strategy runs only when named.
 
-RFC sections: § 6 to § 8.
+RFC sections: § 5 to § 7.
 
 ## Acceptance criteria
 

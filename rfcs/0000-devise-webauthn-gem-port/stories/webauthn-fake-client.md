@@ -23,10 +23,10 @@ blocked-by: null
 `fake_client.rb` and `fake_authenticator.rb` (553 lines) ship in the gem. Its own specs, devise-webauthn's
 request specs and apps all sign with them. They need key generation, signing and CBOR encoding.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 
 - [ ] The 3 examples of `fake_client_spec.rb` pass.
 - [ ] It is exported as `@blazetrails/webauthn/fake-client`, as Ruby requires it on its own path, and the main entry does not load it.
-- [ ] A test feeds a registration and an assertion to `@simplewebauthn/server`'s main functions, which accept both.
+- [ ] A cross-check test feeds a registration and an assertion to `@simplewebauthn/server`, a dev dependency, which accepts both.

@@ -22,7 +22,7 @@ blocked-by: null
 `models/{passkey_authenticatable,webauthn_two_factor_authenticatable,webauthn_credential_authenticatable}.rb`:
 associations, `webauthn_id`, `webauthn_user_name` and `second_factor_enabled?`.
 
-RFC sections: § 6 to § 8.
+RFC sections: § 5 to § 7.
 
 ## Acceptance criteria
 

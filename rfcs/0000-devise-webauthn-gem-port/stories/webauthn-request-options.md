@@ -22,7 +22,7 @@ blocked-by: null
 `public_key_credential/request_options.rb`, the deprecated `credential_request_options.rb`, and
 `RelyingParty#options_for_authentication`.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 

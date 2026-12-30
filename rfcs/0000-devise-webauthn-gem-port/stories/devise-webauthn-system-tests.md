@@ -25,7 +25,7 @@ blocked-by: null
 Upstream uses Selenium's virtual authenticator (`lib/devise/webauthn/test/authenticator_helpers.rb`). Playwright reaches the same Chromium
 feature through a CDP session (`WebAuthn.addVirtualAuthenticator`), which the survey checked. The helper is public in the gem.
 
-RFC sections: § 8 and § 9.
+RFC sections: § 7 and § 8.
 
 ## Acceptance criteria
 

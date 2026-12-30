@@ -23,7 +23,7 @@ blocked-by: null
 `FakeAuthenticator` (`fake_authenticator.rb:121-122`), and devise-webauthn's browser test helper
 (`lib/devise/webauthn/test/authenticator_helpers.rb:29-32`), which makes every credential with Ed25519.
 
-RFC sections: § 1, § 5 and § 6.
+RFC sections: § 1, § 4 and § 5.
 
 ## Acceptance criteria
 

@@ -23,7 +23,7 @@ blocked-by: null
 `allowed_origins=` wraps a String in an Array with a warning, and keeps a Set. `Configuration` delegates `encoder=`, which
 `RelyingParty` does not define.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 

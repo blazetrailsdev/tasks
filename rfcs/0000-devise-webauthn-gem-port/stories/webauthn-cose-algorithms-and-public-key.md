@@ -1,0 +1,35 @@
+---
+title: "COSE algorithms and `PublicKey`"
+status: draft
+updated: 2026-12-30
+rfc: "0000-devise-webauthn-gem-port"
+cluster: webauthn-core
+packages:
+  - webauthn
+deps:
+  - "webauthn-cose-okp-and-rsa-keys"
+  - "ruby-compat-openssl-native-verify"
+deps-rfc: []
+est-loc: 600
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+---
+
+## Context
+
+`PublicKey` (`lib/webauthn/public_key.rb`) reads a COSE key, or an old raw 65-byte point, and verifies with
+`COSE::Algorithm#verify` (`cose/algorithm*.rb`, `lib/cose/rsapkcs1_algorithm.rb`). ruby-compat's `OpenSSL` checks the signature. The
+few lines of `openssl-signature_algorithm` these files call are folded in.
+
+RFC sections: § 3 to § 5.
+
+## Acceptance criteria
+
+- [ ] The 13 examples of `public_key_spec.rb` pass.
+- [ ] ES256, ES384, ES512, ES256K, PS256, PS384, PS512, RS256, RS384, RS512, RS1 and EdDSA each accept a good signature and refuse a wrong one.
+- [ ] ES256 with a P-384 key is refused, and a test fails without the curve check.
+- [ ] A malformed ECDSA signature raises `PKeyError`, as in the gem. EdDSA returns `false`.
+- [ ] An unknown algorithm raises `UnsupportedAlgorithm`, and `verify` is synchronous.

@@ -23,7 +23,7 @@ blocked-by: null
 `public_key_credential_with_assertion.rb` and its 393-line spec. It passes the stored key, count and the `appid`
 extension to the assertion response.
 
-RFC sections: § 3 to § 6.
+RFC sections: § 3 to § 5.
 
 ## Acceptance criteria
 

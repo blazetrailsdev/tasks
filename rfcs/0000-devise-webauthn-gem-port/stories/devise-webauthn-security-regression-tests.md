@@ -20,14 +20,14 @@ blocked-by: null
 
 ## Context
 
-RFC § 8 lists what no upstream test covers. These are trails-only tests and go in the package's trails test files.
+RFC § 7 lists what no upstream test covers. These are trails-only tests and go in the package's trails test files.
 
-RFC sections: § 8 and § 9.
+RFC sections: § 7 and § 8.
 
 ## Acceptance criteria
 
 - [ ] For both strategies: wrong origin, wrong RP ID, wrong signature, old sign count, and a locked user are refused.
 - [ ] Two requests with one `:cache` challenge at the same time sign in once.
 - [ ] A replayed session cookie with a zero-count credential is shown to work with `:session` and to be refused with `:cache`.
-- [ ] Malformed credentials (bad JSON, base64, CBOR, type and id) never sign in, and each result matches Open question 6.
+- [ ] Malformed credentials (bad JSON, base64, CBOR, type, id and ECDSA signature) never sign in, and each result matches Open question 5.
 - [ ] Sign-in after a password reset is shown to skip the second factor, as upstream.
