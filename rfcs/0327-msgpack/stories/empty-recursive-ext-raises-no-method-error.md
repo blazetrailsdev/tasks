@@ -1,7 +1,7 @@
 ---
 title: "An empty payload for a recursive ext type raises NoMethodError"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-30
 rfc: "0327-msgpack"
 cluster: null
 packages: ["msgpack", "activesupport"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12064
+claim: "2026-12-30T05:17:08Z"
+assignee: "empty-recursive-ext-raises-no-method-error"
 blocked-by: null
 closed-reason: null
 ---

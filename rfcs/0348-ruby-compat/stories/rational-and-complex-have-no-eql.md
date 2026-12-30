@@ -1,7 +1,7 @@
 ---
 title: "Rational and Complex have no eql? (rbEql answers identity)"
-status: draft
-updated: 2026-12-07
+status: in-progress
+updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12064
+claim: "2026-12-30T05:17:26Z"
+assignee: "rational-and-complex-have-no-eql"
 blocked-by: null
 closed-reason: null
 ---

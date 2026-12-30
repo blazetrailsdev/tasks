@@ -1,7 +1,7 @@
 ---
 title: "msgpack-unpacker-strips-a-byte-order-mark"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-30
 rfc: "0327-msgpack"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12064
+claim: "2026-12-30T05:17:05Z"
+assignee: "msgpack-unpacker-strips-a-byte-order-mark"
 blocked-by: null
 closed-reason: null
 ---

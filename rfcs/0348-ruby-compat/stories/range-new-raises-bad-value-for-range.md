@@ -1,7 +1,7 @@
 ---
 title: "range-new-raises-bad-value-for-range"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12064
+claim: "2026-12-30T05:17:33Z"
+assignee: "range-new-raises-bad-value-for-range"
 blocked-by: null
 closed-reason: null
 ---

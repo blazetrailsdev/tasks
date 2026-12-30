@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc sees skipTimeZoneConversionForAttributes writes made through apply, defineProperty and computed keys"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12063
 claim: "2026-12-30T04:45:46Z"
 assignee: "trails-tsc-follows-skip-time-zone-lists-across-imports"
 blocked-by: null

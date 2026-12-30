@@ -1,7 +1,7 @@
 ---
 title: "A String subclass key and an equal String are one Hash key"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12064
+claim: "2026-12-30T05:17:31Z"
+assignee: "string-subclass-key-finds-the-equal-string"
 blocked-by: null
 closed-reason: null
 ---

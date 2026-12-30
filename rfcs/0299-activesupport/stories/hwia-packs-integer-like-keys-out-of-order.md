@@ -1,7 +1,7 @@
 ---
 title: "hwia-packs-integer-like-keys-out-of-order"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2026-12-30
 rfc: "0299-activesupport"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12064
+claim: "2026-12-30T05:17:11Z"
+assignee: "hwia-packs-integer-like-keys-out-of-order"
 blocked-by: null
 closed-reason: null
 ---
