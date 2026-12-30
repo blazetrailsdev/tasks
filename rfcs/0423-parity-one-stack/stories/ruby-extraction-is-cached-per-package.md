@@ -1,7 +1,7 @@
 ---
 title: "The Ruby API and test extractions are cached per compared package"
-status: ready
-updated: 2026-12-29
+status: in-progress
+updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12057
+claim: "2026-12-30T03:15:28Z"
+assignee: "compare-records-a-dependency-package-once-per-run"
 blocked-by: null
 closed-reason: null
 ---

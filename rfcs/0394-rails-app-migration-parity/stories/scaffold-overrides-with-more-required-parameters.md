@@ -1,6 +1,6 @@
 ---
 title: "Scaffold overrides that take more required parameters"
-status: draft
+status: in-progress
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12056
+claim: "2026-12-30T03:24:49Z"
+assignee: "app-migration-readiness-names-apply-app-inflection-rules"
 blocked-by: null
 closed-reason: null
 ---

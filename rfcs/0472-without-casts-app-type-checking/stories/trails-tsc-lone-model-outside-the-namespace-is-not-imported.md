@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc does not import a lone model from an unrelated namespace"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

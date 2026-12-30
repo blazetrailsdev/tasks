@@ -1,6 +1,6 @@
 ---
 title: "Readiness names apply the app's irregular and uncountable rules"
-status: draft
+status: in-progress
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12056
+claim: "2026-12-30T03:24:49Z"
+assignee: "app-migration-readiness-names-apply-app-inflection-rules"
 blocked-by: null
 closed-reason: null
 ---

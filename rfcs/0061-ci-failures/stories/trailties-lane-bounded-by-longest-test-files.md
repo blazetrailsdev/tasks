@@ -1,6 +1,6 @@
 ---
 title: "Cut the longest trailties test files, which set the Trailties Tests lane time"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12058
 claim: "2026-12-30T02:15:31Z"
 assignee: "trailties-lane-bounded-by-longest-test-files"
 blocked-by: null

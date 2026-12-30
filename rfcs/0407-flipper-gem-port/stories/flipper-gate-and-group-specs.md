@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the expression and group gate specs"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 360
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T03:41:17Z"
+assignee: "flipper-entry-and-dsl-specs"
 blocked-by: null
 closed-reason: null
 ---

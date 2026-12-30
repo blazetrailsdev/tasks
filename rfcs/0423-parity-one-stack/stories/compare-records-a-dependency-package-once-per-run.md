@@ -1,6 +1,6 @@
 ---
 title: "compare-records-a-dependency-package-once-per-run"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12057
+claim: "2026-12-30T03:15:28Z"
+assignee: "compare-records-a-dependency-package-once-per-run"
 blocked-by: null
 closed-reason: null
 ---

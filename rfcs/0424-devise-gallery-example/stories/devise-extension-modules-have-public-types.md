@@ -1,7 +1,7 @@
 ---
 title: "devise-invitable, devise-passwordless and devise-security: public types for their model and controller members"
-status: ready
-updated: 2026-12-24
+status: claimed
+updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-invitable", "devise-passwordless", "devise-security"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T03:38:59Z"
+assignee: "devise-extension-modules-have-public-types"
 blocked-by: null
 closed-reason: null
 ---
