@@ -1,7 +1,7 @@
 ---
 title: "Cut the longest trailties test files, which set the Trailties Tests lane time"
-status: in-progress
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: trails#12044
-claim: "2026-12-29T23:15:45Z"
-assignee: "ar-shard-queue-goes-static-when-rate-limit-reset-is-far"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

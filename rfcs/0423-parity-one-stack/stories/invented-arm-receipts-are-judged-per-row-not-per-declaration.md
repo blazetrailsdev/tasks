@@ -1,6 +1,6 @@
 ---
 title: "Judge an @inventedArm receipt by its declaration, not by each skeleton row"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null

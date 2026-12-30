@@ -1,6 +1,6 @@
 ---
 title: "Executor run!: cost per Action Cable worker task"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0381-chat-request-path-benchmark"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12053
+claim: "2026-12-30T01:15:36Z"
+assignee: "association-scope-cost-per-chat-post"
 blocked-by: null
 closed-reason: null
 ---

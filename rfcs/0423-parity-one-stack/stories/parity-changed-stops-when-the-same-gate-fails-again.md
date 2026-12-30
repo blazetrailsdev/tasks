@@ -1,6 +1,6 @@
 ---
 title: "parity:changed stops early when the gate that failed last time fails again"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null

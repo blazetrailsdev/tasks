@@ -1,6 +1,6 @@
 ---
 title: "The dead-port gate skips a package's temporary build directories"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null

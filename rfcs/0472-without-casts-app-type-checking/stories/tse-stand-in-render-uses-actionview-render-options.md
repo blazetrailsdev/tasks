@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc stand-in render takes actionview's RenderOptions, collection arm included"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#12050
 claim: "2026-12-30T00:22:14Z"
 assignee: "abstract-class-model-compiles-under-trails-tsc"
 blocked-by: null

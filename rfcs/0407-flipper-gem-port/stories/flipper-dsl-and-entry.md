@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Flipper module, DSL, Configuration and AdapterBuilder"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-feature", "ruby-compat-gaps-for-flipper"]
 deps-rfc: []
 est-loc: 620
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12051
+claim: "2026-12-30T01:10:29Z"
+assignee: "flipper-expression-binary-function-name"
 blocked-by: null
 closed-reason: null
 ---

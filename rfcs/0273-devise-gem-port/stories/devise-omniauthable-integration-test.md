@@ -1,6 +1,6 @@
 ---
 title: "devise: port integration/omniauthable_test.rb and the test app's Users::OmniauthCallbacksController"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0273-devise-gem-port"
 cluster: null

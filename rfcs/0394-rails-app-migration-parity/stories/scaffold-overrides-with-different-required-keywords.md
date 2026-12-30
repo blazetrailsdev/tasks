@@ -1,6 +1,6 @@
 ---
 title: "scaffold-overrides-with-different-required-keywords"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12052
+claim: "2026-12-30T01:47:32Z"
+assignee: "app-migration-readiness-table-names-apply-app-acronyms"
 blocked-by: null
 closed-reason: null
 ---

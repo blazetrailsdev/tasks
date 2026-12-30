@@ -1,6 +1,6 @@
 ---
 title: "trailties-isolated-child-startup-cost"
-status: draft
+status: closed
 updated: 2026-12-30
 rfc: "0061-ci-failures"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of trailties-lane-bounded-by-longest-test-files, which now carries these measurements and stays open for the same work."
 ---
 
 ## Context

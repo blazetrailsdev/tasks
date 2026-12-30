@@ -1,7 +1,7 @@
 ---
 title: "flipper: find an expression function named by a binary String"
-status: draft
-updated: 2026-12-29
+status: in-progress
+updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 25
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12051
+claim: "2026-12-30T01:10:29Z"
+assignee: "flipper-expression-binary-function-name"
 blocked-by: null
 closed-reason: null
 ---

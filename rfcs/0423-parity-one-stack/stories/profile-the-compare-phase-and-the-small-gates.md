@@ -1,6 +1,6 @@
 ---
 title: "Profile the compare phase and run the small scoped gates on one manifest load"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null
