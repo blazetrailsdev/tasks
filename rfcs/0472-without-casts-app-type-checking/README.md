@@ -28,7 +28,7 @@ related-rfcs:
   - "0035-tsserver-editor-plugin"
   - "0136-trailmap"
   - "0262-campfire-port"
-  - "0385-twitter-clone-full"
+  - "0424-devise-gallery-example"
 priority: 5
 ---
 

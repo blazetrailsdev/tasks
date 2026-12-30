@@ -24,7 +24,7 @@ related-rfcs:
   - "0357-trailties"
   - "0061-ci-failures"
   - "0263-app-parity-for-rails-apps"
-  - "0385-twitter-clone-full"
+  - "0424-devise-gallery-example"
   - "0394-rails-app-migration-parity"
   - "0403-agent-dev-loop-round-2"
 priority: 5

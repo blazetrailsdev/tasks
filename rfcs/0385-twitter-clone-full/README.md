@@ -157,6 +157,6 @@ package's macros, is settled in Design (`package.json` `trails.modelMacros`).
   `devise-per-mapping-helpers-untyped` out of the view-helpers story; flash
   reframed as a documentation gap; model-typing intermediate state and macro
   discovery decided; `est-loc` on every story.
-- 2026-12-30: superseded by RFC 0424. `devise-model-modules-have-no-public-types` landed here (trails#12045).
 - 2026-12-16: add the Vite in-process boot and Tailwind UI stories; package
   attribution on every story.
+- 2026-12-30: superseded by RFC 0424. `devise-model-modules-have-no-public-types` landed here (trails#12045).

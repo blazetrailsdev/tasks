@@ -47,7 +47,7 @@ clusters:
 related-rfcs:
   - "0100-package-size-and-publish-shape"
   - "0242-activerecord-actionpack-type-polish"
-  - "0385-twitter-clone-full"
+  - "0424-devise-gallery-example"
   - "0461-aasm-gem-port"
   - "0472-without-casts-app-type-checking"
 priority: 5

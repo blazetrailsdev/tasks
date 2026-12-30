@@ -39,7 +39,6 @@ related-rfcs:
   - "0213-zeitwerk-build-time-autoloader"
   - "0281-view-component-gem-port"
   - "0375-request-path-tail-latency-and-gc-promotion"
-  - "0385-twitter-clone-full"
   - "0403-agent-dev-loop-round-2"
 priority: 5
 ---
