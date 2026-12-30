@@ -27,9 +27,9 @@ application `GET /stylesheets/bukkits/application.css` answers 404.
 `config.root.join("app/assets")`, the host application's directory, and `config/vite.json`'s
 `additionalEntrypoints` name only the host's `app/assets`. An engine's assets are never a Vite input.
 
-In Rails every engine adds its `app/assets/*` directories to the asset paths
-(`initializer :append_assets_path`, `vendor/rails/v8.1.4.1/railties/lib/rails/engine.rb`), and propshaft serves them
-under their logical path.
+In Rails every engine declares its `app/assets/*` directories as a path
+(`vendor/rails/v8.1.4.1/railties/lib/rails/engine/configuration.rb:80`), and propshaft, which is not vendored, serves
+the files of every engine under their logical path.
 
 The dummy application's own stylesheet is served since `plugin-dummy-app-serves-its-layout-stylesheet`.
 
