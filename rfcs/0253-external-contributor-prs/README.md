@@ -1,9 +1,9 @@
 ---
 rfc: "0253-external-contributor-prs"
 title: "External contributors: no automation by default, owner-approved replies"
-status: active
+status: draft
 created: 2026-11-19
-updated: 2026-11-20
+updated: 2026-12-30
 owner: "@deanmarano"
 packages: []
 clusters:
