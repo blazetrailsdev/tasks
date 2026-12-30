@@ -44,3 +44,7 @@ enough. As of 2026-09-24:
 - [ ] If the list becomes empty, delete `.pnpmfile.cjs` along with its
       `eslint.config.mjs` block and the `pnpmfileChecksum` lockfile line.
 - [ ] `pnpm peers check` stays clean.
+
+## Re-checked 2026-12-30
+
+`@sveltejs/kit` 3.7.0 and `@expo/require-utils` 58.0.6 both work with only TypeScript 7.1.2 installed. `svelte-kit-and-expo-leave-the-ts5-pin` removes their two rows. The typescript-eslint and typedoc rows still wait: 8.79.0 takes `<6.1.0` and 0.28.20 takes up to `6.0.x`. `ts-api-utils` and `@vitest/eslint-plugin` go with typescript-eslint.
