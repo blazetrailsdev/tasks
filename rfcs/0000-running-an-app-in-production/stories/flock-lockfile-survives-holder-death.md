@@ -7,7 +7,7 @@ cluster: process-lifecycle
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: 200
+est-loc: 350
 priority: null
 pr: null
 claim: null
@@ -68,7 +68,7 @@ Where none exists (Windows, distroless images), today's lock file stays, with a 
 - [ ] No age or timeout breaks a live holder's lock.
 - [ ] With a program, no `.lock` file is created, so `searchDir`, `cleanup` and `deleteMatched` cannot see one.
 - [ ] Which program to use is worked out once per process. Each of the three routes and the fallback has a test, and a route whose program is missing on the test machine is skipped by name.
-- [ ] The `perl` and `lockf` routes are run on a real Mac, and the PR says which macOS version. CI has no macOS runner today.
+- [ ] The `perl` and `lockf` routes pass on macOS. The worker does this with a GitHub-hosted `macos-latest` job that runs only this story's test file, and the PR links the run. CI has no macOS job today; standard runners are free for a public repository, and trails is one. The PR keeps the job or removes it before merge.
 - [ ] The concurrent-increment regression test in `file-store-atomic-write.trails.test.ts` stays green.
 
 ## Re-checked 2026-12-27
@@ -90,3 +90,5 @@ The operator chose the `flock` program where it exists, plus macOS support. FFI 
 Ran on Linux x64 with Node 26, on a read-only file: with `flock` and with `perl`, a second locker was refused while the holder lived, got the lock after SIGKILL, and shared readers worked. One lock took about 9 ms with `flock` and 3.4 ms with `perl`. `flock` also locked an inherited descriptor in plain `debian:bullseye-slim` and `alpine:3` images. Nothing was run on macOS: that its `lockf` accepts a descriptor comes from Apple's published source, and older versions may not.
 
 Ruby calls `flock(2)` in C (`vendor/ruby/v3.3.11/file.c:5212`), so the milliseconds are a cost Ruby does not have.
+
+The estimate went from 200 to 350: three routes, a fallback, shared locks and an async path, each with a test.

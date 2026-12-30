@@ -77,7 +77,7 @@ Every story below was read, and its claims were compared with trails `main` at `
 
 **Real deployments met some of this.** The PostgreSQL stories come from deploying to Netlify Database. The `bin/jobs` hang, the double-counted database time and the locked change counter come from trailmap.
 
-The estimates add up to 4,100 LOC.
+The estimates add up to 4,250 LOC.
 
 ### Where the stories come from
 
@@ -191,7 +191,7 @@ What went wrong is recorded, and the numbers are right.
 
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves 29 rows and adds one.
 2. **Activate**: `tasks rfc-status <rfc> active`.
-3. **Mark stories ready**, one cluster at a time. `error-reporter-report-awaits-an-async-subscriber` is `blocked` on a ruling it now has, so move it too: `tasks status-set error-reporter-report-awaits-an-async-subscriber ready --from blocked`. `ruby-compat-kernel-at-exit` and `ruby-compat-logger-log-device-file-arms` are already `ready`, and can stay so: the logger story's `deps` hold it back until the lock story is done. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence.
+3. **Mark stories ready**, one cluster at a time. `error-reporter-report-awaits-an-async-subscriber` is `blocked` on a ruling it now has, so move it too: `tasks status-set error-reporter-report-awaits-an-async-subscriber ready --from blocked`. `ruby-compat-kernel-at-exit` and `ruby-compat-logger-log-device-file-arms` are already `ready`, and can stay so: the logger story's `deps` hold it back until the lock story is done. The hang in `bin-jobs-exits…` was not reproduced here, so reproduce it first. If it is gone, close the story with the evidence. The lock story needs a macOS run, which its worker gets from a GitHub-hosted runner.
 4. **Order of work.** Past the dependencies this is a preference. Start with these four, which are small or affect every app:
    1. `with-locale-isolates-an-async-block`
    2. `pg-sslmode-prefer-and-allow-try-tls`

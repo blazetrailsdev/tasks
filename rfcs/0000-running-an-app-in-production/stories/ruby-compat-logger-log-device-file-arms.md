@@ -43,6 +43,10 @@ each receipted `CONVERGEABLE ruby-compat-logger-log-device-file-arms`:
   `test/logger/test_logdevice.rb`.
 - `synchronize` and the `close` check converge or are ratified; every
   `CONVERGEABLE ruby-compat-logger-log-device-file-arms` receipt is gone.
+- Where `flock` falls back to a lock file, a leftover `<path>.lock` never blocks
+  `write`. `lock_shift_log` and `create_logfile` try `LOCK_NB` a limited number of
+  times, then warn and keep logging: the first skips that rotation, the second
+  opens the file without the lock. A test starts with a leftover `.lock` file.
 
 ## Re-checked 2026-12-30
 
@@ -59,3 +63,5 @@ This story waits for `flock-lockfile-survives-holder-death`. `create_logfile` an
 ## Ruling 2026-12-30
 
 The operator allowed synchronous file calls in `write` for rotation.
+
+The lock story does not fix this everywhere. Images without `flock` or `perl`, such as distroless ones, keep the lock file, so the last criterion covers them here.
