@@ -187,3 +187,36 @@ RFC that follows `chat-bench-first-profile`, since no figure exists yet.
 
   Trails delivered sooner than Rails on Solid Cable and delivers later on Redis. The A/A
   calibrations on Redis, and the limits set from them, are in `scripts/bench/chat/README.md`
+
+- 2026-12-29: why trails delivers later than Rails on Redis (trails#12041). Ten paired rounds at
+  100 sockets on one c7i.4xlarge boot, trails `49f7e94eb6` against Campfire, means; the harness
+  now times each stage of a delivery for both apps:
+
+  | p50                                              | trails  | Rails   |
+  | ------------------------------------------------ | ------- | ------- |
+  | delivery                                         | 60.1 ms | 44.4 ms |
+  | post sent to publish (the request)               | 43.6 ms | 26.5 ms |
+  | publish to first socket (the listener)           | 7.1 ms  | 3.0 ms  |
+  | first to last socket (decode, encode and writes) | 14.9 ms | 28.1 ms |
+
+  Delivery p95 is 94.8 against 68.8 ms, and web CPU per delivery 765 against 632 µs. The gap is
+  the post request, not Action Cable: trails fans out in half the time. Of the 7 ms before the
+  first socket, a CPU profile puts 0.8 ms in the listener and the worker pool. The rest is the
+  same request finishing (Active Record, the unread job, the response) on Node's one thread,
+  where Rails' listener has a thread of its own. The adapter does no more than Rails' methods, so
+  nothing in it was converged.
+
+  Busy time of the web core while posts are handled, by the same profile: the post request 62%
+  (SQLite is 13% of the whole), decoding, encoding and dispatch for each subscriber 21%, socket
+  writes 5%, garbage collection 2%, the cache's Redis client 2%, the listener 1%, the thread pool
+  1%. Publishing is too short to sample.
+
+  `JSON.parse`, the largest cost per delivery, is 3.4 times faster on a rendered message
+  (trails#12041). The others over 1% have stories: `association-scope-cost-per-chat-post`,
+  `chat-message-actions-partial-form-cost`, `json-encode-cost-per-cable-delivery` and
+  `executor-run-cost-per-cable-delivery`. SQLite's own time was compared with Rails' statement by
+  statement in `chat-sqlite-statements-match-rails` (RFC 0404)
+
+- 2026-12-29: saturation on Redis, same boot, two rounds a count. Campfire still saturates between
+  300 and 600 sockets (p50 87 ms, then 2.0 s) and trails between 600 and 900 (109 ms, then 1.2 s),
+  so the default of 100 stays
