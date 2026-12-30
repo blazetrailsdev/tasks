@@ -1,9 +1,9 @@
 ---
 rfc: "0470-app-testing"
 title: "Testing an app"
-status: draft
+status: active
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - actionmailer
