@@ -29,7 +29,8 @@ the app, and no fixture in `packages/app-parity/test/fixtures` is large enough t
 
 - [ ] A fixture app has an engine, `db/structure.sql`, Pundit policies with nested `Scope`
       classes, an error class that overrides `message`, a serializer with no methods, a
-      `.rake` file, and Sorbet signatures.
+      `.rake` file, and Sorbet: signatures, `T.must`, a `T::Struct` with a `const`, a
+      `prop` and a default, and a `T::Enum`.
 - [ ] A test runs `scaffold` on it and type-checks the result. Known errors are listed one
       by one in the test, each with the story that removes it, and a listed error that no
       longer occurs fails the test.

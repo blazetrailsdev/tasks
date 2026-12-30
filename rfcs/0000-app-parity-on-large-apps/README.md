@@ -65,9 +65,10 @@ own tests to check it, and is ported after that.
 - **What "on that version" means.** The same major and minor in `Gemfile.lock`, and
   `config.load_defaults` at that version. The second matters as much: Rails 8.1 with 7.1
   defaults behaves like 7.1.
-- **What the tool does.** It says so once, at the top of every report, and goes on. It
-  does not stop: a team has to be able to see the size of a port before it pays for the
-  upgrade. The exit code does not change.
+- **What the tool does.** It says so in one line at the top of every report, whether the
+  version, the defaults or both are behind, and goes on. It does not stop: a team has to
+  be able to see the size of a port before it pays for the upgrade. The exit code does not
+  change.
 - **An app ahead of trails** is told that this release of trails does not port its Rails
   version yet. Closing that gap is trails' work, by the usual bump of `vendor/rails`.
 - **Which trails for which Rails.** The manifest that a release ships is built for the
@@ -89,14 +90,15 @@ Sorbet name.
 ### Nothing is left out in silence
 
 A file or method that the tool does not judge is counted somewhere the user can see.
-Whether it belongs in the score is a separate question, and most of these stories do not
-change the score. `class-without-methods-is-an-item`,
+Whether it belongs in the score is a separate question. These stories change the score:
+`app-parity-reports-the-rails-version-gap`, which stops counting the
+`new_framework_defaults_*.rb` initializers, `class-without-methods-is-an-item`,
 `init-keeps-the-schema-level-for-structure-sql`, `app-parity-skips-sorbet-annotations`,
 `parity-scores-classes-held-in-static-members`,
 `routes-level-reads-gem-blocks-and-skips-constants`,
 `app-parity-counts-duplicate-example-titles`, `app-parity-reads-rake-tasks`,
 `jobs-and-other-levels-take-macros`, `app-parity-reads-macros-on-the-included-base` and
-`gem-map-covers-sorbet-dev-tools-and-stdlib` do. The PR of each states the change on
+`gem-map-covers-sorbet-dev-tools-and-stdlib`. The PR of each states the change on
 writebook, and moves its floors only where the count of items changed.
 
 ### Work that other RFCs own
@@ -169,10 +171,12 @@ writebook, and moves its floors only where the count of items changed.
 
 ## Verification
 
-- `scaffold` on the fixture app writes files that all type-check, and the list of known
-  errors in its test is empty.
+- `scaffold` on the fixture app, its Sorbet struct and enum included, writes files that
+  all type-check, and the list of known errors in its test is empty.
 - The fixture's readiness report names no API that trails ports, and no Sorbet name.
-- Every Ruby file of the fixture is in a level or in the `unread` list.
+- Every file of the fixture that `app-parity-names-what-it-does-not-read` considers
+  (`.rb`, `.rake`, and the YAML of `config/` and `config/locales/`) is in a level or in
+  the `unread` list.
 - An app on an older Rails, or with older `load_defaults`, is told so in the first line of
   every report.
 - On a generated app, a warm `--readiness` and `plan` take no more than five times as long
@@ -209,7 +213,7 @@ writebook, and moves its floors only where the count of items changed.
 | `routes-level-reads-gem-blocks-and-skips-constants` | 110      | none                                                                                       |
 | `app-parity-counts-duplicate-example-titles`        | 40       | none                                                                                       |
 | `app-parity-names-what-it-does-not-read`            | 90       | none                                                                                       |
-| `app-parity-reads-rake-tasks`                       | 110      | `app-parity-names-what-it-does-not-read`                                                   |
+| `app-parity-reads-rake-tasks`                       | 110      | `app-parity-names-what-it-does-not-read`, `readiness-reads-configured-paths-and-engines`   |
 | `jobs-and-other-levels-take-macros`                 | 90       | `class-without-methods-is-an-item`                                                         |
 | `app-parity-reads-macros-on-the-included-base`      | 30       | none                                                                                       |
 | `database-yml-notes-only-what-is-undecided`         | 20       | none                                                                                       |
@@ -217,7 +221,7 @@ writebook, and moves its floors only where the count of items changed.
 | `parity-scores-classes-held-in-static-members`      | 50       | none                                                                                       |
 | `scaffold-writes-policy-scopes-as-static-members`   | 110      | `parity-scores-classes-held-in-static-members`, `app-parity-fixture-with-large-app-idioms` |
 | `scaffold-overrides-an-inherited-property`          | 70       | `scaffold-imports-every-constant-trails-ports`, `app-parity-fixture-with-large-app-idioms` |
-| `scaffold-writes-sorbet-data-classes-as-typescript` | 120      | `app-parity-skips-sorbet-annotations`                                                      |
+| `scaffold-writes-sorbet-data-classes-as-typescript` | 120      | `app-parity-skips-sorbet-annotations`, `app-parity-fixture-with-large-app-idioms`          |
 | `plan-names-the-links-that-tie-a-large-step`        | 90       | none                                                                                       |
 
 ## Changelog

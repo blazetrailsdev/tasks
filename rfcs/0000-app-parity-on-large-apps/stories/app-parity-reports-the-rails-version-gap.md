@@ -41,22 +41,31 @@ compares major and minor.
 ## Acceptance criteria
 
 - [ ] Every report (`trails-parity`, `--readiness`, `plan`, `plan gems`, `scaffold`)
-      starts with one line on Rails when the app is on another major or minor: the app's
-      version, the version trails ports, and that the app should be upgraded in Ruby
-      first.
+      starts with one line on Rails when either of two things is behind: the Rails
+      version, by major or minor, or `config.load_defaults`. The line names what is
+      behind, the version trails ports, and that the app should be upgraded in Ruby first.
+- [ ] An app that has both gaps gets one line that names both:
+      `Rails: this app is on 7.1.3 with load_defaults 7.0, and trails ports 8.1. Upgrade the Rails app first.`
+      An app on 8.1 with old defaults gets the same line about its defaults only.
 - [ ] The version is read from `Gemfile.lock`: `rails`, else `railties`, so an app that
       lists the Rails gems one by one is covered. A `Gemfile.lock` that pins Rails to a
       git revision prints its version.
-- [ ] An app that is newer than trails gets a different line: this release of trails does
-      not port that Rails version yet.
+- [ ] An app that is newer than trails gets this line instead, whatever its
+      `load_defaults`: this release of trails does not port that Rails version yet.
 - [ ] A literal `config.load_defaults` in `config/application.rb` that is lower than the
-      ported version is reported in the same place, and so is an application that never
-      calls it. A computed version is reported as unread.
-- [ ] Files named `config/initializers/new_framework_defaults_*.rb` are named as the
-      unfinished part of an upgrade, not scored as initializers to port.
+      ported version is a gap in the first line, and so is an application that never calls
+      it (`no load_defaults`). A computed version is not a gap. The line is printed for it
+      too, alone or beside a version gap, and says `load_defaults could not be read`,
+      without the advice to upgrade when nothing else is behind.
+- [ ] Files named `config/initializers/new_framework_defaults_*.rb` are named on a second
+      line, as the unfinished part of an upgrade, and not scored as initializers to port.
+      This lowers the item count of the `config` level, so the PR states the change on
+      writebook.
 - [ ] A patch difference alone prints nothing.
 - [ ] `--json` has `rails: { app, ported, loadDefaults }` at the top level. The exit code
       does not change.
 - [ ] The README has a section that states the policy, with a link to the Rails upgrade
       guide.
-- [ ] The versions of the message are tested with an older, an equal and a newer app.
+- [ ] Tests cover an app that is older, equal and newer; one on 8.1 with older
+      `load_defaults`; one with both gaps; one with no `load_defaults` call; and one with
+      a computed version.

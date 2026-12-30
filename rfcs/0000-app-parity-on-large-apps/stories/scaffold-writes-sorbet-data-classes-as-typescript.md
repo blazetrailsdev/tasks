@@ -5,7 +5,7 @@ updated: 2026-12-30
 rfc: "0000-app-parity-on-large-apps"
 cluster: scaffold
 packages: [app-parity]
-deps: [app-parity-skips-sorbet-annotations]
+deps: [app-parity-skips-sorbet-annotations, app-parity-fixture-with-large-app-idioms]
 deps-rfc: []
 est-loc: 120
 priority: null
@@ -46,5 +46,7 @@ and the fields and values are lost.
       `T.any` and the app's own classes. Any other type is `unknown`.
 - [ ] Methods that such a class defines are written as in any other class.
 - [ ] No generated file has an import, a comment or a name from Sorbet.
+- [ ] The generated struct and enum of the fixture app type-check and load, and the errors
+      listed for them in its test are gone.
 - [ ] Nothing is added to a trails package at runtime. Signatures of other methods are not
       translated.

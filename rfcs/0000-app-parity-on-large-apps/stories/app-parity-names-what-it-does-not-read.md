@@ -35,9 +35,19 @@ the end of the port.
 
 ## Acceptance criteria
 
-- [ ] The report ends with one line that counts the files no level reads, by directory,
-      and one that counts the methods it skips by name. `--missing` lists both.
+- [ ] The files considered are `**/*.rb`, `**/*.rake`, `config/*.yml` and
+      `config/locales/**/*.yml` under the Rails root, without what is under `.git`, `bin`,
+      `coverage`, `log`, `node_modules`, `public`, `sorbet`, `storage`, `tmp` and
+      `vendor`. Nothing else is: no assets, no JavaScript, no `Gemfile` and no Dockerfile.
+      The list is one constant, and the README shows it.
+- [ ] A considered file is unread when no level's `paths` match it and no level reads it
+      for another purpose, as the `schema` level does `config/database.yml`. A file that a
+      level claims and finds no item in, such as one in `spec/support`, is read.
+- [ ] The report ends with one line that counts the unread files, by directory, and one
+      that counts the methods it skips by name. `--missing` lists both.
 - [ ] `--json` has them under `unread` and `skippedMethods`.
 - [ ] The score does not change.
 - [ ] The README says which files and names are left out, and why.
-- [ ] An app with nothing left out prints neither line.
+- [ ] A test covers an app with one unread file of each kind and one file in each ignored
+      directory, and an app whose considered files are all read and that defines no
+      skipped method, which prints neither line.
