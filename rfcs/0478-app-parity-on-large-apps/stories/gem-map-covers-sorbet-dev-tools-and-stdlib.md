@@ -1,6 +1,6 @@
 ---
 title: "The gem map covers Sorbet, Ruby development tools and the standard library"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: gems
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12080
 claim: "2026-12-30T18:29:38Z"
 assignee: "app-parity-counts-duplicate-example-titles"
 blocked-by: null

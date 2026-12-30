@@ -1,6 +1,6 @@
 ---
 title: "trails-parity says when the app is not on the Rails version trails ports"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: rails-version
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 140
 priority: null
-pr: null
+pr: trails#12080
 claim: "2026-12-30T18:29:38Z"
 assignee: "app-parity-counts-duplicate-example-titles"
 blocked-by: null

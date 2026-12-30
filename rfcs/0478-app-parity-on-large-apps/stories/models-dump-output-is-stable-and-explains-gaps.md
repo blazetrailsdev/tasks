@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump output is stable and says what it left out"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 50
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T18:48:47Z"
+assignee: "thor-class-macros-type-check-in-a-subclass"
 blocked-by: null
 closed-reason: null
 ---

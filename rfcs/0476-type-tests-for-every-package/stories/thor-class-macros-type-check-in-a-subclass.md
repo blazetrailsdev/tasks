@@ -1,6 +1,6 @@
 ---
 title: "Thor's class macros type-check in a subclass"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T18:48:47Z"
+assignee: "thor-class-macros-type-check-in-a-subclass"
 blocked-by: null
 closed-reason: null
 ---

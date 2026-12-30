@@ -1,7 +1,7 @@
 ---
 title: "build-freshness-guard-ts7-build-api"
 status: blocked
-updated: 2026-12-09
+updated: 2026-12-30
 rfc: "0125-typescript-7-ground-floor"
 cluster: null
 packages: [scripts]
@@ -13,7 +13,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "waits on recheck-ts7-api-surface's probe of API#createBuildOrchestrator (7.1.1-rc, dry option present). Its BuildResponse carries counts only (Projects/ProjectsBuilt/TimestampUpdates), so per-project up-to-date reasons may have no source. Checked 2026-12-09."
+blocked-by: "Checked on typescript 7.1.2, 2026-12-30. Upstream has no public build API, and the internal API#createBuildOrchestrator returns only counts, with no per-project up-to-date reason. It also ignores dry and really builds. See RFC 0125, Re-check on TypeScript 7.1.2."
 closed-reason: null
 ---
 

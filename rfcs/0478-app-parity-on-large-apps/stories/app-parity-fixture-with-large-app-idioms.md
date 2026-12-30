@@ -1,6 +1,6 @@
 ---
 title: "A fixture app holds the idioms app-parity misread, and its scaffold type-checks"
-status: claimed
+status: in-progress
 updated: 2026-12-30
 rfc: "0478-app-parity-on-large-apps"
 cluster: app-tooling
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#12080
 claim: "2026-12-30T18:29:38Z"
 assignee: "app-parity-counts-duplicate-example-titles"
 blocked-by: null
