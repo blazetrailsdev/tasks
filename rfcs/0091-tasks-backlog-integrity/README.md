@@ -1,9 +1,9 @@
 ---
 rfc: "0091-tasks-backlog-integrity"
 title: "Tasks backlog integrity"
-status: draft
+status: active
 created: 2026-08-07
-updated: 2026-08-07
+updated: 2026-12-30
 owner: "@deanmarano"
 packages: ["scripts"]
 clusters: []
