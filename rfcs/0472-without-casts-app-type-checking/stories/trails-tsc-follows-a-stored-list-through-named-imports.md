@@ -23,6 +23,7 @@ A `skipTimeZoneConversionForAttributes` list that another file's function stores
 - Named or default imports at the top level: `import { W } from "./f.js"; W.add(Post.x); W.get().push("a");`, also `W.fill()` and `W.k.push("a")`.
 - Named module functions, even inside a function: `import { keeps, kept } from "./f.js"; keeps(Post.x); kept().push("a");`.
 - Inside the called function: `const t = o; t.l = q`, `Object.assign(o, { l: q })`, a second rest argument, a destructured `{ l: q, o }`, and a constructor called as `new K(Post.x, b)`.
+- On a passed object only: `o.l = arguments[0]`, `arguments[1].l = q` and `for (o.l of [q]) …` in the called function, and the object passed as a member, `f(Post.x, this.s); this.s[key].push("a")` (the call holds only an identifier argument).
 
 `main` missed all of these before trails#12081 too. The storing check is `isStoredBy` and `isGiven` in `isChangedLater`, `packages/activerecord-cli/lib/type-virtualization/walker.ts`; the statements it looks at come from `linkedNodes` in the same file. The alias and `Object.assign` forms are followed when everything is in one file, by `value-flow.ts`.
 
