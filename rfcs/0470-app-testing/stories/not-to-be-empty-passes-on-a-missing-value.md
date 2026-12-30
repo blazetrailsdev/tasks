@@ -1,7 +1,7 @@
 ---
 title: "not-to-be-empty-passes-on-a-missing-value"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: []

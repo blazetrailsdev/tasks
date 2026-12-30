@@ -1,7 +1,7 @@
 ---
 title: "maintain_test_schema still races parallel vitest workers on a fresh test database"
-status: draft
-updated: 2026-11-17
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["trailties", "activerecord"]

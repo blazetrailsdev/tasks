@@ -1,7 +1,7 @@
 ---
 title: "Assertion messages render values through a local inspect, not mu_pp"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["activesupport"]

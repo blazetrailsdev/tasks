@@ -1,7 +1,7 @@
 ---
 title: "Await a block helper called inside a larger expression"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []

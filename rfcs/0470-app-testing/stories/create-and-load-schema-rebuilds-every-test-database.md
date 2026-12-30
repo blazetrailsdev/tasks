@@ -1,7 +1,7 @@
 ---
 title: "TestDatabases.createAndLoadSchema rebuilds every test database, with no way to give a worker its own copy of just one"
-status: draft
-updated: 2026-11-17
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["activerecord"]

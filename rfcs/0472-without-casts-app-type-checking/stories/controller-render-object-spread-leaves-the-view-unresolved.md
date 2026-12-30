@@ -1,6 +1,6 @@
 ---
 title: "A controller render that spreads an object leaves its view unresolved"
-status: ready
+status: claimed
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T14:09:42Z"
+assignee: "controller-render-object-spread-leaves-the-view-unresolved"
 blocked-by: null
 closed-reason: null
 ---

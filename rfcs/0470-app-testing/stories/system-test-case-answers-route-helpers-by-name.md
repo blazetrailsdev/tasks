@@ -1,7 +1,7 @@
 ---
 title: "SystemTestCase answers route helpers by name (method_missing)"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["actionpack"]

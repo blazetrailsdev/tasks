@@ -1,7 +1,7 @@
 ---
 title: "system-tests-log-cannot-expire-connection-from-rackup-thread"
-status: draft
-updated: 2026-12-08
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["activerecord"]

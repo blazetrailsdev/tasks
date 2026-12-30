@@ -1,7 +1,7 @@
 ---
 title: "Thor's class macros type-check in a subclass"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
 packages: ["thor", "trailties", "activerecord-cli"]

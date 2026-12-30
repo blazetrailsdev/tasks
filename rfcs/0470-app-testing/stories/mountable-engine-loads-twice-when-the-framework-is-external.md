@@ -1,7 +1,7 @@
 ---
 title: "mountable-engine-loads-twice-when-the-framework-is-external"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: []

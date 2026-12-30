@@ -1,7 +1,7 @@
 ---
 title: "integration-test-app-recurses-without-override"
-status: draft
-updated: 2026-11-22
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["actionpack"]

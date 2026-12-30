@@ -1,7 +1,7 @@
 ---
 title: "action-mailer-integration-test-hook-loads-test-helper"
-status: draft
-updated: 2026-12-11
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["trailties"]

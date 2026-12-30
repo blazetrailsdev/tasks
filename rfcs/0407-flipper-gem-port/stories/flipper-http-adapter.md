@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Http adapter and client"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 550
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-30T14:45:32Z"
+assignee: "flipper-active-record-adapter"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "performLater and performNow check their arguments against perform"
-status: draft
-updated: 2026-12-29
+status: in-progress
+updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
 packages: ["activejob"]
@@ -9,9 +9,9 @@ deps: ["guard-every-package-has-a-type-test"]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12066
+claim: "2026-12-30T14:15:27Z"
+assignee: "activejob-perform-later-checks-its-arguments"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Active Storage, Action Text, Action Mailbox and lexxy have type tests"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
 packages: ["activestorage", "actiontext", "actionmailbox", "lexxy"]

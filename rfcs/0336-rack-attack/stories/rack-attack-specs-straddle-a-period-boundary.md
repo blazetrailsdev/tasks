@@ -1,7 +1,7 @@
 ---
 title: "rack-attack-specs-straddle-a-period-boundary"
-status: draft
-updated: 2026-12-26
+status: done
+updated: 2026-12-30
 rfc: "0336-rack-attack"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12065
+claim: "2026-12-30T14:00:24Z"
+assignee: "rack-attack-specs-straddle-a-period-boundary"
 blocked-by: null
 closed-reason: null
 ---

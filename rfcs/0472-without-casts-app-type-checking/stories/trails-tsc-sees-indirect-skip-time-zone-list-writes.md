@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc sees skipTimeZoneConversionForAttributes writes made through apply, defineProperty and computed keys"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

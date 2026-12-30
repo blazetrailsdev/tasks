@@ -1,7 +1,7 @@
 ---
 title: "Vitest file setup meets SQLITE_BUSY_RECOVERY on an already built test database"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 rfc: "0461-aasm-gem-port"
 title: "@blazetrails/aasm: port the aasm gem (states, events, guards, callbacks, Active Record)"
-status: active
+status: closed
 created: 2026-12-27
 updated: 2026-12-30
 owner: "@deanmarano"

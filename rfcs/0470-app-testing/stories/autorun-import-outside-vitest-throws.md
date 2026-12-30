@@ -1,7 +1,7 @@
 ---
 title: "Importing activesupport testing/autorun outside a vitest run throws"
-status: draft
-updated: 2026-11-18
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["activesupport"]

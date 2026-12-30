@@ -1,7 +1,7 @@
 ---
 title: "autorun's TestContext.testCase augmentation does not reach vitest's re-exported TestContext"
-status: draft
-updated: 2026-11-18
+status: ready
+updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
 packages: ["activesupport"]

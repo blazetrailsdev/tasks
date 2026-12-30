@@ -1,9 +1,9 @@
 ---
 rfc: "0423-parity-one-stack"
 title: "Parity: one stack, verdicts you can trust"
-status: active
+status: closed
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - parity

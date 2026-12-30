@@ -1,7 +1,7 @@
 ---
 title: "The packaged views still on the pending list type-check"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2026-12-30
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
 packages: ["trails-tsc"]
