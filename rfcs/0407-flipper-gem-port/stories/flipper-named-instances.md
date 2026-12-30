@@ -27,8 +27,19 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `lib/flipper/named_configuration.rb` (194 lines)
 - `lib/flipper/named_proxy.rb` (46 lines)
 
+trails PR 12051 ported `flipper.rb` and `configuration.rb` without their
+named-instance members, which belong here:
+
+- `lib/flipper.rb`: `NAMED_INSTANCE_NAME`, `named`, `named_configuration(s)`,
+  `named_instance`, `reset_named_instances`, `normalize_named_instance_name`,
+  `validate_named_instance_name!`, `named_accessor`,
+  `find_named_configuration`, `respond_to_missing?` and `method_missing`.
+- `lib/flipper/configuration.rb`: `named`, `named_configuration`,
+  `named_instance_names` and `named_configurations`.
+
 ## Acceptance criteria
 
+- [ ] The members listed above ported.
 - [ ] Every file above ported.
 - [ ] `docs/method-missing-definers.md` gains `flipper.rb` (**Proxy (module
       chain)**) and `flipper/named_proxy.rb` (**Proxy (proto chain)**).

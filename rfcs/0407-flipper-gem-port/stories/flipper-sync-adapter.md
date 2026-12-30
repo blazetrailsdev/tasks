@@ -31,7 +31,13 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - `spec/flipper/adapters/sync_spec.rb` (223 lines, 66 examples)
 - `spec/flipper/exporters/json/v1_spec.rb` (48 lines, 3 examples)
 
+`FeatureSynchronizer` sends `enable_expression_from_sync`, a private method of
+`Feature` (`lib/flipper/feature.rb:481`). trails PR 12051 left it out because
+nothing called it. Port it to `packages/flipper/lib/feature.ts` here, over
+`enableThing` with `validateExpression: false`.
+
 ## Acceptance criteria
 
+- [ ] `Feature#enable_expression_from_sync` ported and called by the synchronizer.
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] `Flipper.import` and `Flipper.export` round-trip a feature set.
