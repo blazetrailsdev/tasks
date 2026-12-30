@@ -5,7 +5,9 @@ updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
-deps: ["flipper-shared-adapter-tests"]
+deps:
+  - flipper-shared-adapter-tests
+  - ci-test-comparison-passes-extra-test-paths
 deps-rfc: []
 est-loc: 340
 priority: null
