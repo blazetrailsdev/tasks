@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-views-strict-mode-types-helpers-and-locals-fed-views"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

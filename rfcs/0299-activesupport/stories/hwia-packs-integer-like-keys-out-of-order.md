@@ -1,6 +1,6 @@
 ---
 title: "hwia-packs-integer-like-keys-out-of-order"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0299-activesupport"
 cluster: null

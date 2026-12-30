@@ -1,6 +1,6 @@
 ---
 title: "compare-records-a-dependency-package-once-per-run"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null

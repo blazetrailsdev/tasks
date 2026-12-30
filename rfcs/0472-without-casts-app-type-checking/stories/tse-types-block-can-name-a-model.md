@@ -1,6 +1,6 @@
 ---
 title: "tse-types-block-can-name-a-model"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

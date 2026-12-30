@@ -1,6 +1,6 @@
 ---
 title: "The Ruby API and test extractions are cached per compared package"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0423-parity-one-stack"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "A self-named association finds the top-level model when an engine has one of the same name"
-status: blocked
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: "2026-12-30T03:45:51Z"
-assignee: "actionview-and-actioncable-logger-slots-are-typed"
-blocked-by: "Waits on trails#12050, still open: it adds the code this story changes (selfNamedTargets and associationTargetsOf in activerecord-cli)."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

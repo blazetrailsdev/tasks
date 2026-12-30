@@ -1,6 +1,6 @@
 ---
 title: "encryption-message-header-keys-are-symbols"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0296-activerecord"
 cluster: null

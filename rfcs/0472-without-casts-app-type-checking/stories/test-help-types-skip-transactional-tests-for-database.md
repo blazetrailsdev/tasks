@@ -1,6 +1,6 @@
 ---
 title: "test-help's TestCase types omit skipTransactionalTestsForDatabase"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

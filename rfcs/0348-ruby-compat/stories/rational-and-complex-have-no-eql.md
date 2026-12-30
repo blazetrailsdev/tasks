@@ -1,6 +1,6 @@
 ---
 title: "Rational and Complex have no eql? (rbEql answers identity)"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null

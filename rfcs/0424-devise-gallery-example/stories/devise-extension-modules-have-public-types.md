@@ -1,6 +1,6 @@
 ---
 title: "devise-invitable and devise-security: public types for their model and controller members"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: gallery

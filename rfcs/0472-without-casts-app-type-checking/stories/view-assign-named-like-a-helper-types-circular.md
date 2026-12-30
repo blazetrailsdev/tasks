@@ -1,6 +1,6 @@
 ---
 title: "A view assign named like a helper (tag) types as an infinitely circular Bare"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

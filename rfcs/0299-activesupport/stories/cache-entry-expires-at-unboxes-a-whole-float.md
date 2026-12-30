@@ -1,6 +1,6 @@
 ---
 title: "cache-entry-expires-at-unboxes-a-whole-float"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0299-activesupport"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "An empty payload for a recursive ext type raises NoMethodError"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0327-msgpack"
 cluster: null

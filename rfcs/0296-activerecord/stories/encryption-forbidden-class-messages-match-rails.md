@@ -1,6 +1,6 @@
 ---
 title: "encryption-forbidden-class-messages-match-rails"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0296-activerecord"
 cluster: null

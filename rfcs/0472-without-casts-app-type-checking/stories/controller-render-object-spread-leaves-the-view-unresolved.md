@@ -1,6 +1,6 @@
 ---
 title: "A controller render that spreads an object leaves its view unresolved"
-status: blocked
+status: ready
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: "2026-12-30T03:45:51Z"
-assignee: "actionview-and-actioncable-logger-slots-are-typed"
-blocked-by: "Waits on trails#12050, still open: it adds the code this story changes (passesTemplateLocals in trails-tsc build-views.ts)."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

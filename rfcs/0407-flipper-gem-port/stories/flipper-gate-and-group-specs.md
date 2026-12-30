@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the expression and group gate specs"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core

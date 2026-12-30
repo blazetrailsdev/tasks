@@ -1,6 +1,6 @@
 ---
 title: "unserializable-object-error-names-and-inspects-as-rails"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0299-activesupport"
 cluster: null

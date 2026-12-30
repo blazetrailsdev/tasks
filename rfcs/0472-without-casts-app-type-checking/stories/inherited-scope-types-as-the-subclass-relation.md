@@ -1,6 +1,6 @@
 ---
 title: "inherited-scope-types-as-the-subclass-relation"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

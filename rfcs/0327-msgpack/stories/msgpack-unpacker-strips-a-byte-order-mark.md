@@ -1,6 +1,6 @@
 ---
 title: "msgpack-unpacker-strips-a-byte-order-mark"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0327-msgpack"
 cluster: null

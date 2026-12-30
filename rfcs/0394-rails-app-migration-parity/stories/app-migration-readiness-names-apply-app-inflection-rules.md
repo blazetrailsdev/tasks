@@ -1,6 +1,6 @@
 ---
 title: "Readiness names apply the app's irregular and uncountable rules"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0394-rails-app-migration-parity"
 cluster: null

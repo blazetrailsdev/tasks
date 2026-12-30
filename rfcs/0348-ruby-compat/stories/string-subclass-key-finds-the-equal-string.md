@@ -1,6 +1,6 @@
 ---
 title: "A String subclass key and an equal String are one Hash key"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null

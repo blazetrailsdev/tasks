@@ -1,6 +1,6 @@
 ---
 title: "regexp-to-s-unwraps-a-whole-pattern-option-group"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
