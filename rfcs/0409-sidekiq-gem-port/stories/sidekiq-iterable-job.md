@@ -8,7 +8,7 @@ packages: [sidekiq]
 deps:
   - sidekiq-iterable-enumerators
   - sidekiq-testing
-  - parity-api-credits-generated-members-of-a-plain-object-module
+  - parity-inlined-from-pairs-a-module-that-only-a-module-includes
 deps-rfc: []
 est-loc: 650
 priority: null
