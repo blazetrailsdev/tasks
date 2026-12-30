@@ -50,7 +50,7 @@ Every story below was read, and every claim was compared with trails `main` at `
 
 Tests hold 196 of the 306, many of them for mocks. The other 110 are in app code. Counted by hand, 21 of those exist for one reason: the code calls a model's scope or class method on a relation, such as `Current.user.rooms.directs()`. That is `relation-type-hides-model-class-methods`, the most valuable single story here. Its acceptance criteria cover only methods that return a relation. Some of the 21 return a record, such as `User.active().findByTransferId(…)`, so the story is widened below.
 
-**Two example apps switch the check off (ran).** `chatter` and `twitter-clone` build with `--no-check`. The second one waits for Devise's generated views, which RFC 0385 tracks.
+**Two example apps switch the check off (ran).** `chatter` and `twitter-clone` build with `--no-check`. The second one waits for Devise's generated views, which RFC 0424 tracks.
 
 **Types that are wrong for valid code (read).**
 
@@ -159,7 +159,7 @@ The example apps type-check, and the generated API description matches the app.
 
 - **Run-time behavior:** a call that returns the wrong value is in "Active Record: silent wrong answers and second databases".
 - **A new editor plugin:** RFC 0035 is a draft for that. One story here adds a check to the plugin that exists.
-- **Devise's generated views in twitter-clone:** RFC 0385. Its `--no-check` is not counted in this RFC's target.
+- **Devise's generated views in twitter-clone:** RFC 0424. Its `--no-check` is not counted in this RFC's target.
 - **Type speed:** no story here is about how long a check takes. A change that slows `pnpm examples:typecheck` by more than 10% needs a reason in its PR.
 - **Zero casts in every example:** some casts model Ruby code that no type can describe.
 
@@ -253,7 +253,7 @@ This is the last of the five RFCs to activate, after "Views and packaged engines
 
 | Measure                                                                                                                                                                   | Now      | Target      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
-| Example apps that build with `--no-check`, not counting twitter-clone (RFC 0385)                                                                                          | 1        | 0           |
+| Example apps that build with `--no-check`, not counting twitter-clone (RFC 0424)                                                                                          | 1        | 0           |
 | Casts in example app code (`git grep -ohE "as (any\|never\|unknown as)" -- ':(glob)examples/*/app/**' ':(glob)examples/*/config/**' ':(glob)examples/*/lib/**' \| wc -l`) | 110      | 89 or fewer |
 | Of those, casts for a scope or class method on a relation                                                                                                                 | 21       | 0           |
 | Stories about a type that closed with a test for the valid and the invalid call                                                                                           | none yet | all of them |

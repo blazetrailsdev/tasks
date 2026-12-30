@@ -167,7 +167,7 @@ A test that only shows valid code compiling does not meet the bar: `unknown` par
 
 0. **Before activation.** trails#11994 must merge: item 1 of the bar depends on it.
 1. **Gates.** `package-type-tests-read-the-built-declarations`, then `guard-every-package-has-a-type-test`. After the first of those, `existing-type-tests-read-the-built-declarations` and `type-tests-with-a-model-run-under-trails-tsc`. After the second of those two, `package-readme-examples-type-check`. In any order: `double-cast-count-covers-every-package`, `bare-unknown-count-per-package`, `packages-declare-types-node`.
-   Independent of the gates: `active-record-macros-typed-by-trails-tsc` and `packaged-views-type-check`. `gem-model-macros-registered-with-trails-tsc` waits for the registration story in RFC 0385.
+   Independent of the gates: `active-record-macros-typed-by-trails-tsc` and `packaged-views-type-check`. `gem-model-macros-registered-with-trails-tsc` waits for the registration story in RFC 0424.
 2. **Pilot.** `type-tests-for-pundit-kaminari-and-jwt`. It settles the shape of a test and what one package costs, faults included.
 3. **Waves.** trails#12030 covers 100 packages. Its cost was about 25 lines a package, faults included. The other 18 are each in one story, in this order:
    - `type-tests-for-storage-text-mailbox-and-lexxy`

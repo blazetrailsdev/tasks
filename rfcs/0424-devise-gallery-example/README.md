@@ -282,7 +282,7 @@ only, so the app adds its few strings.
 
 `examples/twitter-clone` builds with `--no-check`, because Devise's helpers are
 untyped. That is worse here: the playground's editor type-checks the open app and would
-mark its views as errors. RFC 0385 already has stories for Devise itself. This RFC adds
+mark its views as errors. The stories for Devise itself came from RFC 0385, which this RFC supersedes. This RFC adds
 one for the plugin packages, and the gallery drops its workarounds when both land.
 
 ## Non-goals
@@ -303,7 +303,7 @@ one for the plugin packages, and the gallery drops its workarounds when both lan
 
 - **One realistic app instead of a gallery.** Closer to real code, but visitors would
   have to find features such as password expiry themselves. Not chosen by the operator.
-- **Extend `examples/twitter-clone`.** Rejected: RFC 0385 makes it the plain Devise app
+- **Extend `examples/twitter-clone`.** Rejected: it is the plain Devise app
   a Rails developer would write, and four account types would undo that.
 - **A delivery method inside the example.** Rejected by the operator: not reusable, and
   not how a Rails app does it.
@@ -351,7 +351,7 @@ the playground, watch the email open, and confirm the account.
 
 Dependencies outside this RFC:
 
-- The two typing stories need RFC 0385, which is a draft.
+- The two typing stories need stories that came from RFC 0385.
   `devise-extension-modules-have-public-types` needs
   `devise-model-modules-have-no-public-types`. `devise-gallery-type-checks` needs that
   story, `devise-view-helpers-untyped-in-app-views` and

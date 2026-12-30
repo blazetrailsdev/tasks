@@ -98,7 +98,6 @@ The stories sit in these package RFCs until they are moved: 0293-actionview (10)
 ### Work in other RFCs
 
 - RFC 0403 (active) works on `scripts/build-templates.mjs`, which `concurrent-template-builds-delete-each-others-output` changes. If that RFC fixes the shared build directory first, close the story here.
-- `twitter-clone-boots-through-vite-plugin-trails` (RFC 0385, draft) meets both Vite stories in `boot`, since it adds `@blazetrails/vite-trails` to an app that has no `config/vite.json`.
 - `view-component-build-views-sidecars` (RFC 0281, postponed) changes `packages/trails-tsc/lib/build-views.ts` too. It is not waiting for this RFC.
 
 ### `templates` (9)
