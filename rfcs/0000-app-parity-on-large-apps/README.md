@@ -25,14 +25,14 @@ clusters:
 
 ## Summary
 
-`trails-parity` was built against small apps. An audit ran it on a large private Rails app it had never seen. It did not crash, and what
+`trails-parity` was built against small apps. An audit ran it on a large Rails app it had never seen. It did not crash, and what
 it extracts is right: macros, filters, actions, routes and tests agree with separate counts almost item for item. What it says
 **about** them is not good enough yet: readiness, the gem order, the scaffold, and what it leaves out in silence. This RFC fixes
 those, and settles how app parity treats the app's Rails version.
 
 ## Motivation
 
-The app is private, so this RFC and its stories hold no names, paths or counts from it. Each defect has an invented reproduction in its
+Each defect has an invented reproduction in its
 story.
 
 - **Readiness was wrong where it spoke, and silent where it mattered.** The only API it called unported is ported. It
@@ -124,7 +124,7 @@ question, and most of these stories do not change the score. `class-without-meth
 - Every Ruby file of the fixture is in a level or in the `unread` list.
 - An app on an older Rails, or with older `load_defaults`, is told so in the first line of every report.
 - On a generated app, a warm `--readiness` and `plan` take no more than five times as long for four times the code.
-- The operator runs the audit again on the private app: no false unported API, and no Sorbet gem in `plan gems`. The result stays out of this
+- The operator runs the audit again on the same app: no false unported API, and no Sorbet gem in `plan gems`. The result stays out of this
   repository.
 
 ## Open questions
