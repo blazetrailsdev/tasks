@@ -14,6 +14,7 @@ clusters:
   - app-tooling
   - app-adopters
   - gem-porting
+  - "adopters"
 ---
 
 # RFC 0394 — Rails app migration parity: a per-level report for porting a Rails app to trails
