@@ -1,7 +1,7 @@
 ---
 rfc: "0478-app-parity-on-large-apps"
 title: "App parity gives right answers on a large app"
-status: draft
+status: active
 created: 2026-12-30
 updated: 2026-12-30
 owner: "@deanmarano"
