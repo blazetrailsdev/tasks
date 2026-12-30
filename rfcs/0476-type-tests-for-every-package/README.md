@@ -1,9 +1,9 @@
 ---
 rfc: "0476-type-tests-for-every-package"
 title: "Every package's types meet a quality bar, held by a type test"
-status: draft
+status: active
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - scripts
