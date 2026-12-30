@@ -26,7 +26,10 @@ closed-reason: null
 - An in-place change to an exported `const` list through three namespace forms (`isImported` in `module-links.ts` accepts only `ns.name` where `ns` is a direct `import * as`): `const { LIST: l } = ls; l.push(...)`, `ls["LIST"].push(...)`, and `export * as lists from "./lists.js"` in a barrel followed by `lists.LIST.push(...)`.
 - A list passed to a class's static method declared in another file (`importedNodes` in `module-links.ts` does not follow an import into a class declaration).
 
+One case is flagged though nothing writes it: with `export function clear(a: any, k: any) { k.skipTimeZoneConversionForAttributes = []; log(a); }` in one file and `clear(User, Post)` in another, `User` is typed `TimeWithZone | Time` too. `add` (inside `readSkipListWrites`) counts every model in the linked statements, while `isChangedLater` matches a list argument to its parameter by position. `trails-tsc-narrows-skip-time-zone-list-flags` covers only a function declared in the same file.
+
 ## Acceptance criteria
 
 - Each write or change above types the model's datetime columns `TimeWithZone | Time` in `trails-tsc` and the editor plugin, with a case each in `packages/activerecord-cli/test/type-virtualization/transitive-extends-walker.trails.test.ts`.
 - A static method that only reads the list changes no column.
+- `clear(User, Post)` with an imported `clear` flags only the models whose parameter `clear` writes.
