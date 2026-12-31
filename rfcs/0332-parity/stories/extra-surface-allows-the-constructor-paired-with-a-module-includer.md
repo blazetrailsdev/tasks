@@ -1,6 +1,6 @@
 ---
 title: "parity api:extra allows the constructor paired with a module's includer"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0332-parity"
 cluster: null

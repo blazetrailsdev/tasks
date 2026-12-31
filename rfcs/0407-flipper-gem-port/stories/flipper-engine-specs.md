@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the engine and TestHelp specs"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-engine"]
 deps-rfc: []
 est-loc: 480
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12127
+claim: "2026-12-31T17:02:46Z"
+assignee: "flipper-engine-specs"
 blocked-by: null
 closed-reason: null
 ---

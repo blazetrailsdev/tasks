@@ -1,7 +1,7 @@
 ---
 title: "Solid Queue deletes its pidfile when the process exits"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2026-12-31
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["solid-queue"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T17:59:50Z"
+assignee: "bin-jobs-exits-after-its-supervisor-shuts-down"
 blocked-by: null
 closed-reason: null
 ---

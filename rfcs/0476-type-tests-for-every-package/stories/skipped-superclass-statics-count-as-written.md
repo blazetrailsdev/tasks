@@ -1,6 +1,6 @@
 ---
 title: "skipped-superclass-statics-count-as-written"
-status: draft
+status: closed
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Fixed in trails#12124, in walker.ts readSkippedMember, with tests in virtualize.trails.test.ts."
 ---
 
 ## Context

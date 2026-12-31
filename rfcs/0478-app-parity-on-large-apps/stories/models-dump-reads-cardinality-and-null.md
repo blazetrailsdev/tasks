@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump reads hasOne and optional from the schema"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
@@ -9,9 +9,9 @@ deps: [models-dump-names-associations-in-camel-case]
 deps-rfc: []
 est-loc: 70
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12126
+claim: "2026-12-31T17:00:26Z"
+assignee: "correct-the-types-the-casts-with-many-callers-hide"
 blocked-by: null
 closed-reason: null
 ---

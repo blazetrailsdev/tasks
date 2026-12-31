@@ -1,7 +1,7 @@
 ---
 title: "activerecord: queries that overlap in one request are counted once in db_runtime"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["activerecord"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12126
+claim: "2026-12-31T17:00:26Z"
+assignee: "correct-the-types-the-casts-with-many-callers-hide"
 blocked-by: null
 closed-reason: null
 ---

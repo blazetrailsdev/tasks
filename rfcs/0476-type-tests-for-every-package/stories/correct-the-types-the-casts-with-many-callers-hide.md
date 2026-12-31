@@ -1,6 +1,6 @@
 ---
 title: "Correct the types the as never casts with many callers hide"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -18,9 +18,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12126
+claim: "2026-12-31T17:00:26Z"
+assignee: "correct-the-types-the-casts-with-many-callers-hide"
 blocked-by: null
 closed-reason: null
 ---

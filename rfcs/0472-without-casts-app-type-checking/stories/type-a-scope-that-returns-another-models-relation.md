@@ -1,6 +1,6 @@
 ---
 title: "type-a-scope-that-returns-another-models-relation"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12125
 claim: "2026-12-31T16:29:53Z"
 assignee: "trails-tsc-follows-a-list-through-instances-and-third-files"
 blocked-by: null
