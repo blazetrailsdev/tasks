@@ -9,6 +9,7 @@ packages:
   - "turbo"
 clusters:
   - "packages"
+  - "campfire-app"
 ---
 
 # RFC 0360 — turbo

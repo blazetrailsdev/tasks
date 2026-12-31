@@ -2,7 +2,7 @@
 title: "Campfire's involvements broadcast test expects turbo-rails' pre-2.0.17 cumulative capture"
 status: blocked
 updated: 2026-12-30
-rfc: "0262-campfire-port"
+rfc: "0360-turbo"
 cluster: campfire-app
 packages: ["turbo"]
 deps: []
