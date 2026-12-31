@@ -25,7 +25,7 @@ trails#11958 renamed `packages/rails-email-validator` to `packages/email-validat
 stories today. Any later rename or removal of a package leaves an orphan the same way.
 
 trails#12104 renames `packages/libxml-ruby` to `packages/libxml`, and orphans `rfcs/0321-libxml-ruby` once it merges.
-Unlike `0406`, that RFC has 15 draft stories, several of them named by `CONVERGEABLE` and `BLOCKED:` tags in
+Unlike `0406`, that RFC has 16 draft stories, several of them named by `CONVERGEABLE` and `BLOCKED:` tags in
 `packages/libxml`, so they need `tasks rehome <id> --to <number>-libxml` with their ids unchanged. Until then the
 `rfcs/????-<package>/README.md` lookup in trails' `CLAUDE.md` finds the new, empty RFC.
 
@@ -34,5 +34,5 @@ Unlike `0406`, that RFC has 15 draft stories, several of them named by `CONVERGE
 - `package-backlogs.mjs` reports each `status: backlog` RFC whose `<number>-<package>` directory names no package under
   `<trails>/packages`, with a test. It does not close one by itself, since its stories may need `tasks rehome` first.
 - `0406-rails-email-validator` is no longer an open backlog, and `email-validator` has exactly one.
-- `0321-libxml-ruby` is no longer an open backlog, `libxml` has exactly one, and it holds the 15 stories under their
+- `0321-libxml-ruby` is no longer an open backlog, `libxml` has exactly one, and it holds all of its stories under their
   current ids.
