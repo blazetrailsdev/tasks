@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`correct-the-types-the-remaining-casts-to-never-hide` corrected the types behind more than half of the 221 `as never` casts that shipped code held outside `packages/parity`. It stopped at the 1000 LOC ceiling. These casts are left, as `file:line` under `packages/` on that story's branch:
+`correct-the-types-the-remaining-casts-to-never-hide` corrected the types behind about half of the 221 `as never` casts that shipped code held outside `packages/parity`. It stopped at the 1000 LOC ceiling. These casts are left, as `file:line` under `packages/` on that story's branch:
 
 ```text
 actioncable/lib/channel/test-case.ts:108,212
@@ -35,6 +35,7 @@ activerecord/lib/associations/collection-proxy.ts:296,309,315
 activerecord/lib/attribute-methods.ts:122,131,288,356,358,381,394
 activerecord/lib/connection-adapters/postgresql/database-statements.ts:117
 activerecord/lib/connection-adapters/postgresql/quoting.ts:197
+activerecord/lib/fixture-set/table-row.ts:168
 activerecord/lib/persistence.ts:707
 activerecord/lib/relation/batches.ts:180,196
 activerecord/lib/relation/calculations.ts:428,475,715,924,946,1109
@@ -42,6 +43,7 @@ activerecord/lib/relation/query-methods.ts:797
 activerecord/lib/relation.ts:227,231
 activerecord/lib/result.ts:320
 activerecord/lib/signed-id.ts:168
+activerecord/lib/store.ts:36
 activesupport/lib/cache/mem-cache-store.ts:49
 activesupport/lib/hash-with-indifferent-access.ts:398
 activesupport/lib/notifications/fanout.ts:428
@@ -49,6 +51,7 @@ activesupport/lib/testing/method-call-assertions.ts:167,169,191,193
 chronic/lib/repeaters/repeater-time.ts:45
 devise/lib/generators/active-record/devise-generator.ts:143
 devise/lib/models/database-authenticatable.ts:201
+devise-security/lib/models/secure-validatable.ts:129,140
 flipper/lib/expressions/feature-enabled.ts:24
 flipper/lib/expressions/property.ts:8
 geared-pagination/lib/controller.ts:46
@@ -57,7 +60,8 @@ html-sanitizer/lib/loofah/concerns.ts:146
 image-processing/lib/vips.ts:50
 inertia/lib/controller.ts:255,385
 inertia/lib/precognition.ts:56
-jbuilder/lib/jbuilder-template.ts:63,186
+jbuilder/lib/collection-renderer.ts:70
+jbuilder/lib/jbuilder-template.ts:63,181,184,186
 jbuilder/lib/jbuilder.ts:172
 jwt/lib/token.ts:27
 kaminari/lib/generators/kaminari/views-generator.ts:62
@@ -78,6 +82,8 @@ ruby-compat/lib/hash.ts:57,63,530,1526,1803,2083
 solid-queue/lib/generators/solid-queue/install/install-generator.ts:21,27,35,44
 solid-queue/lib/queue.ts:54
 thor/lib/invocation.ts:115
+trailties/lib/application/finisher.ts:120,337,338
+trailties/lib/commands/credentials.ts:150
 trailties/lib/generators.ts:107,108
 ```
 
@@ -87,6 +93,7 @@ What each group hides, from deleting the cast and reading the compile error:
 - **A constructor returns an instance of another class.** `rack-contrib/lib/contrib/lazy-conditional-get.ts`, `omniauth-openid/lib/rack/openid/simple-auth.ts`. Ruby overrides `self.new` there (`Rack::LazyConditionalGet.new`), and TypeScript has no constructor signature for it, so these may need the async-`initialize` form, `static new`.
 - **A generic or deferred conditional type.** `activesupport/lib/testing/method-call-assertions.ts`, `activerecord/lib/relation/batches.ts`, `activesupport/lib/notifications/fanout.ts` (each group class takes its own listener type), `redis-client/lib/ruby-connection/resp3.ts`, `ruby-compat/lib/hash.ts`.
 - **A required keyword defaulted to `{}`.** `flipper/lib/expressions/{property,feature-enabled}.ts`.
+- **A value that is untyped until run time.** `trailties/lib/application/finisher.ts`, `trailties/lib/commands/credentials.ts`, `devise-security/lib/models/secure-validatable.ts` (a constantized class), `activerecord/lib/store.ts`, `activerecord/lib/fixture-set/table-row.ts`, `jbuilder/lib/{collection-renderer,jbuilder-template}.ts`. Type the source of the value; a narrower assertion in place of `never` does not correct anything.
 - **A parameter or return type that is too narrow.** The rest.
 
 ## Acceptance criteria
