@@ -2,7 +2,7 @@
 title: "action-text-content-load-hook-fires-at-first-reference"
 status: blocked
 updated: 2026-12-30
-rfc: "0262-campfire-port"
+rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
 deps: []
