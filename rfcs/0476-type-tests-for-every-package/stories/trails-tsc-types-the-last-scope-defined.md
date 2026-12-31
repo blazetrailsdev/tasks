@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types the last scope defined"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null

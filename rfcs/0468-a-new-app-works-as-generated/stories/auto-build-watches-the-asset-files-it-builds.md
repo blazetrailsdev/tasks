@@ -1,6 +1,6 @@
 ---
 title: "An auto-build watches exactly the asset files it builds"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12134
+claim: "2026-12-31T21:51:35Z"
+assignee: "application-assets-come-from-its-own-asset-paths"
 blocked-by: null
 closed-reason: null
 ---

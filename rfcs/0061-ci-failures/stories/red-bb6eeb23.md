@@ -1,6 +1,6 @@
 ---
 title: "Repo Checks failing on main @bb6eeb23"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: trails#12132
+pr: trails#12133
 claim: "2026-12-31T19:43:30Z"
 assignee: "red-bb6eeb23"
 blocked-by: null
