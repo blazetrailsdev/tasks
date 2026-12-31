@@ -1,5 +1,5 @@
 ---
-title: "trails-tsc-follows-a-list-through-instances-and-third-files"
+title: "trails-tsc follows a skip list through instances, mixins and third files"
 status: draft
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 500
 priority: null
 pr: null
 claim: null
