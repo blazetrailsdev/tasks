@@ -35,3 +35,5 @@ assertion that the unedited gallery has no problems (`#problems[data-files]`,
   newest one it has, and not with none.
 - The editor shows no problems in the unedited chat app, or a story is filed for each cause left.
 - The smoke test asserts it.
+- An app with `"lib": ["ESNext"]` has `Temporal`'s types. TypeScript 6's `lib.esnext.d.ts`
+  references `esnext.temporal`; the 5.9 copy the playground ships does not.

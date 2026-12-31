@@ -55,3 +55,6 @@ cross-controller assigns fall back to `any` or to the directory controller.
   `review.reader.name`, which the checker marks on `AssociationNotLoaded`. The likely cause,
   not traced, is that it types `review` as `ReviewsController`'s own
   `declare review: Review`, not as an element of its `Preloaded<Review, "reader">[]`.
+- `viewScope` names a controller, mailer or helper constant by the app's inflections, as
+  `build-views.ts` `constantName` does. Its local `camelize` is a regex, so with
+  `inflect.acronym("API")` it looks for `ApiUsersController` in `api-users-controller.ts`.
