@@ -1,7 +1,7 @@
 ---
 title: "plugin-dummy-app-build-passes-its-type-check"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []

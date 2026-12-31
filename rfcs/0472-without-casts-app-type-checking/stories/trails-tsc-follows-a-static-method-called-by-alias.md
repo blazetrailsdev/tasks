@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc follows a static method called by alias"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T00:29:59Z"
+assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
 blocked-by: null
 closed-reason: null
 ---

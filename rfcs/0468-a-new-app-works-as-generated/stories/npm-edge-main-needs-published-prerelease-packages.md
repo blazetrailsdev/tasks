@@ -1,7 +1,7 @@
 ---
 title: "trails new: refuse --edge and --main, and install published versions only"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: ["trailties"]

@@ -1,7 +1,7 @@
 ---
 title: "Model modules for passkeys and the second factor"
 status: draft
-updated: 2026-12-30
+updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-core
 packages:

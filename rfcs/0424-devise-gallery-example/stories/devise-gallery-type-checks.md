@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: build with type checking on, and show no problems in the playground's editor"
-status: ready
-updated: 2026-12-24
+status: in-progress
+updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["website"]
@@ -14,9 +14,9 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12097
+claim: "2026-12-31T00:15:55Z"
+assignee: "devise-gallery-type-checks"
 blocked-by: null
 closed-reason: null
 ---
@@ -34,7 +34,7 @@ learns route helpers from the running app through the `booted` message.
       `pnpm examples:typecheck` covers the app.
 - [ ] No model or controller has a hand-written `declare` for a member that Devise or a
       plugin adds, except a class member typed as `declare static x:
-    Devise.Models.M.ClassMethods["x"]`: a class cannot merge statics from an interface.
+Devise.Models.M.ClassMethods["x"]`: a class cannot merge statics from an interface.
       `model-type-plugin-registers-gem-class-macros` removes those (narrowed while
       implementing, trails#12097).
 - [ ] The playground's editor shows no problems in the unedited app, and the smoke test

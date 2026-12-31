@@ -1,7 +1,7 @@
 ---
 title: "generated-plugin-package-json-omits-active-storage"
-status: draft
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0357-trailties"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12095
+claim: "2026-12-31T00:18:24Z"
+assignee: "generated-plugin-package-json-omits-active-storage"
 blocked-by: null
 closed-reason: null
 ---

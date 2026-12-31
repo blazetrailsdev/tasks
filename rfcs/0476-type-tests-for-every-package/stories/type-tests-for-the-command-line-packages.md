@@ -1,7 +1,7 @@
 ---
 title: "The command-line packages have type tests"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
 packages: ["activerecord-cli", "ember-cli-trails", "omniauth-rails-csrf-protection"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T01:00:02Z"
+assignee: "callback-objects-and-listeners-type-their-parameters"
 blocked-by: null
 closed-reason: null
 ---

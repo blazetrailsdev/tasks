@@ -1,7 +1,7 @@
 ---
 title: "Webkit's Devise smoke times out waiting for a message tab after a password change"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

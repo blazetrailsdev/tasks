@@ -1,7 +1,7 @@
 ---
 title: "plugin-dummy-app-serves-its-layout-stylesheet"
-status: claimed
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12095
 claim: "2026-12-30T23:18:33Z"
 assignee: "plugin-dummy-app-serves-its-layout-stylesheet"
 blocked-by: null

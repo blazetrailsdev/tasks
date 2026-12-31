@@ -1,7 +1,7 @@
 ---
 title: "ci-test-comparison-passes-extra-test-paths"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0332-parity"
 cluster: null
 packages: []

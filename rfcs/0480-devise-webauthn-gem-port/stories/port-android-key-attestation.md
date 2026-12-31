@@ -1,7 +1,7 @@
 ---
 title: "Port `android_key_attestation` 0.3.0"
 status: draft
-updated: 2026-12-30
+updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-attestation
 packages:

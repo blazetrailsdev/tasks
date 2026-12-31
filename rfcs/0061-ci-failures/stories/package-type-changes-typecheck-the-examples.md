@@ -1,7 +1,7 @@
 ---
 title: "A PR that changes a package's public types typechecks the examples"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

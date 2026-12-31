@@ -1,7 +1,7 @@
 ---
 title: "Assertion messages await an async inspect"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []

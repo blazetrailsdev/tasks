@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Ed25519 keys in `OpenSSL::PKey`"
 status: draft
-updated: 2026-12-30
+updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-foundations
 packages:

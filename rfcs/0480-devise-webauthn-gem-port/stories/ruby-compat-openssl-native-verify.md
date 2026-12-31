@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: signature checks through the platform's crypto"
 status: draft
-updated: 2026-12-30
+updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-foundations
 packages:

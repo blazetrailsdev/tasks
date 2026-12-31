@@ -1,7 +1,7 @@
 ---
 title: "The example apps call parallelize in their global setup"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "Writebook's system teardown defines its test method; the guide says PARALLEL_WORKERS overrides fileParallelism"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []

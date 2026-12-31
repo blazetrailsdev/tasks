@@ -1,7 +1,7 @@
 ---
 title: "Parity closeout, READMEs and an upgrade note from Rails"
 status: draft
-updated: 2026-12-30
+updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-close
 packages:

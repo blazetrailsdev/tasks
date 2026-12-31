@@ -1,7 +1,7 @@
 ---
 title: "Install and JavaScript generators"
 status: draft
-updated: 2026-12-30
+updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-app
 packages:

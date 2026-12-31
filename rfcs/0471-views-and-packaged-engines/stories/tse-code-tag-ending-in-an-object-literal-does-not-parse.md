@@ -1,7 +1,7 @@
 ---
 title: "tse-code-tag-ending-in-an-object-literal-does-not-parse"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12096
+claim: "2026-12-31T00:18:54Z"
+assignee: "tse-block-call-on-an-inline-function-or-class-is-not-awaited"
 blocked-by: null
 closed-reason: null
 ---
