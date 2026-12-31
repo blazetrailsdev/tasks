@@ -1,5 +1,5 @@
 ---
-title: "correct-the-types-the-last-casts-to-never-hide"
+title: "Correct the types the last as never casts in lib hide"
 status: draft
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -22,19 +22,28 @@ closed-reason: null
 
 ```text
 actioncable/lib/channel/test-case.ts:108,212
+actioncable/lib/engine.ts:59
+actionmailer/lib/base.ts:330,534
 actionpack/lib/action-controller/test-case.ts:593
 actionpack/lib/action-dispatch/http/response.ts:492
 actionpack/lib/action-dispatch/testing/assertions/routing.ts:389
 actionview/lib/helpers/tags/collection-check-boxes.ts:64
+activejob/lib/arguments.ts:246
 activemodel/lib/type/registry.ts:22
 activerecord-cli/lib/type-virtualization/import-extends-walker.ts:105
 activerecord/lib/associations/collection-proxy.ts:296,309,315
+activerecord/lib/attribute-methods.ts:122,131,288,356,358,381,394
 activerecord/lib/connection-adapters/postgresql/database-statements.ts:117
 activerecord/lib/connection-adapters/postgresql/quoting.ts:197
+activerecord/lib/persistence.ts:707
 activerecord/lib/relation/batches.ts:180,196
 activerecord/lib/relation/calculations.ts:428,475,715,924,946,1109
 activerecord/lib/relation/query-methods.ts:797
+activerecord/lib/relation.ts:227,231
+activerecord/lib/result.ts:320
+activerecord/lib/signed-id.ts:168
 activesupport/lib/cache/mem-cache-store.ts:49
+activesupport/lib/hash-with-indifferent-access.ts:398
 activesupport/lib/notifications/fanout.ts:428
 activesupport/lib/testing/method-call-assertions.ts:167,169,191,193
 chronic/lib/repeaters/repeater-time.ts:45
@@ -42,17 +51,34 @@ devise/lib/generators/active-record/devise-generator.ts:143
 devise/lib/models/database-authenticatable.ts:201
 flipper/lib/expressions/feature-enabled.ts:24
 flipper/lib/expressions/property.ts:8
+geared-pagination/lib/controller.ts:46
 geared-pagination/lib/portions/portion-at-cursor.ts:55,114
 html-sanitizer/lib/loofah/concerns.ts:146
+image-processing/lib/vips.ts:50
+inertia/lib/controller.ts:255,385
+inertia/lib/precognition.ts:56
+jbuilder/lib/jbuilder-template.ts:63,186
+jbuilder/lib/jbuilder.ts:172
+jwt/lib/token.ts:27
 kaminari/lib/generators/kaminari/views-generator.ts:62
+lograge/lib/lograge.ts:167
 nokogiri/lib/xml/dtd.ts:69
 omniauth-google-oauth2/lib/omniauth/strategies/google-oauth2.ts:486
 omniauth-oauth2/lib/omniauth/strategies/oauth2.ts:330
-omniauth-openid-connect/test/lib/omniauth/strategies/openid-connect.test.ts:835,851
 omniauth-openid/lib/rack/openid/simple-auth.ts:14
 rack-contrib/lib/contrib/lazy-conditional-get.ts:35
+rack-cors/lib/cors.ts:70,85
+rack/lib/reloader.ts:129
+rack-protection/lib/json-csrf.ts:65
+rake/lib/invocation-chain.ts:42
+redis-client/lib/config.ts:245
+redis-client/lib/decorator.ts:202
 redis-client/lib/ruby-connection/resp3.ts:122
+ruby-compat/lib/hash.ts:57,63,530,1526,1803,2083
 solid-queue/lib/generators/solid-queue/install/install-generator.ts:21,27,35,44
+solid-queue/lib/queue.ts:54
+thor/lib/invocation.ts:115
+trailties/lib/generators.ts:107,108
 ```
 
 What each group hides, from deleting the cast and reading the compile error:
