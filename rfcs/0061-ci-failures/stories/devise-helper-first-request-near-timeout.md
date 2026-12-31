@@ -1,0 +1,36 @@
+---
+title: "devise-helper-first-request-near-timeout"
+status: draft
+updated: 2026-12-31
+rfc: "0061-ci-failures"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`packages/devise/test/helpers/devise-helper.test.ts:42`, "test errors.messages.not_saved with
+single error from i18n", timed out at 5000ms in Active Record SQLite Tests (3) on trails#12097
+([job log](https://github.com/blazetrailsdev/trails/actions/runs/52880960127/job/163710808879)). That PR
+changes only type annotations in Devise. 567 other tests in the shard passed.
+
+It is the first test in its file, so it renders the first page. Run alone on a developer
+machine it took 4434ms, and the second test took 247ms, so a slower runner crosses the limit.
+What the 4 seconds are spent on was not traced; first-use module loading, route drawing and
+template compiling are the candidates.
+
+## Acceptance criteria
+
+- What the first request in the file spends its time on is measured and recorded here.
+- The test passes with a clear margin under the default timeout, by making that work cheaper or
+  by doing it in setup, and not by raising the timeout for this one test alone.
+- Other Devise test files whose first test takes over 3 seconds are treated the same way.
