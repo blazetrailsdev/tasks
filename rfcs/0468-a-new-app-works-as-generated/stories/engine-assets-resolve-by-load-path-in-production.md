@@ -1,6 +1,6 @@
 ---
 title: "Production resolves engine assets by load path, not by the text app/assets"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null

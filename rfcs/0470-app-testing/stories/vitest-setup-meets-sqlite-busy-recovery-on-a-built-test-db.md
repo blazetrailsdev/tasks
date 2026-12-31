@@ -1,7 +1,7 @@
 ---
 title: "Vitest file setup meets SQLITE_BUSY_RECOVERY on an already built test database"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T10:59:50Z"
+assignee: "assertion-messages-await-an-async-inspect"
 blocked-by: null
 closed-reason: null
 ---

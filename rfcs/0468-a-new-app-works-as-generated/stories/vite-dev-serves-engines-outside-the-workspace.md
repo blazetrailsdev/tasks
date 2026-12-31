@@ -1,6 +1,6 @@
 ---
 title: "bin/vite dev serves the assets of an engine linked from outside the workspace"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "parallelizeSetup and parallelizeTeardown run once per parallel worker"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T10:59:50Z"
+assignee: "assertion-messages-await-an-async-inspect"
 blocked-by: null
 closed-reason: null
 ---

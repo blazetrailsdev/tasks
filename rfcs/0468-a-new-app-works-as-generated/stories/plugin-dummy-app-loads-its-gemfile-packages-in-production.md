@@ -1,6 +1,6 @@
 ---
 title: "A plugin's dummy application loads its database adapter and vite-trails in production"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
