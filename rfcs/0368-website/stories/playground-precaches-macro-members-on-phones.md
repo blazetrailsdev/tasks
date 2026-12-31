@@ -29,6 +29,11 @@ file is tiny: the cost is one extra request. Found in review of trails#12097.
 
 This is playground build configuration, with no Rails counterpart.
 
+`registeredMacros` in `packages/website/playground/src/host/model-types/virtualizer.ts`
+says it finds macros as `trails build` finds them. `trails build` also reads the app's own
+`trails.modelMacros` (`packages/activerecord-cli/lib/tsc-wrapper/registered-macros.ts`);
+the playground reads only its dependencies'. No starter registers macros of its own.
+
 ## Acceptance criteria
 
 - [ ] `EDITOR_ONLY` covers `/dist/macro-members.js`.
@@ -37,3 +42,5 @@ This is playground build configuration, with no Rails counterpart.
       chunk that only re-exports another chunk (it has no modules of its own, so
       `editorOnlyFileName` does not match it).
 - [ ] A check fails if such a chunk loses the `editor-` name.
+- [ ] The comment on the playground's `registeredMacros` says it reads only the app's
+      dependencies.
