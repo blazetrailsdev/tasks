@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the named-instance specs"
-status: ready
-updated: 2026-12-23
+status: done
+updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-named-instances"]
 deps-rfc: []
 est-loc: 560
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12092
+claim: "2026-12-31T18:29:47Z"
+assignee: "flipper-memory-adapter-one-set-class"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "schema-dump-writes-json-default-as-typescript"
-status: draft
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0296-activerecord"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12129
+claim: "2026-12-31T18:19:10Z"
+assignee: "schema-dump-writes-json-default-as-typescript"
 blocked-by: null
 closed-reason: null
 ---

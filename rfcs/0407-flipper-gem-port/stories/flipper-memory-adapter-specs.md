@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Memory and Adapter specs"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core
 packages: ["flipper"]
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 340
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12130
+claim: "2026-12-31T18:29:47Z"
+assignee: "flipper-memory-adapter-one-set-class"
 blocked-by: null
 closed-reason: null
 ---

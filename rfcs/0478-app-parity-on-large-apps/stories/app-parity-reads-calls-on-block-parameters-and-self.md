@@ -1,6 +1,6 @@
 ---
 title: "Routing calls on a block parameter are counted and self.task is an item"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#12129
 claim: "2026-12-31T17:29:51Z"
 assignee: "app-parity-reads-calls-on-block-parameters-and-self"
 blocked-by: null

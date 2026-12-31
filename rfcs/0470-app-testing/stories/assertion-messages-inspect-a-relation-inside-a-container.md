@@ -1,6 +1,6 @@
 ---
 title: "assertion-messages-inspect-a-relation-inside-a-container"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null

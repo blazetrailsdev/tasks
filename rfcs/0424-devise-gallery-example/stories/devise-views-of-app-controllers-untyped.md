@@ -1,6 +1,6 @@
 ---
 title: "devise-views-of-app-controllers-untyped"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T18:59:45Z"
+assignee: "devise-views-of-app-controllers-untyped"
 blocked-by: null
 closed-reason: null
 ---

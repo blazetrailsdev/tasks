@@ -1,7 +1,7 @@
 ---
 title: "flipper: Memory stores ruby-compat's Set for every set gate"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12130
+claim: "2026-12-31T18:29:47Z"
+assignee: "flipper-memory-adapter-one-set-class"
 blocked-by: null
 closed-reason: null
 ---
