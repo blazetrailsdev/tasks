@@ -1,6 +1,6 @@
 ---
 title: "A built-in job macro that the config lists is counted once"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

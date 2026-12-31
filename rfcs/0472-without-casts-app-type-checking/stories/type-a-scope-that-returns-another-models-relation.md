@@ -1,7 +1,7 @@
 ---
 title: "type-a-scope-that-returns-another-models-relation"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T16:29:53Z"
+assignee: "trails-tsc-follows-a-list-through-instances-and-third-files"
 blocked-by: null
 closed-reason: null
 ---

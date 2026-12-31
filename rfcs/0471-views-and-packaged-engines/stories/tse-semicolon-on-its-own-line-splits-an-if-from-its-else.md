@@ -1,6 +1,6 @@
 ---
 title: "tse-semicolon-on-its-own-line-splits-an-if-from-its-else"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

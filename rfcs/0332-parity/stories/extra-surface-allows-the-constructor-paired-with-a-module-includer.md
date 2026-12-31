@@ -1,6 +1,6 @@
 ---
 title: "parity api:extra allows the constructor paired with a module's includer"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0332-parity"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12121
+claim: "2026-12-31T16:07:56Z"
+assignee: "extra-surface-allows-the-constructor-paired-with-a-module-includer"
 blocked-by: null
 closed-reason: null
 ---

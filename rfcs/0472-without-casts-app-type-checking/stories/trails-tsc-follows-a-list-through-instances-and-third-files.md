@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc follows a skip list through instances, mixins and third files"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 500
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T16:29:53Z"
+assignee: "trails-tsc-follows-a-list-through-instances-and-third-files"
 blocked-by: null
 closed-reason: null
 ---

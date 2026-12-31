@@ -1,6 +1,6 @@
 ---
 title: "Read a typeof of a type's own parameter, and leave an unreadable cast of a literal unread"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

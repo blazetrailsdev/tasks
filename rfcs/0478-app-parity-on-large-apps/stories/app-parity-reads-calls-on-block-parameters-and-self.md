@@ -1,6 +1,6 @@
 ---
 title: "Routing calls on a block parameter are counted and self.task is an item"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

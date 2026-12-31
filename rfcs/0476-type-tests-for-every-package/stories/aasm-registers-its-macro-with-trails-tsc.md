@@ -1,6 +1,6 @@
 ---
 title: "aasm registers its macro with trails-tsc"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T16:58:26Z"
+assignee: "aasm-registers-its-macro-with-trails-tsc"
 blocked-by: null
 closed-reason: null
 ---

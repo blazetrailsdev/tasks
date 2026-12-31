@@ -1,6 +1,6 @@
 ---
 title: "type-the-members-of-a-class-declared-in-a-scope"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

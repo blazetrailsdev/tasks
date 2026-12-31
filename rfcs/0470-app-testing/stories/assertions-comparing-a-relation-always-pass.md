@@ -1,6 +1,6 @@
 ---
 title: "assertions-comparing-a-relation-always-pass"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12122
 claim: "2026-12-31T15:59:48Z"
 assignee: "actionview-active-record-unit-registers-its-after-fork-hook"
 blocked-by: null

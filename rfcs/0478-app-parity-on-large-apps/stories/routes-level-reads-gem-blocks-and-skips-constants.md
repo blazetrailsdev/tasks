@@ -1,6 +1,6 @@
 ---
 title: "The routes level reads devise blocks and does not count constants as routes"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

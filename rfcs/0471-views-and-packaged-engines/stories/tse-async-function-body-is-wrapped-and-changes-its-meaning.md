@@ -1,6 +1,6 @@
 ---
 title: "tse-async-function-body-is-wrapped-and-changes-its-meaning"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

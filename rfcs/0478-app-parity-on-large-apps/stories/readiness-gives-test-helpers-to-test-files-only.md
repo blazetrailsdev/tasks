@@ -1,6 +1,6 @@
 ---
 title: "Readiness gives the test helpers to test files only"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
