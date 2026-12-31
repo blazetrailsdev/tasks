@@ -1,6 +1,6 @@
 ---
 title: "infer-the-parameters-of-an-object-with-call"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null

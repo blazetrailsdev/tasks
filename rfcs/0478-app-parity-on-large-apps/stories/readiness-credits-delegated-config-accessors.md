@@ -1,6 +1,6 @@
 ---
 title: "The readiness manifest credits accessors that trails defines with delegate"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness

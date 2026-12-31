@@ -1,6 +1,6 @@
 ---
 title: "A def in an instance_eval block is a singleton method"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

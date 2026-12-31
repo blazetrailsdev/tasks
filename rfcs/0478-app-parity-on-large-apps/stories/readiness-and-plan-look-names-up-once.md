@@ -1,6 +1,6 @@
 ---
 title: "Readiness and plan look each name up once"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: app-tooling

@@ -1,6 +1,6 @@
 ---
 title: "The jobs and other levels can count an app's own macros"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

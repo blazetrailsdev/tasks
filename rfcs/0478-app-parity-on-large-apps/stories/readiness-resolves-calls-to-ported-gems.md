@@ -1,6 +1,6 @@
 ---
 title: "Readiness tells a call to a ported gem from an unknown method"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness

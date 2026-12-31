@@ -1,6 +1,6 @@
 ---
 title: "Sorbet annotations are not read as application code"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness

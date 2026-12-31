@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the Dalli adapter"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
@@ -9,7 +9,7 @@ deps: ["flipper-cache-adapters"]
 deps-rfc: []
 est-loc: 160
 priority: null
-pr: null
+pr: trails#12107
 claim: "2026-12-31T02:59:53Z"
 assignee: "flipper-api-params-and-action"
 blocked-by: null

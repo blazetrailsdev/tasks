@@ -1,7 +1,7 @@
 ---
 title: "scaffold-writes-infinite-defaults"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12106
+claim: "2026-12-31T03:30:01Z"
+assignee: "scaffold-writes-infinite-defaults"
 blocked-by: null
 closed-reason: null
 ---

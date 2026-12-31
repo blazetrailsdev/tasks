@@ -1,6 +1,6 @@
 ---
 title: "ActiveStorage::Attached::One keeps every overload of a method it delegates"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null

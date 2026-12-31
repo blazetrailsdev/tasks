@@ -1,6 +1,6 @@
 ---
 title: "Readiness and plan gems read the files the levels claim, engines included"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness

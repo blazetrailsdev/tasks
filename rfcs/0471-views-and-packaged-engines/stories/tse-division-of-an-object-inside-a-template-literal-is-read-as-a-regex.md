@@ -1,6 +1,6 @@
 ---
 title: "TSE: division of an object inside a template literal is read as a regex"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

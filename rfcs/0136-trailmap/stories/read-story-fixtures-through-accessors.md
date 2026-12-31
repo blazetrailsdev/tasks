@@ -1,6 +1,6 @@
 ---
 title: "Read the stories and rfcs fixture rows through the fixture accessors"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0136-trailmap"
 cluster: null
