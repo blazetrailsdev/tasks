@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: Ed25519 keys in `OpenSSL::PKey`"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-foundations
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12118
+claim: "2026-12-31T15:22:18Z"
+assignee: "ruby-compat-openssl-ed25519-pkey"
 blocked-by: null
 ---
 

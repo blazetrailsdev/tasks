@@ -1,6 +1,6 @@
 ---
 title: "The editor plugin agrees with trails-tsc on attributes assigned from a package"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "`COSE::Key`: OKP and RSA keys"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-core
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12118
+claim: "2026-12-31T15:22:18Z"
+assignee: "webauthn-cose-okp-and-rsa-keys"
 blocked-by: null
 ---
 

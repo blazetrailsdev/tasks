@@ -1,6 +1,6 @@
 ---
 title: "bin/vite dev serves the assets of an engine linked from outside the workspace"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12120
+claim: "2026-12-31T15:29:45Z"
+assignee: "engine-assets-resolve-by-load-path-in-production"
 blocked-by: null
 closed-reason: null
 ---

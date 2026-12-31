@@ -1,6 +1,6 @@
 ---
 title: "TSE: a regex after a case block with nested braces in its value is read as division"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

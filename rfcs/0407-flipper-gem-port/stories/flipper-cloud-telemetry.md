@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the Cloud telemetry"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-cloud
@@ -9,7 +9,7 @@ deps: ["flipper-http-adapter"]
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#12119
 claim: "2026-12-31T14:29:44Z"
 assignee: "flipper-cloud-telemetry"
 blocked-by: null

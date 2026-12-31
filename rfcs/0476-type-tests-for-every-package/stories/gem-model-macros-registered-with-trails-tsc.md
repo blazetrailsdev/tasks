@@ -1,6 +1,6 @@
 ---
 title: "paper-trail and Action Text register their model macros with trails-tsc"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration

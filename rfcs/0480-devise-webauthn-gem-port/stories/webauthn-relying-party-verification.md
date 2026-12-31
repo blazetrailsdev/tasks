@@ -1,6 +1,6 @@
 ---
 title: "`RelyingParty#verify_registration` and `#verify_authentication`"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-core
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 550
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12118
+claim: "2026-12-31T15:22:18Z"
+assignee: "webauthn-relying-party-verification"
 blocked-by: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "TSE: an async value in a block inside a synchronous function renders as a promise"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

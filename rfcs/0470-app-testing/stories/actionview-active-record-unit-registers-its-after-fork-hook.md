@@ -1,6 +1,6 @@
 ---
 title: "actionview's active-record-unit registers its after-fork reconnect hook"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 10
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T15:59:48Z"
+assignee: "actionview-active-record-unit-registers-its-after-fork-hook"
 blocked-by: null
 closed-reason: null
 ---

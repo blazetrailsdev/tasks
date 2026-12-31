@@ -1,6 +1,6 @@
 ---
 title: "`android-key` attestation"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-attestation
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12118
+claim: "2026-12-31T15:22:18Z"
+assignee: "webauthn-android-key-attestation"
 blocked-by: null
 ---
 
