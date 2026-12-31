@@ -54,6 +54,7 @@ packages:
   - actioncable
   - "aasm"
   - "state-machines"
+  - "html-sanitizer"
 clusters:
   - gates
   - package-type-tests
