@@ -1,7 +1,7 @@
 ---
 title: "scaffold writes Sorbet structs and enums as TypeScript"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold
 packages: [app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T12:59:46Z"
+assignee: "app-parity-reads-rake-tasks"
 blocked-by: null
 closed-reason: null
 ---

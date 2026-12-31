@@ -1,7 +1,7 @@
 ---
 title: "paper-trail and Action Text register their model macros with trails-tsc"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
 packages: ["paper-trail", "actiontext", "activerecord-cli"]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T12:29:48Z"
+assignee: "attached-one-keeps-the-overloads-it-delegates"
 blocked-by: null
 closed-reason: null
 ---

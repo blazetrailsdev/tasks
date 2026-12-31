@@ -1,6 +1,6 @@
 ---
 title: "Correct the types the last as never casts in lib hide"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T12:29:48Z"
+assignee: "attached-one-keeps-the-overloads-it-delegates"
 blocked-by: null
 closed-reason: null
 ---

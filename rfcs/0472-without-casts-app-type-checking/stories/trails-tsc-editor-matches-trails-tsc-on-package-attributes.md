@@ -1,6 +1,6 @@
 ---
 title: "The editor plugin agrees with trails-tsc on attributes assigned from a package"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12113
 claim: "2026-12-31T11:59:51Z"
 assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
 blocked-by: null
