@@ -81,3 +81,10 @@ an app-side config file (every app would repeat what the package knows).
 - With type checking on, `examples/twitter-clone/app/models/user.ts` holds no
   Devise interface merge or `declare` line, and the example's tests still use
   `skipConfirmationBang` / `lockAccessBang` with their types.
+- The models of `examples/devise-gallery` hold no Devise interface merge and no
+  `declare static` line (`devise-gallery-type-checks` left the interfaces, and the class
+  members typed from `Devise.Models.*.ClassMethods`, since a class cannot merge statics from
+  an interface). `password: string | null` and similar narrowings an app chooses may stay.
+- The playground's checker (`packages/website/playground/src/host/type-check.ts`,
+  `virtualizeModels`) reads the same registrations, so its editor still shows no problems in
+  the unedited gallery.
