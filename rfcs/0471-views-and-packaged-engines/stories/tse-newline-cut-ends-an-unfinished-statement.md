@@ -1,6 +1,6 @@
 ---
 title: "tse-newline-cut-ends-an-unfinished-statement"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

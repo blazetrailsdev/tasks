@@ -1,6 +1,6 @@
 ---
 title: "The twitter-clone CLI test does not read stale generated views"
-status: in-progress
+status: ready
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: trails#12098
-claim: "2026-12-31T00:29:59Z"
-assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

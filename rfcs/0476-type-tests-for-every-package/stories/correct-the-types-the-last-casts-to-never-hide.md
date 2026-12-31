@@ -1,6 +1,6 @@
 ---
 title: "Correct the types the last as never casts in lib hide"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null

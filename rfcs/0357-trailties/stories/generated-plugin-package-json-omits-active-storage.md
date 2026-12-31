@@ -1,6 +1,6 @@
 ---
 title: "generated-plugin-package-json-omits-active-storage"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0357-trailties"
 cluster: null

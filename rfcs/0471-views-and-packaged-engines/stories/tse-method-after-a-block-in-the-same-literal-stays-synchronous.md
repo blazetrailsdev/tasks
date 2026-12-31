@@ -1,6 +1,6 @@
 ---
 title: "tse-method-after-a-block-in-the-same-literal-stays-synchronous"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

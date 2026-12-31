@@ -1,6 +1,6 @@
 ---
 title: "TSE: a regex after a labelled block inside a block is read as division"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12102
+claim: "2026-12-31T02:18:37Z"
+assignee: "tse-division-of-an-object-inside-a-template-literal-is-read-as-a-regex"
 blocked-by: null
 closed-reason: null
 ---

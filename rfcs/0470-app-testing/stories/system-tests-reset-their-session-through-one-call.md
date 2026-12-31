@@ -1,7 +1,7 @@
 ---
 title: "system-tests-reset-their-session-through-one-call"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []

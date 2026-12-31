@@ -1,7 +1,7 @@
 ---
 title: "parallel-trails-test-reads-a-null-configuration-in-a-generated-app"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []

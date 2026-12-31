@@ -1,6 +1,6 @@
 ---
 title: "plan reads the Rails version without a second Ruby process"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 25
 priority: null
-pr: null
+pr: trails#12103
 claim: "2026-12-31T01:30:42Z"
 assignee: "a-def-in-instance-eval-is-a-singleton-method"
 blocked-by: null

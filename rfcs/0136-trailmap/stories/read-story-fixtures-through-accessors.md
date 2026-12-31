@@ -1,7 +1,7 @@
 ---
 title: "Read the stories and rfcs fixture rows through the fixture accessors"
-status: ready
-updated: 2026-11-19
+status: in-progress
+updated: 2026-12-31
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: ["autorun-test-context-augments-vitest-runner"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#311
+claim: "2026-12-31T02:29:30Z"
+assignee: "read-story-fixtures-through-accessors"
 blocked-by: null
 closed-reason: null
 ---

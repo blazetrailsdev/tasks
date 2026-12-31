@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: sign in with a passkey"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: gallery

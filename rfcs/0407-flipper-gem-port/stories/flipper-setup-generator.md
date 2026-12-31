@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the setup generator"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-app
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 180
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T02:59:53Z"
+assignee: "flipper-api-params-and-action"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "tse-scanner-reads-three-rare-type-and-class-forms"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

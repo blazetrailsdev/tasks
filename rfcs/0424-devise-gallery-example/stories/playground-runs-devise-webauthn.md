@@ -1,6 +1,6 @@
 ---
 title: "Playground: run devise-webauthn in a tab, signature checks and browser script included"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime

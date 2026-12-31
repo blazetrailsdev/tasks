@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc follows a stored skip list through named imports"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

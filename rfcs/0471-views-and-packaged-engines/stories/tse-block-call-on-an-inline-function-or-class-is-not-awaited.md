@@ -1,6 +1,6 @@
 ---
 title: "tse-block-call-on-an-inline-function-or-class-is-not-awaited"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "inertia-app-passes-its-own-eslint"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12105
+claim: "2026-12-31T02:20:00Z"
+assignee: "engine-stylesheets-are-served-by-vite-trails"
 blocked-by: null
 closed-reason: null
 ---

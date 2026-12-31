@@ -1,7 +1,7 @@
 ---
 title: "An empty entry in config/storage.ts for an unused service does not fail the boot"
-status: ready
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["activestorage"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12101
+claim: "2026-12-31T02:00:44Z"
+assignee: "an-empty-storage-entry-fails-the-boot"
 blocked-by: null
 closed-reason: null
 ---

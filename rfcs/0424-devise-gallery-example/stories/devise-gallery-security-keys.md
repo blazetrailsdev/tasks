@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: a security key as the second step at sign-in"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: gallery

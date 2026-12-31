@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Http adapter and client"
-status: in-progress
-updated: 2026-12-30
+status: done
+updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]

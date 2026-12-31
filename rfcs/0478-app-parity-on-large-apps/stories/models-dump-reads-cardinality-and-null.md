@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump reads hasOne and optional from the schema"
-status: claimed
+status: ready
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 70
 priority: null
 pr: null
-claim: "2026-12-31T01:30:42Z"
-assignee: "a-def-in-instance-eval-is-a-singleton-method"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
