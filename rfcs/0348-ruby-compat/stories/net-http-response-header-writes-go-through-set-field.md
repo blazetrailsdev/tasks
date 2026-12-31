@@ -1,13 +1,13 @@
 ---
-title: "net-http-response-header-writes-go-through-set-field"
+title: "Net::HTTPResponse header writes go through set_field, with the CR/LF check"
 status: draft
 updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
-packages: []
+packages: [ruby-compat]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
