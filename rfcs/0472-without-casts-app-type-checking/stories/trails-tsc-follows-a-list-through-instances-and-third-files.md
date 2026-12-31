@@ -18,11 +18,14 @@ closed-reason: null
 
 ## Context
 
-`trails-tsc` and the editor plugin still miss some writes to a model's `skipTimeZoneConversionForAttributes` (`x` below), so the column stays `TimeWithZone` although the list changes at run time (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/attribute_methods/time_zone_conversion.rb:83-88`). Found by probing trails#12098. `main` missed the first two before it too; it caught the third, which trails#12098 loses.
+`trails-tsc` and the editor plugin still miss some writes to a model's `skipTimeZoneConversionForAttributes` (`x` below), so the column stays `TimeWithZone` although the list changes at run time (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/attribute_methods/time_zone_conversion.rb:83-88`). Found by probing trails#12098 and in its reviews. Before that PR, `main` flagged the ones marked (lost), through its broad name matching; it missed the others too.
 
 - A constructor parameter property: `new Svc(Post).run();`, with `constructor(private k: any) {}` and `run() { this.k.x = []; }`.
 - A list one file stores and a third file changes: `keeps(Post.x)` in one file and `keptList().push(1)` in another; also `setReg(Post.x)` in one and `reg.push(1)` in another, `reg` being an exported `let`.
-- A model kept by a static method that a mixin adds: `s.add(Post); s.get().x = [];`, with `class s extends Mix(Object) {}` and `const Mix = (B: any) => class extends B { static add(l: any) { this.k = l; } static get() { return this.k; } }`. A list kept the same way is followed.
+- (lost) A model kept by a static method that a mixin adds: `s.add(Post); s.get().x = [];`, with `class s extends Mix(Object) {}` and `const Mix = (B: any) => class extends B { static add(l: any) { this.k = l; } static get() { return this.k; } }`. A list kept the same way is followed.
+- (lost) A static method called through a local that holds `this`, or by a computed key: `static a(k) { const self = this; self.b(k); }` and `(this as any)[name](k)`, called as `Ds.a(Post)`, where only the subclass `Ds`'s `b` writes the list. `calledStatics` and `usersOfStatic` accept only `this.b`.
+- (lost) A function an async function returns, called in `.then`: `curry(Post.x).then((f: any) => { f().push("a"); })` with `async function curry(l: any) { return () => l; }`. `(await curry(Post.x))()` is followed.
+- A model taken from a module by a parameter or an assignment pattern: `function g({ Post: P }: any) { P.x = []; } g(ms);` and `({ Post: P } = m)`, with `ms` and `m` holding the model file's module.
 
 `nodesFrom`, `reachedBy` and `calledStatics` in `packages/activerecord-cli/lib/type-virtualization/module-links.ts` choose which code of other files the flow reads. They do not follow a constructor's callers or a mixin called in an `extends` clause, and they read callers and callees of the starting file but not other users of the storing file. `flowOver` in `value-flow.ts` follows the values.
 
