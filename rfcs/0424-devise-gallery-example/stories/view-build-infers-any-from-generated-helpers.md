@@ -1,6 +1,6 @@
 ---
 title: "view-build-infers-any-from-generated-helpers"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: null

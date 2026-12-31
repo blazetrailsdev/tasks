@@ -1,6 +1,6 @@
 ---
 title: "Port iterable jobs"
-status: blocked
+status: ready
 updated: 2026-12-31
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-jobs
@@ -13,9 +13,9 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: "2026-12-31T14:59:24Z"
-assignee: "sidekiq-iterable-job"
-blocked-by: "Ported by sidekiq#1; all 28 iterable_test.rb names are present, 26 pass and 2 are permanent CSV skips (RFC 0409 non-goal). One criterion is left: parity api lists Job::Iterable#initialize as missing. Needs sidekiq-bumps-to-the-trails-release-with-trails-12108, which holds the tested change, and through it extra-surface-allows-the-constructor-paired-with-a-module-includer."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

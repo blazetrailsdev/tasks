@@ -1,6 +1,6 @@
 ---
 title: "devise-views-of-app-controllers-untyped"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: null
