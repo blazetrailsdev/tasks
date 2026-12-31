@@ -1,6 +1,6 @@
 ---
 title: "skip-gemspec-plugin-boots-without-a-package-name"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T04:59:45Z"
+assignee: "skip-gemspec-plugin-boots-without-a-package-name"
 blocked-by: null
 closed-reason: null
 ---

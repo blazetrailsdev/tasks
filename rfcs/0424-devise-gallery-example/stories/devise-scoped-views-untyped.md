@@ -1,7 +1,7 @@
 ---
 title: "devise-scoped-views-untyped"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2026-12-31
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12109
+claim: "2026-12-31T04:30:29Z"
+assignee: "devise-group-helpers-untyped"
 blocked-by: null
 closed-reason: null
 ---

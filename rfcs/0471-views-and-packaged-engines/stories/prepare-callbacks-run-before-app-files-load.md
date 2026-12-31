@@ -1,7 +1,7 @@
 ---
 title: "prepare-callbacks-run-before-app-files-load"
 status: blocked
-updated: 2026-12-28
+updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator decision: under the forced eager load (RFC 0286) both acceptance criteria cannot hold. Moving run_prepare_callbacks before the app's files load makes AC1 pass and breaks AC2: toPrepare blocks that read an app constant synchronously (examples/chat and examples/electron-writebook initializers, trailties/active-record.ts, configuration.test.ts) see it undefined. Options: (a) run the blocks first and have blocks load app constants with an awaited rbAutoloadLoad; (b) keep the current order."
+blocked-by: "Operator decision: may config.toPrepare blocks run before the app's files load? Under the forced eager load (RFC 0286) a block that reads an app constant synchronously would then raise NameError, so AC1 and AC2 cannot both hold for such blocks. Options: (a) run the blocks first, as Rails does, and have blocks await the load (rbAutoloadLoad / eagerLoadDir); (b) keep the current order. Corrected 2026-12-30 at trails b5e8d831a2: the chat and electron-writebook initializers and configuration.test.ts do not read an autoloaded constant synchronously (they use ES imports or set a flag). What does rely on loaded app files: the toPrepare blocks in actiontext/lib/engine.ts (scans Base.descendants) and trailties/lib/trailties/active-record.ts (warms the pools that exist by then), plus any app block that looks a constant up. Not trialled."
 closed-reason: null
 ---
 

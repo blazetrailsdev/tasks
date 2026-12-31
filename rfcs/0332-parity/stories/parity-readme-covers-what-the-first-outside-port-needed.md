@@ -1,6 +1,6 @@
 ---
 title: "Correct the parity README's section on setting up a repository"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0332-parity"
 cluster: packages
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#12108
 claim: "2026-12-31T03:09:23Z"
 assignee: "parity-inlined-from-pairs-a-module-that-only-a-module-includes"
 blocked-by: null

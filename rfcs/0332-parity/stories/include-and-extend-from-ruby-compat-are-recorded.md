@@ -1,6 +1,6 @@
 ---
 title: "parity:api records include and extend imported from ruby-compat"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0332-parity"
 cluster: api-compare
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12108
 claim: "2026-12-31T03:09:23Z"
 assignee: "parity-inlined-from-pairs-a-module-that-only-a-module-includes"
 blocked-by: null
