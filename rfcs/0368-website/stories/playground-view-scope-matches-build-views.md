@@ -52,6 +52,6 @@ cross-controller assigns fall back to `any` or to the directory controller.
   resolves them, and still with 0 problems.
 - `playground:smoke` keeps asserting the template's views have no type problems.
 - The unedited bookshelf shows no problems. `app/views/reviews/_review.html.tse` line 2 reads
-  `review.reader.name`, and the checker types `review` as `ReviewsController`'s own
-  `declare review: Review`, not as an element of its `Preloaded<Review, "reader">[]`, so it
-  marks `name` on `AssociationNotLoaded`. `trails build` accepts the view.
+  `review.reader.name`, which the checker marks on `AssociationNotLoaded`. The likely cause,
+  not traced, is that it types `review` as `ReviewsController`'s own
+  `declare review: Review`, not as an element of its `Preloaded<Review, "reader">[]`.
