@@ -3,7 +3,7 @@ rfc: "0407-flipper-gem-port"
 title: "@blazetrails/flipper: port flipper 1.5.1 (feature flags, storage adapters, UI, API and Cloud client)"
 status: active
 created: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-30
 owner: "@deanmarano"
 packages:
   - flipper
@@ -330,6 +330,11 @@ These are for the operator, and must be answered before the RFC goes `active`.
    `client-language: ruby` and the Ruby version to the server, Flipper Cloud
    included. Recommendation: send `typescript` and the Node version, so the
    service is not misled.
+   **Ruled by the operator, 2026-12-30:** send `client-language: typescript`,
+   `client-language-version` as the runtime's version (Node's, or Bun's under
+   Bun), `client-engine` as `node` or `bun`, and `trails=<version>` in place of
+   `rails=<version>` in `client-framework`. This holds for every Flipper
+   server, Flipper Cloud included.
 6. **May crass move ahead of Rails' lockfile?** trails pins crass at 1.0.6
    because Rails 8.1.4.1's lockfile does. Releases since then fix ways to
    smuggle CSS past sanitizers built on it. Recommendation: yes, and consider
@@ -340,3 +345,4 @@ These are for the operator, and must be answered before the RFC goes `active`.
 ## Changelog
 
 - 2026-12-22: initial RFC
+- 2026-12-30: Open question 5 ruled on (the HTTP adapter's `client-*` headers)
