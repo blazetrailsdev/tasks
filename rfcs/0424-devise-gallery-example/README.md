@@ -31,6 +31,8 @@ packages:
   - "trailties"
   - "activerecord-cli"
   - "activestorage"
+  - "devise-webauthn"
+  - "webauthn"
 clusters:
   - letter-opener
   - playground-runtime
