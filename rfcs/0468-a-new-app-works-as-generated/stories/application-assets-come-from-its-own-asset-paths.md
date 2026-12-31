@@ -1,6 +1,6 @@
 ---
 title: "The application's assets come from its own app/assets paths, as an engine's do"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null

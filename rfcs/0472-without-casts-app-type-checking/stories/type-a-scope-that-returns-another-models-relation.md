@@ -1,6 +1,6 @@
 ---
 title: "type-a-scope-that-returns-another-models-relation"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

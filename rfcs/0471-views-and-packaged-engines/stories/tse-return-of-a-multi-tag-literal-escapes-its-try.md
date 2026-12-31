@@ -1,6 +1,6 @@
 ---
 title: "tse-return-of-a-multi-tag-literal-escapes-its-try"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12136
+claim: "2026-12-31T22:51:15Z"
+assignee: "tse-return-of-a-multi-tag-literal-escapes-its-try"
 blocked-by: null
 closed-reason: null
 ---

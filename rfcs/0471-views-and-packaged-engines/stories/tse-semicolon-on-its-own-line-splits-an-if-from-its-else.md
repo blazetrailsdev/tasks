@@ -1,6 +1,6 @@
 ---
 title: "tse-semicolon-on-its-own-line-splits-an-if-from-its-else"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12136
+claim: "2026-12-31T22:21:57Z"
+assignee: "tse-async-function-body-is-wrapped-and-changes-its-meaning"
 blocked-by: null
 closed-reason: null
 ---

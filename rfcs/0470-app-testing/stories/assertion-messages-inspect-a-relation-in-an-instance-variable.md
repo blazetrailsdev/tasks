@@ -1,6 +1,6 @@
 ---
 title: "assertion-messages-inspect-a-relation-in-an-instance-variable"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12135
+claim: "2026-12-31T22:10:14Z"
+assignee: "assertion-messages-inspect-a-relation-in-an-instance-variable"
 blocked-by: null
 closed-reason: null
 ---

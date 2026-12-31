@@ -1,6 +1,6 @@
 ---
 title: "Count a held require as a load of a concern"
-status: ready
+status: claimed
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 30
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T22:51:36Z"
+assignee: "count-a-held-require-as-a-load-of-a-concern"
 blocked-by: null
 closed-reason: null
 ---
