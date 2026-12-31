@@ -1,6 +1,6 @@
 ---
 title: "ActiveStorage::Attached::One keeps every overload of a method it delegates"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12115
 claim: "2026-12-31T12:29:48Z"
 assignee: "attached-one-keeps-the-overloads-it-delegates"
 blocked-by: null

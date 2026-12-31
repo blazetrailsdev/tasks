@@ -1,6 +1,6 @@
 ---
 title: "The parallelize skip reason names its port"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null

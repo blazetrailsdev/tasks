@@ -1,6 +1,6 @@
 ---
 title: "Readiness knows the columns of a structure.sql app"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness
@@ -9,7 +9,7 @@ deps: [app-migration-schema-structure-sql]
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12114
 claim: "2026-12-31T12:59:46Z"
 assignee: "app-parity-reads-rake-tasks"
 blocked-by: null

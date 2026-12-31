@@ -1,6 +1,6 @@
 ---
 title: "Rake tasks are items of the other level"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction
@@ -9,7 +9,7 @@ deps: [app-parity-names-what-it-does-not-read, readiness-reads-configured-paths-
 deps-rfc: []
 est-loc: 110
 priority: null
-pr: null
+pr: trails#12114
 claim: "2026-12-31T12:59:46Z"
 assignee: "app-parity-reads-rake-tasks"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "paper-trail and Action Text register their model macros with trails-tsc"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: type-checker-integration
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12115
 claim: "2026-12-31T12:29:48Z"
 assignee: "attached-one-keeps-the-overloads-it-delegates"
 blocked-by: null

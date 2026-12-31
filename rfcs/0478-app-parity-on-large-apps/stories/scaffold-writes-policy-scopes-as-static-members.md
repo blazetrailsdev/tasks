@@ -1,6 +1,6 @@
 ---
 title: "scaffold writes a nested class that its owner's subclasses override as a static member"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold
@@ -9,7 +9,7 @@ deps: [parity-scores-classes-held-in-static-members, app-parity-fixture-with-lar
 deps-rfc: []
 est-loc: 110
 priority: null
-pr: null
+pr: trails#12114
 claim: "2026-12-31T12:59:46Z"
 assignee: "app-parity-reads-rake-tasks"
 blocked-by: null
