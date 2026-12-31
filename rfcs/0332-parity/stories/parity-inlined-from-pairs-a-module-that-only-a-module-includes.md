@@ -1,6 +1,6 @@
 ---
 title: "@inlinedFrom pairs a module's initialize when its only Ruby includer is a module"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0332-parity"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "scaffold-writes-infinite-defaults"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0394-rails-app-migration-parity"
 cluster: null

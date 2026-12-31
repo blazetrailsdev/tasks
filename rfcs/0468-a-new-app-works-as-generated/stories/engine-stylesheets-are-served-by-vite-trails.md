@@ -1,6 +1,6 @@
 ---
 title: "engine-stylesheets-are-served-by-vite-trails"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0468-a-new-app-works-as-generated"
 cluster: null

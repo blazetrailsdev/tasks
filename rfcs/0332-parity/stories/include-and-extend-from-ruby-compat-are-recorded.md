@@ -1,6 +1,6 @@
 ---
 title: "parity:api records include and extend imported from ruby-compat"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0332-parity"
 cluster: api-compare
