@@ -52,6 +52,7 @@ packages:
   - inertia
   - i18n
   - actioncable
+  - "aasm"
 clusters:
   - gates
   - package-type-tests
