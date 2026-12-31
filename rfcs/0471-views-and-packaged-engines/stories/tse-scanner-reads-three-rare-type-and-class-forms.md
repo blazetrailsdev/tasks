@@ -35,3 +35,7 @@ Rails emits a tag's code as written: `vendor/rails/v8.1.4.1/actionview/lib/actio
 
 - Each form above renders as it did before trails#12073, with a test in
   `packages/tse-compiler/test/emit-js.trails.test.ts`.
+- The second form is dropped, because its premise is false: `if (xs.length < 2 | xs.length >\n 2)` is not valid TypeScript, in a block
+  or outside one. TypeScript, esbuild and Node's type stripping read `<2 | xs.length>` before a line break as type arguments, and
+  it did not render before trails#12073 either. What renders is the comparison with an operand that cannot be a type:
+  `if (xs.length < 2 | id(3) >\n 2)`.
