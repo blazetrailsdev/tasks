@@ -31,6 +31,8 @@ closed-reason: null
 - A class held in a local: `const K = W; K.f(Post)`.
 - An imported function exported again as a const: `import f from "./d.js"; export const q = f;`.
 - A function in an exported `namespace`.
+- A module's models taken by iteration: `import * as ms from "../app/models/post.js"; for (const k of Object.values(ms) as any[]) k.x = [];`.
+- Another file's function that writes the list by an assignment pattern: `export function f(k: any) { ({ v: k.x } = { v: [] } as any); }`, called as `f(Post)`.
 - A model taken from a module by a parameter or an assignment pattern: `function g({ Post: P }: any) { P.x = []; } g(ms);` and `({ Post: P } = m)`, with `ms` and `m` holding the model file's module.
 
 `nodesFrom`, `reachedBy` and `calledStatics` in `packages/activerecord-cli/lib/type-virtualization/module-links.ts` choose which code of other files the flow reads. They do not follow a constructor's callers or a mixin called in an `extends` clause, and they read callers and callees of the starting file but not other users of the storing file. `flowOver` in `value-flow.ts` follows the values.
