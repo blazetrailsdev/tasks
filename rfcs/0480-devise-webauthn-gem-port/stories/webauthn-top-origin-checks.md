@@ -1,6 +1,6 @@
 ---
 title: "Cross-origin frames: `verify_cross_origin` and `allowed_top_origins`"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-core

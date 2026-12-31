@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the Memory and Adapter specs"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: flipper-core

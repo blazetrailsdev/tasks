@@ -1,6 +1,6 @@
 ---
 title: "`AuthenticatorData`, `AttestedCredentialData` and the fake that builds them"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-core

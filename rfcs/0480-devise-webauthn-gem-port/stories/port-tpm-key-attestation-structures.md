@@ -1,6 +1,6 @@
 ---
 title: "Port `tpm-key_attestation` 0.14.3: TPM structures"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-attestation

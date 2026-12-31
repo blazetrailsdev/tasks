@@ -1,6 +1,6 @@
 ---
 title: "Solid Queue deletes its pidfile when the process exits"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle

@@ -1,6 +1,6 @@
 ---
 title: "flipper: Memory stores ruby-compat's Set for every set gate"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: null

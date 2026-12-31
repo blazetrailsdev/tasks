@@ -1,6 +1,6 @@
 ---
 title: "scaffold imports every constant that trails or a ported gem has"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

@@ -1,6 +1,6 @@
 ---
 title: "Correct the types the as never casts with many callers hide"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null

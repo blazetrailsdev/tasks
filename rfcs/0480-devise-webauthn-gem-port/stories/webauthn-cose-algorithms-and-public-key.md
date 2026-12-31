@@ -1,6 +1,6 @@
 ---
 title: "COSE algorithms and `PublicKey`"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-core

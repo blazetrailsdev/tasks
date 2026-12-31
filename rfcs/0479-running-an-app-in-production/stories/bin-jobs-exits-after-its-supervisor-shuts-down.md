@@ -1,6 +1,6 @@
 ---
 title: "bin/jobs exits once its supervisor has shut down, with a database connection open"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle

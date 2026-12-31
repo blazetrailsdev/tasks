@@ -1,6 +1,6 @@
 ---
 title: "Bump sidekiq to the first trails release that contains trails#12108"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
@@ -9,9 +9,9 @@ deps: ["extra-surface-allows-the-constructor-paired-with-a-module-includer"]
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#22
+claim: "2026-12-31T19:29:24Z"
+assignee: "sidekiq-bumps-to-the-trails-release-with-trails-12108"
 blocked-by: null
 closed-reason: null
 ---

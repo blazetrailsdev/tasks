@@ -1,6 +1,6 @@
 ---
 title: "`packed` attestation, and certificate chains per relying party"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-attestation

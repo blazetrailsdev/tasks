@@ -1,6 +1,6 @@
 ---
 title: "schema-dump-writes-json-default-as-typescript"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0296-activerecord"
 cluster: null

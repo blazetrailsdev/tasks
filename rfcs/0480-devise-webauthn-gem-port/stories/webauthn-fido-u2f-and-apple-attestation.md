@@ -1,6 +1,6 @@
 ---
 title: "`fido-u2f` and `apple` attestation, and `U2fMigrator`"
-status: in-progress
+status: done
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-attestation
