@@ -53,6 +53,7 @@ packages:
   - i18n
   - actioncable
   - "aasm"
+  - "state-machines"
 clusters:
   - gates
   - package-type-tests
