@@ -1,6 +1,6 @@
 ---
 title: "Active Storage, Action Text, Action Mailbox and lexxy have type tests"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
@@ -9,7 +9,7 @@ deps: ["type-tests-with-a-model-run-under-trails-tsc"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#12100
 claim: "2026-12-31T01:00:02Z"
 assignee: "callback-objects-and-listeners-type-their-parameters"
 blocked-by: null

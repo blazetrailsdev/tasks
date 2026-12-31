@@ -1,7 +1,7 @@
 ---
 title: "Sorbet annotations are not read as application code"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness
 packages: [app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 130
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T01:30:42Z"
+assignee: "a-def-in-instance-eval-is-a-singleton-method"
 blocked-by: null
 closed-reason: null
 ---

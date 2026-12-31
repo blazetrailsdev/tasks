@@ -1,6 +1,6 @@
 ---
 title: "The example apps call parallelize in their global setup"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12089
+claim: "2026-12-31T01:00:52Z"
+assignee: "example-apps-call-parallelize-in-global-setup"
 blocked-by: null
 closed-reason: null
 ---

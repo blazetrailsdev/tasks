@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc follows a model reached through a module held in an any local"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#12098
 claim: "2026-12-31T00:29:59Z"
 assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "Port `cbor` 0.6.2.2: IO and streaming"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-foundations
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12099
+claim: "2026-12-31T01:16:11Z"
+assignee: "cbor-buffer-io-and-streaming"
 blocked-by: null
 ---
 

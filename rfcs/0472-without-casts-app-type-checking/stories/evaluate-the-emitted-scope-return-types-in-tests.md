@@ -1,6 +1,6 @@
 ---
 title: "Evaluate the emitted scope return types in tests"
-status: claimed
+status: ready
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: "2026-12-31T00:29:59Z"
-assignee: "an-included-hooks-skip-list-leaves-unrelated-models-exact"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

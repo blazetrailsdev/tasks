@@ -1,6 +1,6 @@
 ---
 title: "Correct the types the remaining as never casts in lib hide"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
+pr: trails#12100
 claim: "2026-12-31T01:00:02Z"
 assignee: "callback-objects-and-listeners-type-their-parameters"
 blocked-by: null
