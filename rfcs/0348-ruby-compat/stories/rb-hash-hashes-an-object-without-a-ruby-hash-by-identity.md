@@ -32,7 +32,9 @@ be narrowed there: ruby-compat's `Range` has `equals`, no `hash` and the default
 Classes that define `==` and no `hash` in Rails, and fall in this arm:
 `MacroReflection` (`activerecord/lib/active_record/reflection.rb`), `FromClause`
 (`relation/from_clause.rb`), `AttributeSet`
-(`activemodel/lib/active_model/attribute_set.rb`).
+(`activemodel/lib/active_model/attribute_set.rb`), and Flipper's `Type`
+(`vendor/flipper/v1.5.1/lib/flipper/type.rb`, `eql?` and `==`), so a `Set` of two
+equal `Types::Group`s holds one member here and two in Ruby (trails#12130).
 
 ## Acceptance criteria
 
