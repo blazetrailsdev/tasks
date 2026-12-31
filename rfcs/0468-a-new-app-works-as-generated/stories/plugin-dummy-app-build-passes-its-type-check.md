@@ -34,7 +34,13 @@ which `PluginBuilder#testDummyClean` removes (TS2882).
 The views are compiled before the failure, so the server still renders; `bin/trails build --no-check` exits 0, which
 is what the plugin section of `scripts/generated-app-smoke.sh` runs.
 
+The build also writes `test/dummy/dist/`, which the plugin neither ignores in git
+(`packages/trailties/lib/generators/trails/plugin/templates/gitignore.tt`) nor in ESLint: `eslint.config.js.tt`
+ignores `dist/` at the plugin's root only, so `bin/eslint .` then reports `no-undef` errors in
+`test/dummy/dist/config/*.js`.
+
 ## Acceptance criteria
 
 - [ ] `bin/trails build` in the dummy application of a fresh `--mountable` and `--full` plugin exits 0.
 - [ ] The plugin section of `scripts/generated-app-smoke.sh` runs `bin/trails build` without `--no-check`.
+- [ ] After that build, `git status` lists no `test/dummy/dist/` file and `bin/eslint .` in the plugin passes.
