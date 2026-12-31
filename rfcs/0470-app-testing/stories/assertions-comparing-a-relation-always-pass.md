@@ -1,6 +1,6 @@
 ---
 title: "assertions-comparing-a-relation-always-pass"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null

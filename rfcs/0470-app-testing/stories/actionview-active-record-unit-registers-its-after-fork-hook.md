@@ -1,6 +1,6 @@
 ---
 title: "actionview's active-record-unit registers its after-fork reconnect hook"
-status: draft
+status: ready
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
