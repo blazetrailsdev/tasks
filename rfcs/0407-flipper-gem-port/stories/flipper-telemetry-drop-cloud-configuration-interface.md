@@ -5,7 +5,8 @@ updated: 2026-12-31
 rfc: "0407-flipper-gem-port"
 cluster: null
 packages: []
-deps: []
+deps:
+  - flipper-cloud-configuration
 deps-rfc: []
 est-loc: 40
 priority: null
