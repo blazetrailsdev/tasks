@@ -33,7 +33,10 @@ learns route helpers from the running app through the `booted` message.
 - [ ] `package.json` has no `--no-check`, and a `typecheck` script, so
       `pnpm examples:typecheck` covers the app.
 - [ ] No model or controller has a hand-written `declare` for a member that Devise or a
-      plugin adds.
+      plugin adds, except a class member typed as `declare static x:
+    Devise.Models.M.ClassMethods["x"]`: a class cannot merge statics from an interface.
+      `model-type-plugin-registers-gem-class-macros` removes those (narrowed while
+      implementing, trails#12097).
 - [ ] The playground's editor shows no problems in the unedited app, and the smoke test
       asserts it.
 - [ ] The editor still marks a misspelled Devise helper as a problem.
