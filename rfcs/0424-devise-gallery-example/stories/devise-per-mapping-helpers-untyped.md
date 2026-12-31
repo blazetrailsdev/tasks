@@ -1,6 +1,6 @@
 ---
 title: "devise-per-mapping-helpers-untyped"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null

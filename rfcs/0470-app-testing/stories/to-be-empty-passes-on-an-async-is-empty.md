@@ -1,6 +1,6 @@
 ---
 title: "toBeEmpty passes on any relation, because isEmpty answers a promise"
-status: ready
+status: in-progress
 updated: 2026-12-30
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12094
+claim: "2026-12-30T23:48:32Z"
+assignee: "to-be-empty-passes-on-an-async-is-empty"
 blocked-by: null
 closed-reason: null
 ---

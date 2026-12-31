@@ -1,6 +1,6 @@
 ---
 title: "devise-install-readme-flash-snippet-needs-await"
-status: in-progress
+status: done
 updated: 2026-12-30
 rfc: "0424-devise-gallery-example"
 cluster: null
