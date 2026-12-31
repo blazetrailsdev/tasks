@@ -1,6 +1,6 @@
 ---
 title: "TSE: a regex after a case block with nested braces in its value is read as division"
-status: ready
+status: in-progress
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12112
+claim: "2026-12-31T11:29:45Z"
+assignee: "tse-async-value-in-a-block-inside-a-synchronous-function-renders-as-a-promise"
 blocked-by: null
 closed-reason: null
 ---

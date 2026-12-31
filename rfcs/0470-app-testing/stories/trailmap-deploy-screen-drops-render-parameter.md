@@ -1,6 +1,6 @@
 ---
 title: "trailmap-deploy-screen-drops-render-parameter"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trailmap#312
 claim: "2026-12-31T10:59:50Z"
 assignee: "assertion-messages-await-an-async-inspect"
 blocked-by: null
