@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types the association auditTrail adds"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -9,7 +9,7 @@ deps: ["state-machines-registers-its-macro-with-trails-tsc"]
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#12153
 claim: "2027-01-01T03:51:35Z"
 assignee: "state-machines-audit-trail-types-its-association"
 blocked-by: null

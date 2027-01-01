@@ -1,7 +1,7 @@
 ---
 title: "sqlite3: changes and total_changes answer without preparing SQL, so a locked database cannot fail them"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["sqlite3"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T04:52:01Z"
+assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null
 closed-reason: null
 ---

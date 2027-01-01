@@ -1,7 +1,7 @@
 ---
 title: "Logger rotates its log file"
-status: ready
-updated: 2026-12-18
+status: claimed
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T04:52:01Z"
+assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null
 closed-reason: null
 ---

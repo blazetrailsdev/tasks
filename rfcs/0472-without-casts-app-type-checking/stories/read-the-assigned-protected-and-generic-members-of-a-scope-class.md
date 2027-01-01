@@ -1,6 +1,6 @@
 ---
 title: "read-the-assigned-protected-and-generic-members-of-a-scope-class"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12155
 claim: "2027-01-01T03:21:55Z"
 assignee: "an-app-declares-the-types-of-its-own-config-settings"
 blocked-by: null

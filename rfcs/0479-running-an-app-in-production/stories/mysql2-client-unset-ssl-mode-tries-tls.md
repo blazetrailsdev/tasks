@@ -1,6 +1,6 @@
 ---
 title: "mysql2-client-unset-ssl-mode-tries-tls"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T04:52:01Z"
+assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null
 closed-reason: null
 ---

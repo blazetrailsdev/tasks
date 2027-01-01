@@ -1,6 +1,6 @@
 ---
 title: "structure-sql-range-defaults-compare-with-schema-ts"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12154
+claim: "2027-01-01T04:22:13Z"
+assignee: "large-app-fixture-links-packages-before-it-scaffolds"
 blocked-by: null
 closed-reason: null
 ---
