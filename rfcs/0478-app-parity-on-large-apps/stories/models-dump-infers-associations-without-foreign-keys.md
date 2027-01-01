@@ -23,9 +23,10 @@ Many Rails apps have few foreign keys in the database: an association needs none
 nothing, although there is an `authors` table. In such an app the dump can miss about half
 of the `belongsTo` associations that the names of the columns give away.
 
-A guess can be wrong, so it has to be visible. The operator ruled on 2027-01-01 that
+A guess can be wrong, so the header counts the guesses. The operator ruled on 2027-01-01 that
 inference is the default and not a flag: `--infer`, which
-`models-dump-reads-join-tables-and-polymorphic-pairs` added, is removed.
+`models-dump-reads-join-tables-and-polymorphic-pairs` added, is removed. The operator also ruled that
+an inferred line carries no marker comment.
 
 ## Acceptance criteria
 
@@ -36,8 +37,8 @@ inference is the default and not a flag: `--infer`, which
 - [ ] An `x_id` that is part of a polymorphic pair is not inferred from, even when its
       name gives a table: `comments.subject_id` with a `subjects` table gives only the
       polymorphic `belongsTo`. Neither is a column of an inferred join table.
-- [ ] Each inferred line is marked as in that story, and the header counts them apart
-      from the associations of foreign keys.
+- [ ] The header counts the inferred associations apart from those of foreign keys. The
+      lines themselves carry no marker.
 - [ ] The `--infer` flag is gone. The polymorphic pairs and join tables it gated are
       written by default.
 - [ ] `x_id` columns that name no table are never guessed.
