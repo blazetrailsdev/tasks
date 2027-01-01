@@ -1,7 +1,7 @@
 ---
 rfc: "0480-devise-webauthn-gem-port"
 title: "@blazetrails/webauthn and @blazetrails/devise-webauthn: port webauthn 3.5.2, cbor 0.6.2.2 and devise-webauthn 0.6.0"
-status: draft
+status: active
 created: 2026-12-30
 updated: 2027-01-01
 owner: "@deanmarano"
