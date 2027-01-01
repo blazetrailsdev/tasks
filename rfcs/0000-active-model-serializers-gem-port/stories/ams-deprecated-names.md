@@ -47,5 +47,6 @@ definitions.
 
 ## Acceptance criteria
 
+- [ ] `test_deprecation`, which `ams-attributes` left for this story, is added to `serializable_resource_test.rb`.
 - [ ] Each warning names the replacement and the file and line of the caller, as upstream.
 - [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

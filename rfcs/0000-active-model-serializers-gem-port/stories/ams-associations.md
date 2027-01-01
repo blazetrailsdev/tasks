@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-collections"]
 deps-rfc: []
-est-loc: 1060
+est-loc: 1150
 priority: null
 pr: null
 claim: null
@@ -54,6 +54,7 @@ definitions.
 - `associations_test.rb` (452 lines, 21 tests)
 - `association_macros_test.rb` (28 lines, 3 tests)
 - `serializer_for_with_namespace_test.rb` (74 lines, 5 tests)
+- `serialization_test.rb` (48 lines, 5 tests)
 
 `vendor/active_model_serializers/v0.10.16/test/adapter/json/`:
 
@@ -61,9 +62,13 @@ definitions.
 - `has_many_test.rb` (49 lines, 2 tests)
 - `fields_test.rb` (55 lines, 2 tests)
 
+`vendor/active_model_serializers/v0.10.16/test/adapter/`:
+
+- `json_test.rb` (41 lines, 2 tests)
+
 ## Acceptance criteria
 
-- [ ] The cases that `ams-attributes` and `ams-collections` left for this story are added.
+- [ ] The two tests and the `has_many` line that `ams-collections` left for this story are added, and the association lines of `poro.rb`.
 - [ ] Trails-only: two renders of one serializer class at the same time, each with a slow association block, get their own objects and scopes.
 - [ ] Trails-only: a `belongsTo` on a record whose association is a promise serializes the record, and a missing one is `null`.
 - [ ] An association's object is read once per render.

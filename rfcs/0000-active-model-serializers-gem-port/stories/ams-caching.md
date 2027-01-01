@@ -31,12 +31,22 @@ their keys in one `read_multi`.
 - `perform_caching` is memoized in a class variable, shared by all serializers.
 - Values are awaited before they are written.
 
+The `cache` lines of `poro.rb` are added here.
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
 `vendor/active_model_serializers/v0.10.16/lib/active_model/serializer/concerns/`:
 
 - `caching.rb` (193 lines)
+
+`vendor/active_model_serializers/v0.10.16/lib/active_model/`:
+
+- `serializer.rb` (the cached branches of `attributes_hash`, about 4 lines)
+
+`vendor/active_model_serializers/v0.10.16/lib/active_model/serializer/`:
+
+- `collection_serializer.rb` (the `cache_read_multi` call, about 1 lines)
 
 ## Acceptance criteria
 

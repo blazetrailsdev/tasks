@@ -5,9 +5,9 @@ updated: 2027-01-01
 rfc: "0000-active-model-serializers-gem-port"
 cluster: json-api
 packages: ["active-model-serializers"]
-deps: ["ams-associations", "ams-rendering-events", "ams-caching"]
+deps: ["ams-json-adapter-options", "ams-caching"]
 deps-rfc: []
-est-loc: 1070
+est-loc: 1040
 priority: null
 pr: null
 claim: null
@@ -32,6 +32,10 @@ The adapter that writes [JSON:API](https://jsonapi.org) documents: `data`, `incl
 Some of these tests and later ones read the app's routes. Until `ams-railtie` lands, test support
 builds a route set and sets `SerializationContext.urlHelpers` and `defaultUrlOptions` by hand.
 
+`json_api.rb` is ported here without two branches, since an import of a file that does not exist yet
+does not compile: `failure_document`, which calls `Error`, goes to `ams-json-api-errors`, and the body
+of `pagination_links_for`, which builds `PaginationLinks`, to `ams-json-api-pagination`.
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
@@ -51,10 +55,6 @@ definitions.
 
 - `link.rb` (7 lines)
 
-`vendor/active_model_serializers/v0.10.16/lib/active_model_serializers/`:
-
-- `serialization_context.rb` (35 lines)
-
 `vendor/active_model_serializers/v0.10.16/lib/active_model/`:
 
 - `serializer.rb` (`link`, `meta` and `type`, about 20 lines)
@@ -70,6 +70,6 @@ definitions.
 
 ## Acceptance criteria
 
-- [ ] The cases that `ams-attributes`, `ams-associations` and `ams-json-adapter-options` left for this story are added.
+- [ ] The `json_api` cases that `ams-associations` and `ams-json-adapter-options` left for this story are added.
 - [ ] Two resources with the same `id` and `type` appear once.
 - [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

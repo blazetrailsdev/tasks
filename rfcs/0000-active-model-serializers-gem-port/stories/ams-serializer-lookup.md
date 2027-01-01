@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-model-and-lint"]
 deps-rfc: []
-est-loc: 640
+est-loc: 650
 priority: null
 pr: null
 claim: null
@@ -33,11 +33,13 @@ the superclass is tried. Adapters are found by name as well.
   (docs/porting/class-model.md). In Ruby, an attribute added to the parent after the subclass is
   defined never reaches the subclass, while a parent's later `config` change does. Here such an
   attribute does reach a subclass that has written nothing yet. The README says so.
+- `Adapter::Base.inherited` registers every adapter. JS has no such hook, so each adapter of the gem
+  registers itself in its own file, and an app calls `register` for its own. The README says so.
 - An adapter name is normalized by `underscore`, so `"jsonApi"` and `"json_api"` both work.
 
 `poro.rb` is the fixture file of nearly every test. Its models land here, with the attribute lines of
-its serializers left for `ams-attributes`, the association lines for `ams-associations` and the
-`cache` lines for `ams-caching`. `CollectionSerializerTest` in `serializer_for_test.rb` waits for
+its serializers left for `ams-attributes`, `PaginatedSerializer` for `ams-collections`, the
+association lines for `ams-associations` and the `cache` lines for `ams-caching`. `CollectionSerializerTest` in `serializer_for_test.rb` waits for
 `ams-collections`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
@@ -72,6 +74,10 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/adapter/`:
 
 - `null_test.rb` (18 lines, 2 tests)
+
+`vendor/active_model_serializers/v0.10.16/test/`:
+
+- `poro_test.rb` (7 lines)
 
 ## Acceptance criteria
 

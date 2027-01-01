@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-package-setup"]
 deps-rfc: []
-est-loc: 340
+est-loc: 330
 priority: null
 pr: null
 claim: null
@@ -47,7 +47,6 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/`:
 
 - `lint_test.rb` (36 lines)
-- `poro_test.rb` (7 lines)
 
 ## Acceptance criteria
 

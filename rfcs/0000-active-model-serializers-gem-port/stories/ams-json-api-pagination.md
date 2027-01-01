@@ -7,7 +7,7 @@ cluster: json-api
 packages: ["active-model-serializers"]
 deps: ["ams-json-api-documents"]
 deps-rfc: []
-est-loc: 320
+est-loc: 330
 priority: null
 pr: null
 claim: null
@@ -36,8 +36,13 @@ definitions.
 
 - `pagination_links_test.rb` (193 lines, 12 tests)
 
+`vendor/active_model_serializers/v0.10.16/lib/active_model_serializers/adapter/`:
+
+- `json_api.rb` (`pagination_links_for`, about 3 lines)
+
 ## Acceptance criteria
 
+- [ ] `pagination_links_for` in `json_api.rb`, which `ams-json-api-documents` left out, is ported.
 - [ ] The links of a kaminari relation are right when its count needs a query.
 - [ ] `requestUrl` and the query parameters come from the serialization context, and a missing context raises `MissingSerializationContextError` with the upstream message.
 - [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

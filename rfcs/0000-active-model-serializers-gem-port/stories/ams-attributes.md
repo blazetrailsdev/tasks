@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-serializer-lookup"]
 deps-rfc: []
-est-loc: 920
+est-loc: 870
 priority: null
 pr: null
 claim: null
@@ -31,9 +31,16 @@ A serializer with attributes and no associations, end to end, through the `attri
 - `throw :no_serializer` runs across awaits. `kernelCatch` in ruby-compat supports that.
 - `transform_key_casing!` changes the hash in place.
 
-Left for later stories (RFC § 9): the `has_many` cases of `json_test.rb` and
-`serialization_test.rb` go to `ams-associations`; the error cases of `serializable_resource_test.rb`
-go to `ams-collections` and its `json_api` cases to `ams-json-api-documents`.
+Left for later stories (RFC § 9):
+
+- In `serializable_resource_test.rb`, the two tests of `SerializableResourceErrorsTest` go to
+  `ams-json-api-errors`, and `test_deprecation` to `ams-deprecated-names`.
+- In `serializable_resource.rb`, `include Logging` and the three `notify` lines go to
+  `ams-rendering-events`.
+- In `serializer.rb`, the two cached branches of `attributes_hash` go to `ams-caching`.
+
+`SerializationContext` is here because both the controller module and the JSON:API adapter build on
+it, and neither depends on the other. Its tests boot an app, so they come in `ams-railtie`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -47,6 +54,7 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/lib/active_model_serializers/`:
 
 - `serializable_resource.rb` (59 lines)
+- `serialization_context.rb` (35 lines)
 
 `vendor/active_model_serializers/v0.10.16/lib/active_model_serializers/adapter/`:
 
@@ -69,7 +77,6 @@ definitions.
 - `options_test.rb` (27 lines, 2 tests)
 - `root_test.rb` (18 lines, 2 tests)
 - `read_attribute_for_serialization_test.rb` (68 lines, 4 tests)
-- `serialization_test.rb` (48 lines, 5 tests)
 
 `vendor/active_model_serializers/v0.10.16/test/`:
 
@@ -78,10 +85,10 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/adapter/`:
 
 - `attributes_test.rb` (33 lines, 2 tests)
-- `json_test.rb` (41 lines, 2 tests)
 
 ## Acceptance criteria
 
+- [ ] Trails-only: `SerializationContext` takes its URL, without the query string, and its query parameters from a request.
 - [ ] Trails-only: an `if:` whose function answers a promise of `false` leaves the attribute out, and `unless:` the reverse.
 - [ ] Trails-only: attributes are computed one at a time, in order, and an async method's value is awaited before it reaches the hash.
 - [ ] A serializer's `object` is typed: `Serializer<Post>`.

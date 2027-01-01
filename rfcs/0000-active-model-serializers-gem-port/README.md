@@ -37,8 +37,8 @@ An app writes one class per model that lists what goes in its JSON, and `render(
 uses it. It supports plain JSON, [JSON:API](https://jsonapi.org) documents, and caching. The two
 small gems it depends on, `case_transform` and `jsonapi-renderer`, become packages of their own.
 
-The port is 36 stories, about 15,990 estimated lines, four fifths of it tests. The first useful
-result, a controller whose `render json:` uses serializers, takes 15 of them, about 6,260 lines.
+The port is 36 stories, about 16,020 estimated lines, four fifths of it tests. The first useful
+result, a controller whose `render json:` uses serializers, takes 15 of them, about 6,300 lines.
 
 **Serializing becomes async**, because in trails an association, a cache read and the current user
 are all promises. That is the one large difference from the gem (§ 3).
@@ -178,23 +178,27 @@ JSON:API links work with `@blazetrails/kaminari`, which has the methods AMS look
 work with `@blazetrails/pagy`, in Ruby or here. trails has no `will_paginate`, so its tests run
 against a small stand-in.
 
-### 9. Tests that span stories
+### 9. Files that span stories
 
-**Each story's tests pass with only its dependencies merged.** Most upstream test files use nearly
-the whole gem, so some of their cases land later than the rest of the file:
+**Each story compiles, and its tests pass, with only its dependencies merged.** Most upstream test
+files use nearly the whole gem, so some of their cases land later than the rest of the file:
 
-| Cases that need                       | Land in                    |
-| ------------------------------------- | -------------------------- |
-| associations, in the core files       | `ams-associations`         |
-| the error serializers                 | `ams-collections`          |
-| real records (`ARModels`)             | `ams-active-record-models` |
-| the JSON:API adapter, no controller   | `ams-json-api-documents`   |
-| the JSON:API adapter, in a controller | `ams-controller-json-api`  |
+| Cases that need                                | Land in                    |
+| ---------------------------------------------- | -------------------------- |
+| associations                                   | `ams-associations`         |
+| real records (`ARModels`)                      | `ams-active-record-models` |
+| the JSON:API adapter, no controller            | `ams-json-api-documents`   |
+| the JSON:API adapter and the error serializers | `ams-json-api-errors`      |
+| the JSON:API adapter, in a controller          | `ams-controller-json-api`  |
+| a deprecated name                              | `ams-deprecated-names`     |
 
-Each story that leaves cases, and each that receives them, says so. Files that test only
-later code are listed whole in the later story: adapter lookup in `ams-adapter-lookup-specs`, and
-everything that boots an app in `ams-railtie`. This split comes from searching each test file for
-what it uses, so a worker may still find a case to move.
+Library code follows the same rule. Ruby's `autoload` lets a file name a class that is not written
+yet, but a TypeScript import of a missing file does not compile. So a branch that needs a later
+story's class is left out, and the later story lists it under "Upstream files".
+
+Each story that leaves something, and each that receives it, says so. Files that test only later
+code are listed whole in the later story: adapter lookup in `ams-adapter-lookup-specs`, and
+everything that boots an app in `ams-railtie`.
 
 ## Non-goals
 
@@ -238,7 +242,7 @@ answered no, the schema assertions need a story of their own, and one for the ge
 
 The first useful result named in the Summary is `ams-controller-rendering` and everything it
 depends on. It does not need phase 5. An app that installs the package with no setup of its own
-needs `ams-railtie` as well: 23 stories, about 10,170 lines, including the JSON:API adapter.
+needs `ams-railtie` as well: 23 stories, about 10,200 lines, including the JSON:API adapter.
 
 ## Verification
 

@@ -26,7 +26,15 @@ RFC 0234). `ErrorsSerializer` maps an array that is already loaded and keeps its
   query, but the constructor has already loaded it.
 - `ArraySerializer` is a deprecated name that warns from `new`.
 
-The `has_many` cases of `collection_serializer_test.rb` go to `ams-associations` (RFC § 9).
+Left for later stories (RFC § 9):
+
+- In the `json` adapter's `collection_test.rb`, `test_with_serializer_option` and
+  `test_include_multiple_posts` expect nested records, so they go to `ams-associations`.
+- In `collection_serializer_test.rb`, the line `has_many :singular_models` goes to
+  `ams-associations`. Every test in the file passes without it.
+- In `collection_serializer.rb`, the `cache_read_multi` call goes to `ams-caching`.
+
+`config.collection_serializer` gets its default here, and `PaginatedSerializer` is added to `poro.rb`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -49,7 +57,7 @@ definitions.
 
 ## Acceptance criteria
 
-- [ ] The cases that `ams-serializer-lookup` and `ams-attributes` left for this story are added.
+- [ ] `CollectionSerializerTest`, which `ams-serializer-lookup` left for this story, is added to `serializer_for_test.rb`.
 - [ ] A relation is loaded once, by one query, however many times the serializer is read.
 - [ ] An empty collection with no root raises `CannotInferRootKeyError` with the upstream message.
 - [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

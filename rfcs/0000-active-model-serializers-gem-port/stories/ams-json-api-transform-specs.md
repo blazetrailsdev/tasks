@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-active-model-serializers-gem-port"
 cluster: json-api
 packages: ["active-model-serializers"]
-deps: ["ams-json-api-documents"]
+deps: ["ams-json-api-errors"]
 deps-rfc: []
 est-loc: 790
 priority: null

@@ -32,6 +32,7 @@ definitions.
 
 - `callbacks.rb` (15 lines)
 - `logging.rb` (73 lines)
+- `serializable_resource.rb` (`include Logging` and the `notify` lines, about 4 lines)
 
 `vendor/active_model_serializers/v0.10.16/test/active_model_serializers/`:
 
@@ -39,6 +40,7 @@ definitions.
 
 ## Acceptance criteria
 
+- [ ] `SerializableResource` sends the event from `serializableHash`, `asJson` and `toJson`.
 - [ ] The event's duration includes awaited associations, and a rejected render still finishes the event.
 - [ ] The log line's class names are the Ruby names, so an app's log parser keeps working.
 - [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.
