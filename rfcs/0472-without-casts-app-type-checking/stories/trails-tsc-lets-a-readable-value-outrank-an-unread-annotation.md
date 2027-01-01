@@ -5,7 +5,8 @@ updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
-deps: []
+deps:
+  - trails-tsc-follows-a-model-handed-over-beside-an-instance
 deps-rfc: []
 est-loc: null
 priority: null
