@@ -1,9 +1,9 @@
 ---
 rfc: "0000-typed-option-hashes"
 title: "Option hashes name their keys in the types"
-status: draft
+status: active
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - actionview
