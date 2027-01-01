@@ -3,7 +3,7 @@ rfc: "0413-omniauth-oauth2-gem-port"
 title: "@blazetrails/oauth2 and @blazetrails/omniauth-oauth2: port the OAuth 2 client over Node fetch, and the base strategy the provider gems extend"
 status: closed
 created: 2026-12-22
-updated: 2026-12-23
+updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - oauth2
@@ -206,8 +206,10 @@ ceiling, so those four are split.
    receives the `Connection`, which answers `request`, `response` and `adapter`.
    An adapter is a `fetch`-shaped function, `(url, init) => { status, headers,
 arrayBuffer() }`; the gem's Faraday stubs are ported as one. The default
-   adapter is `fetch`, which has no per-request TLS or proxy settings, so `ssl` or
-   `proxy` options with the default adapter raise `NotImplementedError`.
+   adapter is `fetch`, which has no per-request TLS, proxy or connect-timeout
+   settings, so a request with `ssl`, `proxy` or `request.openTimeout` goes
+   through ruby-compat's `Net::HTTP` instead, set up as `faraday-net_http` sets
+   it up.
 2. **The `:xml` response parser.** Settled: option (a). `Response` parses XML with
    ActiveSupport's `Hash.from_xml` port (`fromXml`), whose output matches
    `MultiXml` on the gem's own examples.
@@ -218,3 +220,5 @@ arrayBuffer() }`; the gem's Faraday stubs are ported as one. The default
 - 2026-12-22: `oauth2-vendor-sources` measured the suites, pinned `snaky_hash` and
   `auth-sanitizer`, corrected the estimates and split four stories into twelve.
 - 2026-12-23: both open questions settled by the port.
+- 2027-01-01: the default adapter honours `ssl`, `proxy` and `openTimeout`
+  (`oauth2-default-adapter-ssl-proxy-open-timeout`).
