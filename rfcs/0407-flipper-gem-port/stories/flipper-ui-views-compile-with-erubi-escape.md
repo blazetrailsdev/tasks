@@ -41,3 +41,6 @@ mode they would print feature names unescaped (XSS).
 - flipper's `build:templates` script compiles `lib/ui/views` with it, and the
   `@missingRailsArgs new` receipt on `Action#view` is removed.
 - A test renders `<script>` through both tags.
+- `layout.erb:70`'s `<%== yield %>` compiles to an awaited call of the block `Action#view`
+  passes as `_` (trails#12164), and a test compiles a layout and an inner view and renders
+  one inside the other. Today's test hand-writes the compiled modules.
