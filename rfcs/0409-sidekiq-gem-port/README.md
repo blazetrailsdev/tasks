@@ -251,7 +251,8 @@ Both were settled by the operator on 2027-01-01.
    renamed before it is published, and described as "compatible with Sidekiq". The
    name was free on npm and RubyGems that day. The USPTO's own search is still to
    be checked. `sidekiq-package-is-renamed-trailcrew` (RFC 0444) does both, and
-   `sidekiq-publish-to-npm` renames the repository.
+   `sidekiq-publish-to-npm` renames the repository. The operator put the rename on
+   hold the same day, so publishing waits for it.
 2. **Legal review of the LGPL split.** Settled by the operator on 2027-01-01: the
    two rules above, no Sidekiq code in trails and a one-way dependency, are
    accepted without a lawyer's review, and so is the SPDX identifier

@@ -18,9 +18,11 @@ closed-reason: null
 
 **Repo:** sidekiq.
 
+**On hold (operator, 2027-01-01).** Do not start this until the operator lifts the hold. RFC 0488 does not wait for it: trailmap installs the package as `@blazetrails/sidekiq`.
+
 ## Context
 
-The operator ruled on 2027-01-01 that the port is published as `@blazetrails/trailcrew` (RFC 0409, open question 1), and that it is renamed before RFC 0488 installs it in trailmap. Otherwise trailmap would change twice. Line numbers are `212b277`.
+The operator ruled on 2027-01-01 that the port is published as `@blazetrails/trailcrew` (RFC 0409, open question 1). If trailmap has installed the package by then (RFC 0488), its dependency, imports and `Procfile` change too, in a PR there. Line numbers are `212b277`.
 
 - `package.json` names the package `@blazetrails/sidekiq` and the commands `sidekiq` and `sidekiqmon`. There is also `bin/sidekiqload.js`, which is not a published command.
 - The package name is also in `README.md`, `NOTICE`, `dx-tests/`, `test/interop/boot.ts` and the job generator's template (`lib/generators/sidekiq/templates/job.ts.tt`).
