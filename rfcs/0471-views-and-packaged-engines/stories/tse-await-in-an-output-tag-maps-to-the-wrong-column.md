@@ -1,6 +1,6 @@
 ---
 title: "An error after an await in an output tag of an async function maps to the wrong column"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

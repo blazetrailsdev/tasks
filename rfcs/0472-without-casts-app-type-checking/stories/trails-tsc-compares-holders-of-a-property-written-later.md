@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-compares-holders-of-a-property-written-later"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

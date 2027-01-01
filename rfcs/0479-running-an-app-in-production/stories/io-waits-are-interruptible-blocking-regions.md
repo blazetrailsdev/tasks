@@ -1,6 +1,6 @@
 ---
 title: "Rack::Timeout cuts short a request that waits on a socket"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle

@@ -1,6 +1,6 @@
 ---
 title: "An operator after a bare yield in an output tag is read as the section name"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

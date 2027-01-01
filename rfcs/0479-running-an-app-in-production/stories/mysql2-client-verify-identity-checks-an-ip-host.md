@@ -1,6 +1,6 @@
 ---
 title: "mysql2-client-verify-identity-checks-an-ip-host"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null

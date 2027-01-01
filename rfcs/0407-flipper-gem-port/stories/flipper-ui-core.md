@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the UI entry, Action, Configuration, decorator and static files"
-status: claimed
+status: ready
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-ui
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 610
 priority: null
 pr: null
-claim: "2027-01-01T10:21:38Z"
-assignee: "flipper-pstore-adapter"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

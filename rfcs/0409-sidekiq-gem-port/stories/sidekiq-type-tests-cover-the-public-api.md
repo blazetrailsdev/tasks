@@ -1,6 +1,6 @@
 ---
 title: "Type tests cover the port's public API as an app sees it"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout

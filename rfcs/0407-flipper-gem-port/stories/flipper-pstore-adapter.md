@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the PStore adapter"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters

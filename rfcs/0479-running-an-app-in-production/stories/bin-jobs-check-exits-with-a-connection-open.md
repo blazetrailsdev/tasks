@@ -1,6 +1,6 @@
 ---
 title: "bin-jobs-check-exits-with-a-connection-open"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null

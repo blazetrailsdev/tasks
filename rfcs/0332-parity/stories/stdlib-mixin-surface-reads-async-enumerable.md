@@ -1,6 +1,6 @@
 ---
 title: "The stdlib mixin report accepts AsyncEnumerable for Enumerable"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0332-parity"
 cluster: api-compare

@@ -1,6 +1,6 @@
 ---
 title: "oauth2's default adapter honours ssl, proxy and openTimeout"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
@@ -9,9 +9,9 @@ deps: ["http-adapter-connect-timeout-misses-an-accepted-connection"]
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12162
+claim: "2027-01-01T13:21:36Z"
+assignee: "oauth2-default-adapter-ssl-proxy-open-timeout"
 blocked-by: null
 closed-reason: null
 ---

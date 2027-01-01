@@ -1,6 +1,6 @@
 ---
 title: "An error beside a layout yield in an output tag maps to the start of the expression"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "mysql2-client-unset-ssl-mode-tries-tls"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "sqlite3: changes and total_changes answer without preparing SQL, so a locked database cannot fail them"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections

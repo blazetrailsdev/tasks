@@ -1,6 +1,6 @@
 ---
 title: "An assignment in an author's own finally reports a false TS2366 in a built view"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "pg: sslmode prefer (the default) and allow try TLS as libpq does"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections

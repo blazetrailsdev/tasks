@@ -1,6 +1,6 @@
 ---
 title: "range-takes-a-bigint-bound-beside-a-number"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

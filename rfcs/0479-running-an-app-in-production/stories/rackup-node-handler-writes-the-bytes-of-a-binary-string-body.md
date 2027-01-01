@@ -1,6 +1,6 @@
 ---
 title: "The Node handler writes the bytes of a binary String body"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: server

@@ -1,6 +1,6 @@
 ---
 title: "I18n.withLocale keeps an async block's locale to itself"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
