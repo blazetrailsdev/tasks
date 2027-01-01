@@ -1,7 +1,7 @@
 ---
 title: "listen-monotonic-time-port-clock-fallback-arms"
-status: draft
-updated: 2026-12-12
+status: closed
+updated: 2027-01-01
 rfc: "0322-listen"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11624 (251c6ed15d). packages/listen/lib/monotonic-time.ts:6-18 has the three arms of vendor/listen/v3.10.0/lib/listen/monotonic_time.rb:6-24 in Ruby order, chosen at load. Both specs that were skipped run in packages/listen/test/listen/monotonic-time.test.ts, which reloads the module with the constants hidden and holds no it.skip. Run at trails 00ffb1e3a4: the file passes."
 ---
 
 ## Context

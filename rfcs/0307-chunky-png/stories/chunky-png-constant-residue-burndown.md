@@ -1,7 +1,7 @@
 ---
 title: "chunky-png-constant-residue-burndown"
-status: draft
-updated: 2026-12-19
+status: closed
+updated: 2027-01-01
 rfc: "0307-chunky-png"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11984 (b966c8ef88). The central constant-residue.json is gone, and packages/chunky-png/parity/ holds no constant-residue.json, so chunky-png has no excluded or kept row. Its classes, the 11 under ChunkyPNG::Chunk included, are rows of packages/chunky-png/lib/constants.generated.ts:16-47. Run at trails 00ffb1e3a4: pnpm parity:class-paths:check passes, and rbModName answers the full path for each of the 11 Chunk classes."
 ---
 
 ## Context

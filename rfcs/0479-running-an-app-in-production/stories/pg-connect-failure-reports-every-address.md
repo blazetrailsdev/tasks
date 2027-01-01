@@ -1,6 +1,6 @@
 ---
 title: "pg: a failed connect reports every address it tried, not only the last"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections

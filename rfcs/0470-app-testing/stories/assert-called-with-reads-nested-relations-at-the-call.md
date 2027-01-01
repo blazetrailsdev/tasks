@@ -1,6 +1,6 @@
 ---
 title: "assertCalledWith reads every nested relation as it was at the call"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12178
 claim: "2027-01-01T18:51:52Z"
 assignee: "assert-called-with-reads-nested-relations-at-the-call"
 blocked-by: null
@@ -44,6 +44,8 @@ Arguments that each hold one relation are not affected, since each has its own
 - `assertCalledWith` with an async block compares every relation inside one
   argument or keyword with the rows as they were at the call, when the block
   changes them afterwards.
+  The exception is an unloaded `disable_joins` association whose steps read two
+  databases: `assert-called-with-reads-a-cross-database-disable-joins-association-at-the-call`.
 - `assertNotEqual([rel, invalid], [[], []])` still passes where `rel` is unequal,
   without the error of the later query
   (`assertion-messages.trails.test.ts`, "stops at the first unequal element, before

@@ -1,7 +1,7 @@
 ---
 title: "examples:typecheck output reds the CLI twitter-clone test"
-status: draft
-updated: 2026-12-23
+status: closed
+updated: 2027-01-01
 rfc: "0297-activerecord-cli"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Already fixed by trails#12113 (655062f4d0). packages/activerecord-cli/test/tsc-wrapper/cli.test.ts:84-90 now checks a copy of examples/twitter-clone made in a temp directory, and the copy filter at :85 leaves out .trails and node_modules. Run at trails 00ffb1e3a4: after the typecheck of examples/twitter-clone had written .trails (121 files), the test "CLI binary checks examples/twitter-clone against its schema" passed. Same code at a376c22157.'
 ---
 
 ## Context

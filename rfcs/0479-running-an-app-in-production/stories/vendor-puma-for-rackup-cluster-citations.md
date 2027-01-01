@@ -1,6 +1,6 @@
 ---
 title: "Vendor Puma v8.0.2 so the rackup cluster's citations are checkable"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: server

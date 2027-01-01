@@ -1,7 +1,7 @@
 ---
 title: "ringo starts a trails release every day at 18:00 America/New_York"
 status: blocked
-updated: 2026-12-16
+updated: 2027-01-01
 rfc: "0136-trailmap"
 cluster: ringo-runner
 packages: [scripts]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-15T22:40:46Z"
 assignee: "ringo-daily-release"
-blocked-by: "waiting on operator go-ahead for daily releases; implementation on local btwebooks branch ringo-daily-release (b7f0695)"
+blocked-by: "Ruled by the operator 2027-01-01, go ahead. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
 closed-reason: null
 ---
 
