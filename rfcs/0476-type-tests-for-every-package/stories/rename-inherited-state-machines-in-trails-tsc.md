@@ -1,0 +1,28 @@
+---
+title: "rename-inherited-state-machines-in-trails-tsc"
+status: draft
+updated: 2027-01-01
+rfc: "0476-type-tests-for-every-package"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: null
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`state-machines-registers-its-macro-with-trails-tsc` moved the `stateMachine` macro out of `trails-tsc`. What is left in `packages/activerecord-cli/lib/type-virtualization/state-machines.ts` has nothing to do with state machines: it collects what a model inherits from its superclasses' files (macro calls, static members, reflections, skip lists, included calls). Its names still say otherwise: `InheritedStateMachines`, `inheritStateMachines`, `inheritedStateMachines` and `stateMachineClasses` there, the `inheritedStateMachines` option in `walker.ts`, `synthesize.ts`, `virtualize.ts` and `tsc-wrapper/ar-models-plugin.ts`, and `stateMachines` / `stateMachinesKey` in `ts-plugin.ts`.
+
+It was left out to keep that PR reviewable. It is one mechanical rename.
+
+## Acceptance criteria
+
+- The file, its exports and the options that carry them are named for what a model inherits, and no name under `packages/activerecord-cli/lib` mentions state machines.
+- No generated output changes.
