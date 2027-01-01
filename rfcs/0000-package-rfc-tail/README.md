@@ -1,6 +1,6 @@
 ---
 rfc: "0000-package-rfc-tail"
-title: "Empty the package RFCs that hold one to three stories"
+title: "Empty 29 of the smallest package RFCs"
 status: draft
 created: 2027-01-01
 updated: 2027-01-01
@@ -47,15 +47,15 @@ related-rfcs:
   - "0479-running-an-app-in-production"
 ---
 
-# RFC — Empty the package RFCs that hold one to three stories
+# RFC — Empty 29 of the smallest package RFCs
 
 ## Summary
 
-29 package RFCs held only one to three open stories each, 50 in all. A story there never enters the ready queue, so small work waits until someone spawns it by hand. This RFC takes the 36 of the 50 that still need work or a ruling. Each of the 50 was checked against trails first: six were closed, and eight need no code and wait for the operator to close them.
+This RFC starts from 29 package RFCs that held one to three open stories each, 50 in all. A story there never enters the ready queue, so small work waits until someone spawns it by hand. It takes the 36 of the 50 that still need work or a ruling. Each of the 50 was checked against trails first: six were closed, and eight need no code and wait for the operator to close them.
 
 ## Motivation
 
-On 2027-01-01, 68 of 144 package RFCs held 983 open stories. These 29 are the smallest of them that have no blocked story. Emptying them leaves 39 package RFCs with open work.
+On 2027-01-01, 68 of 144 package RFCs held 983 open stories. The 50 stories were picked from the smallest RFCs first, skipping any RFC with a blocked story, and the list stopped at 50. That limit leaves out a few RFCs that also hold three; Non-goals names them. Emptying them leaves 39 package RFCs with open work.
 
 | Result of the check                  | Stories | What happens                               |
 | ------------------------------------ | ------- | ------------------------------------------ |
@@ -88,7 +88,7 @@ An app that passes a valid value, or overrides a method, gets the wrong result.
 - `default-adapter-reads-the-environment-proxy` (_est._ 120): `packages/oauth2/README.md:71` says that `HTTP_PROXY` is not read.
 - `lines-parser-symbolize-names-answers-symbol-keys` (40): **Ran.** `:foo=1 foo=2` parses to the one key `":foo"`, from `packages/lograge/lib/lines/parser.ts:117`.
 - `crass-remaining-options-ruby-truthiness` (30): `packages/crass/lib/tokenizer.ts:202` and `packages/crass/lib/parser.ts:295`, `:507` and `:630` still use JS truthiness or `??`.
-- `xsrf-cookie-refresh-drops-the-to-sym-arm` (_est._ 20): the message at `packages/inertia/lib/configuration.ts:290` writes `:${value}`, which is not `inspect` for a name that needs quotes. **The rest of the story needs care.** Its example `":lax"` is not an option, and Ruby refuses it too. Calling `toSym` as it asks would turn `"lazy"` into `":lazy"`, which the bare options do not hold.
+- `xsrf-cookie-refresh-drops-the-to-sym-arm` (_est._ 20): **Ran.** `packages/inertia/lib/configuration.ts:285-293` leaves out `to_sym`, and the arms report lists the pair. Both criteria can be met: convert a string with `toSym`, compare it with the options spelled `":always"` and `":lazy"`, build the message with `rbInspect`, and **return the bare name**, since `xsrf-cookie-refresh-policy.ts:27` compares it with `"lazy"`. A trial of that cleared the row, and the configuration and request tests passed. The example `":lax"` in the story is wrong: it is not an option, and Ruby refuses it too.
 - `dalli-quiet-flag-on-thread-current` (60): `packages/dalli/lib/client.ts:352-361` still stores the flag through `Fiber`. It does not have to wait for `thread-aref-is-fiber-local`, as its text suggests. `with_deadline` made the same change in trails#11862 (RFC 0398) with `Thread.forkLocal`, at `client.ts:370-386`; follow that.
 
 ### `app-tooling` (6)
@@ -96,7 +96,7 @@ An app that passes a valid value, or overrides a method, gets the wrong result.
 Serving, installing, building and type-checking an app.
 
 - `node-handler-binds-every-localhost-address` (_est._ 80): `packages/rackup/lib/handler/node.ts` passes one host to `server.listen`, and `packages/trailties/test/engine/commands.test.ts:144` still requests `localhost` to avoid the fault. RFC 0479 leaves this story to its package RFC on purpose: it is about the development default, not production.
-- `node-handler-run-blocks-while-serving` (_est._ 90): `Node.run` returns once it listens, and the guard is still at the end of `packages/trailties/lib/bin.ts`. It edits the same method as the story above, so do that one first.
+- `node-handler-run-blocks-while-serving` (_est._ 90): `Node.run` returns once it listens. The guard that makes up for it is in two files, each with a receipt that names this story: `packages/trailties/lib/bin.ts:35-36` and `packages/trailties/lib/commands.ts:36-37`. The story mentions only the first. It edits the same method as the story above, so do that one first.
 - `vite-assets-default-config-loads-without-top-level-await` (_est._ 60): the `await` is at `packages/vite-assets/lib/config.ts:287`.
 - `vite-install-passes-every-js-dependency-to-the-package-manager` (40): the override is at `packages/vite-trails/lib/cli.ts:178-187`. The story it waited for is done (trails#11760). The generator asks for `vite ^8.4.6` and the package's default is `^8.0.0`, so the two still have to be matched.
 - `parity-config-type-checks-without-optional-peers` (_est._ 90): `packages/app-parity/lib/levels.ts:2` still reaches `sibling.ts`, which names both optional peers in its types.
@@ -165,11 +165,12 @@ They can run as one cluster, and the check they ask for is done, so no worker is
 | `pagy-private-methods-nothing-reads`                 | `offset?`, `search?`, `keyset?`                                                        | only the definitions, `pagy.rb:47-51`; its `send` calls name other methods or a caller's key                    |
 | `pundit-private-methods-nothing-reads`               | `skip_authorization`, `verify_authorized`, `skip_policy_scope`, `verify_policy_scoped` | only the definitions, `authorization.rb:103-198`; an app's controller calls them                                |
 
-Ten more stories of this kind are open in larger package RFCs, such as `thor-private-methods-nothing-reads`. They were not checked.
+Ten more stories of this kind are open in other package RFCs, such as `thor-private-methods-nothing-reads` in 0354-thor. They were not checked.
 
 ## Non-goals
 
 - **arel, turbo, activejob and sidekiq:** their package RFCs are as small, but each has a blocked story.
+- **Five more package RFCs with three open stories and none blocked:** 0319-jwt, 0336-rack-attack, 0344-rake, 0354-thor and 0442-state-machines-activerecord. The list was capped at 50 stories and full without them, and their stories have not been checked. They can go into a second round.
 - **New stories for the same packages:** they go to the package RFC, as always. This RFC does not grow.
 - **The dead-port gate:** it cannot read a name built by `camelize` over a template, so it still counts `jsonResourceErrors`. That belongs to `parity` and has no story yet.
 
@@ -228,7 +229,8 @@ Ten more stories of this kind are open in larger package RFCs, such as `thor-pri
    ```
 
 3. **Bring the story files up to date**, in one PR to this repo. A worker reads the story and not this README, so this comes before activation. For each story, set the `cluster` and any suggested `est-loc`, and copy in its note where the body is out of date. These acceptance criteria have to change:
-   - `xsrf-cookie-refresh-drops-the-to-sym-arm`: no `toSym` on the value that is returned.
+   - `xsrf-cookie-refresh-drops-the-to-sym-arm`: add that the getter still returns the bare name, and drop the `":lax"` example. The title and both criteria stay.
+   - `node-handler-run-blocks-while-serving`: the guard and receipt in `commands.ts` go too.
    - `writebook-vips-heif-loader-tests`: no ruling is needed.
    - `jbuilder-api-rendering-includes-action-view-rendering`: try a reopenable module first.
    - `builder-members-declare-the-block-ruby-takes`: five rows, not two.
@@ -237,8 +239,8 @@ Ten more stories of this kind are open in larger package RFCs, such as `thor-pri
    The same PR sets the `deps` where two stories edit the same code: `node-handler-run-blocks-while-serving` after `node-handler-binds-every-localhost-address`, `default-adapter-reads-the-environment-proxy` after `net-http-adapter-reads-read-and-write-timeouts`, and `omniauth-saml-decrypts-encrypted-id-and-attribute` after `omniauth-saml-tries-every-sp-decryption-key`.
 
 4. **Settle the open questions.** If the operator agrees to the second one, close the eight; the other eight package RFCs are then empty too.
-5. **Activate:** `tasks rfc-status <rfc> active`. Then mark one phase ready at a time, with `tasks status-set <ids> ready --from draft`:
-   - **Phase 1:** the 11 `wrong-answers` stories.
+5. **Activate:** `tasks rfc-status <rfc> active`. Two stories are already ready and can be claimed from that moment: `uri-gid-hash-and-eql-follow-uri-generic` and `dalli-quiet-flag-on-thread-current`. Both are in Phase 1 and wait for nothing, so leave them as they are. Mark the others ready one phase at a time, with `tasks status-set <ids> ready --from draft`. The command refuses the whole batch if one story is not a draft. Check `raw_status` in `tasks show`, because `status` reads `draft` for a ready story while its RFC is not active.
+   - **Phase 1:** the other nine `wrong-answers` stories.
    - **Phase 2:** the six `app-tooling` and two `saml` stories.
    - **Phase 3:** the nine `port-shape` and seven `tests` stories.
    - **After its ruling:** `name-error-local-variables-ruling`.
@@ -247,7 +249,7 @@ Ten more stories of this kind are open in larger package RFCs, such as `thor-pri
 
 - All 36 stories are `done` or `closed`.
 - None of the 50 stories is open in the 29 package RFCs.
-- The exemption in `packages/listen/parity.config.ts`, `TOP_LEVEL_AWAITS` in `scripts/test-deps/yaml-optional-dependency.test.ts`, and the receipts in `packages/jbuilder/lib/railtie.ts` and `packages/trailties/lib/bin.ts` that name these stories are gone.
+- The exemption in `packages/listen/parity.config.ts`, `TOP_LEVEL_AWAITS` in `scripts/test-deps/yaml-optional-dependency.test.ts`, and the receipts in `packages/jbuilder/lib/railtie.ts`, `packages/trailties/lib/bin.ts` and `packages/trailties/lib/commands.ts` that name these stories are gone.
 
 ## Open questions
 
