@@ -7,6 +7,8 @@ cluster: gallery
 packages: ["devise", "devise-passwordless", "website"]
 deps:
   - devise-gallery-everything-account
+  - devise-gallery-everything-identities
+  - devise-gallery-everything-second-step
 deps-rfc: []
 est-loc: 650
 priority: null
