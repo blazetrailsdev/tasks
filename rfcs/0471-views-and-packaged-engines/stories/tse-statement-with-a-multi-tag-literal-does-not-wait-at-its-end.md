@@ -1,7 +1,7 @@
 ---
 title: "tse-statement-with-a-multi-tag-literal-does-not-wait-at-its-end"
-status: in-progress
-updated: 2026-12-31
+status: done
+updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []

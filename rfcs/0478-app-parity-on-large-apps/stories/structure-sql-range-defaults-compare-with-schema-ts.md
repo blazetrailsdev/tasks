@@ -1,6 +1,6 @@
 ---
 title: "structure-sql-range-defaults-compare-with-schema-ts"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

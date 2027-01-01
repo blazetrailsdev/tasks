@@ -1,7 +1,7 @@
 ---
 title: "Parity closeout, READMEs and an upgrade note from Rails"
-status: in-progress
-updated: 2026-12-31
+status: draft
+updated: 2027-01-01
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-close
 packages:
@@ -20,9 +20,9 @@ deps:
 deps-rfc: []
 est-loc: 400
 priority: null
-pr: trails#12138
-claim: "2026-12-31T23:30:23Z"
-assignee: "devise-webauthn-parity-closeout-and-docs"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 ---
 

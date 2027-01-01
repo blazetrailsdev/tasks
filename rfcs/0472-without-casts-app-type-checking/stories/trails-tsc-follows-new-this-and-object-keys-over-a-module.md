@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc-follows-new-this-and-object-keys-over-a-module"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []

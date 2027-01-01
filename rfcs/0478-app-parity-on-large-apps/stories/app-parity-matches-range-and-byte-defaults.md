@@ -1,7 +1,7 @@
 ---
 title: "app-parity-matches-range-and-byte-defaults"
-status: claimed
-updated: 2026-12-31
+status: in-progress
+updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12139
 claim: "2026-12-31T23:51:40Z"
 assignee: "app-parity-matches-range-and-byte-defaults"
 blocked-by: null

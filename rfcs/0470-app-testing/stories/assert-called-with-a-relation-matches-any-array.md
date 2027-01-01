@@ -1,7 +1,7 @@
 ---
 title: "assert-called-with-a-relation-matches-any-array"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
 packages: []

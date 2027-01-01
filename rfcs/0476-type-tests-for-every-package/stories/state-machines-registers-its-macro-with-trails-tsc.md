@@ -1,7 +1,7 @@
 ---
 title: "state-machines registers its macro with trails-tsc"
-status: claimed
-updated: 2026-12-31
+status: in-progress
+updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
 packages: ["state-machines", "state-machines-activerecord", "activerecord-cli"]
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#12141
 claim: "2026-12-31T23:21:35Z"
 assignee: "state-machines-registers-its-macro-with-trails-tsc"
 blocked-by: null

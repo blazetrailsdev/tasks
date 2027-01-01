@@ -1,7 +1,7 @@
 ---
 title: "Scaffold `@blazetrails/devise-webauthn`: pin, modules, routes and test app"
-status: in-progress
-updated: 2026-12-31
+status: draft
+updated: 2027-01-01
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-core
 packages:
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: trails#12138
-claim: "2026-12-31T23:30:20Z"
-assignee: "devise-webauthn-package-setup"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 ---
 

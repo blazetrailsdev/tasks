@@ -1,7 +1,7 @@
 ---
 title: "bin-jobs-check-exits-with-a-connection-open"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null
 packages: []

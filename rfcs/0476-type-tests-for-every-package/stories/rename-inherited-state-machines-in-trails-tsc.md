@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc names what a model inherits without state machines"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null

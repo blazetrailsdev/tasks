@@ -1,7 +1,7 @@
 ---
 title: "Mysql2 Client#connect passes the driver only the gem's connect arguments"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["mysql2"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12142
+claim: "2027-01-01T00:21:40Z"
+assignee: "mysql2-client-connect-passes-only-the-gems-connect-arguments"
 blocked-by: null
 closed-reason: null
 ---

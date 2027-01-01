@@ -1,7 +1,7 @@
 ---
 title: "tse-one-tag-async-function-shares-the-scope-of-its-caller"
-status: in-progress
-updated: 2026-12-31
+status: done
+updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []

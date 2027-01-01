@@ -1,7 +1,7 @@
 ---
 title: "assertion-messages-inspect-a-relation-in-a-struct"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
 packages: []
