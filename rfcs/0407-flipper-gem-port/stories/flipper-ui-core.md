@@ -42,6 +42,20 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 `build_app` (`spec/support/spec_helpers.rb:14-18`) and the `app` that `included`
 sets are not in `packages/flipper/test/support/spec-helpers.ts` yet (trails PR 12051).
 
+## Existing work
+
+This story is written but not merged. It was left out of trails#12157 only for size.
+The code is commit `ec3e55265b` on the local branch `flipper-ui-core-ecdc` of the
+trails clone that all worktrees share. It is not pushed, and no PR is open for it.
+Start from it: `git cherry-pick ec3e55265b` onto a branch from `main`.
+
+- Its parent is an early commit of trails#12157, which has since been squash-merged, so
+  cherry-pick this one commit and do not rebase the branch.
+- Expect conflicts in `packages/flipper/CLAUDE.md` and `packages/app-parity/lib/ported-constants.json`
+  (regenerate the second).
+- Its tests, typecheck and the call and extra-surface gates passed before the split. They
+  have not been rerun on current `main`.
+
 ## Acceptance criteria
 
 - [ ] `build_app` ported to the spec helpers.
