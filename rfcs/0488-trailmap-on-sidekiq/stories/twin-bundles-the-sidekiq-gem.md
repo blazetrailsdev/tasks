@@ -2,7 +2,7 @@
 title: "The Rails twin bundles sidekiq 8.1.8 and Rack 3.2.8"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: install
 packages: ["rack"]
 deps: []

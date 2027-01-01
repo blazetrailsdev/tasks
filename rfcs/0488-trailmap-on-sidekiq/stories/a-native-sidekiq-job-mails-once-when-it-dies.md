@@ -2,7 +2,7 @@
 title: "A job written against Sidekiq's own API runs in both apps and mails once when it dies"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: beside-solid-queue
 packages: ["sidekiq", "actionmailer"]
 deps: ["probe-jobs-run-on-sidekiq-beside-solid-queue"]

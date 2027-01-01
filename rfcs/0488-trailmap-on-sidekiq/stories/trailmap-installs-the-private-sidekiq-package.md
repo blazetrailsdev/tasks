@@ -2,7 +2,7 @@
 title: "trailmap installs @blazetrails/sidekiq from a private release tarball"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: install
 packages: ["sidekiq", "connection-pool", "i18n", "redis-client"]
 deps: ["bump-trailmap-to-the-release-with-trails-12023", "sidekiq-releases-an-installable-tarball"]

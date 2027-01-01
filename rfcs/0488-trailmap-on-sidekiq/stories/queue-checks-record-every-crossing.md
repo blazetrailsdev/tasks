@@ -2,7 +2,7 @@
 title: "Every queue crossing is recorded, and a probe reports a dead worker"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: beside-solid-queue
 packages: ["sidekiq", "activejob", "activerecord", "actionpack"]
 deps: ["a-native-sidekiq-job-mails-once-when-it-dies"]

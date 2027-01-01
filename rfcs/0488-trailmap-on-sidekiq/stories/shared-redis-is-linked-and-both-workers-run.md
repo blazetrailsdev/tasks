@@ -2,7 +2,7 @@
 title: "The shared Redis is linked and both Sidekiq workers run in production"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: beside-solid-queue
 packages: ["sidekiq"]
 deps: ["both-apps-mount-the-sidekiq-web-ui", "queue-checks-record-every-crossing"]

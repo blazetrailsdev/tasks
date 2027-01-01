@@ -2,7 +2,7 @@
 title: "Both apps mount the Sidekiq Web UI for signed-in viewers"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: beside-solid-queue
 packages: ["sidekiq", "actionpack", "devise"]
 deps: ["probe-jobs-run-on-sidekiq-beside-solid-queue"]

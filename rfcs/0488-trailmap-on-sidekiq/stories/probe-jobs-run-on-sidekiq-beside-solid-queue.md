@@ -2,7 +2,7 @@
 title: "Both probe jobs run on Sidekiq in both apps, beside Solid Queue"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: beside-solid-queue
 packages: ["sidekiq", "activejob", "solid-queue"]
 deps: ["trailmap-installs-the-private-sidekiq-package", "twin-bundles-the-sidekiq-gem"]

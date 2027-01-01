@@ -2,7 +2,7 @@
 title: "A schedule and a lock for jobs on Sidekiq"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: replace-solid-queue
 packages: ["sidekiq", "fugit"]
 deps: ["sidekiq-phase-one-gate"]

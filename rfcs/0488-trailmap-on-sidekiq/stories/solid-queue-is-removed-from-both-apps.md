@@ -2,7 +2,7 @@
 title: "Solid Queue is removed from both apps"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: replace-solid-queue
 packages: ["solid-queue", "sidekiq", "activejob"]
 deps: ["the-hourly-syncs-run-on-sidekiq", "solid-queue-runs-a-job-ruby-enqueued"]

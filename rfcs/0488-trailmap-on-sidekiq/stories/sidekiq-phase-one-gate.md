@@ -2,7 +2,7 @@
 title: "Sidekiq has proven itself beside Solid Queue for 14 days"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: gate
 packages: ["sidekiq"]
 deps: ["shared-redis-is-linked-and-both-workers-run"]

@@ -1,5 +1,5 @@
 ---
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 title: "trailmap runs its jobs on Sidekiq"
 status: draft
 created: 2027-01-01
@@ -32,12 +32,7 @@ related-rfcs:
   - "0479-running-an-app-in-production"
 ---
 
-<!-- Unnumbered until merge: copy this dir to `rfcs/0000-your-slug`, keep `rfc:`
-     as 0000-your-slug and the H1 below number-free. `scripts/finalize-rfc.mjs`
-     swaps 0000 for the assigned number at merge. Never use a `draft-` prefix —
-     `draft` is a lifecycle status, not a dir prefix (see top-level README). -->
-
-# RFC — trailmap runs its jobs on Sidekiq
+# RFC 0488 — trailmap runs its jobs on Sidekiq
 
 ## Summary
 

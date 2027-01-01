@@ -2,7 +2,7 @@
 title: "ReleasePushJob runs on Sidekiq in both apps"
 status: draft
 updated: 2027-01-01
-rfc: "0000-trailmap-on-sidekiq"
+rfc: "0488-trailmap-on-sidekiq"
 cluster: replace-solid-queue
 packages: ["sidekiq", "activejob"]
 deps: ["sidekiq-phase-one-gate"]
