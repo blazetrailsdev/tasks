@@ -1,7 +1,7 @@
 ---
 title: "Grouped calculations are typed by their group keys, joined columns included"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface
 packages: ["activerecord"]

@@ -1,7 +1,7 @@
 ---
 title: "constructor-creates-no-promise reports a promise dropped in a synchronous callback"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
 packages: ["parity", "redis"]

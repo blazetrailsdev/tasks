@@ -1,6 +1,6 @@
 ---
 title: "Parity manifest staging files are unique per process"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling

@@ -1,7 +1,7 @@
 ---
 title: "api-compare's TS-member claim resolves by file order, not by which match is better"
-status: draft
-updated: 2026-09-06
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
 packages: ["parity"]

@@ -1,7 +1,7 @@
 ---
 title: "Active Record methods take a ruby-compat Hash as they take a plain object"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord", "ruby-compat"]

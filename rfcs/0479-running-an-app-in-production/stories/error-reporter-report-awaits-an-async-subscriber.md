@@ -1,6 +1,6 @@
 ---
 title: "ErrorReporter#report owns the promise an async subscriber answers"
-status: blocked
+status: ready
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Ruled by the operator 2027-01-01. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+blocked-by: null
 closed-reason: null
 ---
 

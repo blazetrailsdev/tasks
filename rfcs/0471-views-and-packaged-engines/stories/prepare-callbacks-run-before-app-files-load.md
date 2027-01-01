@@ -1,6 +1,6 @@
 ---
 title: "prepare-callbacks-run-before-app-files-load"
-status: blocked
+status: claimed
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: "Ruled by the operator 2027-01-01. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+claim: "2027-01-01T22:59:35Z"
+assignee: "action-text-content-load-hook-fires-at-first-reference"
+blocked-by: null
 closed-reason: null
 ---
 

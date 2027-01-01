@@ -1,6 +1,6 @@
 ---
 title: "release-perf: conduit's allocation gate cannot fail (no pipefail)"
-status: blocked
+status: in-progress
 updated: 2027-01-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: 10
 priority: null
-pr: null
-claim: null
-assignee: null
-blocked-by: "Ruled by the operator 2027-01-01, go ahead. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+pr: trails#12188
+claim: "2027-01-01T22:52:43Z"
+assignee: "adapter-lock-fallback-thread-arm-and-overlap"
+blocked-by: null
 closed-reason: null
 ---
 

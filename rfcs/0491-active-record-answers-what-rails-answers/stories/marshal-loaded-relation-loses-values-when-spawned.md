@@ -1,7 +1,7 @@
 ---
 title: "A relation loaded by Marshal keeps its values when it is chained"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord", "ruby-compat"]

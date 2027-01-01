@@ -36,7 +36,7 @@ related-rfcs:
   - "0332-parity"
   - "0394-rails-app-migration-parity"
   - "0423-parity-one-stack"
-priority: 5
+priority: 6
 ---
 
 # RFC 0492 — Parity checks give right answers

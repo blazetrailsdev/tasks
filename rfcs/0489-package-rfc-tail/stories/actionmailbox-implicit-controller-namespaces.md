@@ -1,6 +1,6 @@
 ---
 title: "actionmailbox: controller namespaces come from the loader, not constSet seats"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12189
 claim: "2027-01-01T21:21:51Z"
 assignee: "actionmailbox-controller-tests-run-integration-test-callbacks"
 blocked-by: null

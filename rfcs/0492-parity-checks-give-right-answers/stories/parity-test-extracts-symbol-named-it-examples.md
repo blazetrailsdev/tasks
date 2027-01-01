@@ -1,7 +1,7 @@
 ---
 title: "parity:test drops Minitest::Spec examples named with a Symbol (it :test_x)"
-status: draft
-updated: 2026-12-24
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["parity", "nokogiri"]

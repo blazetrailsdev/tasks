@@ -1,7 +1,7 @@
 ---
 title: "Association errors hand-roll what DidYouMean::Correctable now provides"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors
 packages: ["activerecord", "did-you-mean"]

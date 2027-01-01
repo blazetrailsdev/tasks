@@ -1,7 +1,7 @@
 ---
 title: "test-compare: credit its registered by a same-file function to the calling describe"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["activesupport", "app-parity", "parity"]

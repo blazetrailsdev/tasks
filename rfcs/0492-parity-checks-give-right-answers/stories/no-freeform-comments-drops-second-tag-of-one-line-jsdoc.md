@@ -1,7 +1,7 @@
 ---
 title: "no-freeform-comments drops a receipt that follows @internal on one line"
-status: draft
-updated: 2026-12-23
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
 packages: ["parity"]

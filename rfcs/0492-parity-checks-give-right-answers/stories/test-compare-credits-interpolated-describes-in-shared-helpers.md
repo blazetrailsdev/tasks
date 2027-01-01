@@ -1,6 +1,6 @@
 ---
 title: "test-compare: credit a shared helper whose describe titles interpolate its argument"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison

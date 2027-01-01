@@ -1,6 +1,6 @@
 ---
 title: "playground-app-imports-checked-against-package-names"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: null

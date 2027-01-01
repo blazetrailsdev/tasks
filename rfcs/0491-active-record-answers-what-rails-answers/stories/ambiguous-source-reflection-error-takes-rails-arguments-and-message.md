@@ -1,7 +1,7 @@
 ---
 title: "AmbiguousSourceReflectionForThroughAssociation takes Rails' five arguments and prints its message"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors
 packages: ["activerecord"]

@@ -1,7 +1,7 @@
 ---
 title: "TestDatabases names a worker database undefined_<n> when the configuration has no database"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations
 packages: ["activerecord"]

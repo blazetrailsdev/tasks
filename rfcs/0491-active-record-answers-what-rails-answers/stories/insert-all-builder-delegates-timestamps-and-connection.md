@@ -1,7 +1,7 @@
 ---
 title: "InsertAll::Builder delegates its timestamp readers and has connection"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord"]

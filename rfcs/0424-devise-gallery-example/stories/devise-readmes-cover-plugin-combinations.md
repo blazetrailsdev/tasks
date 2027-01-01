@@ -1,6 +1,6 @@
 ---
 title: "The Devise plugin READMEs warn about combining them"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery

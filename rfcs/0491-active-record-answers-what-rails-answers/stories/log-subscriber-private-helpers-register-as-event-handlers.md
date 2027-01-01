@@ -1,7 +1,7 @@
 ---
 title: "LogSubscriber's private helpers are not event handlers"
-status: draft
-updated: 2026-12-17
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface
 packages: ["activerecord", "activesupport"]

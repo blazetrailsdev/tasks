@@ -1,7 +1,7 @@
 ---
 title: "promise gate fails on a file ESLint cannot parse"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
 packages: ["parity"]

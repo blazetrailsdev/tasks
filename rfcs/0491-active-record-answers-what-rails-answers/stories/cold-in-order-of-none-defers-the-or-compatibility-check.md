@@ -1,7 +1,7 @@
 ---
 title: "or on a cold inOrderOf defers the structural check until the schema loads"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord"]

@@ -1,7 +1,7 @@
 ---
 title: "parity:test reads a describe title that is a bare for-of variable"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["app-parity", "parity"]

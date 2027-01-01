@@ -1,6 +1,6 @@
 ---
 title: "Callbacks inside an aasm block are not macros of the model"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#12186
 claim: "2027-01-01T21:59:04Z"
 assignee: "aasm-callbacks-are-not-model-macros"
 blocked-by: null

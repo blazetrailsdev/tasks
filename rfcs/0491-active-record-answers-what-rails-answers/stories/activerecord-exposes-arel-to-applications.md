@@ -1,7 +1,7 @@
 ---
 title: "An application cannot reach Arel nodes: @blazetrails/arel is only a transitive dependency of activerecord"
-status: draft
-updated: 2026-10-30
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface
 packages: ["activerecord"]

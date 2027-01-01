@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the API entry, JsonParams, ParameterParsing and Action"
-status: blocked
+status: ready
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: "2026-12-31T02:59:53Z"
-assignee: "flipper-api-params-and-action"
-blocked-by: "Ruled by the operator 2027-01-01, go ahead. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

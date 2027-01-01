@@ -1,7 +1,7 @@
 ---
 title: "parity:api:calls misses a dropped Hash#transform_keys!"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity", "flipper"]

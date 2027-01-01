@@ -1,7 +1,7 @@
 ---
 title: "LibSQLRemoteAdapter runs on the native libsql addon, so it cannot run in a Cloudflare Worker"
-status: draft
-updated: 2026-11-19
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface
 packages: ["activerecord", "sqlite3"]

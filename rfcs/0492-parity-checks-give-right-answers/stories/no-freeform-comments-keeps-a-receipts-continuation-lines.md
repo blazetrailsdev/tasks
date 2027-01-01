@@ -1,7 +1,7 @@
 ---
 title: "no-freeform-comments autofix deletes a multi-line PERMANENT-SKIP's citation"
-status: draft
-updated: 2026-10-21
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
 packages: ["parity"]

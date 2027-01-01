@@ -1,7 +1,7 @@
 ---
 title: "gateStale cannot see a @noRailsEquivalent receipt on a never-harvested declaration"
-status: draft
-updated: 2026-09-07
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity"]

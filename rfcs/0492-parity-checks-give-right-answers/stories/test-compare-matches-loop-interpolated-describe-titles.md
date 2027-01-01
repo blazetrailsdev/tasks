@@ -1,7 +1,7 @@
 ---
 title: "parity:test matches a describe title that interpolates loop values"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["parity", "omniauth-saml"]

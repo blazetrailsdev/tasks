@@ -1,7 +1,7 @@
 ---
 title: "DestroyAssociationAsyncJob resolves by autoload seat, not per-model side-effect imports"
-status: draft
-updated: 2026-10-29
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface
 packages: ["activerecord"]

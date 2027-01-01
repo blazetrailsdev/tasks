@@ -1,7 +1,7 @@
 ---
 title: "CommandRecorder#changeTable bulk arm returns the commands array"
-status: draft
-updated: 2026-11-30
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations
 packages: ["activerecord"]

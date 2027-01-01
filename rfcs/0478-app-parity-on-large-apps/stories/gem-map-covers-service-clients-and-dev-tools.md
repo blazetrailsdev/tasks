@@ -1,6 +1,6 @@
 ---
 title: "The gem map covers service clients and tools with an npm or native form"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: gems
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#12186
 claim: "2027-01-01T21:59:04Z"
 assignee: "aasm-callbacks-are-not-model-macros"
 blocked-by: null

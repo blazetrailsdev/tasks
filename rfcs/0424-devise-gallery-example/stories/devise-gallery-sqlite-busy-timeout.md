@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery-sqlite-busy-timeout"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: null

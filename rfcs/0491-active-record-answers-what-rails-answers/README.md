@@ -23,7 +23,7 @@ related-rfcs:
   - "0469-active-record-silent-wrong-answers"
   - "0472-without-casts-app-type-checking"
   - "0486-typed-option-hashes"
-priority: 5
+priority: 6
 ---
 
 # RFC 0491 — Active Record answers what Rails answers

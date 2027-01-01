@@ -1,6 +1,6 @@
 ---
 title: "ringo starts a trails release every day at 18:00 America/New_York"
-status: blocked
+status: ready
 updated: 2027-01-01
 rfc: "0136-trailmap"
 cluster: ringo-runner
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: "2026-12-15T22:40:46Z"
-assignee: "ringo-daily-release"
-blocked-by: "Ruled by the operator 2027-01-01, go ahead. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+claim: null
+assignee: null
+blocked-by: null
 closed-reason: null
 ---
 

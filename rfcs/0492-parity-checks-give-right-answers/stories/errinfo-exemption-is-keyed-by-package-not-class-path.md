@@ -1,7 +1,7 @@
 ---
 title: "rails-error-parity's $! exemption is keyed by package and bare class name"
-status: draft
-updated: 2026-10-07
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
 packages: ["parity", "scripts"]

@@ -1,6 +1,6 @@
 ---
 title: "Base assigns paramDelimiter through the class attribute"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface

@@ -1,7 +1,7 @@
 ---
 title: "parity:test: count undescribed RSpec examples with a multi-statement body"
-status: draft
-updated: 2026-12-27
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["parity", "omniauth-oauth2"]

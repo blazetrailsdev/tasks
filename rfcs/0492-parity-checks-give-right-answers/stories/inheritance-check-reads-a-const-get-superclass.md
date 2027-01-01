@@ -1,7 +1,7 @@
 ---
 title: "The inheritance check reads a constGet superclass"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
 packages: ["parity", "ember-cli-trails"]

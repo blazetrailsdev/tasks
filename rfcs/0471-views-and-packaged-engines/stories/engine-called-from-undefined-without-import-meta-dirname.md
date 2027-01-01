@@ -1,6 +1,6 @@
 ---
 title: "Engine calledFrom is undefined where import.meta.dirname is (browser, bundles)"
-status: blocked
+status: claimed
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: trails#11999
-claim: "2026-12-28T22:26:26Z"
-assignee: "engine-called-from-undefined-without-import-meta-dirname"
-blocked-by: "Ruled by the operator 2027-01-01. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+pr: null
+claim: "2027-01-01T22:59:35Z"
+assignee: "action-text-content-load-hook-fires-at-first-reference"
+blocked-by: null
 closed-reason: null
 ---
 

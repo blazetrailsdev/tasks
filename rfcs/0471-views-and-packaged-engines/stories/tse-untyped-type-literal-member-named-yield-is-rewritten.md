@@ -1,6 +1,6 @@
 ---
 title: "tse-untyped-type-literal-member-named-yield-is-rewritten"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T22:59:35Z"
+assignee: "action-text-content-load-hook-fires-at-first-reference"
 blocked-by: null
 closed-reason: null
 ---

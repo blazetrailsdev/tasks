@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: compose the six sanitizers from the Rails concerns, not repeated methods"
-status: claimed
+status: ready
 updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: "2027-01-01T21:21:51Z"
-assignee: "actionmailbox-controller-tests-run-integration-test-callbacks"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

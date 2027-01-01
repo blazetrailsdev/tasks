@@ -1,7 +1,7 @@
 ---
 title: "parity: TS isAssertionCallee matches Ruby assertion_method? (bare expect only)"
-status: draft
-updated: 2026-12-19
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["app-parity", "builder", "msgpack", "omniauth", "parity"]

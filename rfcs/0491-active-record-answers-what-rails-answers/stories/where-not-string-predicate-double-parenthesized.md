@@ -1,7 +1,7 @@
 ---
 title: "where.not on a SQL string emits NOT ((sql)) where Rails emits NOT (sql)"
-status: draft
-updated: 2026-11-11
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord"]

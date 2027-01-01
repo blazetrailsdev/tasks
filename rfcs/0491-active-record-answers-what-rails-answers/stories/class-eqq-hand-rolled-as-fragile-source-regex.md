@@ -1,7 +1,7 @@
 ---
 title: "Port Ruby's Class === as one ruby-compat test, in place of the source regexes in reflection.ts and CallTemplate.build"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors
 packages: ["activerecord", "activesupport", "ruby-compat"]

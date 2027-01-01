@@ -1,7 +1,7 @@
 ---
 title: "extract-ts-api credits a module re-exported by name"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
 packages: ["parity", "actionmailer"]

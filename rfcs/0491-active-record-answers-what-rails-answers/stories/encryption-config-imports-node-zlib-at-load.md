@@ -1,7 +1,7 @@
 ---
 title: "Active Record loads without importing Node's zlib"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface
 packages: ["activerecord"]

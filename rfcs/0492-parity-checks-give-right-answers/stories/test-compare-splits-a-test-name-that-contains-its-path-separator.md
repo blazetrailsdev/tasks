@@ -1,7 +1,7 @@
 ---
 title: "test-compare splits a test name that contains its path separator"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["parity", "kaminari"]

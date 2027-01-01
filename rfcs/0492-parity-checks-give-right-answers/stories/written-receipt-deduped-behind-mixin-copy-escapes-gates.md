@@ -1,7 +1,7 @@
 ---
 title: "A written receipt deduped behind its mixin copy escapes every extra-surface gate"
-status: draft
-updated: 2026-09-23
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity"]

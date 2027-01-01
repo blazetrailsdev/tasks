@@ -1,6 +1,6 @@
 ---
 title: "action-text-content-load-hook-fires-at-first-reference"
-status: blocked
+status: claimed
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 15
 priority: null
 pr: null
-claim: "2026-12-11T13:12:32Z"
+claim: "2027-01-01T22:59:35Z"
 assignee: "action-text-content-load-hook-fires-at-first-reference"
-blocked-by: "Ruled by the operator 2027-01-01, go ahead. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+blocked-by: null
 closed-reason: null
 ---
 

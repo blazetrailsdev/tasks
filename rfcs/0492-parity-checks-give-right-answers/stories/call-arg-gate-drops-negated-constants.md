@@ -1,7 +1,7 @@
 ---
 title: "The call-args gate reads which unary operator an argument has"
-status: draft
-updated: 2026-09-01
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity"]

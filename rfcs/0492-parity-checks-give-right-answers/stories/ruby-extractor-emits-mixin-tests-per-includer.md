@@ -1,7 +1,7 @@
 ---
 title: "Ruby test extractor: emit mixin module tests once per including class"
-status: draft
-updated: 2026-09-26
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["parity", "activerecord"]

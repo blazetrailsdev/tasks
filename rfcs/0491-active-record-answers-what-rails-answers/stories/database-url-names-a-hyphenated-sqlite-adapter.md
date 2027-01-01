@@ -1,7 +1,7 @@
 ---
 title: "A database URL can name a hyphenated SQLite adapter (node-sqlite:)"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors
 packages: ["activerecord"]

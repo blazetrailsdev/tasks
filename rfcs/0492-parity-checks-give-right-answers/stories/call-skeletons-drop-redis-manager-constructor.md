@@ -1,7 +1,7 @@
 ---
 title: "parity: call skeletons drop the redis keyspace Manager constructor"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity", "redis"]

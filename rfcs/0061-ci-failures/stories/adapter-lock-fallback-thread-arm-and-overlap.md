@@ -9,10 +9,10 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: trails#11392
-claim: "2026-12-13T02:19:58Z"
+pr: null
+claim: "2027-01-01T22:52:43Z"
 assignee: "adapter-lock-fallback-thread-arm-and-overlap"
-blocked-by: "Ruled by the operator 2027-01-01. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
+blocked-by: "Needs an operator decision. Criteria 1-2 shipped in trails#11392. Criterion 3 hits the 2027-01-01 ruling's stop clause: on the fallback adapter a nested synchronize after an await has the same state as an unrelated overlap, so raising on every overlap breaks valid nested calls. Tried it: a single Topic.create raises, because its transaction holds the adapter lock, awaits BEGIN, then takes the lock again for the INSERT. Choose: keep today's behaviour (raises only when the first flow ends first) and close, or allow the owner to be passed explicitly."
 closed-reason: null
 ---
 

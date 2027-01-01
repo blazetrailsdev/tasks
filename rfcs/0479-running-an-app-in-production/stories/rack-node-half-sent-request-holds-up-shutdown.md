@@ -1,6 +1,6 @@
 ---
 title: "rack-node-half-sent-request-holds-up-shutdown"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null

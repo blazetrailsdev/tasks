@@ -1,7 +1,7 @@
 ---
 title: "test-compare: a top-level constant-form RSpec describe is dropped from the path"
-status: draft
-updated: 2026-10-02
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
 packages: ["parity", "bcrypt"]

@@ -1,7 +1,7 @@
 ---
 title: "parity: a body pin covers only the first def of a name a Ruby file defines more than once"
-status: draft
-updated: 2026-10-10
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity", "activerecord"]

@@ -1,7 +1,7 @@
 ---
 title: "Bare-raise scan throws on a raise inside a class-level block (json/encoding.rb:175)"
-status: draft
-updated: 2026-12-10
+status: ready
+updated: 2027-01-01
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
 packages: ["parity", "scripts"]
