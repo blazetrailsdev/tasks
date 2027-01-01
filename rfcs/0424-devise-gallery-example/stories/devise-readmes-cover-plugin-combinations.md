@@ -23,7 +23,7 @@ closed-reason: null
 Our package READMEs each describe one plugin, and `devise-passwordless` and `devise-security` have none.
 The `devise-plugins` audit of 2027-01-01 found conflicts that show only when two are on one model. Some are already covered: two-factor with
 `databaseAuthenticatable`, the ways in that skip a second factor (`packages/devise-webauthn/README.md:5-25`),
-and double lock counting (`packages/devise-two-factor/README.md:138`). These are not:
+and double lock counting (`packages/devise-two-factor/README.md:233`). These are not:
 
 - **Magic links switch password rules off.** devise-passwordless always defines `password_required?` as
   `false` (`vendor/devise-passwordless/v1.1.0/lib/devise/models/magic_link_authenticatable.rb:15-19`).

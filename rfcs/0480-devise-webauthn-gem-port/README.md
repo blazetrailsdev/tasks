@@ -209,7 +209,7 @@ generators. Three parts need care:
   `Warden.Strategies` under the same name when the package loads, as devise-passwordless does
   for `addModule`. `devise-two-factor` extends Devise's class by import, so its strategies first
   missed the WebAuthn step that they get in Ruby.
-  `two-factor-strategies-run-the-security-key-step` (RFC 0424, trails#12173) corrects that.
+  `two-factor-strategies-run-the-security-key-step` (RFC 0424, trails#12173) corrected that, in either load order.
 - **Browser script.** The gem ships `app/assets/javascript/devise/webauthn.js`, two custom
   elements, 202 lines of plain JS with no dependencies. It ships unchanged as
   `@blazetrails/devise-webauthn/webauthn.js`, and the generator adds the import to the app's

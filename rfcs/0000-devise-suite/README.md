@@ -118,7 +118,7 @@ All of it is code the app owns. The package adds no defaults that an app cannot 
 
 - **Installing every plugin:** an app adds the ones it wants. A package that pulled in all of them would put code in apps that never use it.
 - **Changing what the ported gems do:** they stay faithful. Port bugs are fixed in their own packages, under RFC 0424.
-- **Fixing import order:** nothing unsafe depends on it, and `two-factor-strategies-run-the-security-key-step` has to keep it that way.
+- **Fixing import order:** nothing unsafe depends on it. trails#12173 fixed the one bypass, and its tests load the two second-factor packages in both orders.
 - **Supporting the second `devise_for` scope from devise-passwordless's README:** it makes a separate scope, so `currentUser` is not set. The generator writes one action instead.
 
 ## Alternatives considered
@@ -131,7 +131,7 @@ All of it is code the app owns. The package adds no defaults that an app cannot 
 
 ## Rollout
 
-1. **Prove it in the gallery first** (RFC 0424): `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`, `devise-gallery-everything-account`, `devise-gallery-everything-identities`, `devise-gallery-everything-second-step`, `devise-gallery-everything-sign-in`. This RFC stays `draft` until they are done.
+1. **Prove it in the gallery first** (RFC 0424): `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`, `devise-gallery-everything-account`, `devise-gallery-everything-identities`, `devise-gallery-everything-second-step`, `devise-gallery-everything-sign-in`. The first two merged in trails#12173. This RFC stays `draft` until the rest are done.
 2. **Check:** `devise-suite-package-and-boot-check`
 3. **Guard:** `devise-suite-second-factor-guard`, then `devise-suite-guard-asks-for-the-second-factor`
 4. **Setup:** `devise-suite-install-generator`, then `devise-suite-generator-writes-provider-logins`

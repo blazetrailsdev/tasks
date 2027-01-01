@@ -399,8 +399,8 @@ Two ready stories wait for this track:
 - `gem-model-macros-registered-with-trails-tsc` (RFC 0476) needs
   `model-type-plugin-registers-gem-class-macros`.
 
-**Plugins on one model**, from the `devise-plugins` audit of 2027-01-01. The first two are port bugs and can
-start at once. The first is a sign-in bypass.
+**Plugins on one model**, from the `devise-plugins` audit of 2027-01-01. The first two were port
+bugs, the first a sign-in bypass. trails#12173 fixed both.
 
 1. `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`
 2. `devise-gallery-everything-account`, which also needs `devise-gallery-passkeys` and
