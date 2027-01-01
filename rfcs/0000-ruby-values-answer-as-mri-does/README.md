@@ -176,6 +176,10 @@ ruby-compat gets smaller or faster, and every answer stays the same.
 - `tse-result-imports-an-unchanged-template-once`: a server does not keep one more module for each render. Ran.
 - `date-drop-tzdata-readers-tzinfo-used`: three exports that nothing calls are deleted, with their data. Read.
 
+### Work that active RFCs wait for
+
+None. On 2027-01-01 no open story in an active RFC had a dependency in 0308-date or 0348-ruby-compat.
+
 ## Non-goals
 
 - **Fidelity that costs more than it gives.** Six stories were run and differ from Ruby, but stay in their package RFCs. Each says there what would make it worth starting:

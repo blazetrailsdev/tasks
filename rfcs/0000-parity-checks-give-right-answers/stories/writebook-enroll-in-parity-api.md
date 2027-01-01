@@ -2,9 +2,9 @@
 title: "Enroll writebook in parity:api via APP_PACKAGE_ROOTS"
 status: draft
 updated: 2026-11-29
-rfc: "0332-parity"
-cluster: null
-packages: ["parity"]
+rfc: "0000-parity-checks-give-right-answers"
+cluster: app-comparison
+packages: ["app-parity", "parity"]
 deps: []
 deps-rfc: []
 est-loc: 150
@@ -26,3 +26,9 @@ closed-reason: null
 - `pnpm parity:api` extracts and compares writebook, including `parity:api:calls` and `parity:api:calls:args`.
 - New mismatch rows are converged or reviewed. None are baselined only to make the run green.
 - `parity:app` keeps the test comparison until `parity:test` can read an app's `test/` tree. Delete the API half of `parity:app` once `parity:api` covers it.
+
+## Re-checked 2027-01-01
+
+Against trails `a376c22157`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+trails#10888 is merged. `writebook` in `vendor/sources.ts` still has `packages: []`, and `APP_PACKAGE_ROOTS` (`packages/parity/lib/api-compare/config.ts:189`) lists only `chat`. `writebook-adopts-app-parity` in RFC 0394 waits for this story, and three more ready stories there wait for that one.

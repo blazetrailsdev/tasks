@@ -17,18 +17,16 @@ packages:
   - flipper
   - jwt
   - kaminari
-  - mail
   - msgpack
   - nokogiri
-  - oauth2
   - omniauth
   - omniauth-oauth2
   - omniauth-saml
   - parity
-  - rack-test
   - redis
   - scripts
 clusters:
+  - app-comparison
   - calls-and-receipts
   - extraction-and-pairing
   - test-comparison
@@ -70,13 +68,13 @@ Every story was compared with trails `main` at `00ffb1e3a4` (2027-01-01). Two wo
 | `parity:test --package omniauth-oauth2`                                              | no extra test         | 5                                 |
 | `parity:api --package ember-cli-trails --inheritance`                                | 18 of 18              | 17 of 18                          |
 
-**Wrong answers go both ways.** Some of these let a fault through: the call gate, the promise gate, the stale-receipt gate and the body pins. Others report a fault that is not there, and the usual answer is a receipt or a workaround in the port. At least eight `PERMANENT` receipts exist only because the call-args gate cannot read `casecmp` and a chained `b`.
+**Wrong answers go both ways.** Some of these let a fault through: the call gate, the promise gate, the stale-receipt gate and the body pins. Others report a fault that is not there, and the usual answer is a receipt or a workaround in the port.
 
-The estimates add up to 3,500 LOC.
+The estimates add up to 3,590 LOC.
 
 ### Where the stories come from
 
-All 33 were moved here, in the PR that adds this RFC, from 0332-parity (33). RFC 0423, "Parity: one stack, verdicts you can trust", was the last RFC for this tooling. It is closed, and the stories it left open are in 0332-parity.
+All 33 were moved here, in the PR that adds this RFC, from 0332-parity (33). The two writebook stories were read at trails `a376c22157`, later the same day. RFC 0423, "Parity: one stack, verdicts you can trust", was the last RFC for this tooling. It is closed, and the stories it left open are in 0332-parity.
 
 ## Design
 
@@ -96,10 +94,23 @@ The story files carry these dependencies in `deps`:
 
 - `bare-raise-scan-throws-on-raise-inside-class-level-block` comes before `errinfo-exemption-is-keyed-by-package-not-class-path`.
 - `test-compare-expand-same-file-registering-functions` comes before `test-compare-matches-loop-interpolated-describe-titles` and `test-compare-credits-interpolated-describes-in-shared-helpers`.
-- `casecmp-is-receiver-first-in-call-args` comes before `call-args-align-chained-string-b-receiver`.
 - `no-freeform-comments-drops-second-tag-of-one-line-jsdoc` comes before `no-freeform-comments-keeps-a-receipts-continuation-lines`.
 
-### `calls-and-receipts` (10)
+### Work that active RFCs wait for
+
+| Story here                                                        | Ready story that waits for it                                                                                                                             |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `writebook-enroll-in-parity-api` and `writebook-parity-app-in-ci` | RFC 0394's `writebook-adopts-app-parity`. `app-parity-guide`, `app-migration-per-level-ratchet` and `app-migration-exclusion-baseline` wait for that one. |
+| `attribute-on-load-include-to-hook-target-class`                  | RFC 0394's `app-migration-readiness-boot-includes-from-the-extractor`                                                                                     |
+
+### `app-comparison` (2)
+
+Writebook, a whole Rails app, is held to the same checks as the packages.
+
+- `writebook-enroll-in-parity-api`: `parity:api` compares writebook, calls and arguments included. Read.
+- `writebook-parity-app-in-ci`: CI fails when writebook's counts drop. Read.
+
+### `calls-and-receipts` (8)
 
 The gates report a difference that is there, and ask for no receipt where there is none.
 
@@ -111,8 +122,6 @@ The gates report a difference that is there, and ask for no receipt where there 
 - `stale-tag-gate-blind-to-unharvested-declarations`: a receipt that covers nothing is reported as stale. Read.
 - `written-receipt-deduped-behind-mixin-copy-escapes-gates`: a written receipt is judged even when a mixin copy of it exists. Read.
 - `call-skeletons-drop-redis-manager-constructor`: the redis `Manager` constructor is compared like its siblings. Ran.
-- `casecmp-is-receiver-first-in-call-args`: four receipts for a tool gap are deleted. Read.
-- `call-args-align-chained-string-b-receiver`: four more receipts for a tool gap are deleted. Read.
 
 ### `extraction-and-pairing` (6)
 
@@ -172,19 +181,21 @@ Lint and the gates work in a local checkout, and do not pass or edit what they d
    - `call-gate-prepend-credit-proves-an-array-receiver`
    - `optional-call-where-rails-calls-unconditionally-is-unmeasured`
    - `string-inflections-pair-with-inflector-bodies-through-the-file-override`
-4. **Phase 1**, the stories that affect every contributor or let faults through:
+4. **Phase 1**, the stories that active RFCs wait for. Do these before anything else:
+   - `writebook-enroll-in-parity-api`
+   - `writebook-parity-app-in-ci`
+   - `attribute-on-load-include-to-hook-target-class`
+5. **Phase 2**, the stories that affect every contributor or let faults through:
    - `bare-raise-scan-throws-on-raise-inside-class-level-block`
    - `no-freeform-comments-drops-second-tag-of-one-line-jsdoc`
    - `promise-gate-fails-on-an-unparsed-file`
    - `call-gate-misses-dropped-transform-keys-bang`
-5. **Phase 2**, the stories that others wait for:
+6. **Phase 3**, the story that others here wait for:
    - `test-compare-expand-same-file-registering-functions`
-   - `casecmp-is-receiver-first-in-call-args`
-6. **Phase 3**, the other 22 stories under "Design", in any order. The 5 that wait for another story follow it:
+7. **Phase 4**, the other 21 stories under "Design", in any order. The 4 that wait for another story follow it:
    - `errinfo-exemption-is-keyed-by-package-not-class-path`
    - `test-compare-matches-loop-interpolated-describe-titles`
    - `test-compare-credits-interpolated-describes-in-shared-helpers`
-   - `call-args-align-chained-string-b-receiver`
    - `no-freeform-comments-keeps-a-receipts-continuation-lines`
 
 The phases are a preference. Only `deps` holds a story back.

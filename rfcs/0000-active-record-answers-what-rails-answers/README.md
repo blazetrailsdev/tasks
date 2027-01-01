@@ -11,6 +11,7 @@ packages:
   - activesupport
   - did-you-mean
   - ruby-compat
+  - sqlite3
   - trailties
 clusters:
   - records-and-queries
@@ -55,11 +56,11 @@ Every story was compared with trails `main` at `00ffb1e3a4` (2027-01-01). Two wo
 
 The Rails column comes from the vendored Rails 8.1.4.1 source. Rails itself was not run. The trails column was run on SQLite only.
 
-The estimates add up to 1,970 LOC.
+The estimates add up to 2,205 LOC.
 
 ### Where the stories come from
 
-All 33 were moved here, in the PR that adds this RFC, from 0296-activerecord (33).
+All 33 were moved here, in the PR that adds this RFC, from 0296-activerecord (33). `libsql-remote-adapter-native-addon-not-worker-capable` was read at trails `a376c22157`, later the same day.
 
 ## Design
 
@@ -75,7 +76,14 @@ Each story file ends with a "Re-checked 2027-01-01" note. It gives the current r
 
 ### Order inside this RFC
 
-No story here waits for another one here. One waits for a story in another RFC: `migration-option-types-accept-what-rails-accepts` comes after RFC 0486's `schema-query-and-enum-options-name-their-keys`, which changes the same file and was in progress on 2027-01-01. The other 32 can start on their own.
+No story here waits for another one, so all 33 can start. `migration-option-types-accept-what-rails-accepts` has one dependency, RFC 0486's `schema-query-and-enum-options-name-their-keys`, which landed in trails#12171.
+
+### Work that active RFCs wait for
+
+| Story here                                              | Ready story that waits for it                                              |
+| ------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `activerecord-exposes-arel-to-applications`             | RFC 0136's `count-search-mentions-in-sql`                                  |
+| `libsql-remote-adapter-native-addon-not-worker-capable` | RFC 0136's `website-example-cloudflare-worker-libsql-and-terraform-script` |
 
 ### `records-and-queries` (11)
 
@@ -93,13 +101,12 @@ Reads and writes give the rows and values Rails gives.
 - `where-not-string-predicate-double-parenthesized`: `where.not` on a string writes the SQL Rails writes. Ran.
 - `insert-all-builder-delegates-timestamps-and-connection`: an adapter can ask the builder for its timestamps. Ran.
 
-### `schema-and-migrations` (9)
+### `schema-and-migrations` (8)
 
 Migrations, dumps and database tasks do and record what Rails does.
 
 - `sqlite3-column-name-matchers-are-the-rails-regexes`: one SQLite column matcher, as strict as Rails'. Read.
 - `schema-dumper-pg-drops-invented-precision-and-scale-overrides`: `numeric(20,0)` is dumped without a scale. Read.
-- `schema-dumper-virtual-table-args-spacing`: virtual table arguments are dumped as Rails spaces them. Read.
 - `check-constraint-definition-has-validated-alias`: `validated?` works on a check constraint. Ran.
 - `migration-option-types-accept-what-rails-accepts`: valid migration options compile. Ran.
 - `command-recorder-change-table-bulk-arm-returns-commands`: a bulk `change_table` answers the recorded commands. Read.
@@ -118,11 +125,12 @@ Configuration is read as Rails reads it, and errors say what to do.
 - `correctable-includers-hand-roll-detailed-message`: association errors share one "did you mean". Read.
 - `activerecord-connection-handling-rails-env-reads-rack-env`: Active Record reads the environment the rest of trails reads. Read.
 
-### `application-surface` (7)
+### `application-surface` (8)
 
 An app can reach, type and load what it needs.
 
 - `export-migration-errors-from-package-root`: an app can rescue `PendingMigrationError`. Ran.
+- `libsql-remote-adapter-native-addon-not-worker-capable`: `libsql-remote` runs where no native addon loads. Read.
 - `activerecord-exposes-arel-to-applications`: an app can build an Arel node. Ran.
 - `grouped-calculations-type-their-keys`: `group(...).count` has typed keys. Read.
 - `log-subscriber-private-helpers-register-as-event-handlers`: a helper is not run as an event handler. Ran.
@@ -132,6 +140,7 @@ An app can reach, type and load what it needs.
 
 ## Non-goals
 
+- **`model-is-an-includable-concern` (RFC 0295):** RFC 0394's `scaffold-includes-active-model-as-any-concern` waits for it. It needs `base-includes-api-not-extends-model` and `model-test-extenders-include-model` first, and the second converts about 460 test classes over several PRs. That is too much work for the one 30 LOC story it frees.
 - **Leases, `loadAsync` and the schema-load lock:** these stories need a decision about overlapping async work. They stay in 0296-activerecord.
 - **Speed:** `scope-call-on-a-relation-costs-55-microseconds` stays there too.
 - **Receipts that only need converging:** no app sees a difference.
@@ -147,14 +156,15 @@ An app can reach, type and load what it needs.
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves the 33 rows.
 2. **Activate:** `tasks rfc-status <rfc> active`.
 3. **Mark stories ready,** one cluster at a time: `tasks status-set <id> ready --from draft`.
-4. **Phase 1**, the stories that save or answer wrong data without an error:
+4. **Phase 1**, the stories that active RFCs wait for. Do these before anything else:
+   - `activerecord-exposes-arel-to-applications`
+   - `libsql-remote-adapter-native-addon-not-worker-capable`
+5. **Phase 2**, the stories that save or answer wrong data without an error:
    - `increment-on-a-decimal-column-saves-a-wrong-number`
    - `marshal-loaded-relation-loses-values-when-spawned`
    - `active-record-methods-take-a-ruby-compat-hash`
    - `insert-all-and-update-all-await-an-async-coder`
-5. **Phase 2**, the other 28 stories under "Design", in any order.
-6. **Phase 3**, after RFC 0486's `schema-query-and-enum-options-name-their-keys`:
-   - `migration-option-types-accept-what-rails-accepts`
+6. **Phase 3**, the other 27 stories under "Design", in any order.
 
 The phases are a preference. Only `deps` holds a story back.
 

@@ -2,9 +2,9 @@
 title: "parity: read casecmp as receiver-first and drop its four receipts"
 status: draft
 updated: 2026-12-27
-rfc: "0000-parity-checks-give-right-answers"
-cluster: calls-and-receipts
-packages: ["parity", "mail", "oauth2", "omniauth"]
+rfc: "0332-parity"
+cluster: null
+packages: ["parity"]
 deps: []
 deps-rfc: []
 est-loc: 20
@@ -36,3 +36,5 @@ closed-reason: null
 Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
 
 `casecmp` is still missing from `RECEIVER_AS_FIRST_ARG`, and the four receipts are still there.
+
+Left out of the RFC "Parity checks give right answers" to make room for stories that active RFCs wait for.

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-22
 rfc: "0000-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization
-packages: ["ruby-compat", "trailties"]
+packages: ["activesupport", "ruby-compat", "trailties"]
 deps: []
 deps-rfc: []
 est-loc: 60

@@ -2,8 +2,8 @@
 title: "Schema dumper spaces virtual table arguments like inspect"
 status: draft
 updated: 2026-11-24
-rfc: "0000-active-record-answers-what-rails-answers"
-cluster: schema-and-migrations
+rfc: "0296-activerecord"
+cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []
@@ -29,3 +29,5 @@ Dumping a schema with an FTS5 virtual table writes `await ctx.createVirtualTable
 Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
 
 The dumper still writes them with `JSON.stringify`, which puts no space after a comma.
+
+Left out of the RFC "Active Record answers what Rails answers" to make room for stories that active RFCs wait for.

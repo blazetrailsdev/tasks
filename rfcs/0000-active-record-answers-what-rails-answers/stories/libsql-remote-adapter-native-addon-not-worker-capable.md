@@ -2,9 +2,9 @@
 title: "LibSQLRemoteAdapter runs on the native libsql addon, so it cannot run in a Cloudflare Worker"
 status: draft
 updated: 2026-11-19
-rfc: "0296-activerecord"
-cluster: null
-packages: ["activerecord"]
+rfc: "0000-active-record-answers-what-rails-answers"
+cluster: application-surface
+packages: ["activerecord", "sqlite3"]
 deps: []
 deps-rfc: []
 est-loc: 250
@@ -30,3 +30,11 @@ ships on PostgreSQL through Hyperdrive only for this reason.
       esbuild bundle for workerd contains no `.node` file.
 - [ ] `examples/cloudflare-worker` gains the libSQL arm: `config/database.ts` / the Worker entry select it
       from one setting, and `infra/` provisions a Turso database (or takes an existing URL and token).
+
+## Re-checked 2027-01-01
+
+Against trails `a376c22157`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+The driver is in `packages/sqlite3/lib/engine/libsql.ts` now, and line 2 still imports the native `libsql`. `libsql-remote` loads that file (`packages/activerecord/lib/connection-adapters/sqlite3-adapter.ts:1217`).
+
+The second criterion is out of scope. `website-example-cloudflare-worker-libsql-and-terraform-script` in RFC 0136 owns the example and waits for this story. A fetch client is asynchronous and the engine's statements are synchronous today, so check the estimate before starting.

@@ -2,9 +2,9 @@
 title: "Run parity:app writebook with floors in CI"
 status: draft
 updated: 2026-11-29
-rfc: "0332-parity"
-cluster: null
-packages: ["parity"]
+rfc: "0000-parity-checks-give-right-answers"
+cluster: app-comparison
+packages: ["app-parity", "parity"]
 deps: []
 deps-rfc: []
 est-loc: 40
@@ -24,3 +24,9 @@ closed-reason: null
 
 - A CI step in a job that populates `vendor/` (as the Rails API/Test Comparison job does) runs `pnpm parity:app writebook --min-api <current> --min-tests <current>`.
 - The floors are set to the current percentages, and only ever raised.
+
+## Re-checked 2027-01-01
+
+Against trails `a376c22157`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+CI runs `pnpm parity:app --manifest` (`.github/workflows/ci.yml:2843`), in a job that has `vendor/`, and never compares writebook. The tool is in `packages/app-parity` now. The counts above are old, so measure before setting the floors. `writebook-adopts-app-parity` in RFC 0394 waits for this story, and three more ready stories there wait for that one.

@@ -2,9 +2,9 @@
 title: "parity: align b(x) with a chained String#b receiver and drop its receipts"
 status: draft
 updated: 2026-12-24
-rfc: "0000-parity-checks-give-right-answers"
-cluster: calls-and-receipts
-packages: ["parity", "redis", "rack-test"]
+rfc: "0332-parity"
+cluster: null
+packages: ["parity"]
 deps: ["casecmp-is-receiver-first-in-call-args"]
 deps-rfc: []
 est-loc: 80
@@ -37,3 +37,5 @@ The call-args gate cannot align ruby-compat's `b(x)` with Ruby's `String#b` when
 Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
 
 Four `@missingRailsArgs b` receipts are still in the tree. This story edits the same alignment code as `casecmp-is-receiver-first-in-call-args`, so it comes after it.
+
+Left out of the RFC "Parity checks give right answers" to make room for stories that active RFCs wait for.
