@@ -1,5 +1,5 @@
 ---
-rfc: "0000-package-rfc-tail"
+rfc: "0489-package-rfc-tail"
 title: "Empty 29 of the smallest package RFCs"
 status: draft
 created: 2027-01-01
@@ -47,7 +47,7 @@ related-rfcs:
   - "0479-running-an-app-in-production"
 ---
 
-# RFC — Empty 29 of the smallest package RFCs
+# RFC 0489 — Empty 29 of the smallest package RFCs
 
 ## Summary
 
