@@ -5,7 +5,10 @@ updated: 2026-12-23
 rfc: "0407-flipper-gem-port"
 cluster: flipper-ui
 packages: ["flipper"]
-deps: ["flipper-ui-core", "flipper-sync-adapter"]
+deps:
+  - flipper-ui-core
+  - flipper-sync-adapter
+  - flipper-ui-views-compile-with-erubi-escape
 deps-rfc: []
 est-loc: 650
 priority: null
