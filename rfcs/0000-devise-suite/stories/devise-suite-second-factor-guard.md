@@ -21,7 +21,7 @@ closed-reason: null
 The RFC's Design § 2. Each two-factor gem checks only inside its password strategy, so magic links,
 OmniAuth, accepting an invitation and a password reset go around it
 (`packages/devise-webauthn/README.md:5-25`). `devise-gallery-everything-account` holds the first version of
-this hook.
+this hook. This story refuses those sign-ins. `devise-suite-guard-asks-for-the-second-factor` then asks instead.
 
 ## Acceptance criteria
 

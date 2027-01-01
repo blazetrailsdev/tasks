@@ -405,7 +405,9 @@ start at once. The first is a sign-in bypass.
 1. `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`
 2. `devise-gallery-everything-account`, which also needs `devise-gallery-passkeys` and
    `devise-gallery-security-keys`; and `devise-readmes-cover-plugin-combinations`
-3. `devise-gallery-everything-sign-in`
+3. `devise-gallery-everything-identities` (any number of linked providers for one user) and
+   `devise-gallery-everything-second-step` (ask for the second factor after any way in)
+4. `devise-gallery-everything-sign-in`
 
 Dependencies outside this RFC:
 
@@ -456,6 +458,7 @@ find out. Any port bug they turn up is its own story in that package's RFC.
   ship without two-factor and add it when RFC 0419 lands.
 - 2026-12-30: supersedes RFC 0385 and takes its five open port-gap stories (§ 10), with their
   order in Rollout and the removal of twitter-clone's workarounds in Verification.
-- 2027-01-01: one model can hold modules from every plugin (§ 2 said it could not). Five stories from
-  the `devise-plugins` audit: two port bugs, an account type with everything on it, its pages, and
+- 2027-01-01: one model can hold modules from every plugin (§ 2 said it could not). Seven stories from
+  the `devise-plugins` audit: two port bugs, an account type with everything on it, its
+  provider logins, its second step, its pages, and
   README warnings. A package for this is the `devise-suite` RFC.

@@ -31,7 +31,7 @@ related-rfcs:
 Add `@blazetrails/devise-suite`, a small opt-in package for an app that puts several Devise plugins on one model. It has three parts:
 
 1. **A check at boot** that reads each model's modules and stops the app on combinations known to be unsafe.
-2. **A guard** that refuses a sign-in which skipped the user's second factor.
+2. **A guard** that asks for the user's second factor after any way in.
 3. **A generator** that writes the model, config and sign-in page into the app.
 
 It is not a port: no gem does this. The ported packages do not change because of it.
@@ -73,20 +73,35 @@ It runs where Devise configures Warden, once the routes are drawn (`packages/dev
 
 ### 2. The guard
 
-A Warden `prependAfterSetUser` hook, turned on per scope. It runs before every other hook, so a refused sign-in has no side effects: it does not end another session or set a cookie.
+A Warden `prependAfterSetUser` hook, turned on per scope. It runs before every other hook, so a sign-in it stops has no side effects: it does not end another session or set a cookie.
 
 - It asks the record `isSecondFactorRequired()`. The default is true with codes on or a key registered.
 - It lets in the strategies that proved a second factor, and a passkey, which needs user verification.
 - It lets in remember-me cookies, since one is set only after a sign-in the guard allowed. Turning on a second factor must end the older ones, so the guard does that too.
-- Everything else is signed out of that scope with a message. That includes an app's own `signIn(user)`. An app can add a strategy to the list by name.
+- Everything else is signed out of that scope and held as a half-finished sign-in. That includes an app's own `signIn(user)`. An app can add a strategy to the list by name.
 
-**The guard refuses. It does not ask for the code.** Asking needs a half-signed-in state that no page mistakes for a signed-in one. See open question 2.
+**Then it asks.** The user goes to a page that takes a code, a backup code or a security key. Refusing instead would turn away someone who signs in only with GitHub and then turns codes on. The rules for the half-finished sign-in:
 
-The prototype passed the audit's 24-step flow in Ruby and in trails. It is about 20 lines and **has had no security review**. The review is a story, and the package is not published before it.
+- The scope is signed out until the second step succeeds. `currentUser` is null on every route, Devise's own pages and JSON requests included. It is not a signed-in user behind a gate.
+- It expires after a few minutes, works once, and belongs to one browser session.
+- Wrong codes count towards `lockable`.
+- A provider's own second factor is not trusted. Not every provider says whether one was used for this sign-in, and the audit did not check which do.
+
+It ships in two steps: a guard that refuses, then one that asks. An app that wants no second page can keep refusing.
+
+The prototype only refuses. It passed the audit's 24-step flow in Ruby and in trails, and is about 20 lines. Nothing that asks has been written yet. **None of it has had a security review.** The review is a story, and the package is not published before it.
 
 ### 3. The generator
 
 `trails generate devise:suite:install User` writes the model's modules, the columns, the initializer settings, an OmniAuth callback that passes the event, and a translated sign-in page with each chosen way in. It asks the installed plugins what to offer.
+
+**Provider logins get their own table.** Devise allows `omniauthable` on one model, with any number of providers. So the generator writes an `identities` table, unique on provider and ID, and a callback that follows these rules:
+
+- A known login signs its user in. Email is never the key.
+- A new login is linked only while the user is signed in, and after they confirm it.
+- A new login whose email already has an account is not linked. The user signs in first. Otherwise whoever gets that email onto a provider account takes over the user's.
+- A provider may send no email. The callback asks for one and confirms it.
+- The last way in cannot be removed.
 
 All of it is code the app owns. The package adds no defaults that an app cannot see in its own files.
 
@@ -111,27 +126,29 @@ All of it is code the app owns. The package adds no defaults that an app cannot 
 
 ## Rollout
 
-1. **Prove it in the gallery first** (RFC 0424): `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`, `devise-gallery-everything-account`, `devise-gallery-everything-sign-in`. This RFC stays `draft` until they are done.
+1. **Prove it in the gallery first** (RFC 0424): `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`, `devise-gallery-everything-account`, `devise-gallery-everything-identities`, `devise-gallery-everything-second-step`, `devise-gallery-everything-sign-in`. This RFC stays `draft` until they are done.
 2. **Check:** `devise-suite-package-and-boot-check`
-3. **Guard:** `devise-suite-second-factor-guard`, then `devise-suite-guard-security-review`
-4. **Setup:** `devise-suite-install-generator`, then `devise-suite-gallery-uses-the-package`
+3. **Guard:** `devise-suite-second-factor-guard`, `devise-suite-guard-asks-for-the-second-factor`, then `devise-suite-guard-security-review`
+4. **Setup:** `devise-suite-install-generator`, `devise-suite-generator-writes-provider-logins`, then `devise-suite-gallery-uses-the-package`
 
-Five pull requests, about 2,000 lines.
+Seven pull requests, about 2,950 lines.
 
 ## Verification
 
 - Each of the 7 rules has a test app that trips it and one that does not.
-- Each of the four rows in Motivation is stopped at boot, refused by the guard, or avoided by the generated code. A test shows which.
-- The 24-step flow passes in an app made by `trails new` and the generator, with no edits.
+- Each of the four rows in Motivation is stopped at boot, stopped by the guard, or avoided by the generated code. A test shows which.
+- With a second factor on, every way in leads to the second step, and no route treats the user as signed in before it.
+- One user links GitHub, GitLab and Facebook with mocked responses and signs in with each. Live sign-in needs an app registered with each provider and is checked by hand.
+- The 24-step flow, with the second step where it had a refusal, passes in an app made by `trails new` and the generator, with no edits.
 - The gallery's "everything" account drops its own hook for the package's, and its tests pass unchanged.
 - An app with `devise` and the package, and no plugins, boots without loading one.
 
 ## Open questions
 
 1. **Is there a need?** Separate account types are the safer default, and the gallery teaches them. Recommendation: decide after the gallery's "everything" account exists, by how much of its code another app would copy.
-2. **Should the guard ask for the code instead of refusing?** It is what users expect after a magic link. It also needs a pending state and a page. Recommendation: refuse in the first version, and ask in a follow-up RFC.
+2. **Should the guard ask for the code instead of refusing?** Resolved on 2027-01-01: it asks, since the operator wants a user to sign in by whatever means they choose (Design § 2).
 3. **The name.** `devise-suite` is a placeholder. Recommendation: settle it before the package story starts. It should not read as a port of a gem.
 
 ## Changelog
 
-- 2027-01-01: initial RFC, from the `devise-plugins` audit
+- 2027-01-01: initial RFC, from the `devise-plugins` audit. The guard asks for the second factor instead of refusing, and the generator writes a table of provider logins.

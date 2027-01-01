@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-devise-suite"
 cluster: guard
 packages: ["devise-suite"]
-deps: ["devise-suite-second-factor-guard"]
+deps: ["devise-suite-guard-asks-for-the-second-factor"]
 deps-rfc: []
 est-loc: 150
 priority: null
@@ -25,7 +25,7 @@ The guard is security code of our own, with no upstream to compare with. Its pro
 
 - [ ] Someone other than the guard's author reviews it and tries to get in without the second factor. They try
       at least: two scopes in one request, JSON and HTTP Basic sign-in, `bypassSignIn`, `skipStorage`, a
-      session kept from before the second factor was turned on, a custom strategy, and changing the
+      session kept from before the second factor was turned on, a custom strategy, a half-finished sign-in used from another browser or after it expired, and changing the
       password or email while signed in.
 - [ ] Each way in that is found is fixed with a test, or documented with a reason.
 - [ ] The README says what the guard does not cover.

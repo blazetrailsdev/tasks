@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-devise-suite"
 cluster: setup
 packages: ["devise-suite", "website"]
-deps: ["devise-suite-guard-security-review", "devise-suite-install-generator"]
+deps: ["devise-suite-guard-security-review", "devise-suite-generator-writes-provider-logins"]
 deps-rfc: []
 est-loc: 150
 priority: null
@@ -23,7 +23,7 @@ closed-reason: null
 
 ## Acceptance criteria
 
-- [ ] The gallery deletes its own hook and uses the package's. The account's tests pass unchanged.
+- [ ] The gallery deletes its own hook and second-step page and uses the package's. The account's tests pass unchanged.
 - [ ] The gallery's other account types pass the boot check, or accept a rule with a reason.
 - [ ] The playground still boots the gallery.
 - [ ] The page and the README say which parts come from the package.

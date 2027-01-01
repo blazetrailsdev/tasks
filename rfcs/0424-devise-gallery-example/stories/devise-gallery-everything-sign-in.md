@@ -41,15 +41,15 @@ account and a lock.
 
 ## Acceptance criteria
 
-- [ ] The sign-in page offers password with a code, magic link, passkey and "Sign in with Developer", and
-      is translated in all five languages.
-- [ ] Asking for a magic link uses its own action. Following the link signs in to the same scope, and it is
-      refused with a clear message for a user with a second factor.
-- [ ] The account page turns codes on and off, adds and removes passkeys and keys, and shows which checks
-      apply to the account.
+- [ ] The sign-in page offers password with a code, magic link, passkey, "Sign in with Developer" and each
+      provider with keys set, and is translated in all five languages.
+- [ ] Asking for a magic link uses its own action. Following the link signs in to the same scope, and a
+      user with a second factor is then asked for it.
+- [ ] The account page turns codes on and off, adds and removes passkeys, keys and provider logins,
+      and shows which checks apply to the account.
 - [ ] A user with an expired password and no password they know can get out through a password reset.
 - [ ] The page has a table of each way in and the checks it skips, and says which come from upstream.
-- [ ] An integration test runs the 24-step flow over HTTP.
+- [ ] An integration test runs the 24-step flow over HTTP, with the second step where the audit had a refusal.
 - [ ] The playground smoke test covers sign-in with password + code and with a passkey in Chromium.
 - [ ] The gallery's README says when one model is a good idea, and that separate account types are the
       safer default.
