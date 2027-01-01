@@ -1,7 +1,7 @@
 ---
 title: "Three state-machines internal marks are objects, so the gate cannot fail"
-status: draft
-updated: 2026-12-27
+status: closed
+updated: 2027-01-01
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done in trails#11918: the three marks are numbers, and loadInternalMarks refuses a mark that is not a count. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

@@ -2,7 +2,7 @@
 title: "File what the setup taught us about parity, and fix what blocks the port"
 status: blocked
 updated: 2027-01-01
-rfc: "0409-sidekiq-gem-port"
+rfc: "0444-sidekiq"
 cluster: sidekiq-setup
 packages: [sidekiq]
 deps: [sidekiq-ci-workflow]

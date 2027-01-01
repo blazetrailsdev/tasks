@@ -1,7 +1,7 @@
 ---
 title: "build-rails-error-manifest fails on Rails 8.1.4.1's bare raise in json/encoding.rb"
-status: draft
-updated: 2026-12-29
+status: closed
+updated: 2027-01-01
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Duplicate of bare-raise-scan-throws-on-raise-inside-class-level-block, which takes over its criteria in tasks#504."
 ---
 
 ## Context

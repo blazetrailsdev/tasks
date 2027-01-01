@@ -1,6 +1,6 @@
 ---
 title: "The Devise plugin READMEs warn about combining them"
-status: draft
+status: claimed
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -12,8 +12,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T17:29:30Z"
+assignee: "devise-gallery-page-titles"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "write-a-belongs-to-with-a-record-beside-a-hand-typed-reader"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12176
 claim: "2027-01-01T16:51:44Z"
 assignee: "a-broadcast-partial-gets-its-record-as-a-typed-local"
 blocked-by: null

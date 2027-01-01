@@ -26,15 +26,12 @@ import { loadAll as loadAllUntyped } from "../scripts/lib.mjs";
 // @ts-expect-error — ported JS module, no type declarations
 import { validateStoryFile as validateStoryFileUntyped } from "../scripts/validate-lib.mjs";
 // @ts-expect-error — ported JS module, no type declarations
-import { parseMaxEstLoc as parseMaxEstLocUntyped } from "../scripts/validate-lib.mjs";
-// @ts-expect-error — ported JS module, no type declarations
 import { checkDepGraph as checkDepGraphUntyped } from "../scripts/validate-lib.mjs";
 // @ts-expect-error — ported JS module, no type declarations
 import { rfcIsOver as rfcIsOverUntyped } from "../scripts/validate-lib.mjs";
 import type { StoryStatus } from "./models/index.js";
 
 export const rfcIsOver = rfcIsOverUntyped as (status: string) => boolean;
-const parseMaxEstLoc = parseMaxEstLocUntyped as (raw: string | undefined) => number;
 
 export interface LoadedRfc {
   dir: string;
@@ -51,19 +48,11 @@ export const loadAll = loadAllUntyped as (
   rfcsRoot: string,
   opts: { parseStory: (file: string) => boolean },
 ) => { rfcs: LoadedRfc[]; stories: LoadedStory[]; unparsed: LoadedStory[] };
-const validateStoryFileRaw = validateStoryFileUntyped as (args: {
+export const validateStoryFile = validateStoryFileUntyped as (args: {
   rfcs: LoadedRfc[];
   story: LoadedStory;
   others: LoadedStory[];
-  maxEstLoc?: number;
 }) => { errors: string[] };
-// The est-loc ceiling follows btwhooks' PR_MAX_LOC (see validate-lib.mjs).
-export const validateStoryFile = (args: {
-  rfcs: LoadedRfc[];
-  story: LoadedStory;
-  others: LoadedStory[];
-}): { errors: string[] } =>
-  validateStoryFileRaw({ ...args, maxEstLoc: parseMaxEstLoc(process.env.PR_MAX_LOC) });
 export const checkDepGraph = checkDepGraphUntyped as (args: {
   storyIds: Set<string>;
   rfcIds: Set<string>;

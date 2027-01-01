@@ -1,6 +1,6 @@
 ---
 title: "omit-then-keeps-the-members-of-an-association-proxy"
-status: draft
+status: in-progress
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12175
+claim: "2027-01-01T18:01:14Z"
+assignee: "omit-then-keeps-the-members-of-an-association-proxy"
 blocked-by: null
 closed-reason: null
 ---

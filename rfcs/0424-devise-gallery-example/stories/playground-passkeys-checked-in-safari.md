@@ -1,6 +1,6 @@
 ---
 title: "playground-passkeys-checked-in-safari"
-status: ready
+status: blocked
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: null
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2027-01-01T17:29:30Z"
+assignee: "devise-gallery-page-titles"
+blocked-by: "Waits on the operator: needs Safari on a Mac and an iPhone. The agents run on Linux, where Playwright's WebKit has no navigator.credentials. Not checked in the devise-gallery-page-titles bundle."
 closed-reason: null
 ---
 

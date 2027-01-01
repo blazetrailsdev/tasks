@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: one sign-in page with every way in"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery

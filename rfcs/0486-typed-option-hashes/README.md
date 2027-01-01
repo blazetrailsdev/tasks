@@ -1,7 +1,7 @@
 ---
 rfc: "0486-typed-option-hashes"
 title: "Option hashes name their keys in the types"
-status: active
+status: closed
 created: 2026-12-31
 updated: 2027-01-01
 owner: "@deanmarano"

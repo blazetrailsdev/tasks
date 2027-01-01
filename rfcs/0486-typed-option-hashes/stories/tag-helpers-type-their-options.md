@@ -1,6 +1,6 @@
 ---
 title: "tag, contentTag and the tag builder name HTML attributes"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers

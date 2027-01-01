@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump can infer associations from column names"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump

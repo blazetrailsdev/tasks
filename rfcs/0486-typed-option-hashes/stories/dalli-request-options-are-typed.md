@@ -1,6 +1,6 @@
 ---
 title: "Dalli client methods name their request options"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: other-packages

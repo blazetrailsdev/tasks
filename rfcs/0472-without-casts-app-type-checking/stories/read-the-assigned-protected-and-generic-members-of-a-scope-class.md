@@ -1,6 +1,6 @@
 ---
 title: "read-the-assigned-protected-and-generic-members-of-a-scope-class"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

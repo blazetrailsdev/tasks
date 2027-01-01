@@ -18,17 +18,23 @@ closed-reason: null
 
 ## Context
 
-Rails writes the blank option's content from `include_blank` when it `is_a?(String)`
-(`vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/tags/select_renderer.rb:40`), and an
-`ActiveSupport::SafeBuffer` is a String. trails tests `typeof options["includeBlank"] === "string"`
-(`packages/actionview/lib/helpers/tags/select-renderer.ts`, `addOptions`), which is false for a
-`SafeBuffer`, so `select(..., { includeBlank: htmlSafe("None") })` renders an empty option with the
-label `" "` where Rails renders `None`. Found while typing `SelectOptions` (RFC 0486), which takes
-a string or a flag and leaves `SafeBuffer` out until this is fixed.
+An `ActiveSupport::SafeBuffer` is a String in Ruby. Four places in trails test
+`typeof x === "string"` where Rails tests for a String, so a `SafeBuffer` takes the wrong arm.
+Ruby paths are under `vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/`, trails paths
+under `packages/actionview/lib/helpers/`.
+
+| Rails                                       | trails                                  | Today                                                                                                |
+| ------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `add_options`, `tags/select_renderer.rb:40` | `addOptions`, `tags/select-renderer.ts` | `select(..., { includeBlank: htmlSafe("None") })` renders an empty option labelled `" "`, not `None` |
+| `prompt_text`, `form_options_helper.rb:843` | `promptText`, `form-options-helper.ts`  | a `SafeBuffer` prompt renders `Please select`                                                        |
+| `prompt_text`, `date_helper.rb:903`         | `promptText`, `date-helper.ts`          | `selectYear(null, { prompt: { year: htmlSafe("Pick &mdash;") } })` renders `Year`                    |
+| `prompt_option_tag`, `date_helper.rb:1176`  | `promptOptionTag`, `date-helper.ts`     | `selectYear(null, { prompt: htmlSafe("Pick &mdash;") })` renders `Year`                              |
+
+`selectTag` has no such test and already takes a `SafeBuffer`. RFC 0486 left `SafeBuffer` out of
+`SelectOptions` and of `DateSelectOptions.prompt` until this is fixed.
 
 ## Acceptance criteria
 
-- `addOptions` takes its String arm for a `SafeBuffer`.
-- `selectTag`'s `includeBlank` and the `prompt` of both are checked for the same test, and fixed where they have it.
-- `SelectOptions` and `SelectTagOptions` accept a `SafeBuffer` for `includeBlank` and `prompt`.
-- A test in `packages/actionview/test/template/` covers it, and fails without the fix.
+- Each of the four takes its String arm for a `SafeBuffer`, as Rails does.
+- `SelectOptions` accepts a `SafeBuffer` for `includeBlank` and `prompt`, and `DateSelectOptions` for `prompt`, also per part.
+- Tests in `packages/actionview/test/template/` cover the four, and fail without the fix.

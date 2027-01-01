@@ -1,6 +1,6 @@
 ---
 title: "an-example-apps-cast-count-cannot-rise"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
