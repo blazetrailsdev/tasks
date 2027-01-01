@@ -13,6 +13,7 @@ packages:
   - activemodel
   - activerecord-cli
   - scripts
+  - "discard"
 clusters:
   - app-tooling
   - rails-version
