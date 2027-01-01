@@ -1,7 +1,7 @@
 ---
 rfc: "0491-active-record-answers-what-rails-answers"
 title: "Active Record answers what Rails answers"
-status: draft
+status: active
 created: 2027-01-01
 updated: 2027-01-01
 owner: "@deanmarano"
