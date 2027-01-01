@@ -7,37 +7,21 @@
 // console side effects, so CLI mutation commands can run it against
 // post-mutation state and abort cleanly before committing. The CLI entry
 // (validate.mjs) is a thin wrapper that loads, prints, and sets exit code.
+import limits from "../config/limits.json" with { type: "json" };
 import { extractStoryPaths, relPath, RFC_STATUSES, STORY_STATUSES } from "./lib.mjs";
 
 export const MAX_LINES = 2000;
 
-// Upper bound on a story's `est-loc`. This mirrors btwhooks' PR_MAX_LOC — the
-// per-PR ceiling stated to worker agents in their "Hard rules" block — because
-// a story estimated above it cannot ship as the single PR the workflow
-// requires. It is NOT an independent rule this repo gets to set: when
-// PR_MAX_LOC is retuned, this follows, and the two drifting apart is the bug
-// this constant exists to make visible (it sat at 500 for a while after the
-// ceiling moved to 700, and at 800 after it moved to 1000, rejecting stories
-// the workers could have shipped).
+// Upper bound on a story's `est-loc`: the per-PR LOC ceiling, because a story
+// estimated above it cannot ship as the single PR the workflow requires. The
+// number lives only in config/limits.json. Read it there; do not copy it.
 //
 // Only checked on a story that still has to SHIP as that single PR — `draft`
 // and `ready` (and every in-flight status in between). A `done`/`closed`
 // story's `est-loc` is a historical estimate, not a claim about tomorrow's PR:
 // `strip-freeform-comments-ar-remaining-dirs` shipped as one deliberate 9000
 // LOC sweep (PR #7195) and the ceiling has nothing left to say about it.
-//
-// The live value is btwhooks' `PR_MAX_LOC` env var. This module stays pure (no
-// `process.*`), so each CLI entry point reads the env var with
-// `parseMaxEstLoc(process.env.PR_MAX_LOC)` and passes the result in as
-// `maxEstLoc`. When the env var is unset (CI, local runs), the ceiling falls
-// back to DEFAULT_MAX_EST_LOC, btwhooks' current value.
-export const DEFAULT_MAX_EST_LOC = 1000;
-export const MAX_EST_LOC = DEFAULT_MAX_EST_LOC;
-export function parseMaxEstLoc(raw) {
-  if (raw === undefined || raw === null || raw === "") return DEFAULT_MAX_EST_LOC;
-  const n = Number(raw);
-  return Number.isInteger(n) && n > 0 ? n : DEFAULT_MAX_EST_LOC;
-}
+export const MAX_EST_LOC = limits.pr_max_loc;
 
 // An RFC may lift that ceiling for its own stories with `max-est-loc: N` in its
 // README frontmatter. It is an owner decision recorded where the stories live,
@@ -46,9 +30,9 @@ export function parseMaxEstLoc(raw) {
 // working more than shipped small", 2026-10-07). The override has to be
 // honoured by the worker's PR ceiling too — the RFC README says so in its own
 // section — or the story still cannot ship as one PR.
-export function estLocCeiling(parent, maxEstLoc = DEFAULT_MAX_EST_LOC) {
+export function estLocCeiling(parent) {
   const override = parent?.frontmatter?.["max-est-loc"];
-  return Number.isInteger(override) && override > maxEstLoc ? override : maxEstLoc;
+  return Number.isInteger(override) && override > MAX_EST_LOC ? override : MAX_EST_LOC;
 }
 
 // Numeric-prefix pairs that legitimately share a four-digit prefix and predate
@@ -160,7 +144,7 @@ export const rfcIsOver = (status) => status === "closed" || status === "supersed
 // the file already holding its id, if another one does. Shared by the whole-tree
 // validate() below and validateStoryFile(), the CLI's authoring guard, so the
 // guard runs exactly the rules CI runs.
-function checkStory(s, { parent, duplicateOf, err, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
+function checkStory(s, { parent, duplicateOf, err }) {
   if (s.lines > MAX_LINES) err(s.file, `exceeds ${MAX_LINES}-line cap (${s.lines})`);
   if (duplicateOf) err(s.file, `duplicate story id "${s.id}" (already used by ${duplicateOf})`);
   const fm = s.frontmatter ?? {};
@@ -210,11 +194,11 @@ function checkStory(s, { parent, duplicateOf, err, maxEstLoc = DEFAULT_MAX_EST_L
   if (fm["deps-rfc"] && !Array.isArray(fm["deps-rfc"])) err(s.file, `deps-rfc must be an array`);
   if (fm["est-loc"] !== null && fm["est-loc"] !== undefined) {
     if (!Number.isInteger(fm["est-loc"])) err(s.file, `est-loc must be integer or null`);
-    else if (fm["est-loc"] > estLocCeiling(parent, maxEstLoc) && !isTerminal(fm.status))
+    else if (fm["est-loc"] > estLocCeiling(parent) && !isTerminal(fm.status))
       err(
         s.file,
-        `est-loc ${fm["est-loc"]} exceeds the ${estLocCeiling(parent, maxEstLoc)} LOC per-PR ceiling` +
-          (estLocCeiling(parent, maxEstLoc) > maxEstLoc ? ` (${s.rfc} max-est-loc)` : ""),
+        `est-loc ${fm["est-loc"]} exceeds the ${estLocCeiling(parent)} LOC per-PR ceiling` +
+          (estLocCeiling(parent) > MAX_EST_LOC ? ` (${s.rfc} max-est-loc)` : ""),
       );
   }
   // priority: optional integer; lower = higher ready-queue priority (absent = unprioritized)
@@ -341,7 +325,7 @@ export function unattributedWarnings({ rfcs, stories, changed }) {
   return warnings;
 }
 
-export function validate({ rfcs, stories, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
+export function validate({ rfcs, stories }) {
   const errors = [];
   const err = (file, msg) => errors.push(`${relPath(file)}: ${msg}`);
 
@@ -366,8 +350,8 @@ export function validate({ rfcs, stories, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
     if (fm.clusters && !Array.isArray(fm.clusters)) err(r.file, `clusters must be an array`);
     if (fm.packages && !Array.isArray(fm.packages)) err(r.file, `packages must be an array`);
     if (fm["max-est-loc"] != null) {
-      if (!Number.isInteger(fm["max-est-loc"]) || fm["max-est-loc"] <= maxEstLoc) {
-        err(r.file, `max-est-loc must be an integer above the ${maxEstLoc} default ceiling`);
+      if (!Number.isInteger(fm["max-est-loc"]) || fm["max-est-loc"] <= MAX_EST_LOC) {
+        err(r.file, `max-est-loc must be an integer above the ${MAX_EST_LOC} default ceiling`);
       }
     }
     for (const key of ["created", "updated"]) {
@@ -420,7 +404,7 @@ export function validate({ rfcs, stories, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
       err(s.file, `failed to parse: ${s.error}`);
       continue;
     }
-    checkStory(s, { parent: rfcById.get(s.rfc), duplicateOf: seenIds.get(s.id), err, maxEstLoc });
+    checkStory(s, { parent: rfcById.get(s.rfc), duplicateOf: seenIds.get(s.id), err });
     if (!seenIds.has(s.id)) seenIds.set(s.id, relPath(s.file));
     storyById.set(s.id, s);
   }
@@ -477,7 +461,7 @@ export function validate({ rfcs, stories, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
 // duplicate-id and dep-reference checks need their ids, never their bodies,
 // which is what keeps this cheap next to a whole-tree validate(). Returns bare
 // messages — the caller knows which file they are about.
-export function validateStoryFile({ rfcs, story, others, maxEstLoc = DEFAULT_MAX_EST_LOC }) {
+export function validateStoryFile({ rfcs, story, others }) {
   const errors = [];
   const err = (_file, msg) => errors.push(msg);
   if (story.error) {
@@ -487,7 +471,7 @@ export function validateStoryFile({ rfcs, story, others, maxEstLoc = DEFAULT_MAX
   const parent = rfcs.find((r) => r.dir === story.rfc && !r.error);
   const dup = others.find((o) => o.id === story.id);
   const duplicateOf = dup && `rfcs/${dup.rfc}/stories/${dup.id}.md`;
-  checkStory(story, { parent, duplicateOf, err, maxEstLoc });
+  checkStory(story, { parent, duplicateOf, err });
 
   // A file no other story depends on cannot close a cycle, so walking only its
   // own edges is complete; a self-dep is the one cycle it can form.
