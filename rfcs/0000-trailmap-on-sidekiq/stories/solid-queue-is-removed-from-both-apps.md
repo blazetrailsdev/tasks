@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: replace-solid-queue
-packages: []
+packages: ["solid-queue", "sidekiq", "activejob"]
 deps: ["the-hourly-syncs-run-on-sidekiq", "solid-queue-runs-a-job-ruby-enqueued"]
 deps-rfc: []
 est-loc: 900
@@ -26,10 +26,10 @@ The held commit `d9ca015f` removes most of it: `bin/jobs`, `config/queue.yml`, `
 
 ## Acceptance criteria
 
-- [ ] The syncs have run on Sidekiq for 7 days with the numbers in `the-hourly-syncs-run-on-sidekiq`.
+- [ ] Before this PR is opened, the syncs have run on Sidekiq for 7 days: at least 160 of 168 runs of each finished, and no two runs of one sync overlapped. The PR gives the numbers.
 - [ ] The default adapter is `sidekiq` in both apps, and the per-class settings are gone. Previews use the `test` adapter. Development and tests are unchanged.
 - [ ] Every production process refuses to start without `REDIS_URL`, except in a preview. The image build, which has none, still passes.
 - [ ] No Solid Queue dependency, process, configuration, schema, database entry, fixture or health check is left in either app. `git grep -i 'solid.queue'` finds only history in documents.
 - [ ] `rails/DEVIATIONS.md` describes the queue as it now is.
-- [ ] `docs/deploy.md` gives the cutover, the rollback, and the removal of the `/app/storage` mount and its file after a week.
+- [ ] `docs/deploy.md` gives the cutover, the rollback, and the removal of the `/app/storage` mount and its file after a week. Going back after that means adding the mount again.
 - [ ] `worker` is at scale 0 before the deploy, and the old queue database has no unfinished job.

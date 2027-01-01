@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: install
-packages: []
+packages: ["rack"]
 deps: []
 deps-rfc: []
 est-loc: 60

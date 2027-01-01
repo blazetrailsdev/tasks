@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: gate
-packages: []
+packages: ["sidekiq"]
 deps: ["shared-redis-is-linked-and-both-workers-run"]
 deps-rfc: []
 est-loc: 60

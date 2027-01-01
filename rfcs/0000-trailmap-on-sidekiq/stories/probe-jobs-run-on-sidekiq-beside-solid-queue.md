@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: beside-solid-queue
-packages: []
+packages: ["sidekiq", "activejob", "solid-queue"]
 deps: ["trailmap-installs-the-private-sidekiq-package", "twin-bundles-the-sidekiq-gem"]
 deps-rfc: []
 est-loc: 700
@@ -41,5 +41,5 @@ Take these from the held commit `d9ca015f` by hand: `retry: 0`, `config/sidekiq.
 - [ ] The `sidekiq` process refuses to start in production without `REDIS_URL`. The web process starts.
 - [ ] A failed job reaches Bugsink from each app's worker, including one that fails just before the worker stops.
 - [ ] `smoke-image.sh` starts the worker from the image, sees it register, and sees it stop with status 0 inside 30 s.
-- [ ] CI has a `redis:8.2.1` service for both suites, and fails when `REDIS_TEST_URL` is missing. Both suites clear `REDIS_URL`.
-- [ ] `preview.sh` removes `REDIS_URL` from a preview app and sets `sidekiq=0`.
+- [ ] CI has a `redis:8.2.1` service for both suites, and fails when `REDIS_TEST_URL` is missing. Both suites clear `REDIS_URL`, and a test that needs Sidekiq sets it to a database of its own.
+- [ ] `preview.sh` removes `REDIS_URL` from a preview app, and fails when a preview runs a `sidekiq` process. It still works for a PR whose `Procfile` has none.

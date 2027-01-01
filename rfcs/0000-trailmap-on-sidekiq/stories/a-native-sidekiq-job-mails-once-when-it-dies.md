@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: beside-solid-queue
-packages: []
+packages: ["sidekiq", "actionmailer"]
 deps: ["probe-jobs-run-on-sidekiq-beside-solid-queue"]
 deps-rfc: []
 est-loc: 450
@@ -26,6 +26,8 @@ A native job has no `after_discard`, so a failure would be silent. Sidekiq calls
 
 `OpsMailer.jobFailed` takes the class, id, arguments, number of runs and the exception (`app/jobs/application-job.ts:40-60`). `retry_count` is 0 on the first failure, so the number of runs is one more.
 
+Bugsink differs between the apps. trailmap hears of a native failure through `Trails.error`. The twin would not: sentry-rails 7.3.0 wraps only Active Job and leaves `register_error_subscriber` off (`lib/sentry/rails/configuration.rb:201`). Turning it on could report each Active Job failure twice, so the twin adds `sentry-sidekiq` 7.3.0.
+
 `/mail-test` has a button for `FailingProbeJob` (`app/controllers/mail-tests-controller.ts:48-64`).
 
 ## Acceptance criteria
@@ -34,6 +36,7 @@ A native job has no `after_discard`, so a failure would be silent. Sidekiq calls
 - [ ] Each app runs a native queue entry the other wrote, from committed fixtures, and checks its own still matches.
 - [ ] One death handler in each app, registered for the worker only, sends the same mail as `ApplicationJob`. It skips jobs with `wrapped`.
 - [ ] With a real worker and a job allowed two retries, three runs send exactly one mail that says three runs. `FailingProbeJob` still sends exactly one.
+- [ ] A failing native job reaches Bugsink from both apps. A failing `FailingProbeJob` is still reported exactly once from each.
 - [ ] A mail that cannot be sent is logged, and the job is still in the dead set.
 - [ ] `/mail-test` can enqueue a failing native job. With no Redis it answers 502 with the reason, and in a preview the button says the queue is not available.
 - [ ] The class is on the list of jobs that may cross.

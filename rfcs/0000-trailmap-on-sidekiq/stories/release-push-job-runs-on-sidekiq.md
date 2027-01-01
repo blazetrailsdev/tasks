@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: replace-solid-queue
-packages: []
+packages: ["sidekiq", "activejob"]
 deps: ["sidekiq-phase-one-gate"]
 deps-rfc: []
 est-loc: 200

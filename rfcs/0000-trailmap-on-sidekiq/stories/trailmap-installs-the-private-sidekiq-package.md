@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: install
-packages: []
+packages: ["sidekiq", "connection-pool", "i18n", "redis-client"]
 deps: ["bump-trailmap-to-the-release-with-trails-12023", "sidekiq-releases-an-installable-tarball"]
 deps-rfc: []
 est-loc: 350

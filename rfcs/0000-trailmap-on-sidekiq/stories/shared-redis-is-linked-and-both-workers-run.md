@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: beside-solid-queue
-packages: []
+packages: ["sidekiq"]
 deps: ["both-apps-mount-the-sidekiq-web-ui", "queue-checks-record-every-crossing"]
 deps-rfc: []
 est-loc: 150

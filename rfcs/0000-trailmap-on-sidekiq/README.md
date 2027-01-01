@@ -5,7 +5,19 @@ status: draft
 created: 2027-01-01
 updated: 2027-01-01
 owner: "@deanmarano"
-packages: []
+packages:
+  - actionmailer
+  - actionpack
+  - activejob
+  - activerecord
+  - connection-pool
+  - devise
+  - fugit
+  - i18n
+  - rack
+  - redis-client
+  - sidekiq
+  - solid-queue
 clusters:
   - install
   - beside-solid-queue
@@ -116,7 +128,7 @@ The cost is that extra step, in every place that installs:
 **Choosing the adapter.** The application default stays `solid_queue`. Each probe class sets its own adapter to `sidekiq` when `REDIS_URL` is set, and otherwise inherits the default. So:
 
 - the code can merge and deploy before Redis exists, and nothing changes;
-- linking Redis is the cutover, and unlinking it is the rollback;
+- linking Redis is the cutover, and unlinking it is the rollback, each from the app's next restart;
 - previews, tests and development have no `REDIS_URL` and behave as they do today.
 
 **A second process.** Both `Procfile`s gain `sidekiq:` beside `worker:`. dokku starts a new non-web process type at scale 0, so the operator turns it on.
@@ -153,7 +165,12 @@ Each app has one queue, and its worker reads only that one: `trailmap` and `trai
 - The number of runs is `retry_count + 1`.
 - A failed mail is logged and does not hide the job's own error.
 
-**Bugsink.** Sidekiq runs each job inside the app's reloader (`lib/sidekiq/trails.ts:20`), which reports an unhandled error to `Trails.error` as Solid Queue does. Each failed attempt of a native job is therefore reported. The worker must also flush Sentry before it exits, as `config/initializers/error-reporting.ts:40` does for Solid Queue.
+**Bugsink.** The two apps report errors differently.
+
+- **trailmap:** Sidekiq runs each job inside the app's reloader (`lib/sidekiq/trails.ts:20`), which reports an unhandled error to `Trails.error`, and trailmap subscribes to that. Both kinds of job are covered. The worker must flush Sentry before it exits, as `config/initializers/error-reporting.ts:40` does for Solid Queue.
+- **Twin:** sentry-rails 7.3.0 wraps Active Job itself, so those failures are reported. It does not subscribe to `Rails.error` unless told to, so a native job's failure would reach nobody. The twin adds `sentry-sidekiq` 7.3.0 with the first native job.
+
+A native job that is retried is reported on every failed attempt, and mailed once.
 
 ### When Redis is unreachable
 
@@ -166,9 +183,9 @@ Each app has one queue, and its worker reads only that one: `trailmap` and `trai
 
 ### Previews, development and tests
 
-- **Previews never reach production's Redis.** They have no `REDIS_URL`, and `preview.sh` removes one if it finds it and stops if it cannot. A preview runs no worker, as decided in `docs/deploy.md:1330`. The button for the native job says the queue is not available.
+- **Previews never reach production's Redis.** They have no `REDIS_URL`, and `preview.sh` removes one if it finds it and stops if it cannot. The `sidekiq` process stays at dokku's default scale of 0, because a preview runs no worker, as decided in `docs/deploy.md:1330`. The button for the native job says the queue is not available.
 - **CI** gets a `redis:8.2.1` service for the two suites that need it, named by `REDIS_TEST_URL`. Each test file uses its own database number. Without the variable those tests skip, so CI fails if the variable is missing.
-- **The suites clear `REDIS_URL`**, so a test never writes to a real queue.
+- **The suites clear `REDIS_URL`**, so a test never writes to a real queue. A test that needs Sidekiq sets it to its own database on the CI Redis.
 
 ### Each app runs the other's jobs
 
@@ -195,7 +212,7 @@ Two probes run by hand prove little, so each app enqueues checks on a schedule. 
 
 Each check is a row in the hub database, which both apps share: who enqueued it, by which path, for which queue, when, which app ran it, when, and how many times. That gives eight rows an hour, and the gate is a query over them.
 
-`/up/queues`, beside `/up/ready`, answers 503 when no live process reads the app's queue or its oldest job has waited more than five minutes. `smoke-prod.sh` calls it.
+`/up/queues`, beside `/up/ready`, answers 503 when no live process reads the app's queue or its oldest job has waited more than five minutes. With no `REDIS_URL` it answers 200 and says so. `smoke-prod.sh` calls it in both apps.
 
 ### The gate between the phases
 
@@ -290,11 +307,11 @@ The port's own test suite stays in trails. The third item is replaced before the
 
 **How to go back:**
 
-|                              | Phase 1                                                                    | Phase 2                                                                                       |
-| ---------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| One app                      | `ps:scale sidekiq=0`, then unlink Redis. The probes return to Solid Queue. | Revert the PR that moved the job. Solid Queue is still installed until the last story.        |
-| Jobs already in Redis        | They stay there. They are only checks.                                     | Drain the queue before reverting.                                                             |
-| After Solid Queue is removed | Not applicable                                                             | Revert the removal. `db:prepare` recreates the queue database, and the schedule starts again. |
+|                              | Phase 1                                                                    | Phase 2                                                                                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One app                      | `ps:scale sidekiq=0`, then unlink Redis. The probes return to Solid Queue. | Revert the PR that moved the job. Solid Queue is still installed until the last story.                                                                              |
+| Jobs already in Redis        | They stay there. They are only checks.                                     | Drain the queue before reverting.                                                                                                                                   |
+| After Solid Queue is removed | Not applicable                                                             | Revert the removal. `db:prepare` recreates the queue database, and the schedule starts again. The `/app/storage` mount must still be there, or be added back first. |
 
 **Moving the syncs** happens in one deploy that takes them out of Solid Queue's schedule and puts them in Sidekiq's. It is started between :25 and :55, with no sync running, so neither schedule fires while both images are up.
 

@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: replace-solid-queue
-packages: []
+packages: ["sidekiq", "activejob", "solid-queue"]
 deps:
   [
     "sidekiq-jobs-get-a-schedule-and-a-lock",
@@ -44,4 +44,5 @@ Reuse the `aroundPerform` hooks and `isQueued` from `d9ca015f`, with the new loc
 - [ ] A failed `TasksSyncJob` reaches Bugsink once and sends no mail. A `StatsSyncJob` that fails for good mails once.
 - [ ] A sync never blocks Node for 30 seconds. The PR measures the longest block in a real run of each.
 - [ ] The runbook says to deploy between :25 and :55 with no sync running, and how to go back.
-- [ ] Seven days later, at least 160 of 168 runs of each sync finished, and no two runs of one sync overlapped.
+- [ ] Each run logs its start, its end and its execution, so that finished and overlapping runs can be counted. `solid-queue-is-removed-from-both-apps` needs those counts.
+- [ ] After the deploy, one scheduled run of each sync finishes, and one is cut off by a deploy and runs again.

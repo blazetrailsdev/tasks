@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: beside-solid-queue
-packages: []
+packages: ["sidekiq", "actionpack", "devise"]
 deps: ["probe-jobs-run-on-sidekiq-beside-solid-queue"]
 deps-rfc: []
 est-loc: 350
@@ -35,6 +35,6 @@ See the RFC, "The Web UI". Line numbers are trailmap `7980bacc` and sidekiq `212
 - [ ] `sidekiq` is a reserved owner name in both apps.
 - [ ] A test deletes a job through the UI with `Sec-Fetch-Site: same-origin`, and gets 403 without the header.
 - [ ] The stylesheet and script are served from the built image in both apps.
-- [ ] The UI is not mounted when `REDIS_URL` is unset, which includes every preview.
+- [ ] The UI is not mounted when `REDIS_URL` is unset, which includes every preview. The suites clear that variable, so these tests draw the routes with it set to a CI database.
 - [ ] `rails/script/tandem --sidekiq` compares the UI's pages from two development servers on one Redis. Each difference is listed as intended with a reason, or filed against the sidekiq repository.
 - [ ] `docs/deploy.md` says who can open it, that its writes are not on `/log`, and what its Stop button does to a worker.

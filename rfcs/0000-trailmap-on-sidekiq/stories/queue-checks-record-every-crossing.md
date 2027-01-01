@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0000-trailmap-on-sidekiq"
 cluster: beside-solid-queue
-packages: []
+packages: ["sidekiq", "activejob", "activerecord", "actionpack"]
 deps: ["a-native-sidekiq-job-mails-once-when-it-dies"]
 deps-rfc: []
 est-loc: 700
@@ -28,7 +28,7 @@ Both apps use the `trailmap-hub` database (`docs/deploy-rails.md:15`), so one ta
 
 - [ ] A hub table records each check: who enqueued it, Active Job or native, for which queue, when, which app ran it, when it first ran, and how many times. The row is written before the job is enqueued. An enqueue that fails is recorded on the row.
 - [ ] A loopback-only `POST` in each app enqueues four checks: both paths, to both queues. `TandemProbeJob` and `NativeProbeJob` record the run. A check run twice counts two runs.
-- [ ] `/up/queues`, loopback-only in both apps, answers 503 when no live process reads the app's queue or its oldest job has waited more than five minutes. It names the reason. `smoke-prod.sh` calls it when `REDIS_URL` is set for the app.
+- [ ] `/up/queues`, loopback-only in both apps, answers 503 when no live process reads the app's queue or its oldest job has waited more than five minutes. It names the reason. With no `REDIS_URL` it answers 200 and says that Sidekiq is off. `smoke-prod.sh` calls it in both apps. Today that script reads one origin, trailmap's (`scripts/smoke-prod.sh:34`), and the twin listens on `127.0.0.1:8081`.
 - [ ] A script prints conditions 1 and 2 of the gate for a range of days, and lists every check that ran twice, never ran or ran in the wrong app. Tests cover each of those.
 - [ ] Rows older than 60 days are deleted by the same endpoint.
 - [ ] `docs/deploy.md` has the crontab line for the host.
