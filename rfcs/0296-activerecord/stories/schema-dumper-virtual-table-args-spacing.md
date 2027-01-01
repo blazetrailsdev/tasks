@@ -7,7 +7,7 @@ cluster: null
 packages: ["activerecord"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 15
 priority: null
 pr: null
 claim: null
@@ -23,3 +23,11 @@ Dumping a schema with an FTS5 virtual table writes `await ctx.createVirtualTable
 ## Acceptance criteria
 
 - The SQLite schema dumper writes virtual-table arguments as Rails' `inspect` does, with ", " separators, and a test pins it.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+The dumper still writes them with `JSON.stringify`, which puts no space after a comma.
+
+Left out of the RFC "Active Record answers what Rails answers" to make room for stories that active RFCs wait for.

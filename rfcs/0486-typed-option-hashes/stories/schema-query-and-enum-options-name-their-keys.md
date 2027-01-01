@@ -29,7 +29,7 @@ From `vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/`
 - `column_exists?` reads the keys in `column_options_keys` and drops others. `index_exists?` passes its keys to `IndexDefinition#defined_for?` (both in `abstract/`).
 - `create_enum` and `enable_extension` accept keyword arguments and read none (`postgresql_adapter.rb:488,556`). `rename_table` reads only `_uses_legacy_table_name`, which Rails' own compatibility layer passes.
 
-RFC 0296's `migration-option-types-accept-what-rails-accepts` widens option types that are too narrow. It does not cover these methods.
+`migration-option-types-accept-what-rails-accepts` (RFC "Active Record answers what Rails answers") widens option types that are too narrow. It does not cover these methods.
 
 ## Acceptance criteria
 

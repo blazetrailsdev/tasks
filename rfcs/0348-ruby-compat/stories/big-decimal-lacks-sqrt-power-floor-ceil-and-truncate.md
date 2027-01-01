@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
-packages: []
+packages: ["app-parity", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 200
@@ -28,3 +28,11 @@ closed-reason: null
 - [ ] The five methods and `**` are ported with MRI's arguments, return types (an Integer with no argument for
       `floor`, `ceil` and `truncate`) and errors, checked against Ruby 3.3.11.
 - [ ] The `bigdecimal` row of `gem-not-needed.json` no longer names them.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
+
+`sqrt`, `power`, `floor`, `ceil` and `truncate` are all undefined on a `BigDecimal`.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It adds methods, and a search of `packages/*/lib` found no caller. Start it when one exists.

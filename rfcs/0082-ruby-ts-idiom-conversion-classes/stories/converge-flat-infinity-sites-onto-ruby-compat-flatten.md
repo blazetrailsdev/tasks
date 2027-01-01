@@ -21,7 +21,7 @@ closed-reason: null
 Ruby's `Array#flatten` (`vendor/ruby/v3.3.11/array.c:6476` `rb_ary_flatten`) sends `to_ary` to each
 element; JS `flat(Infinity)` flattens only native arrays. CLAUDE.md § "Native first" keeps
 `xs.flat(Infinity)` where every element is a plain value, and `ruby-compat-native-credits-and-sweep`
-(RFC 0332) owns that rule. This story is what is left: the sites where an element can answer `to_ary`.
+(RFC "Ruby values answer as MRI does") owns that rule. This story is what is left: the sites where an element can answer `to_ary`.
 
 A loaded `Relation` answers `toAry` (`packages/activerecord/lib/relation.ts:770`), so Rails'
 `post.comments.concat(relation)` and `delete(relation)` take the relation's records. In trails:

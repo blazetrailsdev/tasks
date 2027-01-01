@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 15
 priority: null
 pr: null
 claim: "2026-12-11T13:12:32Z"
@@ -31,3 +31,7 @@ The `PERMANENT` receipt has no operator ruling or CLAUDE.md section behind it.
 
 - The hook fires at the first reference to `ActionText::Content` (or at the engine's eager load), in a booted application and in a library import alike, and still after an application's `to_prepare` blocks; `packages/lexxy/test/sanitization-order.trails.test.ts` keeps passing.
 - Or the operator rules the `afterInitialize` arm permanent, and the ruling is recorded in `packages/actiontext/CLAUDE.md` for the receipt to cite.
+
+## Ruling (operator, 2027-01-01)
+
+The `afterInitialize` arm in `packages/actiontext/lib/engine.ts` is permanent: the second acceptance criterion applies, and the first does not. What is left is to record this ruling in `packages/actiontext/CLAUDE.md` and have the `@inventedArm` receipt cite it.

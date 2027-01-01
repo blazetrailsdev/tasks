@@ -33,7 +33,7 @@ what Rails mixes in at boot, because `rails-api.json` does not have it:
   (`vendor/rails/v8.1.4.1/actionpack/lib/action_dispatch/testing/integration.rb:443`)
 
 A hand list goes stale at the next Rails bump. `attribute-on-load-include-to-hook-target-class`
-(RFC 0332) makes the extractor attribute an `include` in an `on_load` block to the hook's
+(RFC "Parity checks give right answers") makes the extractor attribute an `include` in an `on_load` block to the hook's
 class. The manifest already reads the extractor's `bootMixins`.
 
 ## Acceptance criteria

@@ -24,7 +24,7 @@ trailmap will install the port before it is on npm (the `trailmap-on-sidekiq` RF
 
 `pnpm pack` in a clean clone makes a 396 KB tarball with `dist`, `bin`, `web` and the licence texts. It was installed in a scratch app with pnpm 10 beside `@blazetrails/*` 0.1.0-alpha0.22 and loaded on Node 26. `"private": true` (`package.json:4`) blocks a registry publish but not `pnpm pack`. The build runs from `prepack` (`package.json:54`).
 
-This does not publish to npm and does not answer RFC 0409's open questions, which `sidekiq-publish-to-npm` waits for.
+This does not publish to npm and does not wait for the rename to Trailcrew, which is on hold.
 
 ## Acceptance criteria
 

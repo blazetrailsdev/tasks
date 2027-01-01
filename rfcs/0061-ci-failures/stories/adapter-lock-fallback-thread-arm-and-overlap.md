@@ -27,4 +27,10 @@ Two remaining lock-ownership hazards on the browser's `fallback` async-context a
 
 - [ ] Keep the operator ruling in `packages/activesupport/CLAUDE.md`, "A thread-owned lock is owned by the Fiber" (trails#9706): `mon_enter` / `mon_exit` record `Fiber.current`, so do not port `thread_monitor.rb`'s `@owner = Thread.current` literally. Instead, make the Thread arm's release independent of the `Fiber.current()` lookup after an await, for example by releasing with the owner recorded on entry, as `Monitor#synchronize` does. Converge onto Rails' `ThreadMonitor` name (`abstract_adapter.rb:197`) only where that keeps Fiber ownership.
 - [ ] A trails test on the `fallback` adapter covers a Thread-locked adapter whose awaited block runs inside a Fiber. It fails on the current code and passes after the fix.
-- [ ] A trails test on the `fallback` adapter runs two overlapping `synchronize` calls from unrelated flows. Either it passes, or the overlap failure is fixed in ruby-compat's monitor.
+- [ ] A trails test on the `fallback` adapter runs two overlapping `synchronize` calls from unrelated flows. It raises in both end orders, and a nested `synchronize` in one flow still works.
+
+## Ruling (operator, 2027-01-01)
+
+On the `fallback` adapter, every overlap of two unrelated `synchronize` flows raises. None is silent, whichever flow ends first. Waiting is ruled out, because it deadlocks a nested call, and the owner is not passed explicitly.
+
+A nested call after an await looks the same as an unrelated one there. If raising on every overlap would also break a valid nested call, stop and report it with the case. trails#11392 does the first two criteria.

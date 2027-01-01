@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-26
 rfc: "0348-ruby-compat"
 cluster: null
-packages: []
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 40
@@ -33,7 +33,14 @@ receiver. trails#11872 hit this and called `update` on a fresh copy instead.
 
 ## Acceptance criteria
 
-- [ ] `dup` of a native `Map` answers a new `Map` with the same entries, so `merge` on a `Map`
-      receiver keeps them and leaves the receiver unchanged.
+- [ ] `merge` on a `Map` receiver keeps its entries and leaves the receiver unchanged.
 - [ ] The conflict-block form of `merge` works on a `Map` receiver.
-- [ ] A test covers both and fails on the current code.
+- [ ] A test covers both.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
+
+`merge(new Map([["a", 1]]), { b: 2 })` answers `{"b"=>2}`. Ruby keeps both pairs. The cause is `dup`, which has no `Map` arm.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. A caller that holds a `Map` can copy it with `new Map(map)`. Look for that fix first.

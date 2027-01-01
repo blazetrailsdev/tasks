@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-30
 rfc: "0348-ruby-compat"
 cluster: null
-packages: []
-deps: []
+packages: ["ruby-compat"]
+deps: ["big-decimal-zero-keeps-its-exponent-word"]
 deps-rfc: []
 est-loc: 150
 priority: null
@@ -32,3 +32,11 @@ Found by the msgpack fuzzer work in trails#12064.
 - `exponent()` answers a `number` while it is safe and a `bigint` past that, as other Integers here do.
 - No measurable cost to `new BigDecimal(string)` or arithmetic at ordinary exponents, with a benchmark in the PR.
 - The new cases fail before the change.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
+
+`BigDecimal("1e1024819115206086200")` prints `0.1e1024819115206086201` in Ruby and `0.1e1024819115206086100` in trails. This story edits the same exponent code as `big-decimal-zero-keeps-its-exponent-word`, so it comes after it.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It matters only for an exponent past 2\*\*53. Start it when a caller holds one.

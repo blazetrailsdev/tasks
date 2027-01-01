@@ -44,3 +44,7 @@ The spec helpers of `spec/support/spec_helpers.rb` that need the API are not in
 - [ ] Every file above ported.
 - [ ] Bodies over 1 MiB, unsupported content encodings and mismatched
       parameter shapes answer `request_invalid`.
+
+## Ruling (operator, 2027-01-01)
+
+The 1000 LOC PR ceiling is waived for this story. It lands as one PR, from the local trails branch `flipper-api-params-and-action-wip` (`f1c2284e0b`) rebased on main. Drop its `constants.dalli` and `constants.flipper-setup-generator` generated files, which trails#12107 landed.

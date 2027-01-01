@@ -42,7 +42,7 @@ likely cost is that copy plus the deletes; profile before relying on it.
 the result is the same if the plain-object arm only copies the pairs it keeps.
 
 `hash-delete-if-keep-if-reject-have-no-map-arm` changes what the same function
-returns for a `Hash` and a bare `Map`. It does not cover cost; land the two in
+returns for a `Hash`. It does not cover cost; land the two in
 either order, but re-read the other first.
 
 ## Acceptance criteria

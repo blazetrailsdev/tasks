@@ -49,7 +49,7 @@ It is the first application to use `@blazetrails/sidekiq`, the port in the priva
 ## Decided by the operator (2027-01-01)
 
 1. **Beside Solid Queue first, then replace it.** In phase 1 Solid Queue stays the default adapter and keeps both hourly syncs. Phase 2 moves the rest and removes it.
-2. **Private install.** CI and the image install the package with a token. The questions in `sidekiq-publish-to-npm` (RFC 0444) stay open and do not block this RFC.
+2. **Private install.** CI and the image install the package with a token. Publishing (`sidekiq-publish-to-npm`, RFC 0444) does not block this RFC, and neither does the rename to Trailcrew, which is on hold.
 3. **First jobs:** `TandemProbeJob`, `FailingProbeJob`, and a new job written against Sidekiq's own API.
 4. **One shared Redis, and a Web UI in each app** behind the existing Authelia sign-in.
 
@@ -372,7 +372,7 @@ Each story is one PR. Phase 2 depends on the gate.
    4. `solid-queue-runs-a-job-ruby-enqueued` (RFC 0351), at any time
    5. `solid-queue-is-removed-from-both-apps`
 
-`trailmap-worker-runs-sidekiq` (RFC 0136) is covered by the stories in step 4. The proposal is to close it as superseded when this RFC merges.
+`trailmap-worker-runs-sidekiq` (RFC 0136) is covered by the stories in step 4. The operator agreed on 2027-01-01 to close it as superseded.
 
 ## Verification
 

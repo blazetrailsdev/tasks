@@ -4,8 +4,8 @@ status: draft
 updated: 2026-12-24
 rfc: "0332-parity"
 cluster: null
-packages: []
-deps: []
+packages: ["parity"]
+deps: ["casecmp-is-receiver-first-in-call-args"]
 deps-rfc: []
 est-loc: 80
 priority: null
@@ -31,3 +31,11 @@ The call-args gate cannot align ruby-compat's `b(x)` with Ruby's `String#b` when
 
 - [ ] The gate aligns `b(x)` with a chained-receiver `String#b`, credited by the ruby-compat callee and not by the bare name `b`, with a comparer test for the match and for a real extra argument still failing.
 - [ ] Every `@missingRailsArgs b` receipt the change makes stale is deleted; any that remains is there for another reason, which is read against its Ruby source.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+Four `@missingRailsArgs b` receipts are still in the tree. This story edits the same alignment code as `casecmp-is-receiver-first-in-call-args`, so it comes after it.
+
+Left out of the RFC "Parity checks give right answers" to make room for stories that active RFCs wait for.

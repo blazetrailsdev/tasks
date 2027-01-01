@@ -34,6 +34,12 @@ Found in trails#11937. devise-security adds `checkCaptcha` and `checkSecurityQue
 ## Acceptance criteria
 
 - [ ] With `config.eagerLoad` true and false, a `toPrepare` block that adds a callback to an engine's class runs before an app class extending it is loaded, at boot and after a reload. A test covers it.
-- [ ] The constants that `toPrepare` blocks and earlier initializers read are still loaded by the time they are read.
+- [ ] A `toPrepare` block that reads an app constant awaits its load. Constants that earlier initializers read are still loaded by then.
 - [ ] `Users::UnlocksController` in `examples/devise-gallery` uses `skipBeforeAction` in place of its two empty methods, and its JSDoc and the README's sentence on them are updated.
-- [ ] If the order cannot change under the forced eager load, the operator rules on it.
+- [x] The operator has ruled on the order (below).
+
+## Ruling (operator, 2027-01-01)
+
+`toPrepare` blocks run before the app's files load, as in Rails. A block that looks up an app constant awaits the load itself (`rbAutoloadLoad` or `eagerLoadDir`). The forced eager load (RFC 0286) stays; only the order changes.
+
+Two framework blocks rely on loaded app files and have to change with it: the one in `packages/actiontext/lib/engine.ts`, which scans `Base.descendants`, and the one in `packages/trailties/lib/trailties/active-record.ts`, which warms the connection pools. This order has not been tried yet. If one of them cannot work, stop and report it. Record the rule in `packages/trailties/CLAUDE.md`.

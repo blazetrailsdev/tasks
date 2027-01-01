@@ -6,6 +6,7 @@ created: 2026-12-09
 updated: 2026-12-09
 owner: "@deanmarano"
 packages:
+  - "app-parity"
   - "ruby-compat"
   - "activemodel"
   - "rack-cors"

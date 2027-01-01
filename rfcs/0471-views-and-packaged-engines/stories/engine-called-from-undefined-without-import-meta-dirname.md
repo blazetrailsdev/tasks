@@ -25,5 +25,11 @@ closed-reason: null
 ## Acceptance criteria
 
 - A framework engine's `calledFrom` is derived where Rails derives it, in the port of `Engine.inherited`'s registration (`engine.rb:360-371`), from a source that exists off Node (`import.meta.url` through the path adapter's `fileURLToPath`, or the caller location), not from `import.meta.dirname` at each call site.
-- Booting `examples/browser-sqlite` passes `pnpm smoke` with the `importMetaPaths` plugin and the `SEAT_FRAMEWORK_DIR` global removed from the example.
+- Booting `examples/browser-sqlite` passes `pnpm smoke`, with the `importMetaPaths` plugin kept.
 - No `Engine.register(this, import.meta.dirname)` remains in a package's `lib/`.
+
+## Ruling (operator, 2027-01-01)
+
+Option (a): a bundle keeps a build-time plugin that gives each engine its path, because `import.meta.url` in a bundle is the chunk's URL. The smoke criterion no longer asks for `importMetaPaths` to be removed.
+
+trails#11999 already registers engines with `import.meta.url`. Check the other two criteria against main first, and close the story if both are met.
