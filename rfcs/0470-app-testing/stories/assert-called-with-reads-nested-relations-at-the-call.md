@@ -1,6 +1,6 @@
 ---
 title: "assertCalledWith reads every nested relation as it was at the call"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null

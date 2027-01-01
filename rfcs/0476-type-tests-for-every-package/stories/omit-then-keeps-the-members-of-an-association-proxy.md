@@ -1,6 +1,6 @@
 ---
 title: "omit-then-keeps-the-members-of-an-association-proxy"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null

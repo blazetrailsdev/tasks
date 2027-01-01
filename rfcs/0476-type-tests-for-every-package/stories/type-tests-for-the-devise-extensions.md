@@ -1,6 +1,6 @@
 ---
 title: "The Devise extensions have type tests"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests

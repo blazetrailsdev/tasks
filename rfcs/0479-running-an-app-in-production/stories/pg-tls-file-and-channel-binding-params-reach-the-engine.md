@@ -1,7 +1,7 @@
 ---
 title: "pg: sslrootcert, sslcert, sslkey and channel_binding reach the connection"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["pg"]
@@ -9,9 +9,9 @@ deps: ["pg-sslmode-prefer-and-allow-try-tls"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12172
+claim: "2027-01-01T17:21:44Z"
+assignee: "example-chat-bin-jobs-exits-after-its-command"
 blocked-by: null
 closed-reason: null
 ---

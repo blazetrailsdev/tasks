@@ -1,6 +1,6 @@
 ---
 title: "an-app-declares-the-types-of-its-own-config-settings"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

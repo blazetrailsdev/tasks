@@ -1,6 +1,6 @@
 ---
 title: "password reads as null on a model with magic links"
-status: draft
+status: claimed
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T17:34:19Z"
+assignee: "devise-password-readers-on-the-model-class"
 blocked-by: null
 closed-reason: null
 ---

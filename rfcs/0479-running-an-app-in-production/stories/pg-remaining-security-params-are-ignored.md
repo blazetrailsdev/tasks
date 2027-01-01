@@ -1,6 +1,6 @@
 ---
 title: "pg: sslcrl, require_auth, requirepeer and the other unread libpq parameters act or raise"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null

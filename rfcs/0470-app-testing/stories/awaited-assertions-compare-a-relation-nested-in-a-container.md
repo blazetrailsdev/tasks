@@ -1,6 +1,6 @@
 ---
 title: "awaited assertions compare a relation nested in a container"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null

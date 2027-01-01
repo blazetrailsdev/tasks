@@ -1,6 +1,6 @@
 ---
 title: "case-equality-and-cmp-read-a-promise-as-true"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null

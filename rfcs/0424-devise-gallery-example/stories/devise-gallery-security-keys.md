@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: a security key as the second step at sign-in"
-status: ready
-updated: 2026-12-31
+status: claimed
+updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-webauthn", "website"]
@@ -15,8 +15,8 @@ deps-rfc: []
 est-loc: 450
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T17:29:30Z"
+assignee: "devise-gallery-page-titles"
 blocked-by: null
 closed-reason: null
 ---

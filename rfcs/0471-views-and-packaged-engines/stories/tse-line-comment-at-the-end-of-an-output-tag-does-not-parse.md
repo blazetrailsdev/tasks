@@ -1,6 +1,6 @@
 ---
 title: "A line comment at the end of an output tag does not parse"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
