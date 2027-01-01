@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-active-model-serializers-gem-port"
 cluster: json-api
 packages: ["active-model-serializers"]
-deps: ["ams-package-setup"]
+deps: ["ams-json-api-documents"]
 deps-rfc: []
 est-loc: 290
 priority: null
@@ -47,4 +47,4 @@ definitions.
 
 - [ ] `jsonapiParse` and `jsonapiParseBang` are synchronous.
 - [ ] Trails-only: a body with `__proto__` and `constructor` among its attributes and relationships changes no prototype.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

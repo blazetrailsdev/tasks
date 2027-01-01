@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-model-and-lint"]
 deps-rfc: []
-est-loc: 980
+est-loc: 640
 priority: null
 pr: null
 claim: null
@@ -30,8 +30,15 @@ the superclass is tried. Adapters are found by name as well.
   take that branch without being loaded.
 - Each subclass gets its own copy of `config`, `_attributes_data`, `_reflections` and `_links`.
   JS has no `inherited` hook, so the copy is made at the subclass's first own write
-  (docs/porting/class-model.md).
+  (docs/porting/class-model.md). In Ruby, an attribute added to the parent after the subclass is
+  defined never reaches the subclass, while a parent's later `config` change does. Here such an
+  attribute does reach a subclass that has written nothing yet. The README says so.
 - An adapter name is normalized by `underscore`, so `"jsonApi"` and `"json_api"` both work.
+
+`poro.rb` is the fixture file of nearly every test. Its models land here, with the attribute lines of
+its serializers left for `ams-attributes`, the association lines for `ams-associations` and the
+`cache` lines for `ams-caching`. `CollectionSerializerTest` in `serializer_for_test.rb` waits for
+`ams-collections`.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -61,16 +68,6 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/serializers/`:
 
 - `serializer_for_test.rb` (114 lines, 14 tests)
-- `serializer_for_with_namespace_test.rb` (74 lines, 5 tests)
-- `configuration_test.rb` (34 lines, 5 tests)
-
-`vendor/active_model_serializers/v0.10.16/test/active_model_serializers/`:
-
-- `adapter_for_test.rb` (175 lines, 23 tests)
-
-`vendor/active_model_serializers/v0.10.16/test/`:
-
-- `adapter_test.rb` (57 lines, 7 tests)
 
 `vendor/active_model_serializers/v0.10.16/test/adapter/`:
 
@@ -78,6 +75,7 @@ definitions.
 
 ## Acceptance criteria
 
-- [ ] Changing `config`, attributes, reflections or links on a subclass changes neither its parent nor its siblings, including when the parent changes after the subclass is defined.
+- [ ] Trails-only: an adapter is found by name, by class and through `register`. The upstream tests of this come in `ams-adapter-lookup-specs`.
+- [ ] Changing `config`, attributes, reflections or links on a subclass changes neither its parent nor its siblings. A parent's later `config` change is seen by the subclass, unless the subclass set that key.
 - [ ] An unknown adapter raises `UnknownAdapterError` with the upstream message.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

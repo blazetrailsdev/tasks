@@ -21,7 +21,7 @@ closed-reason: null
 The `json` renderer (`packages/actionpack/lib/action-controller/metal/renderers.ts`) calls
 `json.toJSON(options)` and uses the result as a string. With no `callback` a promise works,
 because the caller awaits the body. With `callback`, `String(json)` writes
-`/**/cb([object Promise])`.
+`/**/cb([object Promise])` (measured at trails `5dce2b9f6b`).
 
 A serializable resource answers a promise from `toJSON` (RFC § 3). Check the promise inline with
 `instanceof Promise`, by docs/porting/promises.md.

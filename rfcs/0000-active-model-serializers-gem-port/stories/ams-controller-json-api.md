@@ -37,13 +37,13 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/action_controller/json_api/`:
 
 - `deserialization_test.rb` (101 lines, 2 tests)
-- `errors_test.rb` (35 lines, 1 tests)
-- `fields_test.rb` (61 lines, 1 tests)
+- `errors_test.rb` (35 lines, 1 test)
+- `fields_test.rb` (61 lines, 1 test)
 - `linked_test.rb` (179 lines, 9 tests)
 - `pagination_test.rb` (108 lines, 7 tests)
 - `transform_test.rb` (176 lines, 3 tests)
 
 ## Acceptance criteria
 
-- [ ] The tests of `serialization_test.rb` that render with `json_api` (RFC § 9) are added here.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] The cases that `ams-controller-rendering` left for this story are added.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

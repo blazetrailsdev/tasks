@@ -7,7 +7,7 @@ cluster: json-api
 packages: ["active-model-serializers"]
 deps: ["ams-associations", "ams-rendering-events", "ams-caching"]
 deps-rfc: []
-est-loc: 1130
+est-loc: 1070
 priority: null
 pr: null
 claim: null
@@ -28,6 +28,9 @@ The adapter that writes [JSON:API](https://jsonapi.org) documents: `data`, `incl
   and must not write that `nil` to the cache.
 - A `link` block is `instance_eval`ed on the `Link`, which has the app's route helpers. Here it gets
   the link as its argument: `this.link("self", (link) => link.href(postUrl(link.object)))`.
+
+Some of these tests and later ones read the app's routes. Until `ams-railtie` lands, test support
+builds a route set and sets `SerializationContext.urlHelpers` and `defaultUrlOptions` by hand.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -58,19 +61,15 @@ definitions.
 
 `vendor/active_model_serializers/v0.10.16/test/adapter/json_api/`:
 
-- `json_api_test.rb` (30 lines, 1 tests)
+- `json_api_test.rb` (30 lines, 1 test)
 - `collection_test.rb` (91 lines, 2 tests)
 - `belongs_to_test.rb` (145 lines, 6 tests)
 - `has_many_test.rb` (156 lines, 8 tests)
 - `has_one_test.rb` (69 lines, 3 tests)
 - `toplevel_jsonapi_test.rb` (73 lines, 6 tests)
 
-`vendor/active_model_serializers/v0.10.16/test/active_model_serializers/`:
-
-- `serialization_context_test_isolated.rb` (58 lines, 6 tests)
-
 ## Acceptance criteria
 
-- [ ] The tests of earlier files that name the JSON:API adapter (RFC § 9) are added here.
+- [ ] The cases that `ams-attributes`, `ams-associations` and `ams-json-adapter-options` left for this story are added.
 - [ ] Two resources with the same `id` and `type` appear once.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

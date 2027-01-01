@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-active-model-serializers-gem-port"
 cluster: controllers
 packages: ["active-model-serializers"]
-deps: ["ams-controller-rendering"]
+deps: ["ams-test-serializer-assertions"]
 deps-rfc: []
 est-loc: 480
 priority: null
@@ -29,10 +29,9 @@ definitions.
 
 - `serialization_scope_name_test.rb` (203 lines, 13 tests)
 - `namespace_lookup_test.rb` (171 lines, 9 tests)
-- `lookup_proc_test.rb` (38 lines, 1 tests)
+- `lookup_proc_test.rb` (38 lines, 1 test)
 
 ## Acceptance criteria
 
 - [ ] `serializationScope(":currentAdmin")` gives the serializer `currentAdmin()`, unless it already has one.
-- [ ] A controller in `app/controllers/api/v2/` finds the serializer in `app/serializers/api/v2/` in a generated app.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

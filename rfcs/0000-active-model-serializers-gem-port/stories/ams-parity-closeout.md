@@ -13,10 +13,9 @@ deps:
     "ams-json-api-included-specs",
     "ams-json-api-relationship-specs",
     "ams-json-api-transform-specs",
-    "ams-controller-scope-and-namespace",
     "ams-controller-json-include",
     "ams-generators",
-    "ams-test-serializer-assertions",
+    "ams-adapter-lookup-specs",
     "ams-deprecated-names",
     "openapi-knows-serializers",
   ]

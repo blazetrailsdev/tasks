@@ -24,6 +24,8 @@ is its tests.
 `key_transform` accepts any public method name of `CaseTransform` through `send`, so an unknown
 name raises `NoMethodError`. Upstream tests that.
 
+The `json_api` cases of `meta_test.rb` go to `ams-json-api-documents` (RFC § 9).
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
@@ -38,4 +40,4 @@ definitions.
 ## Acceptance criteria
 
 - [ ] `keyTransform` accepts `camelLower` and `camel_lower`.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

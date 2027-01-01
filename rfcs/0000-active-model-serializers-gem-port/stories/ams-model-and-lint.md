@@ -53,4 +53,4 @@ definitions.
 
 - [ ] A subclass's `attributes` does not change its parent's `attributeNames`.
 - [ ] `Lint.Tests` can be run by an app against its own object, and its use is type-checked.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

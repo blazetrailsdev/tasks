@@ -7,7 +7,7 @@ cluster: setup
 packages: ["active-model-serializers"]
 deps: ["case-transform-gem-port", "jsonapi-renderer-include-directive"]
 deps-rfc: []
-est-loc: 330
+est-loc: 320
 priority: null
 pr: null
 claim: null
@@ -49,7 +49,6 @@ definitions.
 
 `vendor/active_model_serializers/v0.10.16/test/`:
 
-- `logger_test.rb` (16 lines, 2 tests)
 - `test_helper.rb` (43 lines)
 
 ## Acceptance criteria
@@ -57,4 +56,4 @@ definitions.
 - [ ] `packages/active-model-serializers` exists, is published and parity-enrolled, with both comparisons on. It depends on `activemodel`, `actionpack`, `activesupport`, `ruby-compat` and the two new packages. `trailties` is an optional peer.
 - [ ] The files in RFC § Non-goals are `PERMANENT` `unportedFiles` rows, each with its reason. `test/support/rails5_shims.rb` and `ruby_2_6_rails_4_2_patch.rb` are among them.
 - [ ] `pnpm guards` is green.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

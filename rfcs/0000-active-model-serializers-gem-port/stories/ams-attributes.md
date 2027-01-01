@@ -31,6 +31,10 @@ A serializer with attributes and no associations, end to end, through the `attri
 - `throw :no_serializer` runs across awaits. `kernelCatch` in ruby-compat supports that.
 - `transform_key_casing!` changes the hash in place.
 
+Left for later stories (RFC § 9): the `has_many` cases of `json_test.rb` and
+`serialization_test.rb` go to `ams-associations`; the error cases of `serializable_resource_test.rb`
+go to `ams-collections` and its `json_api` cases to `ams-json-api-documents`.
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
@@ -81,4 +85,4 @@ definitions.
 - [ ] Trails-only: an `if:` whose function answers a promise of `false` leaves the attribute out, and `unless:` the reverse.
 - [ ] Trails-only: attributes are computed one at a time, in order, and an async method's value is awaited before it reaches the hash.
 - [ ] A serializer's `object` is typed: `Serializer<Post>`.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

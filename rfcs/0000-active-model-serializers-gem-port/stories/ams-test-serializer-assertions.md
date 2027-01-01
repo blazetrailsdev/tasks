@@ -3,9 +3,9 @@ title: "assertSerializer in controller tests"
 status: draft
 updated: 2027-01-01
 rfc: "0000-active-model-serializers-gem-port"
-cluster: tools
+cluster: controllers
 packages: ["active-model-serializers"]
-deps: ["ams-railtie"]
+deps: ["ams-controller-rendering"]
 deps-rfc: []
 est-loc: 190
 priority: null
@@ -40,4 +40,4 @@ definitions.
 
 - [ ] It accepts a class, a name, a regular expression and `null`, and raises `ArgumentError` with the upstream message for anything else.
 - [ ] Two tests running at the same time do not see each other's renders.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

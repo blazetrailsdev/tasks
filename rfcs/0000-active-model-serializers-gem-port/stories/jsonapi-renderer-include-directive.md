@@ -49,4 +49,4 @@ definitions.
 
 - [ ] `packages/jsonapi-renderer` exists, is published and parity-enrolled. The files of `jsonapi-renderer-documents` are `CONVERGEABLE` `unportedFiles` rows naming that story.
 - [ ] Trails-only: `__proto__` and `constructor` as include paths raise or miss as any other unknown name does.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

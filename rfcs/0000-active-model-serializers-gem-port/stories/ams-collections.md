@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-attributes"]
 deps-rfc: []
-est-loc: 460
+est-loc: 400
 priority: null
 pr: null
 claim: null
@@ -25,6 +25,8 @@ RFC 0234). `ErrorsSerializer` maps an array that is already loaded and keeps its
 - `json_key` calls `object.empty?` and `object.name`. On an unloaded relation `isEmpty` is a
   query, but the constructor has already loaded it.
 - `ArraySerializer` is a deprecated name that warns from `new`.
+
+The `has_many` cases of `collection_serializer_test.rb` go to `ams-associations` (RFC § 9).
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
@@ -44,10 +46,10 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/adapter/json/`:
 
 - `collection_test.rb` (91 lines, 5 tests)
-- `fields_test.rb` (55 lines, 2 tests)
 
 ## Acceptance criteria
 
+- [ ] The cases that `ams-serializer-lookup` and `ams-attributes` left for this story are added.
 - [ ] A relation is loaded once, by one query, however many times the serializer is read.
 - [ ] An empty collection with no root raises `CannotInferRootKeyError` with the upstream message.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

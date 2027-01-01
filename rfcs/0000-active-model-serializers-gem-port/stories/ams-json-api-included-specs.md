@@ -33,4 +33,4 @@ definitions.
 ## Acceptance criteria
 
 - [ ] Trails-only: an association with `includeData("ifSideloaded")` that was not asked for is never read, and so runs no query.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

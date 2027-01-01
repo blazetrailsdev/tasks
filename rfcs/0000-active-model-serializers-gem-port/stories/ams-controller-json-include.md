@@ -31,4 +31,4 @@ definitions.
 ## Acceptance criteria
 
 - [ ] `defaultIncludes = "**"` follows a nested chain, as upstream.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

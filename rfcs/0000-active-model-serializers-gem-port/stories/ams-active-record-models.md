@@ -37,6 +37,7 @@ definitions.
 
 ## Acceptance criteria
 
+- [ ] The `ARModels` cases of `associations_test.rb` are added.
 - [ ] A model with `belongsTo`, `hasOne`, `hasMany`, `hasManyThrough` and a polymorphic `belongsTo` serializes with nothing preloaded, on SQLite, PostgreSQL and MariaDB.
 - [ ] The same render runs no association query when the associations were loaded with `includes`.
 - [ ] Without `includes` it runs the same number of queries as the gem does in Ruby. The pull request gives both numbers.

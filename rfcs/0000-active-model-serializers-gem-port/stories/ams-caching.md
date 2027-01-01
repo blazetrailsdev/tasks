@@ -7,7 +7,7 @@ cluster: caching
 packages: ["active-model-serializers"]
 deps: ["ams-associations", "ams-rendering-events"]
 deps-rfc: []
-est-loc: 410
+est-loc: 280
 priority: null
 pr: null
 claim: null
@@ -38,14 +38,10 @@ definitions.
 
 - `caching.rb` (193 lines)
 
-`vendor/active_model_serializers/v0.10.16/test/serializers/`:
-
-- `caching_configuration_test_isolated.rb` (133 lines, 22 tests)
-
 ## Acceptance criteria
 
+- [ ] Trails-only tests cover whole and fragment caching, `read_multi` for a collection, and a store set after the class. Upstream's tests need later stories: `ams-cache-specs` and, for the ones that boot an app, `ams-railtie`.
 - [ ] Editing a serializer's file changes its cache keys after a restart, both for TypeScript run directly and for a built app.
 - [ ] Trails-only: changing a method of a subclass that has no macro changes its digest.
 - [ ] Without a file system, or for a class defined in a console, the upstream warning is printed once and caching still works.
 - [ ] `useSha1Digests` picks SHA-1.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.

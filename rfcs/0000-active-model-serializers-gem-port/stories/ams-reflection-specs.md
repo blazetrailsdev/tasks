@@ -21,6 +21,9 @@ closed-reason: null
 The remaining tests of association blocks. They read `reflection.options` and call
 `instance_variable_get`, so each needs the port's own way to see the same state.
 
+The tests set links as plain values and blocks and read them from `reflection.options`. None renders
+a JSON:API document, so this does not wait for that adapter.
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
@@ -31,4 +34,4 @@ definitions.
 ## Acceptance criteria
 
 - [ ] A block can set a link, meta and `includeData` in any order, and still return the association's value.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

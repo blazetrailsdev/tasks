@@ -40,10 +40,10 @@ definitions.
 `vendor/active_model_serializers/v0.10.16/test/generators/`:
 
 - `serializer_generator_test.rb` (64 lines, 6 tests)
-- `scaffold_controller_generator_test.rb` (18 lines, 1 tests)
+- `scaffold_controller_generator_test.rb` (18 lines, 1 test)
 
 ## Acceptance criteria
 
 - [ ] The generated file type-checks, imports its base class and declares the type of its object.
 - [ ] `ApplicationSerializer` is the parent when the app has one.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

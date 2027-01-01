@@ -40,4 +40,4 @@ definitions.
 
 - [ ] The links of a kaminari relation are right when its count needs a query.
 - [ ] `requestUrl` and the query parameters come from the serialization context, and a missing context raises `MissingSerializationContextError` with the upstream message.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

@@ -37,6 +37,9 @@ closed-reason: null
   `packages/inertia/lib/controller.ts:412`: `serializer`, `eachSerializer`, `adapter`, `include`,
   `fields`, `meta`, `scope`, `namespace` and the rest.
 
+Until `ams-railtie` lands, test support includes the module in `ActionController::Base`. The tests of
+`serialization_test.rb` that render `json_api` go to `ams-controller-json-api` (RFC § 9).
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
@@ -55,4 +58,4 @@ definitions.
 - [ ] Trails-only: `render({ json: Post.all() })` loads the relation and serializes each record.
 - [ ] `render({ json: { posts: new SerializableResource(posts) } })` raises, and awaiting its `serializableHash()` works. The README shows both.
 - [ ] Adding the package does not change `actionMethods()` of any controller.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

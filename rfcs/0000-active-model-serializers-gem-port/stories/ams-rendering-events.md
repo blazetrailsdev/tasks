@@ -41,4 +41,4 @@ definitions.
 
 - [ ] The event's duration includes awaited associations, and a rejected render still finishes the event.
 - [ ] The log line's class names are the Ruby names, so an app's log parser keeps working.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

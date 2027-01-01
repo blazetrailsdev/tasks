@@ -7,7 +7,7 @@ cluster: core
 packages: ["active-model-serializers"]
 deps: ["ams-collections"]
 deps-rfc: []
-est-loc: 930
+est-loc: 1060
 priority: null
 pr: null
 claim: null
@@ -30,6 +30,9 @@ Associations are read lazily, and in trails a read is a promise. `LazyAssociatio
   copy (`deep_dup`), so parallel renders do not share them. Keep that copy.
 - `defined?(@object)` guards a value that may be `nil`. A `??=` would read it twice.
 
+The tests in `associations_test.rb` that use `ARModels` go to `ams-active-record-models`, and those
+that render `json_api` to `ams-json-api-documents` (RFC § 9).
+
 Upstream files. Line counts leave out comments and blanks; test counts are test
 definitions.
 
@@ -50,15 +53,18 @@ definitions.
 
 - `associations_test.rb` (452 lines, 21 tests)
 - `association_macros_test.rb` (28 lines, 3 tests)
+- `serializer_for_with_namespace_test.rb` (74 lines, 5 tests)
 
 `vendor/active_model_serializers/v0.10.16/test/adapter/json/`:
 
 - `belongs_to_test.rb` (38 lines, 3 tests)
 - `has_many_test.rb` (49 lines, 2 tests)
+- `fields_test.rb` (55 lines, 2 tests)
 
 ## Acceptance criteria
 
+- [ ] The cases that `ams-attributes` and `ams-collections` left for this story are added.
 - [ ] Trails-only: two renders of one serializer class at the same time, each with a slow association block, get their own objects and scopes.
 - [ ] Trails-only: a `belongsTo` on a record whose association is a promise serializes the record, and a missing one is `null`.
 - [ ] An association's object is read once per render.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.

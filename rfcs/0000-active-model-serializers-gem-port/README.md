@@ -37,8 +37,8 @@ An app writes one class per model that lists what goes in its JSON, and `render(
 uses it. It supports plain JSON, [JSON:API](https://jsonapi.org) documents, and caching. The two
 small gems it depends on, `case_transform` and `jsonapi-renderer`, become packages of their own.
 
-The port is 35 stories, about 15,970 estimated lines, four fifths of it tests. The first useful
-result, a controller whose `render json:` uses serializers, takes 15 of them, about 6,670 lines.
+The port is 36 stories, about 15,990 estimated lines, four fifths of it tests. The first useful
+result, a controller whose `render json:` uses serializers, takes 15 of them, about 6,260 lines.
 
 **Serializing becomes async**, because in trails an association, a cache read and the current user
 are all promises. That is the one large difference from the gem (§ 3).
@@ -62,8 +62,7 @@ Measured at the pins in § 1. Lines leave out comments and blanks.
 
 **What was run.** All three suites, on ruby 3.3.11: AMS with Rails 8.1.4.1 (617 runs),
 `case_transform` (4) and `jsonapi-renderer` (102). Nothing failed. Runs exceed definitions where
-lint tests are shared or a loop defines examples. The cache results in § 5 and the encoder result
-in § 4 were reproduced too. Everything else about trails was read at `5dce2b9f6b`. No trial port was
+lint tests are shared or a loop defines examples. The results in § 4 and § 5 were measured too. Everything else about trails was read at `5dce2b9f6b`. No trial port was
 built.
 
 ## Design
@@ -130,7 +129,7 @@ Rails' own `as_json` in trails is both a hash and a promise
 - **A forgotten `await` is sent to the client.** Given a value whose `asJson` is async, trails'
   encoder writes `{"asJson":"asJson"}`. Apps nest serializers in a hash, so this is easy to hit. The
   encoder will raise instead (`json-encoder-raises-on-a-promise`).
-- **JSONP.** `render({ json, callback })` turns a promise into `[object Promise]`
+- **JSONP.** `render({ json, callback })` answers `/**/cb([object Promise])`
   (`render-json-awaits-to-json`).
 
 ### 5. Caching
@@ -144,7 +143,7 @@ port hashes that class's own source text (`String(klass)`) instead. Its parent's
 stale when one of its methods changed. In a built app the file is the compiled one, so a build may
 change more keys than in Ruby, which costs some cache misses.
 
-**Two wrong answers in the gem.** I reproduced both on 0.10.16:
+**Two wrong answers in the gem**, both reproduced on 0.10.16:
 
 - **`fields` is not in the key.** After one render with `fields: [:title]`, a full render of the
   same record answers only the title, until the entry expires. Both the `attributes` and the
@@ -154,6 +153,11 @@ change more keys than in Ruby, which costs some cache misses.
   attribute.
 
 The port keeps both, pins them in tests and warns about them in the README (Open question 3).
+
+**Memory that only grows.** `case_transform` remembers every key it has rewritten, for the life of
+the process. `jsonapi_parse` gives it the key names of a request body, so a client can fill memory:
+20,000 bodies with new names left 20,000 entries. The port caps these caches, which changes no
+result (Open question 4).
 
 ### 6. Finding a serializer
 
@@ -176,9 +180,21 @@ against a small stand-in.
 
 ### 9. Tests that span stories
 
-Some test files check every adapter. A test that names the JSON:API adapter lands with
-`ams-json-api-documents`, or with `ams-controller-json-api` for a controller test, and not with
-the rest of its file. Each pull request lists the tests it leaves.
+**Each story's tests pass with only its dependencies merged.** Most upstream test files use nearly
+the whole gem, so some of their cases land later than the rest of the file:
+
+| Cases that need                       | Land in                    |
+| ------------------------------------- | -------------------------- |
+| associations, in the core files       | `ams-associations`         |
+| the error serializers                 | `ams-collections`          |
+| real records (`ARModels`)             | `ams-active-record-models` |
+| the JSON:API adapter, no controller   | `ams-json-api-documents`   |
+| the JSON:API adapter, in a controller | `ams-controller-json-api`  |
+
+Each story that leaves cases, and each that receives them, says so. Files that test only
+later code are listed whole in the later story: adapter lookup in `ams-adapter-lookup-specs`, and
+everything that boots an app in `ams-railtie`. This split comes from searching each test file for
+what it uses, so a worker may still find a case to move.
 
 ## Non-goals
 
@@ -186,11 +202,12 @@ the rest of its file. Each pull request lists the tests it leaves.
 - **The shape of a serializer in `trails openapi`** (§ 7). It needs a compiler plugin that reads the
   macros, and can follow as its own work.
 - **Schema assertions** (`test/schema.rb`, 106 lines, 11 tests): they need the `json_schema` gem
-  (Open question 4).
+  (Open question 5). Without them the railtie adds only `assertSerializer` to controller tests.
 - **Benchmarks, and upstream's shims for old Rails and Ruby versions.**
 - **0.8 and 0.9**, which have a different API.
 
-The files above are `PERMANENT` `unportedFiles` rows, where the parity tools see them.
+The files above are `PERMANENT` `unportedFiles` rows, where the parity tools see them. If question 5 is
+answered no, the schema assertions need a story of their own, and one for the gem.
 
 ## Alternatives considered
 
@@ -210,18 +227,18 @@ The files above are `PERMANENT` `unportedFiles` rows, where the parity tools see
    `ams-associations`, `ams-reflection-specs`, `ams-json-adapter-options`,
    `ams-rendering-events`, `ams-active-record-models`
 4. **Caching:** `ams-caching`, `ams-cache-specs`
-5. **JSON:API:** `ams-json-api-documents`, `ams-json-api-included-specs`,
+5. **JSON:API:** `ams-json-api-documents`, `ams-adapter-lookup-specs`, `ams-json-api-included-specs`,
    `ams-json-api-relationship-specs`, `ams-json-api-transform-specs`, `ams-json-api-errors`,
    `ams-json-api-pagination`, `ams-json-api-deserialization`
-6. **Controllers:** `ams-controller-rendering`, `ams-controller-scope-and-namespace`,
-   `ams-controller-json-include`, `ams-controller-json-api`, `ams-railtie`
-7. **Tools:** `ams-generators`, `ams-test-serializer-assertions`, `ams-deprecated-names`,
-   `openapi-knows-serializers`
+6. **Controllers:** `ams-controller-rendering`, `ams-test-serializer-assertions`,
+   `ams-controller-scope-and-namespace`, `ams-controller-json-include`, `ams-controller-json-api`,
+   `ams-railtie`
+7. **Tools:** `ams-generators`, `ams-deprecated-names`, `openapi-knows-serializers`
 8. **Close:** `ams-parity-closeout`
 
 The first useful result named in the Summary is `ams-controller-rendering` and everything it
 depends on. It does not need phase 5. An app that installs the package with no setup of its own
-needs `ams-railtie` as well.
+needs `ams-railtie` as well: 23 stories, about 10,170 lines, including the JSON:API adapter.
 
 ## Verification
 
@@ -251,7 +268,9 @@ These are for the operator, and must be answered before the RFC goes `active`.
    a README warning, and report them upstream. Adding `fields` to the key would fix the first, but
    the keys would then differ from the gem's. The second has no general fix, since the gem cannot
    tell which conditions read the scope.
-4. **Leave out the schema assertions?** Recommendation: yes. They check a response against a JSON
+4. **May the port cap `case_transform`'s caches (§ 5)?** Recommendation: yes. It is the one place this
+   RFC departs from a gem without a JS reason, and it cannot change an answer.
+5. **Leave out the schema assertions?** Recommendation: yes. They check a response against a JSON
    Schema file, and upstream needs a separate gem for them, about 1,600 lines plus its tests.
    `ajv` from npm could replace it, but upstream's tests compare that gem's error messages.
 

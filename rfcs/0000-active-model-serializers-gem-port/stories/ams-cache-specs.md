@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-active-model-serializers-gem-port"
 cluster: caching
 packages: ["active-model-serializers"]
-deps: ["ams-caching", "ams-active-record-models"]
+deps: ["ams-active-record-models", "ams-json-api-documents"]
 deps-rfc: []
 est-loc: 650
 priority: null
@@ -21,7 +21,7 @@ closed-reason: null
 The gem's largest test file. It uses a `MemoryStore`, real records and frozen time.
 
 The gem's cache has two wrong answers, both reproduced on 0.10.16 (RFC § 5): `fields` and `if:`
-are not part of the key. The port keeps them (Open question 2), so this story pins them in
+are not part of the key. The port keeps them (Open question 3), so this story pins them in
 trails-only tests, and the README warns about them.
 
 Upstream files. Line counts leave out comments and blanks; test counts are test
@@ -36,4 +36,4 @@ definitions.
 - [ ] Trails-only: a test records that a render with `fields` fills the cache entry that a later full render reads.
 - [ ] Trails-only: a test records that an attribute with an `if:` on `scope` is cached for every scope.
 - [ ] Trails-only: two renders that miss the cache at once both answer the right value.
-- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
+- [ ] Every test above is ported under its upstream name and passes, less any this story leaves for a later one.
