@@ -44,6 +44,8 @@ Arguments that each hold one relation are not affected, since each has its own
 - `assertCalledWith` with an async block compares every relation inside one
   argument or keyword with the rows as they were at the call, when the block
   changes them afterwards.
+  The exception is an unloaded `disable_joins` association whose steps read two
+  databases: `assert-called-with-reads-a-cross-database-disable-joins-association-at-the-call`.
 - `assertNotEqual([rel, invalid], [[], []])` still passes where `rel` is unequal,
   without the error of the later query
   (`assertion-messages.trails.test.ts`, "stops at the first unequal element, before
