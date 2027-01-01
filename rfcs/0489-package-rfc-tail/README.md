@@ -1,7 +1,7 @@
 ---
 rfc: "0489-package-rfc-tail"
 title: "Empty 29 of the smallest package RFCs"
-status: draft
+status: active
 created: 2027-01-01
 updated: 2027-01-01
 owner: "@deanmarano"
