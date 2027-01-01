@@ -31,6 +31,8 @@ this hook. This story refuses those sign-ins. `devise-suite-guard-asks-for-the-s
 - [ ] Password + code, a backup code, a security key and a passkey sign in.
 - [ ] A refused sign-in does not end another session, set a remember-me cookie, or count as a sign-in for
       `trackable`.
-- [ ] Turning on a second factor ends remember-me cookies set before it.
+- [ ] Turning on a second factor ends remember-me cookies set before it, by clearing `remember_created_at`.
+- [ ] Sessions already open then stay open. A test shows it, and the README says so.
+- [ ] Turning the guard on satisfies the boot check's guard rule for that scope.
 - [ ] A failed strategy that ran before a refused `signIn(user)` in the same request does not get it let in.
 - [ ] A scope without a second-factor module does no extra query.

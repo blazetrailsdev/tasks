@@ -27,8 +27,10 @@ The package has no upstream gem. Its public names have no Ruby counterpart to fo
 ## Acceptance criteria
 
 - [ ] `@blazetrails/devise-suite` exists, with the plugins as optional peers. Importing it loads none of them.
-- [ ] The 7 rules in the RFC's table run at boot for every mapping, with the levels given there.
+- [ ] Its `package.json` has `"private": true` until `devise-suite-guard-security-review` is done.
+- [ ] The 6 rules in the RFC's table run at boot for every mapping, with the levels given there.
 - [ ] An error names the model, the modules and the fix. A warning goes to the app's log.
 - [ ] An app can accept one rule for one scope in config. An unknown rule name raises.
 - [ ] Each rule has a test that trips it and one that does not, in a booted app.
-- [ ] Until the guard exists, its rule is met only by accepting it.
+- [ ] The guard rule reads four ways in: magic links, OmniAuth, invitations, and a password reset that signs in.
+      Until the guard exists, an app meets the rule only by accepting it.

@@ -460,5 +460,4 @@ find out. Any port bug they turn up is its own story in that package's RFC.
   order in Rollout and the removal of twitter-clone's workarounds in Verification.
 - 2027-01-01: one model can hold modules from every plugin (§ 2 said it could not). Seven stories from
   the `devise-plugins` audit: two port bugs, an account type with everything on it, its
-  provider logins, its second step, its pages, and
-  README warnings. A package for this is the `devise-suite` RFC.
+  provider logins, its second step, its pages, and README warnings. A package for this is the `devise-suite` RFC.

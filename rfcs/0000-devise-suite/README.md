@@ -7,7 +7,6 @@ updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - devise-suite
-  - devise
   - website
 clusters:
   - check
@@ -62,12 +61,12 @@ It runs where Devise configures Warden, once the routes are drawn (`packages/dev
 | `databaseAuthenticatable` with `twoFactorAuthenticatable`                                                       | error   |
 | `magicLinkAuthenticatable` with a password module, and `isPasswordRequired` still returns devise-passwordless's | error   |
 | A second-factor module and a way in that skips it, with no guard on that scope                                  | error   |
-| A second-factor module with `recoverable`, and `signInAfterResetPassword` on                                    | error   |
 | `validatable` with `secureValidatable`                                                                          | warning |
 | Two code strategies with `lockable`: each bad sign-in counts twice                                              | warning |
 | Code strategies ahead of the magic link strategy with `lockable`: a link can lock the account                   | warning |
 
 - **An error stops the boot in every environment**, and names the model, the modules and the fix.
+- **The ways in that the guard rule reads** are `magicLinkAuthenticatable`, `omniauthable`, `invitable`, and `recoverable` with `signInAfterResetPassword` on. Turning the guard on for the scope satisfies the rule for all four.
 - **An app can accept a rule by name for one scope**, in config. There is no switch for all of them.
 - **The check must not guess.** A rule fires only on what it can read. OmniAuth callbacks are the app's own code, so the missing event is in the README and the generated controller, not in a rule.
 
@@ -77,7 +76,8 @@ A Warden `prependAfterSetUser` hook, turned on per scope. It runs before every o
 
 - It asks the record `isSecondFactorRequired()`. The default is true with codes on or a key registered.
 - It lets in the strategies that proved a second factor, and a passkey, which needs user verification.
-- It lets in remember-me cookies, since one is set only after a sign-in the guard allowed. Turning on a second factor must end the older ones, so the guard does that too.
+- It lets in remember-me cookies, since one is set only after a sign-in the guard allowed. Turning on a second factor must end the older ones, so the guard clears `remember_created_at` when that happens. `Rememberable` then refuses every earlier cookie.
+- It acts when a user signs in, not when a session is read. A session open when the user turns on a second factor stays open, and the README says so.
 - Everything else is signed out of that scope and held as a half-finished sign-in. That includes an app's own `signIn(user)`. An app can add a strategy to the list by name.
 
 **Then it asks.** The user goes to a page that takes a code, a backup code or a security key. Refusing instead would turn away someone who signs in only with GitHub and then turns codes on. The rules for the half-finished sign-in:
@@ -89,7 +89,7 @@ A Warden `prependAfterSetUser` hook, turned on per scope. It runs before every o
 
 It ships in two steps: a guard that refuses, then one that asks. An app that wants no second page can keep refusing.
 
-The prototype only refuses. It passed the audit's 24-step flow in Ruby and in trails, and is about 20 lines. Nothing that asks has been written yet. **None of it has had a security review.** The review is a story, and the package is not published before it.
+The prototype only refuses. It passed the audit's 24-step flow in Ruby and in trails, and is about 20 lines. Nothing that asks has been written yet. **None of it has had a security review.** The review is a story. Until it passes, `package.json` has `"private": true`, so the release cannot publish the package.
 
 ### 3. The generator
 
@@ -107,7 +107,7 @@ All of it is code the app owns. The package adds no defaults that an app cannot 
 
 ### 4. What it depends on
 
-`devise` and `warden`. The plugins are optional peers, and a rule about a plugin that is not installed does nothing. Importing the package must not load a plugin.
+`devise` and `warden`. The plugins are optional peers, and a rule about a plugin that is not installed does nothing. Importing the package must not load a plugin. With no gem to compare with, it has no Ruby source in the parity gates, and its names follow Devise's style.
 
 ## Non-goals
 
@@ -135,7 +135,7 @@ Seven pull requests, about 2,950 lines.
 
 ## Verification
 
-- Each of the 7 rules has a test app that trips it and one that does not.
+- Each of the 6 rules has a test app that trips it and one that does not.
 - Each of the four rows in Motivation is stopped at boot, stopped by the guard, or avoided by the generated code. A test shows which.
 - With a second factor on, every way in leads to the second step, and no route treats the user as signed in before it.
 - One user links GitHub, GitLab and Facebook with mocked responses and signs in with each. Live sign-in needs an app registered with each provider and is checked by hand.
@@ -145,10 +145,10 @@ Seven pull requests, about 2,950 lines.
 
 ## Open questions
 
-1. **Is there a need?** Separate account types are the safer default, and the gallery teaches them. Recommendation: decide after the gallery's "everything" account exists, by how much of its code another app would copy.
+1. **Is there a need?** Separate account types are the safer default, and the gallery teaches them. Recommendation: decide after the gallery's "everything" account exists, by how much of its code another app would copy. Build the package if the hook and the second-step page would be copied unchanged. Otherwise close this RFC, and the gallery stays the example.
 2. **Should the guard ask for the code instead of refusing?** Resolved on 2027-01-01: it asks, since the operator wants a user to sign in by whatever means they choose (Design § 2).
 3. **The name.** `devise-suite` is a placeholder. Recommendation: settle it before the package story starts. It should not read as a port of a gem.
 
 ## Changelog
 
-- 2027-01-01: initial RFC, from the `devise-plugins` audit. The guard asks for the second factor instead of refusing, and the generator writes a table of provider logins.
+- 2027-01-01: initial RFC, from the `devise-plugins` audit. The guard asks for the second factor instead of refusing, and the generator writes a table of provider logins. A review before merge folded the password-reset rule into the guard rule, and settled open sessions, older remember-me cookies and how the package stays unpublished.

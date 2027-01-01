@@ -20,8 +20,8 @@ closed-reason: null
 
 ## Context
 
-Our package READMEs each describe one plugin, and `devise-passwordless` and `devise-security` have none. The `devise-plugins` audit of 2027-01-01 found conflicts that
-show only when two are on one model. Some are already covered: two-factor with
+Our package READMEs each describe one plugin, and `devise-passwordless` and `devise-security` have none.
+The `devise-plugins` audit of 2027-01-01 found conflicts that show only when two are on one model. Some are already covered: two-factor with
 `databaseAuthenticatable`, the ways in that skip a second factor (`packages/devise-webauthn/README.md:5-25`),
 and double lock counting (`packages/devise-two-factor/README.md:138`). These are not:
 

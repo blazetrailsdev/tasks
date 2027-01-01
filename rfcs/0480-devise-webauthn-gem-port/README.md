@@ -3,7 +3,7 @@ rfc: "0480-devise-webauthn-gem-port"
 title: "@blazetrails/webauthn and @blazetrails/devise-webauthn: port webauthn 3.5.2, cbor 0.6.2.2 and devise-webauthn 0.6.0"
 status: draft
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - webauthn
@@ -207,8 +207,9 @@ generators. Three parts need care:
   has the same path as Devise's own file and defines the class again, adding the step to the
   second factor. The port assigns the new class to `Devise.Strategies` and adds it to
   `Warden.Strategies` under the same name when the package loads, as devise-passwordless does
-  for `addModule`. `devise-two-factor` extends Devise's class by import, so its strategy does
-  not get the WebAuthn step. In Ruby it would. The README says not to list both.
+  for `addModule`. `devise-two-factor` extends Devise's class by import, so its strategies first
+  missed the WebAuthn step that they get in Ruby.
+  `two-factor-strategies-run-the-security-key-step` (RFC 0424, trails#12173) corrects that.
 - **Browser script.** The gem ships `app/assets/javascript/devise/webauthn.js`, two custom
   elements, 202 lines of plain JS with no dependencies. It ships unchanged as
   `@blazetrails/devise-webauthn/webauthn.js`, and the generator adds the import to the app's
@@ -399,3 +400,4 @@ recommended answer.
 - 2026-12-30: `cbor` is ported instead of using an npm package, by the operator's decision, and signatures go
   through ruby-compat, so `webauthn` is synchronous
 - 2026-12-30: the operator decided that Android SafetyNet stays unported
+- 2027-01-01: § 6 points to the fix for `devise-two-factor` strategies skipping the WebAuthn step (RFC 0424)
