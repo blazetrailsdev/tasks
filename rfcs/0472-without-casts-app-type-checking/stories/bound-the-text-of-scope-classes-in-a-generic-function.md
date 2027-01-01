@@ -1,6 +1,6 @@
 ---
 title: "Bound the text of scope classes in a generic function"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T16:51:44Z"
+assignee: "a-broadcast-partial-gets-its-record-as-a-typed-local"
 blocked-by: null
 closed-reason: null
 ---

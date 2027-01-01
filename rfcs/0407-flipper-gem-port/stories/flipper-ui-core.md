@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the UI entry, Action, Configuration, decorator and static files"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-ui

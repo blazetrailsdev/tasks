@@ -1,6 +1,6 @@
 ---
 title: "Every cache store method takes CacheOptions"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: other-packages
@@ -9,7 +9,7 @@ deps: ["form-field-helpers-type-their-options"]
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12171
 claim: "2027-01-01T15:34:17Z"
 assignee: "complete-rfc-486-in-one-pr-a47e"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "cache, cacheIf and cacheUnless take the cache store's options"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
@@ -9,7 +9,7 @@ deps: ["cache-stores-share-one-options-type"]
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12171
 claim: "2027-01-01T15:34:17Z"
 assignee: "complete-rfc-486-in-one-pr-a47e"
 blocked-by: null

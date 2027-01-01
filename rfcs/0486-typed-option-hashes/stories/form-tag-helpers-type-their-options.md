@@ -1,6 +1,6 @@
 ---
 title: "The form tag helpers name their options"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: form-helper-pilot
@@ -9,7 +9,7 @@ deps: ["form-field-helpers-type-their-options"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12171
 claim: "2027-01-01T15:34:17Z"
 assignee: "complete-rfc-486-in-one-pr-a47e"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc resolves a class passed to a macro through its import"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12167
 claim: "2027-01-01T15:26:10Z"
 assignee: "trails-tsc-resolves-a-macros-class-through-its-import"
 blocked-by: null

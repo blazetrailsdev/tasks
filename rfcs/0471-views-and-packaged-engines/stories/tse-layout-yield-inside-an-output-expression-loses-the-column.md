@@ -1,6 +1,6 @@
 ---
 title: "An error beside a layout yield in an output tag maps to the start of the expression"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12170
+claim: "2027-01-01T16:22:08Z"
+assignee: "tse-class-after-a-function-with-a-generic-return-type-does-not-parse"
 blocked-by: null
 closed-reason: null
 ---

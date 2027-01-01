@@ -1,6 +1,6 @@
 ---
 title: "performAsync and its relatives take the argument types of perform"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout

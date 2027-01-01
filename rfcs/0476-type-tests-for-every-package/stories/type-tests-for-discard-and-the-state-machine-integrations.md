@@ -1,6 +1,6 @@
 ---
 title: "discard and the state machine integrations have type tests"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: package-type-tests
@@ -16,7 +16,7 @@ deps: ["gem-model-macros-registered-with-trails-tsc"]
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
+pr: trails#12167
 claim: "2027-01-01T15:26:10Z"
 assignee: "trails-tsc-resolves-a-macros-class-through-its-import"
 blocked-by: null
