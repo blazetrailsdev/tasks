@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Redis and RedisCache adapters"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-cache-adapters", "flipper-memory-adapter-specs"]
 deps-rfc: []
 est-loc: 510
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12157
+claim: "2027-01-01T10:21:38Z"
+assignee: "flipper-pstore-adapter"
 blocked-by: null
 closed-reason: null
 ---
