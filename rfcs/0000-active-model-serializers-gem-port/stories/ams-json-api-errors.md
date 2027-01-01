@@ -1,0 +1,38 @@
+---
+title: "JSON:API error documents"
+status: draft
+updated: 2027-01-01
+rfc: "0000-active-model-serializers-gem-port"
+cluster: json-api
+packages: ["active-model-serializers"]
+deps: ["ams-json-api-documents"]
+deps-rfc: []
+est-loc: 130
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+A record with errors, rendered with `ErrorSerializer`, becomes an `errors` array with a JSON
+pointer for each message.
+
+Upstream files. Line counts leave out comments and blanks; test counts are test
+definitions.
+
+`vendor/active_model_serializers/v0.10.16/lib/active_model_serializers/adapter/json_api/`:
+
+- `error.rb` (38 lines)
+
+`vendor/active_model_serializers/v0.10.16/test/adapter/json_api/`:
+
+- `errors_test.rb` (63 lines, 4 tests)
+
+## Acceptance criteria
+
+- [ ] An error on `base` gives the same pointer as upstream.
+- [ ] Every test above is ported under its upstream name and passes, less those RFC § 9 sends to a later story.
