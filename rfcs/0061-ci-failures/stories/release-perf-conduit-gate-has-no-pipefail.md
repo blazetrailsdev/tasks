@@ -7,7 +7,7 @@ cluster: null
 packages: []
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 10
 priority: null
 pr: null
 claim: null
@@ -27,6 +27,10 @@ chat PR did not touch it; the chat job sets `shell: bash`, which turns `pipefail
 
 ## Acceptance criteria
 
-- [ ] The operator has agreed to the change, since it alters what conduit's release job reports
+- [x] The operator has agreed to the change, since it alters what conduit's release job reports
 - [ ] The step fails when `paired.mjs` exits non-zero, shown by a dispatch with `MAX_ALLOC_PCT` set below zero
 - [ ] `perf/release-paired.jsonl` is read for past releases whose `failed` list is not empty, and the finding is recorded
+
+## Ruling (operator, 2027-01-01)
+
+Yes: conduit's release job may change so that its allocation gate can fail. This allows that change despite RFC 0381's ruling of 2026-12-20, and nothing else in the job but what `conduit-release-perf-artifact-omits-feed-db` covers.

@@ -31,7 +31,11 @@ records or gates; confirm with the operator that the ruling allows it.
 
 ## Acceptance criteria
 
-- [ ] The operator has confirmed that conduit's upload may change
+- [x] The operator has confirmed that conduit's upload may change
 - [ ] The conduit `alloc` artifact holds the records, reports, profiles and logs without `run/feed.db*`
 - [ ] The `record` job still finds conduit's `record.json` and `paired.json`
 - [ ] Conduit's measurements, gate and record fields are unchanged
+
+## Ruling (operator, 2027-01-01)
+
+Yes: conduit's upload may leave out `run/feed.db*`. This allows that change despite RFC 0381's ruling of 2026-12-20. What the job runs, records and gates stays as it is here.

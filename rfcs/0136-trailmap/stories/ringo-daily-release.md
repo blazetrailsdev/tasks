@@ -28,3 +28,7 @@ Decided 2026-12-11 by the operator: a daily release at 18:00 America/New_York (t
 - A skipped day records its reason on the crons page and in the run list.
 - The version is the next `alpha` after the last published one.
 - Run now / dry run buttons, like the other crons.
+
+## Ruling (operator, 2027-01-01)
+
+Go ahead with daily releases at 18:00 America/New_York, as decided on 2026-12-11. The work is on the local btwebooks branch `ringo-daily-release` (`b7f0695`). Pushing it deploys ringo.
