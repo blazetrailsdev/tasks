@@ -30,6 +30,7 @@ The client's own options are listed in the `DEFAULTS` of `protocol/connection_ma
 ## Acceptance criteria
 
 - There is one type for each group: routing, read, write, delete, metadata and client options. Each client method takes the one its Ruby reads.
+- All six are read and dropped: Dalli reads the keys it knows and ignores the rest. Each is open or closed as RFC question 1 settles it. If closed, a misspelled key is rejected in the type test.
 - The classes behind it take the same types, not `Record`.
 - `tombstoneTtl` without `invalidate: true` is a type error, as it is an `ArgumentError` in Ruby.
 - `packages/dalli/dx-tests/readme.test-d.ts` covers `set` with `raw`, `delete` with a tombstone, and the rejected tombstone call.

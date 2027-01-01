@@ -14,6 +14,7 @@ packages:
   - activesupport
   - activerecord
   - activemodel
+  - i18n
   - chronic
   - dalli
 clusters:
@@ -56,7 +57,10 @@ The 760 are on 719 methods in 60 packages. The largest are actionview 183, chron
 
 **What an app calls** is smaller, and no tool can count it. In Action View, leaving out mixin host interfaces and the classes under `helpers/tags/` leaves **135 parameters on 105 methods**. In other packages most of the count is internal. Chronic has 75, but an app passes options only to `Chronic.parse` and `Parser.new`. Most of Active Record's 74 are adapter internals, because its migration methods already have types.
 
-The script has one known gap: it does not see a method declared as a property through an alias. `FormBuilder#textField` and its siblings are typed that way, by one alias, `FieldHelper` (`packages/actionview/lib/helpers/form-helper.ts:551`).
+These numbers leave out two things:
+
+- **Methods declared as a property through an alias.** `FormBuilder#textField` and its siblings are typed that way, by one alias, `FieldHelper` (`packages/actionview/lib/helpers/form-helper.ts:551`).
+- **Destructured parameters.** A parameter written `{ ...options }: Record<string, unknown>` has no name to match. The script found 42 whose type names no key: turbo 18, image-processing 10, i18n 4, activestorage 3, actionview 2, mini-magick 2, and one each in three more. The two in Action View are `translate` and `localize`, the `t` and `l` of every view.
 
 ### Which kinds there are
 
@@ -118,7 +122,7 @@ Two more results from the same examples:
 | Read and dropped | The keys Ruby reads, and nothing else, or `& Record<string, unknown>` (question 1)                    |
 | Passed on        | The receiving method's own option type, with `Omit` for a key this method removes. Never a copy of it |
 | Closed           | The keys Ruby allows, and nothing else                                                                |
-| Data             | Left open, with a receipt (see "The gate")                                                            |
+| Data             | Left open, with a `PERMANENT` receipt (see "The gate")                                                |
 
 `HtmlAttributes` is one shared type in `tag-helper.ts`. It lists common attribute names for completion, in the spelling HTML uses (`maxlength`, not `maxLength`), and is open to any other key. The list comes from two vendored files: `BOOLEAN_ATTRIBUTES` in Rails' `tag_helper.rb`, and the attribute list in Loofah's `html5/safelist.rb`. Its values are `unknown`, because Rails renders any object as an attribute value.
 
@@ -130,6 +134,7 @@ Two more results from the same examples:
 - **Never narrower than Ruby.** Where Ruby branches on a value, the type covers each branch. Where Ruby prints a value as an attribute, the type is `unknown`. Where a parameter accepts a ruby-compat `Hash` today, it still does. Questions 1 and 2 ask for two limits to this rule. Nothing else may depart from it.
 - **Flags are `boolean | null`, and names such as `method` are strings**, if question 2 is answered as recommended.
 - **No new casts.** The double-cast gate already holds this.
+- **Read the option-key report.** Once `option-key-report-reads-open-types` has landed, each PR fixes the new `missingInTs` rows for its own types, or lists them with the reason each is a false positive. The report is advisory, so CI does not do this.
 
 ### Type tests
 
@@ -143,9 +148,9 @@ Each story adds to `packages/<pkg>/dx-tests/`, the harness from RFC 0476, which 
 
 `pnpm parity:types:unknown` (`packages/parity/lib/unknown-count.ts`) already builds the base branch, compares each `.d.ts` file with it, and holds two counts. It does not see option hashes: it reads what a member returns, and callback parameters typed `never`. This RFC adds a third count to the same command, so CI needs no second build.
 
-- **What counts:** a parameter of an exported function or public member, named `options`, `opts` or `kwargs` or ending in one of those, whose type accepts any key and names none. `unknown`, `object` and `any` count too, so replacing a `Record` with `unknown` does not pass. Aliases are followed, as for the `never` count.
+- **What counts:** a parameter of an exported function or public member whose type accepts any key and names none, if it is destructured, or is named `options`, `opts` or `kwargs` or ends in one of those. `unknown`, `object` and `any` count too, so replacing a `Record` with `unknown` does not pass. Aliases are followed, as for the `never` count.
 - **Why by name:** parameters keep Rails' names in this repo, and counting every parameter would add 240 Rack `env` hashes that are correctly open.
-- **The receipt:** `@openOptions <parameter> PERMANENT` in the JSDoc of a method whose hash is really data, or `@openOptions <parameter> CONVERGEABLE <story-id>`. This is the existing `@returnsUnknown` receipt plus the parameter's name, because a method can have two option hashes.
+- **The receipt:** `@openOptions <parameter> PERMANENT` in the JSDoc of a method where there is no key to name, or `@openOptions <parameter> CONVERGEABLE <story-id>`. This is the existing `@returnsUnknown` receipt plus the parameter's name, because a method can have two option hashes. `PERMANENT` fits two cases: the keys belong to the app, as in route parameters, or Ruby takes a hash and reads no key an app would pass, as in `create_enum`.
 - **What it misses:** naming one key is enough to leave the count. The type tests and review cover that.
 
 `parity:api` also compares the option names a Ruby method reads with the ones the TypeScript type declares. Today it skips any type that accepts other keys, so most of the types added here would not be checked. `option-key-report-reads-open-types` changes that. The report stays advisory.
@@ -159,12 +164,12 @@ The pilot measures this again with the final types.
 
 ## Non-goals
 
-- **Hashes under other names:** 952 more open parameters are called `env`, `attributes`, `params`, `payload` and so on. Most are data.
+- **Hashes under other names:** 910 more open parameters are called `env`, `attributes`, `params`, `payload` and so on. Most are data.
 - **Options given as positional `unknown`:** `label(name, contentOrOptions)` and `contentTag(name, contentOrOptionsWithBlock)` need overloads, which is a different change. The stories type only the parameters named in them.
-- **Column names in `where` and `order`:** `order-where-hash-keys-unchecked-against-columns` in RFC 0472.
-- **Migration options that are too narrow:** `migration-option-types-accept-what-rails-accepts` in RFC 0296.
-- **Session options:** `type-request-session-options-as-session-options` in RFC 0291.
-- **How a `data` hash spells its keys:** `tag-helper-data-camelcase-key-emits-camel-attribute` in RFC 0293.
+- **Column names in `where` and `order`:** already done, by `order-where-hash-keys-unchecked-against-columns` in RFC 0472.
+- **Migration options that are too narrow:** open, as `migration-option-types-accept-what-rails-accepts` in RFC 0296.
+- **Session options:** open, as `type-request-session-options-as-session-options` in RFC 0291.
+- **How a `data` hash spells its keys:** already settled. `data: { sortMenu: true }` renders `data-sort-menu`; see `tag-helper-data-camelcase-key-emits-camel-attribute` in RFC 0293, closed as fixed.
 - **Key spelling and Symbols:** settled by RFCs 0149 and 0466. RFC 0261 types what `render json:` returns, which is a different hash.
 
 ## Alternatives considered
@@ -178,7 +183,7 @@ The pilot measures this again with the final types.
 
 1. **Pilot.** `form-field-helpers-type-their-options` first: it adds `HtmlAttributes`, settles how a type is written, and reports the type-checking time. Then, in any order, `select-helpers-type-their-options`, `form-with-and-form-for-type-their-options` and `form-tag-helpers-type-their-options`.
 2. **Gate.** `open-option-hash-count-cannot-rise` depends on nothing and can land alongside the pilot. `option-key-report-reads-open-types` follows the first pilot story.
-3. **View helpers.** `url-helpers-read-camelcase-option-keys`, then `url-helpers-type-their-options`. Also `tag-helpers-type-their-options`, `asset-tag-helpers-type-their-options` and `date-helpers-type-their-options`.
+3. **View helpers.** `url-helpers-read-camelcase-option-keys`, then `url-helpers-type-their-options`. Also `tag-helpers-type-their-options`, `asset-tag-helpers-type-their-options`, `date-helpers-type-their-options`, `translation-helpers-name-their-options` and `cache-helpers-take-cache-options`. The last one waits for `cache-stores-share-one-options-type` in phase 4, which completes the type it uses.
 4. **Other packages**, in order of how often an app meets them:
    - `controller-option-hashes-name-their-keys` (also needs the gate, for its receipts)
    - `job-and-mailer-delivery-options-name-their-keys`
@@ -188,16 +193,16 @@ The pilot measures this again with the final types.
    - `chronic-parse-options-are-typed`
    - `dalli-request-options-are-typed`
 
-i18n, image-processing, trailties, inertia, flipper, warden and the smaller packages have no story, because their Ruby was not read for this RFC. The gate holds their counts.
+The rest of i18n, image-processing, turbo, trailties, inertia, flipper, warden and the smaller packages have no story, because their Ruby was not read for this RFC. The gate holds their counts.
 
 ## Verification
 
-| Measure                                                                       |                       Now |                                            Target |
-| ----------------------------------------------------------------------------- | ------------------------: | ------------------------------------------------: |
-| App-facing Action View option parameters that name no key and have no receipt |                       135 |                                                 0 |
-| Packages where a new untyped option hash fails CI                             |                         0 |                                               all |
-| CPU time to type-check `examples/chat`, compared with before the pilot        |                         — |                                   at most 5% more |
-| Option parameters that name no key, all packages, by the gate's `--list`      | count when the gate lands | at least 250 fewer, counted from before the pilot |
+| Measure                                                                       |                           Now |                                            Target |
+| ----------------------------------------------------------------------------- | ----------------------------: | ------------------------------------------------: |
+| App-facing Action View option parameters that name no key and have no receipt | 137: the 135, and `t` and `l` |                                                 0 |
+| Packages where a new untyped option hash fails CI                             |                             0 |                                               all |
+| CPU time to type-check `examples/chat`, compared with before the pilot        |                             — |                                   at most 5% more |
+| Option parameters that name no key, all packages, by the gate's `--list`      |     count when the gate lands | at least 250 fewer, counted from before the pilot |
 
 The script behind the 760 is not committed, so the last measure uses the gate's own `--list`. The expected fall is 135 in Action View, 75 in Chronic, 59 in Dalli and about 25 elsewhere.
 

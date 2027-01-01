@@ -27,6 +27,7 @@ closed-reason: null
 ## Acceptance criteria
 
 - One named type holds the keys `DateTimeSelector` reads, and the twelve helpers and three builder methods share it. The PR lists each key with its line in `date_helper.rb`.
+- The type is open or closed as RFC question 1 settles it. If closed, a misspelled key such as `startYeer` is rejected in the type test.
 - `prompt` takes `true`, text, or a hash with a prompt for each part. `withCssClasses` takes a flag or a hash with a class for each part. `useMonthNames` takes a list.
 - A new `packages/actionview/dx-tests/date-options.test-d.ts` covers `dateSelect` with `order` and `startYear`, and `startYear: "x"` rejected.
 - No run-time change.

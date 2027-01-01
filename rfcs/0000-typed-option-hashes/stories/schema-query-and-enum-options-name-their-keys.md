@@ -33,7 +33,8 @@ RFC 0296's `migration-option-types-accept-what-rails-accepts` widens option type
 
 ## Acceptance criteria
 
-- `columnExists` takes the keys `column_options_keys` lists, from `ColumnOptions`. `indexExists` takes the keys `defined_for?` reads, from `AddIndexOptions`. Neither is a new copy.
-- `createEnum`, `enableExtension` and `renameTable` accept what they accept today. Their hash has no key an app would pass, so it takes `@openOptions options PERMANENT`.
+- `columnExists` takes the keys `column_options_keys` lists, from `ColumnOptions`. `indexExists` takes the keys `IndexDefinition#defined_for?` reads (`schema_definitions.rb:54`): `name`, `unique`, `valid`, `include`, `nulls_not_distinct` and `column`. They come from `RemoveIndexOptions` (`schema-definitions.ts:361`); `AddIndexOptions` has no `valid` or `column`. Neither type is a new copy.
+- Both predicates ignore any other key, so both types are open or closed as RFC question 1 settles it. If closed, a misspelled key is rejected in the type test.
+- `createEnum`, `enableExtension` and `renameTable` accept what they accept today. Ruby reads no key an app would pass, which is the second case the RFC gives for `PERMANENT`, so each takes `@openOptions options PERMANENT`.
 - `packages/activerecord/dx-tests/migration-options.test-d.ts` covers both predicates: a valid call, and a wrong value rejected.
 - No run-time change.
