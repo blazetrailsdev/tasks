@@ -5,7 +5,8 @@ updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
-deps: []
+deps:
+  - type-the-members-of-a-class-declared-in-a-scope
 deps-rfc: []
 est-loc: 40
 priority: null
