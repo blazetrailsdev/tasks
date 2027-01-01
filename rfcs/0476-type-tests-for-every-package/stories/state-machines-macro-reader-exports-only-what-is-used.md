@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
-packages: []
+packages: ["state-machines"]
 deps: []
 deps-rfc: []
 est-loc: 80
