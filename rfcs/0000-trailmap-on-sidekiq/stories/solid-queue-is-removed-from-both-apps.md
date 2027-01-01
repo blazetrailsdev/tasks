@@ -1,0 +1,35 @@
+---
+title: "Solid Queue is removed from both apps"
+status: draft
+updated: 2027-01-01
+rfc: "0000-trailmap-on-sidekiq"
+cluster: replace-solid-queue
+packages: []
+deps: ["the-hourly-syncs-run-on-sidekiq", "solid-queue-runs-a-job-ruby-enqueued"]
+deps-rfc: []
+est-loc: 900
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+**Repo:** trailmap, both apps.
+
+## Context
+
+By now no job uses Solid Queue. See the RFC, "What is lost when Solid Queue goes". Line numbers are trailmap `7980bacc` and sidekiq `212b277`.
+
+The held commit `d9ca015f` removes most of it: `bin/jobs`, `config/queue.yml`, `db/queue_schema.ts`, the `queue` entry in `config/database.ts`, the `worker` process and their twins under `rails/`. It predates `SolidQueue.onWorkerExit` (`config/initializers/error-reporting.ts:40`) and the multi-repository stats sync. Most of this diff is deletions.
+
+## Acceptance criteria
+
+- [ ] The syncs have run on Sidekiq for 7 days with the numbers in `the-hourly-syncs-run-on-sidekiq`.
+- [ ] The default adapter is `sidekiq` in both apps, and the per-class settings are gone. Previews use the `test` adapter. Development and tests are unchanged.
+- [ ] Every production process refuses to start without `REDIS_URL`, except in a preview. The image build, which has none, still passes.
+- [ ] No Solid Queue dependency, process, configuration, schema, database entry, fixture or health check is left in either app. `git grep -i 'solid.queue'` finds only history in documents.
+- [ ] `rails/DEVIATIONS.md` describes the queue as it now is.
+- [ ] `docs/deploy.md` gives the cutover, the rollback, and the removal of the `/app/storage` mount and its file after a week.
+- [ ] `worker` is at scale 0 before the deploy, and the old queue database has no unfinished job.
