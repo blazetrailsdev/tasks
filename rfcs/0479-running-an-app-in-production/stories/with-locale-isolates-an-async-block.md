@@ -1,6 +1,6 @@
 ---
 title: "I18n.withLocale keeps an async block's locale to itself"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12156
 claim: "2027-01-01T04:52:01Z"
 assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null

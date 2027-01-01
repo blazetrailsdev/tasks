@@ -1,6 +1,6 @@
 ---
 title: "pg: sslmode prefer (the default) and allow try TLS as libpq does"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#12156
 claim: "2027-01-01T04:52:01Z"
 assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null

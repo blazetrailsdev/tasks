@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: set_default_paths honors SSL_CERT_FILE and SSL_CERT_DIR"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#12156
 claim: "2027-01-01T04:52:01Z"
 assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null

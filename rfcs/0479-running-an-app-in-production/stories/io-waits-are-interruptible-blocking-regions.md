@@ -1,6 +1,6 @@
 ---
 title: "Rack::Timeout cuts short a request that waits on a socket"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
@@ -9,7 +9,7 @@ deps: ["http-adapter-connect-timeout-misses-an-accepted-connection"]
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#12156
 claim: "2027-01-01T04:52:01Z"
 assignee: "bin-jobs-check-exits-with-a-connection-open"
 blocked-by: null

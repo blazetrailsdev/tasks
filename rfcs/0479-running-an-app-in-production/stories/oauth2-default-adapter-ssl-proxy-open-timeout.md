@@ -1,6 +1,6 @@
 ---
 title: "oauth2's default adapter honours ssl, proxy and openTimeout"
-status: claimed
+status: ready
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: "2027-01-01T04:52:01Z"
-assignee: "bin-jobs-check-exits-with-a-connection-open"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
