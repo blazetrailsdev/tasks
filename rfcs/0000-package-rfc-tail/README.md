@@ -40,6 +40,11 @@ clusters:
   - port-shape
   - tests
   - ruling
+related-rfcs:
+  - "0275-reopenable-modules"
+  - "0382-surfaced-deviations-into-package-rfcs"
+  - "0398-dalli-parity-100"
+  - "0479-running-an-app-in-production"
 ---
 
 # RFC — Empty the package RFCs that hold one to three stories
@@ -75,7 +80,7 @@ The check read trails at `00ffb1e3a4` and the vendored sources. `a376c22157` lan
 An app that passes a valid value, or overrides a method, gets the wrong result.
 
 - `channel-base-readers-are-fields-a-subclass-cannot-override` (50): `packages/actioncable/lib/channel/base.ts:100-102` declares three fields that hide a subclass's getter.
-- `pubsub-adapter-load-messages-say-package-not-gem` (_est._ 10): `packages/actioncable/lib/server/configuration.ts:78` and `:84` still say "gem". The wording was ruled on in trails#10414.
+- `pubsub-adapter-load-messages-say-package-not-gem` (_est._ 10): `packages/actioncable/lib/server/configuration.ts:76` and `:82` still say "gem". The wording was ruled on in trails#10414.
 - `globalid-sgid-expires-in-takes-a-duration` (80): `packages/globalid/lib/signed-global-id.ts:170-175` multiplies seconds and reads a module variable, where Ruby calls `from_now` and `self.class.expires_in`.
 - `uri-gid-hash-and-eql-follow-uri-generic` (60): **Ran.** `rbEql` of two equal GIDs is `false`. `packages/ruby-compat/lib/uri/generic.ts:648` has `equals` only.
 - `oauth2-client-reads-hash-and-mash-options` (150): `packages/oauth2/lib/client.ts` still copies with a spread and reads with `Object.entries`, so a `Hash` or `Mash` looks empty.
@@ -84,13 +89,13 @@ An app that passes a valid value, or overrides a method, gets the wrong result.
 - `lines-parser-symbolize-names-answers-symbol-keys` (40): **Ran.** `:foo=1 foo=2` parses to the one key `":foo"`, from `packages/lograge/lib/lines/parser.ts:117`.
 - `crass-remaining-options-ruby-truthiness` (30): `packages/crass/lib/tokenizer.ts:202` and `packages/crass/lib/parser.ts:295`, `:507` and `:630` still use JS truthiness or `??`.
 - `xsrf-cookie-refresh-drops-the-to-sym-arm` (_est._ 20): the message at `packages/inertia/lib/configuration.ts:290` writes `:${value}`, which is not `inspect` for a name that needs quotes. **The rest of the story needs care.** Its example `":lax"` is not an option, and Ruby refuses it too. Calling `toSym` as it asks would turn `"lazy"` into `":lazy"`, which the bare options do not hold.
-- `dalli-quiet-flag-on-thread-current` (60): `packages/dalli/lib/client.ts:352-361` still stores the flag through `Fiber`. It waits for `thread-aref-is-fiber-local` (RFC 0348), which is a draft; see Rollout.
+- `dalli-quiet-flag-on-thread-current` (60): `packages/dalli/lib/client.ts:352-361` still stores the flag through `Fiber`. It does not have to wait for `thread-aref-is-fiber-local`, as its text suggests. `with_deadline` made the same change in trails#11862 (RFC 0398) with `Thread.forkLocal`, at `client.ts:370-386`; follow that.
 
 ### `app-tooling` (6)
 
 Serving, installing, building and type-checking an app.
 
-- `node-handler-binds-every-localhost-address` (_est._ 80): `packages/rackup/lib/handler/node.ts` passes one host to `server.listen`, and `packages/trailties/test/engine/commands.test.ts:144` still requests `localhost` to avoid the fault.
+- `node-handler-binds-every-localhost-address` (_est._ 80): `packages/rackup/lib/handler/node.ts` passes one host to `server.listen`, and `packages/trailties/test/engine/commands.test.ts:144` still requests `localhost` to avoid the fault. RFC 0479 leaves this story to its package RFC on purpose: it is about the development default, not production.
 - `node-handler-run-blocks-while-serving` (_est._ 90): `Node.run` returns once it listens, and the guard is still at the end of `packages/trailties/lib/bin.ts`. It edits the same method as the story above, so do that one first.
 - `vite-assets-default-config-loads-without-top-level-await` (_est._ 60): the `await` is at `packages/vite-assets/lib/config.ts:287`.
 - `vite-install-passes-every-js-dependency-to-the-package-manager` (40): the override is at `packages/vite-trails/lib/cli.ts:178-187`. The story it waited for is done (trails#11760). The generator asks for `vite ^8.4.6` and the package's default is `^8.0.0`, so the two still have to be matched.
@@ -176,24 +181,79 @@ Ten more stories of this kind are open in larger package RFCs, such as `thor-pri
 
 ## Rollout
 
-1. **Merge.** The finalizer assigns the number.
-2. **Move the 36 stories** with `tasks rehome`. 21 of the 29 package RFCs are then empty; two of those already are.
-3. **Close the eight**, if the operator agrees. The other eight package RFCs are then empty too.
-4. **Before activation:** put `thread-aref-is-fiber-local` in the `deps` of `dalli-quiet-flag-on-thread-current`, and rule on the open question.
-5. **Activate:** `tasks rfc-status <rfc> active`, then `tasks status-set <ids> ready --from draft`.
-6. **Order:** `wrong-answers` first, then `app-tooling` and `saml`, then the rest. Within a package, one story at a time: oauth2's two `connection.ts` stories, the two rackup stories and the two SAML stories edit the same code.
+`<rfc>` is the numbered name the finalizer gives this RFC.
 
-`tasks rehome` keeps a story's `cluster`, which is empty on all 36. To see the clusters on trailmap, a PR has to set them in the story files.
+1. **Merge**, then check that the RFC has its number and is ingested.
+2. **Move the 36 stories.** Check first that none was claimed or closed since 2027-01-01. 21 of the 29 package RFCs are then empty; two of those already are.
+
+   ```bash
+   tasks rehome \
+     channel-base-readers-are-fields-a-subclass-cannot-override \
+     pubsub-adapter-load-messages-say-package-not-gem \
+     globalid-sgid-expires-in-takes-a-duration \
+     uri-gid-hash-and-eql-follow-uri-generic \
+     oauth2-client-reads-hash-and-mash-options \
+     net-http-adapter-reads-read-and-write-timeouts \
+     default-adapter-reads-the-environment-proxy \
+     lines-parser-symbolize-names-answers-symbol-keys \
+     crass-remaining-options-ruby-truthiness \
+     xsrf-cookie-refresh-drops-the-to-sym-arm \
+     dalli-quiet-flag-on-thread-current \
+     node-handler-binds-every-localhost-address \
+     node-handler-run-blocks-while-serving \
+     vite-assets-default-config-loads-without-top-level-await \
+     vite-install-passes-every-js-dependency-to-the-package-manager \
+     parity-config-type-checks-without-optional-peers \
+     pundit-policy-templates-emit-declarations \
+     omniauth-saml-tries-every-sp-decryption-key \
+     omniauth-saml-decrypts-encrypted-id-and-attribute \
+     actionmailbox-implicit-controller-namespaces \
+     html-sanitizer-parser-concerns \
+     builder-members-declare-the-block-ruby-takes \
+     jbuilder-api-rendering-includes-action-view-rendering \
+     listen-kernel-pathname-call-args \
+     pundit-trailtie-extends-trails-trailtie-by-name \
+     rack-session-cookie-marshal-class-path-truncated \
+     unpack-on-js-string-reads-utf8-bytes \
+     mysql2-client-errors-pinned-to-connector-c-errmsg \
+     actionmailbox-controller-tests-run-integration-test-callbacks \
+     writebook-vips-heif-loader-tests \
+     mysql2-invalid-datetime-spec-mysql8-arm \
+     unpack-supports-m-base64-directive \
+     tzinfo-country-timezone-tests-setup-saves-source-only \
+     dalli-integration-tests-race-on-shared-flush \
+     pagy-console-test-asserts-strict-module-lt \
+     name-error-local-variables-ruling \
+     --to <rfc> --reason "Gather the small package RFCs into one"
+   ```
+
+3. **Bring the story files up to date**, in one PR to this repo. A worker reads the story and not this README, so this comes before activation. For each story, set the `cluster` and any suggested `est-loc`, and copy in its note where the body is out of date. These acceptance criteria have to change:
+   - `xsrf-cookie-refresh-drops-the-to-sym-arm`: no `toSym` on the value that is returned.
+   - `writebook-vips-heif-loader-tests`: no ruling is needed.
+   - `jbuilder-api-rendering-includes-action-view-rendering`: try a reopenable module first.
+   - `builder-members-declare-the-block-ruby-takes`: five rows, not two.
+   - `rack-session-cookie-marshal-class-path-truncated`: the test runs without vitest's class-path setup.
+
+   The same PR sets the `deps` where two stories edit the same code: `node-handler-run-blocks-while-serving` after `node-handler-binds-every-localhost-address`, `default-adapter-reads-the-environment-proxy` after `net-http-adapter-reads-read-and-write-timeouts`, and `omniauth-saml-decrypts-encrypted-id-and-attribute` after `omniauth-saml-tries-every-sp-decryption-key`.
+
+4. **Settle the open questions.** If the operator agrees to the second one, close the eight; the other eight package RFCs are then empty too.
+5. **Activate:** `tasks rfc-status <rfc> active`. Then mark one phase ready at a time, with `tasks status-set <ids> ready --from draft`:
+   - **Phase 1:** the 11 `wrong-answers` stories.
+   - **Phase 2:** the six `app-tooling` and two `saml` stories.
+   - **Phase 3:** the nine `port-shape` and seven `tests` stories.
+   - **After its ruling:** `name-error-local-variables-ruling`.
 
 ## Verification
 
 - All 36 stories are `done` or `closed`.
-- The 29 package RFCs hold none of the 50 stories.
+- None of the 50 stories is open in the 29 package RFCs.
 - The exemption in `packages/listen/parity.config.ts`, `TOP_LEVEL_AWAITS` in `scripts/test-deps/yaml-optional-dependency.test.ts`, and the receipts in `packages/jbuilder/lib/railtie.ts` and `packages/trailties/lib/bin.ts` that name these stories are gone.
 
 ## Open questions
 
-1. **What does `NameError#local_variables` answer in trails?** did_you_mean suggests local variables from it, and a JS frame does not expose its locals. Two Ruby tests depend on it (`test_variable_name_check.rb:55-64` and `:138-148`), and neither is ported.
+Both have to be settled before the RFC becomes `active`. Neither holds up the merge.
+
+1. **What does `NameError#local_variables` answer in trails?** did_you_mean suggests local variables from it, and a JS frame does not expose its locals. Two Ruby tests depend on it (`vendor/did_you_mean/v1.6.3/test/spell_checking/test_variable_name_check.rb:54-62` and `:141-151`), and neither is ported.
    - **Ratify the limit (recommended).** Add it to `docs/porting/runtime-facts.md` and park both tests as `PERMANENT-SKIP:`. The port already answers `[]` (`variable-name-checker.ts:64`).
    - **Let the code that raises pass the names.** Both tests could then run, but nothing else would pass them, so an app would see no difference.
 2. **Close the eight `*-private-methods-nothing-reads` stories as `PERMANENT:`?** Recommended, for the reasons above.
