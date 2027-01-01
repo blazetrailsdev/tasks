@@ -9,6 +9,7 @@ packages:
   - "sidekiq"
 clusters:
   - "packages"
+  - "sidekiq-setup"
 related-rfcs:
   - "0409-sidekiq-gem-port"
   - "0445-sidekiq-ci-failures"
