@@ -1,6 +1,6 @@
 ---
 title: "An exhaustive switch in an author's own try/finally reports a false TS2366"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12145
+claim: "2027-01-01T01:28:42Z"
+assignee: "tse-author-try-finally-reports-a-false-missing-return"
 blocked-by: null
 closed-reason: null
 ---

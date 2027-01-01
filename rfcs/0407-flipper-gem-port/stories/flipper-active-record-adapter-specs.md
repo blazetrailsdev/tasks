@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the ActiveRecord adapter specs on SQLite, PostgreSQL and MySQL"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-active-record-generator", "flipper-memory-adapter-specs", "flipp
 deps-rfc: []
 est-loc: 510
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12143
+claim: "2027-01-01T01:10:18Z"
+assignee: "flipper-active-record-adapter-specs"
 blocked-by: null
 closed-reason: null
 ---

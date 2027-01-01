@@ -1,7 +1,7 @@
 ---
 title: "Port iterable jobs"
-status: ready
-updated: 2026-12-31
+status: done
+updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-jobs
 packages: [sidekiq]
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#23
+claim: "2027-01-01T01:21:11Z"
+assignee: "sidekiq-iterable-job"
 blocked-by: null
 closed-reason: null
 ---

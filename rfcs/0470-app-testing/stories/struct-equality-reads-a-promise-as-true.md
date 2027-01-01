@@ -1,6 +1,6 @@
 ---
 title: "struct-equality-reads-a-promise-as-true"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null

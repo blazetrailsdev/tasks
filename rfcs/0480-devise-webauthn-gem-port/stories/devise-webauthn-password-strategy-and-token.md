@@ -1,7 +1,7 @@
 ---
 title: "Second step after the password, and `TwoFactorToken`"
-status: in-progress
-updated: 2026-12-31
+status: done
+updated: 2027-01-01
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-core
 packages:

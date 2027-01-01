@@ -1,6 +1,6 @@
 ---
 title: "ported-constants.json names a constSet owner by its Ruby path and lists TopLevel root modules"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

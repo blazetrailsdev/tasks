@@ -1,7 +1,7 @@
 ---
 title: "file-store-lock-file-rechecks-a-replaced-entry"
-status: draft
-updated: 2026-12-31
+status: closed
+updated: 2027-01-01
 rfc: "0299-activesupport"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "The recheck arm in FileStore#lockFile was removed in trails#12116 before merge, after the operator asked why it does not just match Rails. lockFile now mirrors activesupport/lib/active_support/cache/file_store.rb:149-160, so there is nothing to converge."
 ---
 
 ## Context

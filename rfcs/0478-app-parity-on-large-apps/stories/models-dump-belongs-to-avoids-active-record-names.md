@@ -1,6 +1,6 @@
 ---
 title: "models-dump-belongs-to-avoids-active-record-names"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

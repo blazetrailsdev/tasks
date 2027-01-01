@@ -1,6 +1,6 @@
 ---
 title: "assert-called-with-a-relation-matches-any-array"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12144
+claim: "2027-01-01T01:28:23Z"
+assignee: "assert-called-with-a-relation-matches-any-array"
 blocked-by: null
 closed-reason: null
 ---

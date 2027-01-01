@@ -1,7 +1,7 @@
 ---
 title: "File what the setup taught us about parity, and fix what blocks the port"
 status: blocked
-updated: 2026-12-31
+updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-setup
 packages: [sidekiq]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-27T20:58:06Z"
 assignee: "sidekiq-load-benchmark"
-blocked-by: "Needs, from trails: include-and-extend-from-ruby-compat-are-recorded, call-args-padding-resolves-a-callee-in-an-installed-package and parity-readme-covers-what-the-first-outside-port-needed merged, a trails release and the version bump here. Hook timings are recorded in the story."
+blocked-by: "Needs stdlib-mixin-surface-reads-async-enumerable (RFC 0332) merged in trails, released and bumped here: sidekiq main's CI still prints '4 of 7' classes not mixed in, a wrong count (run 53070352090). Or the operator's ruling that this ungated report is outside criterion 3. Smaller open findings: promise-gate-counts-scripts-only-where-it-exists, param-names-tell-class-and-instance-homonyms-apart. The three earlier blockers have cleared: trails#12108 is in 0.1.0-alpha0.22, bumped by sidekiq#22."
 closed-reason: null
 ---
 

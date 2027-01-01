@@ -1,7 +1,7 @@
 ---
 title: "Bump ruby-jwt to v3.3.2: refuse public keys as HMAC secrets, and reject a missing iss or sub"
-status: draft
-updated: 2026-12-31
+status: in-progress
+updated: 2027-01-01
 rfc: "0319-jwt"
 cluster: null
 packages: ["jwt"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 700
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12146
+claim: "2027-01-01T01:25:01Z"
+assignee: "ruby-jwt-bump-to-v3-3-2"
 blocked-by: null
 closed-reason: null
 ---

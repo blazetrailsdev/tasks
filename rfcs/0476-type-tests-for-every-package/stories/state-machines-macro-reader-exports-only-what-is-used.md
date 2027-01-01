@@ -1,6 +1,6 @@
 ---
 title: "state-machines' macro reader exports only what is used"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
