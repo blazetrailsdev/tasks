@@ -28,3 +28,4 @@ closed-reason: null
 - [ ] `force_shutdown_after` is a config file setting, and `shutdown(timeout)` follows Puma's join, `ForceShutdown`, grace and kill steps.
 - [ ] A test: with `forceShutdownAfter(1)`, a server whose app never answers exits after SIGTERM.
 - [ ] `auto_reap!` is ported, and a test shows that a pool thread killed while the server is running is replaced.
+- [ ] `_ThreadPool` declares its methods in Puma's order: `spawnThreadIfNeeded` comes between `push` and `trim` (`vendor/puma/v8.0.2/lib/puma/thread_pool.rb:354`).
