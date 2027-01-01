@@ -4,7 +4,7 @@ status: draft
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery
-packages: []
+packages: ["devise", "devise-security", "omniauth", "website"]
 deps:
   - devise-gallery-everything-account
 deps-rfc: []

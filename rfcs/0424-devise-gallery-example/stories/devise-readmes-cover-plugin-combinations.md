@@ -9,7 +9,7 @@ deps:
   - two-factor-strategies-run-the-security-key-step
   - devise-password-readers-on-the-model-class
 deps-rfc: []
-est-loc: 80
+est-loc: 200
 priority: null
 pr: trails#12183
 claim: "2027-01-01T17:29:30Z"
@@ -20,10 +20,10 @@ closed-reason: null
 
 ## Context
 
-Our package READMEs each describe one plugin. The `devise-plugins` audit of 2027-01-01 found conflicts that
-show only when two are on one model. Some are already covered: two-factor with
+Our package READMEs each describe one plugin, and `devise-passwordless` and `devise-security` have none.
+The `devise-plugins` audit of 2027-01-01 found conflicts that show only when two are on one model. Some are already covered: two-factor with
 `databaseAuthenticatable`, the ways in that skip a second factor (`packages/devise-webauthn/README.md:5-25`),
-and double lock counting (`packages/devise-two-factor/README.md:138`). These are not:
+and double lock counting (`packages/devise-two-factor/README.md:233`). These are not:
 
 - **Magic links switch password rules off.** devise-passwordless always defines `password_required?` as
   `false` (`vendor/devise-passwordless/v1.1.0/lib/devise/models/magic_link_authenticatable.rb:15-19`).
@@ -42,5 +42,6 @@ and double lock counting (`packages/devise-two-factor/README.md:138`). These are
 
 - [ ] The READMEs of `devise-passwordless`, `devise-two-factor`, `devise-security` and `devise-webauthn`
       cover the points above that belong to them, each with its workaround.
+- [ ] `packages/devise-passwordless/README.md` and `packages/devise-security/README.md` exist.
 - [ ] Each says that the behavior is the gem's own, where it is.
 - [ ] Every workaround shown has been run in a trails app.
