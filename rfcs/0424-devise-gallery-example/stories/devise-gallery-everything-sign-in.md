@@ -1,0 +1,52 @@
+---
+title: "devise-gallery: one sign-in page with every way in"
+status: draft
+updated: 2027-01-01
+rfc: "0424-devise-gallery-example"
+cluster: null
+packages: []
+deps: []
+deps-rfc: []
+est-loc: 650
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+`devise-gallery-everything-account` adds an account type with modules from every plugin. This story adds
+its pages, and one sign-in page that offers every way in.
+
+Two gems ship `devise/sessions/new`, and the one loaded last wins. devise-i18n's has no passkey button,
+and devise-webauthn's is not translated. So this account type needs its own view under scoped views,
+as `examples/devise-gallery/config/initializers/devise.ts` already turns on.
+
+devise-passwordless has its own sessions controller, whose `create` only sends a link
+(`vendor/devise-passwordless/v1.1.0/app/controllers/devise/passwordless/sessions_controller.rb:2-22`). On
+the shared route it breaks passwords and passkeys. Its README uses a second `devise_for` in a
+namespace, which makes a second scope, so `currentUser` is not set after that sign-in. A separate
+action that sends the link avoids both.
+
+The `devise-plugins` audit of 2027-01-01 ran a 24-step flow on one user, in Ruby and in trails, at request
+level: invitation with password rules, password + code, a reused code, a backup code, the session
+limit, a passkey, refused magic link and OmniAuth, an expired password, a reset, remember-me, an expired
+account and a lock.
+
+## Acceptance criteria
+
+- [ ] The sign-in page offers password with a code, magic link, passkey and "Sign in with Developer", and
+      is translated in all five languages.
+- [ ] Asking for a magic link uses its own action. Following the link signs in to the same scope, and it is
+      refused with a clear message for a user with a second factor.
+- [ ] The account page turns codes on and off, adds and removes passkeys and keys, and shows which checks
+      apply to the account.
+- [ ] A user with an expired password and no password they know can get out through a password reset.
+- [ ] The page has a table of each way in and the checks it skips, and says which come from upstream.
+- [ ] An integration test runs the 24-step flow over HTTP.
+- [ ] The playground smoke test covers sign-in with password + code and with a passkey in Chromium.
+- [ ] The gallery's README says when one model is a good idea, and that separate account types are the
+      safer default.
