@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-21
 rfc: "0000-ruby-values-answer-as-mri-does"
 cluster: dates-and-times
-packages: ["date"]
+packages: ["date", "tzinfo"]
 deps: []
 deps-rfc: []
 est-loc: 80

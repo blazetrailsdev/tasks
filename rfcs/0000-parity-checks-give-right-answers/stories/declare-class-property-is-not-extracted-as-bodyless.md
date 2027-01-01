@@ -46,7 +46,7 @@ Measured in that PR's dump of `output/ts-api.json`: `model.ts:Model`'s
 
 - [ ] A class `PropertyDeclaration` carrying the `declare` modifier is extracted with `bodyless: true`; one with an initializer or without `declare` is unchanged.
 - [ ] An `extract-ts-api.test.ts` case covers `declare static x: T` and `declare x: T` beside a plain property.
-- [ ] The PR body re-reports the `DeclOnly` population per package before and after; names that newly turn declaration-only are filed against `burn-down-the-declaration-only-population`, never baselined.
+- [ ] The PR body re-reports the `DeclOnly` population per package before and after; names that newly turn declaration-only are filed as stories in their package's RFC, never baselined.
 - [ ] All parity gates green; a STALE call/args row this surfaces is deleted only after checking the body it should pair with.
 
 ## Re-checked 2027-01-01

@@ -75,7 +75,7 @@ Each story file ends with a "Re-checked 2027-01-01" note. It gives the current r
 
 ### Order inside this RFC
 
-There are no dependencies. Every story can start on its own.
+No story here waits for another one here. One waits for a story in another RFC: `migration-option-types-accept-what-rails-accepts` comes after RFC 0486's `schema-query-and-enum-options-name-their-keys`, which changes the same file and was in progress on 2027-01-01. The other 32 can start on their own.
 
 ### `records-and-queries` (11)
 
@@ -152,7 +152,9 @@ An app can reach, type and load what it needs.
    - `marshal-loaded-relation-loses-values-when-spawned`
    - `active-record-methods-take-a-ruby-compat-hash`
    - `insert-all-and-update-all-await-an-async-coder`
-5. **Phase 2**, the other 29 stories under "Design", in any order.
+5. **Phase 2**, the other 28 stories under "Design", in any order.
+6. **Phase 3**, after RFC 0486's `schema-query-and-enum-options-name-their-keys`:
+   - `migration-option-types-accept-what-rails-accepts`
 
 The phases are a preference. Only `deps` holds a story back.
 

@@ -5,7 +5,8 @@ updated: 2026-12-27
 rfc: "0000-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations
 packages: ["activerecord"]
-deps: []
+deps:
+  - schema-query-and-enum-options-name-their-keys
 deps-rfc: []
 est-loc: 120
 priority: null
@@ -50,4 +51,4 @@ change.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-Compiled against the built package: the `index`, `opclass`, `using`, `dropTable` and `removeForeignKey` calls are still rejected. `removeIndex` with `unique` compiles now. RFC 0486's `schema-query-and-enum-options-name-their-keys` types other methods in the same file, and was in progress on this date.
+Compiled against the built package: the `index`, `opclass`, `using`, `dropTable` and `removeForeignKey` calls are still rejected. `removeIndex` with `unique` compiles now. RFC 0486's `schema-query-and-enum-options-name-their-keys` types other methods in the same file, and was in progress on this date, so this story comes after it.

@@ -7,10 +7,15 @@ updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - activemodel
+  - activerecord
   - activesupport
+  - app-parity
   - date
+  - hashie
   - msgpack
   - ruby-compat
+  - trailties
+  - tzinfo
 clusters:
   - numbers
   - hashes-and-equality
@@ -52,7 +57,7 @@ Every story was compared with trails `main` at `00ffb1e3a4` (2027-01-01). Two wo
 | Walk `date.step(limit)` twice                      | 3 dates, 3 dates  | 3 dates, none  |
 | A response header value that holds CR LF           | refused           | accepted       |
 
-**All 33 were run on both sides.** The same expressions were given to Ruby 3.3.11, with bigdecimal 3.1.5 and json 3.2.0, and to the built trails packages. Every story here still differs.
+**All 33 were run on both sides.** The same expressions were given to Ruby 3.3.11, with bigdecimal 3.1.5 and json 3.2.0, and to the built trails packages. Every story here still differs. The one JSON story was run again with json 3.0.1, with the same result.
 
 The estimates add up to 2,350 LOC.
 
@@ -65,6 +70,7 @@ All 33 were moved here, in the PR that adds this RFC, from 0308-date (7) and 034
 ### Rules for every story
 
 - Start with a test that fails on `main`, and take its expected value from running Ruby 3.3.11, not from reading.
+- Pin the gems before you compare, because a plain `require` can load a newer one: `gem "bigdecimal", "3.1.5"` and `gem "json", "3.0.1"`. Those are the versions trails ports.
 - Cite the MRI or gem source the port follows, as the story does.
 - Fix the value where it is made. Do not add a check at the callers.
 - Search for callers that depend on the old answer, and run the tests of the packages that hold them. `hashAref`, `Hash#default` and `rbHash` have the most.

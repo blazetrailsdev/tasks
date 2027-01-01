@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-30
 rfc: "0000-ruby-values-answer-as-mri-does"
 cluster: numbers
-packages: ["ruby-compat"]
+packages: ["app-parity", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 200

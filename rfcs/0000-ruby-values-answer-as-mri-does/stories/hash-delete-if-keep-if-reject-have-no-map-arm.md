@@ -34,8 +34,8 @@ a ruby-compat `Hash`. Three gaps are left, each reproduced by a probe. Checked a
 
 - [ ] `reject` dups through `hashDupWithCompareById`, keeping
       `compare_by_identity` and dropping the default.
-- [ ] `dup`, `deleteIf`, `keepIf` and `reject` of a bare `Map` act on its entries,
-      or their signatures refuse one.
+- [ ] `dup`, `deleteIf`, `keepIf` and `reject` of a bare `Map` act on its entries.
+      `dup` answers a new `Map`, and the receiver of `dup` and `reject` is unchanged.
 - [ ] A test in `packages/ruby-compat/test/hash.trails.test.ts` pins each arm,
       checked against `ruby`.
 
@@ -43,4 +43,4 @@ a ruby-compat `Hash`. Three gaps are left, each reproduced by a probe. Checked a
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`reject` keeps the receiver's default, 7, where Ruby drops it. `deleteIf` on a `Map` removes nothing.
+`reject` keeps the receiver's default, 7, where Ruby drops it. `deleteIf` on a `Map` removes nothing. This story owns the `Map` arm of `dup`, which `hash-merge-drops-a-map-receivers-entries` needs.

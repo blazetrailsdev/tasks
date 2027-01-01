@@ -36,4 +36,4 @@ The values are equal, so only consumers of the exact text notice. Found by fuzzi
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`[1e-5, 1e-7, 5e-324]` is `[0.00001,0.0000001,5e-324]` in Ruby and `[1.0e-05,1.0e-07,5.0e-324]` in trails. Ruby ran json 3.2.0, which writes these three as the story quotes from 3.0.1.
+`[1e-5, 1e-7, 5e-324]` is `[0.00001,0.0000001,5e-324]` in Ruby and `[1.0e-05,1.0e-07,5.0e-324]` in trails. Ruby ran json 3.0.1, the version trails ports. It writes `1e20`, `1e21` and `1.5e300` as `1e+20`, `1e+21` and `1.5e+300`. json 3.2.0 writes all six the same way.

@@ -40,7 +40,10 @@ the Rails error and had to throw a bare `Error` instead.
       `NoEnvironmentInSchemaError`, `ProtectedEnvironmentError`,
       `EnvironmentMismatchError`, `EnvironmentStorageError`) are importable
       from `@blazetrails/activerecord`.
-- [ ] tasks' `checkPendingMigrations` then throws `PendingMigrationError`.
+
+## Follow-up in the tasks repo
+
+Not part of this story. Once tasks uses a release with these exports, its `checkPendingMigrations` (`src/migrator.ts`) can throw `PendingMigrationError` in place of a bare `Error`. Whoever closes this story files that as a tasks story.
 
 ## Re-checked 2027-01-01
 

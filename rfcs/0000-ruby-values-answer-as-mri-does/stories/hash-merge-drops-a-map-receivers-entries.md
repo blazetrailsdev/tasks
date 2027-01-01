@@ -33,13 +33,12 @@ receiver. trails#11872 hit this and called `update` on a fresh copy instead.
 
 ## Acceptance criteria
 
-- [ ] `dup` of a native `Map` answers a new `Map` with the same entries, so `merge` on a `Map`
-      receiver keeps them and leaves the receiver unchanged.
+- [ ] `merge` on a `Map` receiver keeps its entries and leaves the receiver unchanged.
 - [ ] The conflict-block form of `merge` works on a `Map` receiver.
-- [ ] A test covers both and fails on the current code.
+- [ ] A test covers both.
 
 ## Re-checked 2027-01-01
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`merge(new Map([["a", 1]]), { b: 2 })` answers `{"b"=>2}`. Ruby keeps both pairs. This story adds the same `Map` arm as `hash-delete-if-keep-if-reject-have-no-map-arm`, so it comes after it.
+`merge(new Map([["a", 1]]), { b: 2 })` answers `{"b"=>2}`. Ruby keeps both pairs. `hash-delete-if-keep-if-reject-have-no-map-arm` owns the `Map` arm of `dup` and comes first. That should fix the plain form, so what is left here is the conflict-block form and the tests.

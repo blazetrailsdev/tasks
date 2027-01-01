@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-25
 rfc: "0000-parity-checks-give-right-answers"
 cluster: test-comparison
-packages: ["parity"]
+packages: ["app-parity", "parity"]
 deps: []
 deps-rfc: []
 est-loc: 40

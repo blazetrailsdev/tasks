@@ -10,12 +10,15 @@ packages:
   - actionpack
   - activerecord
   - activesupport
+  - app-parity
   - bcrypt
+  - builder
   - ember-cli-trails
   - flipper
   - jwt
   - kaminari
   - mail
+  - msgpack
   - nokogiri
   - oauth2
   - omniauth
@@ -92,7 +95,7 @@ Each story file ends with a "Re-checked 2027-01-01" note. It gives the current r
 The story files carry these dependencies in `deps`:
 
 - `bare-raise-scan-throws-on-raise-inside-class-level-block` comes before `errinfo-exemption-is-keyed-by-package-not-class-path`.
-- `test-compare-expand-same-file-registering-functions` comes before `test-compare-matches-loop-interpolated-describe-titles`.
+- `test-compare-expand-same-file-registering-functions` comes before `test-compare-matches-loop-interpolated-describe-titles` and `test-compare-credits-interpolated-describes-in-shared-helpers`.
 - `casecmp-is-receiver-first-in-call-args` comes before `call-args-align-chained-string-b-receiver`.
 - `no-freeform-comments-drops-second-tag-of-one-line-jsdoc` comes before `no-freeform-comments-keeps-a-receipts-continuation-lines`.
 
@@ -165,7 +168,10 @@ Lint and the gates work in a local checkout, and do not pass or edit what they d
 
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves the 33 rows.
 2. **Activate:** `tasks rfc-status <rfc> active`.
-3. **Mark stories ready,** one cluster at a time: `tasks status-set <id> ready --from draft`.
+3. **Mark stories ready,** one cluster at a time: `tasks status-set <id> ready --from draft`. Skip these three. They were `ready` before the move, so they can be claimed once the RFC is active:
+   - `call-gate-prepend-credit-proves-an-array-receiver`
+   - `optional-call-where-rails-calls-unconditionally-is-unmeasured`
+   - `string-inflections-pair-with-inflector-bodies-through-the-file-override`
 4. **Phase 1**, the stories that affect every contributor or let faults through:
    - `bare-raise-scan-throws-on-raise-inside-class-level-block`
    - `no-freeform-comments-drops-second-tag-of-one-line-jsdoc`
@@ -174,9 +180,10 @@ Lint and the gates work in a local checkout, and do not pass or edit what they d
 5. **Phase 2**, the stories that others wait for:
    - `test-compare-expand-same-file-registering-functions`
    - `casecmp-is-receiver-first-in-call-args`
-6. **Phase 3**, the other 23 stories under "Design", in any order. The 4 that wait for another story follow it:
+6. **Phase 3**, the other 22 stories under "Design", in any order. The 5 that wait for another story follow it:
    - `errinfo-exemption-is-keyed-by-package-not-class-path`
    - `test-compare-matches-loop-interpolated-describe-titles`
+   - `test-compare-credits-interpolated-describes-in-shared-helpers`
    - `call-args-align-chained-string-b-receiver`
    - `no-freeform-comments-keeps-a-receipts-continuation-lines`
 

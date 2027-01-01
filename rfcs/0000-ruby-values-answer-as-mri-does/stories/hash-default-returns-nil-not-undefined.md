@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-17
 rfc: "0000-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality
-packages: ["ruby-compat"]
+packages: ["hashie", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 40

@@ -4,7 +4,7 @@ status: draft
 updated: 2026-12-31
 rfc: "0000-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality
-packages: ["ruby-compat"]
+packages: ["activerecord", "ruby-compat"]
 deps: ["range-has-no-eql-or-hash"]
 deps-rfc: []
 est-loc: 60
