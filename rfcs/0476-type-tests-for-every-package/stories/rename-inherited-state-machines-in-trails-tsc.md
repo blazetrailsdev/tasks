@@ -5,7 +5,8 @@ updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
 packages: ["activerecord-cli"]
-deps: []
+deps:
+  - state-machines-registers-its-macro-with-trails-tsc
 deps-rfc: []
 est-loc: 200
 priority: null
