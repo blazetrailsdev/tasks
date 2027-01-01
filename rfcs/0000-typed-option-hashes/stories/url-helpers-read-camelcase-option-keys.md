@@ -30,6 +30,6 @@ With `buttonTo`, `authenticityToken: false` is not read either, so the form stil
 ## Acceptance criteria
 
 - The four helpers read `authenticityToken`, `formClass`, `replyTo` and `countryCode`. The query parameter that `mailTo` writes is still `reply-to`.
-- The snake_case spellings are no longer read, unless RFC question 2 says otherwise.
+- The snake_case spellings are no longer read, unless RFC question 3 says otherwise.
 - `packages/actionview/test/template/url-helper.test.ts` and `examples/electron-writebook/app/views/leaves/_delete.html.tse` use the camelCase keys. No other use of the four old names as an option of these helpers is left in `packages/` or `examples/`.
 - A test shows that `buttonTo(…, { authenticityToken: false })` prints no token.

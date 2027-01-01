@@ -28,10 +28,10 @@ RFC section "The gate" settles what counts and the receipt.
 
 - The command fails when a declaration file has more option parameters that name no key than at the merge base. It counts parameters named `options`, `opts` or `kwargs`, or ending in one of those in camelCase (`htmlOptions`), on exported functions, constructors and public members.
 - These count: `Record<string, unknown>`, `Record<string, any>`, an index signature alone, `unknown`, `object` and `any`, alone or in a union with `null`, a function or a ruby-compat `Hash`. An alias for one of them counts.
-- These do not: a type that names a key, `@internal`, private and protected members.
+- These do not: a type that names a key, `@internal`, private and protected members, as in the command's `never` count.
 - `FormBuilder#textField`, declared through the `FieldHelper` alias at `a52ae9f89e`, counts.
-- `@openOptions <parameter> — PERMANENT` and `@openOptions <parameter> — CONVERGEABLE <story-id>` leave that parameter out. Another shape fails, as does a receipt for a parameter that is not open or does not exist. `packages/parity/eslint/no-freeform-comments.mjs` keeps the tag.
+- `@openOptions <parameter> PERMANENT` and `@openOptions <parameter> CONVERGEABLE <story-id>` leave that parameter out. Another shape fails, as does a receipt for a parameter that is not open or does not exist. `packages/parity/eslint/no-freeform-comments.mjs` keeps the tag.
 - `--list` prints this count per package as well.
 - `packages/parity/test/unknown-count.test.ts` covers each point above, and a file that was renamed.
 - `docs/parity-gates.md` says what to do when it fails: name the keys Ruby reads, or use the receipt if the keys belong to the app.
-- The base branch is still built once. The PR body gives the time added.
+- The base branch is still built once. The PR body gives the time added, and the `--list` total at the commit before the first pilot story. The RFC's Verification section measures against that total.

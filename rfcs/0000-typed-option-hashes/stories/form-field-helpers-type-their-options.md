@@ -36,7 +36,7 @@ A second fault sits in the same declaration. `FormBuilder` declares `textField` 
 
 - `packages/actionview/lib/helpers/tag-helper.ts` exports `HtmlAttributes`: attribute names for completion, with `data` and `aria`, open to any other key. The names come from `BOOLEAN_ATTRIBUTES` in `vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/tag_helper.rb` and the list in `vendor/loofah/v2.25.3/lib/loofah/html5/safelist.rb`, in HTML's spelling.
 - Each helper above and its `FormBuilder` method takes a named option type built on `HtmlAttributes`. The types are `type` aliases and are exported from the package.
-- The generated `FormBuilder` field methods are declared as methods, so a subclass can override `textField`.
+- The generated `FormBuilder` field methods are declared as methods, so a subclass can override `textField`. An `interface` merged with the class does this (compiled in a small example).
 - A new `packages/actionview/dx-tests/form-options.test-d.ts` shows, against the built declarations: a call with a Rails key, `data-*` and `hx-get`; `skipDefaultIds: "no"` rejected; a `FormBuilder` subclass that overrides `textField`; and a variable typed `Record<string, unknown>` still accepted.
 - The PR body gives the CPU time of `trails-tsc` on `examples/chat` before and after, at least three runs each, alternating.
 - No run-time change, and `pnpm parity:lint:counts` shows no new cast.

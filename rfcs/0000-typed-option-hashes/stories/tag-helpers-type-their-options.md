@@ -27,5 +27,5 @@ closed-reason: null
 - `tag`, `contentTag`, `javascriptTag`, `cspMetaTag` and `simpleFormat` take `HtmlAttributes`. Those that accept a ruby-compat `Hash` today still do.
 - Completion inside `tag.div({ … })` and `tag.div("text", { … })` offers attribute names and `escape`. Content that is not a hash is still accepted.
 - `sanitize` takes the options type of the sanitizer in `packages/html-sanitizer`, and an app's own sanitizer can still receive other keys.
-- A new `packages/actionview/dx-tests/tag-options.test-d.ts` covers each, with `escape: "no"` and `nonce: 5` rejected. It includes an attribute that is not listed.
+- A new `packages/actionview/dx-tests/tag-options.test-d.ts` covers each, with `escape: "no"` rejected. It includes an attribute that is not listed.
 - No run-time change.

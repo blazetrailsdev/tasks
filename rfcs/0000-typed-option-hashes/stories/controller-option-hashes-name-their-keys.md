@@ -5,7 +5,7 @@ updated: 2026-12-31
 rfc: "0000-typed-option-hashes"
 cluster: other-packages
 packages: ["actionpack"]
-deps: ["form-field-helpers-type-their-options"]
+deps: ["form-field-helpers-type-their-options", "open-option-hash-count-cannot-rise"]
 deps-rfc: []
 est-loc: 200
 priority: null
@@ -35,6 +35,6 @@ These controller methods in `packages/actionpack/lib/action-controller/metal/` t
 - `head` and `expiresIn` name their keys and stay open. `expiresIn`'s durations accept what `seconds` accepts.
 - `protectFromForgery` and `skipForgeryProtection` reuse `CallbackOptions` (`abstract-controller/callbacks.ts:26`) and add their own keys. `with` and `store` take the types the method body casts to today, and those casts go.
 - `wrapParameters` names its keys, and its first argument has a type other than `unknown`.
-- The routing assertions carry `@openOptions … — PERMANENT`, if `open-option-hash-count-cannot-rise` has landed.
+- The routing assertions carry `@openOptions <parameter> PERMANENT`.
 - A new `packages/actionpack/dx-tests/option-hashes.test-d.ts` covers each method: a valid call, and a wrong value rejected.
 - No run-time change.

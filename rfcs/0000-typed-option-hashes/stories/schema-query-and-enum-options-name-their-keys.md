@@ -5,7 +5,7 @@ updated: 2026-12-31
 rfc: "0000-typed-option-hashes"
 cluster: other-packages
 packages: ["activerecord"]
-deps: ["form-field-helpers-type-their-options"]
+deps: ["form-field-helpers-type-their-options", "open-option-hash-count-cannot-rise"]
 deps-rfc: []
 est-loc: 120
 priority: null
@@ -34,6 +34,6 @@ RFC 0296's `migration-option-types-accept-what-rails-accepts` widens option type
 ## Acceptance criteria
 
 - `columnExists` takes the keys `column_options_keys` lists, from `ColumnOptions`. `indexExists` takes the keys `defined_for?` reads, from `AddIndexOptions`. Neither is a new copy.
-- `createEnum`, `enableExtension` and `renameTable` accept what they accept today. Their hash has no key an app would pass, so it takes `@openOptions … — PERMANENT`, if the gate has landed.
+- `createEnum`, `enableExtension` and `renameTable` accept what they accept today. Their hash has no key an app would pass, so it takes `@openOptions options PERMANENT`.
 - `packages/activerecord/dx-tests/migration-options.test-d.ts` covers both predicates: a valid call, and a wrong value rejected.
 - No run-time change.

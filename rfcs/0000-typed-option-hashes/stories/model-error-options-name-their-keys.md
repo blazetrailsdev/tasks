@@ -31,5 +31,5 @@ From `vendor/rails/v8.1.4.1/activemodel/lib/active_model/`:
 - One type names `message` and the six callback keys, and stays open for interpolated values. `add`, `added`, `where`, `delete` and `generateMessage` share it.
 - `asJson` names `fullMessages`, open or closed as RFC question 1 settles it. `null` is still accepted.
 - `human` names `default` and `count`, and stays open.
-- `packages/activemodel/dx-tests/readme.test-d.ts` covers `errors.added("name", ":too_short", { count: 3 })` accepted, and a wrong `message` value rejected.
+- `packages/activemodel/dx-tests/readme.test-d.ts` covers `errors.added("name", ":too_short", { count: 3 })` accepted, and `allowNil: "yes"` rejected.
 - No run-time change.

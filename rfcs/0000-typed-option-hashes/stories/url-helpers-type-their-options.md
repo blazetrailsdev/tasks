@@ -33,8 +33,8 @@ Action Pack exports `UrlForOptions` (`packages/actionpack/lib/action-dispatch/ro
 ## Acceptance criteria
 
 - The eight helpers take option types built on `HtmlAttributes` with the keys above, in both argument orders.
-- `method` offers the HTTP verbs and accepts any other string, as Rails does.
+- `method` offers the HTTP verbs and accepts any other string.
 - The target has a type that offers `controller`, `action`, `anchor` and `onlyPath` in a hash, and rejects nothing `url_for` takes. Action View still compiles in an app without Action Pack.
-- A new `packages/actionview/dx-tests/url-options.test-d.ts` covers each helper: a valid call, and `method: 5` rejected for `linkTo`. It includes the block form.
+- A new `packages/actionview/dx-tests/url-options.test-d.ts` covers each helper: a valid call, and `remote: "yes"` rejected for `linkTo`. It includes the block form.
 - The repo's `.tse` views compile with no edit, or the PR says which were wrong.
 - No run-time change.

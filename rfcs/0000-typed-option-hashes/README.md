@@ -60,7 +60,7 @@ The script has one known gap: it does not see a method declared as a property th
 
 ### Which kinds there are
 
-The 135 in Action View were sorted by reading the Ruby bodies:
+The 135 in Action View were sorted by reading the Ruby bodies. The examples of the last two kinds come from other packages:
 
 | Kind                                                                                        | Example                             | Action View |
 | ------------------------------------------------------------------------------------------- | ----------------------------------- | ----------: |
@@ -87,7 +87,7 @@ phoneTo("123", "P", { countryCode: "01" })   → <a countryCode="01" href="tel:1
 phoneTo("123", "P", { country_code: "01" })  → <a href="tel:+01123">P</a>
 ```
 
-A type that named `countryCode` would therefore be wrong today. `url-helpers-read-camelcase-option-keys` fixes this before those helpers get types. It is the only run-time change in this RFC (question 2).
+A type that named `countryCode` would therefore be wrong today. `url-helpers-read-camelcase-option-keys` fixes this before those helpers get types. It is the only run-time change in this RFC (question 3).
 
 ## Design
 
@@ -115,7 +115,7 @@ Two more results from the same examples:
 | Kind             | Type                                                                                                  |
 | ---------------- | ----------------------------------------------------------------------------------------------------- |
 | Attributes       | The keys Ruby reads, `& HtmlAttributes`                                                               |
-| Read and dropped | The keys Ruby reads, `& Record<string, unknown>`, unless question 1 closes it                         |
+| Read and dropped | The keys Ruby reads, and nothing else, or `& Record<string, unknown>` (question 1)                    |
 | Passed on        | The receiving method's own option type, with `Omit` for a key this method removes. Never a copy of it |
 | Closed           | The keys Ruby allows, and nothing else                                                                |
 | Data             | Left open, with a receipt (see "The gate")                                                            |
@@ -127,8 +127,8 @@ Two more results from the same examples:
 - **Types only.** No run-time change, apart from the one story above.
 - **Names come from the vendored Ruby.** Read the method body and every method it passes the hash to. Cite the lines in the PR. The Rails comment block alone is not enough. It leaves out keys such as `skip_default_ids`, and for `time_field_tag` it lists `include_seconds`, which the body never reads.
 - **Names match what trails reads.** Check that the TypeScript body reads the camelCase key. If it does not, file the fault and leave that key out until it is fixed.
-- **Never narrower than Ruby.** Where Ruby branches on a value, the type covers each branch. Where Ruby calls `to_s`, the value is `unknown`. Where a parameter accepts a ruby-compat `Hash` today, it still does.
-- **Flags are `boolean | null`.** Ruby tests them for truthiness, so it would also take `1`. This is the one exception to the rule above (question 1).
+- **Never narrower than Ruby.** Where Ruby branches on a value, the type covers each branch. Where Ruby prints a value as an attribute, the type is `unknown`. Where a parameter accepts a ruby-compat `Hash` today, it still does. Questions 1 and 2 ask for two limits to this rule. Nothing else may depart from it.
+- **Flags are `boolean | null`, and names such as `method` are strings**, if question 2 is answered as recommended.
 - **No new casts.** The double-cast gate already holds this.
 
 ### Type tests
@@ -136,7 +136,7 @@ Two more results from the same examples:
 Each story adds to `packages/<pkg>/dx-tests/`, the harness from RFC 0476, which reads the built declarations. For each option type:
 
 - a valid call with a Rails key and, for an attribute hash, an unlisted attribute such as `hx-get`;
-- a wrong value for a Rails key, under `// @ts-expect-error`;
+- a wrong value for a Rails key, under `// @ts-expect-error`. Most examples in the stories use a flag, so they assume question 2's recommendation. If it is refused, use a key whose wrong value makes Ruby raise;
 - a misspelled key under `// @ts-expect-error`, only where the kind is closed.
 
 ### The gate
@@ -145,7 +145,7 @@ Each story adds to `packages/<pkg>/dx-tests/`, the harness from RFC 0476, which 
 
 - **What counts:** a parameter of an exported function or public member, named `options`, `opts` or `kwargs` or ending in one of those, whose type accepts any key and names none. `unknown`, `object` and `any` count too, so replacing a `Record` with `unknown` does not pass. Aliases are followed, as for the `never` count.
 - **Why by name:** parameters keep Rails' names in this repo, and counting every parameter would add 240 Rack `env` hashes that are correctly open.
-- **The receipt:** `@openOptions <parameter> — PERMANENT` in the JSDoc of a method whose hash is really data, or `@openOptions <parameter> — CONVERGEABLE <story-id>`. It names the parameter because a method can have two option hashes.
+- **The receipt:** `@openOptions <parameter> PERMANENT` in the JSDoc of a method whose hash is really data, or `@openOptions <parameter> CONVERGEABLE <story-id>`. This is the existing `@returnsUnknown` receipt plus the parameter's name, because a method can have two option hashes.
 - **What it misses:** naming one key is enough to leave the count. The type tests and review cover that.
 
 `parity:api` also compares the option names a Ruby method reads with the ones the TypeScript type declares. Today it skips any type that accepts other keys, so most of the types added here would not be checked. `option-key-report-reads-open-types` changes that. The report stays advisory.
@@ -180,10 +180,10 @@ The pilot measures this again with the final types.
 2. **Gate.** `open-option-hash-count-cannot-rise` depends on nothing and can land alongside the pilot. `option-key-report-reads-open-types` follows the first pilot story.
 3. **View helpers.** `url-helpers-read-camelcase-option-keys`, then `url-helpers-type-their-options`. Also `tag-helpers-type-their-options`, `asset-tag-helpers-type-their-options` and `date-helpers-type-their-options`.
 4. **Other packages**, in order of how often an app meets them:
-   - `controller-option-hashes-name-their-keys`
+   - `controller-option-hashes-name-their-keys` (also needs the gate, for its receipts)
    - `job-and-mailer-delivery-options-name-their-keys`
    - `cache-stores-share-one-options-type`
-   - `schema-query-and-enum-options-name-their-keys`
+   - `schema-query-and-enum-options-name-their-keys` (the same)
    - `model-error-options-name-their-keys`
    - `chronic-parse-options-are-typed`
    - `dalli-request-options-are-typed`
@@ -192,17 +192,22 @@ i18n, image-processing, trailties, inertia, flipper, warden and the smaller pack
 
 ## Verification
 
-| Measure                                                                       | Now |          Target |
-| ----------------------------------------------------------------------------- | --: | --------------: |
-| App-facing Action View option parameters that name no key and have no receipt | 135 |               0 |
-| Option parameters that name no key, all packages, by the script above         | 760 |       under 500 |
-| Packages where a new untyped option hash fails CI                             |   0 |             all |
-| CPU time to type-check `examples/chat`, compared with before the pilot        |   — | at most 5% more |
+| Measure                                                                       |                       Now |                                            Target |
+| ----------------------------------------------------------------------------- | ------------------------: | ------------------------------------------------: |
+| App-facing Action View option parameters that name no key and have no receipt |                       135 |                                                 0 |
+| Packages where a new untyped option hash fails CI                             |                         0 |                                               all |
+| CPU time to type-check `examples/chat`, compared with before the pilot        |                         — |                                   at most 5% more |
+| Option parameters that name no key, all packages, by the gate's `--list`      | count when the gate lands | at least 250 fewer, counted from before the pilot |
+
+The script behind the 760 is not committed, so the last measure uses the gate's own `--list`. The expected fall is 135 in Action View, 75 in Chronic, 59 in Dalli and about 25 elsewhere.
 
 ## Open questions
 
-1. **Does Ruby "accept" a key it ignores?** `select("post", "author", [], { class: "wide" })` runs in Rails, but the class is silently lost, because it belongs in the fourth argument. Closing the type of a read-and-dropped hash would catch this common mistake. It would also reject a call that Ruby runs. **Recommendation:** close them, and type flags as `boolean | null`. Several Action View types are already closed this way. Until this is answered, stories write the open form; closing one later means deleting `& Record<string, unknown>`.
-2. **Should the run-time fix to the URL helpers stay in this RFC, and drop the old spelling at once?** `url-helpers-read-camelcase-option-keys` makes `form_class` stop working, and `examples/electron-writebook` uses it. **Recommendation:** keep it here, and accept only camelCase, as every other helper does. The alternative is to move the story to RFC 0293 and depend on it.
+All three must be answered before this RFC becomes active, because the stories' types depend on them.
+
+1. **Does Ruby "accept" a key it ignores?** `select("post", "author", [], { class: "wide" })` runs in Rails, but the class is silently lost, because it belongs in the fourth argument. Closing the type of a read-and-dropped hash would catch this common mistake. It would also reject a call that Ruby runs. **Recommendation:** close them. `DistanceOfTimeOptions` and `TruncateOptions` are already closed this way. If the answer is no, these types keep `& Record<string, unknown>`.
+2. **May a type leave out a value that Ruby coerces but Rails does not document?** Ruby tests a flag for truthiness, so `multipart: "yes"` and `multipart: 1` both work, and it would print `method: 5`. **Recommendation:** yes. Type flags as `boolean | null` and names as strings. `TruncateOptions` already does this. If the answer is no, flags are `unknown`, and the types offer names but check few values.
+3. **Should the run-time fix to the URL helpers stay in this RFC, and drop the old spelling at once?** `url-helpers-read-camelcase-option-keys` makes `form_class` stop working, and `examples/electron-writebook` uses it. **Recommendation:** keep it here, and accept only camelCase, as the form helpers do. The alternative is to move the story to RFC 0293 and depend on it.
 
 ## Changelog
 
