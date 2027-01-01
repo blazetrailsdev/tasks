@@ -29,7 +29,7 @@ every lambda argument, keyword values included, and walks them after the call
 A faithful port therefore gets an `order:constructor,…` row. Two sites in
 `packages/flipper/lib/cloud/configuration.ts` hoist the arrow to a local to avoid it:
 `setupAdapter` and `setupTelemetry`. Rails writes both lambdas inline
-(`vendor/flipper/v1.5.1/lib/flipper/cloud/configuration.rb:334` and `:354-356`).
+(`vendor/flipper/v1.5.1/lib/flipper/cloud/configuration.rb:340` and `:357-359`).
 
 ## Acceptance criteria
 
