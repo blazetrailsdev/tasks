@@ -17,7 +17,8 @@ deps:
     "ams-generators",
     "ams-adapter-lookup-specs",
     "ams-deprecated-names",
-    "openapi-knows-serializers",
+    "openapi-serializer-json-root",
+    "openapi-json-api-requests",
   ]
 deps-rfc: []
 est-loc: 220

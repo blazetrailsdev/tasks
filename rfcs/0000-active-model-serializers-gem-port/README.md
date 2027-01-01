@@ -12,6 +12,7 @@ packages:
   - activesupport
   - actionpack
   - trails-tsc
+  - trailties
   - app-parity
 clusters:
   - setup
@@ -21,6 +22,7 @@ clusters:
   - json-api
   - controllers
   - tools
+  - openapi
   - close
 related-rfcs:
   - "0261-typed-json-openapi"
@@ -37,7 +39,7 @@ An app writes one class per model that lists what goes in its JSON, and `render(
 uses it. It supports plain JSON, [JSON:API](https://jsonapi.org) documents, and caching. The two
 small gems it depends on, `case_transform` and `jsonapi-renderer`, become packages of their own.
 
-The port is 36 stories, about 16,020 estimated lines, four fifths of it tests. The first useful
+The port is 40 stories, about 18,500 estimated lines, more than half of it upstream's tests. The first useful
 result, a controller whose `render json:` uses serializers, takes 15 of them, about 6,300 lines.
 
 **Serializing becomes async**, because in trails an association, a cache read and the current user
@@ -167,10 +169,25 @@ no serializer renders as it does today.
 
 ### 7. `trails openapi`
 
-RFC 0261's tool documents `render({ json: post })` from the model's type. With AMS installed, the
-serializer decides the response, so that document would be wrong with no warning. One story makes
-the tool write the response as untyped and name the serializer. Working out the serializer's shape
-is a non-goal.
+**The document describes what the serializer writes**, for responses on all three adapters and for
+JSON:API request bodies. RFC 0261's tool documents `render({ json: post })` from the model's type,
+which is the wrong shape once a serializer decides the response.
+
+- **How.** A serializer's type does not say what it writes, because its names are strings in a
+  `static` block. The tool reads those calls from the source, as it already reads jbuilder
+  templates, and asks the compiler for the type behind each name.
+- **Which serializer.** From the options on the render, else by name in the order of § 6.
+- **Settings**, such as the adapter and the key transform, come from the booted app.
+- **When something cannot be known** before running, the tool says so and never guesses. An unknown
+  value accepts anything, an unknown list of names makes the response untyped, and both give a
+  warning with the file and line.
+- **How we know it is right.** Each test also renders the action and checks the real body against the
+  schema.
+
+**Prototyped.** About 80 lines over a model and three serializers gave the right schema for
+every member: plain, async, conditional, block, `null`able and collection. It showed one trap: the
+schema converter gets dates, big integers and async methods wrong unless the compiler resolves
+their JSON type first (`openapi-serializer-shapes`). The `json` and JSON:API shapes were not tried.
 
 ### 8. Pagination
 
@@ -203,8 +220,6 @@ everything that boots an app in `ams-railtie`.
 ## Non-goals
 
 - **Grape** (`lib/grape/`, 44 lines): trails has no port of Grape, and upstream does not test it.
-- **The shape of a serializer in `trails openapi`** (§ 7). It needs a compiler plugin that reads the
-  macros, and can follow as its own work.
 - **Schema assertions** (`test/schema.rb`, 106 lines, 11 tests): they need the `json_schema` gem
   (Open question 5). Without them the railtie adds only `assertSerializer` to controller tests.
 - **Benchmarks, and upstream's shims for old Rails and Ruby versions.**
@@ -237,8 +252,10 @@ answered no, the schema assertions need a story of their own, and one for the ge
 6. **Controllers:** `ams-controller-rendering`, `ams-test-serializer-assertions`,
    `ams-controller-scope-and-namespace`, `ams-controller-json-include`, `ams-controller-json-api`,
    `ams-railtie`
-7. **Tools:** `ams-generators`, `ams-deprecated-names`, `openapi-knows-serializers`
-8. **Close:** `ams-parity-closeout`
+7. **Tools:** `ams-generators`, `ams-deprecated-names`
+8. **OpenAPI:** `openapi-knows-serializers`, `openapi-serializer-shapes`,
+   `openapi-serializer-json-root`, `openapi-json-api-responses`, `openapi-json-api-requests`
+9. **Close:** `ams-parity-closeout`
 
 The first useful result named in the Summary is `ams-controller-rendering` and everything it
 depends on. It does not need phase 5. An app that installs the package with no setup of its own
@@ -252,10 +269,12 @@ needs `ams-railtie` as well: 23 stories, about 10,200 lines, including the JSON:
   gem.
 - With an async `currentUser` that answers `null`, an attribute shown only to a signed-in user is
   left out.
+- `trails openapi` describes each fixture action's real response, and `--client` output type-checks.
 - In a generated app, `render({ json: post })` uses the app's serializer with no setup.
 
 Sizes are upstream's lines, one line of TypeScript for one of Ruby, plus an allowance for the tests
-and setup each story adds. No trial port backs them.
+and setup each story adds. Only the OpenAPI prototype (§ 7) was
+built; no trial port backs the rest.
 
 ## Open questions
 
