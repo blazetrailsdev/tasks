@@ -2,7 +2,7 @@
 title: "Select and collection helpers name both of their option hashes"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: form-helper-pilot
 packages: ["actionview"]
 deps: ["form-field-helpers-type-their-options"]

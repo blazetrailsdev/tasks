@@ -2,7 +2,7 @@
 title: "cache, cacheIf and cacheUnless take the cache store's options"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview"]
 deps: ["cache-stores-share-one-options-type"]

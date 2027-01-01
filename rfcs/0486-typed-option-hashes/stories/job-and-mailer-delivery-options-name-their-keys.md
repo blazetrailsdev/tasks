@@ -2,7 +2,7 @@
 title: "enqueue, retryJob and deliverLater share Active Job's SetOptions"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: other-packages
 packages: ["activejob", "actionmailer"]
 deps: ["form-field-helpers-type-their-options"]

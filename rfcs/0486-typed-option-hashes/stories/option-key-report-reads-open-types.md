@@ -2,7 +2,7 @@
 title: "The option-key report compares a type that names keys and allows others"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: gate
 packages: ["parity"]
 deps: ["form-field-helpers-type-their-options"]

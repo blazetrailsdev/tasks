@@ -2,7 +2,7 @@
 title: "The URL helpers name their HTML options and take url_for's own type"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview"]
 deps: ["form-field-helpers-type-their-options", "url-helpers-read-camelcase-option-keys"]

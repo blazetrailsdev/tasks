@@ -2,7 +2,7 @@
 title: "Dalli client methods name their request options"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: other-packages
 packages: ["dalli"]
 deps: ["form-field-helpers-type-their-options"]

@@ -2,7 +2,7 @@
 title: "The date and time select helpers name their options"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview"]
 deps: ["form-field-helpers-type-their-options"]

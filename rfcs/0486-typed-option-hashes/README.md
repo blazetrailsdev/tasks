@@ -1,5 +1,5 @@
 ---
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 title: "Option hashes name their keys in the types"
 status: active
 created: 2026-12-31
@@ -29,7 +29,7 @@ related-rfcs:
   - "0476-type-tests-for-every-package"
 ---
 
-# RFC — Option hashes name their keys in the types
+# RFC 0486 — Option hashes name their keys in the types
 
 ## Summary
 

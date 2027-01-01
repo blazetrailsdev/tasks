@@ -2,7 +2,7 @@
 title: "head, expiresIn, forgery protection and wrapParameters name their options"
 status: draft
 updated: 2026-12-31
-rfc: "0000-typed-option-hashes"
+rfc: "0486-typed-option-hashes"
 cluster: other-packages
 packages: ["actionpack"]
 deps: ["form-field-helpers-type-their-options", "open-option-hash-count-cannot-rise"]
