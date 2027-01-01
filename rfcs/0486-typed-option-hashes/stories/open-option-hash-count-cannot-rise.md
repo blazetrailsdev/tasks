@@ -1,7 +1,7 @@
 ---
 title: "A package's count of option hashes that name no key cannot rise"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: gate
 packages: ["parity"]

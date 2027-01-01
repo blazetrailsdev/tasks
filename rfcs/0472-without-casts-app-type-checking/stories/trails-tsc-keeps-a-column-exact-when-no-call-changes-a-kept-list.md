@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-keeps-a-column-exact-when-no-call-changes-a-kept-list"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12150
 claim: "2027-01-01T01:27:11Z"
 assignee: "bound-the-text-of-scope-classes-in-a-generic-function"
 blocked-by: null

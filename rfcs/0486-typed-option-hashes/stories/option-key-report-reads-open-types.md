@@ -1,7 +1,7 @@
 ---
 title: "The option-key report compares a type that names keys and allows others"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: gate
 packages: ["parity"]

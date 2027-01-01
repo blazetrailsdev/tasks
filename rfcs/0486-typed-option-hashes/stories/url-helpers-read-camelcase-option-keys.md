@@ -1,7 +1,7 @@
 ---
 title: "buttonTo, mailTo, smsTo and phoneTo read camelCase option keys"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview"]

@@ -1,7 +1,7 @@
 ---
 title: "tag, contentTag and the tag builder name HTML attributes"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview"]

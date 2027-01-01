@@ -1,6 +1,6 @@
 ---
 title: "Call an optional nullable member of a scope class"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

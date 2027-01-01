@@ -1,6 +1,6 @@
 ---
 title: "A multi-tag async method that calls a function as a statement throws _tseV is not defined"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

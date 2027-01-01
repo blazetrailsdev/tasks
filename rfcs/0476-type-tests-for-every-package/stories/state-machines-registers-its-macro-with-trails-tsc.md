@@ -1,6 +1,6 @@
 ---
 title: "state-machines registers its macro with trails-tsc"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null

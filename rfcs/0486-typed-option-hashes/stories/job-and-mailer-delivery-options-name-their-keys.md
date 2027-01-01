@@ -1,7 +1,7 @@
 ---
 title: "enqueue, retryJob and deliverLater share Active Job's SetOptions"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: other-packages
 packages: ["activejob", "actionmailer"]

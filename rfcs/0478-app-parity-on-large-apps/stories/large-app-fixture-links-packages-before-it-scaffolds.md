@@ -1,6 +1,6 @@
 ---
 title: "Large-app fixture links packages before it scaffolds, so KNOWN_ERRORS can go"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

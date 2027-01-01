@@ -1,6 +1,6 @@
 ---
 title: "struct-equality-reads-a-promise-as-true"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12149
+claim: "2027-01-01T02:21:33Z"
+assignee: "struct-equality-reads-a-promise-as-true"
 blocked-by: null
 closed-reason: null
 ---

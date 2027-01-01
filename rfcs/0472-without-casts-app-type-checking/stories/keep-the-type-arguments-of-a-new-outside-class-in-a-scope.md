@@ -1,6 +1,6 @@
 ---
 title: "Keep the type arguments of a new outside class in a scope"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

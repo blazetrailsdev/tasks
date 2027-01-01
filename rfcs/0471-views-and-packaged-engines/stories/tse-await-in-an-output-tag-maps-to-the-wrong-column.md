@@ -1,6 +1,6 @@
 ---
 title: "An error after an await in an output tag of an async function maps to the wrong column"
-status: draft
+status: claimed
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 50
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T02:51:35Z"
+assignee: "tse-await-in-an-output-tag-maps-to-the-wrong-column"
 blocked-by: null
 closed-reason: null
 ---

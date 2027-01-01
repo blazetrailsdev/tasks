@@ -1,7 +1,7 @@
 ---
 title: "The URL helpers name their HTML options and take url_for's own type"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview"]

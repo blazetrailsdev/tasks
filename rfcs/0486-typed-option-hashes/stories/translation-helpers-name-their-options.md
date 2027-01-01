@@ -1,7 +1,7 @@
 ---
 title: "t and l name the options I18n reads"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
 packages: ["actionview", "i18n", "actionpack"]

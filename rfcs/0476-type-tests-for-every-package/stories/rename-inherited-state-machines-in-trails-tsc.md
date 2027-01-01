@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc names what a model inherits without state machines"
-status: claimed
+status: done
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12148
 claim: "2027-01-01T01:28:59Z"
 assignee: "rename-inherited-state-machines-in-trails-tsc"
 blocked-by: null
