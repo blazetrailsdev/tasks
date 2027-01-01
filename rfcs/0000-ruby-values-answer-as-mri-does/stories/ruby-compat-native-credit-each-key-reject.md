@@ -2,8 +2,8 @@
 title: "Credit Hash#each_key / Hash#reject native forms, then sweep eachKey on plain objects"
 status: draft
 updated: 2026-12-07
-rfc: "0332-parity"
-cluster: null
+rfc: "0000-ruby-values-answer-as-mri-does"
+cluster: native-js-and-speed
 packages: ["parity", "ruby-compat"]
 deps: []
 deps-rfc: []
@@ -30,3 +30,9 @@ All the other rows either have a credit (`in`, `delete`, `assign`, `spread`, `en
 - Add `NATIVE_FORM_ANALOGUES` / `TYPED_NATIVE_FORM` entries crediting `each_key` (a `for…of` over `Object.keys` of a checker-proven plain object) and `reject` (`Object.fromEntries` over a negated filter of `Object.entries` of a proven plain object). Add extractor marks for both and tests in the enumerable-idioms / compare tests.
 - Add `eachKey` to `eslint/ruby-compat-native-required.json` (`void: true`, `kinds: ["object"]`, `maxArgs: 2`) and convert every reported site.
 - No new rows in `parity:api:calls` / `:calls:args` / the ruby-compat gate. `pnpm parity:changed` is green.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+Neither helper is in the enforced list, and both are tagged `@nativeForm none`. `each_key` is already lowered to a loop in `SKELETON_IDIOM_LOWERINGS`; the call credit is what is missing. `eslint/ruby-compat-native-required.json` is generated now: put `enforced` on the helper's `@nativeForm` tag in ruby-compat and run `pnpm parity:ruby-compat:native-forms`, instead of editing the JSON.

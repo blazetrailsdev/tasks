@@ -1,13 +1,13 @@
 ---
-title: "date-drop-tzdata-readers-tzinfo-used"
+title: "date: drop the three tzdata readers that nothing calls"
 status: draft
 updated: 2026-12-22
-rfc: "0308-date"
-cluster: null
-packages: []
+rfc: "0000-ruby-values-answer-as-mri-does"
+cluster: native-js-and-speed
+packages: ["date", "scripts"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -40,3 +40,9 @@ offset data they need are removed in the generators.
 - [ ] The `tzdataBaseOffsets` tests in
       `packages/date/test/tzdata-isdst.trails.test.ts` are removed; the generator
       tests and `Time#isdst` / `Time#zone` tests stay green.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+No file under `packages/` or `scripts/` calls the three readers, apart from one test of `tzdataBaseOffsets`. The two generated files are 505 KB together, and every app that loads date loads them.

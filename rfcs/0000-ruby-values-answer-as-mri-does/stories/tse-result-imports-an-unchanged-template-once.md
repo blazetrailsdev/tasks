@@ -1,13 +1,13 @@
 ---
-title: "tse-result-imports-an-unchanged-template-once"
+title: "TSE#result imports an unchanged template once"
 status: draft
 updated: 2026-12-26
-rfc: "0348-ruby-compat"
-cluster: null
-packages: []
+rfc: "0000-ruby-values-answer-as-mri-does"
+cluster: native-js-and-speed
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 60
 priority: null
 pr: null
 claim: null
@@ -26,3 +26,9 @@ closed-reason: null
 
 - [ ] Rendering one unchanged file many times imports it once; a test counts the imports.
 - [ ] A file rewritten between two `TSE` objects renders its new content.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Reproduced by running a local build that has the same code. Where this note and the text above disagree, this note is current.
+
+Five calls of `result` on one unchanged file import it five times.

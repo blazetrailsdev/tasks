@@ -24,6 +24,7 @@ closed-reason: null
 
 - [ ] `new Hash().default()` and `default()` on a Hash with a default proc and no key argument return `null`, matching `rb_hash_default`.
 - [ ] Callers that compare against `undefined` are converged; `packages/hashie/test/mash.test.ts` "accepts a default block" can assert `toBeNull()`.
+- [ ] The PR gives a benchmark of the changed helper before and after, and it is not measurably slower.
 
 ## Re-checked 2027-01-01
 

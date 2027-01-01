@@ -2,8 +2,8 @@
 title: "A BigDecimal zero keeps its exponent word in + and -"
 status: draft
 updated: 2026-12-30
-rfc: "0000-ruby-values-answer-as-mri-does"
-cluster: numbers
+rfc: "0348-ruby-compat"
+cluster: null
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
@@ -60,3 +60,5 @@ the vendored 3.1.5; pin it before comparing.
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
 `(BigDecimal("0") + BigDecimal("1.5"))._dump` is `27:0.15e1` in Ruby and `36:0.15e1` in trails.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It changes the bytes of `_dump`, not the value. Start it when something compares those bytes.

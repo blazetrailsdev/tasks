@@ -43,6 +43,7 @@ equal `Types::Group`s holds one member here and two in Ruby (trails#12130).
 - An object with `equals`, no `hash` and the default `toString` hashes by identity.
 - `Relation#hash`, its receipt and its `RelationMethodName` entry are deleted, and
   the preloader CTE tests in `association-loader-query.trails.test.ts` still pass.
+- The PR gives a benchmark of the changed helper before and after, and it is not measurably slower.
 
 ## Re-checked 2027-01-01
 

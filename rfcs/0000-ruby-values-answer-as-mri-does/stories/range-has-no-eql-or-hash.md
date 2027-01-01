@@ -40,6 +40,7 @@ that are `eql?` hash alike.
 - [ ] Equal Integer, Float and String ranges are one Set member and one Hash key. `1..2` and `1...2` stay two, and so do `1..2` and `1.0..2.0`.
 - [ ] `(1..2) == (1.0..2.0)` stays true.
 - [ ] A msgpack corpus case for a Set with a repeated Range asserts the gem's bytes.
+- [ ] The PR gives a benchmark of the changed helper before and after, and it is not measurably slower.
 
 ## Re-checked 2027-01-01
 

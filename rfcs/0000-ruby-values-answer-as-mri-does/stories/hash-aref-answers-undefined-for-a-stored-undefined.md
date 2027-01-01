@@ -36,6 +36,7 @@ The null-prototype arm is then the same code and can fold into it.
 - `hashAref({ a: undefined }, "a")` is `null`, with a case in `packages/ruby-compat/test/hash.trails.test.ts` that fails before the change.
 - The plain and null-prototype receivers share one arm.
 - Callers that tested the result with `=== undefined` are checked and converged.
+- The PR gives a benchmark of the changed helper before and after, and it is not measurably slower.
 
 ## Re-checked 2027-01-01
 

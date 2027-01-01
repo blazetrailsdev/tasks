@@ -2,8 +2,8 @@
 title: "Array and Hash equality stops on a recursive container"
 status: draft
 updated: 2027-01-01
-rfc: "0000-ruby-values-answer-as-mri-does"
-cluster: hashes-and-equality
+rfc: "0348-ruby-compat"
+cluster: null
 packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
@@ -50,3 +50,5 @@ Found in review of trails#12168.
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
 Ruby answers `true`; trails overflows the stack.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It adds work to every `==` on a container, for containers that hold themselves. Start it when a caller compares one, and benchmark `rbEqual` before and after.

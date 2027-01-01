@@ -2,9 +2,9 @@
 title: "Credit flat / Map.groupBy / forEach / []= native forms, then sweep isEmpty, flatten, groupBy and siblings"
 status: draft
 updated: 2026-12-07
-rfc: "0332-parity"
-cluster: null
-packages: ["parity", "ruby-compat", "activerecord"]
+rfc: "0000-ruby-values-answer-as-mri-does"
+cluster: native-js-and-speed
+packages: ["activemodel", "activerecord", "mail", "parity", "ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 450
@@ -39,3 +39,9 @@ Missing credits in `packages/parity/lib/api-compare/enumerable-idioms.ts` (`NATI
 - Add the parity credits above, each admitted only on a proven receiver.
 - Add each helper in the table to `ruby-compat-native-required.json`, with `kinds` / `elements` narrowed as noted, and convert every reported site.
 - No new rows in `parity:api:calls`, `:calls:args` or the ruby-compat gate. `pnpm parity:changed` is green.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+None of the helpers in the table is in the enforced list yet. The site counts are from 2026-12-03, so count again first. `eslint/ruby-compat-native-required.json` is generated now: put `enforced` on the helper's `@nativeForm` tag in ruby-compat and run `pnpm parity:ruby-compat:native-forms`, instead of editing the JSON.

@@ -2,9 +2,9 @@
 title: "Hash#set hashes an object key twice, so a query cache hit hashes its key three times"
 status: draft
 updated: 2026-12-29
-rfc: "0348-ruby-compat"
-cluster: null
-packages: []
+rfc: "0000-ruby-values-answer-as-mri-does"
+cluster: native-js-and-speed
+packages: ["ruby-compat"]
 deps: []
 deps-rfc: []
 est-loc: 60
@@ -37,3 +37,9 @@ passes it on (`do_hash`, `vendor/ruby/v3.3.11/st.c`).
 - `Hash#set` with an object key computes `rbHash` once.
 - The time per query cache hit is benched before and after with real `QueryAttribute` binds, and the numbers are in the PR.
 - `hash.trails.test.ts`, `rb-hash.trails.test.ts` and "the query cache key" still pass.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Reproduced by running a local build that has the same code. Where this note and the text above disagree, this note is current.
+
+The first `set` of an object key calls its `hash` twice. The two calls are at `hash.ts:1420` (through `hashStlikeLookup`, `:1510`) and `:1422`.

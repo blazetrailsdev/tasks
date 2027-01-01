@@ -25,6 +25,7 @@ closed-reason: null
 - [ ] `toS(-0)` answers `"0"`, and `toS(new Number(-0))` still answers `"-0.0"`.
 - [ ] A ruby-compat trails test pins both.
 - [ ] The comment on `floToS` (`object.ts:2726`), which says `-0` "stays a Float", gives the same contract as `rbObjClass`: a primitive `-0` is an Integer, and `new Number(-0)` is the Float.
+- [ ] The PR gives a benchmark of the changed helper before and after, and it is not measurably slower.
 
 ## Re-checked 2027-01-01
 

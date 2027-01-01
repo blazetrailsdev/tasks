@@ -2,8 +2,8 @@
 title: "Time#- with a Time answers a Float"
 status: draft
 updated: 2026-12-28
-rfc: "0000-ruby-values-answer-as-mri-does"
-cluster: dates-and-times
+rfc: "0308-date"
+cluster: null
 packages: ["date", "ruby-compat"]
 deps: []
 deps-rfc: []
@@ -42,3 +42,5 @@ number of seconds. After `srand(42)` ruby 3.3.11 answers 00:06:14 and trails'
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
 trails answers a plain number, which reads as the Integer 1000 where Ruby has `1000.0`.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It replaces a JS number with a boxed one, which breaks `===` and `typeof` for callers. Start it only for a caller that needs the Float.

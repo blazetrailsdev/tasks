@@ -2,8 +2,8 @@
 title: "A BigDecimal exponent past 2**53 prints rounded"
 status: draft
 updated: 2026-12-30
-rfc: "0000-ruby-values-answer-as-mri-does"
-cluster: numbers
+rfc: "0348-ruby-compat"
+cluster: null
 packages: ["ruby-compat"]
 deps: ["big-decimal-zero-keeps-its-exponent-word"]
 deps-rfc: []
@@ -38,3 +38,5 @@ Found by the msgpack fuzzer work in trails#12064.
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
 `BigDecimal("1e1024819115206086200")` prints `0.1e1024819115206086201` in Ruby and `0.1e1024819115206086100` in trails. This story edits the same exponent code as `big-decimal-zero-keeps-its-exponent-word`, so it comes after it.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It matters only for an exponent past 2\*\*53. Start it when a caller holds one.

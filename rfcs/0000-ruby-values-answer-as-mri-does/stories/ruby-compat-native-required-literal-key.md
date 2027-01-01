@@ -2,9 +2,21 @@
 title: "Teach ruby-compat-native-required a literal-key arm, then sweep fetch / hashAref / slice / except"
 status: draft
 updated: 2026-12-07
-rfc: "0332-parity"
-cluster: null
-packages: ["parity", "ruby-compat", "activerecord", "activesupport"]
+rfc: "0000-ruby-values-answer-as-mri-does"
+cluster: native-js-and-speed
+packages:
+  [
+    "actionpack",
+    "actionview",
+    "activemodel",
+    "activerecord",
+    "activesupport",
+    "i18n",
+    "parity",
+    "rack-session",
+    "ruby-compat",
+    "solid-queue",
+  ]
 deps: []
 deps-rfc: []
 est-loc: 700
@@ -35,3 +47,9 @@ From audit `ruby-compat-native-forms` (trailmap, 2026-12-03). The largest group 
 - Add the `Hash#slice` destructure credit in `enumerable-idioms.ts`.
 - List `fetch` (`args: 3`, `literalKey`), `hashAref`, `slice`, `except` with `kinds: ["object"]`, and convert every reported site.
 - `pnpm parity:changed` is green, with no new call or args rows.
+
+## Re-checked 2027-01-01
+
+Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
+
+None of the four helpers is in the enforced list, and the rule has no literal-key option. The site counts are from 2026-12-03, so count again first. `slice` skips an absent key and a destructure does not, so convert it only where every key is present. `eslint/ruby-compat-native-required.json` is generated now: put `enforced` on the helper's `@nativeForm` tag in ruby-compat and run `pnpm parity:ruby-compat:native-forms`, instead of editing the JSON.

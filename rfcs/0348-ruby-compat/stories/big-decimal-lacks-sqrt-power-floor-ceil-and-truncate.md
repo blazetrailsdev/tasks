@@ -2,8 +2,8 @@
 title: "BigDecimal has sqrt, power, floor, ceil and truncate"
 status: draft
 updated: 2026-12-30
-rfc: "0000-ruby-values-answer-as-mri-does"
-cluster: numbers
+rfc: "0348-ruby-compat"
+cluster: null
 packages: ["app-parity", "ruby-compat"]
 deps: []
 deps-rfc: []
@@ -34,3 +34,5 @@ closed-reason: null
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
 `sqrt`, `power`, `floor`, `ceil` and `truncate` are all undefined on a `BigDecimal`.
+
+Left out of the RFC "Ruby values answer as MRI does", which puts native JS, speed and a smaller ruby-compat first. It adds methods, and a search of `packages/*/lib` found no caller. Start it when one exists.
