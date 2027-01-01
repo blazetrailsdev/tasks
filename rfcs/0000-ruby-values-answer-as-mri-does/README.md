@@ -57,7 +57,7 @@ Every story was compared with trails `main` at `00ffb1e3a4` (2027-01-01). Two wo
 | Walk `date.step(limit)` twice                      | 3 dates, 3 dates  | 3 dates, none  |
 | A response header value that holds CR LF           | refused           | accepted       |
 
-**All 33 were run on both sides.** The same expressions were given to Ruby 3.3.11, with bigdecimal 3.1.5 and json 3.2.0, and to the built trails packages. Every story here still differs. The one JSON story was run again with json 3.0.1, with the same result.
+**All 33 were run on both sides.** The same expressions were given to Ruby 3.3.11, with bigdecimal 3.1.5 and json 3.2.0, and to the built trails packages. Every story here still differs. The JSON cases were run again in Ruby with json 3.0.1, the version trails ports. Its answers are the same but one: `JSON.dump` of a binary String works in 3.0.1 and raises in 3.2.0. Use 3.0.1's answer.
 
 The estimates add up to 2,350 LOC.
 
