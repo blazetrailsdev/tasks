@@ -1,6 +1,6 @@
 ---
 title: "assert-called-with-a-relation-matches-any-array"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null

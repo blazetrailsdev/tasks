@@ -1,6 +1,6 @@
 ---
 title: "state-machines' macro reader exports only what is used"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12161
+claim: "2027-01-01T12:51:33Z"
+assignee: "state-machines-macro-reader-exports-only-what-is-used"
 blocked-by: null
 closed-reason: null
 ---

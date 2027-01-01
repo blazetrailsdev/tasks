@@ -1,6 +1,6 @@
 ---
 title: "element-searches-read-a-promise-as-a-match"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12160
+claim: "2027-01-01T12:21:36Z"
+assignee: "element-searches-read-a-promise-as-a-match"
 blocked-by: null
 closed-reason: null
 ---
