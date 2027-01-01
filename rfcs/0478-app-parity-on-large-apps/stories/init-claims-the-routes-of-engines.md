@@ -1,6 +1,6 @@
 ---
 title: "init claims the routes of engines, and an unversioned new_framework_defaults.rb"
-status: draft
+status: claimed
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T21:59:04Z"
+assignee: "aasm-callbacks-are-not-model-macros"
 blocked-by: null
 closed-reason: null
 ---

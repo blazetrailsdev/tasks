@@ -1,6 +1,6 @@
 ---
 title: "tse-untyped-type-literal-member-named-yield-is-rewritten"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

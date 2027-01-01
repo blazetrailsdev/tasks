@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Ruled by the operator 2027-01-01: publish as @blazetrails/trailcrew, and the LGPL split is accepted without a lawyer's review. Waits only for tasks#504 to merge, which records both; then status-set it to ready. Its deps hold it until the rename lands."
+blocked-by: "On hold by the operator, 2027-01-01: the rename to @blazetrails/trailcrew (sidekiq-package-is-renamed-trailcrew) is on hold, and publishing waits for it. The name and licence questions are answered in RFC 0409 (tasks#504)."
 closed-reason: null
 ---
 

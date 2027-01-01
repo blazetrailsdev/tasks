@@ -1,6 +1,6 @@
 ---
 title: "globalid: SignedGlobalID expires_in takes a Duration and calls from_now"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T21:21:51Z"
+assignee: "actionmailbox-controller-tests-run-integration-test-callbacks"
 blocked-by: null
 closed-reason: null
 ---

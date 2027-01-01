@@ -1,7 +1,7 @@
 ---
 title: "flipper: port Flipper::Cloud, its DSL and the webhook middleware"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-cloud
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 400
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T21:51:33Z"
+assignee: "flipper-cloud-entry"
 blocked-by: null
 closed-reason: null
 ---

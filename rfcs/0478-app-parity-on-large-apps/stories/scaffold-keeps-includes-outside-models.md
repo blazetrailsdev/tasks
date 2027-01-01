@@ -1,6 +1,6 @@
 ---
 title: "scaffold keeps the include of a class that is no model"
-status: draft
+status: claimed
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T21:59:04Z"
+assignee: "aasm-callbacks-are-not-model-macros"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "discard's callbacks and scopes type-check on a model"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

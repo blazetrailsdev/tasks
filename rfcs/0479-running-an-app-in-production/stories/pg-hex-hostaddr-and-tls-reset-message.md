@@ -1,6 +1,6 @@
 ---
 title: "pg: a hex hostaddr is tried, and a reset inside TLS reads as in libpq"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
+pr: trails#12184
 claim: "2027-01-01T20:51:39Z"
 assignee: "pg-hex-hostaddr-and-tls-reset-message"
 blocked-by: null

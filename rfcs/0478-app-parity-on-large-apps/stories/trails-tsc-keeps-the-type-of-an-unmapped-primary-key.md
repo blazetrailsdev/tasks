@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads a primary key type it does not know as bigint"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null

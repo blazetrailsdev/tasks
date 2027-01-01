@@ -1,7 +1,7 @@
 ---
 title: "dalli: keep the quiet flag in Thread.current, not fiber storage"
-status: ready
-updated: 2026-12-25
+status: claimed
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T21:21:51Z"
+assignee: "actionmailbox-controller-tests-run-integration-test-callbacks"
 blocked-by: null
 closed-reason: null
 ---

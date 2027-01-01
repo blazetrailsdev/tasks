@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-trusts-the-item-and-awaited-type-of-a-typed-collection"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

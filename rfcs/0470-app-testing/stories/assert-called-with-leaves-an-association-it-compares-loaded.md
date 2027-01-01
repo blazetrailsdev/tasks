@@ -1,6 +1,6 @@
 ---
 title: "assert-called-with-leaves-an-association-it-compares-loaded"
-status: draft
+status: claimed
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T21:57:22Z"
+assignee: "assert-called-with-leaves-an-association-it-compares-loaded"
 blocked-by: null
 closed-reason: null
 ---

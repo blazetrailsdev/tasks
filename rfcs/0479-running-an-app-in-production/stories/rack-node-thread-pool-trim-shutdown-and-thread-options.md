@@ -1,6 +1,6 @@
 ---
 title: "The server honours its configured thread counts, and shuts its thread pool down"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: server
@@ -9,7 +9,7 @@ deps: ["vendor-puma-for-rackup-cluster-citations"]
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12184
 claim: "2027-01-01T20:51:39Z"
 assignee: "pg-hex-hostaddr-and-tls-reset-message"
 blocked-by: null
