@@ -1,6 +1,6 @@
 ---
 title: "type-the-members-of-a-class-declared-in-a-scope"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12137
 claim: "2026-12-31T22:51:36Z"
 assignee: "count-a-held-require-as-a-load-of-a-concern"
 blocked-by: null

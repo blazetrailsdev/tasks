@@ -1,6 +1,6 @@
 ---
 title: "Read a typeof of a type's own parameter, and leave an unreadable cast of a literal unread"
-status: claimed
+status: in-progress
 updated: 2026-12-31
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12137
 claim: "2026-12-31T22:51:36Z"
 assignee: "count-a-held-require-as-a-load-of-a-concern"
 blocked-by: null

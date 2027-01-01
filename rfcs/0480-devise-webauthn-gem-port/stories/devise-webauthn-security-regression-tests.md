@@ -1,6 +1,6 @@
 ---
 title: "Tests for the attacks upstream does not cover"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-close
@@ -12,9 +12,9 @@ deps:
 deps-rfc: []
 est-loc: 450
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12138
+claim: "2026-12-31T23:30:41Z"
+assignee: "devise-webauthn-security-regression-tests"
 blocked-by: null
 ---
 

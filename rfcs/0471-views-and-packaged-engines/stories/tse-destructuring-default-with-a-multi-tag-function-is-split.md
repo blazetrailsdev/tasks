@@ -1,6 +1,6 @@
 ---
 title: "tse-destructuring-default-with-a-multi-tag-function-is-split"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12136
+claim: "2026-12-31T23:23:48Z"
+assignee: "tse-destructuring-default-with-a-multi-tag-function-is-split"
 blocked-by: null
 closed-reason: null
 ---

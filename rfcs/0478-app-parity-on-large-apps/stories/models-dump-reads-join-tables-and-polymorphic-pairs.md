@@ -1,7 +1,7 @@
 ---
 title: "ar models:dump reads join tables and polymorphic columns"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
 packages: [activerecord-cli]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 130
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T23:21:35Z"
+assignee: "state-machines-registers-its-macro-with-trails-tsc"
 blocked-by: null
 closed-reason: null
 ---

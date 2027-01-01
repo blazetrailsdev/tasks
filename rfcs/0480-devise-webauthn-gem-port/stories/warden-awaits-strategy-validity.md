@@ -1,6 +1,6 @@
 ---
 title: "Await a strategy's validity check in Warden's proxy"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: webauthn-foundations
@@ -10,9 +10,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12138
+claim: "2026-12-31T23:30:49Z"
+assignee: "warden-awaits-strategy-validity"
 blocked-by: null
 ---
 

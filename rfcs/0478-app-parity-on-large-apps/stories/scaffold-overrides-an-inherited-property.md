@@ -1,7 +1,7 @@
 ---
 title: "scaffold writes an override of an inherited property as a property"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2026-12-31
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold
 packages: [app-parity]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 70
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2026-12-31T23:51:40Z"
+assignee: "app-parity-matches-range-and-byte-defaults"
 blocked-by: null
 closed-reason: null
 ---

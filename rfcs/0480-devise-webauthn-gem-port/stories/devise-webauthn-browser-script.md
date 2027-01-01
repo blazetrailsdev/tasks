@@ -1,6 +1,6 @@
 ---
 title: "The browser script, served by Vite"
-status: draft
+status: in-progress
 updated: 2026-12-31
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-app
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 300
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12138
+claim: "2026-12-31T23:30:03Z"
+assignee: "devise-webauthn-browser-script"
 blocked-by: null
 ---
 
