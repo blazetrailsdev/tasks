@@ -25,9 +25,8 @@ closed-reason: null
 - `require_auth`: a server may ask for any authentication method, cleartext included.
 - `requirepeer`: the owner of a Unix socket's server process is not checked.
 - `sslnegotiation=direct`, `target_session_attrs`, `load_balance_hosts`.
-- `sslcertmode=require`: libpq fails when the server does not ask for the client certificate.
 
-Rails passes every key of `PG::Connection.conndefaults_hash` on to `PG.connect` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb`, `def initialize`), so each can be set in `database.yml`. `sslrootcert`, `sslcert`, `sslkey` and `channel_binding` were handled by `pg-tls-file-and-channel-binding-params-reach-the-engine`.
+Rails passes every key of `PG::Connection.conndefaults_hash` on to `PG.connect` (`vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb`, `def initialize`), so each can be set in `database.yml`. `sslrootcert`, `sslcert`, `sslkey`, `sslcertmode` and `channel_binding` were handled by `pg-tls-file-and-channel-binding-params-reach-the-engine`.
 
 ## Acceptance criteria
 
