@@ -244,11 +244,14 @@ The 43 stories are estimated at about 19,400 lines in total.
 ## Open questions
 
 The first two are settled before anything is published (operator, 2026-12-26).
-They do not hold this RFC open: `sidekiq-publish-to-npm` (RFC 0444) waits for them.
+They do not hold this RFC open: `sidekiq-publish-to-npm` (RFC 0444) waits for the
+second. The first is settled.
 
-1. **Name and trademark.** Whether the package and repository may use the name
-   "Sidekiq". The LGPL covers the code, not the name. Recommendation: ask
-   Contributed Systems before publishing.
+1. **Name and trademark.** Settled by the operator on 2027-01-01: the package is
+   published as `@blazetrails/trailcrew`, and not under the name "Sidekiq". It is
+   renamed before it is published, and described as "compatible with Sidekiq". The
+   name was free on npm and RubyGems that day. The USPTO's own search is still to
+   be checked. `sidekiq-publish-to-npm` (RFC 0444) does both.
 2. **Legal review of the LGPL split.** The two rules above, no Sidekiq code in
    trails and a one-way dependency, are an engineering reading and not legal
    advice. Recommendation: have someone qualified confirm them, along with the
@@ -264,3 +267,4 @@ They do not hold this RFC open: `sidekiq-publish-to-npm` (RFC 0444) waits for th
 - 2026-12-22: added the workflow, parity feedback, and trailmap and ringo stories.
 - 2026-12-26: moved to `active` with the operator's rulings, and measured counts.
 - 2026-12-30: moved npm publishing to RFC 0444.
+- 2027-01-01: the operator chose the name Trailcrew for publishing.
