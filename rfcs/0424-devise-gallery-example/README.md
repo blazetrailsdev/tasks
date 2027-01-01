@@ -108,8 +108,8 @@ Each page has its own model and scope. Plugins replace two of Devise's modules:
 `secureValidatable` replaces `validatable`, and `twoFactorAuthenticatable` replaces
 `databaseAuthenticatable`. Magic links bring their own sessions controller, and Devise allows
 `omniauthable` on one model only, unless the path prefix is set. One model can hold all the
-others, but it is unsafe without app code. `devise-gallery-everything-account` adds that model
-as another example:
+others, but it is unsafe without app code. `devise-gallery-everything-account` adds that
+model as a further account type. The first four are:
 
 | Model      | Modules                                                                                                                                                                                               |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -7,7 +7,7 @@ cluster: guard
 packages: ["devise-suite"]
 deps: ["devise-suite-package-and-boot-check"]
 deps-rfc: []
-est-loc: 500
+est-loc: 550
 priority: null
 pr: null
 claim: null
@@ -31,7 +31,11 @@ this hook. This story refuses those sign-ins. `devise-suite-guard-asks-for-the-s
 - [ ] Password + code, a backup code, a security key and a passkey sign in.
 - [ ] A refused sign-in does not end another session, set a remember-me cookie, or count as a sign-in for
       `trackable`.
-- [ ] Turning on a second factor ends remember-me cookies set before it, by clearing `remember_created_at`.
+- [ ] Turning on a second factor ends remember-me cookies set before it, by clearing `remember_created_at`. Tests
+      cover codes turned on, a key added, and an app with its own `isSecondFactorRequired()` that calls the
+      package's method.
+- [ ] The README tells an app with existing users to clear `remember_created_at` for the scope once every process
+      runs the guard. A test shows a cookie from an earlier magic link getting in before that and refused after.
 - [ ] Sessions already open then stay open. A test shows it, and the README says so.
 - [ ] Turning the guard on satisfies the boot check's guard rule for that scope.
 - [ ] A failed strategy that ran before a refused `signIn(user)` in the same request does not get it let in.

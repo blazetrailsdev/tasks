@@ -27,6 +27,7 @@ from.
 - [ ] When the model is `omniauthable`, the generator writes the `identities` model and migration, the callback
       and the page that links and unlinks providers.
 - [ ] The callback has one method for each configured provider, and follows every rule in the RFC's Design § 3.
+      Each rule has a test in the generated app.
 - [ ] A test app links two mocked providers to one user and signs in with each.
 - [ ] A new login whose email belongs to another account does not sign in to it. The generated app has a test
       for that.

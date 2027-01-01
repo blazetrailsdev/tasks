@@ -5,7 +5,7 @@ updated: 2027-01-01
 rfc: "0000-devise-suite"
 cluster: setup
 packages: ["devise-suite", "website"]
-deps: ["devise-suite-guard-security-review", "devise-suite-generator-writes-provider-logins"]
+deps: ["devise-suite-security-review", "devise-suite-generator-writes-provider-logins"]
 deps-rfc: []
 est-loc: 150
 priority: null
