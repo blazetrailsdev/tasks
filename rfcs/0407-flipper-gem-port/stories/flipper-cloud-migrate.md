@@ -33,3 +33,5 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] The `cloud` examples of `cli_spec.rb` ported and passing.
 - [ ] The token prompt does not echo.
+- [ ] `packages/flipper/lib/ui/middleware.ts` adds `CloudMigrate` between `Import` and
+      `Settings`, as `lib/flipper/ui/middleware.rb:29-46` does.

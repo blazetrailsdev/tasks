@@ -37,5 +37,9 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported.
+- [ ] `packages/flipper/lib/ui/middleware.ts` adds `ActorsGate`, `GroupsGate`,
+      `BooleanGate`, `PercentageOfTimeGate`, `PercentageOfActorsGate` and `Feature` to its
+      action collection, between `AddFeature` and `Features`, as
+      `lib/flipper/ui/middleware.rb:29-46` does. The first match wins.
 - [ ] A reviewer has driven the page in a browser: enable and disable each
       gate, delete a feature, and read-only mode.

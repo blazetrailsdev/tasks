@@ -50,3 +50,9 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 - [ ] Every file above ported, and its specs pass under their upstream names.
 - [ ] User-supplied feature names, descriptions and the banner are escaped or
       sanitized exactly where upstream does it.
+- [ ] `packages/flipper/lib/ui/middleware.ts` adds `AddFeature`, `Features`, `Export`,
+      `Import`, `Settings` and `Home` to its action collection in the order
+      `lib/flipper/ui/middleware.rb:29-46` adds them. The first match wins, so the whole
+      order is `AddFeature`, `ActorsGate`, `GroupsGate`, `BooleanGate`,
+      `PercentageOfTimeGate`, `PercentageOfActorsGate`, `Feature`, `Features`, `Export`,
+      `Import`, `CloudMigrate`, `Settings`, `File`, `Home`. `flipper-ui-core` adds `File` only.
