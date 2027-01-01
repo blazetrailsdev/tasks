@@ -3,7 +3,7 @@ rfc: "0424-devise-gallery-example"
 title: "examples/devise-gallery: every ported Devise plugin in one app, on Node and in the playground, with mail opened by letter_opener"
 status: active
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - letter-opener
@@ -104,9 +104,12 @@ close gaps in the ports that `examples/twitter-clone` works around (§ 10).
 
 ### 2. Account types
 
-One model cannot hold every module: `secureValidatable` replaces Devise's
-`validatable`, magic links replace the sessions controller, and Devise allows
-`omniauthable` on one model only. So each page has its own model and scope:
+Each page has its own model and scope. Plugins replace two of Devise's modules:
+`secureValidatable` replaces `validatable`, and `twoFactorAuthenticatable` replaces
+`databaseAuthenticatable`. Magic links bring their own sessions controller, and Devise allows
+`omniauthable` on one model only, unless the path prefix is set. One model can hold all the
+others, but it is unsafe without app code. `devise-gallery-everything-account` adds that model
+as another example:
 
 | Model      | Modules                                                                                                                                                                                               |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -396,6 +399,14 @@ Two ready stories wait for this track:
 - `gem-model-macros-registered-with-trails-tsc` (RFC 0476) needs
   `model-type-plugin-registers-gem-class-macros`.
 
+**Plugins on one model**, from the `devise-plugins` audit of 2027-01-01. The first two are port bugs and can
+start at once. The first is a sign-in bypass.
+
+1. `two-factor-strategies-run-the-security-key-step`, `devise-password-readers-on-the-model-class`
+2. `devise-gallery-everything-account`, which also needs `devise-gallery-passkeys` and
+   `devise-gallery-security-keys`; and `devise-readmes-cover-plugin-combinations`
+3. `devise-gallery-everything-sign-in`
+
 Dependencies outside this RFC:
 
 - `devise-gallery-two-factor` needs `devise-two-factor-backupable` and
@@ -445,3 +456,6 @@ find out. Any port bug they turn up is its own story in that package's RFC.
   ship without two-factor and add it when RFC 0419 lands.
 - 2026-12-30: supersedes RFC 0385 and takes its five open port-gap stories (§ 10), with their
   order in Rollout and the removal of twitter-clone's workarounds in Verification.
+- 2027-01-01: one model can hold modules from every plugin (§ 2 said it could not). Five stories from
+  the `devise-plugins` audit: two port bugs, an account type with everything on it, its pages, and
+  README warnings. A package for this is the `devise-suite` RFC.

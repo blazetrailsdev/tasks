@@ -1,0 +1,36 @@
+---
+title: "devise-suite: refuse a sign-in that skipped the second factor"
+status: draft
+updated: 2027-01-01
+rfc: "0000-devise-suite"
+cluster: guard
+packages: ["devise-suite"]
+deps: ["devise-suite-package-and-boot-check"]
+deps-rfc: []
+est-loc: 500
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+The RFC's Design § 2. Each two-factor gem checks only inside its password strategy, so magic links,
+OmniAuth, accepting an invitation and a password reset go around it
+(`packages/devise-webauthn/README.md:5-25`). `devise-gallery-everything-account` holds the first version of
+this hook.
+
+## Acceptance criteria
+
+- [ ] An app turns the guard on for a scope. Other scopes are not affected.
+- [ ] For a user with codes or a key, these are refused: magic link, OmniAuth with and without the event,
+      invitation, reset, and the app's own `signIn(user)`.
+- [ ] Password + code, a backup code, a security key and a passkey sign in.
+- [ ] A refused sign-in does not end another session, set a remember-me cookie, or count as a sign-in for
+      `trackable`.
+- [ ] Turning on a second factor ends remember-me cookies set before it.
+- [ ] A failed strategy that ran before a refused `signIn(user)` in the same request does not get it let in.
+- [ ] A scope without a second-factor module does no extra query.
