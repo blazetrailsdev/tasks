@@ -101,7 +101,7 @@ Line numbers are in `lib/omniauth/strategies/google_oauth2.rb` at the tag.
 Creating a package is not shared. Each strategy story makes its own, because the
 registration lists are checked against packages that exist.
 
-`oauth2-client-reads-hash-and-mash-options` (RFC 0414) is still open and does not block any
+`oauth2-client-reads-hash-and-mash-options` (RFC 0489) is still open and does not block any
 of the six. The base strategy's `client` already passes `OAuth2::Client` a plain object
 (`packages/omniauth-oauth2/lib/omniauth/strategies/oauth2.ts:140-146`), and token
 parameters may be a `Mash` today.

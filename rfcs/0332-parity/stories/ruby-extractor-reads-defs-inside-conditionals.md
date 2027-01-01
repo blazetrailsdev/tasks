@@ -1,7 +1,7 @@
 ---
 title: "Ruby API extractor reads method definitions inside conditionals"
-status: draft
-updated: 2026-12-10
+status: closed
+updated: 2027-01-01
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done: parity:api reports connection-pool 43/43, fork.rb 2/2, and fork.ts carries no receipt. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

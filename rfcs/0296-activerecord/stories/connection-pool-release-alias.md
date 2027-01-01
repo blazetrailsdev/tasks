@@ -1,7 +1,7 @@
 ---
 title: "connection-pool-release-alias"
-status: draft
-updated: 2026-12-28
+status: closed
+updated: 2027-01-01
 rfc: "0296-activerecord"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done in trails#11989: ConnectionPool has release as the alias of removeConnectionFromThreadCache. Read in the code; unportedOwners was not regenerated. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

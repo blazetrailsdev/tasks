@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the Cloud configuration and memory reads"
-status: ready
-updated: 2026-12-23
+status: in-progress
+updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-cloud
 packages: ["flipper"]
@@ -9,9 +9,9 @@ deps: ["flipper-cloud-telemetry", "flipper-poller-and-poll-adapter", "flipper-wr
 deps-rfc: []
 est-loc: 470
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12177
+claim: "2027-01-01T18:22:43Z"
+assignee: "flipper-cloud-configuration"
 blocked-by: null
 closed-reason: null
 ---

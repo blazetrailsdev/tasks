@@ -1,7 +1,7 @@
 ---
 title: "activerecord: key the connected-to stack as active_record_connected_to_stack"
-status: draft
-updated: 2026-11-24
+status: closed
+updated: 2027-01-01
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done in trails#11142: core.ts uses the string active_record_connected_to_stack, and live-stream.test.ts covers the excluded key. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

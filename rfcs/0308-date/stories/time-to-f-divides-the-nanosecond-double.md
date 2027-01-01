@@ -1,7 +1,7 @@
 ---
 title: "Time#toF divides the nanosecond double, as MRI does"
-status: draft
-updated: 2026-12-27
+status: closed
+updated: 2027-01-01
 rfc: "0308-date"
 cluster: packages
 packages: ["date"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done: Time#toF follows rb_time_unmagnify_to_float (trails#12048), and time.trails.test.ts pins the double division. The story's case gives 1750000000.2499998, as Ruby 3.3.11 does. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

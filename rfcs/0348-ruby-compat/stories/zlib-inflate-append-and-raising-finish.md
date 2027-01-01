@@ -1,7 +1,7 @@
 ---
 title: "zlib-inflate-append-and-raising-finish"
-status: draft
-updated: 2026-12-19
+status: closed
+updated: 2027-01-01
 rfc: "0348-ruby-compat"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done: Inflate#append buffers, #finish raises Zlib::BufError on a truncated stream (pinned in zlib.trails.test.ts), and ChunkyPNG's combineChunks is Ruby's four lines over them. The truncated case is tested on Inflate, not through combineChunks. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

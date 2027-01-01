@@ -1,7 +1,7 @@
 ---
 title: "mysql2-new-client-error-args-match-rails"
-status: draft
-updated: 2026-12-10
+status: closed
+updated: 2027-01-01
 rfc: "0296-activerecord"
 cluster: null
 packages: ["activerecord"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done in trails#12142: newClient passes config.database, username and host, and parseUriField is gone. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context
