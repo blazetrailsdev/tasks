@@ -38,7 +38,7 @@ related-rfcs:
 
 trailmap and its Rails twin (`rails/`) get a second job queue, Sidekiq, next to Solid Queue. Both apps share one Redis, so each can run jobs the other enqueued, and each mounts Sidekiq's Web UI. Three small jobs go first. After two weeks of measured running, a gate the operator can check decides whether the remaining jobs move and Solid Queue is removed.
 
-It is the first application to use `@blazetrails/sidekiq`, the port in the private `blazetrailsdev/sidekiq` repository. The package is installed privately and does not wait for npm.
+It is the first application to use `@blazetrails/trailcrew`, the TypeScript port of Sidekiq in the private `blazetrailsdev/sidekiq` repository. The package is installed privately and does not wait for npm.
 
 ## Motivation
 
@@ -49,7 +49,7 @@ It is the first application to use `@blazetrails/sidekiq`, the port in the priva
 ## Decided by the operator (2027-01-01)
 
 1. **Beside Solid Queue first, then replace it.** In phase 1 Solid Queue stays the default adapter and keeps both hourly syncs. Phase 2 moves the rest and removes it.
-2. **Private install.** CI and the image install the package with a token. The questions in `sidekiq-publish-to-npm` (RFC 0444) stay open and do not block this RFC.
+2. **Private install.** CI and the image install the package with a token. Publishing (`sidekiq-publish-to-npm`, RFC 0444) does not block this RFC. The port is renamed `@blazetrails/trailcrew` before trailmap installs it. The process, the adapter and the Ruby gem are still called `sidekiq`.
 3. **First jobs:** `TandemProbeJob`, `FailingProbeJob`, and a new job written against Sidekiq's own API.
 4. **One shared Redis, and a Web UI in each app** behind the existing Authelia sign-in.
 
@@ -81,7 +81,7 @@ The stop timeout is an existing fault. `deploy-checks-dokku-stop-timeout` (RFC 0
 **Recommended: a tarball on a private GitHub release.**
 
 - A workflow in the sidekiq repository runs `pnpm pack` for a version tag and attaches the tarball to a release (`sidekiq-releases-an-installable-tarball`, RFC 0444). The package is already built, so trailmap never builds it. `"private": true` stays, which still blocks an accidental npm publish.
-- trailmap's `package.json` names it as `file:vendor/npm/blazetrails-sidekiq-<version>.tgz`. The directory is gitignored, because trailmap is public.
+- trailmap's `package.json` names it as `file:vendor/npm/blazetrails-trailcrew-<version>.tgz`. The directory is gitignored, because trailmap is public.
 - `scripts/fetch-sidekiq.sh` downloads the file before `pnpm install`. It reads the version from `package.json` and does nothing when the file is already there. The lockfile's hash rejects wrong bytes.
 
 |                           | Release tarball                         | Git dependency                                                                                                   | GitHub Packages                                                                                           |
@@ -128,13 +128,13 @@ The cost is that extra step, in every place that installs:
 
 **A second process.** Both `Procfile`s gain `sidekiq:` beside `worker:`. dokku starts a new non-web process type at scale 0, so the operator turns it on.
 
-|                           | trailmap                             | trailmap-rails                 |
-| ------------------------- | ------------------------------------ | ------------------------------ |
-| Process                   | `sidekiq: node_modules/.bin/sidekiq` | `sidekiq: bundle exec sidekiq` |
-| Settings                  | `config/sidekiq.yml`                 | `rails/config/sidekiq.yml`     |
-| Concurrency               | 3                                    | 3                              |
-| Shutdown timeout, phase 1 | 25 s                                 | 25 s                           |
-| Shutdown timeout, phase 2 | 120 s                                | 25 s                           |
+|                           | trailmap                               | trailmap-rails                 |
+| ------------------------- | -------------------------------------- | ------------------------------ |
+| Process                   | `sidekiq: node_modules/.bin/trailcrew` | `sidekiq: bundle exec sidekiq` |
+| Settings                  | `config/sidekiq.yml`                   | `rails/config/sidekiq.yml`     |
+| Concurrency               | 3                                      | 3                              |
+| Shutdown timeout, phase 1 | 25 s                                   | 25 s                           |
+| Shutdown timeout, phase 2 | 120 s                                  | 25 s                           |
 
 **Shutdown.** dokku's stop timeout is per app and covers every process. 25 s fits under the 30 s both apps have now. 120 s does not, so phase 2 must not move the syncs until trailmap's is 150.
 
@@ -315,7 +315,7 @@ The port's own test suite stays in trails. The third item is replaced before the
 4. Scale `sidekiq` to 1 in each app. Later, scale `worker` to 0.
 5. Install the hourly cron for the checks.
 6. Route this RFC to trailmap in ringo's `STORY_REPOS` after it merges. Without it, its stories go to trails.
-7. Spawn two stories by hand, because they are in backlog RFCs and never enter the ready queue. Spawn `sidekiq-releases-an-installable-tarball` as soon as this RFC is active, since all of phase 1 in trailmap waits for it. Spawn `solid-queue-runs-a-job-ruby-enqueued` when the gate passes at the latest, since the removal waits for it.
+7. Spawn three stories by hand, because they are in backlog RFCs and never enter the ready queue. Spawn `sidekiq-package-is-renamed-trailcrew` before this RFC is active, and `sidekiq-releases-an-installable-tarball` once it has merged, since all of phase 1 in trailmap waits for it. Spawn `solid-queue-runs-a-job-ruby-enqueued` when the gate passes at the latest, since the removal waits for it.
 
 **How to go back:**
 
@@ -331,7 +331,7 @@ The port's own test suite stays in trails. The third item is replaced before the
 
 - Both apps change in the same PR, unless the story gives a reason. A deliberate difference goes in `rails/DEVIATIONS.md`.
 - A framework bug is fixed in trails, and a port bug in the sidekiq repository. Neither is worked around in trailmap.
-- No Sidekiq code, source or fixture enters the trails repository, and no trails package depends on `@blazetrails/sidekiq`.
+- No Sidekiq code, source or fixture enters the trails repository, and no trails package depends on `@blazetrails/trailcrew`.
 
 ## Non-goals
 
@@ -355,7 +355,7 @@ The port's own test suite stays in trails. The third item is replaced before the
 Each story is one PR. Phase 2 depends on the gate.
 
 1. **Install**
-   1. `bump-trailmap-to-the-release-with-trails-12023` (RFC 0136) and `sidekiq-releases-an-installable-tarball` (RFC 0444), in either order
+   1. `bump-trailmap-to-the-release-with-trails-12023` (RFC 0136), and `sidekiq-package-is-renamed-trailcrew` then `sidekiq-releases-an-installable-tarball` (RFC 0444)
    2. `trailmap-installs-the-private-sidekiq-package`
    3. `twin-bundles-the-sidekiq-gem`, at any time
 2. **Beside Solid Queue**
@@ -372,7 +372,7 @@ Each story is one PR. Phase 2 depends on the gate.
    4. `solid-queue-runs-a-job-ruby-enqueued` (RFC 0351), at any time
    5. `solid-queue-is-removed-from-both-apps`
 
-`trailmap-worker-runs-sidekiq` (RFC 0136) is covered by the stories in step 4. The proposal is to close it as superseded when this RFC merges.
+`trailmap-worker-runs-sidekiq` (RFC 0136) is covered by the stories in step 4. The operator agreed on 2027-01-01 to close it as superseded.
 
 ## Verification
 
@@ -394,3 +394,4 @@ Each story is one PR. Phase 2 depends on the gate.
 ## Changelog
 
 - 2027-01-01: initial RFC
+- 2027-01-01: the port is installed under its new name, `@blazetrails/trailcrew`.
