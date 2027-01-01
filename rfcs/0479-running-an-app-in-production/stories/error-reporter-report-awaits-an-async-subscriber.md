@@ -103,3 +103,7 @@ The ruling this story was blocked on is below.
 ## Ruling 2026-12-30
 
 The operator chose (a): `report` answers `null`, or a promise when a subscriber answered one. The acceptance criteria above are written for (a) and stand as they are.
+
+## Ruling (operator, 2027-01-01)
+
+Option (a): `report` answers `null`, or a `Promise<null>` when a subscriber answered a promise, and callers await it. The criteria above stand as written. Record the rule in trails' `CLAUDE.md`, because the `T | Promise<T>` ruling of 2026-11-22 covers only an async `initialize`.
