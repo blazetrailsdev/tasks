@@ -29,9 +29,11 @@ The raise at `encoding.rb:175` (`raise SystemStackError if count == 0`) sits ins
 - [ ] The scan attributes a raise inside a block/proc/lambda body to the enclosing constant or method, or classifies it without throwing.
 - [ ] `pnpm lint` runs past the pre-step on main with `vendor/rails/v8.1.4.1`.
 - [ ] A scanner test covers a raise inside a class-level block.
+- [ ] The raise at `json/encoding.rb:175` is recorded under an owner the rule can use, not skipped silently.
+- [ ] It is known why CI's lint passes where a checkout with `vendor/` fails, and both run the same scan.
 
 ## Re-checked 2027-01-01
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`scripts/build-rails-error-manifest.ts` throws at line 142 on `json/encoding.rb`, so `pnpm lint` stops in its `prelint` step. `rails-error-manifest-class-level-block-raise` and `rails-error-manifest-rejects-the-bare-raise-in-json-encoding` in 0332-parity report the same fault. Close both when this lands.
+`scripts/build-rails-error-manifest.ts` throws at line 142 on `json/encoding.rb`, so `pnpm lint` stops in its `prelint` step. `rails-error-manifest-class-level-block-raise` and `rails-error-manifest-rejects-the-bare-raise-in-json-encoding` in 0332-parity report the same fault. Both were closed as duplicates of this story on this date, and their criteria that it lacked are here.

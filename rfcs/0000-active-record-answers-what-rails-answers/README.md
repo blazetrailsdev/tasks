@@ -156,14 +156,14 @@ An app can reach, type and load what it needs.
 
 The phases are a preference. Only `deps` holds a story back.
 
-### Stories left behind that can be closed
+### Stories closed by the same check
 
-The same check found these in the package RFCs. This PR does not change them:
+These stay in their package RFCs, and are closed:
 
-- `mysql2-new-client-error-args-match-rails`: `newClient` passes the three values directly, and `parseUriField` is gone.
-- `connected-to-stack-key-is-the-rails-symbol-name`: the key is the string now. Check that its test exists before closing it.
-- `connection-pool-release-alias`: `ConnectionPool` has `release`.
-- `insert-all-builder-delegates-timestamp-readers`: the same work as `insert-all-builder-delegates-timestamps-and-connection`, which is in this RFC. Close it when that lands.
+- `mysql2-new-client-error-args-match-rails`: done in trails#12142.
+- `connected-to-stack-key-is-the-rails-symbol-name`: done in trails#11142.
+- `connection-pool-release-alias`: done in trails#11989.
+- `insert-all-builder-delegates-timestamp-readers`: the same work as `insert-all-builder-delegates-timestamps-and-connection`, which is in this RFC. It was closed already.
 
 ## Verification
 

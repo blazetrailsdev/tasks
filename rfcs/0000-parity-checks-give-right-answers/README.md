@@ -182,13 +182,13 @@ Lint and the gates work in a local checkout, and do not pass or edit what they d
 
 The phases are a preference. Only `deps` holds a story back.
 
-### Stories left behind that can be closed
+### Stories closed by the same check
 
-The same check found these in the package RFCs. This PR does not change them:
+These stay in their package RFCs, and are closed:
 
-- `extra-surface-internal-marks-are-objects-in-three-packages`: the marks are numbers now. Check whether `loadInternalMarks` validates them before closing it.
-- `ruby-extractor-reads-defs-inside-conditionals`: connection-pool now reads 43 of 43, with both `fork.rb` methods.
-- `rails-error-manifest-class-level-block-raise` and `rails-error-manifest-rejects-the-bare-raise-in-json-encoding`: the same fault as `bare-raise-scan…`, which is in this RFC. Close both when it lands.
+- `extra-surface-internal-marks-are-objects-in-three-packages`: done in trails#11918.
+- `ruby-extractor-reads-defs-inside-conditionals`: done. connection-pool reads 43 of 43.
+- `rails-error-manifest-class-level-block-raise` and `rails-error-manifest-rejects-the-bare-raise-in-json-encoding`: duplicates of `bare-raise-scan-throws-on-raise-inside-class-level-block`, which took over the criteria it lacked.
 
 ## Verification
 

@@ -38,4 +38,4 @@ reach through instead: `this._insertAll.keysIncludingTimestamps()` (`:435`, `:51
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`Builder` still has none of the three members. `insert-all-builder-delegates-timestamp-readers` in 0296-activerecord is the same work without `connection`. Close it when this lands.
+`Builder` still has none of the three members. `insert-all-builder-delegates-timestamp-readers` in 0296-activerecord is the same work without `connection`. It is closed.

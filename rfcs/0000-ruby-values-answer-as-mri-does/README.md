@@ -178,13 +178,12 @@ Two faults that reach an app's security and its shutdown.
 
 The phases are a preference. Only `deps` holds a story back.
 
-### Stories left behind that can be closed
+### Stories closed by the same check
 
-The same check found these in the package RFCs. This PR does not change them:
+These stay in their package RFCs, and are closed:
 
-- `rational-cmp-coerces-a-big-decimal`: trails gives Ruby's answers now.
-- `time-to-f-divides-the-nanosecond-double`: trails gives `1750000000.2499998`, as Ruby does.
-- `zlib-inflate-append-and-raising-finish` is partly done: `append` and `finish` exist. Whether chunky-png uses them was not checked.
+- `rational-cmp-coerces-a-big-decimal`: done in trails#12064.
+- `time-to-f-divides-the-nanosecond-double`: done. trails gives `1750000000.2499998`, as Ruby does.
 
 ## Verification
 
