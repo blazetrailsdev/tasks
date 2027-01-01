@@ -5,7 +5,8 @@ updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []
-deps: []
+deps:
+  - devise-gallery-everything-account
 deps-rfc: []
 est-loc: 650
 priority: null
