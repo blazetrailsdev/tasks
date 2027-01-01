@@ -1,7 +1,7 @@
 ---
 title: "parity-config-type-checks-without-optional-peers"
-status: draft
-updated: 2026-12-28
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "omniauth-saml decrypts an EncryptedID and an EncryptedAttribute, as ruby-saml does"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["omniauth-saml"]

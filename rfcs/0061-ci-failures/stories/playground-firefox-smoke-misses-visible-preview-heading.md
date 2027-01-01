@@ -1,7 +1,7 @@
 ---
 title: "Playground smoke (firefox) times out on a preview heading that is on screen"
-status: blocked
-updated: 2026-12-24
+status: closed
+updated: 2027-01-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: "2026-12-24T13:44:36Z"
 assignee: "playground-firefox-smoke-misses-visible-preview-heading"
-blocked-by: "Waits for the operator to decide whether to close it on the evidence in trails#11800: 5 misses in 15 Firefox legs on Playwright 1.60.0, none in 13 on 1.66.1 (8 of them without the wait trails#11789 added). The driver mechanism was not demonstrated, which is the first criterion."
-closed-reason: null
+blocked-by: null
+closed-reason: "Closed by the operator 2027-01-01 on the evidence in trails#11800: 5 misses in 15 Firefox legs on Playwright 1.60.0, none in 13 on 1.66.1. The cause was not shown. Reopen if it recurs."
 ---
 
 ## Context

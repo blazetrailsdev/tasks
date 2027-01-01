@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the API entry, JsonParams, ParameterParsing and Action"
 status: blocked
-updated: 2026-12-31
+updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api
 packages: ["flipper"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-31T02:59:53Z"
 assignee: "flipper-api-params-and-action"
-blocked-by: "operator decision: waive the 1000 LOC PR ceiling for this story, or split it. The port is written (about 1470 changed lines, not 600; its 22 tests passed, parity gates not run) and is committed only on the local, unpushed trails branch flipper-api-params-and-action-wip (f1c2284e0b). Rebase that branch on main rather than porting again, and drop its constants.dalli and constants.flipper-setup-generator generated files, which trails#12107 already landed."
+blocked-by: "Ruled by the operator 2027-01-01, go ahead. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
 closed-reason: null
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "A line comment at the end of an output tag does not parse"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12179
+claim: "2027-01-01T19:21:42Z"
+assignee: "tse-line-comment-at-the-end-of-an-output-tag-does-not-parse"
 blocked-by: null
 closed-reason: null
 ---

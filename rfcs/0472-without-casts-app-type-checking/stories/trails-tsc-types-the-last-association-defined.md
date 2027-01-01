@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-types-the-last-association-defined"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T19:51:43Z"
+assignee: "trails-tsc-types-the-last-association-defined"
 blocked-by: null
 closed-reason: null
 ---

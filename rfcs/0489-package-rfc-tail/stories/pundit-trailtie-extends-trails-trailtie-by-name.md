@@ -1,7 +1,7 @@
 ---
 title: "Pundit's Trailtie extends Trails.Trailtie by name"
-status: draft
-updated: 2026-12-25
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

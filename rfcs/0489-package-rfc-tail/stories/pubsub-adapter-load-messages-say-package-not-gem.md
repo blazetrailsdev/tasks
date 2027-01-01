@@ -1,7 +1,7 @@
 ---
 title: "pubsub-adapter-load-messages-say-package-not-gem"
-status: draft
-updated: 2026-11-20
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["actioncable"]

@@ -1,7 +1,7 @@
 ---
 title: "rbModName answers a truncated path for Rack::Session::Cookie's nested Marshal classes"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["rack-session"]

@@ -45,6 +45,7 @@ related-rfcs:
   - "0382-surfaced-deviations-into-package-rfcs"
   - "0398-dalli-parity-100"
   - "0479-running-an-app-in-production"
+priority: 6
 ---
 
 # RFC 0489 — Empty 29 of the smallest package RFCs

@@ -1,7 +1,7 @@
 ---
 title: "trailmap: carry the over-LOC label and loop running/paused once the loop's configuration has a cheap home"
-status: blocked
-updated: 2026-12-28
+status: closed
+updated: 2027-01-01
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -13,8 +13,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "No cheap named read of the loop config exists (ringo /spawnloop/config takes 2s, /spawnloop/backlog is 3MB). serve-the-spawnloop-json-endpoints was closed on 2026-12-28 by operator ruling, so this needs a new source for the loop's max LOC and enabled flag, or to be closed: operator decision."
-closed-reason: null
+blocked-by: null
+closed-reason: "Closed by the operator 2027-01-01: the loop's max LOC and enabled flag have no cheap source, and none is planned since serve-the-spawnloop-json-endpoints was closed."
 ---
 
 ## Context

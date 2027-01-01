@@ -1,7 +1,7 @@
 ---
 title: "Mysql2::Client#isClosed is !CONNECTED (client.c:583-585)"
-status: draft
-updated: 2026-12-07
+status: closed
+updated: 2027-01-01
 rfc: "0328-mysql2"
 cluster: null
 packages: ["mysql2"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Already fixed by trails#11533 (092830c24e). packages/mysql2/lib/client.ts:1434-1436 is isClosed() { return !this.connected; }, as vendor/mysql2/0.5.6/ext/mysql2/client.c:583-586 is, and ping() at :1438-1441 answers false through the same predicate. The socket-state read moved to connectionLost (:198), which only clears connected once a call notices the loss. Checked by reading trails a376c22157; the MariaDB adapter tests were not run again for this."
 ---
 
 ## Context

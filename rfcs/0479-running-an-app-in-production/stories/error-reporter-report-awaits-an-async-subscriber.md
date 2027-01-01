@@ -1,7 +1,7 @@
 ---
 title: "ErrorReporter#report owns the promise an async subscriber answers"
 status: blocked
-updated: 2026-12-13
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["activesupport"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator decision: the body offers (a) report answers null | Promise<null>, (b) sync reporter + Thread, (c) always async, and no ruling is recorded in trails CLAUDE.md or the tasks repo. The T | Promise<T> ruling (2026-11-22) covers async initialize only. Code gap is still live (packages/activesupport/lib/error-reporter.ts drops what a subscriber returns). Ready as written if (a) is ruled."
+blocked-by: "Ruled by the operator 2027-01-01. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
 closed-reason: null
 ---
 

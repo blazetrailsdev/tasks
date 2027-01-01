@@ -1,7 +1,7 @@
 ---
 title: "Port the MySQL 8 arm of the invalid DATETIME spec"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

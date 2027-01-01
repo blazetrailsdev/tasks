@@ -1,7 +1,7 @@
 ---
 title: "adapter-lock-fallback-thread-arm-and-overlap"
 status: blocked
-updated: 2026-12-13
+updated: 2027-01-01
 rfc: "0061-ci-failures"
 cluster: null
 packages: []
@@ -12,7 +12,7 @@ priority: null
 pr: trails#11392
 claim: "2026-12-13T02:19:58Z"
 assignee: "adapter-lock-fallback-thread-arm-and-overlap"
-blocked-by: "Operator decision on the third criterion; trails#11392 does the first two. On the fallback adapter two overlapping Monitor#synchronize flows are never excluded: the second enters while the first awaits. If they end in start order both reject with 'Overlapping async context scopes'; if the second ends first both fulfil, so the overlap is SILENT. A nested call after an await looks the same as an unrelated one, so waiting deadlocks the nested call and entering loses exclusion. Decide: accept this as a permanent limit, require every overlap to raise, or thread the owner explicitly."
+blocked-by: "Ruled by the operator 2027-01-01. Waits only for tasks#504 to merge, which puts the ruling in this story; then status-set it to ready."
 closed-reason: null
 ---
 

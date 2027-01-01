@@ -1,7 +1,7 @@
 ---
 title: "Writebook vips AVIF/HEIC loader tests have no heif loader"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["image-processing"]

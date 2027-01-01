@@ -1,7 +1,7 @@
 ---
 title: "tsc-wrapper-views-test-cold-build-timeout"
-status: draft
-updated: 2026-12-16
+status: closed
+updated: 2027-01-01
 rfc: "0297-activerecord-cli"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'Already fixed by trails#11753 (74fa838de0). vitest.config.ts:1414-1415 gives the "other" project, which runs packages/activerecord-cli/test, testTimeout 30_000, the value this story asks for. The 5s default it describes no longer applies. Run at trails 00ffb1e3a4 on a busy machine: the test at packages/activerecord-cli/test/tsc-wrapper/cli.test.ts:274 took 7.6s and passed. Its name and assertions are unchanged.'
 ---
 
 ## Context

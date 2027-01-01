@@ -1,6 +1,6 @@
 ---
 title: "pagy-console-test-asserts-strict-module-lt"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null

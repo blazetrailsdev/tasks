@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-resolves-a-model-exported-under-another-name"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null

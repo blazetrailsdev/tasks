@@ -1,7 +1,7 @@
 ---
 title: "jbuilder-api-rendering-includes-action-view-rendering"
-status: draft
-updated: 2026-11-29
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["jbuilder"]

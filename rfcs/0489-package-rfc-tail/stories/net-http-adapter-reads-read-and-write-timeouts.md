@@ -1,6 +1,6 @@
 ---
 title: "oauth2's Net::HTTP adapter reads readTimeout and writeTimeout, as Faraday's request_timeout does"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null

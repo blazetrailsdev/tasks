@@ -1,7 +1,7 @@
 ---
 title: "The private methods of responders nothing reads have their Ruby callers checked"
-status: draft
-updated: 2026-12-26
+status: closed
+updated: 2027-01-01
 rfc: "0345-responders"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: the story says Ruby has no caller for json_resource_errors. It has one: vendor/responders/v3.2.1/lib/action_controller/responder.rb:305 sends "#{format}_resource_errors". The port calls it the same way, at packages/responders/lib/action-controller/responder.ts:269-273. Run at trails 00ffb1e3a4: changing the value jsonResourceErrors returns made 3 tests fail, such as "using resource for post with json yields unprocessable entity on failure" in respond-with.test.ts. The dead-port gate still counts it because it does not read a name built by camelize over a template; that is a matter for the gate, not for responders.'
 ---
 
 ## Context

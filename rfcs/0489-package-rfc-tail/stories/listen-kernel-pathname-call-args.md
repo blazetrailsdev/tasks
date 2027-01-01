@@ -1,7 +1,7 @@
 ---
 title: "listen-kernel-pathname-call-args"
-status: draft
-updated: 2026-12-15
+status: ready
+updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

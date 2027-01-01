@@ -1,7 +1,7 @@
 ---
 title: "Publish the Sidekiq port to npm"
 status: blocked
-updated: 2026-12-30
+updated: 2027-01-01
 rfc: "0444-sidekiq"
 cluster: null
 packages: ["sidekiq"]
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "Operator decision: RFC 0409 open questions 1 and 2, use of the Sidekiq name and the LGPL legal review."
+blocked-by: "Ruled by the operator 2027-01-01: publish as @blazetrails/trailcrew, and the LGPL split is accepted without a lawyer's review. Waits only for tasks#504 to merge, which records both; then status-set it to ready. Its deps hold it until the rename lands."
 closed-reason: null
 ---
 
