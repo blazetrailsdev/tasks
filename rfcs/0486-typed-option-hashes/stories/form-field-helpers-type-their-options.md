@@ -1,6 +1,6 @@
 ---
 title: "Form field helpers name their options, and HtmlAttributes is the shared open type"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: form-helper-pilot
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12159
+claim: "2027-01-01T11:21:35Z"
+assignee: "form-field-helpers-type-their-options"
 blocked-by: null
 closed-reason: null
 ---

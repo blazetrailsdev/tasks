@@ -1,6 +1,6 @@
 ---
 title: "buttonTo, mailTo, smsTo and phoneTo read camelCase option keys"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12159
+claim: "2027-01-01T11:21:35Z"
+assignee: "form-field-helpers-type-their-options"
 blocked-by: null
 closed-reason: null
 ---

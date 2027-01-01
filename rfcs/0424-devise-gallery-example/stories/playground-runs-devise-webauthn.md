@@ -1,6 +1,6 @@
 ---
 title: "Playground: run devise-webauthn in a tab, signature checks and browser script included"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: playground-runtime
@@ -15,7 +15,7 @@ deps:
 deps-rfc: []
 est-loc: 350
 priority: null
-pr: null
+pr: trails#12158
 claim: "2027-01-01T10:51:33Z"
 assignee: "playground-runs-devise-webauthn"
 blocked-by: null

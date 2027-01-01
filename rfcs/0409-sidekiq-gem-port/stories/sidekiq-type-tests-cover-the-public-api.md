@@ -1,6 +1,6 @@
 ---
 title: "Type tests cover the port's public API as an app sees it"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#24
+claim: "2027-01-01T11:51:14Z"
+assignee: "sidekiq-type-tests-cover-the-public-api"
 blocked-by: null
 closed-reason: null
 ---
