@@ -1,6 +1,6 @@
 ---
 title: "A user with codes and a security key is never asked for the key"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#12173
 claim: "2027-01-01T17:34:16Z"
 assignee: "two-factor-strategies-run-the-security-key-step"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "assertCalledWith reads every nested relation as it was at the call"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T18:51:52Z"
+assignee: "assert-called-with-reads-nested-relations-at-the-call"
 blocked-by: null
 closed-reason: null
 ---

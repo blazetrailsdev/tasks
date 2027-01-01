@@ -1,6 +1,6 @@
 ---
 title: "pg: connect_timeout restarts with only the hosts not yet tried"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12172
+claim: "2027-01-01T18:02:20Z"
+assignee: "example-chat-bin-jobs-exits-after-its-command"
 blocked-by: null
 closed-reason: null
 ---

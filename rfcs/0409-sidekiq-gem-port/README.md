@@ -1,9 +1,9 @@
 ---
 rfc: "0409-sidekiq-gem-port"
 title: "@blazetrails/sidekiq: port Sidekiq 8.1.8 in its own LGPL repository"
-status: active
+status: closed
 created: 2026-12-22
-updated: 2026-12-26
+updated: 2027-01-01
 owner: "@deanmarano"
 packages:
   - sidekiq

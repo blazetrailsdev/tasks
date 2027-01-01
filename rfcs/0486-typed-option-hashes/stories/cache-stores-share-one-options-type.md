@@ -1,6 +1,6 @@
 ---
 title: "Every cache store method takes CacheOptions"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: other-packages

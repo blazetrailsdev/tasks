@@ -1,7 +1,7 @@
 ---
 title: "Rational#<=> coerces an operand it does not know"
-status: draft
-updated: 2026-12-28
+status: closed
+updated: 2027-01-01
 rfc: "0348-ruby-compat"
 cluster: null
 packages: ["ruby-compat"]
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Done in trails#12064: Rational#cmp uses rbNumCoerceCmp and BigDecimal#compareTo converts a Rational. Pinned in msgpack-fuzz-regressions.trails.test.ts. Checked on trails 00ffb1e3a4, 2027-01-01."
 ---
 
 ## Context

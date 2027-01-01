@@ -1,6 +1,6 @@
 ---
 title: "Select and collection helpers name both of their option hashes"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: form-helper-pilot

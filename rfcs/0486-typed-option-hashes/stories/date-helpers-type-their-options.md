@@ -1,6 +1,6 @@
 ---
 title: "The date and time select helpers name their options"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: view-helpers
