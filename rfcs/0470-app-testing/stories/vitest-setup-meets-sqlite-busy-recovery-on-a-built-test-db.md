@@ -1,7 +1,7 @@
 ---
 title: "Vitest file setup meets SQLITE_BUSY_RECOVERY on an already built test database"
 status: blocked
-updated: 2026-12-31
+updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
 packages: []
@@ -13,7 +13,7 @@ priority: null
 pr: trails#12111
 claim: "2026-12-31T10:59:50Z"
 assignee: "assertion-messages-await-an-async-inspect"
-blocked-by: "trails#12111 fixes the unguarded SELECT total_changes(); waits for a trails release with it and trailmap's bump to that release, whose test job must then pass setup without SQLITE_BUSY / SQLITE_BUSY_RECOVERY"
+blocked-by: "trails side is done: trails#12111 is merged and released in 0.1.0-alpha0.22. trailmap main still pins 0.1.0-alpha0.19. Waits for bump-trailmap-to-the-release-with-trails-12023 (RFC 0136) to move trailmap to 0.1.0-alpha0.22 or later (alpha0.21 lacks the fix); trailmap's test job must then pass setup without SQLITE_BUSY / SQLITE_BUSY_RECOVERY"
 closed-reason: null
 ---
 

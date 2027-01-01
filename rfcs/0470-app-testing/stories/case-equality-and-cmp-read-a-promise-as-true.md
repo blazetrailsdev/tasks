@@ -1,6 +1,6 @@
 ---
 title: "case-equality-and-cmp-read-a-promise-as-true"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: null
-priority: null
+priority: 1
 pr: null
 claim: null
 assignee: null

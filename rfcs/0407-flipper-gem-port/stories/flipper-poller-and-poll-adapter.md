@@ -1,6 +1,6 @@
 ---
 title: "flipper: port Poller and the Poll adapter"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-adapters
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T14:51:37Z"
+assignee: "flipper-poller-and-poll-adapter"
 blocked-by: null
 closed-reason: null
 ---

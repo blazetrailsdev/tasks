@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat-tarball-and-base-bundle-over-budget-on-main"
-status: draft
+status: in-progress
 updated: 2027-01-01
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12162
+claim: "2027-01-01T14:09:55Z"
+assignee: "ruby-compat-tarball-and-base-bundle-over-budget-on-main"
 blocked-by: null
 closed-reason: null
 ---

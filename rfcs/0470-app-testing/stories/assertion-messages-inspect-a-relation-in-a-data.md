@@ -1,6 +1,6 @@
 ---
 title: "assertion messages inspect a relation in a Data"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -8,7 +8,7 @@ packages: []
 deps: []
 deps-rfc: []
 est-loc: 40
-priority: null
+priority: 3
 pr: null
 claim: null
 assignee: null
