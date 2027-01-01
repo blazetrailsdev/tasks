@@ -3,8 +3,8 @@ title: "A user with codes and a security key is never asked for the key"
 status: draft
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
-cluster: null
-packages: []
+cluster: gallery
+packages: ["devise-two-factor", "devise-webauthn"]
 deps: []
 deps-rfc: []
 est-loc: 150

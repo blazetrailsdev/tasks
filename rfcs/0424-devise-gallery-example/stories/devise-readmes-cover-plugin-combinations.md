@@ -3,8 +3,8 @@ title: "The Devise plugin READMEs warn about combining them"
 status: draft
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
-cluster: null
-packages: []
+cluster: gallery
+packages: ["devise-passwordless", "devise-two-factor", "devise-security", "devise-webauthn"]
 deps:
   - two-factor-strategies-run-the-security-key-step
   - devise-password-readers-on-the-model-class

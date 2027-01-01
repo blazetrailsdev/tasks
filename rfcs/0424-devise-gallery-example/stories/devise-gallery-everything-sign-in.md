@@ -3,8 +3,8 @@ title: "devise-gallery: one sign-in page with every way in"
 status: draft
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
-cluster: null
-packages: []
+cluster: gallery
+packages: ["devise", "devise-passwordless", "website"]
 deps:
   - devise-gallery-everything-account
 deps-rfc: []

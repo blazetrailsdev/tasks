@@ -3,8 +3,8 @@ title: "password reads as null on a model with magic links"
 status: draft
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
-cluster: null
-packages: []
+cluster: gallery
+packages: ["devise", "devise-passwordless", "devise-two-factor"]
 deps: []
 deps-rfc: []
 est-loc: 150

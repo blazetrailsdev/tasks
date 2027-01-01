@@ -3,8 +3,8 @@ title: "devise-gallery: one account type with every plugin's modules"
 status: draft
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
-cluster: null
-packages: []
+cluster: gallery
+packages: ["devise", "website"]
 deps:
   - two-factor-strategies-run-the-security-key-step
   - devise-password-readers-on-the-model-class
