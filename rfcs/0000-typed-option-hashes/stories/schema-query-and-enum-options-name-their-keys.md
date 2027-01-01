@@ -1,0 +1,39 @@
+---
+title: "columnExists, indexExists and the PostgreSQL enum methods name their options"
+status: draft
+updated: 2026-12-31
+rfc: "0000-typed-option-hashes"
+cluster: other-packages
+packages: ["activerecord"]
+deps: ["form-field-helpers-type-their-options"]
+deps-rfc: []
+est-loc: 120
+priority: null
+pr: null
+claim: null
+assignee: null
+blocked-by: null
+closed-reason: null
+---
+
+## Context
+
+Active Record's migration methods mostly have option types. These that an app calls do not:
+
+- `Table#columnExists` and `Table#indexExists` (`packages/activerecord/lib/connection-adapters/abstract/schema-definitions.ts:1080,1091`), and the same two on `SchemaStatementsLike`;
+- `Migration#createEnum` and `Migration#enableExtension` (`packages/activerecord/lib/migration.ts:654,638`);
+- `renameTable` on `Migration` and each adapter.
+
+From `vendor/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/`:
+
+- `column_exists?` reads the keys in `column_options_keys` and drops others. `index_exists?` passes its keys to `IndexDefinition#defined_for?` (both in `abstract/`).
+- `create_enum` and `enable_extension` accept keyword arguments and read none (`postgresql_adapter.rb:488,556`). `rename_table` reads only `_uses_legacy_table_name`, which Rails' own compatibility layer passes.
+
+RFC 0296's `migration-option-types-accept-what-rails-accepts` widens option types that are too narrow. It does not cover these methods.
+
+## Acceptance criteria
+
+- `columnExists` takes the keys `column_options_keys` lists, from `ColumnOptions`. `indexExists` takes the keys `defined_for?` reads, from `AddIndexOptions`. Neither is a new copy.
+- `createEnum`, `enableExtension` and `renameTable` accept what they accept today. Their hash has no key an app would pass, so it takes `@openOptions … — PERMANENT`, if the gate has landed.
+- `packages/activerecord/dx-tests/migration-options.test-d.ts` covers both predicates: a valid call, and a wrong value rejected.
+- No run-time change.
