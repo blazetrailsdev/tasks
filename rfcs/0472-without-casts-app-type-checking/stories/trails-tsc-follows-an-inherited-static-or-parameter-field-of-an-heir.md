@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-follows-an-inherited-static-or-parameter-field-of-an-heir"
-status: draft
+status: in-progress
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12176
+claim: "2027-01-01T20:25:21Z"
+assignee: "trails-tsc-follows-an-inherited-static-or-parameter-field-of-an-heir"
 blocked-by: null
 closed-reason: null
 ---

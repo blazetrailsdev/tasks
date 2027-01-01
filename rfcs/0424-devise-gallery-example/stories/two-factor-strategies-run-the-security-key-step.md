@@ -1,6 +1,6 @@
 ---
 title: "A user with codes and a security key is never asked for the key"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery

@@ -1,6 +1,6 @@
 ---
 title: "password reads as null on a model with magic links"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery

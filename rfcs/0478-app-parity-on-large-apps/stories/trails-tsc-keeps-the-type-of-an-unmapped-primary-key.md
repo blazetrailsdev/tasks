@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads a primary key type it does not know as bigint"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12182
+claim: "2027-01-01T20:21:39Z"
+assignee: "trails-tsc-keeps-the-type-of-an-unmapped-primary-key"
 blocked-by: null
 closed-reason: null
 ---

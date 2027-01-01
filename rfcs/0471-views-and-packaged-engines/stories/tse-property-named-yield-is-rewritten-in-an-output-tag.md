@@ -1,6 +1,6 @@
 ---
 title: "tse-property-named-yield-is-rewritten-in-an-output-tag"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null

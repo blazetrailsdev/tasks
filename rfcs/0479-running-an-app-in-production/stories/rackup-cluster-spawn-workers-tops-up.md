@@ -1,7 +1,7 @@
 ---
 title: "rackup cluster: re-fork any dead worker from check_workers' spawn_workers, as Puma does"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: server
 packages: ["rackup"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 60
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T20:51:39Z"
+assignee: "pg-hex-hostaddr-and-tls-reset-message"
 blocked-by: null
 closed-reason: null
 ---
