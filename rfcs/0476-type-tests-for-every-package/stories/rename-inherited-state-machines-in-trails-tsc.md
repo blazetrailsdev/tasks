@@ -1,13 +1,13 @@
 ---
-title: "rename-inherited-state-machines-in-trails-tsc"
+title: "trails-tsc names what a model inherits without state machines"
 status: draft
 updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
-packages: []
+packages: ["activerecord-cli"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 200
 priority: null
 pr: null
 claim: null
