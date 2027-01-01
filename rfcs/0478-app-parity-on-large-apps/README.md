@@ -107,7 +107,7 @@ output should look the same as what the first writes.
 - What a constraint states becomes code: a foreign key is an association, a unique index
   on it makes a `hasOne`, a nullable one is `optional`, and a table with no primary key
   and two foreign keys is a `hasAndBelongsToMany`.
-- What only the name of a column suggests is a guess, behind `--infer`, and marked in the
+- What only the name of a column suggests is a guess, made by default and marked in the
   output: an `x_id` with no foreign key, a join table without foreign keys, and an
   `x_type` and `x_id` pair.
 - `db/schema.ts` has to be TypeScript in every case, since nothing else works without it.

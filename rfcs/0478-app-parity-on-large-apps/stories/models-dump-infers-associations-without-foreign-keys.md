@@ -23,18 +23,21 @@ Many Rails apps have few foreign keys in the database: an association needs none
 nothing, although there is an `authors` table. In such an app the dump can miss about half
 of the `belongsTo` associations that the names of the columns give away.
 
-A guess can be wrong, so it has to be asked for, and to be visible.
+A guess can be wrong, so it has to be visible. The operator ruled on 2027-01-01 that
+inference is the default and not a flag: `--infer`, which
+`models-dump-reads-join-tables-and-polymorphic-pairs` added, is removed.
 
 ## Acceptance criteria
 
-- [ ] `--infer`, which `models-dump-reads-join-tables-and-polymorphic-pairs` adds, also
-      writes a `belongsTo` and its inverse for each `x_id` column with no foreign key
-      whose name gives an existing table by Rails' convention.
-- [ ] The column type has to match the type of that table's primary key.
+- [ ] `ar models:dump` also writes a `belongsTo` and its inverse for each `x_id` column
+      with no foreign key whose name gives an existing table by Rails' convention.
+- [ ] The column type has to match the type of that table's primary key. The same holds
+      for the columns of an inferred join table.
 - [ ] An `x_id` that is part of a polymorphic pair is not inferred from, even when its
       name gives a table: `comments.subject_id` with a `subjects` table gives only the
       polymorphic `belongsTo`. Neither is a column of an inferred join table.
-- [ ] Each inferred line is marked as in that story. Without the flag the output does not
-      change, apart from the count below.
-- [ ] Without the flag, the command prints how many columns it would infer from.
+- [ ] Each inferred line is marked as in that story, and the header counts them apart
+      from the associations of foreign keys.
+- [ ] The `--infer` flag is gone. The polymorphic pairs and join tables it gated are
+      written by default.
 - [ ] `x_id` columns that name no table are never guessed.
