@@ -43,4 +43,4 @@ One caller works around it. trails#11713 ported Minitest's `sanitize_exception` 
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-It still raises.
+`Marshal.dump(new TypeError("x"))` raises "no \_dump_data is defined for class TypeError".

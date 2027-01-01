@@ -49,4 +49,4 @@ optional parameters left un-defaulted, and `Date.civil` forwards its arguments t
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`civil(2020, nil)` and `jd(nil)` still use the default, where Ruby raises.
+`Date.civil(2020, undefined)` answers 2020-01-01, and `Date.jd(undefined)` answers -4712-01-01. An explicit `undefined` is how trails passes Ruby's nil here. Ruby raises "invalid month (not numeric)" and "invalid jd (not numeric)". The DateTime allocators were read, not run.

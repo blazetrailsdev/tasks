@@ -147,11 +147,14 @@ An app can reach, type and load what it needs.
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves the 33 rows.
 2. **Activate:** `tasks rfc-status <rfc> active`.
 3. **Mark stories ready,** one cluster at a time: `tasks status-set <id> ready --from draft`.
-4. **Order of work.** Past the dependencies this is a preference. Start with these, which save or answer wrong data without an error:
-   1. `increment-on-a-decimal-column-saves-a-wrong-number`
-   2. `marshal-loaded-relation-loses-values-when-spawned`
-   3. `active-record-methods-take-a-ruby-compat-hash`
-   4. `insert-all-and-update-all-await-an-async-coder`
+4. **Phase 1**, the stories that save or answer wrong data without an error:
+   - `increment-on-a-decimal-column-saves-a-wrong-number`
+   - `marshal-loaded-relation-loses-values-when-spawned`
+   - `active-record-methods-take-a-ruby-compat-hash`
+   - `insert-all-and-update-all-await-an-async-coder`
+5. **Phase 2**, the other 29 stories under "Design", in any order.
+
+The phases are a preference. Only `deps` holds a story back.
 
 ### Stories left behind that can be closed
 

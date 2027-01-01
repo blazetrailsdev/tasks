@@ -41,4 +41,4 @@ It reaches users through error messages that interpolate a Hash: a message that 
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-Symbol keys are still left out.
+Inspecting `{ a: 1, [Symbol.for("b")]: 2 }` answers `{"a"=>1}`. Ruby prints `{"a"=>1, :b=>2}`.

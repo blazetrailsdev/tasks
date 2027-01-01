@@ -31,4 +31,4 @@ The ruby-compat `Time` dump landed with `marshal-userdef-and-time-dump`. `marsha
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-All three still raise.
+A `Temporal.Instant` and a JS `Date` both raise "no \_dump_data is defined for class Time". The `ZonedDateTime` was not run.

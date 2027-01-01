@@ -5,7 +5,7 @@ updated: 2026-12-31
 rfc: "0000-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality
 packages: ["ruby-compat"]
-deps: []
+deps: ["range-has-no-eql-or-hash"]
 deps-rfc: []
 est-loc: 60
 priority: null
@@ -48,4 +48,4 @@ equal `Types::Group`s holds one member here and two in Ruby (trails#12130).
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-trails and Ruby still differ on this case.
+Two objects that have `equals` and no `hash`, and are not equal, still get the same `rbHash`. `range-has-no-eql-or-hash` gives `Range` its own `hash`, which the first criterion here needs, so that story comes first.

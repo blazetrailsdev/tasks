@@ -59,4 +59,4 @@ the vendored 3.1.5; pin it before comparing.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`_dump` of `0 + 1.5` starts `27:` in Ruby and `36:` in trails.
+`(BigDecimal("0") + BigDecimal("1.5"))._dump` is `27:0.15e1` in Ruby and `36:0.15e1` in trails.

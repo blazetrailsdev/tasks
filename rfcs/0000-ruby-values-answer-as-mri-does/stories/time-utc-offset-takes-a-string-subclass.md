@@ -37,4 +37,4 @@ Found in the review of trails#12064. The fault predates that PR.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-It still raises.
+Ruby answers `1970-01-01 01:00:00 +0100`. trails raises "can't convert ActiveSupport::SafeBuffer into an exact number".

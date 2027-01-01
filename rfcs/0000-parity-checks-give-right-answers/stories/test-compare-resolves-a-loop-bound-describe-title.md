@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-`getSuiteTitle` in `packages/parity/lib/test-compare/extract-ts-core.ts:1149` does not resolve a `describe` title that is a bare loop variable, though `expandForOf` (`:775`) has bound its value. This shape loses its suite:
+`getSuiteTitle` in `packages/app-parity/lib/test-compare/extract-ts-core.ts:1149` does not resolve a `describe` title that is a bare loop variable, though `expandForOf` (`:775`) has bound its value. This shape loses its suite:
 
 ```ts
 for (const [name, protocol] of [["SentinelTest", 3], ["RESP2SentinelTest", 2]] as const) {

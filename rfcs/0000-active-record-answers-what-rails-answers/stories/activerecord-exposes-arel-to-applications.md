@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-Found on trailmap#99. `/search` needed `LENGTH(x) - LENGTH(REPLACE(x, needle, ''))`. In Rails an app has `Arel::Nodes::NamedFunction` from activerecord. In trails, `@blazetrails/arel` is a dependency of `@blazetrails/activerecord` (its package.json) but is neither re-exported by it nor resolvable from a pnpm application: `packages/activerecord/src/index.ts` exposes no Arel namespace. Only the node methods reachable from `arelTable.get(...)` work, such as `.lower()`.
+Found on trailmap#99. `/search` needed `LENGTH(x) - LENGTH(REPLACE(x, needle, ''))`. In Rails an app has `Arel::Nodes::NamedFunction` from activerecord. In trails, `@blazetrails/arel` is a dependency of `@blazetrails/activerecord` (its package.json) but is neither re-exported by it nor resolvable from a pnpm application: `packages/activerecord/lib/index.ts` exposes no Arel namespace. Only the node methods reachable from `arelTable.get(...)` work, such as `.lower()`.
 
 ## Acceptance criteria
 

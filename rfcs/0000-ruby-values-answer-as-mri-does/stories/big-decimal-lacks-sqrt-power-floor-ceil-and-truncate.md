@@ -33,4 +33,4 @@ closed-reason: null
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-All five are undefined in trails.
+`sqrt`, `power`, `floor`, `ceil` and `truncate` are all undefined on a `BigDecimal`.

@@ -79,6 +79,7 @@ The story files carry these dependencies in `deps`:
 - `big-decimal-zero-keeps-its-exponent-word` comes before `bigdecimal-exponent-past-2-53-prints-rounded`.
 - `kernel-integer-loses-digits-past-2-53-and-rejects-binary-strings` comes before `kernel-integer-negative-zero-is-integer-zero`.
 - `hash-delete-if-keep-if-reject-have-no-map-arm` comes before `hash-merge-drops-a-map-receivers-entries`.
+- `range-has-no-eql-or-hash` comes before `rb-hash-hashes-an-object-without-a-ruby-hash-by-identity`.
 - `marshal-dump-temporal-instant-zoned-date-time-and-js-date` comes before `marshal-cannot-dump-a-plain-date-time-or-time-seat`.
 - `io-read-keeps-invalid-utf8-bytes` comes before `ruby-compat-decoders-strip-a-byte-order-mark`.
 
@@ -157,11 +158,25 @@ Two faults that reach an app's security and its shutdown.
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves the 33 rows.
 2. **Activate:** `tasks rfc-status <rfc> active`.
 3. **Mark stories ready,** one cluster at a time: `tasks status-set <id> ready --from draft`.
-4. **Order of work.** Past the dependencies this is a preference. Start with these, which lose data or let a bad header through:
-   1. `net-http-response-header-writes-go-through-set-field`
-   2. `io-read-keeps-invalid-utf8-bytes`
-   3. `big-decimal-rounds-an-integer-to-the-precision-argument`
-   4. `hash-delete-if-keep-if-reject-have-no-map-arm`
+4. **Phase 1**, the stories that lose data or let a bad header through:
+   - `net-http-response-header-writes-go-through-set-field`
+   - `io-read-keeps-invalid-utf8-bytes`
+   - `big-decimal-rounds-an-integer-to-the-precision-argument`
+   - `hash-delete-if-keep-if-reject-have-no-map-arm`
+5. **Phase 2**, the stories that others wait for:
+   - `big-decimal-zero-keeps-its-exponent-word`
+   - `kernel-integer-loses-digits-past-2-53-and-rejects-binary-strings`
+   - `range-has-no-eql-or-hash`
+   - `marshal-dump-temporal-instant-zoned-date-time-and-js-date`
+6. **Phase 3**, the other 19 stories under "Design", in any order. The 6 that wait for another story follow it:
+   - `bigdecimal-exponent-past-2-53-prints-rounded`
+   - `kernel-integer-negative-zero-is-integer-zero`
+   - `hash-merge-drops-a-map-receivers-entries`
+   - `rb-hash-hashes-an-object-without-a-ruby-hash-by-identity`
+   - `marshal-cannot-dump-a-plain-date-time-or-time-seat`
+   - `ruby-compat-decoders-strip-a-byte-order-mark`
+
+The phases are a preference. Only `deps` holds a story back.
 
 ### Stories left behind that can be closed
 

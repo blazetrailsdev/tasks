@@ -136,7 +136,7 @@ writebook, and moves its floors only where the count of items changed.
   criterion in this PR.
 - **The type of `opclass`:** a dumped trigram index loads and does not type-check, because
   `AddIndexOptions.opclass` takes only a record.
-  `migration-option-types-accept-what-rails-accepts` (RFC 0296) owns it.
+  `migration-option-types-accept-what-rails-accepts` (RFC "Active Record answers what Rails answers") owns it.
 - **`init` and `structure.sql`:** `init-keeps-the-schema-level-for-structure-sql` replaces
   a story that RFC 0263 closed as `FALSIFIED`. The story says what changed.
 
@@ -224,7 +224,7 @@ writebook, and moves its floors only where the count of items changed.
   for four times the code.
 - `ar db:schema:dump` on a database with infinite defaults writes a file that type-checks
   and loads. With a trigram index too, it type-checks once
-  `migration-option-types-accept-what-rails-accepts` (RFC 0296) ships.
+  `migration-option-types-accept-what-rails-accepts` (RFC "Active Record answers what Rails answers") ships.
 - `ar models:dump` of the cluster's own test schema, a `db/schema.ts` that
   `models-dump-reads-join-tables-and-polymorphic-pairs` completes, gives exactly the
   associations written down beside it, in camelCase. The app fixture is not used for this.

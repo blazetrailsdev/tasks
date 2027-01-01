@@ -29,4 +29,4 @@ closed-reason: null
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-It still answers `undefined`.
+`new Hash().default()` answers `undefined`. `Hash.new.default` is nil in Ruby.

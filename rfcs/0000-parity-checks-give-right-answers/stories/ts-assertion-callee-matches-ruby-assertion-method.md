@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-The Ruby test extractor's `assertion_method?` (`packages/parity/lib/test-compare/extract-ruby-tests.rb:143-147`) counts only a bare `expect` (plus `expects`, `expect_any_instance_of`), so a same-file helper like `expect_invalid_host` (`vendor/omniauth/v2.4.2/spec/omniauth/strategy/hosts_spec.rb`) is folded as a `def`. Its TS twin `isAssertionCallee` (`packages/parity/lib/test-compare/extract-ts-core.ts:38-41`) matches `/^expect[A-Z]/`, so the ported `expectInvalidHost` counts as one assertion and is never folded. trails#11582 worked around it with a `NON_ASSERTION_TRAILS_HELPERS` entry.
+The Ruby test extractor's `assertion_method?` (`packages/parity/lib/test-compare/extract-ruby-tests.rb:143-147`) counts only a bare `expect` (plus `expects`, `expect_any_instance_of`), so a same-file helper like `expect_invalid_host` (`vendor/omniauth/v2.4.2/spec/omniauth/strategy/hosts_spec.rb`) is folded as a `def`. Its TS twin `isAssertionCallee` (`packages/app-parity/lib/test-compare/extract-ts-core.ts:38-41`) matches `/^expect[A-Z]/`, so the ported `expectInvalidHost` counts as one assertion and is never folded. trails#11582 worked around it with a `NON_ASSERTION_TRAILS_HELPERS` entry.
 
 Measured on trails#11582: aligning the TS predicate with Ruby moved the repo totals from 7/7 to 2/12 count/kind mismatches; the new kind rows are builder `test_eventbuilder.rb` (`def expect` vs TS `expectEvent`) and one in msgpack.
 

@@ -47,4 +47,4 @@ owns them, now that `marshal-userdef-and-time-dump` has landed. A probe on trail
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-It still raises. This story extends the same dispatch as `marshal-dump-temporal-instant-zoned-date-time-and-js-date`, so it comes after it.
+A `Temporal.PlainDateTime` raises "no \_dump_data is defined for class DateTime". This story extends the same dispatch as `marshal-dump-temporal-instant-zoned-date-time-and-js-date`, so it comes after it.

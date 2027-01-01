@@ -18,9 +18,9 @@ closed-reason: null
 
 ## Context
 
-Ruby's `IO#read` under a UTF-8 external encoding keeps every byte. An invalid byte stays in the String as that byte (`io_enc_str`, `vendor/ruby/v3.3.11/io.c:3123`). ruby-compat carries such a byte as the lone surrogate `U+DC80`..`U+DCFF` (`packages/ruby-compat/src/string/bytes.ts`, MRI `string.c:6845`), and `bytes()` and `b()` read it back.
+Ruby's `IO#read` under a UTF-8 external encoding keeps every byte. An invalid byte stays in the String as that byte (`io_enc_str`, `vendor/ruby/v3.3.11/io.c:3123`). ruby-compat carries such a byte as the lone surrogate `U+DC80`..`U+DCFF` (`packages/ruby-compat/lib/string/bytes.ts`, MRI `string.c:6845`), and `bytes()` and `b()` read it back.
 
-`File#read` in text mode (`packages/ruby-compat/src/file.ts`, `io.ts`) decodes invalid bytes to U+FFFD instead. Found while testing trails#9177: `new Pathname(path).open(block((f) => f.read()))` on the bytes FF D8 FF answered `"���"`, where Ruby's `"\xFF\xD8\xFF"` keeps the bytes and answers them through `.b`.
+`File#read` in text mode (`packages/ruby-compat/lib/file.ts`, `io.ts`) decodes invalid bytes to U+FFFD instead. Found while testing trails#9177: `new Pathname(path).open(block((f) => f.read()))` on the bytes FF D8 FF answered `"���"`, where Ruby's `"\xFF\xD8\xFF"` keeps the bytes and answers them through `.b`.
 
 ## Acceptance criteria
 

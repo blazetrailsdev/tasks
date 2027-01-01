@@ -18,7 +18,7 @@ closed-reason: null
 
 ## Context
 
-A grouped calculation's type knows neither its keys nor, for a column of a joined table, that it is a hash. In `packages/activerecord/src/relation.ts` as installed in 0.1.0-alpha0.19 (`dist/relation.d.ts:466-467`, and `minimum` alike):
+A grouped calculation's type knows neither its keys nor, for a column of a joined table, that it is a hash. In `packages/activerecord/lib/relation.ts` as installed in 0.1.0-alpha0.19 (`dist/relation.d.ts:466-467`, and `minimum` alike):
 
 - `maximum<K extends keyof T & string>(columnName: K)` answers `Hash<unknown, T[K]>` when grouped, so the group keys are `unknown`.
 - `maximum(columnName: string | ArelNode)` answers `Promise<unknown>` even on a grouped relation.
@@ -35,4 +35,4 @@ trailmap has to cast. `app/controllers/packages-controller.ts`, `firstMerged`, d
 
 Against trails `00ffb1e3a4`. Read in the code, not run. Where this note and the text above disagree, this note is current.
 
-Not compiled again on this date.
+The story quotes an older release. The types were not compiled again on this date, so start by compiling its example against `main`.

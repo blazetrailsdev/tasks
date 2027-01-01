@@ -20,7 +20,7 @@ closed-reason: null
 
 `PendingMigrationError` (Rails: `ActiveRecord::PendingMigrationError`,
 `vendor/rails/v8.0.2/activerecord/lib/active_record/migration.rb:147`) is
-defined in `packages/activerecord/src/migration.ts`, but the package root
+defined in `packages/activerecord/lib/migration.ts`, but the package root
 `packages/activerecord/lib/index.ts` re-exports only some of the migration
 errors at `:245` (`UnknownMigrationVersionError`, `ProtectedEnvironmentError`,
 …). `@blazetrails/activerecord`'s `exports` map has only `"."`, so a consumer

@@ -46,4 +46,4 @@ Neighbours, not duplicates: `time-holds-an-epoch-past-temporals-range` is `Tempo
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-Ruby answers the time; trails raises.
+`Time.utc(294276, 12, 31).year` is 294276 in Ruby. trails raises a native `RangeError` about `NaN`.

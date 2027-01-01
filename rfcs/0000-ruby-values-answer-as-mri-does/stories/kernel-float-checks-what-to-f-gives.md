@@ -37,4 +37,4 @@ and `Float(O.new, exception: false)` is nil.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-Ruby raises `TypeError`; trails answers the String.
+For an object whose `to_f` gives `"s"`, Ruby raises `TypeError` ("to_f gives String"). trails answers `"s"`.

@@ -41,4 +41,4 @@ The null-prototype arm is then the same code and can fold into it.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`hashAref` still answers `undefined` for a stored `undefined`.
+`hashAref({ a: undefined }, "a")` answers `undefined`.

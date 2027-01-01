@@ -167,7 +167,7 @@ The pilot measures this again with the final types.
 - **Hashes under other names:** 910 more open parameters are called `env`, `attributes`, `params`, `payload` and so on. Most are data.
 - **Options given as positional `unknown`:** `label(name, contentOrOptions)` and `contentTag(name, contentOrOptionsWithBlock)` need overloads, which is a different change. The stories type only the parameters named in them.
 - **Column names in `where` and `order`:** already done, by `order-where-hash-keys-unchecked-against-columns` in RFC 0472.
-- **Migration options that are too narrow:** open, as `migration-option-types-accept-what-rails-accepts` in RFC 0296.
+- **Migration options that are too narrow:** open, as `migration-option-types-accept-what-rails-accepts` in the RFC "Active Record answers what Rails answers".
 - **Session options:** open, as `type-request-session-options-as-session-options` in RFC 0291.
 - **How a `data` hash spells its keys:** already settled. `data: { sortMenu: true }` renders `data-sort-menu`; see `tag-helper-data-camelcase-key-emits-camel-attribute` in RFC 0293, closed as fixed.
 - **Key spelling and Symbols:** settled by RFCs 0149 and 0466. RFC 0261 types what `render json:` returns, which is a different hash.

@@ -50,4 +50,4 @@ weak map key`, where MRI 3.3.11 dumps `Marshal.dump({"constructor"=>1})` as
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-It still raises.
+`Marshal.dump({ constructor: 1 })` raises "Invalid value used as weak map key".

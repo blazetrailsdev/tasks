@@ -48,4 +48,4 @@ Converged shape: `class SystemExit extends Exception`. Found in trails#12092.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-`SystemExit` still extends `Error`, so code that catches a `StandardError` catches it too.
+`new SystemExit(1) instanceof Exception` is false, and so is `instanceof StandardError`. The ported form of a bare `rescue` rethrows only an `Exception` that is not a `StandardError`, so it still swallows the exit.

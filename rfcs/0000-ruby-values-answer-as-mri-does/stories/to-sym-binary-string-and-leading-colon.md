@@ -43,4 +43,4 @@ A String that is data gets the data-position spelling, `Symbol.for(name)` (RFC 0
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-trails treats `"Any"` and `":Any"` as one Symbol, and raises for bytes.
+`toSym("Any")` and `toSym(":Any")` are one value. `toSym` of the bytes raises `NoMethodError`, where Ruby answers `:Any`.

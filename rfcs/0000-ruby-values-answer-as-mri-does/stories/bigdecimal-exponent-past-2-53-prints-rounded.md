@@ -37,4 +37,4 @@ Found by the msgpack fuzzer work in trails#12064.
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-Ruby prints an exponent that ends in `6201`; trails prints it rounded, ending in `6100`. This story edits the same exponent code as `big-decimal-zero-keeps-its-exponent-word`, so it comes after it.
+`BigDecimal("1e1024819115206086200")` prints `0.1e1024819115206086201` in Ruby and `0.1e1024819115206086100` in trails. This story edits the same exponent code as `big-decimal-zero-keeps-its-exponent-word`, so it comes after it.

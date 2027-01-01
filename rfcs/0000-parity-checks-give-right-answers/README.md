@@ -34,6 +34,7 @@ related-rfcs:
   - "0126-fidelity-tooling-continuation"
   - "0332-parity"
   - "0394-rails-app-migration-parity"
+  - "0423-parity-one-stack"
 priority: 5
 ---
 
@@ -72,7 +73,7 @@ The estimates add up to 3,500 LOC.
 
 ### Where the stories come from
 
-All 33 were moved here, in the PR that adds this RFC, from 0332-parity (33).
+All 33 were moved here, in the PR that adds this RFC, from 0332-parity (33). RFC 0423, "Parity: one stack, verdicts you can trust", was the last RFC for this tooling. It is closed, and the stories it left open are in 0332-parity.
 
 ## Design
 
@@ -165,11 +166,21 @@ Lint and the gates work in a local checkout, and do not pass or edit what they d
 1. **Merge.** The finalizer assigns the number, and `tasks ingest` moves the 33 rows.
 2. **Activate:** `tasks rfc-status <rfc> active`.
 3. **Mark stories ready,** one cluster at a time: `tasks status-set <id> ready --from draft`.
-4. **Order of work.** Past the dependencies this is a preference. Start with these, which affect every contributor or let faults through:
-   1. `bare-raise-scan-throws-on-raise-inside-class-level-block`
-   2. `no-freeform-comments-drops-second-tag-of-one-line-jsdoc`
-   3. `promise-gate-fails-on-an-unparsed-file`
-   4. `call-gate-misses-dropped-transform-keys-bang`
+4. **Phase 1**, the stories that affect every contributor or let faults through:
+   - `bare-raise-scan-throws-on-raise-inside-class-level-block`
+   - `no-freeform-comments-drops-second-tag-of-one-line-jsdoc`
+   - `promise-gate-fails-on-an-unparsed-file`
+   - `call-gate-misses-dropped-transform-keys-bang`
+5. **Phase 2**, the stories that others wait for:
+   - `test-compare-expand-same-file-registering-functions`
+   - `casecmp-is-receiver-first-in-call-args`
+6. **Phase 3**, the other 23 stories under "Design", in any order. The 4 that wait for another story follow it:
+   - `errinfo-exemption-is-keyed-by-package-not-class-path`
+   - `test-compare-matches-loop-interpolated-describe-titles`
+   - `call-args-align-chained-string-b-receiver`
+   - `no-freeform-comments-keeps-a-receipts-continuation-lines`
+
+The phases are a preference. Only `deps` holds a story back.
 
 ### Stories left behind that can be closed
 

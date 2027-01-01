@@ -51,4 +51,4 @@ module that both classes include (docs/porting/modules.md, "Module mixins").
 
 Against trails `00ffb1e3a4`. Reproduced by running it. Where this note and the text above disagree, this note is current.
 
-trails still accepts a value that holds CR LF.
+`response.set("x", "a\r\nb")` stores the value. Ruby raises "header field value cannot include CR/LF".
