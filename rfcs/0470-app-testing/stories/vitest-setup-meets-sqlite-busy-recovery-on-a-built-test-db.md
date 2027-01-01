@@ -5,7 +5,8 @@ updated: 2026-12-31
 rfc: "0470-app-testing"
 cluster: null
 packages: []
-deps: []
+deps:
+  - bump-trailmap-to-the-release-with-trails-12023
 deps-rfc: []
 est-loc: null
 priority: null
