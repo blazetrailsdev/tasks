@@ -1,7 +1,7 @@
 ---
 rfc: "0492-parity-checks-give-right-answers"
 title: "Parity checks give right answers"
-status: draft
+status: active
 created: 2027-01-01
 updated: 2027-01-01
 owner: "@deanmarano"
