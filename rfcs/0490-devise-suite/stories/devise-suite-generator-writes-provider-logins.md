@@ -2,7 +2,7 @@
 title: "devise-suite: the generator writes a table of provider logins and its callback"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: setup
 packages: ["devise-suite"]
 deps: ["devise-suite-install-generator", "devise-gallery-everything-identities"]

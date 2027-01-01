@@ -1,5 +1,5 @@
 ---
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 title: "@blazetrails/devise-suite: a boot check, a second-factor guard and a generator for apps that combine Devise plugins"
 status: draft
 created: 2027-01-01
@@ -21,9 +21,7 @@ related-rfcs:
   - "0387-devise-invitable-gem-port"
 ---
 
-<!-- Unnumbered until merge: scripts/finalize-rfc.mjs swaps 0000 for the number. -->
-
-# RFC — A package for combining Devise plugins safely
+# RFC 0490 — A package for combining Devise plugins safely
 
 ## Summary
 

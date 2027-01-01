@@ -2,7 +2,7 @@
 title: "devise-suite: a security review of the guard and the generated code before it is published"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: setup
 packages: ["devise-suite"]
 deps:

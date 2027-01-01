@@ -2,7 +2,7 @@
 title: "devise-gallery: the everything account uses devise-suite"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: setup
 packages: ["devise-suite", "website"]
 deps: ["devise-suite-security-review", "devise-suite-generator-writes-provider-logins"]

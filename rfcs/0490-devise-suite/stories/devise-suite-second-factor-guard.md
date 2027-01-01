@@ -2,7 +2,7 @@
 title: "devise-suite: refuse a sign-in that skipped the second factor"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: guard
 packages: ["devise-suite"]
 deps: ["devise-suite-package-and-boot-check"]

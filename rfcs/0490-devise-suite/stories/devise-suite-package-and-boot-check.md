@@ -2,7 +2,7 @@
 title: "devise-suite: the package, and a boot check for unsafe module combinations"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: check
 packages: ["devise-suite"]
 deps: ["devise-gallery-everything-account"]

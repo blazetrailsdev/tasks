@@ -2,7 +2,7 @@
 title: "devise-suite: generate the model, config and sign-in page"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: setup
 packages: ["devise-suite"]
 deps: ["devise-suite-guard-asks-for-the-second-factor", "devise-gallery-everything-sign-in"]

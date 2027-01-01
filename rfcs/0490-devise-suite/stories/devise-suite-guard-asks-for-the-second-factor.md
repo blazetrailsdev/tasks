@@ -2,7 +2,7 @@
 title: "devise-suite: the guard asks for the second factor instead of refusing"
 status: draft
 updated: 2027-01-01
-rfc: "0000-devise-suite"
+rfc: "0490-devise-suite"
 cluster: guard
 packages: ["devise-suite"]
 deps: ["devise-suite-second-factor-guard", "devise-gallery-everything-second-step"]
