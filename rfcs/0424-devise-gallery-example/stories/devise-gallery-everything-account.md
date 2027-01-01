@@ -5,7 +5,11 @@ updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []
-deps: []
+deps:
+  - two-factor-strategies-run-the-security-key-step
+  - devise-password-readers-on-the-model-class
+  - devise-gallery-passkeys
+  - devise-gallery-security-keys
 deps-rfc: []
 est-loc: 600
 priority: null
