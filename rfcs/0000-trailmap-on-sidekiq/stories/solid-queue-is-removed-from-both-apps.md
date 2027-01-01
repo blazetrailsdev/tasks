@@ -30,6 +30,7 @@ The held commit `d9ca015f` removes most of it: `bin/jobs`, `config/queue.yml`, `
 - [ ] The default adapter is `sidekiq` in both apps, and the per-class settings are gone. Previews use the `test` adapter. Development and tests are unchanged.
 - [ ] Every production process refuses to start without `REDIS_URL`, except in a preview. The image build, which has none, still passes.
 - [ ] No Solid Queue dependency, process, configuration, schema, database entry, fixture or health check is left in either app. `git grep -i 'solid.queue'` finds only history in documents.
+- [ ] The stop timeout check in `scripts/deploy.sh` reads only `config/sidekiq.yml`. It fails when it cannot find a timeout, and does not pass silently.
 - [ ] `rails/DEVIATIONS.md` describes the queue as it now is.
 - [ ] `docs/deploy.md` gives the cutover, the rollback, and the removal of the `/app/storage` mount and its file after a week. Going back after that means adding the mount again.
 - [ ] `worker` is at scale 0 before the deploy, and the old queue database has no unfinished job.

@@ -27,7 +27,7 @@ Phase 2 removes Solid Queue, so it waits for the eight conditions in the RFC, "T
 - [ ] A document gives the 14 days, the number for each condition, and the command or page it came from.
 - [ ] Every check that ran twice, late or not at all is listed with its cause.
 - [ ] The drills are described so that someone else can repeat them, with the time of each.
-- [ ] A miss of condition 1, 3, 4 or 6 has restarted the 14 days after its fix.
+- [ ] Every miss is listed with what was done about it, following the RFC's table for that condition.
 - [ ] The operator has recorded in the RFC's changelog that phase 2 may start.
 
 ## Definition of done

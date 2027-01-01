@@ -38,9 +38,11 @@ Reuse the `aroundPerform` hooks and `isQueued` from `d9ca015f`, with the new loc
 ## Acceptance criteria
 
 - [ ] `dokku ps:report trailmap --ps-computed-stop-timeout-seconds` answers 150 before the deploy, and `config/sidekiq.yml` sets the timeout to 120.
+- [ ] The check that `deploy-checks-dokku-stop-timeout` adds to `scripts/deploy.sh` compares dokku's limit with the larger of Solid Queue's `shutdownTimeout` and the timeout in `config/sidekiq.yml`. A test covers each being the larger.
 - [ ] Both jobs use Sidekiq and the lock. One deploy moves both entries from Solid Queue's schedule to Sidekiq's, and no image has an entry in both.
-- [ ] A different `stats_sync` that finds the lock held is dropped, and a different `tasks_sync` runs after it. A job pushed back by a deploy is never dropped.
+- [ ] A different `stats_sync` that finds the lock held is dropped, and a different `tasks_sync` runs after it. A job pushed back by a deploy is never dropped because of its own earlier execution. If a different `stats_sync` takes the lock before it does, it is dropped, because that run syncs the same data. A pushed-back `tasks_sync` is never dropped for another job: it runs, or fails with `JobLock::Stuck`.
 - [ ] `isQueued` is true for a queued or scheduled sync and false for a running one.
+- [ ] `JobLock::Stuck` fails the job: `StatsSyncJob` mails it once and `TasksSyncJob` reports it to Bugsink.
 - [ ] A failed `TasksSyncJob` reaches Bugsink once and sends no mail. A `StatsSyncJob` that fails for good mails once.
 - [ ] A sync never blocks Node for 30 seconds. The PR measures the longest block in a real run of each.
 - [ ] The runbook says to deploy between :25 and :55 with no sync running, and how to go back.

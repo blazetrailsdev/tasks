@@ -33,7 +33,8 @@ Nothing from Sidekiq Pro or Enterprise may be read or cited: no source, and no c
 - [ ] The schedule enqueues each entry once when two workers run at once, skips a run that fell due with no worker, and stops when its worker is told to stop.
 - [ ] The lock's value is the job's id and a token for one execution. Only that execution can renew or release it.
 - [ ] It lasts two minutes and is renewed every 30 seconds while the job runs.
-- [ ] A caller learns whether the lock is held by another job or by an earlier execution of the same job. For the second it can wait in place, for at most the lock's life.
+- [ ] A caller learns whether the lock is held by another job or by an earlier execution of the same job. For the second it waits in place, asking every second.
 - [ ] A test with two real worker processes stops one past its timeout while its job ignores the stop. The job runs again in the other worker, the two runs never hold the lock together, and the first run's end does not free the second's lock.
+- [ ] Each end of that wait has a test: the lock becomes free and the waiter runs; a different job takes it first and the caller is told so; five minutes pass with the earlier execution still renewing, and `JobLock::Stuck` is raised. The last test shortens the limit.
 - [ ] A worker killed with SIGKILL frees the lock within two minutes.
 - [ ] `config/recurring.yml` is still read by Solid Queue only. No job uses either part yet.

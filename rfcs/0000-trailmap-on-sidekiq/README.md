@@ -106,7 +106,7 @@ The cost is that extra step, in every place that installs:
 | Image, in CI and on dokku       | `RUN --mount=type=secret` in the `build` stage (`Dockerfile:20-21`). The token is never a build argument, an `ENV` or a file under `/app`, because the last stage copies all of `/app`.               |
 | dokku build                     | `docker-options:add trailmap build "--secret id=sidekiq_token,src=<file>"`, where the file is on the host and readable only by dokku. The default deploy pulls the image CI built and needs no token. |
 | Preview apps                    | `preview.sh` adds the same option, but only when the PR's branch is in trailmap itself.                                                                                                               |
-| Checkouts and agents' worktrees | `start-worktree.sh` runs the script before `pnpm install`. It uses `gh`'s own login when the variable is unset.                                                                                       |
+| Checkouts and agents' worktrees | `start-worktree.sh` and `bin/setup` run the script before `pnpm install`, and the README's manual steps name it. It uses `gh`'s own login when the variable is unset.                                 |
 | Twin                            | Nothing. The gem comes from RubyGems.                                                                                                                                                                 |
 
 **Token.** A fine-grained token that can read the contents of `blazetrailsdev/sidekiq` and nothing else. It expires, so `docs/deploy.md` gives its expiry date and the two places it is kept: the Actions secret and the host file.
@@ -119,7 +119,7 @@ The cost is that extra step, in every place that installs:
 
 ### Which version comes first
 
-1. trailmap moves to alpha0.22 or later in its own PR: `bump-trailmap-to-the-release-with-trails-12023` (RFC 0136). alpha0.22 contains trails#12023. The bump also turns the `it.fails` at `test/requests/sign-in.test.ts:136` into `it`.
+1. trailmap moves to alpha0.22 or later in its own PR: `bump-trailmap-to-the-release-with-trails-12023` (RFC 0136). This PR raises that story's target from the first release with trails#12023, which is alpha0.21, because sidekiq needs alpha0.22. The bump also turns the `it.fails` at `test/requests/sign-in.test.ts:136` into `it`.
 2. The package is installed, with no job using it.
 3. The twin gets Rack 3.2.8, which is the version trails ports, and the sidekiq gem. Moving it to Rails 8.1 (`rails-twin-moves-to-rails-8-1`) is not needed first.
 
@@ -160,7 +160,8 @@ Each app has one queue, and its worker reads only that one: `trailmap` and `trai
 
 **Native classes: one death handler in each app.** Sidekiq calls it once, after the last retry (`lib/sidekiq/job-retry.ts:249`). It sends the same `OpsMailer` mail as `ApplicationJob`.
 
-- It skips a job with `wrapped` set. Those are Active Job's, and `after_discard` has already mailed.
+- It skips a job with `wrapped` set when that class exists in the app. Those are Active Job's, and `after_discard` has already run.
+- It mails a job with `wrapped` set when the class does not exist. Active Job looks the class up before it runs the job, so `after_discard` never fires. This is what happens to a job sent to the wrong app, or queued before its class was renamed. The test is whether the class resolves, because the error differs: `UnknownJobClassError` in trails and `NameError` on the twin's Rails 8.0.2.
 - It is registered for the worker only, so killing a job by hand in the Web UI sends no mail.
 - The number of runs is `retry_count + 1`.
 - A failed mail is logged and does not hide the job's own error.
@@ -197,6 +198,7 @@ It is mounted at `/sidekiq` in both apps.
 
 - **Who may open it:** the same person `viewerOf` recognises (`app/controllers/concerns/viewer.ts`), checked by a route constraint. trails awaits an async constraint. Everyone else gets 404. This matters because the loopback listener and the `fleet` network reach the app without Authelia, and the UI can delete jobs.
 - **What it does not stop:** a program on the host can forge `Remote-User` when OpenID Connect is not configured. That is the existing rule for trailmap, and such a program could write to Redis directly.
+- **Another person's session:** with OpenID Connect on, `Viewer` ends a session that belongs to someone other than the person Authelia let through. It does that in a `before_action`, which a route constraint never runs. So the constraint itself refuses a session unless its login matches `Remote-User`, and a missing `Remote-User` counts as no match. It does not sign the person out. The next ordinary page does.
 - **CSRF:** the UI accepts a write only with `Sec-Fetch-Site: same-origin` (`lib/sidekiq/web.ts:141`). Browsers send that header over HTTPS or to localhost, and nginx passes it on. Over plain HTTP to another address, the buttons answer 403.
 - **Session:** it stores its notices in the app's own session, under `skq_flash`. It needs no second cookie.
 - **Assets:** the UI serves its own under `/sidekiq/stylesheets`, `/images` and `/javascripts`. Vite, propshaft and `public/` are not involved, and it sets its own content security policy.
@@ -227,7 +229,15 @@ Each check is a row in the hub database, which both apps share: who enqueued it,
 7. Each worker's memory on day 14 is at most 20% above day 2.
 8. No open bug in trails, sidekiq or trailmap came from the phase 1 jobs.
 
-A miss of 1, 3, 4 or 6 restarts the 14 days after the fix.
+What a miss means:
+
+| Condition  | If it is missed                                                                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1, 3, 4, 6 | A job was lost, misrouted, repeated or not reported. Fix it and start the 14 days again.                                                           |
+| 2          | Find the cause and continue. The gate passes on the first 14 days in a row that meet it.                                                           |
+| 5          | Fix it and repeat the restart. The 14 days continue, unless a check was lost, which is a miss of 1.                                                |
+| 7          | Find the cause. If it is a leak, fix it and start again. If not, run 7 more days. Day 21 must be at most 5% above day 14, or the operator decides. |
+| 8          | Fix and deploy it, then run at least 3 more days. If the bug lost, misrouted or repeated a job, start again.                                       |
 
 ### Phase 2: the schedule and the lock
 
@@ -250,8 +260,14 @@ The replacement:
 
 - The value is the job's id plus a token for that one execution. Only the same execution can renew or release it.
 - It lasts two minutes and is renewed every 30 seconds while the job runs, so a dead worker frees it in two minutes instead of two hours.
-- A different job that finds `stats_sync` held is dropped, as now. A different `tasks_sync` is tried again after 15 seconds.
-- The same job that finds its own earlier execution holding the lock waits in place for it to end. It must not be dropped, or the deploy would cancel the sync. It must not be enqueued again either, because that raises `executions`, which `StatsSyncJob` uses to decide whether a retry is left (`app/jobs/stats-sync-job.ts:148`).
+- **Held by a different job:** a `stats_sync` is dropped, as now. A `tasks_sync` is tried again after 15 seconds.
+- **Held by an earlier execution of the same job:** it waits in place, asking every second. Dropping it would let the deploy cancel the sync. It must not be enqueued again either, because that raises `executions`, which `StatsSyncJob` uses to decide whether a retry is left (`app/jobs/stats-sync-job.ts:148`).
+
+The wait ends in one of three ways:
+
+1. **The lock is free.** The waiter takes it and runs.
+2. **A different job took it first.** The waiter now follows the ordinary rule. A `stats_sync` is dropped, which loses nothing: the other job started later and syncs the same data. A `tasks_sync` is tried again after 15 seconds, so an `ingest` is never lost to another mode.
+3. **Five minutes pass and the earlier execution still renews it.** The waiter raises `JobLock::Stuck`. dokku kills a stopped worker after 150 seconds, so this means that something is wrong. It is a failure like any other: `StatsSyncJob` mails it and `TasksSyncJob` reports it to Bugsink. The next hour's run tries again.
 
 A job that blocks Node for two minutes would lose its lock. Sidekiq already treats a worker that blocks for 60 seconds as dead, so the syncs must not do that.
 
@@ -304,6 +320,7 @@ The port's own test suite stays in trails. The third item is replaced before the
 4. Scale `sidekiq` to 1 in each app. Later, scale `worker` to 0.
 5. Install the hourly cron for the checks.
 6. Route this RFC to trailmap in ringo's `STORY_REPOS` after it merges. Without it, its stories go to trails.
+7. Spawn two stories by hand, because they are in backlog RFCs and never enter the ready queue. Spawn `sidekiq-releases-an-installable-tarball` as soon as this RFC is active, since all of phase 1 in trailmap waits for it. Spawn `solid-queue-runs-a-job-ruby-enqueued` when the gate passes at the latest, since the removal waits for it.
 
 **How to go back:**
 

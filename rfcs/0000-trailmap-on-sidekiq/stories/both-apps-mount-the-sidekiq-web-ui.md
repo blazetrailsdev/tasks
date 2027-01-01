@@ -25,6 +25,7 @@ See the RFC, "The Web UI". Line numbers are trailmap `7980bacc` and sidekiq `212
 - The UI can delete and retry jobs. Its README says to put your own authentication in front of it.
 - Authelia covers only the public hostname. The loopback server block (`nginx.conf.sigil`, last block) and the `fleet` network reach the app without it.
 - `viewerOf` names the signed-in person (`app/controllers/concerns/viewer.ts`, `rails/app/controllers/concerns/viewer.rb`). In the twin it is a private controller method, so a route constraint needs it moved.
+- With OpenID Connect on, both concerns end a session that belongs to someone other than `Remote-User`, in a `before_action` (`_endAnotherPersonsSession`, `end_another_persons_session`). A route constraint runs no callbacks, so without a check of its own the UI would accept the last person's session.
 - trails awaits an async constraint (`packages/actionpack/lib/action-dispatch/routing/mapper.ts:369-399` at alpha0.22).
 - `/:owner` (`config/routes.ts:287`) would match `/sidekiq`.
 - Writes need `Sec-Fetch-Site: same-origin` (`lib/sidekiq/web.ts:141`).
@@ -32,6 +33,7 @@ See the RFC, "The Web UI". Line numbers are trailmap `7980bacc` and sidekiq `212
 ## Acceptance criteria
 
 - [ ] `/sidekiq` shows the UI in both apps to a viewer. Anyone else gets 404, on the page and on its assets, including loopback and `fleet` requests without a viewer. Tests cover each case with OpenID Connect on and off.
+- [ ] With OpenID Connect on, a session whose login differs from `Remote-User` gets 404, and so does a session with no `Remote-User`. The comparison ignores case, as the concerns do. Both apps test both cases.
 - [ ] `sidekiq` is a reserved owner name in both apps.
 - [ ] A test deletes a job through the UI with `Sec-Fetch-Site: same-origin`, and gets 403 without the header.
 - [ ] The stylesheet and script are served from the built image in both apps.
