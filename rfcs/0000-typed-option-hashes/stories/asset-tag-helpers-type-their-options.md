@@ -32,6 +32,6 @@ From `vendor/rails/v8.1.4.1/actionview/lib/action_view/helpers/asset_tag_helper.
 ## Acceptance criteria
 
 - The five parameters have named types. `tagOptions` is open or closed as RFC question 1 settles it.
-- The trailing options of the five rest-argument helpers are typed too where a tuple type can express it: `[...sources: string[], options?: …]` is not valid TypeScript, so overloads are acceptable. If one cannot be typed without rejecting a valid call, the PR says so and leaves it.
+- The five rest-argument helpers offer their option names too. TypeScript does not allow an optional element after a rest element (TS1266, ran), so each needs two overloads: sources only, and sources followed by options. If one cannot be typed without rejecting a valid call, the PR says so and leaves it.
 - A new `packages/actionview/dx-tests/asset-options.test-d.ts` covers `imageTag` with a `srcset` hash, and `skipPipeline: "no"` rejected.
 - No run-time change.

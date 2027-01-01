@@ -26,7 +26,7 @@ These controller methods in `packages/actionpack/lib/action-controller/metal/` t
 | `expiresIn` (`conditional-get.ts:93`)                      | `public`, `must_revalidate`, `stale_while_revalidate`, `stale_if_error`, `immutable` | become cache directives    |
 | `protectFromForgery` (`request-forgery-protection.ts:326`) | `with`, `store`, `prepend`                                                           | go to `before_action`      |
 | `skipForgeryProtection` (same, `:350`)                     | `raise`                                                                              | go to `skip_before_action` |
-| `wrapParameters` (`params-wrapper.ts:196`)                 | `name`, `format`, `include`, `exclude`                                               | read its body first        |
+| `wrapParameters` (`params-wrapper.ts:196`)                 | `name`, `format`, `include`, `exclude`                                               | are dropped                |
 
 `assertRouting`, `assertGenerates` and `assertRecognizes` (`action-dispatch/testing/assertions/routing.ts`) take the route's own parameters, so their hashes are data.
 
@@ -34,7 +34,7 @@ These controller methods in `packages/actionpack/lib/action-controller/metal/` t
 
 - `head` and `expiresIn` name their keys and stay open. `expiresIn`'s durations accept what `seconds` accepts.
 - `protectFromForgery` and `skipForgeryProtection` reuse `CallbackOptions` (`abstract-controller/callbacks.ts:26`) and add their own keys. `with` and `store` take the types the method body casts to today, and those casts go.
-- `wrapParameters` names its keys, and its first argument has a type other than `unknown`.
+- `wrapParameters` names its four keys, open or closed as RFC question 1 settles it. Its first argument takes what Ruby's `case` tells apart: an options hash, `false`, a name, or a model class.
 - The routing assertions carry `@openOptions <parameter> PERMANENT`.
 - A new `packages/actionpack/dx-tests/option-hashes.test-d.ts` covers each method: a valid call, and a wrong value rejected.
 - No run-time change.
