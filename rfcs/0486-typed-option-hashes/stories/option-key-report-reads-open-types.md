@@ -1,6 +1,6 @@
 ---
 title: "The option-key report compares a type that names keys and allows others"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: gate
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T15:34:17Z"
+assignee: "complete-rfc-486-in-one-pr-a47e"
 blocked-by: null
 closed-reason: null
 ---

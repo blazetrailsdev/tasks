@@ -1,6 +1,6 @@
 ---
 title: "Dalli client methods name their request options"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: other-packages
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T15:34:17Z"
+assignee: "complete-rfc-486-in-one-pr-a47e"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-reads-a-typed-source-from-its-callers"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

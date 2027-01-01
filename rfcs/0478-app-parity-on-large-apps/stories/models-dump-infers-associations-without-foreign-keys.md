@@ -1,7 +1,7 @@
 ---
 title: "ar models:dump can infer associations from column names"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
 packages: [activerecord-cli]
@@ -9,9 +9,9 @@ deps: [models-dump-reads-join-tables-and-polymorphic-pairs]
 deps-rfc: []
 est-loc: 70
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12165
+claim: "2027-01-01T15:25:53Z"
+assignee: "models-dump-infers-associations-without-foreign-keys"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "finders-accept-strong-parameters-in-their-types"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "oauth2's default adapter honours ssl, proxy and openTimeout"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections

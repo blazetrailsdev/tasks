@@ -1,6 +1,6 @@
 ---
 title: "A package's count of option hashes that name no key cannot rise"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0486-typed-option-hashes"
 cluster: gate
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T15:34:17Z"
+assignee: "complete-rfc-486-in-one-pr-a47e"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc types the last scope defined"
-status: ready
-updated: 2026-12-31
+status: claimed
+updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
 packages: []
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T15:26:10Z"
+assignee: "trails-tsc-resolves-a-macros-class-through-its-import"
 blocked-by: null
 closed-reason: null
 ---

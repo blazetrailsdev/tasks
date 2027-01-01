@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: sign in with a passkey"
-status: ready
-updated: 2026-12-31
+status: in-progress
+updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise-webauthn", "webauthn", "website"]
@@ -15,9 +15,9 @@ deps:
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12166
+claim: "2027-01-01T15:21:33Z"
+assignee: "devise-gallery-passkeys"
 blocked-by: null
 closed-reason: null
 ---

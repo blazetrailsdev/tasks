@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-sees-a-value-a-readable-default-hides"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

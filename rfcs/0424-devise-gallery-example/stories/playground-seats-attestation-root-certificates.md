@@ -1,6 +1,6 @@
 ---
 title: "playground-seats-attestation-root-certificates"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "awaited assertions compare a relation nested in a container"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: 2
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T15:52:03Z"
+assignee: "case-equality-and-cmp-read-a-promise-as-true"
 blocked-by: null
 closed-reason: null
 ---

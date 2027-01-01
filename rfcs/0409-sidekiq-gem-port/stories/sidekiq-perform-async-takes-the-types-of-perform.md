@@ -1,6 +1,6 @@
 ---
 title: "performAsync and its relatives take the argument types of perform"
-status: ready
+status: in-progress
 updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -9,9 +9,9 @@ deps: ["sidekiq-type-tests-cover-the-public-api"]
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: sidekiq#25
+claim: "2027-01-01T15:24:48Z"
+assignee: "sidekiq-perform-async-takes-the-types-of-perform"
 blocked-by: null
 closed-reason: null
 ---
