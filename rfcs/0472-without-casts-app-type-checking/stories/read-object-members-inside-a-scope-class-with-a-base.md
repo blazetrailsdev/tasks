@@ -1,6 +1,6 @@
 ---
 title: "Read Object's members inside a scope class with a base"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T03:21:55Z"
+assignee: "an-app-declares-the-types-of-its-own-config-settings"
 blocked-by: null
 closed-reason: null
 ---

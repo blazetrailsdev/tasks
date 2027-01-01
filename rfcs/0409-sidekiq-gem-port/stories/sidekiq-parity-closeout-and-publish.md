@@ -1,6 +1,6 @@
 ---
 title: "Close out parity for @blazetrails/sidekiq"
-status: blocked
+status: done
 updated: 2027-01-01
 rfc: "0409-sidekiq-gem-port"
 cluster: sidekiq-closeout
@@ -20,10 +20,10 @@ deps:
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: sidekiq#23
 claim: "2026-12-29T02:45:36Z"
 assignee: "sidekiq-parity-closeout-and-publish"
-blocked-by: "Needs the operator's check that trailmap /packages/sidekiq shows the same numbers as sidekiq main's CI, which is behind SSO. CI run 53070352090 (sidekiq#23, trails 0.1.0-alpha0.22) reads methods 1051/1051, files 51/51, inheritance 41/41, arity 578/578, params 383/383, tests 729/729 with 6 permanent skips. The earlier parity blocker has cleared: trails#12108 is in 0.1.0-alpha0.22, bumped by sidekiq#22."
+blocked-by: null
 closed-reason: null
 ---
 

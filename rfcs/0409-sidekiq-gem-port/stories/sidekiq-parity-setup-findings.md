@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: "2026-12-27T20:58:06Z"
 assignee: "sidekiq-load-benchmark"
-blocked-by: "Needs stdlib-mixin-surface-reads-async-enumerable (RFC 0332) merged in trails, released and bumped here: sidekiq main's CI still prints '4 of 7' classes not mixed in, a wrong count (run 53070352090). Or the operator's ruling that this ungated report is outside criterion 3. Smaller open findings: promise-gate-counts-scripts-only-where-it-exists, param-names-tell-class-and-instance-homonyms-apart. The three earlier blockers have cleared: trails#12108 is in 0.1.0-alpha0.22, bumped by sidekiq#22."
+blocked-by: "Needs stdlib-mixin-surface-reads-async-enumerable (RFC 0332) merged in trails, released and bumped here. The operator chose on 2026-12-31 to fix it instead of ruling the report out. Done when sidekiq main's CI no longer prints '4 of 7' classes not mixed in."
 closed-reason: null
 ---
 

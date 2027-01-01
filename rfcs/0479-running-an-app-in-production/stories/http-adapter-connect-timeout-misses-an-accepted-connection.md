@@ -1,7 +1,7 @@
 ---
 title: "A connect timeout is reported for a connection that was accepted while the event loop was blocked"
-status: in-progress
-updated: 2026-12-31
+status: done
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: connections
 packages: ["ruby-compat"]

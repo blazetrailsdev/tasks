@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc types the association auditTrail adds"
-status: ready
-updated: 2026-12-31
+status: claimed
+updated: 2027-01-01
 rfc: "0476-type-tests-for-every-package"
 cluster: null
 packages: ["state-machines-audit-trail", "activerecord-cli"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 100
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T03:51:35Z"
+assignee: "state-machines-audit-trail-types-its-association"
 blocked-by: null
 closed-reason: null
 ---

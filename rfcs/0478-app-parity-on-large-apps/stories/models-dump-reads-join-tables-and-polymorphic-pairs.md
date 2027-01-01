@@ -1,6 +1,6 @@
 ---
 title: "ar models:dump reads join tables and polymorphic columns"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: models-dump
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 130
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T03:51:35Z"
+assignee: "state-machines-audit-trail-types-its-association"
 blocked-by: null
 closed-reason: null
 ---

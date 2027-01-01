@@ -1,6 +1,6 @@
 ---
 title: "An assignment in an author's own finally reports a false TS2366 in a built view"
-status: claimed
+status: in-progress
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12152
 claim: "2027-01-01T02:51:35Z"
 assignee: "tse-await-in-an-output-tag-maps-to-the-wrong-column"
 blocked-by: null

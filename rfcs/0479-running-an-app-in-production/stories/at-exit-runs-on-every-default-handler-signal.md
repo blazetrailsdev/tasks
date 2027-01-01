@@ -1,7 +1,7 @@
 ---
 title: "at_exit runs on every signal default_handler raises for, and not after SYSTEM_DEFAULT"
-status: in-progress
-updated: 2026-12-31
+status: done
+updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: process-lifecycle
 packages: ["ruby-compat"]

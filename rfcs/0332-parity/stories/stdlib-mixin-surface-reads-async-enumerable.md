@@ -1,7 +1,7 @@
 ---
 title: "The stdlib mixin report accepts AsyncEnumerable for Enumerable"
-status: draft
-updated: 2026-12-27
+status: in-progress
+updated: 2027-01-01
 rfc: "0332-parity"
 cluster: api-compare
 packages: ["parity"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12151
+claim: "2027-01-01T03:09:06Z"
+assignee: "stdlib-mixin-surface-reads-async-enumerable"
 blocked-by: null
 closed-reason: null
 ---
