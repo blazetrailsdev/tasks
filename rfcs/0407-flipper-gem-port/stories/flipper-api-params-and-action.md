@@ -48,3 +48,7 @@ The spec helpers of `spec/support/spec_helpers.rb` that need the API are not in
 ## Ruling (operator, 2027-01-01)
 
 The 1000 LOC PR ceiling is waived for this story. It lands as one PR, from the local trails branch `flipper-api-params-and-action-wip` (`f1c2284e0b`) rebased on main. Drop its `constants.dalli` and `constants.flipper-setup-generator` generated files, which trails#12107 landed.
+
+## Ruling (operator, 2027-01-02)
+
+Asked whether the waiver covers all of trails#12204, about 3,390 changed lines against the 2,000 LOC ceiling, the operator answered from the ringo dashboard: "Yes, ship all four". The waiver covers the other three stories in that PR: `flipper-cloud-configuration-specs`, `flipper-cloud-engine-specs` and `flipper-cloud-memory-reads-specs`.
