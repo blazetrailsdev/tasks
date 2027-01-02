@@ -5,7 +5,9 @@ updated: 2026-10-30
 rfc: "0136-trailmap"
 cluster: null
 packages: []
-deps: ["activerecord-exposes-arel-to-applications"]
+deps:
+  - activerecord-exposes-arel-to-applications
+  - bump-trailmap-to-the-release-with-trails-12200
 deps-rfc: []
 est-loc: 40
 priority: null
