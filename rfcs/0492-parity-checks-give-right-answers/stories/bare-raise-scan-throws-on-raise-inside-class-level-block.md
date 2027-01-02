@@ -1,6 +1,6 @@
 ---
 title: "Bare-raise scan throws on a raise inside a class-level block (json/encoding.rb:175)"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 80
 priority: null
-pr: null
+pr: trails#12214
 claim: "2027-01-02T11:52:02Z"
 assignee: "bare-raise-scan-throws-on-raise-inside-class-level-block"
 blocked-by: null

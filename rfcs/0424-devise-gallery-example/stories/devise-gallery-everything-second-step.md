@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: ask for the second factor after any way in"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise", "devise-two-factor", "devise-webauthn", "website"]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 650
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T12:51:48Z"
+assignee: "devise-gallery-everything-second-step"
 blocked-by: null
 closed-reason: null
 ---

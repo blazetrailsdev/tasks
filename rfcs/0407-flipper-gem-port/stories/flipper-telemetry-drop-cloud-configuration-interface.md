@@ -1,7 +1,7 @@
 ---
 title: "flipper: type telemetry with the ported Cloud::Configuration"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12216
+claim: "2027-01-02T12:31:41Z"
+assignee: "flipper-cloud-refill-empty-memory-on-each-adapter"
 blocked-by: null
 closed-reason: null
 ---
