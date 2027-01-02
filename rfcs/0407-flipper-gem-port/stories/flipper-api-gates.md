@@ -34,3 +34,7 @@ Upstream files, in `vendor/flipper/v1.5.1/`:
 ## Acceptance criteria
 
 - [ ] Every file above ported, and its specs pass under their upstream names.
+- [ ] `packages/flipper/lib/api/middleware.ts` adds the six gate actions ahead of
+      `ClearFeature`, and the ported but unregistered `Feature` between `Actors` and
+      `Features`, as `lib/flipper/api/middleware.rb:18-28` does. `Feature`'s `.*` route
+      also matches the gate URLs, so it cannot be added before them.
