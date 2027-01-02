@@ -1,6 +1,6 @@
 ---
 title: "date: an infinite allocator argument raises FloatDomainError, and a Rational year is taken"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: dates-and-times

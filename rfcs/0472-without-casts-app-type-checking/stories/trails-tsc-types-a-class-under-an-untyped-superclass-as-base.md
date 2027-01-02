@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types an association to a class whose superclass is any"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: views-and-trails-tsc

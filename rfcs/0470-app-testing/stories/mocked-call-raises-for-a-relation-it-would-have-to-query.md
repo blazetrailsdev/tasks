@@ -1,6 +1,6 @@
 ---
 title: "A mocked call raises for a relation it would have to query"
-status: ready
+status: claimed
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 300
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T19:51:33Z"
+assignee: "mocked-call-raises-for-a-relation-it-would-have-to-query"
 blocked-by: null
 closed-reason: null
 ---

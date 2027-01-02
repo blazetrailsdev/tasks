@@ -1,6 +1,6 @@
 ---
 title: "plan gems does not credit a call an unported superclass may answer"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0394-rails-app-migration-parity"
 cluster: app-tooling
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12230
+claim: "2027-01-02T19:39:38Z"
+assignee: "gem-map-covers-timeout-and-cgi"
 blocked-by: null
 closed-reason: null
 ---

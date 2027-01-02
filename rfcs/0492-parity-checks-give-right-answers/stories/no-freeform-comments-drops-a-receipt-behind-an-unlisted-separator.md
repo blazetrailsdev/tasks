@@ -1,6 +1,6 @@
 ---
 title: "no-freeform-comments drops a receipt behind a separator it does not list"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#12231
 claim: "2027-01-02T17:51:49Z"
 assignee: "alias-ports-the-extractor-cannot-read-match-on-declare-alone"
 blocked-by: null

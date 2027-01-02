@@ -1,7 +1,7 @@
 ---
 title: "Readiness takes boot-time includes from the extractor, not a hand list"
-status: ready
-updated: 2026-12-26
+status: in-progress
+updated: 2027-01-02
 rfc: "0394-rails-app-migration-parity"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12228
+claim: "2027-01-02T19:11:32Z"
+assignee: "app-migration-readiness-boot-includes-from-the-extractor"
 blocked-by: null
 closed-reason: null
 ---

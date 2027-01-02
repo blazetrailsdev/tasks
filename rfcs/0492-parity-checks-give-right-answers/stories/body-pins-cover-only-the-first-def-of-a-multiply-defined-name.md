@@ -1,6 +1,6 @@
 ---
 title: "parity: a body pin covers only the first def of a name a Ruby file defines more than once"
-status: claimed
+status: ready
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 200
 priority: null
 pr: null
-claim: "2027-01-02T17:51:49Z"
-assignee: "alias-ports-the-extractor-cannot-read-match-on-declare-alone"
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---

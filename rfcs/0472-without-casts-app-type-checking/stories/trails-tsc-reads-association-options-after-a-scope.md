@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads the options of an association that has a scope"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: views-and-trails-tsc

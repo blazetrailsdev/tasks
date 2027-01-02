@@ -1,6 +1,6 @@
 ---
 title: "parity:test drops Minitest::Spec examples named with a Symbol (it :test_x)"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: test-comparison
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12231
 claim: "2027-01-02T17:51:49Z"
 assignee: "alias-ports-the-extractor-cannot-read-match-on-declare-alone"
 blocked-by: null

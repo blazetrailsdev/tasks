@@ -1,6 +1,6 @@
 ---
 title: "activerecord: a has_many reader rejects a method name that does not exist"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

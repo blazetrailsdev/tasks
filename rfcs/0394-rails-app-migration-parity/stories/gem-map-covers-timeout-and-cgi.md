@@ -1,6 +1,6 @@
 ---
 title: "The gem map covers timeout, cgi and the other default gems"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0394-rails-app-migration-parity"
 cluster: gem-porting
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12230
+claim: "2027-01-02T19:39:38Z"
+assignee: "gem-map-covers-timeout-and-cgi"
 blocked-by: null
 closed-reason: null
 ---

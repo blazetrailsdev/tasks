@@ -1,6 +1,6 @@
 ---
 title: "Cluster#stop requests a shutdown, as Puma's Launcher#stop does"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null

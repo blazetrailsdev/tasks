@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types an inherited alias by its target where a superclass writes the member"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types an association with a computed className as Base"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: views-and-trails-tsc

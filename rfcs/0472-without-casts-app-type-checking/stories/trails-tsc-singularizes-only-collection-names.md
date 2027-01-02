@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc singularizes the name of a collection association only"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: views-and-trails-tsc

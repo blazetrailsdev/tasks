@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the feature, features, actors, import and clear actions"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api
@@ -9,7 +9,7 @@ deps: ["flipper-api-params-and-action", "flipper-sync-adapter"]
 deps-rfc: []
 est-loc: 470
 priority: null
-pr: null
+pr: trails#12227
 claim: "2027-01-02T18:51:35Z"
 assignee: "flipper-api-features"
 blocked-by: null

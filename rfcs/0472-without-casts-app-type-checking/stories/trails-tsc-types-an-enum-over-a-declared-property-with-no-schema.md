@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types enum and serialize over a declared property when no schema is known"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

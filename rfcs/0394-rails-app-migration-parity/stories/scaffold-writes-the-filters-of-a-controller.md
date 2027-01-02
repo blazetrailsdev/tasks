@@ -1,6 +1,6 @@
 ---
 title: "scaffold writes the filters of a controller"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0394-rails-app-migration-parity"
 cluster: app-tooling
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 90
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12230
+claim: "2027-01-02T19:39:38Z"
+assignee: "gem-map-covers-timeout-and-cgi"
 blocked-by: null
 closed-reason: null
 ---

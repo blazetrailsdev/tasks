@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the UI features pages"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-ui
@@ -12,7 +12,7 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#12227
 claim: "2027-01-02T18:51:35Z"
 assignee: "flipper-api-features"
 blocked-by: null
