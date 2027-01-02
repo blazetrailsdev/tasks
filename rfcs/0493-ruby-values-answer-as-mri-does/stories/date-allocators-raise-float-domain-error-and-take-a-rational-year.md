@@ -1,13 +1,13 @@
 ---
-title: "date-allocators-raise-float-domain-error-and-take-a-rational-year"
+title: "date: an infinite allocator argument raises FloatDomainError, and a Rational year is taken"
 status: draft
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
-cluster: null
-packages: []
+cluster: dates-and-times
+packages: ["date"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
