@@ -1,6 +1,6 @@
 ---
 title: "A stop during a cluster restart leaves no worker running"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: server

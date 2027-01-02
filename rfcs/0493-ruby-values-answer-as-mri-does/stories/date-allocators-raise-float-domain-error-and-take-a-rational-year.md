@@ -1,6 +1,6 @@
 ---
 title: "date: an infinite allocator argument raises FloatDomainError, and a Rational year is taken"
-status: ready
+status: in-progress
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: dates-and-times
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12225
+claim: "2027-01-02T18:11:38Z"
+assignee: "date-allocators-raise-float-domain-error-and-take-a-rational-year"
 blocked-by: null
 closed-reason: null
 ---

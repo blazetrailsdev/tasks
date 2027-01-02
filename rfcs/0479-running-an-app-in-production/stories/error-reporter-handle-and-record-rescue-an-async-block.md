@@ -1,6 +1,6 @@
 ---
 title: "ErrorReporter#handle and #record wait for the report of an async block's error"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs

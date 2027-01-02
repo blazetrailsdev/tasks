@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the feature, features, actors, import and clear actions"
-status: ready
-updated: 2026-12-23
+status: claimed
+updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 470
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T18:51:35Z"
+assignee: "flipper-api-features"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "/search counts body mentions in JS over matching rows; count them in SQL once Arel nodes are reachable"
-status: ready
-updated: 2026-10-30
+status: blocked
+updated: 2027-01-02
 rfc: "0136-trailmap"
 cluster: null
 packages: []
@@ -12,9 +12,9 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2027-01-02T18:31:18Z"
+assignee: "count-search-mentions-in-sql"
+blocked-by: "Waits on bump-trailmap-to-the-release-with-trails-12200: trails#12200 exports Arel from @blazetrails/activerecord but merged after 0.1.0-alpha0.23, the newest npm release, which trailmap already pins"
 closed-reason: null
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "prepare-callbacks-run-before-app-files-load"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0471-views-and-packaged-engines"
 cluster: null
 packages: []
