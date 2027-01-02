@@ -1,6 +1,6 @@
 ---
 title: "no-freeform-comments drops a receipt that follows @internal on one line"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: local-tooling
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12203
 claim: "2027-01-02T01:31:47Z"
 assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null

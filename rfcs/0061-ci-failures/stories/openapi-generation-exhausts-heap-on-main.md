@@ -1,6 +1,6 @@
 ---
 title: "OpenAPI generation exhausts the heap on main"
-status: draft
+status: blocked
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: null
+blocked-by: "waiting on trails#12206 (story red-0f7aee79), which already fixes this; close as a duplicate when it merges"
 closed-reason: null
 ---
 

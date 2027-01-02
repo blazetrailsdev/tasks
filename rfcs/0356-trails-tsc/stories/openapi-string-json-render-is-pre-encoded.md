@@ -1,7 +1,7 @@
 ---
 title: "OpenAPI documents a pre-encoded string passed to render json as type string"
-status: draft
-updated: 2026-12-28
+status: in-progress
+updated: 2027-01-02
 rfc: "0356-trails-tsc"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12208
+claim: "2027-01-02T03:31:19Z"
+assignee: "openapi-string-json-render-is-pre-encoded"
 blocked-by: null
 closed-reason: null
 ---

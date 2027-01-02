@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads an ordinary bigint column as unknown"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

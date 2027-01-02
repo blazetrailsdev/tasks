@@ -1,7 +1,7 @@
 ---
 title: "Bump trailmap to trails 0.1.0-alpha0.22 or later"
-status: draft
-updated: 2026-12-29
+status: done
+updated: 2027-01-02
 rfc: "0136-trailmap"
 cluster: null
 packages: ["trailties", "trails-tsc"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#315
+claim: "2027-01-02T03:14:47Z"
+assignee: "bump-trailmap-to-the-release-with-trails-12023"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc Tests failing on main @0f7aee79"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: 0
-pr: null
+pr: trails#12206
 claim: "2027-01-02T02:43:01Z"
 assignee: "red-0f7aee79"
 blocked-by: null

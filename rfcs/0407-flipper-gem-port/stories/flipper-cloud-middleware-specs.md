@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the Cloud and webhook middleware specs"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-cloud
@@ -9,7 +9,7 @@ deps: ["flipper-cloud-entry"]
 deps-rfc: []
 est-loc: 540
 priority: null
-pr: null
+pr: trails#12202
 claim: "2027-01-02T02:33:37Z"
 assignee: "flipper-cloud-middleware-specs"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "api-compare: a declare class property is extracted as a bodied member, so a declare alone scores as a port"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12203
 claim: "2027-01-02T01:31:47Z"
 assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null

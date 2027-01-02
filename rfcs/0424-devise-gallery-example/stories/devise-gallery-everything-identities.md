@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: one user signs in with any linked provider"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 600
 priority: null
-pr: null
+pr: trails#12207
 claim: "2027-01-02T02:52:30Z"
 assignee: "devise-gallery-everything-identities"
 blocked-by: null

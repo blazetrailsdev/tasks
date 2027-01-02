@@ -1,7 +1,7 @@
 ---
 title: "The strict locals render test type-checks the framework from source and nearly times out"
-status: draft
-updated: 2026-12-29
+status: in-progress
+updated: 2027-01-02
 rfc: "0356-trails-tsc"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12208
+claim: "2027-01-02T03:31:22Z"
+assignee: "strict-locals-render-test-type-checks-the-framework-source"
 blocked-by: null
 closed-reason: null
 ---

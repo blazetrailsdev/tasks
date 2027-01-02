@@ -1,7 +1,7 @@
 ---
 title: "playground-passkeys-checked-in-safari"
-status: claimed
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0424-devise-gallery-example"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12205
 claim: "2027-01-01T22:22:56Z"
 assignee: "playground-passkeys-checked-in-safari"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "A written receipt deduped behind its mixin copy escapes every extra-surface gate"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12203
 claim: "2027-01-02T01:31:47Z"
 assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null

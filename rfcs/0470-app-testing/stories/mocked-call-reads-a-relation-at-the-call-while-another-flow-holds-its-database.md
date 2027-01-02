@@ -1,6 +1,6 @@
 ---
 title: "A mocked call reads a relation at the call while another flow holds its database"
-status: ready
+status: closed
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
@@ -13,7 +13,7 @@ pr: null
 claim: null
 assignee: null
 blocked-by: null
-closed-reason: null
+closed-reason: "Won't do (operator decision): no real caller passes an unloaded relation to a mocked call. Superseded by mocked-call-raises-for-a-relation-it-would-have-to-query, which raises instead of reading the relation at the call."
 ---
 
 ## Context

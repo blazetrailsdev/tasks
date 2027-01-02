@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc-types-an-inherited-belongs-to-by-the-subclass-table"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "api-compare's TS-member claim resolves by file order, not by which match is better"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 180
 priority: null
-pr: null
+pr: trails#12203
 claim: "2027-01-02T01:31:47Z"
 assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null

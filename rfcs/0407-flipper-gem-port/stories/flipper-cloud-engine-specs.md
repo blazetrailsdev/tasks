@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the engine Cloud specs"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-cloud
@@ -9,7 +9,7 @@ deps: ["flipper-cloud-entry", "flipper-engine-specs"]
 deps-rfc: []
 est-loc: 290
 priority: null
-pr: null
+pr: trails#12204
 claim: "2027-01-02T02:09:54Z"
 assignee: "flipper-api-params-and-action"
 blocked-by: null
