@@ -1,6 +1,6 @@
 ---
 title: "A relation loaded by Marshal keeps its values when it is chained"
-status: in-progress
+status: ready
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: trails#12200
-claim: "2027-01-02T01:12:30Z"
-assignee: "active-record-methods-take-a-ruby-compat-hash"
+pr: null
+claim: null
+assignee: null
 blocked-by: null
 closed-reason: null
 ---
