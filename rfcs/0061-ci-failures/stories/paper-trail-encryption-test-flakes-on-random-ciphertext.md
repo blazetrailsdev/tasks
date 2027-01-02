@@ -1,7 +1,7 @@
 ---
 title: "paper-trail's encryption test flakes when random ciphertext spells XYZ"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

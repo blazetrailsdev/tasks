@@ -1,6 +1,6 @@
 ---
 title: "A mocked call raises the preload error of a relation that is also unequal"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null

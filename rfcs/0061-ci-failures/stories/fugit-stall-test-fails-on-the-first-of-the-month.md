@@ -1,7 +1,7 @@
 ---
 title: "fugit-stall-test-fails-on-the-first-of-the-month"
-status: draft
-updated: 2027-01-01
+status: ready
+updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

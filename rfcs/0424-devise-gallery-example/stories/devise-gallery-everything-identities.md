@@ -1,7 +1,7 @@
 ---
 title: "devise-gallery: one user signs in with any linked provider"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0424-devise-gallery-example"
 cluster: gallery
 packages: ["devise", "devise-security", "omniauth", "website"]
@@ -11,8 +11,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T02:52:30Z"
+assignee: "devise-gallery-everything-identities"
 blocked-by: null
 closed-reason: null
 ---

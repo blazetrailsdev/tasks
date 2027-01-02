@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc resolves a className that is a Ruby constant path"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

@@ -1,6 +1,6 @@
 ---
 title: "Hash#set hashes an object key twice, so a query cache hit hashes its key three times"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12200
 claim: "2027-01-02T01:12:30Z"
 assignee: "active-record-methods-take-a-ruby-compat-hash"
 blocked-by: null

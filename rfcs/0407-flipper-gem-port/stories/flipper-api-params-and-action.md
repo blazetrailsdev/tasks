@@ -1,7 +1,7 @@
 ---
 title: "flipper: port the API entry, JsonParams, ParameterParsing and Action"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api
 packages: ["flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 600
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T02:09:54Z"
+assignee: "flipper-api-params-and-action"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'ruby-compat: make toSym read a binary String and tell ":a" from "a"'
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
+pr: trails#12201
 claim: "2027-01-02T01:51:47Z"
 assignee: "big-decimal-rounds-an-integer-to-the-precision-argument"
 blocked-by: null

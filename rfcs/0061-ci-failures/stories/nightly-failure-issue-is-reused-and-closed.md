@@ -1,7 +1,7 @@
 ---
 title: "Reuse one issue for red nightly runs, and close it on the next green run"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

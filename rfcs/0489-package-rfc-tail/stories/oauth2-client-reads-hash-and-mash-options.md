@@ -1,7 +1,7 @@
 ---
 title: "OAuth2::Client reads Hash and Mash options and request options"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

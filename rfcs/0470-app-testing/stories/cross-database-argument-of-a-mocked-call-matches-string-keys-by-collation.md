@@ -1,6 +1,6 @@
 ---
 title: "A cross-database argument of a mocked call matches string keys by the column's collation"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "A database URL can name a hyphenated SQLite adapter (node-sqlite:)"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#12200
 claim: "2027-01-02T01:12:30Z"
 assignee: "active-record-methods-take-a-ruby-compat-hash"
 blocked-by: null

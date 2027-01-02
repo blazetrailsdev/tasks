@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer-subclass-allowed-tags-nil"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0315-html-sanitizer"
 cluster: null

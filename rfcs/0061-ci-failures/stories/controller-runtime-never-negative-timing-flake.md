@@ -1,7 +1,7 @@
 ---
 title: "controller-runtime-never-negative-timing-flake"
-status: draft
-updated: 2027-01-01
+status: ready
+updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

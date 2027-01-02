@@ -1,7 +1,7 @@
 ---
 title: "Channel::Base params, connection and identifier are fields a subclass getter cannot override"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

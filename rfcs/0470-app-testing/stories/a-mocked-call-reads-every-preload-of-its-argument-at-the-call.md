@@ -1,6 +1,6 @@
 ---
 title: "A mocked call reads every preload of its argument at the call"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null

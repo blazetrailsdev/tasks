@@ -1,7 +1,7 @@
 ---
 title: "dalli-integration-tests-race-on-shared-flush"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

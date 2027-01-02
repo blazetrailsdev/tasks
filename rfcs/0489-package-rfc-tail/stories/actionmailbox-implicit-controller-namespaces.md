@@ -1,7 +1,7 @@
 ---
 title: "actionmailbox: controller namespaces come from the loader, not constSet seats"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["actionmailbox"]

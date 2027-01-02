@@ -1,7 +1,7 @@
 ---
 title: "ringo starts a trails release every day at 18:00 America/New_York"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0136-trailmap"
 cluster: ringo-runner
 packages: [scripts]
@@ -9,9 +9,9 @@ deps: [ringo-release-red-checks-spawn-an-agent, ringo-release-posts-operator-eve
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trailmap#314
+claim: "2027-01-02T02:11:33Z"
+assignee: "ringo-daily-release"
 blocked-by: null
 closed-reason: null
 ---

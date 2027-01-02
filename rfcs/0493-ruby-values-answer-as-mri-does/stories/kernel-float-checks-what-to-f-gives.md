@@ -1,6 +1,6 @@
 ---
 title: "Float() raises when to_f does not give a Float"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: numbers
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
+pr: trails#12200
 claim: "2027-01-02T01:12:30Z"
 assignee: "active-record-methods-take-a-ruby-compat-hash"
 blocked-by: null

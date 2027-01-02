@@ -1,6 +1,6 @@
 ---
 title: "where.not on a SQL string emits NOT ((sql)) where Rails emits NOT (sql)"
-status: claimed
+status: closed
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
@@ -13,7 +13,7 @@ pr: null
 claim: "2027-01-02T01:12:30Z"
 assignee: "active-record-methods-take-a-ruby-compat-hash"
 blocked-by: null
-closed-reason: null
+closed-reason: 'FALSIFIED: Rails 8.1.4.1, run locally, prints NOT ((title = ''x'')) for where.not("title = ?", "x") and for the Array and named-bind forms, since build_bound_sql_literal wraps the statement in parentheses (query_methods.rb:1724,1744). Only a bare String gives NOT (title = ''x''). trails already prints both the same way.'
 ---
 
 ## Context

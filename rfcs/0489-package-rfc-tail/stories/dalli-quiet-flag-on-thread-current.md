@@ -1,7 +1,7 @@
 ---
 title: "dalli: keep the quiet flag in Thread.current, not fiber storage"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []

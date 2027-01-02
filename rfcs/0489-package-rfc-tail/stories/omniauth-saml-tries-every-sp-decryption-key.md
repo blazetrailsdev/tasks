@@ -1,7 +1,7 @@
 ---
 title: "omniauth-saml tries every service provider decryption key, as ruby-saml's decrypt_multi does"
-status: ready
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["omniauth-saml"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 130
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12198
+claim: "2027-01-02T02:12:41Z"
+assignee: "omniauth-saml-tries-every-sp-decryption-key"
 blocked-by: null
 closed-reason: null
 ---

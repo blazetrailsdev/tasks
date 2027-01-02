@@ -1,6 +1,6 @@
 ---
 title: "Net::HTTPResponse header writes go through set_field, with the CR/LF check"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: process-and-network
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12201
 claim: "2027-01-02T01:51:47Z"
 assignee: "big-decimal-rounds-an-integer-to-the-precision-argument"
 blocked-by: null

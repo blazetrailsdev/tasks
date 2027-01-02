@@ -1,6 +1,6 @@
 ---
 title: "A mocked call reads a relation at the call while another flow holds its database"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null

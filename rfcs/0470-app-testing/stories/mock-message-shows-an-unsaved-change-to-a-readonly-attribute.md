@@ -1,6 +1,6 @@
 ---
 title: "The message of a mocked call shows an unsaved change to a readonly attribute"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null

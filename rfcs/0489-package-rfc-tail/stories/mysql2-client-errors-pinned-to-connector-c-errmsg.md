@@ -1,7 +1,7 @@
 ---
 title: "mysql2 CLIENT_ERRORS texts are pinned to Connector/C's client_errors[]"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["mysql2"]

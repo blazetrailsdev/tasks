@@ -1,7 +1,7 @@
 ---
 title: "A declaration change no example loads skips the examples typecheck"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
 packages: []

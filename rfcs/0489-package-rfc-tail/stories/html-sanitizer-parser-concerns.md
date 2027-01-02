@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: compose the six sanitizers from the Rails concerns, not repeated methods"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null

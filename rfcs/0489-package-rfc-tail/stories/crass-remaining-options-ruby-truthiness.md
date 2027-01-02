@@ -1,7 +1,7 @@
 ---
 title: "crass: read the remaining options with Ruby truthiness"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: []
