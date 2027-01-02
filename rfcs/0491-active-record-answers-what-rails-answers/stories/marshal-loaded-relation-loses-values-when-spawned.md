@@ -5,7 +5,8 @@ updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord", "ruby-compat"]
-deps: []
+deps:
+  - marshal-dumps-a-string-subclass-with-its-text
 deps-rfc: []
 est-loc: 60
 priority: null
