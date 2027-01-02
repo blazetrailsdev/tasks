@@ -2,7 +2,7 @@
 title: "trails-tsc lets an integer foreign key take a boolean, a date or an array"
 status: draft
 updated: 2027-01-02
-rfc: "0478-app-parity-on-large-apps"
+rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
 deps: []
