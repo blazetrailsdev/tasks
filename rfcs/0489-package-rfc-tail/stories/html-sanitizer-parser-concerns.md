@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer: compose the six sanitizers from the Rails concerns, not repeated methods"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
@@ -11,7 +11,7 @@ deps:
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12196
 claim: "2027-01-02T00:52:15Z"
 assignee: "html-sanitizer-parser-concerns"
 blocked-by: null

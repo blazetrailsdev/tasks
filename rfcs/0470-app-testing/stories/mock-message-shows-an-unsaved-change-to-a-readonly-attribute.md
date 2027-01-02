@@ -1,6 +1,6 @@
 ---
 title: "The message of a mocked call shows an unsaved change to a readonly attribute"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
+pr: trails#12197
 claim: "2027-01-02T00:55:29Z"
 assignee: "a-mocked-call-reads-every-preload-of-its-argument-at-the-call"
 blocked-by: null

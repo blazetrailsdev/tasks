@@ -1,6 +1,6 @@
 ---
 title: "html-sanitizer-subclass-allowed-tags-nil"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0315-html-sanitizer"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12196
+claim: "2027-01-02T01:10:23Z"
+assignee: "html-sanitizer-subclass-allowed-tags-nil"
 blocked-by: null
 closed-reason: null
 ---

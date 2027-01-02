@@ -1,6 +1,6 @@
 ---
 title: "A mocked call reads a limited or excluding cross-database association at the call"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 200
 priority: null
-pr: null
+pr: trails#12197
 claim: "2027-01-02T00:55:29Z"
 assignee: "a-mocked-call-reads-every-preload-of-its-argument-at-the-call"
 blocked-by: null

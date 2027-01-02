@@ -1,7 +1,7 @@
 ---
 title: "An optional call (?.()) where Rails calls unconditionally is unmeasured and cannot carry a receipt"
-status: ready
-updated: 2026-11-16
+status: claimed
+updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T01:31:47Z"
+assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null
 closed-reason: null
 ---

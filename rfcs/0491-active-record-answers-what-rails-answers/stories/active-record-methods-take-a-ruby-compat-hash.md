@@ -1,7 +1,7 @@
 ---
 title: "Active Record methods take a ruby-compat Hash as they take a plain object"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord", "ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T01:12:30Z"
+assignee: "active-record-methods-take-a-ruby-compat-hash"
 blocked-by: null
 closed-reason: null
 ---

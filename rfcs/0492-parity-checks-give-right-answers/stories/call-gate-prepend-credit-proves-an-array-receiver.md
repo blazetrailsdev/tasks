@@ -1,7 +1,7 @@
 ---
 title: "parity: the unshift credit for Array#prepend accepts any local or expression receiver"
-status: ready
-updated: 2026-10-04
+status: claimed
+updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T01:31:47Z"
+assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "hashAref answers undefined, not nil, for a stored undefined on a plain object"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality
 packages: ["ruby-compat"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T01:12:30Z"
+assignee: "active-record-methods-take-a-ruby-compat-hash"
 blocked-by: null
 closed-reason: null
 ---

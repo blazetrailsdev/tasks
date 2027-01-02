@@ -1,7 +1,7 @@
 ---
 title: "record_load_hook_target misses a paren-less run_load_hooks call that names its class"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
 packages: ["parity", "actionpack"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T01:31:47Z"
+assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null
 closed-reason: null
 ---

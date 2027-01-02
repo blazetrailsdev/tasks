@@ -1,7 +1,7 @@
 ---
 title: "gateStale cannot see a @noRailsEquivalent receipt on a never-harvested declaration"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 90
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T01:31:47Z"
+assignee: "attribute-on-load-include-to-hook-target-class"
 blocked-by: null
 closed-reason: null
 ---
