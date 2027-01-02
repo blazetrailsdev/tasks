@@ -3,8 +3,8 @@ title: "date: Time#to_i answers an epoch past 2**53 exactly"
 status: draft
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
-cluster: null
-packages: []
+cluster: dates-and-times
+packages: ["date"]
 deps: []
 deps-rfc: []
 est-loc: 60
