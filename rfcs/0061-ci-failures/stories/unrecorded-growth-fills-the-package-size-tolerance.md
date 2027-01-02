@@ -39,3 +39,7 @@ The `ruby-compat` rows are at their limits again, measured on a full build of da
 - [ ] `TOLERANCE` is not raised.
 - [ ] The commits behind the drift left out of the three `ruby-compat` rows are named. Growth that should not ship is removed; growth that is real is recorded in its row with a one-line `reason`.
 - [ ] `docs/parity-gates.md` § "Package size and boot graph" describes the rule, and `scripts/package-size/measure.test.ts` covers it.
+
+## Ruling (operator, 2027-01-02)
+
+Asked "Do you want me to apply both patches to #12204, so package size stops failing CI and only gives a warning at release?", the operator answered: "yes, apply both patches and push once". From trails#12204, `scripts/package-size/measure.ts` checks in CI only that no database driver loads with `Base`. The release workflow runs it with `--sizes`, which warns above 25% of a row (`TOLERANCE` 0.25) and never fails. Once trails#12204 merges, size growth cannot red `main`, and this ruling supersedes the acceptance criteria above, including "`TOLERANCE` is not raised" and the per-PR growth report. Do not work this story against them.

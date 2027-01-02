@@ -52,3 +52,7 @@ The 1000 LOC PR ceiling is waived for this story. It lands as one PR, from the l
 ## Ruling (operator, 2027-01-02)
 
 Asked whether the waiver covers all of trails#12204, about 3,390 changed lines against the 2,000 LOC ceiling, the operator answered from the ringo dashboard: "Yes, ship all four". The waiver covers the other three stories in that PR: `flipper-cloud-configuration-specs`, `flipper-cloud-engine-specs` and `flipper-cloud-memory-reads-specs`.
+
+## Ruling (operator, 2027-01-02): package size in trails#12204
+
+Asked "Do you want me to apply both patches to #12204, so package size stops failing CI and only gives a warning at release?", the operator answered: "yes, apply both patches and push once". From trails#12204, `scripts/package-size/measure.ts` checks in CI only that no database driver loads with `Base`. The release workflow runs it with `--sizes`, which warns above 25% of a row (`TOLERANCE` 0.25) and never fails. The change is unrelated to Flipper and rides in that PR because open PRs kept conflicting on the same `baseline.json` rows.

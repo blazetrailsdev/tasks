@@ -31,3 +31,7 @@ trails#12200 then raised the row by its own 1,453 bytes, to 820,909. Each raise 
 - [ ] The `minified` row is checked the same way.
 - [ ] `TOLERANCE` is unchanged, and no row is reseeded in bulk.
 - [ ] `pnpm tsx scripts/package-size/measure.ts` passes with at least 1,000 bytes left on the gzip row.
+
+## Ruling (operator, 2027-01-02)
+
+Asked "Do you want me to apply both patches to #12204, so package size stops failing CI and only gives a warning at release?", the operator answered: "yes, apply both patches and push once". From trails#12204, `scripts/package-size/measure.ts` checks in CI only that no database driver loads with `Base`. The release workflow runs it with `--sizes`, which warns above 25% of a row (`TOLERANCE` 0.25) and never fails. Once trails#12204 merges, a `bundle:Base` row at its limit cannot red a PR, and this ruling supersedes the acceptance criteria above, including "`TOLERANCE` is unchanged". Do not work this story against them.
