@@ -1,6 +1,6 @@
 ---
 title: "optional-call-gate-misses-a-call-skipped-by-an-earlier-optional-read"
-status: ready
+status: claimed
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: null
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T17:51:49Z"
+assignee: "alias-ports-the-extractor-cannot-read-match-on-declare-alone"
 blocked-by: null
 closed-reason: null
 ---

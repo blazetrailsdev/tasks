@@ -1,6 +1,6 @@
 ---
 title: "flipper: type telemetry with the ported Cloud::Configuration"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: null

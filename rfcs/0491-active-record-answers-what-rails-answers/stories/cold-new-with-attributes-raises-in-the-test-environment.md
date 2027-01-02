@@ -1,7 +1,7 @@
 ---
 title: "A cold new Model(attributes) raises UnknownAttributeError in the test environment"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries
 packages: ["activerecord", "trailties"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12224
+claim: "2027-01-02T17:31:38Z"
+assignee: "cold-new-with-attributes-raises-in-the-test-environment"
 blocked-by: null
 closed-reason: null
 ---

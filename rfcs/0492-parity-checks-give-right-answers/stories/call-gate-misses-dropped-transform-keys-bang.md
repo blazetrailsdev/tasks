@@ -1,7 +1,7 @@
 ---
 title: "parity:api:calls misses a dropped Hash#transform_keys!"
-status: ready
-updated: 2027-01-01
+status: claimed
+updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts
 packages: ["parity", "flipper"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 150
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T17:51:49Z"
+assignee: "alias-ports-the-extractor-cannot-read-match-on-declare-alone"
 blocked-by: null
 closed-reason: null
 ---

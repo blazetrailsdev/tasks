@@ -1,6 +1,6 @@
 ---
 title: "flipper: port the API entry, JsonParams, ParameterParsing and Action"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: flipper-api

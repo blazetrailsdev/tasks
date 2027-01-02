@@ -1,7 +1,7 @@
 ---
 title: "api-compare: String#foo in core_ext/string/inflections.rb is compared against the Inflector.foo body"
-status: ready
-updated: 2026-11-16
+status: claimed
+updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing
 packages: ["parity", "activesupport"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 250
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T17:51:49Z"
+assignee: "alias-ports-the-extractor-cannot-read-match-on-declare-alone"
 blocked-by: null
 closed-reason: null
 ---

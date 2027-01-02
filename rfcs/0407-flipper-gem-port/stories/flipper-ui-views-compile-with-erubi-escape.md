@@ -1,6 +1,6 @@
 ---
 title: "flipper: compile the UI views with Erubi's escape mode"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0407-flipper-gem-port"
 cluster: null

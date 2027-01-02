@@ -1,7 +1,7 @@
 ---
 title: "A stop during a cluster restart leaves no worker running"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: server
 packages: ["rackup"]
@@ -9,9 +9,9 @@ deps: ["rackup-cluster-worker-shutdown-timeout"]
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12223
+claim: "2027-01-02T17:11:32Z"
+assignee: "cluster-restart-honours-stop-during-reboot"
 blocked-by: null
 closed-reason: null
 ---
