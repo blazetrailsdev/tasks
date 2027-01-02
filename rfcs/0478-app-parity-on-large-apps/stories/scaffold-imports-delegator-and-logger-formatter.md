@@ -1,6 +1,6 @@
 ---
 title: "scaffold imports SimpleDelegator and Logger::Formatter from ruby-compat"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

@@ -1,7 +1,7 @@
 ---
 title: "Hash#set hashes an object key twice, so a query cache hit hashes its key three times"
-status: draft
-updated: 2026-12-29
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
 packages: ["ruby-compat"]

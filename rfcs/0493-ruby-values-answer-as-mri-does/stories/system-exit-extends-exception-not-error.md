@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: SystemExit extends Exception, so a bare rescue lets it through"
-status: draft
-updated: 2026-12-31
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: process-and-network
 packages: ["ruby-compat"]

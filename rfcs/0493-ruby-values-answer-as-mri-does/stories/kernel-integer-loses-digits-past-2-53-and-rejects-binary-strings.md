@@ -1,7 +1,7 @@
 ---
 title: "kernelInteger rejects a Uint8Array, the binary String Ruby's Integer() parses"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: numbers
 packages: ["ruby-compat", "msgpack"]

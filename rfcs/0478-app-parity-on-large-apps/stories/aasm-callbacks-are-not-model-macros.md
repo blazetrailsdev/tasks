@@ -1,6 +1,6 @@
 ---
 title: "Callbacks inside an aasm block are not macros of the model"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

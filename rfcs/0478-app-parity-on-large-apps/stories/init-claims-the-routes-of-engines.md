@@ -1,6 +1,6 @@
 ---
 title: "init claims the routes of engines, and an unversioned new_framework_defaults.rb"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: extraction

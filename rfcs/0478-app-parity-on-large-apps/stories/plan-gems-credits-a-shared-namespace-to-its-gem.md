@@ -1,6 +1,6 @@
 ---
 title: "plan gems credits a shared namespace to the gem named for it"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: gems

@@ -36,7 +36,7 @@ related-rfcs:
   - "0308-date"
   - "0332-parity"
   - "0348-ruby-compat"
-priority: 5
+priority: 6
 ---
 
 # RFC 0493 — Ruby values answer as MRI does

@@ -1,7 +1,7 @@
 ---
 title: "Marshal dumps a Temporal.Instant, a ZonedDateTime and a JS Date"
-status: draft
-updated: 2026-12-14
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization
 packages: ["ruby-compat", "date"]

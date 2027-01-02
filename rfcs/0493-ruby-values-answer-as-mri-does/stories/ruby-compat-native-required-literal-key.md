@@ -1,7 +1,7 @@
 ---
 title: "Teach ruby-compat-native-required a literal-key arm, then sweep fetch / hashAref / slice / except"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
 packages:

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads an ordinary bigint column as unknown"
-status: ready
+status: claimed
 updated: 2027-01-01
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 40
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-01T23:51:35Z"
+assignee: "trails-tsc-lets-a-readable-value-outrank-an-unread-annotation"
 blocked-by: null
 closed-reason: null
 ---

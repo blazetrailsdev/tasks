@@ -1,6 +1,6 @@
 ---
 title: "Refill empty Cloud memory on each adapter call, as Rails does"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: null

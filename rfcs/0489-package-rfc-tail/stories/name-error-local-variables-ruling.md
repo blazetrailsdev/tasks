@@ -1,6 +1,6 @@
 ---
 title: "name-error-local-variables-ruling"
-status: in-progress
+status: blocked
 updated: 2027-01-01
 rfc: "0489-package-rfc-tail"
 cluster: null
@@ -12,7 +12,7 @@ priority: null
 pr: trails#12189
 claim: "2027-01-01T21:21:51Z"
 assignee: "actionmailbox-controller-tests-run-integration-test-callbacks"
-blocked-by: null
+blocked-by: "Waits for an operator ruling: either a raiser passes its local variable names to NameError, or a JS frame exposes no locals and both did_you_mean tests are PERMANENT-SKIP. The passing form is written and was taken out of trails#12189."
 closed-reason: null
 ---
 

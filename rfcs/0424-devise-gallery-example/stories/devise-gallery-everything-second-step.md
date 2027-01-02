@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: ask for the second factor after any way in"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery

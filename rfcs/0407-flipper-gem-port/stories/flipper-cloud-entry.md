@@ -1,6 +1,6 @@
 ---
 title: "flipper: port Flipper::Cloud, its DSL and the webhook middleware"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0407-flipper-gem-port"
 cluster: flipper-cloud

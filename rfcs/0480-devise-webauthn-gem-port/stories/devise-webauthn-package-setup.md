@@ -1,6 +1,6 @@
 ---
 title: "Scaffold `@blazetrails/devise-webauthn`: pin, modules, routes and test app"
-status: draft
+status: done
 updated: 2027-01-01
 rfc: "0480-devise-webauthn-gem-port"
 cluster: devise-webauthn-core
@@ -11,9 +11,9 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12191
+claim: "2027-01-01T23:02:39Z"
+assignee: "cbor-port-upstream-skip-fixes-when-released"
 blocked-by: null
 ---
 

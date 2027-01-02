@@ -1,7 +1,7 @@
 ---
 title: "Credit Hash#each_key / Hash#reject native forms, then sweep eachKey on plain objects"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
 packages: ["parity", "ruby-compat"]

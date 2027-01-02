@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: one user signs in with any linked provider"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery

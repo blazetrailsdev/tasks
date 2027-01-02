@@ -1,7 +1,7 @@
 ---
 title: 'ruby-compat: Marshal reads a plain-object Hash''s class from its "constructor" key'
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization
 packages: ["ruby-compat"]

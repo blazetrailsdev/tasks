@@ -1,6 +1,6 @@
 ---
 title: "Readiness knows the methods of RSpec"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: readiness

@@ -1,7 +1,7 @@
 ---
 title: 'ruby-compat: make toSym read a binary String and tell ":a" from "a"'
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization
 packages: ["ruby-compat"]

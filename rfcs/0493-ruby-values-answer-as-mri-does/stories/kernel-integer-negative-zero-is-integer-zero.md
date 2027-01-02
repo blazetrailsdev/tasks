@@ -1,7 +1,7 @@
 ---
 title: 'Kernel#Integer("-0") answers 0, not a negative zero'
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: numbers
 packages: ["ruby-compat"]

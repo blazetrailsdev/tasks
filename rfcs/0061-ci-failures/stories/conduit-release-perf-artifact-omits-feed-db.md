@@ -1,6 +1,6 @@
 ---
 title: "Conduit's release-perf artifact uploads four copies of the 249 MB feed database"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0061-ci-failures"
 cluster: null

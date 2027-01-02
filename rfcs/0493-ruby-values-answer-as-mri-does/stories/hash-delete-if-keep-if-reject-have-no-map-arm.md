@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Hash#reject keeps the receiver's default"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality
 packages: ["ruby-compat"]

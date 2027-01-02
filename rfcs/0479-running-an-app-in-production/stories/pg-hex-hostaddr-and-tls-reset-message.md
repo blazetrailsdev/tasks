@@ -1,6 +1,6 @@
 ---
 title: "pg: a hex hostaddr is tried, and a reset inside TLS reads as in libpq"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0479-running-an-app-in-production"
 cluster: null

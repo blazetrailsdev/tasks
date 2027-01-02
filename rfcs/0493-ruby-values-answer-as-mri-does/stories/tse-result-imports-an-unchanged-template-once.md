@@ -1,7 +1,7 @@
 ---
 title: "TSE#result imports an unchanged template once"
-status: draft
-updated: 2026-12-26
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
 packages: ["ruby-compat"]

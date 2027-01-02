@@ -1,7 +1,7 @@
 ---
 title: "date: drop the three tzdata readers that nothing calls"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
 packages: ["date", "scripts"]

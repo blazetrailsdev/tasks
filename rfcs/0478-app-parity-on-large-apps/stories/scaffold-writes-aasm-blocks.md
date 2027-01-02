@@ -1,6 +1,6 @@
 ---
 title: "App parity counts and scaffolds the states and events of an aasm block"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

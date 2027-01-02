@@ -1,7 +1,7 @@
 ---
 title: "Time's fields are NaN past the JS Date range"
-status: draft
-updated: 2026-12-30
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: dates-and-times
 packages: ["date"]

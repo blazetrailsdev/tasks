@@ -1,7 +1,7 @@
 ---
 title: "Marshal.dump round-trips a native JS Error, TypeError and RangeError"
-status: draft
-updated: 2026-12-22
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization
 packages: ["activesupport", "ruby-compat", "trailties"]

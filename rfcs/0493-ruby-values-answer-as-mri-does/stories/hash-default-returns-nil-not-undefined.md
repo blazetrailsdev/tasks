@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: Hash#default returns nil, not undefined"
-status: draft
-updated: 2026-12-17
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality
 packages: ["hashie", "ruby-compat"]

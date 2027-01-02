@@ -1,6 +1,6 @@
 ---
 title: "The gem map covers service clients and tools with an npm or native form"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: gems

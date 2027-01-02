@@ -1,7 +1,7 @@
 ---
 title: "Credit flat / Map.groupBy / forEach / []= native forms, then sweep isEmpty, flatten, groupBy and siblings"
-status: draft
-updated: 2026-12-07
+status: ready
+updated: 2027-01-01
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed
 packages: ["activemodel", "activerecord", "mail", "parity", "ruby-compat"]

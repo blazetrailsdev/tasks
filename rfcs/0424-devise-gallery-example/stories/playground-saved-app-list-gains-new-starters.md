@@ -1,6 +1,6 @@
 ---
 title: "Playground: a saved app list gains starters that ship later"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0424-devise-gallery-example"
 cluster: gallery-playground

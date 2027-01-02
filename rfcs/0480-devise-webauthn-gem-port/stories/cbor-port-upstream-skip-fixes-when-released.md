@@ -1,7 +1,7 @@
 ---
 title: "cbor: port the gem's own skip and skip_nil fixes once a release holds them"
-status: draft
-updated: 2026-12-31
+status: blocked
+updated: 2027-01-01
 rfc: "0480-devise-webauthn-gem-port"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
-blocked-by: null
+claim: "2027-01-01T23:02:39Z"
+assignee: "cbor-port-upstream-skip-fixes-when-released"
+blocked-by: "Waits for a release of the cbor gem later than 0.6.2.2 that holds cabo/cbor-ruby#40 and/or #41. Checked 2027-01-01: both PRs are open and 0.6.2.2 is the newest version on rubygems.org."
 closed-reason: null
 ---
 

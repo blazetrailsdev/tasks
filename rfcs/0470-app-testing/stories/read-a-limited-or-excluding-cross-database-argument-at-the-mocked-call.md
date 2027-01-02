@@ -1,6 +1,6 @@
 ---
 title: "A mocked call reads a limited or excluding cross-database association at the call"
-status: draft
+status: ready
 updated: 2027-01-01
 rfc: "0470-app-testing"
 cluster: null

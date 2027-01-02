@@ -1,6 +1,6 @@
 ---
 title: "release-perf: conduit's allocation gate cannot fail (no pipefail)"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0061-ci-failures"
 cluster: null

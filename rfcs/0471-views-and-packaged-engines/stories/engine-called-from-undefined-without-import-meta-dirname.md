@@ -1,6 +1,6 @@
 ---
 title: "Engine calledFrom is undefined where import.meta.dirname is (browser, bundles)"
-status: claimed
+status: done
 updated: 2027-01-01
 rfc: "0471-views-and-packaged-engines"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#11999
 claim: "2027-01-01T22:59:35Z"
 assignee: "action-text-content-load-hook-fires-at-first-reference"
 blocked-by: null

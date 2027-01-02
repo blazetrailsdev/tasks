@@ -1,6 +1,6 @@
 ---
 title: "scaffold keeps the include of a class that is no model"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold

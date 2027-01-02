@@ -1,6 +1,6 @@
 ---
 title: "plan gems counts the methods a gem adds to models and relations"
-status: in-progress
+status: done
 updated: 2027-01-01
 rfc: "0478-app-parity-on-large-apps"
 cluster: gems
