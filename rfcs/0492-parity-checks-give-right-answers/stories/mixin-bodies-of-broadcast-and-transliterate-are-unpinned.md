@@ -5,7 +5,8 @@ updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: null
 packages: []
-deps: []
+deps:
+  - body-pins-cover-only-the-first-def-of-a-multiply-defined-name
 deps-rfc: []
 est-loc: null
 priority: null
