@@ -1,6 +1,6 @@
 ---
 title: "ErrorReporter#disable silences a subscriber for the whole of an async block"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types an inherited belongsTo nullable by the subclass's table"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

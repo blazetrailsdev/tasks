@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: to_sym of bytes that are not UTF-8 reads different Strings as one Symbol"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: null

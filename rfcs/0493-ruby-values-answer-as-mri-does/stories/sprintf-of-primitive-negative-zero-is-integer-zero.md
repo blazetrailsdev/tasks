@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: sprintf of a primitive -0 writes the sign Integer 0 has not"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: null

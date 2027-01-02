@@ -1,6 +1,6 @@
 ---
 title: "Marshal dumps and loads a String subclass with its text"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: null

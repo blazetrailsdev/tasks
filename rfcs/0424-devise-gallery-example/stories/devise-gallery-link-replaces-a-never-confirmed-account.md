@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: link a login that a never-confirmed account still holds"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0424-devise-gallery-example"
 cluster: null

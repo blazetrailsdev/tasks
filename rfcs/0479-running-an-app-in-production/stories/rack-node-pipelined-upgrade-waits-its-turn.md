@@ -1,6 +1,6 @@
 ---
 title: "An upgrade pipelined behind a slow response waits its turn"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null

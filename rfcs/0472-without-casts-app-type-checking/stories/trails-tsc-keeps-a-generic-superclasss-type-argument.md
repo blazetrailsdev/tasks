@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc keeps the type argument of a generic superclass in a kept reader"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

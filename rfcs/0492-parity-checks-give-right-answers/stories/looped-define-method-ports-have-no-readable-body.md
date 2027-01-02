@@ -1,6 +1,6 @@
 ---
 title: "looped-define-method-ports-have-no-readable-body"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: null

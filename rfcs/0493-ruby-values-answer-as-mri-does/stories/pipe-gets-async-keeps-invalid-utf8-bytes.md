@@ -1,6 +1,6 @@
 ---
 title: "A line read from a pipe keeps its invalid UTF-8 bytes"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "The two Parallelization methods api:compare counts as missing are ported or skipped"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null

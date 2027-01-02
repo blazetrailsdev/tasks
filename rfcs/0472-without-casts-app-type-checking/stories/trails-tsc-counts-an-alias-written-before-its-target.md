@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc counts an alias written before its target's attribute call as generated"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

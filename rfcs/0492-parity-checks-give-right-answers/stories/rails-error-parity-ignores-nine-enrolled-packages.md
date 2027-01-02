@@ -1,6 +1,6 @@
 ---
 title: "rails-error-parity silently ignores nine packages eslint.config enrolls"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: null

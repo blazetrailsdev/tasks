@@ -1,6 +1,6 @@
 ---
 title: "An async error subscriber can query while its caller holds a pinned connection's lock"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null

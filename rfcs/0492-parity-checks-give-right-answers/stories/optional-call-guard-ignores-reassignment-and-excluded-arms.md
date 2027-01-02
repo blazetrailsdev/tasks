@@ -1,6 +1,6 @@
 ---
 title: "optional-call-guard-ignores-reassignment-and-excluded-arms"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: null

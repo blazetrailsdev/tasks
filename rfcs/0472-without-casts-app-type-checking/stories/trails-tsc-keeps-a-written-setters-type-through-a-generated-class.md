@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc keeps a written setter's type through a class that generates the reader"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

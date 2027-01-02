@@ -1,6 +1,6 @@
 ---
 title: "date: Date.today, valid_civil?, new_start and the other readers of start default a given nil where MRI raises"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: dates-and-times

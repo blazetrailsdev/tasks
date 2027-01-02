@@ -1,6 +1,6 @@
 ---
 title: "merge with a grouped relation types the calculation's keys"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: null

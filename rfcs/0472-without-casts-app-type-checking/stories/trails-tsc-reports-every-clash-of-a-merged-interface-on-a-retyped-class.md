@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reports every clash of a merged interface on a class that retypes an attribute"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

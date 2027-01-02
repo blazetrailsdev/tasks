@@ -1,6 +1,6 @@
 ---
 title: "sanitizeSqlForAssignment takes a ruby-compat Hash"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: null

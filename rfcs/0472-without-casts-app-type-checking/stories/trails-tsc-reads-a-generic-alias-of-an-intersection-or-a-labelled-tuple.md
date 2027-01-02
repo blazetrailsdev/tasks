@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc reads a generic alias of an intersection or a labelled tuple"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null

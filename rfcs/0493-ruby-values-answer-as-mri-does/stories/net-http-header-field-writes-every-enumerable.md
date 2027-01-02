@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: a header field writes the members of every Enumerable"
-status: draft
+status: ready
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: null
