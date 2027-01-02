@@ -1,6 +1,6 @@
 ---
 title: "Net::HTTPResponse header writes go through set_field, with the CR/LF check"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: process-and-network

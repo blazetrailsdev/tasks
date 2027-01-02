@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: BigDecimal(Integer, precision) rounds where MRI takes the Integer whole"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: numbers

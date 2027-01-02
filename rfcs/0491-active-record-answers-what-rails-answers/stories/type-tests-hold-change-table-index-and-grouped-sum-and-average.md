@@ -1,6 +1,6 @@
 ---
 title: "Type tests hold changeTable's index options and a grouped sum and average"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 5
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12200
+claim: "2027-01-02T05:59:34Z"
+assignee: "type-tests-hold-change-table-index-and-grouped-sum-and-average"
 blocked-by: null
 closed-reason: null
 ---

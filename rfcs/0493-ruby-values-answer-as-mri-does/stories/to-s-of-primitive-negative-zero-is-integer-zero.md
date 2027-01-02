@@ -1,6 +1,6 @@
 ---
 title: 'toS of a primitive -0 answers "-0.0" where Integer#to_s answers "0"'
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: numbers

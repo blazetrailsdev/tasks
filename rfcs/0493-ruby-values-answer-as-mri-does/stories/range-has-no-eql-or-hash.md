@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: port Range#eql? and Range#hash"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: hashes-and-equality

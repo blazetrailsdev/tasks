@@ -1,6 +1,6 @@
 ---
 title: "insert-all-leaves-an-earlier-rows-load-unhandled-when-a-later-value-raises"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12200
+claim: "2027-01-02T05:41:07Z"
+assignee: "insert-all-leaves-an-earlier-rows-load-unhandled-when-a-later-value-raises"
 blocked-by: null
 closed-reason: null
 ---
