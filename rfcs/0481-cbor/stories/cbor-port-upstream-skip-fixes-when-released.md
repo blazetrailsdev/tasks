@@ -2,7 +2,7 @@
 title: "cbor: port the gem's own skip and skip_nil fixes once a release holds them"
 status: blocked
 updated: 2027-01-01
-rfc: "0480-devise-webauthn-gem-port"
+rfc: "0481-cbor"
 cluster: null
 packages: []
 deps: []
