@@ -37,6 +37,18 @@ later group of `scripts/ci/ar-shard-queue.mts 2/3` was still running when the jo
 was canceled at 20:13:40. `sqlite-mem-shard-runs-out-of-its-20-minutes` is the
 same symptom in the SQLite :memory: lane.
 
+## Findings
+
+Two causes, from the logs of attempts 1, 2, 4 and 5:
+
+- Batch 1 of the shard queue is a third of the lane's work (203 files), so one leg always holds it. It
+  took 642, 641, 856 and 856 s: the same files, on slower runners.
+- A re-run replays the batches each leg claimed before. Leg 2 had also claimed batch 6 (201 files,
+  131 to 227 s), so in attempts 4 and 5 it ran both. In attempt 4 leg 3 had finished nine minutes before
+  leg 2 was cancelled.
+
+Four legs cut batch 1 from 203 files to 73, about 25% less time.
+
 ## Acceptance criteria
 
 - What the shard spends its time on is measured from the job logs, including why

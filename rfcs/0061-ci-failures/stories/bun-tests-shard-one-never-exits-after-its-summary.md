@@ -37,6 +37,16 @@ cause, not yet proven. TypeScript 7's sync API spawns `tsc` / `tsgo`, and
 `SyncRpcChannel` constructor throws under Bun on `stdout._handle.fd`, which
 would leave the spawned child without an owner. That link is a guess to check.
 
+## Findings
+
+`packages/activerecord/test/cases/models-dump.trails.test.ts` starts the surviving `tsc`. Its last
+test calls `generateManifest`, which parses with `tsApi()`, TypeScript 7's sync API, and nothing
+closed that API. Run alone under Bun 1.4.5 the file passes, and vitest then logs
+`Timeout terminating forks worker` for it. The killed worker leaves `tsc --api` with parent 1 and
+vitest never exits (stopped after 75 s). Closing the API in an `afterAll`, as
+`packages/activerecord/scripts/materialize-model-declares.test.ts` does, lets the same command exit
+in 15 s. The `stdout._handle.fd` error is not involved: the patched `typescript` uses FIFOs under Bun.
+
 ## Acceptance criteria
 
 - The test file in shard 1 that starts the surviving `tsc` is named here, with

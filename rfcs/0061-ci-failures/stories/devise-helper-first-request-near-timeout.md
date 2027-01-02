@@ -28,6 +28,18 @@ machine it took 4434ms, and the second test took 247ms, so a slower runner cross
 What the 4 seconds are spent on was not traced; first-use module loading, route drawing and
 template compiling are the candidates.
 
+## Findings
+
+Measured in-process, warm disk, for the first test's work: 260 ms to draw the routes (the first path
+helper loads them), 935 ms for the first `GET` against 16 ms for the second (controller modules,
+template compiling through TypeScript, the first JSDOM), and 364 ms for the first form submit
+against 82 ms for the second. Module loading and compiling dominate the profile, no single call does.
+
+`packages/devise/test/support/integration.ts` now makes one request in a `beforeAll`, which has the
+project's 30 s hook limit. The first test went from 2499 ms to 487 ms. Over nine CI shard logs the
+other Devise tests above 3 s are generator, mailer and `db:test:prepare` tests that compile or boot an
+app and already set limits of 60 s or more.
+
 ## Acceptance criteria
 
 - What the first request in the file spends its time on is measured and recorded here.
