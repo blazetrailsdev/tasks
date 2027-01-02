@@ -1,6 +1,6 @@
 ---
 title: "xsrf-cookie-refresh-drops-the-to-sym-arm"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null

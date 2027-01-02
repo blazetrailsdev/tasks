@@ -1,7 +1,7 @@
 ---
 title: "ErrorReporter#handle and #record wait for the report of an async block's error"
-status: ready
-updated: 2026-12-30
+status: in-progress
+updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["activesupport"]
@@ -9,9 +9,9 @@ deps: ["error-reporter-report-awaits-an-async-subscriber"]
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12221
+claim: "2027-01-02T16:34:20Z"
+assignee: "activesupport-parallelization-methods-are-ported-or-skipped"
 blocked-by: null
 closed-reason: null
 ---

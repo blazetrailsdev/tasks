@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc keeps a written setter's type through a class that generates the reader"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 120
 priority: null
-pr: null
+pr: trails#12222
 claim: "2027-01-02T15:52:14Z"
 assignee: "rfc-0472-finish-in-one-pr"
 blocked-by: null

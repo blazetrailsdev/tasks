@@ -1,9 +1,9 @@
 ---
 rfc: "0489-package-rfc-tail"
 title: "Empty 29 of the smallest package RFCs"
-status: active
+status: closed
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 owner: "@deanmarano"
 packages:
   - actioncable

@@ -1,7 +1,7 @@
 ---
 title: "name-error-local-variables-ruling"
-status: blocked
-updated: 2027-01-01
+status: closed
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["did-you-mean"]
@@ -12,8 +12,8 @@ priority: null
 pr: trails#12189
 claim: "2027-01-01T21:21:51Z"
 assignee: "actionmailbox-controller-tests-run-integration-test-callbacks"
-blocked-by: "Waits for an operator ruling: either a raiser passes its local variable names to NameError, or a JS frame exposes no locals and both did_you_mean tests are PERMANENT-SKIP. The passing form is written and was taken out of trails#12189."
-closed-reason: null
+blocked-by: null
+closed-reason: "PERMANENT: already ruled. The operator ruled on 2026-12-07 (trails#11229) that did-you-mean's frame-local, class-variable and binding-eval tests are unported; origin/main packages/did-you-mean/parity.config.ts:38-43 lists both tests this story names ('corrections include local variable name', 'exclude duplicates with same name') under that ruling. Duplicate of did-you-mean-frame-locals-and-binding-eval-skips (RFC 0154), closed PERMANENT for the same reason."
 ---
 
 ## Context

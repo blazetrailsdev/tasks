@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat unpack on a JS string reads its UTF-8 bytes, not char codes & 0xff"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null

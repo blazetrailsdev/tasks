@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat: URI::Generic defines hash and eql?, so URI::GID inherits both"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "date: a Temporal.PlainDate and the Date it seats hash apart, and Date#=== answers nil"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: dates-and-times

@@ -1,6 +1,6 @@
 ---
 title: "vite:install installs every js_dependencies entry, as the gem does"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null

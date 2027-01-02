@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types enum and serialize over a declared property when no schema is known"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 100
 priority: null
-pr: null
+pr: trails#12222
 claim: "2027-01-02T15:52:14Z"
 assignee: "rfc-0472-finish-in-one-pr"
 blocked-by: null

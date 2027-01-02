@@ -1,6 +1,6 @@
 ---
 title: "The two Parallelization methods api:compare counts as missing are ported or skipped"
-status: ready
+status: in-progress
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 20
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12221
+claim: "2027-01-02T16:34:20Z"
+assignee: "activesupport-parallelization-methods-are-ported-or-skipped"
 blocked-by: null
 closed-reason: null
 ---
