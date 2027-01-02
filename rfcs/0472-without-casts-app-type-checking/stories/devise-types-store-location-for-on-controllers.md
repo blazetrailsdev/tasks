@@ -1,6 +1,6 @@
 ---
 title: "Devise types storeLocationFor and storedLocationFor on controllers"
-status: ready
+status: claimed
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 20
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T15:52:14Z"
+assignee: "rfc-0472-finish-in-one-pr"
 blocked-by: null
 closed-reason: null
 ---

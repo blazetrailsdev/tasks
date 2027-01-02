@@ -1,6 +1,6 @@
 ---
 title: "build-views strict-locals render test exceeds its 30 s timeout under load"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

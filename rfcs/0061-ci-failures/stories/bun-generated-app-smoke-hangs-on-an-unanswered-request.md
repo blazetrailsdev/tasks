@@ -1,6 +1,6 @@
 ---
 title: "trails server under Bun never answers a request to localhost over IPv6"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

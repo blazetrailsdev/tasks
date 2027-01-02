@@ -1,6 +1,6 @@
 ---
 title: "release.yml's remaining npm queries have no timeout, so one stall can cancel a job unnamed"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "bun-tests-shard-one-never-exits-after-its-summary"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "CI: a draft run that the ready_for_review run cancels reports a failure"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

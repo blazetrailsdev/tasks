@@ -1,6 +1,6 @@
 ---
 title: "mariadb-prepared-statements-shard-runs-out-of-its-20-minutes"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

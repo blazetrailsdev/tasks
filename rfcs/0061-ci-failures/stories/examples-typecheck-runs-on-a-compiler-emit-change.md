@@ -1,6 +1,6 @@
 ---
 title: "A PR that changes what trails-tsc emits typechecks the examples"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

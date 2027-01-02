@@ -1,6 +1,6 @@
 ---
 title: "A declaration change no example loads skips the examples typecheck"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

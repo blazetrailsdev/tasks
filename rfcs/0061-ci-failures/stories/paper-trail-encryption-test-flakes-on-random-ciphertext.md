@@ -1,6 +1,6 @@
 ---
 title: "paper-trail's encryption test flakes when random ciphertext spells XYZ"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null

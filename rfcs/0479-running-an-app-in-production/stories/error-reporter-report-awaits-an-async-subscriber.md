@@ -1,6 +1,6 @@
 ---
 title: "ErrorReporter#report owns the promise an async subscriber answers"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
