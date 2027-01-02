@@ -1,13 +1,13 @@
 ---
-title: "date-start-readers-switch-on-argc-for-given-nil"
+title: "date: Date.today, valid_civil?, new_start and the other readers of start default a given nil where MRI raises"
 status: draft
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
-cluster: null
-packages: []
+cluster: dates-and-times
+packages: ["date"]
 deps: []
 deps-rfc: []
-est-loc: null
+est-loc: 120
 priority: null
 pr: null
 claim: null
