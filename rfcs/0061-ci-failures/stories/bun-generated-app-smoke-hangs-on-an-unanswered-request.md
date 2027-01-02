@@ -1,10 +1,10 @@
 ---
-title: "bun-generated-app-smoke-hangs-on-an-unanswered-request"
+title: "trails server under Bun never answers a request to localhost over IPv6"
 status: draft
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
-packages: []
+packages: [rackup]
 deps: []
 deps-rfc: []
 est-loc: null
@@ -18,25 +18,28 @@ closed-reason: null
 
 ## Context
 
-Bun Tests (1) ran out of its 30 minutes in trails run 53286562962 (job 165021602586, 2027-01-02), in
-the step `scripts/bun-generated-app-smoke.sh`, before vitest started.
+Under Bun, a server bound to `localhost` accepts a connection on `[::1]` and never answers it.
+`127.0.0.1` works, and under Node both do. A client that resolves `localhost` to `::1` first, as `curl` does,
+hangs. This blocks Bun Tests (1) on every run: `scripts/bun-generated-app-smoke.sh` requests
+`http://localhost:3918/up` with `curl` and no `--max-time`, so the job runs out of its 30 minutes
+before vitest starts (trails run 53286562962, attempts 1 and 2).
 
-The log ends with the generated app's server saying `Listening on http://127.0.0.1:3918` and
-`http://[::1]:3918` at 10:49:44. Nothing follows until the job is cancelled at 11:17:44, when the runner
-kills an orphan `bun` and an orphan `curl`. So a request connected and was never answered.
+trails#12189 (1163c1fe47) introduced it, after the last green nightly. For every address after the
+first, `packages/rackup/lib/handler/node.ts:461-464` makes an `http.createServer()`, replaces its
+`connection` listener and calls `server.emit("connection", socket)` on the main server. Bun 1.4.5 does not
+serve a socket that came from another `http` server. Measured with a script of its own:
 
-The script's requests, the loop on `/up` and the one on `/posts`, are `curl` calls without
-`--max-time`, so one unanswered request holds the step for the rest of the job. Which of the two
-it was is not known: neither the script nor the server logs the request. The same step passed in the nightlies
-of 12-26, 12-29, 12-30 and 01-01, so the hang is intermittent. The PR of that run (trails#12209)
-changes no package code.
+| The extra listener    | Bun 1.4.5 | Node |
+| --------------------- | --------- | ---- |
+| `http.createServer()` | times out | 200  |
+| `net.createServer()`  | 200       | 200  |
 
-Why a server under Bun accepts a request and does not answer it is not traced. A request that arrives
-while the server still boots is one candidate.
+The step also hides the cause, because an unanswered request prints nothing.
 
 ## Acceptance criteria
 
-- Each `curl` in `scripts/bun-generated-app-smoke.sh` has a time limit, and a request that stays
-  unanswered fails the step with the URL and the server's log.
-- Why the server left the request unanswered is traced and recorded here; if a trails package is at
-  fault it is fixed, with a test.
+- Under Bun, `bin/trails server` answers on every address it says it listens on, `[::1]` included.
+  Node behaves as before.
+- `scripts/bun-generated-app-smoke.sh` passes under Bun.
+- Each `curl` in that script has a time limit, and a request that stays unanswered fails the step
+  with its URL.
