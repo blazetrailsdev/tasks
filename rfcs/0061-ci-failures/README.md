@@ -17,6 +17,7 @@ packages:
   - "browser-runtime"
   - "tzinfo"
   - "parity"
+  - rackup
 clusters: []
 priority: 0
 ---
