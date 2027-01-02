@@ -17,6 +17,7 @@ packages:
   - trails-tsc
   - trailties
   - website
+  - "devise"
 clusters:
   - views-and-trails-tsc
   - active-record-types
