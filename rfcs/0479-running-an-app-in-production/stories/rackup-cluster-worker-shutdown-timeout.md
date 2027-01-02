@@ -1,7 +1,7 @@
 ---
 title: "rackup cluster: port worker_shutdown_timeout's TERM-to-KILL escalation"
-status: ready
-updated: 2026-12-30
+status: claimed
+updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: server
 packages: ["rackup"]
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 90
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T10:51:40Z"
+assignee: "pg-parameter-statuses-survive-a-passed-over-host"
 blocked-by: null
 closed-reason: null
 ---

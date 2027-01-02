@@ -1,6 +1,6 @@
 ---
 title: "build-views strict-locals render test exceeds its 30 s timeout under load"
-status: ready
+status: in-progress
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12209
+claim: "2027-01-02T10:11:51Z"
+assignee: "build-views-strict-locals-render-test-nears-its-timeout"
 blocked-by: null
 closed-reason: null
 ---

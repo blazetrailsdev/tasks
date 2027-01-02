@@ -1,6 +1,6 @@
 ---
 title: "fugit-stall-test-fails-on-the-first-of-the-month"
-status: ready
+status: done
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12190
+claim: "2027-01-02T10:11:51Z"
+assignee: "build-views-strict-locals-render-test-nears-its-timeout"
 blocked-by: null
 closed-reason: null
 ---

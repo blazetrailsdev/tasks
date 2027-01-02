@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc lets an integer foreign key take a boolean, a date or an array"
-status: ready
+status: claimed
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 120
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T10:31:35Z"
+assignee: "trails-tsc-integer-key-writers-reject-non-key-values"
 blocked-by: null
 closed-reason: null
 ---
