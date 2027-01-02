@@ -1,6 +1,6 @@
 ---
 title: "TestDatabases names a worker database undefined_<n> when the configuration has no database"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations

@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc maps columns past the forEach queue rewrite"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0356-trails-tsc"
 cluster: null

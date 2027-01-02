@@ -1,6 +1,6 @@
 ---
 title: "AdapterNotFound says package, not gem"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors

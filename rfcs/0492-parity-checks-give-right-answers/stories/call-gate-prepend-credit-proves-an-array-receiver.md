@@ -1,6 +1,6 @@
 ---
 title: "parity: the unshift credit for Array#prepend accepts any local or expression receiver"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts

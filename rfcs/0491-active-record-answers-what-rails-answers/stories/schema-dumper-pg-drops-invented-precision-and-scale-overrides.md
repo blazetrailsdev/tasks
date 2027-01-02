@@ -1,6 +1,6 @@
 ---
 title: "The PostgreSQL schema dumper adds no precision or scale of its own"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations

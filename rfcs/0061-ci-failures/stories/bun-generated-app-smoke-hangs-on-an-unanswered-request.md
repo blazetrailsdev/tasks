@@ -1,6 +1,6 @@
 ---
 title: "trails server under Bun never answers a request to localhost over IPv6"
-status: draft
+status: in-progress
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12209
+claim: "2027-01-02T13:33:40Z"
+assignee: "bun-generated-app-smoke-hangs-on-an-unanswered-request"
 blocked-by: null
 closed-reason: null
 ---

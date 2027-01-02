@@ -1,6 +1,6 @@
 ---
 title: "devise-gallery: ask for the second factor after any way in"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0424-devise-gallery-example"
 cluster: gallery
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 650
 priority: null
-pr: null
+pr: trails#12217
 claim: "2027-01-02T12:51:48Z"
 assignee: "devise-gallery-everything-second-step"
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "A loaded relation compares with records without a promise"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries

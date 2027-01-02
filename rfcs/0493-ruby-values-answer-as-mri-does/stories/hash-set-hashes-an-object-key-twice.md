@@ -1,6 +1,6 @@
 ---
 title: "Hash#set hashes an object key twice, so a query cache hit hashes its key three times"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: native-js-and-speed

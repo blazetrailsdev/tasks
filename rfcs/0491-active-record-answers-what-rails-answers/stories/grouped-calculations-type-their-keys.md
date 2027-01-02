@@ -1,6 +1,6 @@
 ---
 title: "Grouped calculations are typed by their group keys, joined columns included"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface

@@ -1,6 +1,6 @@
 ---
 title: "activerecord: ConnectionHandling TRAILS_ENV reads NODE_ENV in Rails' RACK_ENV slot"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors

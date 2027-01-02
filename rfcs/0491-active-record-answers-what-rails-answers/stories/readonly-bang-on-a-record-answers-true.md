@@ -1,6 +1,6 @@
 ---
 title: "readonlyBang on a record answers true"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries

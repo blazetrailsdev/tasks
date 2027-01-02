@@ -1,6 +1,6 @@
 ---
 title: "OpenAPI documents a pre-encoded string passed to render json as type string"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0356-trails-tsc"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "api-compare: a declare class property is extracted as a bodied member, so a declare alone scores as a port"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing

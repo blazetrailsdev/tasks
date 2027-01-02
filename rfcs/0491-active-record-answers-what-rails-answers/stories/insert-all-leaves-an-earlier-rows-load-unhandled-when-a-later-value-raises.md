@@ -1,6 +1,6 @@
 ---
 title: "insert-all-leaves-an-earlier-rows-load-unhandled-when-a-later-value-raises"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "Make the SQLite column-name matchers accept exactly what the Rails regexes accept"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations

@@ -1,6 +1,6 @@
 ---
 title: "openapi-jbuilder-cache-and-call-are-typed"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0356-trails-tsc"
 cluster: null

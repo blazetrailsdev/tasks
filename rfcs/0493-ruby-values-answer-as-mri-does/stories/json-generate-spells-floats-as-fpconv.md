@@ -1,6 +1,6 @@
 ---
 title: "JSON.generate spells Floats as fpconv does"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
 cluster: text-and-serialization

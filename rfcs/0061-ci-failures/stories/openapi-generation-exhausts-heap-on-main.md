@@ -1,6 +1,6 @@
 ---
 title: "OpenAPI generation exhausts the heap on main"
-status: blocked
+status: closed
 updated: 2027-01-02
 rfc: "0061-ci-failures"
 cluster: null
@@ -12,8 +12,8 @@ priority: null
 pr: null
 claim: null
 assignee: null
-blocked-by: "waiting on trails#12206 (story red-0f7aee79), which already fixes this; close as a duplicate when it merges"
-closed-reason: null
+blocked-by: null
+closed-reason: "Duplicate of red-0f7aee79, fixed by trails#12206: openapi-record.test.ts and the homepage's check:openapi both pass at the default heap on main 3d055ba5a7, peaking near 1 GB"
 ---
 
 ## Context

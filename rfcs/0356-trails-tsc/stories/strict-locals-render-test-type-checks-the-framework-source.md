@@ -1,6 +1,6 @@
 ---
 title: "The strict locals render test type-checks the framework from source and nearly times out"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0356-trails-tsc"
 cluster: null

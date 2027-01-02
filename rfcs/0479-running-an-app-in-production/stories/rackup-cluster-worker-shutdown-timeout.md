@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: port worker_shutdown_timeout's TERM-to-KILL escalation"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: server

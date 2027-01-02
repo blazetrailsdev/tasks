@@ -1,6 +1,6 @@
 ---
 title: "ruby-compat's cmp does not reach a record's compare, so sort raises on records"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries

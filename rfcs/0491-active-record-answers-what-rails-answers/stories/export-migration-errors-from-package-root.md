@@ -1,6 +1,6 @@
 ---
 title: "activerecord: export PendingMigrationError and the other migration.rb errors from the package root"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: application-surface

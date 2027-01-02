@@ -1,7 +1,7 @@
 ---
 title: "Regenerate rails-error-classes.json from Rails 8.1.4.1"
-status: draft
-updated: 2026-12-17
+status: done
+updated: 2027-01-02
 rfc: "0332-parity"
 cluster: null
 packages: []
@@ -10,7 +10,7 @@ deps:
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#12214
 claim: null
 assignee: null
 blocked-by: null

@@ -1,6 +1,6 @@
 ---
 title: "pg: clear parameter statuses when a connect moves to another host"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null

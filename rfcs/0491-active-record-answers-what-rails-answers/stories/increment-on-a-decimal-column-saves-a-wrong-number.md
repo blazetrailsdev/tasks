@@ -1,6 +1,6 @@
 ---
 title: "increment! and decrement! save a wrong number on a decimal column"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: records-and-queries

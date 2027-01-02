@@ -1,6 +1,6 @@
 ---
 title: "record_load_hook_target misses a paren-less run_load_hooks call that names its class"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: extraction-and-pairing

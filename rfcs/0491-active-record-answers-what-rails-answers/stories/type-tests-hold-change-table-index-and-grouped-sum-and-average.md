@@ -1,6 +1,6 @@
 ---
 title: "Type tests hold changeTable's index options and a grouped sum and average"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: null

@@ -1,6 +1,6 @@
 ---
 title: "An optional call (?.()) where Rails calls unconditionally is unmeasured and cannot carry a receipt"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0492-parity-checks-give-right-answers"
 cluster: calls-and-receipts

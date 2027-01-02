@@ -1,6 +1,6 @@
 ---
 title: "DatabaseTasks.registerTask replaces an equal Regexp pattern, as Ruby's Hash does"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: schema-and-migrations

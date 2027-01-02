@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: carry Puma's stats in the worker ping and port Cluster#stats"
-status: in-progress
+status: done
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: server
