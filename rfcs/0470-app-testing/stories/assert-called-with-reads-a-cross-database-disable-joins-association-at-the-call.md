@@ -1,7 +1,7 @@
 ---
 title: "assert-called-with-reads-a-cross-database-disable-joins-association-at-the-call"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
 packages: []

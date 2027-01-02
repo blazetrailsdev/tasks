@@ -1,7 +1,7 @@
 ---
 title: "assert-called-with-leaves-an-association-it-compares-loaded"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
 packages: []

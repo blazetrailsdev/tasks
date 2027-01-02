@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc-types-an-inherited-belongs-to-by-the-subclass-table"
-status: claimed
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
+pr: trails#12193
 claim: "2027-01-01T23:51:35Z"
 assignee: "trails-tsc-lets-a-readable-value-outrank-an-unread-annotation"
 blocked-by: null

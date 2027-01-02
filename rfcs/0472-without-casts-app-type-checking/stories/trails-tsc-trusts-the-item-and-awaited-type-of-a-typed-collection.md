@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc-trusts-the-item-and-awaited-type-of-a-typed-collection"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []
@@ -10,9 +10,9 @@ deps:
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12193
+claim: "2027-01-02T00:12:06Z"
+assignee: "trails-tsc-lets-a-readable-value-outrank-an-unread-annotation"
 blocked-by: null
 closed-reason: null
 ---

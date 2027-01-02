@@ -1,7 +1,7 @@
 ---
 title: "scaffold-writes-aasm-blocks-outside-models"
-status: draft
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0478-app-parity-on-large-apps"
 cluster: null
 packages: []
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: null
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12194
+claim: "2027-01-02T00:11:36Z"
+assignee: "readiness-knows-what-gems-include-in-rails-classes"
 blocked-by: null
 closed-reason: null
 ---

@@ -1,7 +1,7 @@
 ---
 title: "trails-tsc types a subclass that changes an inherited attribute's type"
-status: draft
-updated: 2027-01-01
+status: ready
+updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []

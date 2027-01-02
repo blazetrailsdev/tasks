@@ -1,7 +1,7 @@
 ---
 title: "discard's callbacks and scopes type-check on a model"
-status: ready
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0478-app-parity-on-large-apps"
 cluster: scaffold
 packages: ["discard"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12175
+claim: "2027-01-02T00:04:01Z"
+assignee: "discard-callbacks-type-check-on-a-model"
 blocked-by: null
 closed-reason: null
 ---

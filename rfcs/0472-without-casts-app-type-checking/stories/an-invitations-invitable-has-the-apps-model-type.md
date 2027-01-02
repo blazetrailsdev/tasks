@@ -1,7 +1,7 @@
 ---
 title: "an-invitations-invitable-has-the-apps-model-type"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
 packages: []

@@ -1,7 +1,7 @@
 ---
 title: "pg: report a TLS session closed by the server as libpq does"
-status: draft
-updated: 2027-01-01
+status: ready
+updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null
 packages: []

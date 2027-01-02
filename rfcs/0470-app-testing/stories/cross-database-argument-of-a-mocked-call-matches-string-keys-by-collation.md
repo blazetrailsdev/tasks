@@ -1,6 +1,6 @@
 ---
 title: "A cross-database argument of a mocked call matches string keys by the column's collation"
-status: draft
+status: claimed
 updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
@@ -10,8 +10,8 @@ deps-rfc: []
 est-loc: 80
 priority: null
 pr: null
-claim: null
-assignee: null
+claim: "2027-01-02T00:55:29Z"
+assignee: "a-mocked-call-reads-every-preload-of-its-argument-at-the-call"
 blocked-by: null
 closed-reason: null
 ---

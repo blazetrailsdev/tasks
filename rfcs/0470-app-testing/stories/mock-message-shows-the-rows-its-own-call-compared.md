@@ -1,7 +1,7 @@
 ---
 title: "mock-message-shows-the-rows-its-own-call-compared"
-status: in-progress
-updated: 2027-01-01
+status: done
+updated: 2027-01-02
 rfc: "0470-app-testing"
 cluster: null
 packages: []

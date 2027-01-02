@@ -1,7 +1,7 @@
 ---
 title: "ErrorReporter#report owns the promise an async subscriber answers"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: errors-and-logs
 packages: ["activesupport"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 320
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12195
+claim: "2027-01-02T00:32:20Z"
+assignee: "error-reporter-report-awaits-an-async-subscriber"
 blocked-by: null
 closed-reason: null
 ---
