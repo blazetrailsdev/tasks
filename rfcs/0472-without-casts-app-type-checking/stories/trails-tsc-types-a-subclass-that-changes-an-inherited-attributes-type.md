@@ -1,6 +1,6 @@
 ---
 title: "trails-tsc types a subclass that changes an inherited attribute's type"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0472-without-casts-app-type-checking"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 250
 priority: null
-pr: null
+pr: trails#12211
 claim: "2027-01-02T10:31:35Z"
 assignee: "trails-tsc-integer-key-writers-reject-non-key-values"
 blocked-by: null

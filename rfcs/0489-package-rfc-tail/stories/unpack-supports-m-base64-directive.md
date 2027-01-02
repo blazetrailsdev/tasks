@@ -1,7 +1,7 @@
 ---
 title: "rack-session: cookie.test.ts decodes with unpack, as the spec does"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["rack-session"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 30
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12212
+claim: "2027-01-02T11:12:04Z"
+assignee: "pagy-console-test-asserts-strict-module-lt"
 blocked-by: null
 closed-reason: null
 ---

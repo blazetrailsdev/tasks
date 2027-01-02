@@ -1,7 +1,7 @@
 ---
 title: "Port Ruby's Class === as one ruby-compat test, in place of the source regexes in reflection.ts and CallTemplate.build"
-status: ready
-updated: 2027-01-01
+status: in-progress
+updated: 2027-01-02
 rfc: "0491-active-record-answers-what-rails-answers"
 cluster: configuration-and-errors
 packages: ["activerecord", "activesupport", "ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12213
+claim: "2027-01-02T11:31:55Z"
+assignee: "class-eqq-hand-rolled-as-fragile-source-regex"
 blocked-by: null
 closed-reason: null
 ---

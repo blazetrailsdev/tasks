@@ -1,6 +1,6 @@
 ---
 title: "rackup cluster: carry Puma's stats in the worker ping and port Cluster#stats"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: server
@@ -9,7 +9,7 @@ deps: ["rack-node-thread-pool-trim-shutdown-and-thread-options"]
 deps-rfc: []
 est-loc: 150
 priority: null
-pr: null
+pr: trails#12210
 claim: "2027-01-02T10:51:40Z"
 assignee: "pg-parameter-statuses-survive-a-passed-over-host"
 blocked-by: null

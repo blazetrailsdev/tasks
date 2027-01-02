@@ -1,7 +1,7 @@
 ---
 title: "ruby-compat: URI::Generic defines hash and eql?, so URI::GID inherits both"
-status: ready
-updated: 2026-11-16
+status: in-progress
+updated: 2027-01-02
 rfc: "0489-package-rfc-tail"
 cluster: null
 packages: ["globalid", "ruby-compat"]
@@ -9,9 +9,9 @@ deps: []
 deps-rfc: []
 est-loc: 60
 priority: null
-pr: null
-claim: null
-assignee: null
+pr: trails#12212
+claim: "2027-01-02T11:12:04Z"
+assignee: "pagy-console-test-asserts-strict-module-lt"
 blocked-by: null
 closed-reason: null
 ---

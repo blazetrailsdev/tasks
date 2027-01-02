@@ -1,6 +1,6 @@
 ---
 title: "pg: clear parameter statuses when a connect moves to another host"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 40
 priority: null
-pr: null
+pr: trails#12210
 claim: "2027-01-02T10:51:40Z"
 assignee: "pg-parameter-statuses-survive-a-passed-over-host"
 blocked-by: null

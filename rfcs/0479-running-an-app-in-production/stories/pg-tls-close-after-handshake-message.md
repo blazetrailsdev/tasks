@@ -1,6 +1,6 @@
 ---
 title: "pg: report a TLS session closed by the server as libpq does"
-status: claimed
+status: in-progress
 updated: 2027-01-02
 rfc: "0479-running-an-app-in-production"
 cluster: null
@@ -9,7 +9,7 @@ deps: []
 deps-rfc: []
 est-loc: 50
 priority: null
-pr: null
+pr: trails#12210
 claim: "2027-01-02T10:51:40Z"
 assignee: "pg-parameter-statuses-survive-a-passed-over-host"
 blocked-by: null
