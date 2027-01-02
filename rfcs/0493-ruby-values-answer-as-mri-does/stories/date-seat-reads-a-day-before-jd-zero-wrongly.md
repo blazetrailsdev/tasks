@@ -3,8 +3,8 @@ title: "date: a day before jd 0 is refused, or read twelve years off, at the Pla
 status: draft
 updated: 2027-01-02
 rfc: "0493-ruby-values-answer-as-mri-does"
-cluster: null
-packages: []
+cluster: dates-and-times
+packages: ["date"]
 deps: []
 deps-rfc: []
 est-loc: 120
